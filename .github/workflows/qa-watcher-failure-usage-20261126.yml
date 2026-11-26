@@ -1,0 +1,31 @@
+name: QA Watcher failure usage (offline)
+on:
+  push:
+    branches: [qa/watcher-failure-usage-20261126]
+permissions:
+  contents: read
+jobs:
+  mocked-usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENAI_API_KEY: ''
+      OPENAI_WATCHER_API_KEY: ''
+      SUPABASE_SERVER_KEY: ''
+      SUPABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Mock provider regressions (no network calls to AI)
+        run: pnpm --filter @compra-car/adapter-openai exec vitest run test/watcher-failure-usage.test.ts test/watcher-launch-extraction.test.ts
+      - name: Adapter typecheck
+        run: pnpm --filter @compra-car/adapter-openai typecheck
+      - name: Worker typecheck
+        run: pnpm --filter @compra-car/agents typecheck
