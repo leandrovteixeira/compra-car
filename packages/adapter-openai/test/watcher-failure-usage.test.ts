@@ -41,12 +41,15 @@ describe('Watcher usage before fail-closed output validation (mock provider only
  });
  it('does not invent usage when the provider fails without a response',async()=>{
   const failure=new Error('mock transport failure');
-  create.mockImplementation(async()=>{throw failure;});
+  create.mockRejectedValueOnce(failure);
   const onUsage=vi.fn();
-  const result=await extractWatcherNewsWithOpenAi({...input,onUsage}).then(
-   ()=>({ok:true}),error=>({ok:false,error}),
-  );
-  expect(result).toEqual({ok:false,error:failure});
+  let received: unknown;
+  try {
+   await extractWatcherNewsWithOpenAi({...input,onUsage});
+  } catch (error) {
+   received=error;
+  }
+  expect(received===failure).toBe(true);
   expect(onUsage).not.toHaveBeenCalled();
   expect(create).toHaveBeenCalledTimes(1);
  });
