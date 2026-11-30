@@ -28,13 +28,16 @@ async function main(){
    if(claimed.error)throw new Error('WATCHER_AI_CLAIM_FAILED');
    const row=(Array.isArray(claimed.data)?claimed.data[0]:claimed.data) as Claimed|undefined;
    if(!row)break;
+   // Only provider-returned usage is known; a missing response is not a zero-cost call.
+   const observedUsage:{inputTokens:number;outputTokens:number}[]=[];
+   const onUsage=(usage:{inputTokens:number;outputTokens:number})=>{observedUsage.push(usage);};
    try{
      const text=[row.article_title,row.article_excerpt].filter(Boolean).join('\n').slice(0,2200);
      if(!row.article_title||text.length>2200)throw new Error('WATCHER_AI_INVALID_INPUT');
      const events=await extractWatcherNewsWithOpenAi({apiKey:env.OPENAI_WATCHER_API_KEY,
-       model:'gpt-5.4-mini',text});
+       model:'gpt-5.4-mini',text,onUsage});
      const launch=await extractWatcherLaunchesWithOpenAi({apiKey:env.OPENAI_WATCHER_API_KEY,
-       model:'gpt-5.4-mini',text});
+       model:'gpt-5.4-mini',text,onUsage});
      const scored=launch.launches.map(item=>scoreWatcherLaunch(row.revision_id,item));
      const inputTokens=events.inputTokens+launch.inputTokens;
      const outputTokens=events.outputTokens+launch.outputTokens;
@@ -59,7 +62,15 @@ async function main(){
        :status===400?'WATCHER_AI_PROVIDER_REQUEST_INVALID'
        :sdkCode==='ETIMEDOUT'?'WATCHER_AI_PROVIDER_TIMEOUT'
        :'WATCHER_AI_UNCLASSIFIED_FAILURE';
-     console.error(JSON.stringify({revisionId:row.revision_id,errorCode,httpStatus:status}));
+     const knownInputTokens=observedUsage.reduce((sum,u)=>sum+u.inputTokens,0);
+     const knownOutputTokens=observedUsage.reduce((sum,u)=>sum+u.outputTokens,0);
+     // Log the known subtotal, not an authoritative total; never emit raw responses.
+     console.error(JSON.stringify({revisionId:row.revision_id,errorCode,httpStatus:status,
+       usageResponses:observedUsage.length,
+       knownInputTokens:observedUsage.length?knownInputTokens:null,
+       knownOutputTokens:observedUsage.length?knownOutputTokens:null,
+       knownEstimatedCostUsd:observedUsage.length?(knownInputTokens*0.75+knownOutputTokens*4.50)/1_000_000:null,
+     }));
      const fail=await client.rpc('watcher_ai_fail_revision',{
        p_revision_id:row.revision_id,p_error_code:errorCode});
      if(fail.error)throw new Error('WATCHER_AI_FAILURE_COMMIT_FAILED');

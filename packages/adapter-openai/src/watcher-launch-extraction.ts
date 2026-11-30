@@ -80,6 +80,7 @@ export function filterWatcherLaunchExtraction(text:string,value:unknown):{
 }
 export async function extractWatcherLaunchesWithOpenAi(input:{
   apiKey:string;model:'gpt-5.4-mini';text:string;
+  onUsage?: (usage: {inputTokens:number;outputTokens:number})=>void;
 }):Promise<{launches:readonly WatcherLaunchExtraction[];rejected:number;inputTokens:number;outputTokens:number}>{
   const client=new OpenAI({apiKey:input.apiKey,maxRetries:0,timeout:20_000});
   const response=await client.responses.create({
@@ -88,6 +89,12 @@ export async function extractWatcherLaunchesWithOpenAi(input:{
     input:input.text,
     text:{format:{type:'json_schema',name:'watcher_launch_intelligence_v1',strict:true,schema}},
   });
+  const observedUsage=response.usage;
+  if(observedUsage && Number.isSafeInteger(observedUsage.input_tokens) &&
+    observedUsage.input_tokens>=0 && Number.isSafeInteger(observedUsage.output_tokens) &&
+    observedUsage.output_tokens>=0){
+    input.onUsage?.({inputTokens:observedUsage.input_tokens,outputTokens:observedUsage.output_tokens});
+  }
   if(response.status!=='completed'||!response.output_text||!response.usage)
     throw new Error('WATCHER_LAUNCH_AI_INCOMPLETE');
   const extracted=filterWatcherLaunchExtraction(input.text,JSON.parse(response.output_text));
