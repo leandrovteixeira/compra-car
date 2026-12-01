@@ -58,6 +58,7 @@ type JobRow = {
     vocabularyPdfUrl?: string;
     sourceAuditOnly?: boolean;
     sourceAuditProductId?: number;
+    specApprovedAliasFindingId?: string;
     xlsAliasReusePreviewOnly?: boolean;
     xlsAliasReuseFusionRunId?: string;
     xlsReviewPreviewOnly?: boolean;
@@ -186,6 +187,38 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.specApprovedAliasFindingId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        job.brand!=='Ford'||!/^[-a-f0-9]{36}$/iu.test(job.input.specApprovedAliasFindingId))
+        throw new Error('S27E_ALIAS_AUTO_QA_SCOPE_INVALID');
+      // The service-role-only SQL function independently checks version,
+      // PDF+HTML evidence, alias decision, exact type/unit and existing values.
+      const {data:receipt,error:commitError}=await client.rpc(
+        's27e_auto_apply_approved_spec_alias',
+        {p_finding:job.input.specApprovedAliasFindingId}
+      );
+      if(commitError)throw new Error('S27E_ALIAS_AUTO_ATOMIC_COMMIT_FAILED');
+      const status=typeof receipt?.status==='string'?receipt.status:'UNEXPECTED';
+      if(!['AUTO_APPLIED','SKIP_ALREADY_APPLIED',
+          'SKIP_REVIEW_ALREADY_RESOLVED','REVIEW_REQUIRED'].includes(status))
+        throw new Error('S27E_ALIAS_AUTO_INVALID_RECEIPT');
+      const {error:runError}=await client.from('agent_runs').insert({
+        id:job.id,agent_type:'SPEC_INTELLIGENCE',status:'COMPLETED',
+        market:'BR',brand:'Ford',provider:'deterministic',
+        run_mode:'APPROVED_ALIAS_AUTO_APPLICATION',
+        schema_version:'S27E-ALIAS-AUTO.1',
+        started_at:job.created_at,completed_at:new Date().toISOString(),
+        input:{findingId:job.input.specApprovedAliasFindingId},
+        summary:{receipt,aiCalls:0,estimatedCostUsd:0,
+          operatorApprovedAliasRequired:true,sourceQualityRequired:'CORROBORATED'},
+        config_snapshot:{qaOnly:true,verifiedSourceOnly:true}
+      });
+      if(runError)throw new Error('S27E_ALIAS_AUTO_RUN_PERSIST_FAILED');
+      await complete(job.id,job.id);
+      await journal('SUCCESS',job.id);
+      log('S27E approved alias auto-apply: '+JSON.stringify({status,runId:job.id}));
+      return;
+    }
     if(job.input.xlsAliasReusePreviewOnly===true){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
          job.brand!=='Ford'||job.input.xlsMatrixProductId!==1236||
@@ -624,7 +657,10 @@ for (;;) {
       const aliasReuseCode=job.input.xlsAliasReusePreviewOnly===true &&
         error instanceof Error && /^S27E_ALIAS_REUSE_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??'AGENT_JOB_EXECUTION_FAILED';
+      const aliasAutoCode=job.input.specApprovedAliasFindingId &&
+        error instanceof Error && /^S27E_ALIAS_AUTO_[A-Z0-9_]{3,70}$/u.test(error.message)
+          ?error.message:null;
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasAutoCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
