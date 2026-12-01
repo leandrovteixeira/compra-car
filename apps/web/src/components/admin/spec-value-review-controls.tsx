@@ -10,6 +10,22 @@ type Evidence={scope?:string;sourceUrl?:string;evidenceExcerpt?:string;
  value?:string|null;unit?:string|null;availability?:string};
 const foldSpecSearch=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/gu,'')
  .toLocaleLowerCase('pt-BR').trim();
+/** Presentation only: retain source value/unit unchanged for the atomic save. */
+const displaySpecValue=(value:string|null,unit:string|null,availability:string,kind:string)=>{
+ if(kind==='binary')return availability==='STANDARD'?'Presente':
+  availability==='NOT_AVAILABLE'?'Não disponível':'A confirmar';
+ if(value===null)return 'Valor não confirmado';
+ const unitLabels:Record<string,string>={
+  inch:Number(value.replace(',','.'))===1?'polegada':'polegadas',
+  in:Number(value.replace(',','.'))===1?'polegada':'polegadas',
+  mm:'mm',cm:'cm',km:'km',kg:'kg',l:'litros',
+  cv:'cv',nm:'Nm',unit:'unidades'
+ };
+ const displayUnit=unit?unitLabels[unit.trim().toLowerCase()]??unit:null;
+ const number=Number(value.replace(',','.'));
+ const localized=Number.isFinite(number)?number.toLocaleString('pt-BR',{maximumFractionDigits:4}):value;
+ return localized+(displayUnit?' '+displayUnit:'');
+};
 function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
  options:readonly Choice[];loaded:boolean;pending:boolean;suggestedCodes:readonly string[];
 }){
@@ -144,11 +160,20 @@ export function SpecValueReviewControls({findingId,fingerprint,revision,proposal
   (kind!=='numeric'||!inputUnit||!c.unit||
    c.unit.toLowerCase()===inputUnit.toLowerCase()));
  return <div className="mt-3 space-y-3" onClick={e=>e.stopPropagation()}>
-  <div className="rounded-md border border-[#D5DFE3] bg-[#F8FAFB] p-3 text-xs">
-   <p className="font-semibold">Valor da evidência corroborada</p>
-   <p className="mt-1">{rawValue??available}{inputUnit?' '+inputUnit:''} · {kind}</p>
-   <p className="mt-1 text-[#526670]">A canonicalização e a gravação no veículo são uma operação única. Valores de fonte ambígua permanecem bloqueados.</p>
-  </div>
+  <section className="rounded-md border border-[#C4D8CF] bg-white p-3" aria-label="Valor identificado para aprovação">
+   <p className="text-xs font-semibold uppercase tracking-wide text-[#526670]">Valor identificado para a Ranger XLS MY2027</p>
+   <p className="mt-1 text-2xl font-bold leading-tight text-[#293D47]">
+    {displaySpecValue(rawValue,inputUnit,available,kind)}
+   </p>
+   <p className="mt-2 text-xs text-[#526670]">
+    {kind==='numeric'?'Especificação numérica':kind==='binary'?'Equipamento binário':'Especificação de escala'}
+    {' · '}Evidência corroborada por PDF e HTML
+   </p>
+   <p className="mt-2 text-xs text-[#526670]">
+    Este é o valor que será gravado no veículo ao confirmar Merge ou CREATE.
+    A operação também registra a correspondência canônica e o histórico da decisão.
+   </p>
+  </section>
   {evidence.length?<details className="rounded border p-2 text-xs">
    <summary className="cursor-pointer font-semibold">Conferir PDF e HTML ({evidence.length} fontes)</summary>
    {evidence.map((e,i)=><div key={i} className="mt-2 border-t pt-2">
