@@ -122,6 +122,15 @@ BEGIN
  IF NOT FOUND OR spec.spec_set IS DISTINCT FROM v_alias.category_key
  THEN RETURN jsonb_build_object('status','REVIEW_REQUIRED','reason','SPEC_SCOPE_MISMATCH'); END IF;
  target_id:=spec.id;
+ -- Fail closed if an explicit unit in the human-facing label disagrees
+ -- with the stored canonical unit. Example: kgfm display vs Nm storage.
+ IF v_kind='numeric' AND (
+   (pg_catalog.lower(coalesce(spec.display_pt,spec.detail_pt,spec.detail,'')) ~ 'kgf[.[:space:]-]*m|kgfm'
+     AND pg_catalog.lower(coalesce(spec.unit,''))<>'kgfm') OR
+   (pg_catalog.lower(coalesce(spec.display_pt,spec.detail_pt,spec.detail,'')) ~ '(^|[^a-z])nm([^a-z]|$)'
+     AND pg_catalog.lower(coalesce(spec.unit,''))<>'nm')
+ ) THEN RETURN pg_catalog.jsonb_build_object('status','REVIEW_REQUIRED',
+    'reason','CANONICAL_DISPLAY_UNIT_CONFLICT'); END IF;
  v_unit:=nullif(pg_catalog.btrim(src->>'unit'),'');
  IF v_kind='numeric' THEN
    IF v_availability<>'STANDARD' OR
