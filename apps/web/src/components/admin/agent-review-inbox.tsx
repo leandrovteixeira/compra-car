@@ -623,13 +623,14 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
             <tr>
               {th('brand','Marca','8%')}
               {th('model','Modelo','9%')}
-              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'12.5%'}}>VERSÃO</th>
-              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'26%'}}>DESCOBERTA</th>
-              {th('agent','Agente','9%')}
-              {th('date','Data','8%')}
-              {th('confidence','Confiança','7%')}
+              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'12%'}}>VERSÃO</th>
+              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'19%'}}>DESCOBERTA</th>
+              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'9%'}}>VALOR</th>
+              {th('agent','Agente','8%')}
+              {th('date','Data','7%')}
+              {th('confidence','Confiança','6%')}
               <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'8%'}}>STATUS</th>
-              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'12.5%'}}>RECOMENDAÇÃO</th>
+              <th scope="col" className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3" style={{width:'14%'}}>RECOMENDAÇÃO</th>
             </tr>
           </thead>
           <tbody>
@@ -651,23 +652,20 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
                     <p className="truncate font-medium">{row.version||'—'}</p>
                   </td>
                   <td className="min-w-0 px-2.5 py-3" title={row.title}>
-                    <p className="truncate whitespace-nowrap font-medium" title={row.title}>{row.title}</p>
-                    {row.sourceSheetLabel?<p className="mt-1 truncate text-[10px] font-medium text-[#61747B]">{row.sourceSheetLabel}</p>:null}
-                    {row.priorRuns>1?<p className="mt-1 truncate whitespace-nowrap text-[10px] text-[#61747B]">
-                      {row.priorRuns} observações consolidadas
-                    </p>:null}
+                    <p className="break-words font-medium">{row.title}</p>
+                  </td>
+                  <td className="px-2.5 py-3 font-semibold tabular-nums" title={row.specDisplayValue??undefined}>
+                    {row.specDisplayValue??'—'}
                   </td>
                   <td className="whitespace-nowrap px-2 py-3 text-[11px]" title={row.agentLabel}><p className="truncate">{row.agentLabel}</p></td>
                   <td className="whitespace-nowrap px-2 py-3 text-[11px]" title={date(row.observedAt)}>{date(row.observedAt)?.split(',')[0]}</td>
                   <td className="whitespace-nowrap px-2 py-3 font-semibold tabular-nums">{percent(row.confidence)}</td>
                   <td className="px-2.5 py-3"><Status status={row.status}/></td>
-                  <td className="px-2.5 py-3">
-                    <p className="truncate whitespace-nowrap text-[11px] font-medium" title={row.recommendation}>{row.recommendation}</p>
-                    {row.evidencePreview?<p className="mt-1 truncate text-[10px] text-[#61747B]"
-                      title={row.evidencePreview}>{row.evidencePreview}</p>:null}
+                  <td className="min-w-0 px-2.5 py-3">
+                    <p className="whitespace-normal break-words text-[11px] leading-4 font-medium">{row.recommendation}</p>
                   </td>
                 </tr>
-                {expanded===row.caseId?<tr><td colSpan={9} className="p-0">{body(row)}</td></tr>:null}
+                {expanded===row.caseId?<tr><td colSpan={10} className="p-0">{body(row)}</td></tr>:null}
               </Fragment>
             ))}
           </tbody>
@@ -690,12 +688,12 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
                   <h3 className="text-[13px] font-semibold">{[row.brand,row.model].filter(Boolean).join(' ')}</h3>
                   {row.version?<p className="mt-1 text-xs font-medium">Versão: {row.version}</p>:null}
                   <p className="mt-1 text-xs">{row.title}</p>
-                  {row.sourceSheetLabel?<p className="mt-1 text-[11px] text-[#61747B]">{row.sourceSheetLabel}</p>:null}
+                  {row.specDisplayValue?<p className="mt-1 text-xs font-semibold">Valor: {row.specDisplayValue}</p>:null}
                   <p className="mt-1 text-[11px] text-[#526670]">{row.agentLabel} · {date(row.observedAt)} · {percent(row.confidence)}</p>
                 </div>
                 <Status status={row.status}/>
               </div>
-              <p className="mt-2 text-xs font-medium">{row.recommendation}</p>
+              <p className="mt-2 whitespace-normal break-words text-xs font-medium">{row.recommendation}</p>
               {row.evidencePreview?<p className="mt-1 line-clamp-2 text-[11px] text-[#526670]">{row.evidencePreview}</p>:null}
               {expanded===row.caseId?<div className="mt-3" onClick={e=>e.stopPropagation()}
                 onKeyDown={e=>e.stopPropagation()}>{body(row)}</div>:null}
