@@ -8,7 +8,7 @@ import type {ReviewStatus} from '@compra-car/core/agent-platform';
 type Choice={id:number;code:string;label:string;type:string;unit:string|null};
 type Evidence={scope?:string;sourceUrl?:string;evidenceExcerpt?:string;
  value?:string|null;unit?:string|null;availability?:string};
-const foldSpecSearch=(v:string)=>v.normalize('NFD').replace(/[\\u0300-\\u036f]/gu,'')
+const foldSpecSearch=(v:string)=>v.normalize('NFD').replace(/[\u0300-\u036f]/gu,'')
  .toLocaleLowerCase('pt-BR').trim();
 function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
  options:readonly Choice[];loaded:boolean;pending:boolean;suggestedCodes:readonly string[];
@@ -21,7 +21,7 @@ function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
  const [showAll,setShowAll]=useState(false);
  const [active,setActive]=useState(0);
  const selected=options.find(o=>String(o.id)===selectedId);
- const tokens=foldSpecSearch(query).split(/\\s+/u).filter(Boolean);
+ const tokens=foldSpecSearch(query).split(/\s+/u).filter(Boolean);
  const ranked=[...options].sort((a,b)=>{
   const ai=suggestedCodes.indexOf(a.code),bi=suggestedCodes.indexOf(b.code);
   if(ai!==-1&&bi===-1)return -1;
@@ -60,7 +60,7 @@ function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
     value={open?query:selected?selected.code+' · '+selected.label:query}
     placeholder={loaded?'Buscar por nome ou código (ex.: Bluetooth, CO_0007)':'Carregando catálogo...'}
     className="w-full rounded-md border border-[#BCCAD0] bg-white py-2 pl-3 pr-9 text-xs outline-none focus:border-[#EF7732] focus:ring-1 focus:ring-[#EF7732]"
-    onFocus={()=>{setQuery('');setOpen(true);setActive(0);setShowAll(false)}}
+    onFocus={()=>{setQuery('');setOpen(true);setActive(0)}}
     onChange={e=>{setQuery(e.target.value);setSelectedId('');setOpen(true);setActive(0)}}
     onKeyDown={e=>{
      if(e.key==='Escape'){setOpen(false);e.stopPropagation()}
@@ -72,7 +72,7 @@ function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
    <button type="button" aria-label={selected?'Limpar spec selecionado':'Mostrar lista de specs'}
     disabled={pending} onClick={()=>{
      if(selected){setSelectedId('');setQuery('');setOpen(true);input.current?.focus()}
-     else{setOpen(v=>!v);setShowAll(true);input.current?.focus()}
+     else{input.current?.focus();setOpen(true);setShowAll(true)}
     }} className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-[#526670]">
     {selected?'×':'⌄'}
    </button>
@@ -104,7 +104,7 @@ function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
   {selected?<p className="mt-1 text-[11px] text-[#526670]">
    Destino selecionado: <strong>{selected.code}</strong> · {selected.label}
   </p>:null}
-  <input type="hidden" name="specSelectionReady" value={selectedId?'1':'0'}/>
+  
  </div>;
 }
 export function SpecValueReviewControls({findingId,fingerprint,revision,proposal,
