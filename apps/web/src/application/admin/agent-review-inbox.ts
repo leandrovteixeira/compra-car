@@ -1,5 +1,6 @@
 import 'server-only';
 import { loadFipeReviewItems } from './fipe-review-inbox';
+import {formatReviewSpecValue} from './review-spec-value-format';
 
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
@@ -51,31 +52,6 @@ const labels:Record<string,string>={
 const cleanText=(s:string):string=>s
   .replace(/\s*#{1,6}\s*/gu,' ').replace(/[\r\n\t]+/gu,' ')
   .replace(/\s{2,}/gu,' ').trim();
-/** List-only rendering. Spec identity remains separate from each version's value. */
-export function formatReviewSpecValue(proposal:unknown):string|null{
- if(!proposal||typeof proposal!=='object'||Array.isArray(proposal))return null;
- const p=proposal as Record<string,unknown>;
- if(p.kind!=='numeric'&&p.kind!=='scale')return null;
- const raw=typeof p.rawValue==='string'?p.rawValue:
-   typeof p.observedValue==='string'?p.observedValue:null;
- if(!raw||!raw.trim()||['UNKNOWN','STANDARD','OPTIONAL','NOT_AVAILABLE'].includes(raw.trim().toUpperCase()))return null;
- const unit=typeof p.inputUnit==='string'?p.inputUnit:
-   typeof p.observedUnit==='string'?p.observedUnit:
-   typeof p.unit==='string'?p.unit:null;
- const n=Number(raw.trim().replace(',','.'));
- const display=Number.isFinite(n)&&/^-?\\d+(?:[.,]\\d+)?$/u.test(raw.trim())?
-   n.toLocaleString('pt-BR',{maximumFractionDigits:4}):raw.trim();
- const normalized=unit?.trim().toLowerCase();
- const labels:Record<string,string>={
-  inch:Number.isFinite(n)&&n===1?'polegada':'polegadas',
-  in:Number.isFinite(n)&&n===1?'polegada':'polegadas',
-  mm:'mm',cm:'cm',km:'km',kg:'kg',l:'litros',
-  cv:'cv',nm:'Nm',unit:'unidades'
- };
- return display+(normalized?' '+(labels[normalized]??unit!.trim()):'');
-}
-
-
 async function readAllFindings(client:ReturnType<typeof createPrivilegedAdminClient>):
 Promise<LegacyDiscovery[]> {
   const result:LegacyDiscovery[]=[];
