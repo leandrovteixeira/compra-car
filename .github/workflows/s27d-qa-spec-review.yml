@@ -20,4 +20,4 @@ jobs:
       - name: Typecheck QA Web
         run: pnpm --filter @compra-car/web typecheck
       - name: Review projection regression
-        run: pnpm --filter @compra-car/web exec vitest run src/application/admin/agent-review-projection.test.ts
+        run: pnpm --filter @compra-car/web exec vitest run src/application/admin/agent-review-projection.test.ts src/application/admin/review-spec-value-format.test.ts
