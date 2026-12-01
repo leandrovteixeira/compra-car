@@ -20,7 +20,7 @@ export type ApprovedScopedSpecAlias27=Readonly<{
 }>;
 export type ReusableCanonicalSpec27=Readonly<{
  id:number;kind:'binary'|'numeric'|'scale';unit:string|null;active:boolean;
- categoryKey:string;
+ categoryKey:string;label:string;
 }>;
 export type ReuseResult27=Readonly<{
  productId:number;modelYear:number;sourceOrdinal:number;rawLabel:string;
@@ -72,6 +72,16 @@ export function planApprovedSpecAliasReuse27(input:{
     aliases.some(a=>a.categoryKey!==spec.categoryKey))
    return result('REVIEW_REQUIRED','CANONICAL_SCOPE_OR_TYPE_MISMATCH');
   if(spec.kind==='scale')return result('REVIEW_REQUIRED','SCALE_OPTION_NOT_RESOLVED');
+  // A displayed physical unit must agree with the canonical storage unit.
+  // "Torque máximo (kgfm)" with unit Nm is not safe for unattended apply.
+  const label=spec.label.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+  const canonUnit=normalizedUnit(spec.unit);
+  if(spec.kind==='numeric'&&(
+    (/(?:kgf[.\s-]*m|kgfm)/u.test(label)&&canonUnit!=='kgfm')||
+    (/\bnm\b/u.test(label)&&canonUnit!=='nm')||
+    (/\b(?:polegadas?|inches)\b/u.test(label)&&!['inch','in'].includes(canonUnit))||
+    (/\bmm\b/u.test(label)&&canonUnit!=='mm')
+  ))return result('REVIEW_REQUIRED','CANONICAL_DISPLAY_UNIT_CONFLICT');
   let value:number|null=null,isPresent:boolean|null=null;
   if(spec.kind==='numeric'){
    if(o.availability!=='STANDARD'||o.rawValue===null||
