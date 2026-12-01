@@ -213,7 +213,14 @@ async function execute(job: JobRow) {
           operatorApprovedAliasRequired:true,sourceQualityRequired:'CORROBORATED'},
         config_snapshot:{qaOnly:true,verifiedSourceOnly:true}
       });
-      if(runError)throw new Error('S27E_ALIAS_AUTO_RUN_PERSIST_FAILED');
+      if(runError){
+        // The DB transaction already committed or intentionally abstained.
+        // Never mislabel a committed value as a failed job or retry payment.
+        console.error('[s27e] journal run unavailable; atomic receipt is authoritative',job.id);
+        await completeWithoutRun(job.id);
+        await journal('SUCCESS',job.id);
+        return;
+      }
       await complete(job.id,job.id);
       await journal('SUCCESS',job.id);
       log('S27E approved alias auto-apply: '+JSON.stringify({status,runId:job.id}));
