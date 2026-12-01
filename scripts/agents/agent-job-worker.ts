@@ -249,9 +249,18 @@ async function execute(job: JobRow) {
         db:client,jobId:job.id,createdAt:job.created_at,
         productId:1236,fusionRunId:job.input.xlsReviewFusionRunId
       });
+      // Automatic safe dispatch: previously approved aliases take the worker
+      // path, while unknown/ambiguous mappings enter the human review queue.
+      // The DB staging function rechecks source identity and deduplicates by
+      // fusion-run + row; its trigger only enqueues, never applies a value.
+      const {data:staging,error:stagingError}=await client.rpc(
+        's27e_stage_spec_alias_or_review',{p_preview_run:result.runId}
+      );
+      if(stagingError)
+        throw new Error('S27E_ALIAS_REUSE_STAGE_FAILED');
       await complete(job.id,result.runId);
       await journal('SUCCESS',result.runId);
-      log('Ford XLS source quality canonical review preview: '+JSON.stringify(result));
+      log('Ford XLS canonical reuse / review stage: '+JSON.stringify({result,staging}));
       return;
     }
     if(job.input.xlsFusionOnly===true){
@@ -664,10 +673,13 @@ for (;;) {
       const aliasReuseCode=job.input.xlsAliasReusePreviewOnly===true &&
         error instanceof Error && /^S27E_ALIAS_REUSE_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
+      const aliasStageCode=job.input.xlsReviewPreviewOnly===true &&
+        error instanceof Error && error.message==='S27E_ALIAS_REUSE_STAGE_FAILED'?
+          error.message:null;
       const aliasAutoCode=job.input.specApprovedAliasFindingId &&
         error instanceof Error && /^S27E_ALIAS_AUTO_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasAutoCode??'AGENT_JOB_EXECUTION_FAILED';
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
