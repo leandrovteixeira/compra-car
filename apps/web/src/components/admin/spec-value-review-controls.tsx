@@ -1,6 +1,6 @@
 'use client';
 
-import {useActionState,useEffect,useState} from 'react';
+import {useActionState,useEffect,useRef,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {reviewSpecValueAction} from '@/app/admin/agents/spec-value-decisions';
 import type {ReviewStatus} from '@compra-car/core/agent-platform';
@@ -8,6 +8,105 @@ import type {ReviewStatus} from '@compra-car/core/agent-platform';
 type Choice={id:number;code:string;label:string;type:string;unit:string|null};
 type Evidence={scope?:string;sourceUrl?:string;evidenceExcerpt?:string;
  value?:string|null;unit?:string|null;availability?:string};
+const foldSpecSearch=(v:string)=>v.normalize('NFD').replace(/[\\u0300-\\u036f]/gu,'')
+ .toLocaleLowerCase('pt-BR').trim();
+function CanonicalSpecSearch({options,loaded,pending,suggestedCodes}:{
+ options:readonly Choice[];loaded:boolean;pending:boolean;suggestedCodes:readonly string[];
+}){
+ const root=useRef<HTMLDivElement>(null);
+ const input=useRef<HTMLInputElement>(null);
+ const [selectedId,setSelectedId]=useState('');
+ const [query,setQuery]=useState('');
+ const [open,setOpen]=useState(false);
+ const [showAll,setShowAll]=useState(false);
+ const [active,setActive]=useState(0);
+ const selected=options.find(o=>String(o.id)===selectedId);
+ const tokens=foldSpecSearch(query).split(/\\s+/u).filter(Boolean);
+ const ranked=[...options].sort((a,b)=>{
+  const ai=suggestedCodes.indexOf(a.code),bi=suggestedCodes.indexOf(b.code);
+  if(ai!==-1&&bi===-1)return -1;
+  if(ai===-1&&bi!==-1)return 1;
+  if(ai!==-1&&bi!==-1)return ai-bi;
+  return a.code.localeCompare(b.code);
+ });
+ const available=tokens.length?ranked.filter(o=>{
+  const haystack=foldSpecSearch([o.code,o.label,o.unit??''].join(' '));
+  return tokens.every(token=>haystack.includes(token));
+ }):showAll?ranked:ranked.filter(o=>suggestedCodes.includes(o.code));
+ const matches=available.slice(0,40);
+ useEffect(()=>{
+  const close=(event:PointerEvent)=>{
+   if(root.current&&!root.current.contains(event.target as Node))setOpen(false);
+  };
+  document.addEventListener('pointerdown',close);
+  return ()=>document.removeEventListener('pointerdown',close);
+ },[]);
+ const choose=(option:Choice)=>{
+  setSelectedId(String(option.id));
+  setQuery('');
+  setOpen(false);
+  setShowAll(false);
+  setActive(0);
+ };
+ const menuId='s27d-spec-options';
+ return <div ref={root} className="relative">
+  <input type="hidden" name="targetSpecId" value={selectedId}/>
+  <div className="relative">
+   <input ref={input} type="search" role="combobox"
+    aria-label="Pesquisar spec canônico por código ou descrição"
+    aria-autocomplete="list" aria-expanded={open} aria-controls={menuId}
+    aria-activedescendant={open&&matches.length?menuId+'-'+active:undefined}
+    autoComplete="off" disabled={pending}
+    value={open?query:selected?selected.code+' · '+selected.label:query}
+    placeholder={loaded?'Buscar por nome ou código (ex.: Bluetooth, CO_0007)':'Carregando catálogo...'}
+    className="w-full rounded-md border border-[#BCCAD0] bg-white py-2 pl-3 pr-9 text-xs outline-none focus:border-[#EF7732] focus:ring-1 focus:ring-[#EF7732]"
+    onFocus={()=>{setQuery('');setOpen(true);setActive(0);setShowAll(false)}}
+    onChange={e=>{setQuery(e.target.value);setSelectedId('');setOpen(true);setActive(0)}}
+    onKeyDown={e=>{
+     if(e.key==='Escape'){setOpen(false);e.stopPropagation()}
+     if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);setActive(i=>Math.min(matches.length-1,Math.max(0,i+1)))}
+     if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}
+     if(e.key==='Enter'&&open){e.preventDefault();if(matches[active])choose(matches[active])}
+    }}
+   />
+   <button type="button" aria-label={selected?'Limpar spec selecionado':'Mostrar lista de specs'}
+    disabled={pending} onClick={()=>{
+     if(selected){setSelectedId('');setQuery('');setOpen(true);input.current?.focus()}
+     else{setOpen(v=>!v);setShowAll(true);input.current?.focus()}
+    }} className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-[#526670]">
+    {selected?'×':'⌄'}
+   </button>
+  </div>
+  {open&&!pending?<div id={menuId} role="listbox"
+   aria-label="Resultados de specs canônicos"
+   className="absolute inset-x-0 z-40 mt-1 max-h-60 overflow-y-auto rounded-md border border-[#BCCAD0] bg-white p-1 shadow-lg">
+   {matches.length?matches.map((option,i)=><button type="button" role="option"
+    id={menuId+'-'+i} key={option.id} aria-selected={String(option.id)===selectedId}
+    onMouseDown={e=>e.preventDefault()} onMouseEnter={()=>setActive(i)}
+    onClick={()=>choose(option)}
+    className={'block w-full rounded px-3 py-2 text-left text-xs '+
+     (i===active?'bg-[#EDF4F6] text-[#293D47]':'hover:bg-[#EDF4F6]')}>
+    <strong>{option.code}</strong> · {option.label}
+    {option.unit?<span className="ml-1 text-[#526670]">({option.unit})</span>:null}
+    {suggestedCodes.includes(option.code)?<span className="ml-1 text-[#A9541B]">· Sugestão</span>:null}
+   </button>):<p className="px-3 py-2 text-xs text-[#526670]">
+    {tokens.length?'Nenhum spec encontrado.':'Digite para buscar ou abra o catálogo completo.'}
+   </p>}
+   {!tokens.length&&!showAll?<button type="button" onMouseDown={e=>e.preventDefault()}
+    onClick={()=>{setShowAll(true);setActive(0)}}
+    className="w-full border-t border-[#EAF1F4] px-3 py-2 text-left text-xs font-medium text-[#A9541B]">
+    Pesquisar também nos demais specs
+   </button>:null}
+   {available.length>matches.length?<p className="px-3 py-2 text-[11px] text-[#526670]">
+    Refine a busca para ver os outros resultados.
+   </p>:null}
+  </div>:null}
+  {selected?<p className="mt-1 text-[11px] text-[#526670]">
+   Destino selecionado: <strong>{selected.code}</strong> · {selected.label}
+  </p>:null}
+  <input type="hidden" name="specSelectionReady" value={selectedId?'1':'0'}/>
+ </div>;
+}
 export function SpecValueReviewControls({findingId,fingerprint,revision,proposal,
  payload,status}:{
  findingId:string;fingerprint:string;revision:number;
@@ -21,6 +120,7 @@ export function SpecValueReviewControls({findingId,fingerprint,revision,proposal
  const [mode,setMode]=useState<'MERGE'|'CREATE'>('MERGE');
  const [choices,setChoices]=useState<Choice[]>([]);
  const [loaded,setLoaded]=useState(false);
+ const suggestions=Array.isArray(proposal?.candidateCodes)?proposal.candidateCodes.filter((x):x is string=>typeof x==='string'):[];
  const kind=typeof proposal?.kind==='string'?proposal.kind:'';
  const available=typeof proposal?.availability==='string'?proposal.availability:'';
  const inputUnit=typeof proposal?.inputUnit==='string'?proposal.inputUnit:null;
@@ -68,15 +168,10 @@ export function SpecValueReviewControls({findingId,fingerprint,revision,proposal
     <button type="button" onClick={()=>setMode('CREATE')} aria-pressed={mode==='CREATE'}
      className="ui-button ui-button--secondary ui-button--action">CREATE novo spec</button>
    </div>
-   {mode==='MERGE'?<label className="block text-xs font-semibold">
-    Spec canônico de destino
-    <select name="targetSpecId" required defaultValue="" className="mt-1 w-full rounded border border-[#CDD9DF] bg-white p-2">
-     <option value="" disabled>{loaded?'Selecione um spec compatível':'Carregando catálogo...'}</option>
-     {options.map(o=><option key={o.id} value={o.id}>
-      {o.label} · {o.code}{o.unit?' ('+o.unit+')':''}
-     </option>)}
-    </select>
-   </label>:<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+   {mode==='MERGE'?<div className="space-y-1">
+    <label className="block text-xs font-semibold">Spec canônico de destino</label>
+    <CanonicalSpecSearch options={options} loaded={loaded} pending={pending} suggestedCodes={suggestions}/>
+   </div>:<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
     {[
      ['code','Código único'],['detail','Nome técnico'],['display_pt','Nome PT'],
      ['detail_pt','Detalhe PT'],['group_name','Grupo'],['equipment_group','Subgrupo'],
