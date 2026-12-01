@@ -114,3 +114,5 @@ export * from './ford-xls-source-quality-gate';
 export * from './spec-review-value-commit';
 
 export * from './s27-orchestration-preflight';
+
+export * from './spec-approved-alias-reuse';
