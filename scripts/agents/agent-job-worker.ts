@@ -18,6 +18,7 @@ import {stageFordRangerXlsMatrix27} from './ford-xls-matrix-staging-job';
 import {runFordXlsCoordinateProbe27} from './ford-xls-coordinate-probe';
 import {reconcileFordXls2027Qa27} from './ford-xls-source-fusion-job';
 import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview';
+import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -57,6 +58,8 @@ type JobRow = {
     vocabularyPdfUrl?: string;
     sourceAuditOnly?: boolean;
     sourceAuditProductId?: number;
+    xlsAliasReusePreviewOnly?: boolean;
+    xlsAliasReuseFusionRunId?: string;
     xlsReviewPreviewOnly?: boolean;
     xlsReviewFusionRunId?: string;
     xlsFusionOnly?: boolean;
@@ -183,6 +186,20 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.xlsAliasReusePreviewOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Ford'||job.input.xlsMatrixProductId!==1236||
+         !job.input.xlsAliasReuseFusionRunId)
+        throw new Error('S27E_ALIAS_REUSE_QA_SCOPE_INVALID');
+      const result=await runFordXlsAliasReusePreview27({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:1236,fusionRunId:job.input.xlsAliasReuseFusionRunId
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('S27E approved-alias QA dry run: '+JSON.stringify(result));
+      return;
+    }
     if(job.input.xlsReviewPreviewOnly===true){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
         job.brand!=='Ford'||job.input.xlsMatrixProductId!==1236||
@@ -604,7 +621,10 @@ for (;;) {
         error instanceof Error &&
         /^FORD_S27D_REVIEW_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??'AGENT_JOB_EXECUTION_FAILED';
+      const aliasReuseCode=job.input.xlsAliasReusePreviewOnly===true &&
+        error instanceof Error && /^S27E_ALIAS_REUSE_[A-Z0-9_]{3,70}$/u.test(error.message)
+          ?error.message:null;
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
