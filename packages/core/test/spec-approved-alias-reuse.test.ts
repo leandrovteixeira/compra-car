@@ -16,8 +16,8 @@ const aliases:ApprovedScopedSpecAlias27[]=[
   kind:'binary',status:'CONFIRMED',targetSpecId:193,decisionId:'approved-2'}
 ];
 const catalog=[
- {id:208,kind:'numeric' as const,unit:'inch',active:true,categoryKey:'Display Screen size'},
- {id:193,kind:'binary' as const,unit:null,active:true,categoryKey:'Bluetooth'}
+ {id:208,kind:'numeric' as const,unit:'inch',active:true,categoryKey:'Display Screen size',label:'Central multimídia com tela de 10 polegadas'},
+ {id:193,kind:'binary' as const,unit:null,active:true,categoryKey:'Bluetooth',label:'Bluetooth para dispositivos'}
 ];
 const run=(observations:ReusableSpecValue27[],override:Partial<Parameters<typeof planApprovedSpecAliasReuse27>[0]>={})=>
  planApprovedSpecAliasReuse27({observations,aliases,canonicalSpecs:catalog,
@@ -63,6 +63,15 @@ describe('S27E approved alias reuse across vehicles',()=>{
   expect(run([pdf(1237,'12')],{canonicalSpecs:[{
    ...catalog[0]!,kind:'scale'
   },catalog[1]!]} )[0].decision).toBe('REVIEW_REQUIRED');
+ });
+ it('blocks contradictory canonical labels even when the stored unit matches',()=>{
+  const torqueAlias={...aliases[0]!,id:'t',label:'Torque',categoryKey:'Max torque',
+   targetSpecId:25};
+  const torqueSpec={id:25,kind:'numeric' as const,unit:'Nm',
+   active:true,categoryKey:'Max torque',label:'Torque máximo (kgfm)'};
+  const observed={...pdf(1237,'600'),rawLabel:'Torque',unit:'Nm'};
+  expect(run([observed],{aliases:[torqueAlias],canonicalSpecs:[torqueSpec]})[0].reason)
+   .toBe('CANONICAL_DISPLAY_UNIT_CONFLICT');
  });
  it('rejects unapproved or cross-category aliases',()=>{
   expect(run([pdf(1237,'12')],{aliases:[{...aliases[0]!,status:'REVOKED'}]})[0].reason)
