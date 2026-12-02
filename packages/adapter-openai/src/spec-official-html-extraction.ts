@@ -5,6 +5,7 @@ import OpenAI from 'openai';
 export interface OfficialHtmlSpecClaim {
  ordinal:number;label:string;kind:'binary'|'numeric'|'scale';
  rawValue:string;unit:string|null;sourceExcerpt:string;
+ evidenceRecovery?:'VALUE_ANCHORED_REVIEW_ONLY';
 }
 /** Deterministic metadata gate; never manufacture spec-catalog entries for MMV attributes. */
 /** Keeps evidence literal while tolerating HTML whitespace and Unicode forms. */
@@ -29,6 +30,25 @@ export type OfficialHtmlSpecRejectionReason =
  | 'IDENTITY_METADATA' | 'INVALID_SHAPE' | 'DUPLICATE_ORDINAL' | 'UNVERIFIED_EXCERPT';
 export interface OfficialHtmlSpecRejection {
  ordinal:number|null;reason:OfficialHtmlSpecRejectionReason;
+}
+
+/** Source-derived numeric evidence for human REVIEW ONLY, never canonical writes. */
+export function recoverOfficialHtmlNumericExcerpt(
+ source:string,claim:OfficialHtmlSpecClaim
+):string|null{
+ if(claim?.kind!=='numeric')return null;
+ const number=claim.rawValue?.trim();
+ const unit=claim.unit?.trim();
+ if(!number||!/^[0-9]{1,8}(?:[,.][0-9]{1,5})?$/u.test(number)||
+    !unit||unit.length>16||!/^[a-zA-Z°%/²³]+$/u.test(unit))return null;
+ const escape=(v:string)=>v.split('').map(ch=>
+  '\\^$.*+?()[]{}|'.includes(ch)?'\\'+ch:ch).join('');
+ const regex=new RegExp('(?<![0-9])'+escape(number)+'\\s*'+escape(unit)+'(?![a-zA-Z0-9])','giu');
+ const matches=[...source.matchAll(regex)];
+ if(matches.length!==1||matches[0]?.index===undefined)return null;
+ const m=matches[0];
+ return source.slice(Math.max(0,m.index-80),
+  Math.min(source.length,m.index+m[0].length+80)).trim();
 }
 /** Pure evidence validation: never invent a value or retry a billable call. */
 export function validateOfficialHtmlSpecClaims(
@@ -56,7 +76,11 @@ export function validateOfficialHtmlSpecClaims(
    reject('IDENTITY_METADATA');continue;
   }
   if(!isOfficialHtmlLiteralExcerpt(sourceText,item.sourceExcerpt)){
-   reject('UNVERIFIED_EXCERPT');continue;
+   const excerpt=recoverOfficialHtmlNumericExcerpt(sourceText,item);
+   if(!excerpt){reject('UNVERIFIED_EXCERPT');continue;}
+   accepted.push({...item,sourceExcerpt:excerpt,
+    evidenceRecovery:'VALUE_ANCHORED_REVIEW_ONLY'});
+   continue;
   }
   accepted.push(item);
  }
