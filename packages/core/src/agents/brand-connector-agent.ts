@@ -13,6 +13,7 @@ import {
   safeConnectorUrl,
   validateConnectorDefinition,
 } from './brand-connector-validation';
+import {evaluateBrandSourceCoverage} from './brand-source-coverage';
 import {
   BRAND_ALIAS_TYPES,
   type BrandAliasResearch,
@@ -195,6 +196,10 @@ export function mapBrandConnectorRun(
     ).length,
   };
   const sourceCrawlTelemetry = result.sourceCrawlTelemetry ?? null;
+  const sourceCoverage=evaluateBrandSourceCoverage({
+    sourceEntries:proposal.sourceEntries,
+    ...(sourceCrawlTelemetry?{sourceCrawlTelemetry}:{}),
+  });
   const fingerprint = connectorFingerprint(proposal);
   const proposedAliasKeys = [...new Set(aliases.map((alias) => brandKey(alias.alias)))].sort();
   const activeAliasKeys = [...new Set((input.activeIdentity?.aliases ?? []).map(brandKey))].sort();
@@ -233,6 +238,7 @@ export function mapBrandConnectorRun(
     sourceEntries: proposal.sourceEntries as unknown as AgentObject[],
     sourceCoverage: [...new Set(proposal.sourceEntries.map((e) => e.type))],
     sourceInventory,
+    sourceCapabilityCoverage:sourceCoverage as unknown as AgentObject,
     ...(sourceCrawlTelemetry ? { sourceCrawlTelemetry: { ...sourceCrawlTelemetry } } : {}),
     checksPerformed,
     connectorFingerprint: fingerprint,
@@ -257,6 +263,12 @@ export function mapBrandConnectorRun(
         findingType, confidence: result.confidence, canonicalBrand,
         aliasCount: aliases.length,
         sourceUrls: sourceInventory.total,
+        sourceCoverageStatus:sourceCoverage.completeness,
+        sourceCapabilitiesDiscovered:sourceCoverage.discoveredCapabilities,
+        sourceCapabilitiesVerified:sourceCoverage.verifiedCapabilities,
+        sourceCapabilitiesVariantVerified:sourceCoverage.variantVerifiedCapabilities,
+        sourceCapabilitiesMissing:sourceCoverage.missingCapabilities,
+        sourceCapabilitiesUnresolved:sourceCoverage.unresolvedCapabilities,
         modelPages: sourceInventory.productPages,
         modelPagesVerifiedFromIndex: sourceInventory.productPagesVerifiedFromIndex,
         modelPagesWithPriceSignals: sourceInventory.productPagesWithPriceSignals,
