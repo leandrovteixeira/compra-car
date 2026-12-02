@@ -62,6 +62,9 @@ export async function extractOfficialHtmlSpecClaims(input:{
    throw new Error('SPEC_HTML_MY_VERSION_NOT_VERIFIED');
  const seen=new Set<number>();
  const claims=parsed.claims.filter(x=>{
+  // Vehicle identity and commercial pricing are not equipment specs.
+  if(/^(?:model year|model-year|ano.modelo|brand|marca|preco|price)$/iu.test(
+    x.label.trim().normalize('NFD').replace(/[\u0300-\u036f]/gu,'')))return false;
   if(!Number.isSafeInteger(x.ordinal)||x.ordinal<=0||seen.has(x.ordinal)||
      typeof x.label!=='string'||!x.label.trim()||x.label.length>240||
      !['binary','numeric','scale'].includes(x.kind)||
