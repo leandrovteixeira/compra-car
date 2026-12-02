@@ -102,9 +102,8 @@ export async function runInboxSemanticReplay27(input:{
   };
   // Append only: the canonical finding and the user's reviews are immutable.
   // A repeated attempt cannot duplicate the same algorithm version.
-  const {error}=await db.from('agent_finding_semantic_hints').upsert(
-    hint,{onConflict:'finding_id,algorithm_version',ignoreDuplicates:true});
-  if(error)throw Error('SPEC_REPLAY_HINT_INSERT_FAILED');
+  const {error}=await db.from('agent_finding_semantic_hints').insert(hint);
+  if(error&&error.code!=='23505')throw Error('SPEC_REPLAY_HINT_INSERT_FAILED');
   updated++;
  }
  const stamp=input.now??new Date().toISOString();
