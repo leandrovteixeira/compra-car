@@ -34,7 +34,7 @@ export function resolveSpecValidity27F(input:{
  sourceClaimVerified:boolean;
  sourceKind:'PDF_MATRIX'|'HTML_MY'|'OEM_BULLETIN';
 }):SpecValidityDecision27F{
- const result=(status:SpecValidityStatus27F,reason=status):SpecValidityDecision27F=>({
+ const result=(status:SpecValidityStatus27F,reason:string=status):SpecValidityDecision27F=>({
   status,inheritedFromMy:status==='CARRYOVER_ELIGIBLE'?input.scope!.effectiveFromMy:null,
   effectiveUntilMy:input.scope?.effectiveUntilMy??null,
   mayReuseCanonicalAlias:status==='CARRYOVER_ELIGIBLE'||status==='DIRECT_SOURCE_VALID',
