@@ -262,6 +262,16 @@ export class ProductCandidateMatcher {
         return 'UNKNOWN';
       return 'CONFLICT';
     });
+    // REEV has a combustion range extender and is NOT BEV. The public
+    // propulsion enum has no REEV value yet, so retain the manufacturer's
+    // explicit REEV drivetrain discriminator rather than treating it as
+    // an unknown field compatible with a battery-only electric variant.
+    // Never classify a generic "hybrid" marketing claim as REEV.
+    const explicitReev = /\\breev\\b/iu.test(candidate.powertrainLabel ?? '');
+    if(explicitReev){
+      constrain('rangeExtenderVsBev',true,(legacy)=>
+        legacy.propulsion==='BEV' ? 'CONFLICT' : 'COMPATIBLE');
+    }
     constrain('propulsion', propulsion !== null, (legacy) =>
       knownValues(propulsion, legacy.propulsion),
     );
