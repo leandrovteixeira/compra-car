@@ -47,6 +47,15 @@ describe('Unified research batch — deterministic QA gate',()=>{
   expect(findings[0]?.fingerprint).toBe(
    (two.findings as {fingerprint:string}[])[0]?.fingerprint);
  });
+ it('keeps identity stable when the LLM rewords notes or quotations',()=>{
+  const first=makeResearchBatch(draft,snapshot,meta);
+  const changed=makeResearchBatch({...draft,findings:[{
+   ...claim,notes:'different summary from next scan',
+   source_excerpt:'Bateria declarada como 18,8 kWh',
+  }]},snapshot,{...meta,batchId:'batch-3'});
+  expect((first.findings as {fingerprint:string}[])[0]?.fingerprint)
+   .toBe((changed.findings as {fingerprint:string}[])[0]?.fingerprint);
+ });
  it('blocks hallucinated evidence references',()=>{
   expect(()=>makeResearchBatch({...draft,findings:[{...claim,
     source_url:'https://unverified.example/spec'}]},snapshot,meta))
