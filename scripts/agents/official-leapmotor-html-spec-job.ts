@@ -34,9 +34,9 @@ export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:stri
  const html=await source.text();
  if(html.length<2000||html.length>2_000_000)
   throw new Error('SPEC_HTML_SIZE_INVALID');
- const headings=[...html.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/giu)]
+ const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/giu)]
   .map(m=>flatten(m[1]??'').normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/gu,'').toLowerCase());
+    .replace(/[\u0300-\u036f]/gu,'').toLowerCase());
  const heading=headings.find(h=>h.includes('b10')&&h.includes('ultra-hibrido'))??'';
  if(!heading.includes('b10')||!heading.includes('ultra-hibrido')||
     !heading.includes('2027')||!heading.includes('reev'))
