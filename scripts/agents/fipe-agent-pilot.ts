@@ -16,7 +16,7 @@ function matchingModel(mmv:Pick<Mmv,'model'>,label:string):boolean {
  * Prefer exact commercial version evidence before scanning historical FIPE rows.
  */
 export function fipeModelPriority(input:{model:string;version:string|null},label:string):number{
- if(!matchingModel({id:'',brand:'',model:input.model,official_version_label:input.version},label))return -1;
+ if(!matchingModel({model:input.model},label))return -1;
  const source=modelTokens(label);
  const version=modelTokens(input.version??'');
  const overlap=version.filter(token=>source.includes(token)).length;
