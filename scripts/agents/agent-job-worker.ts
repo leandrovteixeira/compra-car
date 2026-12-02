@@ -19,7 +19,7 @@ import {runFordXlsCoordinateProbe27} from './ford-xls-coordinate-probe';
 import {reconcileFordXls2027Qa27} from './ford-xls-source-fusion-job';
 import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview';
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
-import {runOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
+import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -196,12 +196,16 @@ async function execute(job: JobRow) {
          job.brand!=='Leapmotor'||job.input.officialLeapmotorHtmlSpecProductId!==1237||
          !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
         throw new Error('SPEC_HTML_QA_SCOPE_DENIED');
+      // Network/version validation is free. Reserve USD only after an
+      // official, MY-specific source has passed all preflight checks.
+      const preflight=await preflightOfficialLeapmotorHtmlSpecQa();
       const reservation=await reserveAgentPilotBudget(
         client as unknown as AgentBudgetClient,job);
       try{
         const result=await runOfficialLeapmotorHtmlSpecQa({
           db:client,jobId:job.id,createdAt:job.created_at,
-          productId:1237,apiKey:env.OPENAI_SPEC_AGENT_API_KEY
+          productId:1237,apiKey:env.OPENAI_SPEC_AGENT_API_KEY,
+          preflight
         });
         await complete(job.id,result.runId);
         await journal('SUCCESS',result.runId);
@@ -757,7 +761,10 @@ for (;;) {
       const aliasAutoCode=job.input.specApprovedAliasFindingId &&
         error instanceof Error && /^S27E_ALIAS_AUTO_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??'AGENT_JOB_EXECUTION_FAILED';
+      const htmlSpecCode=job.input.officialLeapmotorHtmlSpecProductId===1237 &&
+        error instanceof Error && /^SPEC_HTML_[A-Z0-9_]{3,85}$/u.test(error.message)
+          ?error.message:null;
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
