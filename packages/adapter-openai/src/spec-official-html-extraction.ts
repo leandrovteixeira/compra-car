@@ -7,6 +7,13 @@ export interface OfficialHtmlSpecClaim {
  rawValue:string;unit:string|null;sourceExcerpt:string;
 }
 /** Deterministic metadata gate; never manufacture spec-catalog entries for MMV attributes. */
+/** Keeps evidence literal while tolerating HTML whitespace and Unicode forms. */
+export function isOfficialHtmlLiteralExcerpt(source:string,excerpt:string):boolean {
+ if(typeof source!=='string'||typeof excerpt!=='string'||excerpt.trim().length<8)return false;
+ const canonical=(value:string)=>value.normalize('NFKC')
+  .replace(/[\u00a0\u202f]/gu,' ').replace(/\s+/gu,' ').trim();
+ return canonical(source).includes(canonical(excerpt));
+}
 export function normalizeOfficialHtmlIdentity(value:string):string {
  return value.normalize('NFD').replace(/[\u0300-\u036f]/gu,'')
   .toLowerCase().replace(/[^a-z0-9]+/gu,' ').trim().replace(/\s+/gu,' ');
@@ -87,7 +94,7 @@ export async function extractOfficialHtmlSpecClaims(input:{
      !['binary','numeric','scale'].includes(x.kind)||
      typeof x.rawValue!=='string'||x.rawValue.length>120||
      typeof x.sourceExcerpt!=='string'||x.sourceExcerpt.length<8||
-     !input.sourceText.includes(x.sourceExcerpt.trim()))return false;
+     !isOfficialHtmlLiteralExcerpt(input.sourceText,x.sourceExcerpt))return false;
   seen.add(x.ordinal);return true;
  });
  if(!claims.length)throw new Error('SPEC_HTML_NO_LITERAL_EVIDENCE');
