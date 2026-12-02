@@ -37,6 +37,7 @@ describe('Ford XLS manufacturer-source fusion',()=>{
    .replace('DIMENSÕES E CAPACIDADE','Motor 3.0 V6 Diesel DIMENSÕES E CAPACIDADE')
    +' CONECTIVIDADE VIA APP FORD Alerta de acionamento do alarme no celular '
    +'Monitoramento da vida útil do óleo Travamento e destravamento remoto do veículo '
+   +'Status remoto do veículo (nível do combustível, odômetro) '
    +'A Revolução do Segmento';
   const pdf=[
    base('Faróis Full Led',null),
@@ -45,6 +46,7 @@ describe('Ford XLS manufacturer-source fusion',()=>{
    base('AppLink',null),
    base('Alerta de acionamento do alarme no celular',null),
    base('Monitoramento da vida útil do óleo',null),
+   base('Status remoto do veículo (nível do combustível, hodômetro)',null),
    base('Motor 3.0 V6 turbo Diesel',null),
    base('Alto-falantes','6')
   ];
@@ -55,7 +57,7 @@ describe('Ford XLS manufacturer-source fusion',()=>{
   const fused=reconcileFordXls2027Sources({
    htmlAssessment:verified,pdfClaims:pdf,htmlClaims
   });
-  expect(fused.filter(p=>p.reason==='BOTH_OFFICIAL_SOURCES_CORROBORATE')).toHaveLength(7);
+  expect(fused.filter(p=>p.reason==='BOTH_OFFICIAL_SOURCES_CORROBORATE')).toHaveLength(8);
   expect(fused.find(p=>p.concept==='Alto-falantes')).toMatchObject({
    decision:'REVIEW_REQUIRED',
    reason:'HTML_MY2027_PRESENCE_ONLY_PDF_VALUE_UNVERIFIED',
