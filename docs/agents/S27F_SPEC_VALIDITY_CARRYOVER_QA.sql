@@ -131,39 +131,21 @@ BEGIN
      AND (e.change_kind<>'SPEC_OVERRIDE' OR e.spec_id=p_spec_id))
  THEN RETURN pg_catalog.jsonb_build_object(
    'status','UNVERIFIED_CHANGE_EVENT','mayApplyProductValue',false); END IF;
- -- A new real generation/facelift/reconfiguration finding is a change
- -- signal even before an operator completes the classification review.
- -- Rejected findings do not block. QA fixtures are never evidence.
+ -- A real Generation Agent finding blocks carryover while a meaningful
+ -- generation/facelift classification is pending or confirmed.
+ -- Simulated QA findings never count as manufacturer evidence.
  IF EXISTS (
   SELECT 1 FROM public.agent_findings gf
   JOIN public.agent_runs gr ON gr.id=gf.run_id
   LEFT JOIN LATERAL (
-   SELECT r.decision FROM public.agent_reviews r
-   WHERE r.finding_id=gf.id ORDER BY r.created_at DESC,r.id DESC LIMIT 1
+   SELECT ar.decision FROM public.agent_reviews ar
+   WHERE ar.finding_id=gf.id ORDER BY ar.created_at DESC,ar.id DESC LIMIT 1
   ) grv ON true
   WHERE gf.finding_type='AMBIGUOUS_MMV'
     AND gf.payload->>'reasonCode'='GENERATION_CHANGE_REVIEW'
     AND gf.payload->>'qaFixture' IS DISTINCT FROM 'true'
     AND gf.subject->>'currentMmvId'=v_product.mmv_id::text
-    AND (gf.subject->>'currentModelYear') ~ '^[0-9]{4}
-  THEN 'DIRECT_SOURCE_VALID' ELSE 'CARRYOVER_ELIGIBLE' END;
- RETURN pg_catalog.jsonb_build_object(
-   'status',v_status,'sourceValidityId',v_policy.id,
-   'generationKey',v_policy.generation_key,
-   'inheritedFromMy',CASE WHEN v_status='CARRYOVER_ELIGIBLE'
-     THEN v_policy.valid_from_my ELSE null END,
-   'modelYear',v_product.model_year,
-   'sectionScope',v_policy.section_scope,
-   'mayReuseCanonicalAlias',true,'mayApplyProductValue',false,
-   'sourceDocumentId',v_source.id
- );
-END;
-$fn$;
-REVOKE ALL ON FUNCTION public.s27f_resolve_spec_source_validity(integer,bigint,uuid)
- FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION public.s27f_resolve_spec_source_validity(integer,bigint,uuid)
- TO service_role;
-
+    AND (gf.subject->>'currentModelYear') ~ '^[0-9]{4}$'
     AND (gf.subject->>'currentModelYear')::integer>v_policy.valid_from_my
     AND (gf.subject->>'currentModelYear')::integer<=v_product.model_year
     AND gf.proposal->>'action'='REVIEW_GENERATION_CHANGE'
