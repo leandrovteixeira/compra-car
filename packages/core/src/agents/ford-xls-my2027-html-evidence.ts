@@ -38,7 +38,9 @@ export function extractFordXlsHtmlClaims27(input:{
  const motor=snapshot(input.visibleText,'motor e transmissao','dimensoes e capacidade');
  const dimensions=snapshot(input.visibleText,'dimensoes e capacidade','conectividade via app ford');
  const equipment=snapshot(input.visibleText,'exterior','motor e transmissao');
- if(motor.length<80||dimensions.length<80||equipment.length<100)
+ const appConnectivity=snapshot(input.visibleText,'conectividade via app ford',
+  'a revolucao do segmento');
+ if(motor.length<80||dimensions.length<80||equipment.length<100||appConnectivity.length<60)
   throw new Error('FORD_XLS_HTML_SECTIONS_MISSING');
  const rules:readonly {name:RegExp;section:string;extract:RegExp;unit:string|null;fixed?:string}[]=[
   {name:/^potencia$/u,section:motor,extract:/potencia\s+(\d+)\s*cv/iu,unit:'cv'},
@@ -71,8 +73,21 @@ export function extractFordXlsHtmlClaims27(input:{
    evidence=match[0];value=match[1]!.toUpperCase()==='4WD'?'4WD':match[1]!;
    unit=rule.unit;
   }else{
-   if(label.length<8||!equipment.includes(label))continue;
-   evidence=pdf.rawLabel;
+   // The official 2027 version page has separate technology, motor and
+   // connected-app sections. Search ONLY these version-scoped sections.
+   // Normalization differences below are explicitly audited, not fuzzy guesses.
+   const variants:Record<string,string>={
+    'farois full led':'farois fullled',
+    'luzes de conducao diurna (drl)':'luzes de conducao diuna (drl)',
+    'assistente de partida em rampas':'assitente de partida em rampas',
+    'motor 3.0 v6 turbo diesel':'motor 3.0 v6 diesel',
+    'alto-falantes':'alto falantes'
+   };
+   const needle=variants[label]??label;
+   const sources=[equipment,motor,appConnectivity];
+   const matched=sources.find(section=>needle.length>=6&&section.includes(needle));
+   if(!matched)continue;
+   evidence=needle;
   }
   result.push({concept:pdf.concept,rawLabel:pdf.rawLabel,value,unit,
    availability:'STANDARD',scope:'XLS_MY2027_PAGE',sourcePage:null,
