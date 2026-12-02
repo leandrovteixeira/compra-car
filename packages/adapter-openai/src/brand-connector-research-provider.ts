@@ -135,8 +135,10 @@ export class OpenAIBrandConnectorResearchProvider implements BrandConnectorResea
         max_output_tokens: 6000,
         instructions: this.options.prompt + '\n' +
           'For the requested market only, return a compact, evidence-backed JSON: ' +
-          'at most 8 official sourceEntries, 8 evidence items, 5 searchHints, ' +
-          '8 terminologyHints, 4 aliases, 6 checksPerformed and 4 warnings. ' +
+          'cover all six source capabilities: model identity, version-specific equipment, technical data, current prices, model year, official news. ' +
+          'For every missing capability, report its gap in warnings/checks. Never equate discovered URL with verified vehicle data. ' +
+          'at most 16 official sourceEntries, 16 evidence items, 8 searchHints, ' +
+          '8 terminologyHints, 4 aliases, 10 checksPerformed and 6 warnings. ' +
           'Prefer high-signal manufacturer sources. Keep excerpts under 140 characters, ' +
           'notes under 100, and verificationSummary under 240. Do not pad arrays.',
         input: JSON.stringify(input),
