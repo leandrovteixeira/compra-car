@@ -24,11 +24,49 @@ export function isOfficialHtmlVehicleMetadataLabel(label:string):boolean {
   .replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[\s_-]+/gu,' ');
  return /^(?:model year|ano modelo|brand|marca|preco|price|modelo|model|version|versao|powertrain type|powertrain classification|tipo de motorizacao|tipo de propulsao|tipo de trem de forca)$/u.test(normalized);
 }
+
+export type OfficialHtmlSpecRejectionReason =
+ | 'IDENTITY_METADATA' | 'INVALID_SHAPE' | 'DUPLICATE_ORDINAL' | 'UNVERIFIED_EXCERPT';
+export interface OfficialHtmlSpecRejection {
+ ordinal:number|null;reason:OfficialHtmlSpecRejectionReason;
+}
+/** Pure evidence validation: never invent a value or retry a billable call. */
+export function validateOfficialHtmlSpecClaims(
+ sourceText:string, candidates:readonly OfficialHtmlSpecClaim[]
+):{claims:OfficialHtmlSpecClaim[];rejected:OfficialHtmlSpecRejection[]}{
+ const accepted:OfficialHtmlSpecClaim[]=[];
+ const rejected:OfficialHtmlSpecRejection[]=[];
+ const seen=new Set<number>();
+ for(const item of candidates){
+  const ordinal=Number.isSafeInteger(item?.ordinal)?item.ordinal:null;
+  const reject=(reason:OfficialHtmlSpecRejectionReason)=>{
+   rejected.push({ordinal,reason});
+  };
+  if(!item||ordinal===null||ordinal<=0||
+     typeof item.label!=='string'||!item.label.trim()||item.label.length>240||
+     !['binary','numeric','scale'].includes(item.kind)||
+     typeof item.rawValue!=='string'||item.rawValue.length>120||
+     typeof item.sourceExcerpt!=='string'||item.sourceExcerpt.length<8||
+     (item.unit!==null&&typeof item.unit!=='string')){
+   reject('INVALID_SHAPE');continue;
+  }
+  if(seen.has(ordinal)){reject('DUPLICATE_ORDINAL');continue;}
+  seen.add(ordinal);
+  if(isOfficialHtmlVehicleMetadataLabel(item.label)){
+   reject('IDENTITY_METADATA');continue;
+  }
+  if(!isOfficialHtmlLiteralExcerpt(sourceText,item.sourceExcerpt)){
+   reject('UNVERIFIED_EXCERPT');continue;
+  }
+  accepted.push(item);
+ }
+ return {claims:accepted,rejected};
+}
 export async function extractOfficialHtmlSpecClaims(input:{
  sourceText:string;brand:string;model:string;version:string;modelYear:number;
  apiKey:string;
  onUsage:(usage:{model:string;inputTokens:number;outputTokens:number;costUsd:number})=>Promise<void>;
-}):Promise<{claims:OfficialHtmlSpecClaim[];modelYearEvidence:string;versionEvidence:string;costUsd:number}>{
+}):Promise<{claims:OfficialHtmlSpecClaim[];rejected:OfficialHtmlSpecRejection[];modelYearEvidence:string;versionEvidence:string;costUsd:number}>{
  if(!input.apiKey?.trim()||input.sourceText.length<500||
     input.sourceText.length>65000||!input.brand.trim()||!input.model.trim()||
     !input.version.trim()||!Number.isInteger(input.modelYear))
@@ -84,20 +122,8 @@ export async function extractOfficialHtmlSpecClaims(input:{
   throw new Error('SPEC_HTML_SOURCE_IDENTITY_NOT_VERIFIED');
  if(!Array.isArray(parsed.claims)||parsed.claims.length<1||parsed.claims.length>120)
   throw new Error('SPEC_HTML_CLAIM_COUNT_INVALID');
- const seen=new Set<number>();
- const claims=parsed.claims.filter(x=>{
-  // Identity, commercial metadata and powertrain classification belong to
-  // products/MMVs, not the canonical equipment catalog.
-  if(isOfficialHtmlVehicleMetadataLabel(x.label))return false;
-  if(!Number.isSafeInteger(x.ordinal)||x.ordinal<=0||seen.has(x.ordinal)||
-     typeof x.label!=='string'||!x.label.trim()||x.label.length>240||
-     !['binary','numeric','scale'].includes(x.kind)||
-     typeof x.rawValue!=='string'||x.rawValue.length>120||
-     typeof x.sourceExcerpt!=='string'||x.sourceExcerpt.length<8||
-     !isOfficialHtmlLiteralExcerpt(input.sourceText,x.sourceExcerpt))return false;
-  seen.add(x.ordinal);return true;
- });
- if(!claims.length)throw new Error('SPEC_HTML_NO_LITERAL_EVIDENCE');
- return {claims,modelYearEvidence:parsed.modelYearEvidence,
+ const validated=validateOfficialHtmlSpecClaims(input.sourceText,parsed.claims);
+ if(!validated.claims.length)throw new Error('SPEC_HTML_NO_LITERAL_EVIDENCE');
+ return {...validated,modelYearEvidence:parsed.modelYearEvidence,
   versionEvidence:parsed.versionEvidence,costUsd};
 }
