@@ -2,7 +2,7 @@
  * No autoapproval, canonical value write or MY derivation from filenames.
  */
 import {createHash,randomUUID} from 'node:crypto';
-import {extractInboxPdfClaims} from '@compra-car/adapter-openai';
+import {extractManufacturerPdfClaims27} from '@compra-car/adapter-openai';
 import {classifySupervisedSpecClaims27,
  type SupervisedSpecCatalog27,type SupervisedSpecAlias27} from '@compra-car/core/agents';
 import type {AgentRunBundle,AgentObject} from '@compra-car/core/agent-platform';
@@ -66,9 +66,12 @@ export async function runInboxSpecDocument(input:{
   return [{label:String(row.alias),specCode:target.code,approved:true}];
  });
  const now=new Date().toISOString();
- const extraction=await extractInboxPdfClaims({
-  bytes,brand:String(product.brand),model:String(product.model),
-  version:String(product.version),targetModelYear:Number(product.model_year),
+ const sourceUrl='https://shfsjyjxmgwnlexmdkcs.supabase.co/storage/v1/object/authenticated/'
+  +s.bucket+'/'+s.path;
+ const extracted=await extractManufacturerPdfClaims27({
+  source:{brand:String(product.brand),model:String(product.model),
+   version:String(product.version),modelYear:Number(product.model_year),
+   sourceUrl,bytes,operatorUploaded:true},
   apiKey:input.apiKey,maxCostUsd:input.maxCostUsd,
   onUsage:async usage=>{
    const {error}=await db.from('agent_ai_usage_events').insert({
@@ -76,11 +79,17 @@ export async function runInboxSpecDocument(input:{
     brand:input.brand,provider:'openai',model:usage.model,
     input_tokens:usage.inputTokens,output_tokens:usage.outputTokens,
     total_tokens:usage.inputTokens+usage.outputTokens,web_search_count:0,
-    estimated_cost_usd:usage.costUsd,reason:'USER_INBOX_PDF_SPEC_CLAIMS'
+    estimated_cost_usd:usage.estimatedCostUsd,reason:'USER_INBOX_PDF_SPEC_CLAIMS'
    });
    if(error)throw Error('SPEC_INBOX_USAGE_WRITE_FAILED');
   }
  });
+ const extraction={
+  claims:extracted.claims,documentYearEvidence:extracted.declaredYearEvidence,
+  documentIdentityEvidence:extracted.declaredVersionEvidence,
+  changeEvidence:'Document attested for variant only; MY change monitoring required',
+  costUsd:extracted.estimatedCostUsd
+ };
  const observations=classifySupervisedSpecClaims27({
   brand:String(product.brand),model:String(product.model),
   version:String(product.version),modelYear:Number(product.model_year),
@@ -91,8 +100,7 @@ export async function runInboxSpecDocument(input:{
   })),catalog,aliases,
  });
  const evidenceByOrdinal=new Map(extraction.claims.map(c=>[c.ordinal,c]));
- const sourceUrl='https://shfsjyjxmgwnlexmdkcs.supabase.co/storage/v1/object/authenticated/'
-  +s.bucket+'/'+s.path;
+
  const findings:AgentRunBundle['findings']=observations.filter(o=>o.requiresReview)
   .map(o=>{
    const claim=evidenceByOrdinal.get(o.ordinal)!;
