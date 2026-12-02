@@ -22,3 +22,5 @@ export * from './spec-pdf-vocabulary';
 export * from './ford-ranger-xls-matrix-extraction';
 
 export * from './ford-ranger-xls-cropped-matrix';
+
+export * from './spec-official-html-extraction';
