@@ -80,6 +80,15 @@ export function reconcileFordXls2027Sources(input:{
        reason:'MANUFACTURER_SOURCES_CONFLICT',evidence});
      continue;
    }
+   // Manufacturer page presence alone does not corroborate a numeric
+   // quantity from a PDF. For example, it lists "Alto falantes" without
+   // proving the matrix's count of six.
+   if(pdf.value!==null && matching.every(h=>h.value===null)){
+     result.push({concept:pdf.concept,value:pdf.value,unit:pdf.unit,
+       availability:pdf.availability,decision:'REVIEW_REQUIRED',
+       reason:'HTML_MY2027_PRESENCE_ONLY_PDF_VALUE_UNVERIFIED',evidence});
+     continue;
+   }
    const matchingValue=matching.find(h=>h.value!==null);
    result.push({concept:pdf.concept,value:matchingValue?.value??pdf.value,
      unit:matchingValue?.unit??pdf.unit,availability:pdf.availability,
