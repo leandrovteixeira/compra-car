@@ -7,7 +7,7 @@ const BASE='https://fipe.parallelum.com.br/api/v2';
 const normalize=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const modelTokens=(s:string)=>normalize(s).split(' ').filter(Boolean);
-function matchingModel(mmv:Mmv,label:string):boolean {
+function matchingModel(mmv:Pick<Mmv,'model'>,label:string):boolean {
  const official=modelTokens(mmv.model).filter(t=>t!=='haval'&&t!=='gwm');
  const candidate=modelTokens(label);
  return official.length>0 && official.every(t=>candidate.includes(t));
