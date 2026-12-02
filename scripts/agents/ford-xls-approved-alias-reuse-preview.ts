@@ -33,12 +33,14 @@ export async function runFordXlsAliasReusePreview27(input:{
     product.version!=='XLS 3.0 4x4 V6'||Number(product.model_year)!==2027||!product.mmv_id)
   throw new Error('S27E_ALIAS_REUSE_TARGET_UNVERIFIED');
  const {data:specRows,error:specError}=await input.db.from('specs')
-  .select('id,type,unit,spec_set,is_active,display_pt,detail_pt,detail').eq('is_active',true).limit(2000);
+  .select('id,type,unit,spec_set,is_active,display_pt,detail_pt,detail,display_unit_pt,display_multiplier').eq('is_active',true).limit(2000);
  if(specError||!specRows)throw new Error('S27E_ALIAS_REUSE_CATALOG_UNAVAILABLE');
  const catalog:ReusableCanonicalSpec27[]=specRows.map(s=>({
   id:Number(s.id),kind:s.type,unit:s.unit??null,active:!!s.is_active,
   categoryKey:String(s.spec_set??''),
-  label:String(s.display_pt??s.detail_pt??s.detail??'')
+  label:String(s.display_pt??s.detail_pt??s.detail??''),
+  displayUnit:typeof s.display_unit_pt==='string'?s.display_unit_pt:null,
+  displayMultiplier:Number(s.display_multiplier)
  }));
  const {data:aliasRows,error:aliasError}=await input.db.from('spec_field_aliases')
   .select('id,alias,locale,category_key,source_context_key,value_type,status,target_spec_id,decision_event_id')
