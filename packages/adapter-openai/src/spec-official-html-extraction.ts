@@ -7,6 +7,10 @@ export interface OfficialHtmlSpecClaim {
  rawValue:string;unit:string|null;sourceExcerpt:string;
 }
 /** Deterministic metadata gate; never manufacture spec-catalog entries for MMV attributes. */
+export function normalizeOfficialHtmlIdentity(value:string):string {
+ return value.normalize('NFD').replace(/[\u0300-\u036f]/gu,'')
+  .toLowerCase().replace(/[^a-z0-9]+/gu,' ').trim().replace(/\s+/gu,' ');
+}
 export function isOfficialHtmlVehicleMetadataLabel(label:string):boolean {
  if(typeof label!=='string')return true;
  const normalized=label.trim().normalize('NFD')
@@ -63,10 +67,16 @@ export async function extractOfficialHtmlSpecClaims(input:{
  if(response.status!=='completed')throw new Error('SPEC_HTML_RESPONSE_INCOMPLETE');
  let parsed:{modelYearEvidence:string;versionEvidence:string;claims:OfficialHtmlSpecClaim[]};
  try{parsed=JSON.parse(response.output_text)}catch{throw new Error('SPEC_HTML_OUTPUT_INVALID')}
- if(!parsed.modelYearEvidence.includes(String(input.modelYear))||
-    !parsed.versionEvidence.toLocaleLowerCase('pt-BR').includes(input.version.toLocaleLowerCase('pt-BR'))||
-    !Array.isArray(parsed.claims)||parsed.claims.length<1||parsed.claims.length>120)
-   throw new Error('SPEC_HTML_MY_VERSION_NOT_VERIFIED');
+ // Official H1 and model-specific numeric evidence were checked before the
+ // metered call. Never treat an LLM's paraphrased identity fields as stronger
+ // evidence than the exact, verified manufacturer text.
+ const identity=normalizeOfficialHtmlIdentity(input.sourceText);
+ const expected=normalizeOfficialHtmlIdentity(
+  input.brand+' '+input.model+' '+input.version+' '+input.modelYear);
+ if(!identity.includes(expected))
+  throw new Error('SPEC_HTML_SOURCE_IDENTITY_NOT_VERIFIED');
+ if(!Array.isArray(parsed.claims)||parsed.claims.length<1||parsed.claims.length>120)
+  throw new Error('SPEC_HTML_CLAIM_COUNT_INVALID');
  const seen=new Set<number>();
  const claims=parsed.claims.filter(x=>{
   // Identity, commercial metadata and powertrain classification belong to
