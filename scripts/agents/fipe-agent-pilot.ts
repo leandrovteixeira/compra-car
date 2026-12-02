@@ -32,24 +32,28 @@ export function fipeModelPriority(input:{model:string;version:string|null},label
  * Require exact base model, published hybrid fuel and an observed MY.
  */
 export function fipeRangeExtenderDescriptorMatch(input:{
-  targetModel:string;commercialPowertrain:string|null;
-  fipeLabel:string;fipeFuel:string;fipeModelYear:number;
-  validatedModelYears:readonly number[];
+ targetModel:string;commercialPowertrain:string|null;
+ fipeLabel:string;fipeFuel:string;fipeModelYear:number;
+ validatedModelYears:readonly number[];
 }):boolean{
- const target=normalize(input.targetModel);
- const label=normalize(input.fipeLabel);
+ const target=normalize(input.targetModel),label=normalize(input.fipeLabel);
  const fuel=normalize(input.fipeFuel);
- return /\\breev\\b/u.test(normalize(input.commercialPowertrain??'')) &&
-  fuel.includes('hibrid') &&
-  input.validatedModelYears.includes(input.fipeModelYear) &&
-  /^\\d{4}$/u.test(String(input.fipeModelYear)) &&
-  new RegExp('^'+target.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\export function fipeVersionEvidence(version:string,label:string):{')+'\\\\s+\\\\d+[\\.,]\\d+\\\\s+\\\\d+v
+ if(!/\breev\b/u.test(normalize(input.commercialPowertrain??'')) ||
+   !fuel.includes('hibrid') ||
+   !input.validatedModelYears.includes(input.fipeModelYear) ||
+   !/^\d{4}$/u.test(String(input.fipeModelYear)) ||
+   !label.startsWith(target+' '))return false;
+ // Example: "B10 1.5 16V" -> "b10 1 5 16v" (normalized).
+ return /^\d+\s+\d+\s+\d+v$/u.test(label.slice(target.length).trim());
+}
+/** Exact FIPE descriptor checks are separate from commercial labels. */
+export function fipeVersionEvidence(version:string,label:string):{
   strong:boolean;partial:boolean
 }{
  const target=modelTokens(version),source=modelTokens(label);
  const trim=target.filter(x=>/^[a-z]{2,5}$/u.test(x)&&
    !['diesel','flex','turbo','at','mt'].includes(x));
- const engine=target.filter(x=>/^\\d+$/u.test(x)||/^v\\d+$/u.test(x));
+ const engine=target.filter(x=>/^\d+$/u.test(x)||/^v\d+$/u.test(x));
  const engineMatches=engine.every(x=>source.includes(x));
  const trimMatches=trim.every(x=>source.includes(x));
  return {strong:engineMatches&&trimMatches&&target.every(x=>source.includes(x)),
