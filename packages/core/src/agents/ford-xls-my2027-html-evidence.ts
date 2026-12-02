@@ -69,9 +69,16 @@ export function extractFordXlsHtmlClaims27(input:{
   let value:string|null=null,unit:string|null=null;
   if(rule){
    const match=rule.extract.exec(rule.section);
-   if(!match)continue;
-   evidence=match[0];value=match[1]!.toUpperCase()==='4WD'?'4WD':match[1]!;
-   unit=rule.unit;
+   if(!match){
+    // Ford's MY2027 HTML confirms speaker presence, but omits count.
+    // Preserve this as partial corroboration rather than asserting 6.
+    if(label==='alto-falantes'&&equipment.includes('alto falantes')){
+     evidence='alto falantes';
+    }else continue;
+   }else{
+    evidence=match[0];value=match[1]!.toUpperCase()==='4WD'?'4WD':match[1]!;
+    unit=rule.unit;
+   }
   }else{
    // The official 2027 version page has separate technology, motor and
    // connected-app sections. Search ONLY these version-scoped sections.
