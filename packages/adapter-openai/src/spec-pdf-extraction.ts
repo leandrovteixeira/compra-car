@@ -102,8 +102,11 @@ export async function extractManufacturerPdfClaims27(input:{
  if(!parsed||typeof parsed!=='object')throw new Error('SPEC_PDF_JSON_INVALID');
  const p=parsed as {modelYearEvidence?:unknown;versionEvidence?:unknown;claims?:unknown};
  const year=String(p.modelYearEvidence??''),version=String(p.versionEvidence??'');
+ const normalizedVersion=version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ const normalizedTarget=s.version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
  if((!s.operatorUploaded&&!year.includes(String(s.modelYear)))||
-   !version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase().includes(s.version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase())||
+   (s.operatorUploaded&&!normalizedVersion.includes(s.model.toLowerCase()))||
+   !normalizedVersion.includes(normalizedTarget)||
    !Array.isArray(p.claims)||p.claims.length<1||p.claims.length>180)
    throw new Error('SPEC_PDF_MY_VERSION_UNVERIFIED');
  const seen=new Set<number>();
