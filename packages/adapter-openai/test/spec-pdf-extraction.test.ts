@@ -54,4 +54,36 @@ describe('manufacturer PDF supervised adapter',()=>{
     transport:async()=>{throw Error('unexpected provider request')}}))
     .rejects.toThrow('SPEC_PDF_BUDGET_PRECHECK_FAILED');
  });
+ it('allows operator-provided Leapmotor REEV MY26 PDF as MY2027 review candidate, not automatic proof',async()=>{
+  const operator={...source,brand:'Leapmotor',model:'B10',
+   version:'Ultra-Híbrido',modelYear:2027,
+   sourceUrl:'https://shfsjyjxmgwnlexmdkcs.supabase.co/storage/v1/object/authenticated/import-engine-documents/agent-spec-inbox/1237/catalog.pdf',
+   operatorUploaded:true};
+  const mock={...response(),output_text:JSON.stringify({
+   modelYearEvidence:'2026',versionEvidence:'Leapmotor B10 Ultra-Híbrido',
+   claims:[{ordinal:1,page:3,label:'Capacidade da bateria 18,8 kWh',
+    kind:'numeric',rawValue:'18,8',unit:'kWh',
+    sourceExcerpt:'Bateria LFP 18,8 kWh'}]
+  })} as unknown as Response;
+  const result=await extractManufacturerPdfClaims27({
+   source:operator,apiKey:'test',transport:async()=>mock,
+  });
+  expect(result.modelYear).toBe(2027);
+  expect(result.declaredYearEvidence).toBe('2026');
+  expect(result.claims).toHaveLength(1);
+ });
+ it('does not accept a different commercial version in uploaded PDF',async()=>{
+  const operator={...source,brand:'Leapmotor',model:'B10',
+   version:'Ultra-Híbrido',modelYear:2027,
+   operatorUploaded:true};
+  const mock={...response(),output_text:JSON.stringify({
+   modelYearEvidence:'2026',versionEvidence:'B10 Elétrico',
+   claims:[{ordinal:1,page:1,label:'Bateria',kind:'numeric',
+    rawValue:'67',unit:'kWh',sourceExcerpt:'Bateria 67 kWh'}]
+  })} as unknown as Response;
+  await expect(extractManufacturerPdfClaims27({
+   source:operator,apiKey:'test',transport:async()=>mock,
+  })).rejects.toThrow('SPEC_PDF_MY_VERSION_UNVERIFIED');
+ });
+
 });
