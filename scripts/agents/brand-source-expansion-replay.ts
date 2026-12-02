@@ -17,7 +17,6 @@ export async function replayBrandProductSourceExpansion(
   sourceRunId: string,
   expectedBrand: string,
   log: (line: string) => void = console.log,
-  sourceSeedUrls: readonly string[] = [],
 ): Promise<{ runId: string; verified: number; added: number }> {
   if (!/^[0-9a-f-]{36}$/iu.test(sourceRunId)) throw new Error('BRAND_REPLAY_INVALID_RUN_ID');
   const { data: run, error: runError } = await client.from('agent_runs')
@@ -84,7 +83,7 @@ export async function replayBrandProductSourceExpansion(
     (total,item)=>total+Number(item.web_search_count??0),0);
   const priorAiEstimatedCostUsd=(parentUsage??[]).reduce(
     (total,item)=>total+Number(item.estimated_cost_usd??0),0);
-  const expanded=await expandBrandProductSources(input,researched,fetch,sourceSeedUrls);
+  const expanded=await expandBrandProductSources(input,researched);
   const provider:BrandConnectorResearchProvider={
     researchConnector:async()=>expanded.research,
   };
