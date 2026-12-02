@@ -21,6 +21,7 @@ import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
 import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
 import {runInboxSpecDocument} from './spec-document-inbox-job';
+import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -65,6 +66,7 @@ type JobRow = {
     specCarryoverFusionRunId?: string;
     officialLeapmotorHtmlSpecProductId?: number;
     specDocumentInbox?: {productId:number;bucket:string;path:string;sha256:string;fileName:string;mimeType:string;size:number};
+    specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
     xlsAliasReusePreviewOnly?: boolean;
     xlsAliasReuseFusionRunId?: string;
@@ -196,6 +198,19 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.specDocumentSemanticReplayRunId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        !/^[0-9a-f-]{36}$/iu.test(job.input.specDocumentSemanticReplayRunId))
+        throw new Error('SPEC_REPLAY_QA_SCOPE_DENIED');
+      const result=await runInboxSemanticReplay27({
+        db:client,runId:job.input.specDocumentSemanticReplayRunId,
+        replayJobId:job.id,brand:job.brand,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Spec Inbox semantic replay: '+JSON.stringify(result));
+      return;
+    }
     if(job.input.specDocumentInbox){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
          !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
