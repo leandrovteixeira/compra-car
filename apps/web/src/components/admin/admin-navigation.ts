@@ -28,6 +28,7 @@ export const adminNavigationItems: readonly AdminNavigationItem[] = [
   { href: '/admin/chat', label: 'Chat', status: 'planned' },
   { label: 'Agentes', status: 'active', children: [
     { href: '/admin/agents', label: 'Revisões', status: 'active' },
+    { href: '/admin/agents/inbox', label: 'Inbox', status: 'active' },
     { href: '/admin/agents/flight-control', label: 'Flight Control', status: 'active' },
   ] },
   { label: 'Configurações', status: 'active', children: [
