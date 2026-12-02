@@ -3,7 +3,7 @@ import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOffic
 
 describe('official HTML spec metadata gate — Leapmotor B10 REEV',()=>{
  it.each([
-  'model year','Ano-modelo','Preço','version','versão',
+  'model year','Ano-modelo','Preço','version','versão','commercial version','versão comercial','version label',
   'powertrain type','powertrain classification',
   'tipo de motorização','tipo de propulsão','tipo de trem de força'
  ])('excludes product/MMV identity %s',label=>{
