@@ -267,7 +267,7 @@ export class ProductCandidateMatcher {
     // explicit REEV drivetrain discriminator rather than treating it as
     // an unknown field compatible with a battery-only electric variant.
     // Never classify a generic "hybrid" marketing claim as REEV.
-    const explicitReev = /\\breev\\b/iu.test(candidate.powertrainLabel ?? '');
+    const explicitReev = /\breev\b/iu.test(candidate.powertrainLabel ?? '');
     if(explicitReev){
       constrain('rangeExtenderVsBev',true,(legacy)=>
         legacy.propulsion==='BEV' ? 'CONFLICT' : 'COMPATIBLE');
