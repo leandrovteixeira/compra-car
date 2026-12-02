@@ -12,7 +12,11 @@ export type GuardedFordProposal27=FordProductSpecProposal27 & Readonly<{
 }>;
 const fold=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'')
  .toLowerCase().replace(/\s+/gu,' ').trim();
-const capacityPattern=/\b(?:peso|carga|capacidade|dimensoes|comprimento|largura|altura|entre eixos|tanque|imersao)\b/u;
+// Only the PDF's technical DIMENSIONS block has the unverified number of
+// columns. Do not confuse "altura dos faróis" with vehicle height, or
+// "pontos de amarração de carga" with payload capacity.
+const inUnverifiedCapacityBlock=(pdfExcerpt:string)=>
+ /\bsecao:\s*dimensions\b/u.test(pdfExcerpt);
 export function gateFordXlsSourceQuality27(
  proposals:readonly FordProductSpecProposal27[]
 ):readonly GuardedFordProposal27[]{
@@ -22,7 +26,7 @@ export function gateFordXlsSourceQuality27(
   const label=fold(proposal.concept);
   const pdfExcerpt=fold(pdf?.evidenceExcerpt??'');
   const reasons:string[]=[];
-  const capacity=capacityPattern.test(label)||pdfExcerpt.includes('secao: dimensions');
+  const capacity=inUnverifiedCapacityBlock(pdfExcerpt);
   if(pdf && capacity)reasons.push('PDF_CAPACITY_COLUMN_COUNT_UNVERIFIED');
   if(pdf && (/\b4wu\b/u.test(pdfExcerpt)||label==='tracao'&&pdf?.availability==='UNKNOWN'))
    reasons.push('PDF_CLIPPED_DRIVETRAIN_GLYPH');
