@@ -1,0 +1,60 @@
+name: CC Research Runner — QA pilot
+on:
+  push:
+    branches: [integration/s27-supervised-ford-pipeline]
+    paths:
+      - 'scripts/agents/research-batch-*.ts'
+      - 'scripts/agents/test/research-batch-*.test.ts'
+      - 'scripts/agents/test/fixtures/research-b10-*.json'
+      - '.github/workflows/cc-research-runner-pilot.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'fixture (no API billing) or live (one bounded API call)'
+        required: true
+        type: choice
+        default: fixture
+        options: [fixture, live]
+permissions:
+  contents: read
+concurrency:
+  group: cc-research-pilot-qa
+  cancel-in-progress: false
+jobs:
+  validate-and-generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable && corepack prepare pnpm@10.34.5 --activate
+      - run: pnpm install --frozen-lockfile
+      - name: Validate unified batch contract
+        run: pnpm --filter @compra-car/agents exec vitest run test/research-batch-runner.test.ts
+      - name: Typecheck research runner
+        run: pnpm --filter @compra-car/agents typecheck
+      - name: Create one review-only research TXT
+        env:
+          APP_ENV: qa
+          RESEARCH_OUTPUT_DIR: research-artifacts
+          OPENAI_RESEARCH_API_KEY: ${{ secrets.OPENAI_RESEARCH_API_KEY }}
+          RESEARCH_MODEL: ${{ vars.RESEARCH_MODEL }}
+          RESEARCH_INPUT_USD_PER_1M: ${{ vars.RESEARCH_INPUT_USD_PER_1M }}
+          RESEARCH_OUTPUT_USD_PER_1M: ${{ vars.RESEARCH_OUTPUT_USD_PER_1M }}
+          RESEARCH_WEB_SEARCH_USD_PER_CALL: ${{ vars.RESEARCH_WEB_SEARCH_USD_PER_CALL }}
+          PILOT_MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$PILOT_MODE" = "live" ]; then
+            pnpm --filter @compra-car/agents exec tsx research-batch-runner.ts --live
+          else
+            pnpm --filter @compra-car/agents exec tsx research-batch-runner.ts --fixture
+          fi
+      - name: Upload TXT and JSON as artifact (no git writes)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cc-research-qa-${{ github.run_id }}
+          path: scripts/agents/research-artifacts/*.txt
+          if-no-files-found: error
+          retention-days: 14
