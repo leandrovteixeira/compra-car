@@ -3,7 +3,7 @@ import {resolveSpecValidity27F,mayApplyCarriedSpec27F,type SpecValidityScope27F,
 const mmv='c94d3f9e-79eb-41e8-8700-90743fa6ab77';
 const scope:SpecValidityScope27F={market:'BR',brand:'Ford',model:'Ranger',
  mmvId:mmv,generationKey:'ford-ranger-generation-verified',
- effectiveFromMy:2025,effectiveUntilMy:null,validityStatus:'VERIFIED',
+ effectiveFromMy:2025,effectiveUntilMy:null,checkedThroughMy:2027,validityStatus:'VERIFIED',
  sourceSha256:'a'.repeat(64),versionLabel:'XLS 3.0 4x4 V6'};
 const target={market:'BR',brand:'Ford',model:'Ranger',mmvId:mmv,
  modelYear:2027,generationKey:scope.generationKey};
@@ -18,6 +18,9 @@ describe('S27F official-spec carryover validity',()=>{
     mayReuseCanonicalAlias:true,mayApplyProductValue:false
    });
   expect(run([],{target:{...target,modelYear:2025}}).status).toBe('DIRECT_SOURCE_VALID');
+ });
+ it('blocks carryover when launch monitoring has not reached requested MY',()=>{
+  expect(run([],{scope:{...scope,checkedThroughMy:2026}}).status).toBe('MONITORING_GAP');
  });
  it('blocks backwards validity and explicit expiration',()=>{
   expect(run([],{target:{...target,modelYear:2024}}).status).toBe('BEFORE_EFFECTIVE_MY');
