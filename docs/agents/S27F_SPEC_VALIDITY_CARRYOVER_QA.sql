@@ -97,8 +97,12 @@ BEGIN
  SELECT * INTO v_case FROM public.agent_review_cases WHERE id=v_policy.source_review_case_id;
  IF v_run.status IS DISTINCT FROM 'COMPLETED' OR
     v_case.status IS DISTINCT FROM 'APPROVED' OR
+    v_case.case_kind IS DISTINCT FROM 'SPEC_SOURCE_VALIDITY' OR
+    v_case.source_ref IS DISTINCT FROM v_source.id::text OR
     v_source.content_sha256 IS DISTINCT FROM v_policy.source_scope_sha256 OR
-    v_policy.checked_through_my<v_product.model_year
+    v_policy.checked_through_my<v_product.model_year OR
+    v_policy.generation_key IS NULL OR
+    length(btrim(v_policy.generation_key))<3
  THEN RETURN pg_catalog.jsonb_build_object(
    'status','SOURCE_ATTESTATION_OR_MONITORING_REQUIRED','mayApplyProductValue',false
  );END IF;
