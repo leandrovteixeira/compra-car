@@ -40,7 +40,7 @@ export function extractFordXlsHtmlClaims27(input:{
  const equipment=snapshot(input.visibleText,'exterior','motor e transmissao');
  const appConnectivity=snapshot(input.visibleText,'conectividade via app ford',
   'a revolucao do segmento');
- if(motor.length<80||dimensions.length<80||equipment.length<100||appConnectivity.length<60)
+ if(motor.length<80||dimensions.length<80||equipment.length<100)
   throw new Error('FORD_XLS_HTML_SECTIONS_MISSING');
  const rules:readonly {name:RegExp;section:string;extract:RegExp;unit:string|null;fixed?:string}[]=[
   {name:/^potencia$/u,section:motor,extract:/potencia\s+(\d+)\s*cv/iu,unit:'cv'},
