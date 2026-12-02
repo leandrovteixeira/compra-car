@@ -26,6 +26,38 @@ export function isOfficialHtmlVehicleMetadataLabel(label:string):boolean {
  return /^(?:model year|ano modelo|brand|marca|preco|price|modelo|model|version|versao|powertrain type|powertrain classification|tipo de motorizacao|tipo de propulsao|tipo de trem de forca)$/u.test(normalized);
 }
 
+
+/** Decode HTML entities before model input and evidence comparison.
+ * HTML tags must be stripped by the caller BEFORE this decoding step.
+ */
+export function decodeOfficialHtmlEntities(input:string):string {
+ const names:Record<string,string>={
+  amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',copy:'©',
+  reg:'®',trade:'™',ndash:'–',mdash:'—',hellip:'…',bull:'•',
+  deg:'°',sup2:'²',sup3:'³',ordm:'º',ordf:'ª',euro:'€',
+  aacute:'á',agrave:'à',acirc:'â',atilde:'ã',auml:'ä',
+  eacute:'é',egrave:'è',ecirc:'ê',euml:'ë',
+  iacute:'í',igrave:'ì',icirc:'î',iuml:'ï',
+  oacute:'ó',ograve:'ò',ocirc:'ô',otilde:'õ',ouml:'ö',
+  uacute:'ú',ugrave:'ù',ucirc:'û',uuml:'ü',
+  ccedil:'ç',ntilde:'ñ'
+ };
+ return input.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|[a-z][a-z0-9]+);/giu,
+  (match,entity:string)=>{
+   const name=entity.toLowerCase();
+   if(name.startsWith('#')){
+    const hex=name.startsWith('#x');
+    const point=Number.parseInt(name.slice(hex?2:1),hex?16:10);
+    return Number.isInteger(point)&&point>0&&point<=0x10ffff&&
+     !(point>=0xd800&&point<=0xdfff)?String.fromCodePoint(point):match;
+   }
+   const value=names[name];
+   if(value===undefined)return match;
+   return entity[0]===entity[0]?.toUpperCase()&&entity[0]!==entity[0]?.toLowerCase()&&
+    /^(?:aacute|agrave|acirc|atilde|auml|eacute|egrave|ecirc|euml|iacute|igrave|icirc|iuml|oacute|ograve|ocirc|otilde|ouml|uacute|ugrave|ucirc|uuml|ccedil|ntilde)$/u.test(name)?
+     value.toUpperCase():value;
+  });
+}
 export type OfficialHtmlSpecRejectionReason =
  | 'IDENTITY_METADATA' | 'INVALID_SHAPE' | 'DUPLICATE_ORDINAL' | 'UNVERIFIED_EXCERPT';
 export interface OfficialHtmlSpecRejection {
