@@ -12,7 +12,7 @@ export type DocumentSemanticCandidate27=Readonly<{
  score:number;
 }>;
 const rules:readonly Rule[]=[
- {pattern:/^(?:0\s*[-–]\s*100\s*km\/?h|acelerac[aã]o\s*0\s*[-–]\s*100)/u,codes:['PW_0037']},
+ {pattern:/^(?:0\s+100\s+km\s+h|acelerac[aã]o\s*0\s*[-–]\s*100)/u,codes:['PW_0037']},
  {pattern:/^(?:altura minima do solo|altura livre do solo)/u,codes:['DM_0005']},
  {pattern:/^altura total (?:do veiculo)?$/u,codes:['DM_0003']},
  {pattern:/^comprimento$/u,codes:['DM_0001']},
@@ -38,9 +38,9 @@ const rules:readonly Rule[]=[
  {pattern:/^android auto e apple carplay/u,codes:['CO_0022','CO_0023','CO_1003']},
  {pattern:/^gps integrado/u,codes:['CO_0024']},
  {pattern:/^conexao 4g com atualizacoes remotas/u,codes:['CO_0025']},
- {pattern:/^leap\+ connect/u,codes:['CO_0008']},
+ {pattern:/^leap connect/u,codes:['CO_0008']},
  {pattern:/^carregador de celular por inducao/u,codes:['CO_0014','CO_0015','CO_1014']},
- {pattern:/^a\/c digital com saida/u,codes:['CO_0041']},
+ {pattern:/^a c digital com saida/u,codes:['CO_0041']},
  {pattern:/^auto hold/u,codes:['SF_0030']},
  {pattern:/^freio de estacionamento eletronico/u,codes:['SF_0029']},
  {pattern:/^freios dianteiros/u,codes:['SF_0025','SF_0026']},
