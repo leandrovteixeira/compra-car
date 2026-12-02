@@ -42,16 +42,18 @@ export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:stri
     !heading.includes('2027')||!heading.includes('reev'))
   throw new Error('SPEC_HTML_OFFICIAL_VERSION_YEAR_MISSING');
  const fullPlain=flatten(html);
- const anchor=fullPlain.indexOf('Leapmotor B10 Ultra-Híbrido 2027');
- const bodyAnchor=fullPlain.indexOf('O B10 Ultra-Híbrido é equipado com um motor elétrico');
- if(anchor<0||bodyAnchor<0||!fullPlain.includes('18,8 kWh'))
-  throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
- // Skip the navigation and duplicated metadata preceding the article.
- // Extract the real article body beginning with manufacturer equipment facts.
- const bodyStart=Math.max(0,bodyAnchor-2200);
- const plain=fullPlain.slice(anchor,anchor+180)+' '+fullPlain.slice(bodyStart,bodyAnchor+26000);
- if(!plain.includes('218 cv')||!plain.includes('240 Nm')||
-    !plain.includes('14,6')||!plain.includes('sete airbags'))
+ // Use durable technical anchors instead of an exact sentence: inline HTML
+ // tags may split words in the official publisher's article.
+ const normalized=fullPlain.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ const headline=normalized.indexOf('leapmotor b10 ultra-hibrido 2027');
+ if(headline<0)throw new Error('SPEC_HTML_OFFICIAL_HEADLINE_MISSING');
+ const technicalAnchor=normalized.indexOf('218 cv',headline);
+ if(technicalAnchor<0)throw new Error('SPEC_HTML_OFFICIAL_TECHNICAL_ANCHOR_MISSING');
+ const bodyStart=Math.max(headline,technicalAnchor-2400);
+ const plain=fullPlain.slice(headline,headline+180)+' '+fullPlain.slice(bodyStart,technicalAnchor+32000);
+ const proof=plain.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ if(!/18,8\s*kwh/u.test(proof)||!/240\s*nm/u.test(proof)||
+    !/14,6/u.test(proof)||!/sete\s+airbags/u.test(proof))
   throw new Error('SPEC_HTML_SOURCE_BODY_INCOMPLETE');
  const hash=fingerprint(html);
  return {plain,hash};
