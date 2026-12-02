@@ -50,7 +50,6 @@ type JobRow = {
     shadowConnectorRunId?: string;
     brandPriceSourceRefresh?: boolean;
     brandSourceExpandRunId?: string;
-    brandSourceSeedUrls?: string[];
     priceAuditOnly?: boolean;
     priceDirectProbe?: boolean;
     priceProbeModel?: 'ORA5' | 'WEY07';
@@ -166,9 +165,6 @@ async function execute(job: JobRow) {
     if (job.market !== 'BR') throw new Error('BRAND_REPLAY_MARKET_UNSUPPORTED');
     const replay = await replayBrandProductSourceExpansion(
       client, job.input.brandSourceExpandRunId, job.brand, log,
-      Array.isArray(job.input.brandSourceSeedUrls)
-        ? job.input.brandSourceSeedUrls.filter((u):u is string=>typeof u==='string').slice(0,12)
-        : [],
     );
     await complete(job.id, replay.runId);
     await journal('SUCCESS', replay.runId);
