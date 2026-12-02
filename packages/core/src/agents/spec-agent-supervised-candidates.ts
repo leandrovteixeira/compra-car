@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {normalizeAliasLabel} from '../agent-platform/canonical-alias-contract';
+import {suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
 
 /** Read-only, brand-independent source claim reconciliation.
  * An exact label is an identification hint, NOT proof of canonical equivalence;
@@ -51,12 +52,18 @@ export function classifySupervisedSpecClaims27(input:{
       eligible(canonical.get(a.specCode)!)).map(a=>a.specCode))].sort();
     const exactCodes=[...new Set(input.catalog.filter(c=>
       eligible(c)&&normalizeAliasLabel(c.label)===normalized).map(c=>c.code))].sort();
-    // Exact unapproved labels are suggestions, not approved aliases.
+    // Deterministic semantic hints are review candidates, never approved mappings.
+    // A PDF kind (e.g. numeric seat adjustment positions) may not have the
+    // same representation as the canonical boolean field. Such cases must
+    // be reviewed rather than silently created as new dictionary entries.
+    const hinted=aliasCodes.length||exactCodes.length?[]:
+      suggestDocumentSemanticCandidates27({claim,catalog:input.catalog});
+    const hints=hinted.map(x=>x.code);
     const status=aliasCodes.length===1?'MATCHED_ALIAS':aliasCodes.length>1||
-      exactCodes.length>0?'SPEC_AMBIGUOUS':'SPEC_NEW';
+      exactCodes.length>0||hints.length>0?'SPEC_AMBIGUOUS':'SPEC_NEW';
     const matchCode=status==='MATCHED_ALIAS'?aliasCodes[0]!:null;
     const candidateCodes=status==='MATCHED_ALIAS'?aliasCodes:
-      [...new Set([...aliasCodes,...exactCodes])].sort();
+      [...new Set([...aliasCodes,...exactCodes,...hints])].sort();
     const fingerprint=createHash('sha256').update(JSON.stringify([
       'SPEC_SUPERVISED_V1',input.brand,input.model,input.version,input.modelYear,
       input.documentSha256,claim.ordinal,claim.page,normalized,claim.kind,
