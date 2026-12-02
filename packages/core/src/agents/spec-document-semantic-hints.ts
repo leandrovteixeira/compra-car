@@ -108,7 +108,9 @@ export function suggestDocumentSemanticCandidates27(input:{
  if(!rule){
   const lexical=suggestVocabularyMatches27({
    label:input.claim.label,rawLabel:input.claim.rawLabel,
-   kind:input.claim.kind,unit:input.claim.unit,catalog:input.catalog,limit:limit,
+   kind:input.claim.kind,unit:input.claim.unit,
+   catalog:input.catalog.map(c=>({code:c.code,label:c.label,
+    kind:c.kind,unit:c.unit??null})),limit:limit,
   });
   for(const c of lexical.filter(x=>x.score>=0.42)){
    candidates.set(c.code,{code:c.code,score:c.score,reason:'LEXICAL_REVIEW'});
