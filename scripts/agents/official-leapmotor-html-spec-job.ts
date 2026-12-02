@@ -44,10 +44,14 @@ export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:stri
  const fullPlain=flatten(html);
  // Use durable technical anchors instead of an exact sentence: inline HTML
  // tags may split words in the official publisher's article.
- const normalized=fullPlain.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
- const headline=normalized.indexOf('leapmotor b10 ultra-hibrido 2027');
+ // Match against the ORIGINAL string so indices still refer to its real
+ // Unicode code units. NFD normalization changes offsets when accents exist.
+ const headlineMatch=/leapmotor\s+b10\s+ultra[-\s]híbrido\s+2027/iu.exec(fullPlain);
+ const headline=headlineMatch?.index??-1;
  if(headline<0)throw new Error('SPEC_HTML_OFFICIAL_HEADLINE_MISSING');
- const technicalAnchor=normalized.indexOf('218 cv',headline);
+ const technicalMatch=/218\s*cv/giu;
+ technicalMatch.lastIndex=headline;
+ const technicalAnchor=technicalMatch.exec(fullPlain)?.index??-1;
  if(technicalAnchor<0)throw new Error('SPEC_HTML_OFFICIAL_TECHNICAL_ANCHOR_MISSING');
  const bodyStart=Math.max(headline,technicalAnchor-2400);
  const plain=fullPlain.slice(headline,headline+180)+' '+fullPlain.slice(bodyStart,technicalAnchor+32000);
