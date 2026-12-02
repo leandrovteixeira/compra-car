@@ -276,6 +276,9 @@ export function mapBrandConnectorRun(
           productPagesWithBrlAmount: sourceCrawlTelemetry.productPagesWithBrlAmount,
           productPagesWithPriceTermsOnly: sourceCrawlTelemetry.productPagesWithPriceTermsOnly,
           productPagesFailed: sourceCrawlTelemetry.failedProductPages.length,
+          configuratorsDiscovered: sourceCrawlTelemetry.configuratorsDiscovered ?? 0,
+          configuratorsHttpVerified: sourceCrawlTelemetry.configuratorsHttpVerified ?? 0,
+          configuratorsVariantVerified: sourceCrawlTelemetry.configuratorsVariantVerified ?? 0,
         } : {}),
       },
       configSnapshot: {
