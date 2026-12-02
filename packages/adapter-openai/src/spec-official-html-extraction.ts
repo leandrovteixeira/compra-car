@@ -44,6 +44,10 @@ export function recoverOfficialHtmlNumericExcerpt(
  const escape=(v:string)=>v.split('').map(ch=>
   '\\^$.*+?()[]{}|'.includes(ch)?'\\'+ch:ch).join('');
  const regex=new RegExp('(?<![0-9])'+escape(number)+'\\s*'+escape(unit)+'(?![a-zA-Z0-9])','giu');
+ // Do not salvage a model's contradictory quote using an unrelated value
+ // elsewhere in the article. The same numeric value+unit must be in BOTH.
+ if(!regex.test(claim.sourceExcerpt))return null;
+ regex.lastIndex=0;
  const matches=[...source.matchAll(regex)];
  if(matches.length!==1)return null;
  const m=matches[0];
