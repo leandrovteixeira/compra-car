@@ -119,6 +119,8 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
    if(error)throw new Error('SPEC_HTML_TELEMETRY_FAILED');
   }
  });
+ const recoveredOrdinals=new Set(extraction.claims.filter(
+  x=>x.evidenceRecovery==='VALUE_ANCHORED_REVIEW_ONLY').map(x=>x.ordinal));
  const observations=classifySupervisedSpecClaims27({
   brand:'Leapmotor',model:'B10',version:'Ultra-Híbrido',
   modelYear:2027,documentSha256:hash,
@@ -126,7 +128,9 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
    ordinal:x.ordinal,page:1,label:x.label,rawLabel:x.label,
    kind:x.kind,unit:x.unit,rawValue:x.rawValue
   })),catalog,aliases
- });
+ }).map(o=>recoveredOrdinals.has(o.ordinal)?{
+  ...o,status:'SPEC_AMBIGUOUS' as const,matchCode:null,requiresReview:true
+ }:o);
  const byOrdinal=new Map(extraction.claims.map(x=>[x.ordinal,x]));
  const now=new Date().toISOString();
  const findings:AgentRunBundle['findings']=
@@ -150,7 +154,9 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
       candidateCodes:[...o.candidateCodes]} as AgentObject,
      payload:{reasonCode:o.status,sourceUrl:OFFICIAL_URL,
       sourceDocumentSha256:hash,sourceExcerpt:claim.sourceExcerpt,
-      sourceQuality:'SINGLE_OFFICIAL_MY_SPECIFIC_HTML',
+      sourceQuality:recoveredOrdinals.has(o.ordinal)?
+       'VALUE_ANCHORED_REVIEW_REQUIRED':'SINGLE_OFFICIAL_MY_SPECIFIC_HTML',
+      evidenceRecovery:recoveredOrdinals.has(o.ordinal),
       canonicalWrites:false,productSpecWrites:false} as AgentObject,
      createdAt:now,updatedAt:now
     },
@@ -177,11 +183,12 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
   input:{productId:1237,modelYear:2027,sourceUrl:OFFICIAL_URL,
    sourceSha256:hash,brandSourceRunId:brandRun.id},
   summary:{claims:observations.length,extractedClaims:extraction.claims.length+extraction.rejected.length,
-   rejectedClaims:extraction.rejected.length,
+   rejectedClaims:extraction.rejected.length,recoveredClaims:recoveredOrdinals.size,
    rejectedReasons:extraction.rejected.reduce<Record<string,number>>((counts,item)=>{
     counts[item.reason]=(counts[item.reason]??0)+1;return counts;
    },{}),
-   coverageStatus:extraction.rejected.length>0?'PARTIAL_EVIDENCE_REVIEW':'SOURCE_EVIDENCE_VALIDATED',
+   coverageStatus:extraction.rejected.length>0||recoveredOrdinals.size>0?
+    'PARTIAL_EVIDENCE_REVIEW':'SOURCE_EVIDENCE_VALIDATED',
    newSpecCandidates:newSpecs,ambiguousSpecCandidates:ambiguous,approvedAliasMatches:aliasMatches,
    sourceEvidence:extraction.claims.map(x=>({...x})),aiCalls:1,
    estimatedCostUsd:extraction.costUsd,canonicalWrites:false,
