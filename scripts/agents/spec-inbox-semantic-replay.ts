@@ -92,28 +92,24 @@ export async function runInboxSemanticReplay27(input:{
   if(result.candidateCodes.length)candidates++;
   if(reviewed.has(String(row.id)))continue;
   const proposal=obj(row.proposal)?row.proposal:{};
-  const oldAction=proposal.action;
-  const oldCodes=proposal.candidateCodes;
-  const next={
-   ...proposal,action:result.status,candidateCodes:result.candidateCodes,
-   semanticReplay:{
-    version:'S27-SEMANTIC-HINTS.1',kind:'REVIEW_HINTS_ONLY',
-    previousAction:obj(proposal.semanticReplay)?
-     proposal.semanticReplay.previousAction:oldAction,
-    previousCandidateCodes:obj(proposal.semanticReplay)?
-     proposal.semanticReplay.previousCandidateCodes:oldCodes,
-    replayJobId:input.replayJobId,
-    noCanonicalWrite:true,
-   },
+  const hint={
+   finding_id:row.id,algorithm_version:'S27-SEMANTIC-HINTS.1',
+   replay_job_id:input.replayJobId,
+   original_action:String(proposal.action??'SPEC_NEW'),
+   suggested_action:result.status,
+   candidate_codes:[...result.candidateCodes],
+   requires_review:true,
   };
-  const {error}=await db.from('agent_findings').update({proposal:next})
-   .eq('id',row.id).eq('run_id',input.runId);
-  if(error)throw Error('SPEC_REPLAY_FINDING_UPDATE_FAILED');
+  // Append only: the canonical finding and the user's reviews are immutable.
+  // A repeated attempt cannot duplicate the same algorithm version.
+  const {error}=await db.from('agent_finding_semantic_hints').upsert(
+    hint,{onConflict:'finding_id,algorithm_version',ignoreDuplicates:true});
+  if(error)throw Error('SPEC_REPLAY_HINT_INSERT_FAILED');
   updated++;
  }
  const stamp=input.now??new Date().toISOString();
  const auditSummary={sourceRunId:input.runId,processed:rows.length,
-  updated,skippedReviewed:reviewed.size,withCandidates:candidates,
+  recordedHints:updated,skippedReviewed:reviewed.size,withCandidates:candidates,
   stillNew,ambiguous,aiCalls:0,estimatedCostUsd:0,canonicalWrites:false};
  const {error:auditError}=await db.from('agent_runs').insert({
   id:input.replayJobId,agent_type:'SPEC_INTELLIGENCE',
