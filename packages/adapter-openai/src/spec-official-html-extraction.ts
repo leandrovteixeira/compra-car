@@ -45,8 +45,9 @@ export function recoverOfficialHtmlNumericExcerpt(
   '\\^$.*+?()[]{}|'.includes(ch)?'\\'+ch:ch).join('');
  const regex=new RegExp('(?<![0-9])'+escape(number)+'\\s*'+escape(unit)+'(?![a-zA-Z0-9])','giu');
  const matches=[...source.matchAll(regex)];
- if(matches.length!==1||matches[0]?.index===undefined)return null;
+ if(matches.length!==1)return null;
  const m=matches[0];
+ if(!m||m.index===undefined)return null;
  return source.slice(Math.max(0,m.index-80),
   Math.min(source.length,m.index+m[0].length+80)).trim();
 }
