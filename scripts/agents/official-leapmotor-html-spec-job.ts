@@ -172,8 +172,13 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
   startedAt:input.createdAt,completedAt:now,
   input:{productId:1237,modelYear:2027,sourceUrl:OFFICIAL_URL,
    sourceSha256:hash,brandSourceRunId:brandRun.id},
-  summary:{claims:observations.length,newSpecCandidates:newSpecs,
-   ambiguousSpecCandidates:ambiguous,approvedAliasMatches:aliasMatches,
+  summary:{claims:observations.length,extractedClaims:extraction.claims.length+extraction.rejected.length,
+   rejectedClaims:extraction.rejected.length,
+   rejectedReasons:extraction.rejected.reduce<Record<string,number>>((counts,item)=>{
+    counts[item.reason]=(counts[item.reason]??0)+1;return counts;
+   },{}),
+   coverageStatus:extraction.rejected.length>0?'PARTIAL_EVIDENCE_REVIEW':'SOURCE_EVIDENCE_VALIDATED',
+   newSpecCandidates:newSpecs,ambiguousSpecCandidates:ambiguous,approvedAliasMatches:aliasMatches,
    sourceEvidence:extraction.claims.map(x=>({...x})),aiCalls:1,
    estimatedCostUsd:extraction.costUsd,canonicalWrites:false,
    productSpecWrites:false,noMYInference:true},
