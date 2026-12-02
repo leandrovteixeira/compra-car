@@ -99,10 +99,24 @@ BEGIN
  IF v_spec.id IS NULL OR v_spec.type<>v_kind OR v_spec.spec_set<>v_alias.category_key
  THEN RETURN pg_catalog.jsonb_build_object('status','CANONICAL_SPEC_MISMATCH');END IF;
  v_policy:=public.s27f_resolve_spec_source_validity(p_product_id,v_spec.id,doc.id);
- IF v_policy->>'status' NOT IN ('DIRECT_SOURCE_VALID','CARRYOVER_ELIGIBLE')
+ IF v_policy->>'status' NOT IN ('DIRECT_SOURCE_VALID','CARRYOVER_ELIGIBLE') OR
+    v_policy->>'sectionScope' IS DISTINCT FROM 'EQUIPMENT_5_COL'
  THEN RETURN pg_catalog.jsonb_build_object('status','SOURCE_CARRYOVER_BLOCKED',
   'sourceDecision',v_policy);END IF;
  IF v_kind='numeric' THEN
+  -- Canonical storage units differ legitimately from display units.
+  -- Check the configured presentation factor, not simple string equality.
+  IF NOT (
+    (lower(coalesce(v_spec.unit,''))=
+       lower(coalesce(nullif(v_spec.display_unit_pt,''),v_spec.unit,''))
+       AND abs(v_spec.display_multiplier-1::numeric)<0.00000001) OR
+    (lower(coalesce(v_spec.unit,''))='nm' AND
+       lower(coalesce(v_spec.display_unit_pt,''))='kgfm' AND
+       abs(v_spec.display_multiplier-0.101971621297793::numeric)<0.00000001) OR
+    (lower(coalesce(v_spec.unit,'')) IN ('inch','in') AND
+       lower(coalesce(v_spec.display_unit_pt,'')) IN ('pol','polegada','polegadas') AND
+       abs(v_spec.display_multiplier-1::numeric)<0.00000001)
+  ) THEN RETURN pg_catalog.jsonb_build_object('status','CANONICAL_DISPLAY_CONVERSION_INVALID'); END IF;
   IF src->>'availability'<>'STANDARD' OR
      coalesce(src->>'value','') !~ '^-?[0-9]+([.,][0-9]+)?$' OR
      lower(coalesce(src->>'unit',''))<>lower(coalesce(v_spec.unit,''))
