@@ -23,7 +23,7 @@ export function isOfficialHtmlVehicleMetadataLabel(label:string):boolean {
  if(typeof label!=='string')return true;
  const normalized=label.trim().normalize('NFD')
   .replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[\s_-]+/gu,' ');
- return /^(?:model year|ano modelo|brand|marca|preco|price|modelo|model|version|versao|powertrain type|powertrain classification|tipo de motorizacao|tipo de propulsao|tipo de trem de forca)$/u.test(normalized);
+ return /^(?:model year|ano modelo|brand|marca|preco|price|modelo|model|version|versao|commercial version|versao comercial|version label|model name|nome do modelo|powertrain type|powertrain classification|tipo de motorizacao|tipo de propulsao|tipo de trem de forca)$/u.test(normalized);
 }
 
 
