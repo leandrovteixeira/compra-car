@@ -91,6 +91,17 @@ function linkedUrls(html: string, base: string, allowed: readonly string[]): str
   return [...discovered];
 }
 
+/** URLs embedded in JS/JSON are navigation hints only; HTTP-check every candidate. */
+function embeddedConfiguratorUrls(html:string,base:string,domains:readonly string[]):string[]{
+ const found=new Set<string>();
+ const normalized=html.replace(/\\\//gu,'/');
+ for(const match of normalized.matchAll(/(?:https:\/\/[a-z0-9.-]+)?\/(?:[a-z0-9_-]+\/){0,4}(?:monte|configurar|configure|configurador)(?:\.html)?(?:#[a-z0-9_-]+)?/giu)){
+  const candidate=officialUrl(match[0],base,domains);
+  if(candidate&&kindForUrl(candidate)==='CONFIGURATOR')found.add(candidate);
+  if(found.size>=12)break;
+ }
+ return [...found];
+}
 function kindForUrl(url: string): ConnectorSourceEntry['type'] | null {
   const path = new URL(url).pathname.toLowerCase();
   // Prevent sitemap-only navigation, checkout and media pages from being
@@ -147,6 +158,7 @@ export async function expandBrandProductSources(
   input: BrandConnectorResearchInput,
   research: BrandConnectorResearch,
   fetcher: Fetcher = fetch,
+  sourceSeedUrls: readonly string[] = [],
 ): Promise<{ research: BrandConnectorResearch; report: BrandSourceExpansionReport }> {
   const startedAt = Date.now();
   const stats: NetworkStats = {httpRequests:0,httpFailedRequests:0,httpRedirects:0,htmlBytesDownloaded:0};
@@ -158,12 +170,19 @@ export async function expandBrandProductSources(
     .filter((u): u is string => u !== null);
   const indexes = [...new Set(seed)].slice(0, MAX_INDEXES);
   const candidates: LinkedPage[] = [];
+  const configuratorCandidates=new Set<string>();
+  for(const raw of sourceSeedUrls.slice(0,12)){
+    const url=officialUrl(raw,raw,domains);
+    if(url&&kindForUrl(url)==='CONFIGURATOR')configuratorCandidates.add(url);
+  }
   let checked = 0;
   const indexStart = Date.now();
   for (const index of indexes) {
     const page = await officialHtml(index, domains, fetcher, stats);
     if (!page) continue;
     checked++;
+    for(const url of embeddedConfiguratorUrls(page.html,page.url,domains))
+      configuratorCandidates.add(url);
     for (const url of [
       ...linkedUrls(page.html, page.url, domains),
       ...findEmbeddedProductUrls(page.html, page.url, domains),
@@ -207,7 +226,6 @@ export async function expandBrandProductSources(
   let verified = 0;
   let productPagesWithBrlAmount = 0;
   let productPagesWithPriceTermsOnly = 0;
-  const configuratorCandidates = new Set<string>();
   const productStart = Date.now();
   // Bounded concurrency: at most four in-flight official product pages.
   for (let i = 0; i < discovered.length; i += 4) {
@@ -221,7 +239,8 @@ export async function expandBrandProductSources(
         continue;
       }
       verified++;
-      for (const link of linkedUrls(page.html,page.url,domains)) {
+      for (const link of [...linkedUrls(page.html,page.url,domains),
+        ...embeddedConfiguratorUrls(page.html,page.url,domains)]) {
         if(kindForUrl(link)==='CONFIGURATOR')configuratorCandidates.add(link);
       }
       const signals = pageSignals(page.html);
