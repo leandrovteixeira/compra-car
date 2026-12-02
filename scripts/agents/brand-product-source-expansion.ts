@@ -99,7 +99,8 @@ function kindForUrl(url: string): ConnectorSourceEntry['type'] | null {
       /\/(?:pedido|pedidos|login|checkout|reserve|reserva|carrinho|configurador)$/u.test(path))
     return null;
   // A product page is a concrete leaf, not a generic model index.
-  if (/\/(?:modelos|veiculos(?:-[a-z]+){0,2}|carros|suvs|electric-vehicles|hybrid-vehicles|commercial-vehicles|utilitarios)\/[a-z0-9][a-z0-9-]*(?:\.html)?$/u.test(path))
+  if (/\/(?:modelos|veiculos(?:-[a-z]+){0,2}|carros|suvs|electric-vehicles|hybrid-vehicles|commercial-vehicles|utilitarios)\/[a-z0-9][a-z0-9-]*(?:\.html)?$/u.test(path) ||
+      /^\/[a-z]+[0-9][a-z0-9-]{0,20}\.html$/u.test(path))
     return 'MODEL_PAGE';
   if (/\/(?:configurador|configure|monte-o-seu)(?:\/|$)/u.test(path) ||
       /\/(?:monte|configurar|configurador)(?:\.html)?$/u.test(path))
@@ -264,7 +265,13 @@ export async function expandBrandProductSources(
   // An official storefront home page is not a per-vehicle MODEL_PAGE.
   // Retain its URL under the configured CONFIGURATOR type, or classify it
   // as OTHER_OFFICIAL if there is no configurator entry.
+  const verifiedConfiguratorByUrl=new Map(verifiedConfigurators.map(e=>[e.url,e]));
   const existingEntries = research.sourceEntries.flatMap(e => {
+    if(e.type==='CONFIGURATOR') {
+      const url=officialUrl(e.url,e.url,domains);
+      const verifiedEntry=url?verifiedConfiguratorByUrl.get(url):null;
+      return [verifiedEntry?{...e,notes:verifiedEntry.notes}:e];
+    }
     if (e.type !== 'MODEL_PAGE') return [e];
     let isRoot = false;
     try { isRoot = new URL(e.url).pathname === '/'; } catch { /* validated later */ }
