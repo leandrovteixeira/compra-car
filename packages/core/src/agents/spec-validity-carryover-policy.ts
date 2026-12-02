@@ -4,10 +4,10 @@
  * PDF publication year is never inferred to be a model year.
  * Pure, side-effect-free. Never copies a sibling MMV's values.
  */
-export type SpecValidityStatus27F='CARRYOVER_ELIGIBLE'|'DIRECT_SOURCE_VALID'|'SOURCE_ATTESTATION_REQUIRED'|'IDENTITY_MISMATCH'|'BEFORE_EFFECTIVE_MY'|'AFTER_SOURCE_EXPIRY'|'GENERATION_CHANGE_BLOCKED'|'FACELIFT_REVALIDATION_REQUIRED'|'VERSION_CHANGE_BLOCKED'|'SPEC_OVERRIDE_SUPERSEDED'|'UNVERIFIED_CHANGE_PENDING'|'SPEC_SOURCE_MISSING';
+export type SpecValidityStatus27F='CARRYOVER_ELIGIBLE'|'DIRECT_SOURCE_VALID'|'SOURCE_ATTESTATION_REQUIRED'|'IDENTITY_MISMATCH'|'BEFORE_EFFECTIVE_MY'|'AFTER_SOURCE_EXPIRY'|'MONITORING_GAP'|'GENERATION_CHANGE_BLOCKED'|'FACELIFT_REVALIDATION_REQUIRED'|'VERSION_CHANGE_BLOCKED'|'SPEC_OVERRIDE_SUPERSEDED'|'UNVERIFIED_CHANGE_PENDING'|'SPEC_SOURCE_MISSING';
 export type SpecValidityScope27F=Readonly<{
  market:string;brand:string;model:string;mmvId:string;generationKey:string;
- effectiveFromMy:number;effectiveUntilMy:number|null;
+ effectiveFromMy:number;effectiveUntilMy:number|null;checkedThroughMy:number;
  validityStatus:'VERIFIED'|'PENDING'|'REVOKED';
  sourceSha256:string;versionLabel:string;
 }>;
@@ -59,6 +59,8 @@ export function resolveSpecValidity27F(input:{
  if(t.modelYear<s.effectiveFromMy)return result('BEFORE_EFFECTIVE_MY');
  if(s.effectiveUntilMy!==null&&t.modelYear>s.effectiveUntilMy)
   return result('AFTER_SOURCE_EXPIRY');
+ if(!validMy(s.checkedThroughMy)||s.checkedThroughMy<t.modelYear)
+  return result('MONITORING_GAP','NO_VERIFIED_GENERATION_MONITORING_FOR_TARGET_MY');
  const relevant=input.changes.filter(c=>c.mmvId===s.mmvId&&
    c.effectiveMy>s.effectiveFromMy&&c.effectiveMy<=t.modelYear&&
    validMy(c.effectiveMy)&&
