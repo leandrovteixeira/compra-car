@@ -59,6 +59,8 @@ type JobRow = {
     sourceAuditOnly?: boolean;
     sourceAuditProductId?: number;
     specApprovedAliasFindingId?: string;
+    specCarryoverFusionRunId?: string;
+    specCarryoverProductId?: number;
     xlsAliasReusePreviewOnly?: boolean;
     xlsAliasReuseFusionRunId?: string;
     xlsReviewPreviewOnly?: boolean;
@@ -187,6 +189,44 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.specCarryoverFusionRunId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Ford'||job.input.specCarryoverProductId!==1236||
+         !/^[0-9a-f-]{36}$/iu.test(job.input.specCarryoverFusionRunId))
+        throw new Error('S27F_CARRYOVER_QA_SCOPE_DENIED');
+      // Source-level approval is separately checked inside this
+      // service-role-only transaction. Missing or stale source applicability
+      // creates NO product values. All rows use canonical alias and unit gates.
+      const {data:receipt,error:carryError}=await client.rpc(
+        's27f_run_verified_carryover',{
+          p_product_id:1236,
+          p_fusion_run_id:job.input.specCarryoverFusionRunId,
+          p_dry_run:false
+        }
+      );
+      if(carryError)throw new Error('S27F_CARRYOVER_BATCH_FAILED');
+      const status=typeof receipt?.status==='string'?receipt.status:'UNEXPECTED';
+      if(!['PROCESSED','SOURCE_ATTESTATION_REQUIRED'].includes(status))
+        throw new Error('S27F_CARRYOVER_RECEIPT_INVALID');
+      const {error:runError}=await client.from('agent_runs').insert({
+        id:job.id,agent_type:'SPEC_INTELLIGENCE',status:'COMPLETED',
+        market:'BR',brand:'Ford',provider:'deterministic',
+        run_mode:'SOURCE_VALIDITY_CARRYOVER_APPLICATION',
+        schema_version:'S27F-VALIDITY-CARRYOVER.1',
+        started_at:job.created_at,completed_at:new Date().toISOString(),
+        input:{productId:1236,sourceFusionRunId:job.input.specCarryoverFusionRunId},
+        summary:{receipt,aiCalls:0,estimatedCostUsd:0,
+          policy:'VERIFIED_SOURCE_VALIDITY_WITH_GENERATION_AND_SPEC_EVENTS'},
+        config_snapshot:{qaOnly:true,sourceScopeApprovalRequired:true}
+      });
+      if(runError){
+        console.error('[s27f] audit run persist unavailable; receipts remain in DB',job.id);
+        await completeWithoutRun(job.id);
+      }else await complete(job.id,job.id);
+      await journal('SUCCESS',job.id);
+      log('S27F source validity carryover: '+JSON.stringify({status,runId:job.id}));
+      return;
+    }
     if(job.input.specApprovedAliasFindingId){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
         job.brand!=='Ford'||!/^[-a-f0-9]{36}$/iu.test(job.input.specApprovedAliasFindingId))
@@ -673,13 +713,16 @@ for (;;) {
       const aliasReuseCode=job.input.xlsAliasReusePreviewOnly===true &&
         error instanceof Error && /^S27E_ALIAS_REUSE_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
+      const validityCode=job.input.specCarryoverFusionRunId &&
+        error instanceof Error && /^S27F_CARRYOVER_[A-Z0-9_]{3,70}$/u.test(error.message)?
+          error.message:null;
       const aliasStageCode=job.input.xlsReviewPreviewOnly===true &&
         error instanceof Error && error.message==='S27E_ALIAS_REUSE_STAGE_FAILED'?
           error.message:null;
       const aliasAutoCode=job.input.specApprovedAliasFindingId &&
         error instanceof Error && /^S27E_ALIAS_AUTO_[A-Z0-9_]{3,70}$/u.test(error.message)
           ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??'AGENT_JOB_EXECUTION_FAILED';
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
