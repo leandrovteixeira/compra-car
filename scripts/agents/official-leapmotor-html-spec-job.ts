@@ -32,15 +32,22 @@ export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:stri
  if(!(source.headers.get('content-type')??'').includes('text/html'))
    throw new Error('SPEC_HTML_OFFICIAL_CONTENT_TYPE_INVALID');
  const html=await source.text();
- if(html.length<2000||html.length>250000)throw new Error('SPEC_HTML_SIZE_INVALID');
- const h1=/<h1[^>]*>([\s\S]*?)<\/h1>/iu.exec(html)?.[1]??'';
- const heading=flatten(h1).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ if(html.length<2000||html.length>2_000_000)
+  throw new Error('SPEC_HTML_SIZE_INVALID');
+ const headings=[...html.matchAll(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/giu)]
+  .map(m=>flatten(m[1]??'').normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/gu,'').toLowerCase());
+ const heading=headings.find(h=>h.includes('b10')&&h.includes('ultra-hibrido'))??'';
  if(!heading.includes('b10')||!heading.includes('ultra-hibrido')||
     !heading.includes('2027')||!heading.includes('reev'))
   throw new Error('SPEC_HTML_OFFICIAL_VERSION_YEAR_MISSING');
- const plain=flatten(html);
- if(!plain.includes('B10 Ultra-Híbrido')||!plain.includes('2027')||
-    !plain.includes('18,8 kWh'))throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
+ const fullPlain=flatten(html);
+ const anchor=fullPlain.indexOf('Leapmotor B10 Ultra-Híbrido 2027');
+ if(anchor<0||!fullPlain.includes('18,8 kWh'))
+  throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
+ // A large OEM page may carry menu/analytics/other-model markup.
+ // Only the contiguous B10 REEV article is sent to the paid extractor.
+ const plain=fullPlain.slice(Math.max(0,anchor-100),anchor+60000);
  const hash=fingerprint(html);
  return {plain,hash};
 }
