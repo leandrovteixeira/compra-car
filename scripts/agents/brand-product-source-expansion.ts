@@ -265,7 +265,8 @@ export async function expandBrandProductSources(
   // An official storefront home page is not a per-vehicle MODEL_PAGE.
   // Retain its URL under the configured CONFIGURATOR type, or classify it
   // as OTHER_OFFICIAL if there is no configurator entry.
-  const verifiedConfiguratorByUrl=new Map(verifiedConfigurators.map(e=>[e.url,e]));
+  const verifiedConfiguratorByUrl=new Map<string,ConnectorSourceEntry>(
+    verifiedConfigurators.map(e=>[e.url,e] as const));
   const existingEntries = research.sourceEntries.flatMap(e => {
     if(e.type==='CONFIGURATOR') {
       const url=officialUrl(e.url,e.url,domains);
