@@ -30,6 +30,26 @@ describe('S27D Ford source quality gate',()=>{
    value:null,availability:'UNKNOWN',eligibleForCatalogApplication:false});
   expect(v.sourceQualityReasons).toContain('PDF_CAPACITY_COLUMN_COUNT_UNVERIFIED');
  });
+ it('does not confuse equipment height or cargo tie-down points with dimensions',()=>{
+  for(const [label,section,value] of [
+   ['Ajuste elétrico da altura dos faróis','EXTERIOR',null],
+   ['Pontos de amarração de carga','INTERIOR','6']
+  ] as const){
+   const p=proposal({
+    concept:label,value,availability:'STANDARD',decision:'REVIEW_REQUIRED',
+    reason:'BOTH_OFFICIAL_SOURCES_CORROBORATE',
+    evidence:[
+     {...pdf,concept:label,rawLabel:label,value,availability:'STANDARD',
+      evidenceExcerpt:'Seção: '+section+' | Linha: '+label},
+     {...html,concept:label,rawLabel:label,value,availability:'STANDARD'}
+    ]
+   });
+   expect(gateFordXlsSourceQuality27([p])[0]).toMatchObject({
+    quality:'CORROBORATED',decision:'REVIEW_REQUIRED',
+    eligibleForCatalogApplication:false
+   });
+  }
+ });
  it('keeps non-capacity dual-source rows reviewable but not auto-applicable',()=>{
   const p=proposal({concept:'Faróis de neblina em Led',value:null,availability:'STANDARD',
    decision:'REVIEW_REQUIRED',reason:'BOTH_OFFICIAL_SOURCES_CORROBORATE',
