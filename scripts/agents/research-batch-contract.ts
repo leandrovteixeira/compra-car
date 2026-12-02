@@ -83,8 +83,12 @@ export function makeResearchBatch(
    product_id:snapshot.product_id,mmv_id:snapshot.mmv_id};
   const proposal={field:item.field,raw_value:item.raw_value,unit:item.unit,
    notes:item.notes,source_excerpt:item.source_excerpt};
+  // Proposal identity excludes prose, URLs and excerpts, which often change
+  // between searches. New evidence should revise a finding, not duplicate it.
   const fingerprint=sha(JSON.stringify([
-   item.agent,snapshot.market,subject,item.finding_type,proposal,
+   item.agent,snapshot.market,subject,item.finding_type,
+   item.field.trim().toLowerCase(),item.raw_value.trim(),
+   item.unit?.trim().toLowerCase()??null,
   ]));
   if(fingerprints.has(fingerprint))continue;
   fingerprints.add(fingerprint);
