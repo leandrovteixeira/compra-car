@@ -277,4 +277,41 @@ describe('universal Brand Connector product-source expansion',()=>{
    expect(result.research.warnings.some(x=>x.includes('could not be HTTP-verified'))).toBe(true);
  });
 
+ it('verifies a user-evidenced official configurator URL without OpenAI calls',async()=>{
+  const url='https://www.leapmotor.com.br/b10/monte.html';
+  const fetcher:typeof fetch=async u=>new Response(String(u)===url?
+    '<h1>B10 Ultra-Híbrido / Elétrico</h1><h2>Itens de Série</h2>':'',
+    {status:String(u)===url?200:404,headers:{'content-type':'text/html'}});
+  const result=await expandBrandProductSources(
+    {brand:'Leapmotor',market:'BR',mode:'discover'},
+    {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[],
+      evidence:[{url,title:'Oficial',excerpt:'Monte'}]},
+    fetcher,[url+'#versao','https://malicious.example/b10/monte.html']);
+  expect(result.report.configuratorsHttpVerified).toBe(1);
+  expect(result.report.configuratorsVariantVerified).toBe(0);
+  expect(result.research.sourceEntries).toContainEqual(expect.objectContaining({
+   type:'CONFIGURATOR',url,notes:expect.stringContaining('VERSION_SELECTION_UNVERIFIED')
+  }));
+  expect(JSON.stringify(result)).not.toContain('malicious.example');
+ });
+ it('finds configurator URLs embedded in JS/JSON, not just anchor tags',async()=>{
+  const baseUrl='https://www.leapmotor.com.br',configure=baseUrl+'/b10/monte.html';
+  const fetcher:typeof fetch=async url=>{
+   const value=String(url);
+   const body=value===baseUrl+'/b10.html'
+     ? '<script>window.paths=["\\/b10\\/monte.html#versao"]</script>':
+       value===configure?'<div>Itens de Série</div>':'';
+   return new Response(body,{status:body?200:404,headers:{'content-type':'text/html'}});
+  };
+  const result=await expandBrandProductSources(
+   {brand:'Leapmotor',market:'BR',mode:'discover'},
+   {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+      {type:'MODEL_PAGE',url:baseUrl+'/b10.html',priority:1}],
+      evidence:[{url:baseUrl+'/b10.html',title:'B10',excerpt:'B10'}]},
+   fetcher);
+  expect(result.report.configuratorsDiscovered).toBe(1);
+  expect(result.report.configuratorsHttpVerified).toBe(1);
+  expect(result.report.configuratorsVariantVerified).toBe(0);
+ });
+
 });
