@@ -17,6 +17,21 @@ export async function GET(
   if (!detail) return NextResponse.json({ error: 'NAO_ENCONTRADO' }, { status: 404 });
   let canonicalOptions: {id:number;code:string;label:string;type:string;group:string;unit:string|null}[]=[];
   let specReviewHints: {code:string;label:string;score:number;reasons:readonly string[]}[]=[];
+  let semanticSuggestions:{version:string;action:string;codes:string[]} | null=null;
+  if(detail.run.agentType==='SPEC_INTELLIGENCE'){
+    const {data:hint}=await createPrivilegedAdminClient()
+      .from('agent_finding_semantic_hints')
+      .select('algorithm_version,suggested_action,candidate_codes')
+      .eq('finding_id',id)
+      .order('generated_at',{ascending:false}).limit(1).maybeSingle();
+    if(hint&&Array.isArray(hint.candidate_codes)){
+      semanticSuggestions={
+        version:String(hint.algorithm_version),
+        action:String(hint.suggested_action),
+        codes:hint.candidate_codes.filter((x:unknown):x is string=>typeof x==='string'),
+      };
+    }
+  }
   if(detail.run.agentType==='SPEC_INTELLIGENCE'){
     const kind=detail.finding.proposal?.kind;
     if(kind==='binary'||kind==='numeric'||kind==='scale'){
@@ -46,6 +61,7 @@ export async function GET(
     findingId: detail.finding.id,
     canonicalOptions,
     specReviewHints,
+    semanticSuggestions,
     title: detail.finding.title,
     summary: detail.finding.summary,
     sourceAgent: detail.run.agentType,
