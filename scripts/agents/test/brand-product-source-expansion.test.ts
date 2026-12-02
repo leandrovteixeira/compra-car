@@ -230,4 +230,51 @@ describe('universal Brand Connector product-source expansion',()=>{
   ]);
   expect(result.research.warnings.some(x=>x.includes('could not be verified'))).toBe(true);
  });
+ it('discovers the real B10 configurator instead of treating b10.html as the configurator',async()=>{
+   const root='https://www.leapmotor.com.br';
+   const fixtures:Record<string,string>={
+     [root+'/']:'<a href="/b10.html">B10</a><a href="/c10.html">C10</a>',
+     [root+'/b10.html']:'<h1>Leapmotor B10</h1><a href="/b10/monte.html#versao">Monte o seu B10</a>',
+     [root+'/c10.html']:'<h1>Leapmotor C10</h1>',
+     [root+'/b10/monte.html']:'<h1>Monte o seu B10</h1><div>B10 Elétrico</div><div>B10 Ultra-Híbrido</div><h2>Itens de série</h2>',
+   };
+   const fetcher:typeof fetch=async url=>new Response(fixtures[String(url)]??'',{
+     status:fixtures[String(url)]===undefined?404:200,
+     headers:{'content-type':'text/html'},
+   });
+   const result=await expandBrandProductSources(
+    {brand:'Leapmotor',market:'BR',mode:'discover'},
+    {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+      {type:'MODEL_INDEX',url:root+'/',priority:1},
+      {type:'MODEL_PAGE',url:root+'/b10.html',priority:1},
+      {type:'CONFIGURATOR',url:root+'/b10.html',priority:2},
+    ],evidence:[{url:root+'/',title:'Official index',excerpt:'B10 C10'}]},
+    fetcher);
+   const config=result.research.sourceEntries.find(x=>
+      x.type==='CONFIGURATOR'&&x.url===root+'/b10/monte.html');
+   expect(config).toBeDefined();
+   expect(config?.notes).toContain('VERSION_SELECTION_UNVERIFIED');
+   expect(result.research.warnings.some(x=>
+      x.includes('no variant-specific equipment is verified'))).toBe(true);
+   expect(result.research.evidence.some(x=>
+      x.url===root+'/b10/monte.html' && x.excerpt.includes('NOT validated'))).toBe(true);
+   expect(result.report.productPagesVerified).toBeGreaterThanOrEqual(1);
+ });
+ it('does not mark unreachable configurators as verified',async()=>{
+   const root='https://www.leapmotor.com.br';
+   const fetcher:typeof fetch=async url=>new Response(
+     String(url)===root+'/b10.html'?'<a href="/b10/monte.html">Monte</a>':'',
+     {status:String(url)===root+'/b10.html'?200:404,
+      headers:{'content-type':'text/html'}});
+   const result=await expandBrandProductSources(
+     {brand:'Leapmotor',market:'BR',mode:'discover'},
+     {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+       {type:'MODEL_PAGE',url:root+'/b10.html',priority:1},
+     ],evidence:[{url:root+'/b10.html',title:'B10',excerpt:'B10'}]},
+     fetcher);
+   expect(result.research.sourceEntries.some(x=>
+     x.type==='CONFIGURATOR'&&x.url===root+'/b10/monte.html')).toBe(false);
+   expect(result.research.warnings.some(x=>x.includes('could not be HTTP-verified'))).toBe(true);
+ });
+
 });
