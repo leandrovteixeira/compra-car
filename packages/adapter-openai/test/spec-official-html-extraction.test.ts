@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt,validateOfficialHtmlSpecClaims,recoverOfficialHtmlNumericExcerpt} from '../src/spec-official-html-extraction';
+import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt,validateOfficialHtmlSpecClaims,recoverOfficialHtmlNumericExcerpt,decodeOfficialHtmlEntities} from '../src/spec-official-html-extraction';
 
 describe('official HTML spec metadata gate — Leapmotor B10 REEV',()=>{
  it.each([
@@ -94,5 +94,20 @@ describe('bounded OEM numeric evidence recovery',()=>{
   const binary={...claim('218','cv','incorrect'),kind:'binary' as const};
   expect(recoverOfficialHtmlNumericExcerpt(source,binary)).toBeNull();
   expect(recoverOfficialHtmlNumericExcerpt(source,claim('218','password','incorrect'))).toBeNull();
+ });
+});
+
+describe('OEM HTML entity decoding — source/AI parity',()=>{
+ it('decodes named and numeric Portuguese entities without modifying measurements',()=>{
+  const raw='Ultra-H&iacute;brido &eacute; equipado com um motor el&eacute;trico de 218 cv, bateria de 18,8 kWh e 350 litros. &ccedil; &#231; &#xE7;';
+  const decoded=decodeOfficialHtmlEntities(raw);
+  expect(decoded).toContain('Ultra-Híbrido é equipado com um motor elétrico');
+  expect(decoded).toContain('218 cv, bateria de 18,8 kWh e 350 litros');
+  expect(decoded).toContain('ç ç ç');
+  expect(isOfficialHtmlLiteralExcerpt(decoded,
+   'motor elétrico de 218 cv, bateria de 18,8 kWh')).toBe(true);
+ });
+ it('does not decode unknown entities or fabricate numeric values',()=>{
+  expect(decodeOfficialHtmlEntities('A &untrusted; B &#99999999;')).toBe('A &untrusted; B &#99999999;');
  });
 });
