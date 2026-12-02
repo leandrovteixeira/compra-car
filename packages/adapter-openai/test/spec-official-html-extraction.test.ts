@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt,validateOfficialHtmlSpecClaims} from '../src/spec-official-html-extraction';
+import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt,validateOfficialHtmlSpecClaims,recoverOfficialHtmlNumericExcerpt} from '../src/spec-official-html-extraction';
 
 describe('official HTML spec metadata gate — Leapmotor B10 REEV',()=>{
  it.each([
@@ -65,5 +65,34 @@ describe('official HTML evidence recovery — deterministic contract',()=>{
   ]);
   expect(result.claims).toHaveLength(1);
   expect(result.rejected[0]?.reason).toBe('IDENTITY_METADATA');
+ });
+});
+
+describe('bounded OEM numeric evidence recovery',()=>{
+ const source='O B10 Ultra-Híbrido traz motor elétrico traseiro de 218 cv e 240 Nm, associado a bateria de 18,8 kWh.';
+ const claim=(value:string,unit:string,sourceExcerpt:string)=>({
+  ordinal:1,label:'potência motor elétrico',kind:'numeric' as const,
+  rawValue:value,unit,sourceExcerpt
+ });
+ it('recovers an exact source passage when the model paraphrases the quote',()=>{
+  const result=validateOfficialHtmlSpecClaims(source,[
+   claim('218','cv','motor elétrico com 218 cv')
+  ]);
+  expect(result.rejected).toEqual([]);
+  expect(result.claims).toHaveLength(1);
+  expect(result.claims[0]?.sourceExcerpt).toContain('218 cv');
+  expect(result.claims[0]?.evidenceRecovery).toBe('VALUE_ANCHORED_REVIEW_ONLY');
+ });
+ it('refuses values not in the source',()=>{
+  expect(recoverOfficialHtmlNumericExcerpt(source,claim('225','cv','225 cv'))).toBeNull();
+ });
+ it('refuses ambiguous values repeated in the document',()=>{
+  expect(recoverOfficialHtmlNumericExcerpt(source+' Bateria 18,8 kWh.',
+   claim('18,8','kWh','bateria 18,8 kWh'))).toBeNull();
+ });
+ it('does not recover a binary or unsupported unit',()=>{
+  const binary={...claim('218','cv','incorrect'),kind:'binary' as const};
+  expect(recoverOfficialHtmlNumericExcerpt(source,binary)).toBeNull();
+  expect(recoverOfficialHtmlNumericExcerpt(source,claim('218','password','incorrect'))).toBeNull();
  });
 });
