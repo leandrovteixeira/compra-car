@@ -31,6 +31,8 @@ export function gateFordXlsSourceQuality27(
   if(pdf && (/\b4wu\b/u.test(pdfExcerpt)||label==='tracao'&&pdf?.availability==='UNKNOWN'))
    reasons.push('PDF_CLIPPED_DRIVETRAIN_GLYPH');
   if(proposal.decision==='ABSTAIN')reasons.push(proposal.reason);
+  if(proposal.reason==='HTML_MY2027_PRESENCE_ONLY_PDF_VALUE_UNVERIFIED')
+   reasons.push('HTML_CONFIRMED_FEATURE_NOT_NUMERIC_VALUE');
   if(!html)reasons.push('NO_MY2027_HTML_CORROBORATION');
   if(!pdf)reasons.push('NO_PDF_CELL_CORROBORATION');
   const ambiguous=reasons.some(x=>x.startsWith('PDF_')||
