@@ -28,6 +28,41 @@ describe('Ford XLS manufacturer-source fusion',()=>{
   expect(fused.find(x=>x.concept==='Tração')?.decision).toBe('ABSTAIN');
   expect(fused.find(x=>x.concept.startsWith('Degrau'))?.reason).toBe('BOTH_OFFICIAL_SOURCES_CORROBORATE');
  });
+ it('recovers exact OEM connected-app claims and audited Ford spelling variants',()=>{
+  const enriched=html
+   .replace('INTERIOR Painel','Faróis FullLed Luzes de condução diuna (DRL) INTERIOR Painel')
+   .replace('SEGURANÇA TECNOLOGIA','SEGURANÇA Assitente de partida em rampas TECNOLOGIA')
+   .replace('SISTEMA MULTIMIDIA SYNC 4 Sistema',
+     'SISTEMA MULTIMIDIA SYNC 4 Alto falantes AppLink Sistema')
+   .replace('DIMENSÕES E CAPACIDADE','Motor 3.0 V6 Diesel DIMENSÕES E CAPACIDADE')
+   +' CONECTIVIDADE VIA APP FORD Alerta de acionamento do alarme no celular '
+   +'Monitoramento da vida útil do óleo Travamento e destravamento remoto do veículo '
+   +'A Revolução do Segmento';
+  const pdf=[
+   base('Faróis Full Led',null),
+   base('Luzes de condução diurna (DRL)',null),
+   base('Assistente de partida em rampas',null),
+   base('AppLink',null),
+   base('Alerta de acionamento do alarme no celular',null),
+   base('Monitoramento da vida útil do óleo',null),
+   base('Motor 3.0 V6 turbo Diesel',null),
+   base('Alto-falantes','6')
+  ];
+  const htmlClaims=extractFordXlsHtmlClaims27({
+   visibleText:enriched,sha256:'b'.repeat(64),pdfClaims:pdf
+  });
+  expect(htmlClaims).toHaveLength(pdf.length);
+  const fused=reconcileFordXls2027Sources({
+   htmlAssessment:verified,pdfClaims:pdf,htmlClaims
+  });
+  expect(fused.filter(p=>p.reason==='BOTH_OFFICIAL_SOURCES_CORROBORATE')).toHaveLength(7);
+  expect(fused.find(p=>p.concept==='Alto-falantes')).toMatchObject({
+   decision:'REVIEW_REQUIRED',
+   reason:'HTML_MY2027_PRESENCE_ONLY_PDF_VALUE_UNVERIFIED',
+   value:'6'
+  });
+  expect(htmlClaims.every(claim=>claim.sourceUrl.startsWith('https://www.ford.com.br/'))).toBe(true);
+ });
  it('normalizes printed technical and dimensional labels, not guesses',()=>{
   expect(normalizeFordPdfTechnicalClaim27(base('Altura do veículo (mm)','1884')).unit).toBe('mm');
   expect(normalizeFordPdfTechnicalClaim27({...base('Torque',null,'UNKNOWN'),
