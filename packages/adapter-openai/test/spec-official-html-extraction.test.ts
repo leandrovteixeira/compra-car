@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt} from '../src/spec-official-html-extraction';
+import {isOfficialHtmlVehicleMetadataLabel,normalizeOfficialHtmlIdentity,isOfficialHtmlLiteralExcerpt,validateOfficialHtmlSpecClaims} from '../src/spec-official-html-extraction';
 
 describe('official HTML spec metadata gate — Leapmotor B10 REEV',()=>{
  it.each([
@@ -32,5 +32,38 @@ describe('official source literal evidence',()=>{
   expect(isOfficialHtmlLiteralExcerpt(source,'18,8  kWh e motor elétrico')).toBe(true);
   expect(isOfficialHtmlLiteralExcerpt(source,'bateria com 18,8 kWh')).toBe(false);
   expect(isOfficialHtmlLiteralExcerpt(source,'motorização de 220 cv')).toBe(false);
+ });
+});
+
+describe('official HTML evidence recovery — deterministic contract',()=>{
+ const source='Leapmotor B10 Ultra-Híbrido 2027. Bateria 18,8 kWh. Motor de 218 cv. Sete airbags.';
+ const claim=(ordinal:number,label:string,sourceExcerpt:string)=>({
+  ordinal,label,kind:'numeric' as const,rawValue:'18,8',unit:'kWh',sourceExcerpt
+ });
+ it('keeps valid evidence when siblings are metadata, duplicated, or paraphrased',()=>{
+  const result=validateOfficialHtmlSpecClaims(source,[
+   claim(1,'battery capacity','Bateria 18,8 kWh'),
+   claim(2,'model year','Leapmotor B10 Ultra-Híbrido 2027'),
+   claim(1,'battery capacity','Bateria 18,8 kWh'),
+   claim(3,'electric power','Motor com 220 cv'),
+   claim(4,'electric power','Motor de 218 cv')
+  ]);
+  expect(result.claims.map(x=>x.ordinal)).toEqual([1,4]);
+  expect(result.rejected.map(x=>x.reason)).toEqual([
+   'IDENTITY_METADATA','DUPLICATE_ORDINAL','UNVERIFIED_EXCERPT'
+  ]);
+ });
+ it('does not create evidence from hallucinated values',()=>{
+  expect(validateOfficialHtmlSpecClaims(source,[
+   claim(1,'electric power','Motor de 250 cv')
+  ])).toEqual({claims:[],rejected:[{ordinal:1,reason:'UNVERIFIED_EXCERPT'}]});
+ });
+ it('does not transform powertrain identity into catalog specs',()=>{
+  const result=validateOfficialHtmlSpecClaims(source,[
+   claim(1,'powertrain type','Leapmotor B10 Ultra-Híbrido 2027'),
+   claim(2,'battery capacity','Bateria 18,8 kWh')
+  ]);
+  expect(result.claims).toHaveLength(1);
+  expect(result.rejected[0]?.reason).toBe('IDENTITY_METADATA');
  });
 });
