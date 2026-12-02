@@ -122,13 +122,29 @@ BEGIN
  IF NOT FOUND OR spec.spec_set IS DISTINCT FROM v_alias.category_key
  THEN RETURN jsonb_build_object('status','REVIEW_REQUIRED','reason','SPEC_SCOPE_MISMATCH'); END IF;
  target_id:=spec.id;
- -- Fail closed if an explicit unit in the human-facing label disagrees
- -- with the stored canonical unit. Example: kgfm display vs Nm storage.
+ -- Storage and presentation are separate, both must be internally
+ -- consistent. Examples: store 600 Nm, display 61.2 kgfm using the catalog
+ -- factor; store 10 inch and display 10 pol. Never rewrite raw values.
+ IF v_kind='numeric' AND NOT (
+   (pg_catalog.lower(coalesce(spec.unit,''))=
+      pg_catalog.lower(coalesce(nullif(spec.display_unit_pt,''),spec.unit,''))
+     AND pg_catalog.abs(spec.display_multiplier - 1::numeric)<0.00000001) OR
+   (pg_catalog.lower(coalesce(spec.unit,''))='nm' AND
+      pg_catalog.lower(coalesce(spec.display_unit_pt,''))='kgfm' AND
+      pg_catalog.abs(spec.display_multiplier - 0.101971621297793::numeric)<0.00000001) OR
+   (pg_catalog.lower(coalesce(spec.unit,'')) IN ('inch','in') AND
+      pg_catalog.lower(coalesce(spec.display_unit_pt,'')) IN ('pol','polegada','polegadas') AND
+      pg_catalog.abs(spec.display_multiplier - 1::numeric)<0.00000001) OR
+   (pg_catalog.lower(coalesce(spec.unit,''))='years' AND
+      pg_catalog.lower(coalesce(spec.display_unit_pt,'')) IN ('ano','anos') AND
+      pg_catalog.abs(spec.display_multiplier - 1::numeric)<0.00000001)
+ ) THEN RETURN pg_catalog.jsonb_build_object('status','REVIEW_REQUIRED',
+    'reason','CANONICAL_DISPLAY_CONVERSION_INVALID'); END IF;
  IF v_kind='numeric' AND (
    (pg_catalog.lower(coalesce(spec.display_pt,spec.detail_pt,spec.detail,'')) ~ 'kgf[.[:space:]-]*m|kgfm'
-     AND pg_catalog.lower(coalesce(spec.unit,''))<>'kgfm') OR
+     AND pg_catalog.lower(coalesce(nullif(spec.display_unit_pt,''),spec.unit,''))<>'kgfm') OR
    (pg_catalog.lower(coalesce(spec.display_pt,spec.detail_pt,spec.detail,'')) ~ '(^|[^a-z])nm([^a-z]|$)'
-     AND pg_catalog.lower(coalesce(spec.unit,''))<>'nm')
+     AND pg_catalog.lower(coalesce(nullif(spec.display_unit_pt,''),spec.unit,''))<>'nm')
  ) THEN RETURN pg_catalog.jsonb_build_object('status','REVIEW_REQUIRED',
     'reason','CANONICAL_DISPLAY_UNIT_CONFLICT'); END IF;
  v_unit:=nullif(pg_catalog.btrim(src->>'unit'),'');
