@@ -116,3 +116,5 @@ export * from './spec-review-value-commit';
 export * from './s27-orchestration-preflight';
 
 export * from './spec-approved-alias-reuse';
+
+export * from './spec-validity-carryover-policy';
