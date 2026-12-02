@@ -96,13 +96,21 @@ export async function runFipePilot(
  const max=Math.min(40,Math.max(1,Number(env.FIPE_PILOT_MAX_REQUESTS||'25')));
  const budget={count:0,max};
  const {data:mmvs,error:mmvError}=await db.from('agent_fipe_unmapped_mmvs')
-   .select('mmv_id,brand,model,official_version_label,powertrain_label').order('brand').limit(100);
+   .select('mmv_id,brand,model,official_version_label').order('brand').limit(100);
  if(mmvError)throw new Error('FIPE_UNMAPPED_MMVS_UNAVAILABLE');
+ const scopedIds=(mmvs||[]).filter(x=>
+   (!scope.brand||normalize(x.brand)===normalize(scope.brand))&&
+   (!scope.mmvId||x.mmv_id===scope.mmvId)).map(x=>x.mmv_id);
+ const {data:mmvPowertrains,error:powertrainError}=scopedIds.length?
+  await db.from('catalog_mmvs').select('id,powertrain_label').in('id',scopedIds):
+  {data:[],error:null};
+ if(powertrainError)throw new Error('FIPE_MMV_POWERTRAIN_UNAVAILABLE');
+ const powertrainById=new Map((mmvPowertrains??[]).map(x=>[x.id,x.powertrain_label]));
  const targets=(mmvs||[]).filter(x=>
    (!scope.brand || normalize(x.brand)===normalize(scope.brand)) &&
    (!scope.mmvId || x.mmv_id===scope.mmvId)
  ).map(x=>({
-   id:x.mmv_id,brand:x.brand,model:x.model,official_version_label:x.official_version_label,powertrain_label:x.powertrain_label,
+   id:x.mmv_id,brand:x.brand,model:x.model,official_version_label:x.official_version_label,powertrain_label:powertrainById.get(x.mmv_id)??null,
  })) as Mmv[];
  if(!targets.length){
    log(JSON.stringify({requests:0,requestLimit:max,targets:0,
