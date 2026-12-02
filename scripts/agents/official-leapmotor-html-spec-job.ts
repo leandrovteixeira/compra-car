@@ -19,8 +19,33 @@ const flatten=(html:string)=>html
  .replace(/&amp;/giu,'&')
  .replace(/&quot;|&#34;/giu,'"')
  .replace(/\s+/gu,' ').trim();
+export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:string;hash:string}>{
+ const source=await fetch(OFFICIAL_URL,{redirect:'follow',
+  headers:{accept:'text/html','accept-language':'pt-BR,pt;q=0.9'},
+  signal:AbortSignal.timeout(30000)});
+ const resolved=new URL(source.url);
+ if(resolved.protocol!=='https:'||resolved.hostname!=='www.media.stellantis.com'||
+   resolved.pathname!==new URL(OFFICIAL_URL).pathname)
+   throw new Error('SPEC_HTML_OFFICIAL_REDIRECT_DENIED');
+ if(!source.ok||source.status>=300)
+   throw new Error('SPEC_HTML_OFFICIAL_HTTP_'+source.status);
+ if(!(source.headers.get('content-type')??'').includes('text/html'))
+   throw new Error('SPEC_HTML_OFFICIAL_CONTENT_TYPE_INVALID');
+ const html=await source.text();
+ if(html.length<2000||html.length>250000)throw new Error('SPEC_HTML_SIZE_INVALID');
+ const h1=/<h1[^>]*>([\s\S]*?)<\/h1>/iu.exec(html)?.[1]??'';
+ const heading=flatten(h1).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ if(!heading.includes('b10')||!heading.includes('ultra-hibrido')||
+    !heading.includes('2027')||!heading.includes('reev'))
+  throw new Error('SPEC_HTML_OFFICIAL_VERSION_YEAR_MISSING');
+ const plain=flatten(html);
+ if(!plain.includes('B10 Ultra-Híbrido')||!plain.includes('2027')||
+    !plain.includes('18,8 kWh'))throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
+ const hash=fingerprint(html);
+ return {plain,hash};
+}
 export async function runOfficialLeapmotorHtmlSpecQa(input:{
- db:Db;jobId:string;createdAt:string;productId:number;apiKey:string;
+ db:Db;jobId:string;createdAt:string;productId:number;apiKey:string;preflight?:{plain:string;hash:string};
 }):Promise<{runId:string;claims:number;newSpecs:number;ambiguous:number;aliasMatches:number;costUsd:number}>{
  if(input.productId!==1237||!/^[0-9a-f-]{36}$/iu.test(input.jobId)||
    !input.apiKey?.trim())
@@ -40,23 +65,7 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
  if(brandError||!brandRun||brandRun.status!=='COMPLETED'||
     brandRun.agent_type!=='BRAND_CONNECTOR'||brandRun.brand!=='Leapmotor'||
     brandRun.market!=='BR')throw new Error('SPEC_HTML_BRAND_SOURCE_MISSING');
- const source=await fetch(OFFICIAL_URL,{redirect:'manual',
-  headers:{accept:'text/html','accept-language':'pt-BR,pt;q=0.9'},
-  signal:AbortSignal.timeout(30000)});
- if(!source.ok||source.status>=300||
-  !(source.headers.get('content-type')??'').includes('text/html'))
-   throw new Error('SPEC_HTML_OFFICIAL_FETCH_FAILED');
- const html=await source.text();
- if(html.length<2000||html.length>250000)throw new Error('SPEC_HTML_SIZE_INVALID');
- const h1=/<h1[^>]*>([\s\S]*?)<\/h1>/iu.exec(html)?.[1]??'';
- const heading=flatten(h1).normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
- if(!heading.includes('b10')||!heading.includes('ultra-hibrido')||
-    !heading.includes('2027')||!heading.includes('reev'))
-  throw new Error('SPEC_HTML_OFFICIAL_VERSION_YEAR_MISSING');
- const plain=flatten(html);
- if(!plain.includes('B10 Ultra-Híbrido')||!plain.includes('2027')||
-    !plain.includes('18,8 kWh'))throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
- const hash=fingerprint(html);
+ const {plain,hash}=input.preflight??await preflightOfficialLeapmotorHtmlSpecQa();
  const {data:rawCatalog,error:catalogError}=await input.db.from('specs')
   .select('id,code,type,display_pt,detail_pt,detail,unit')
   .eq('is_active',true).limit(2000);
