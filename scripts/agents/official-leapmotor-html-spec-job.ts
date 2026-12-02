@@ -151,7 +151,7 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
    sourceSha256:hash,brandSourceRunId:brandRun.id},
   summary:{claims:observations.length,newSpecCandidates:newSpecs,
    ambiguousSpecCandidates:ambiguous,approvedAliasMatches:aliasMatches,
-   sourceEvidence:extraction.claims,aiCalls:1,
+   sourceEvidence:extraction.claims.map(x=>({...x})),aiCalls:1,
    estimatedCostUsd:extraction.costUsd,canonicalWrites:false,
    productSpecWrites:false,noMYInference:true},
   configSnapshot:{qaOnly:true,sourceAuthority:'MANUFACTURER',
