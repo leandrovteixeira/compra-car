@@ -3,7 +3,7 @@
  * No new approvals and no speculative product_specs writes.
  */
 import {createHash,randomUUID} from 'node:crypto';
-import {extractOfficialHtmlSpecClaims} from '@compra-car/adapter-openai';
+import {extractOfficialHtmlSpecClaims,decodeOfficialHtmlEntities} from '@compra-car/adapter-openai';
 import {classifySupervisedSpecClaims27,
  type SupervisedSpecCatalog27,type SupervisedSpecAlias27} from '@compra-car/core/agents';
 import {AgentPlatformSupabaseAdapter,createLegacySupabaseClient} from '@compra-car/adapter-supabase';
@@ -11,14 +11,10 @@ import type {AgentRunBundle,AgentObject} from '@compra-car/core/agent-platform';
 type Db=ReturnType<typeof createLegacySupabaseClient>;
 const OFFICIAL_URL='https://www.media.stellantis.com/br-pt/leapmotor/press/leapmotor-b10-ultra-hibrido-2027-amplia-a-unica-gama-com-tecnologia-reev-do-brasil';
 const fingerprint=(s:string)=>createHash('sha256').update(s).digest('hex');
-const flatten=(html:string)=>html
+const flatten=(html:string)=>decodeOfficialHtmlEntities(html
  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu,' ')
  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/giu,' ')
- .replace(/<[^>]*>/gu,' ')
- .replace(/&nbsp;|&#160;/giu,' ')
- .replace(/&amp;/giu,'&')
- .replace(/&quot;|&#34;/giu,'"')
- .replace(/\s+/gu,' ').trim();
+ .replace(/<[^>]*>/gu,' ')).replace(/\s+/gu,' ').trim();
 export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:string;hash:string}>{
  const source=await fetch(OFFICIAL_URL,{redirect:'follow',
   headers:{accept:'text/html','accept-language':'pt-BR,pt;q=0.9'},
