@@ -269,6 +269,8 @@ export async function expandBrandProductSources(
   const existingEntries = research.sourceEntries.flatMap(e => {
     if(e.type==='CONFIGURATOR') {
       const url=officialUrl(e.url,e.url,domains);
+      // Do not keep a model landing page mislabeled as a configurator.
+      if(url&&kindForUrl(url)==='MODEL_PAGE')return [];
       const verifiedEntry=url?verifiedConfiguratorByUrl.get(url):null;
       return [verifiedEntry?{...e,notes:verifiedEntry.notes}:e];
     }
@@ -311,6 +313,9 @@ export async function expandBrandProductSources(
     productPagesWithBrlAmount,
     productPagesWithPriceTermsOnly,
     failedProductPages: failed,
+    configuratorsDiscovered: configuratorCandidates.size,
+    configuratorsHttpVerified: verifiedConfigurators.length,
+    configuratorsVariantVerified: 0,
     ...stats,
     elapsedMs: Date.now()-startedAt,
     indexPhaseMs,
