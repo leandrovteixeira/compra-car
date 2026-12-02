@@ -43,11 +43,16 @@ export async function preflightOfficialLeapmotorHtmlSpecQa():Promise<{plain:stri
   throw new Error('SPEC_HTML_OFFICIAL_VERSION_YEAR_MISSING');
  const fullPlain=flatten(html);
  const anchor=fullPlain.indexOf('Leapmotor B10 Ultra-Híbrido 2027');
- if(anchor<0||!fullPlain.includes('18,8 kWh'))
+ const bodyAnchor=fullPlain.indexOf('O B10 Ultra-Híbrido é equipado com um motor elétrico');
+ if(anchor<0||bodyAnchor<0||!fullPlain.includes('18,8 kWh'))
   throw new Error('SPEC_HTML_SOURCE_IDENTITY_FAILED');
- // A large OEM page may carry menu/analytics/other-model markup.
- // Only the contiguous B10 REEV article is sent to the paid extractor.
- const plain=fullPlain.slice(Math.max(0,anchor-100),anchor+60000);
+ // Skip the navigation and duplicated metadata preceding the article.
+ // Extract the real article body beginning with manufacturer equipment facts.
+ const bodyStart=Math.max(0,bodyAnchor-2200);
+ const plain=fullPlain.slice(anchor,anchor+180)+' '+fullPlain.slice(bodyStart,bodyAnchor+26000);
+ if(!plain.includes('218 cv')||!plain.includes('240 Nm')||
+    !plain.includes('14,6')||!plain.includes('sete airbags'))
+  throw new Error('SPEC_HTML_SOURCE_BODY_INCOMPLETE');
  const hash=fingerprint(html);
  return {plain,hash};
 }
