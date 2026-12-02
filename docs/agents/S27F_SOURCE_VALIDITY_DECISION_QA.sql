@@ -29,7 +29,7 @@ DECLARE actor_id uuid; actor_role text;
 BEGIN
  actor_id:=auth.uid();
  IF actor_id IS NULL THEN RAISE EXCEPTION 'S27F_AUTH_REQUIRED';END IF;
- SELECT lower(role::text) INTO actor_role FROM public.profiles WHERE id=actor_id;
+ SELECT lower(role::text) INTO actor_role FROM public.profiles WHERE id=actor_id AND status='active';
  IF actor_role NOT IN ('admin','master') THEN RAISE EXCEPTION 'S27F_NOT_AUTHORIZED';END IF;
  IF p_decision NOT IN ('APPROVE','REJECT','POSTPONE')
  THEN RAISE EXCEPTION 'S27F_DECISION_INVALID'; END IF;
