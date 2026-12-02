@@ -19,6 +19,7 @@ import {runFordXlsCoordinateProbe27} from './ford-xls-coordinate-probe';
 import {reconcileFordXls2027Qa27} from './ford-xls-source-fusion-job';
 import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview';
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
+import {runOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -60,6 +61,7 @@ type JobRow = {
     sourceAuditProductId?: number;
     specApprovedAliasFindingId?: string;
     specCarryoverFusionRunId?: string;
+    officialLeapmotorHtmlSpecProductId?: number;
     specCarryoverProductId?: number;
     xlsAliasReusePreviewOnly?: boolean;
     xlsAliasReuseFusionRunId?: string;
@@ -189,6 +191,39 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.officialLeapmotorHtmlSpecProductId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Leapmotor'||job.input.officialLeapmotorHtmlSpecProductId!==1237||
+         !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+        throw new Error('SPEC_HTML_QA_SCOPE_DENIED');
+      const reservation=await reserveAgentPilotBudget(
+        client as unknown as AgentBudgetClient,job);
+      try{
+        const result=await runOfficialLeapmotorHtmlSpecQa({
+          db:client,jobId:job.id,createdAt:job.created_at,
+          productId:1237,apiKey:env.OPENAI_SPEC_AGENT_API_KEY
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Leapmotor official MY2027 HTML spec extraction: '+JSON.stringify(result));
+      }finally{
+        await finishAgentPilotBudget(client as unknown as AgentBudgetClient,reservation);
+        const {data:usage,error:usageError}=await client.from('agent_ai_usage_events')
+          .select('estimated_cost_usd,input_tokens,output_tokens,model')
+          .eq('job_id',job.id).eq('reason','OFFICIAL_HTML_SPEC_CLAIMS');
+        if(!usageError&&usage?.length===1){
+          const measured=Number(usage[0]?.estimated_cost_usd);
+          if(Number.isFinite(measured)&&measured>=0&&measured<=reservation.reservedUsd&&
+             Number(usage[0]?.input_tokens)>0&&Number(usage[0]?.output_tokens)>=0){
+            const {error:reconcileError}=await client.rpc('agent_spend_reconcile',{
+              p_reservation_id:reservation.id,p_actual_usd:measured,p_source:'PROVIDER_USAGE'
+            });
+            if(reconcileError)console.error('[spec-html] cost reconciliation pending',job.id);
+          }
+        }
+      }
+      return;
+    }
     if(job.input.specCarryoverFusionRunId){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
          job.brand!=='Ford'||job.input.specCarryoverProductId!==1236||
