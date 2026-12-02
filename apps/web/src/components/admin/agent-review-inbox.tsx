@@ -17,6 +17,7 @@ type FindingDetail = {
   title: string;
   canonicalOptions?: readonly {id:number;code:string;label:string;group:string;type:string}[];
   specReviewHints?: readonly {code:string;label:string;score:number;reasons:readonly string[]}[];
+  semanticSuggestions?: {version:string;action:string;codes:string[]} | null;
   summary: string | null;
   sourceAgent: string;
   subject: Record<string, unknown>;
@@ -322,11 +323,25 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 <CanonicalSpecCombobox
                   id={'spec-canonical-'+detail.findingId}
                   options={applicableCatalog}
-                  suggestedCodes={(detail.specReviewHints??[]).map(h=>h.code)}
+                  suggestedCodes={[...new Set([...(detail.semanticSuggestions?.codes??[]),
+                    ...(detail.specReviewHints??[]).map(h=>h.code)])]}
                   value={specTargetId}
                   onChange={setSpecTargetId}
                   disabled={specPending||specIsScale}
                 />
+                {detail.semanticSuggestions?<div className="rounded-md border border-[#D6DEE3] bg-[#EDF4F6] p-2 text-xs text-[#293D47]">
+                  <p className="font-semibold">Reconciliação semântica do catálogo</p>
+                  <p className="mt-1">
+                    {detail.semanticSuggestions.codes.length
+                      ?'Códigos existentes sugeridos: '+detail.semanticSuggestions.codes.join(' · ')
+                      :'Nenhuma correspondência segura encontrada.'}
+                  </p>
+                  <p className="mt-1 text-[#526670]">
+                    Proposta para revisão: {detail.semanticSuggestions.action}.
+                    Uma sugestão não constitui alias aprovado; confira tipo, unidade,
+                    variante e evidência antes de decidir.
+                  </p>
+                </div>:null}
                 {(detail.specReviewHints??[]).length?<p className="text-[11px] text-[#526670]">
                   Correspondências sugeridas para análise: {(detail.specReviewHints??[])
                     .map(h=>h.code).join(' · ')}. Nenhuma será selecionada automaticamente.
