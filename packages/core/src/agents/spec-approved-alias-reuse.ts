@@ -20,7 +20,7 @@ export type ApprovedScopedSpecAlias27=Readonly<{
 }>;
 export type ReusableCanonicalSpec27=Readonly<{
  id:number;kind:'binary'|'numeric'|'scale';unit:string|null;active:boolean;
- categoryKey:string;label:string;
+ categoryKey:string;label:string;displayUnit:string|null;displayMultiplier:number;
 }>;
 export type ReuseResult27=Readonly<{
  productId:number;modelYear:number;sourceOrdinal:number;rawLabel:string;
@@ -31,6 +31,35 @@ export type ReuseResult27=Readonly<{
 const sha=(s:string)=>/^[a-f0-9]{64}$/u.test(s);
 const key=(label:string)=>normalizeAliasLabel(label);
 const normalizedUnit=(unit:string|null)=>(unit??'').trim().toLowerCase();
+/** Data is stored in the canonical unit, display conversion is a separate contract. */
+export function isSupportedSpecDisplayConversion27(spec:ReusableCanonicalSpec27):boolean{
+ const storage=normalizedUnit(spec.unit);
+ const presentation=normalizedUnit(spec.displayUnit)||storage;
+ const m=spec.displayMultiplier;
+ if(!Number.isFinite(m)||m<=0)return false;
+ const approximate=(target:number)=>Math.abs(m-target)<1e-8;
+ if(storage===presentation)return approximate(1);
+ if(storage==='nm'&&presentation==='kgfm')
+  return approximate(0.101971621297793);
+ if((storage==='inch'||storage==='in')&&(presentation==='pol'||presentation==='polegada'||presentation==='polegadas'))
+  return approximate(1);
+ if(storage==='years'&&(presentation==='anos'||presentation==='ano'))
+  return approximate(1);
+ return false;
+}
+export function isConsistentSpecDisplayLabel27(spec:ReusableCanonicalSpec27):boolean{
+ if(spec.kind!=='numeric')return true;
+ if(!isSupportedSpecDisplayConversion27(spec))return false;
+ const label=spec.label.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ const display=normalizedUnit(spec.displayUnit)||normalizedUnit(spec.unit);
+ // Explicit unit text must match the unit used by the presentation layer.
+ if(/(?:kgf[.\s-]*m|kgfm)/u.test(label)&&display!=='kgfm')return false;
+ if(/\bnm\b/u.test(label)&&display!=='nm')return false;
+ if(/\b(?:polegadas?|inches)\b/u.test(label)&&
+   !['inch','in','pol','polegada','polegadas'].includes(display))return false;
+ if(/\bmm\b/u.test(label)&&display!=='mm')return false;
+ return true;
+}
 export function planApprovedSpecAliasReuse27(input:{
  observations:readonly ReusableSpecValue27[];
  aliases:readonly ApprovedScopedSpecAlias27[];
@@ -72,16 +101,9 @@ export function planApprovedSpecAliasReuse27(input:{
     aliases.some(a=>a.categoryKey!==spec.categoryKey))
    return result('REVIEW_REQUIRED','CANONICAL_SCOPE_OR_TYPE_MISMATCH');
   if(spec.kind==='scale')return result('REVIEW_REQUIRED','SCALE_OPTION_NOT_RESOLVED');
-  // A displayed physical unit must agree with the canonical storage unit.
-  // "Torque máximo (kgfm)" with unit Nm is not safe for unattended apply.
-  const label=spec.label.normalize('NFKD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
-  const canonUnit=normalizedUnit(spec.unit);
-  if(spec.kind==='numeric'&&(
-    (/(?:kgf[.\s-]*m|kgfm)/u.test(label)&&canonUnit!=='kgfm')||
-    (/\bnm\b/u.test(label)&&canonUnit!=='nm')||
-    (/\b(?:polegadas?|inches)\b/u.test(label)&&!['inch','in'].includes(canonUnit))||
-    (/\bmm\b/u.test(label)&&canonUnit!=='mm')
-  ))return result('REVIEW_REQUIRED','CANONICAL_DISPLAY_UNIT_CONFLICT');
+  // Validate the stored-unit -> displayed-unit conversion (not equality).
+  if(spec.kind==='numeric'&&!isConsistentSpecDisplayLabel27(spec))
+   return result('REVIEW_REQUIRED','CANONICAL_DISPLAY_UNIT_CONFLICT');
   let value:number|null=null,isPresent:boolean|null=null;
   if(spec.kind==='numeric'){
    if(o.availability!=='STANDARD'||o.rawValue===null||
