@@ -88,7 +88,9 @@ export function extractFordXlsHtmlClaims27(input:{
     'luzes de conducao diurna (drl)':'luzes de conducao diuna (drl)',
     'assistente de partida em rampas':'assitente de partida em rampas',
     'motor 3.0 v6 turbo diesel':'motor 3.0 v6 diesel',
-    'alto-falantes':'alto falantes'
+    'alto-falantes':'alto falantes',
+    'status remoto do veiculo (nivel do combustivel, hodometro)':
+     'status remoto do veiculo (nivel do combustivel, odometro)'
    };
    const needle=variants[label]??label;
    const sources=[equipment,motor,appConnectivity];
