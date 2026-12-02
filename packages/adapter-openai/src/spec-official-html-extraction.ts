@@ -6,6 +6,13 @@ export interface OfficialHtmlSpecClaim {
  ordinal:number;label:string;kind:'binary'|'numeric'|'scale';
  rawValue:string;unit:string|null;sourceExcerpt:string;
 }
+/** Deterministic metadata gate; never manufacture spec-catalog entries for MMV attributes. */
+export function isOfficialHtmlVehicleMetadataLabel(label:string):boolean {
+ if(typeof label!=='string')return true;
+ const normalized=label.trim().normalize('NFD')
+  .replace(/[\u0300-\u036f]/gu,'').toLowerCase().replace(/[\s_-]+/gu,' ');
+ return /^(?:model year|ano modelo|brand|marca|preco|price|modelo|model|version|versao|powertrain type|powertrain classification|tipo de motorizacao|tipo de propulsao|tipo de trem de forca)$/u.test(normalized);
+}
 export async function extractOfficialHtmlSpecClaims(input:{
  sourceText:string;brand:string;model:string;version:string;modelYear:number;
  apiKey:string;
@@ -62,9 +69,9 @@ export async function extractOfficialHtmlSpecClaims(input:{
    throw new Error('SPEC_HTML_MY_VERSION_NOT_VERIFIED');
  const seen=new Set<number>();
  const claims=parsed.claims.filter(x=>{
-  // Vehicle identity and commercial pricing are not equipment specs.
-  if(/^(?:model year|model-year|ano.modelo|brand|marca|preco|price)$/iu.test(
-    x.label.trim().normalize('NFD').replace(/[\u0300-\u036f]/gu,'')))return false;
+  // Identity, commercial metadata and powertrain classification belong to
+  // products/MMVs, not the canonical equipment catalog.
+  if(isOfficialHtmlVehicleMetadataLabel(x.label))return false;
   if(!Number.isSafeInteger(x.ordinal)||x.ordinal<=0||seen.has(x.ordinal)||
      typeof x.label!=='string'||!x.label.trim()||x.label.length>240||
      !['binary','numeric','scale'].includes(x.kind)||
