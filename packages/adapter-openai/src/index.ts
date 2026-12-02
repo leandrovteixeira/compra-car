@@ -24,3 +24,5 @@ export * from './ford-ranger-xls-matrix-extraction';
 export * from './ford-ranger-xls-cropped-matrix';
 
 export * from './spec-official-html-extraction';
+
+export * from './spec-document-inbox-extraction';
