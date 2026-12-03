@@ -1,0 +1,72 @@
+import { describe, expect, it, vi } from 'vitest';
+import {
+  parseConfiguratorTrims, readConfiguratorStandardEquipment,
+  PlaywrightConfiguratorPort, type ConfiguratorPage, type ConfiguratorLocator,
+} from './playwright-configurator-port';
+import { runConfiguratorDiscovery } from './configurator-driver';
+
+const text = `1. Escolha uma
+Versão
+COMPASS SPORT FLEX 2027
+R$ 174.990,00
+Mais detalhes
+COMPASS LONGITUDE FLEX 2027
+R$ 199.990,00
+Mais detalhes
+próximo: Cor
+Seu carro
+COMPASS SPORT FLEX 2027
+Valor Total
+R$ 174.990,00
+Itens de Série
+Apple Carplay e Android Auto sem fio
+Freio de estacionamento eletrônico
+CORES DISPONÍVEIS
+PRETO CARBON`;
+function pageFixture(): ConfiguratorPage {
+  let selected = 'COMPASS SPORT FLEX 2027';
+  let closed = false;
+  const locator: ConfiguratorLocator = {
+    innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
+    count: vi.fn(async () => 1),
+    click: vi.fn(async () => {}),
+    first: () => locator,
+  };
+  return {
+    goto: vi.fn(async () => {}),
+    locator: vi.fn(() => locator),
+    getByText: vi.fn((label) => ({
+      ...locator,
+      click: vi.fn(async () => { selected = label; }),
+      first() { return this; },
+    })),
+    url: () => 'https://www.jeep.com.br/compass/monte.html?mvs=675CA21',
+    close: vi.fn(async () => { closed = true; }),
+  };
+}
+describe('Playwright-compatible browser port', () => {
+  it('parses version labels without treating price as a trim', () => {
+    expect(parseConfiguratorTrims(text, 'Compass', 2027)).toHaveLength(2);
+    expect(parseConfiguratorTrims(text, 'Compass', 2026)).toHaveLength(0);
+  });
+  it('captures de-duplicated standard equipment, not prices or colors', () => {
+    expect(readConfiguratorStandardEquipment(text)).toEqual([
+      'Apple Carplay e Android Auto sem fio', 'Freio de estacionamento eletrônico',
+    ]);
+    expect(readConfiguratorStandardEquipment('Itens de Série\nNão foram encontrados itens de série para a versão selecionada.\nCORES DISPONÍVEIS')).toEqual([]);
+  });
+  it('navigates synthetic page through the existing discovery runner', async () => {
+    const page = pageFixture();
+    const port = new PlaywrightConfiguratorPort(page, {
+      brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
+    });
+    const result = await runConfiguratorDiscovery(port, {
+      brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
+      sourceUrl: 'https://www.jeep.com.br/compass/monte.html?mvs=675CA21',
+    });
+    expect(result.coveredTrims).toBe(2);
+    expect(result.evidences).toHaveLength(4);
+    expect(result.evidences.every((x) => x.availability === 'STD')).toBe(true);
+    expect(page.close).toHaveBeenCalledTimes(1);
+  });
+});
