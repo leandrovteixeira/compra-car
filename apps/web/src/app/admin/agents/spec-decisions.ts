@@ -32,7 +32,7 @@ export async function reviewSpecFindingAction(
     if(findingError||targetError||!finding||!targetSpec)
       return {status:'error',message:'Não foi possível validar a fonte e a especificação.'};
     const observed=String(finding.proposal?.sourceLabel??'').normalize('NFD')
-      .replace(/[\\u0300-\\u036f]/gu,'').toLowerCase();
+      .replace(/\p{M}/gu,'').toLowerCase();
     if(/autonomia.*eletrica.*combinada/u.test(observed)&&targetSpec.code==='OW_0008')
       return {status:'error',message:'Este valor pode ser autonomia total WLTP do REEV, mas o nome da fonte é ambíguo. Não será criado um alias reutilizável que confunda autonomia elétrica com total. Registre a correção específica do veículo na revisão de valor.'};
     if(/largura.*sem espelhos/u.test(observed)&&targetSpec.code==='EX_0003')
