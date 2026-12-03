@@ -134,7 +134,7 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
     const choiceLabels = await this.page
       .locator('button, [role="radio"], label, [role="button"]')
       .allInnerTexts();
-    const controlsAsText = 'Versão\n' + choiceLabels.join('\n') + '\\npróximo: Cor';
+    const controlsAsText = 'Versão\n' + choiceLabels.join('\n') + '\npróximo: Cor';
     this.trims = parseConfiguratorTrims(
       controlsAsText, this.config.model, this.config.expectedModelYear,
       this.config.maxTrimCandidates ?? 30,
