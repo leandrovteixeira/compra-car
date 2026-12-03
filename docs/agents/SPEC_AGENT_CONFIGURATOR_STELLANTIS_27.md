@@ -113,3 +113,21 @@ reviewed registry of brand host patterns and access policies; do not assume
 host inclusion means permission. Feed recognized candidates from the existing
 Brand Connector to a permission-gated browser adapter only after approval.
 No live driver, QA deployment, remote extraction, or CI test run performed.
+
+## 2026-12-03 — Access and factual reuse policy refinement
+
+Source access and the copyright status of technical facts are different legal
+questions. Brazilian Law 9.610/1998, art. 7 §§2–3, limits copyright protection
+for database contents and the technical facts themselves. Volkswagen Brazil's
+published website terms (§§2.3, 2.4, 3.1–3.3) still raise separate contractual
+questions about non-page access methods, commercial website use and reproducing
+protected site materials. An overbroad terms clause is not automatically an
+universal legal prohibition; applicability requires counsel review.
+
+Added `source-access-policy.ts`: the agent distinguishes metadata-only
+DISCOVER, facts-only READ_PUBLIC_FACTS, AUTOMATED_BROWSE and BULK_INGEST.
+Volkswagen remains REVIEW_REQUIRED for commercial facts reuse/automated access,
+without asserting that facts are copyright-protected. Any live browser adapter
+must explicitly consult the policy BEFORE launching navigation, and must fail
+closed unless it returns ALLOW. The current orchestrator is not wired into this
+policy because no live browser adapter exists yet; don't activate it as-is.
