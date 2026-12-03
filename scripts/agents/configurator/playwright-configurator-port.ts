@@ -128,7 +128,12 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
   async open(url: string): Promise<void> {
     if (this.opened) throw new Error('CONFIGURATOR_ALREADY_OPEN');
     this.opened = true;
-    await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: this.timeout });
+    const nav = await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: this.timeout });
+    const status = nav && typeof nav === 'object' && 'status' in nav &&
+      typeof nav.status === 'function' ? Number(nav.status()) : null;
+    if (status !== null && status >= 400) {
+      throw new Error('CONFIGURATOR_SOURCE_HTTP_' + String(status));
+    }
     const text = await this.visibleText();
     if (!/Vers[aã]o/iu.test(text)) throw new Error('CONFIGURATOR_VERSION_STEP_NOT_FOUND');
     if (/captcha|verifique que voc[eê] [eé] humano|access denied/iu.test(text)) {
