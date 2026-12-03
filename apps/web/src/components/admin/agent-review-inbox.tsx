@@ -516,37 +516,60 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
 function FipeReviewDetail({row}:{row:ReviewInboxRow}){
   const router=useRouter();
   const [state,action,pending]=useActionState(reviewFipeCandidateAction,{status:'idle' as const,message:''});
+  const [copied,setCopied]=useState(false);
   useEffect(()=>{if(state.status==='success')router.refresh();},[state.status,router]);
   const candidate=row.fipeCandidate;
   if(!candidate)return null;
+  const officialResultUrl=(()=>{try{
+    const url=new URL(candidate.url);
+    return ['veiculos.fipe.org.br','www.fipe.org.br'].includes(url.hostname)
+      &&url.protocol==='https:'?url.toString():null;
+  }catch{return null}})();
   return <div className="grid gap-3 border-t border-[#D6DEE3] bg-[#F6F7F8] p-4 lg:grid-cols-3">
     <section className="rounded-md bg-white p-3">
-      <h3 className="text-xs font-semibold uppercase text-[#526670]">Observado</h3>
+      <h3 className="text-xs font-semibold uppercase text-[#526670]">1. Código encontrado</h3>
       <p className="mt-2 text-sm font-semibold">{row.brand} {row.model} {row.version}</p>
-      <p className="mt-2 text-xs text-[#526670]">Código FIPE: {candidate.code}</p>
+      <p className="mt-2 text-base font-semibold">{candidate.code}</p>
       <p className="mt-1 text-xs text-[#526670]">{candidate.label}</p>
     </section>
     <section className="rounded-md bg-white p-3">
-      <h3 className="text-xs font-semibold uppercase text-[#526670]">Proposta e decisão</h3>
-      <p className="mt-2 text-xs text-[#526670]">Correspondência sugerida · Confiança {percent(row.confidence)}</p>
-      <p className="mt-1 text-xs text-[#526670]">
-        {candidate.dependencyState==='READY'||candidate.dependencyState==='APPLIED'
-          ?'Pronto para decisão'
-          :'Dependência não liberada: não há nó READY para este candidato FIPE. Use um candidato READY correspondente ou resolva a dependência.'}
-      </p>
+      <h3 className="text-xs font-semibold uppercase text-[#526670]">2. Decisão</h3>
+      <p className="mt-2 text-sm font-medium">Vincular código FIPE a este MMV?</p>
       <form action={action} onClick={e=>e.stopPropagation()} className="mt-3 flex flex-wrap gap-2">
         <input type="hidden" name="candidateId" value={candidate.id}/>
-        <button type="submit" name="decision" value="ACCEPT" disabled={pending||!['READY','APPLIED'].includes(candidate.dependencyState)} className="ui-button ui-button--primary ui-button--action">Aprovar</button>
-        <button type="submit" name="decision" value="REJECT" disabled={pending} className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-        
+        <button type="submit" name="decision" value="ACCEPT"
+          disabled={pending||!['READY','APPLIED'].includes(candidate.dependencyState)}
+          className="ui-button ui-button--primary ui-button--action">Vincular FIPE</button>
+        <button type="submit" name="decision" value="REJECT"
+          disabled={pending} className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
         {state.message?<p role={state.status==='error'?'alert':'status'} className="w-full text-xs">{state.message}</p>:null}
       </form>
-      <p className="mt-2 text-xs text-[#526670]">Aprovar vincula a FIPE ao MMV e libera o MY sem outro clique.</p>
+      {!['READY','APPLIED'].includes(candidate.dependencyState)?
+        <p className="mt-2 text-xs text-[#526670]">Vínculo indisponível até resolver a identidade do MMV.</p>:null}
     </section>
     <section className="rounded-md bg-white p-3">
-      <h3 className="text-xs font-semibold uppercase text-[#526670]">Evidências</h3>
-      <a className="mt-2 inline-block text-xs text-[#A9541B] underline" href={candidate.url} target="_blank" rel="noopener noreferrer">Consultar código FIPE na fonte</a>
-      <p className="mt-2 text-xs text-[#526670]">Coleta via Parallelum · vínculo sujeito à aprovação humana</p>
+      <h3 className="text-xs font-semibold uppercase text-[#526670]">3. Conferir FIPE</h3>
+      <a className="mt-2 block text-xs font-medium text-[#A9541B] underline"
+        href={officialResultUrl??'https://veiculos.fipe.org.br/#carro'}
+        target="_blank" rel="noopener noreferrer">
+        {officialResultUrl?'Abrir resultado oficial FIPE':'Abrir pesquisa oficial por código'}
+      </a>
+      <button type="button" className="mt-2 text-xs font-medium text-[#A9541B] underline"
+        onClick={async()=>{try{await navigator.clipboard.writeText(candidate.code);setCopied(true)}
+          catch{setCopied(false)}}}>
+        {copied?'Código copiado':'Copiar código '+candidate.code}
+      </button>
+      {!officialResultUrl?<p className="mt-2 text-xs text-[#526670]">
+        O resultado oficial exige a pesquisa do código e ano-modelo.
+        O link direto só será exibido quando houver permalink oficial validado.
+      </p>:null}
+      <details className="mt-2 text-xs text-[#526670]">
+        <summary className="cursor-pointer">Fonte complementar</summary>
+        <a className="mt-1 block break-all text-[#A9541B] underline"
+          href={candidate.url} target="_blank" rel="noopener noreferrer">
+          {candidate.url}
+        </a>
+      </details>
     </section>
   </div>;
 }
