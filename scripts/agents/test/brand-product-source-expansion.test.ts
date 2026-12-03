@@ -50,9 +50,24 @@ describe('universal Brand Connector product-source expansion',()=>{
   expect(result.research.evidence.some(e=>e.url.endsWith('/boreal.html'))).toBe(true);
  });
  it('records transport and phase telemetry without treating generic price wording as an amount',async()=>{
-   const result=await expandBrandProductSources(input,base,fakeFetch);
+   const requests:string[]=[];
+   const recordingFetch:typeof fetch=async (url,init)=>{
+     requests.push(String(url));
+     return fakeFetch(url,init);
+   };
+   const result=await expandBrandProductSources(input,base,recordingFetch);
+   // A sparse index also probes the official homepage and sitemap. Both are
+   // intentionally absent in this fixture; count their 404s, not as model failures.
+   expect(requests.sort()).toEqual([
+     'https://www.renault.com.br/',
+     'https://www.renault.com.br/sitemap.xml',
+     'https://www.renault.com.br/veiculos-de-passeio/boreal.html',
+     'https://www.renault.com.br/veiculos-de-passeio/kardian.html',
+     'https://www.renault.com.br/veiculos.html',
+   ]);
+   expect(result.report.failedProductPages).toEqual([]);
    expect(result.report).toMatchObject({
-     httpRequests:3,httpFailedRequests:0,httpRedirects:0,
+     httpRequests:5,httpFailedRequests:2,httpRedirects:0,
      productPagesVerified:2,productPagesWithBrlAmount:1,
      productPagesWithPriceTermsOnly:0,
    });
@@ -157,6 +172,7 @@ describe('universal Brand Connector product-source expansion',()=>{
   expect(result.report.productPagesVerified).toBe(3);
   expect(result.report.productLinksFound).toBe(3);
   expect(result.report.httpRequests).toBe(7);
+  expect(result.report.httpFailedRequests).toBe(0);
   expect(result.research.sourceEntries.filter(x=>x.type==='MODEL_PAGE')
     .map(x=>x.url)).toEqual(expect.arrayContaining(
       linked.map(name=>origin+'/pt/modelos/'+name),
