@@ -1,0 +1,36 @@
+name: Sprint 27 Configurator / Brand Connector Validation
+on:
+  push:
+    branches:
+      - feature/s27-configurator-evidence-foundation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Configurator and Brand Connector isolated tests
+        run: pnpm --filter @compra-car/agents exec vitest run configurator/ brand-configurator-source-intelligence.test.ts
+      - name: Agent TypeScript validation
+        run: pnpm --filter @compra-car/agents typecheck
+      - name: Targeted lint
+        run: pnpm --filter @compra-car/agents exec eslint configurator/*.ts brand-configurator-source-intelligence.ts brand-configurator-source-intelligence.test.ts run-brand-connector.ts
+      - name: Monorepo build
+        run: pnpm build
