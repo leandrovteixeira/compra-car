@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-03 — Compass 2027 and Peugeot 208 source intelligence pilot
+
+Added offline, source-research-grounded configurator fixtures for Jeep
+Compass MY2027 and Peugeot 208 26/27, covering multi-trim discovery,
+interactive step recognition, and a fail-closed UNKNOWN classification
+for empty equipment lists. Both fixture-mode Brand Connector CLIs
+now run through the Sprint 27 GitHub Actions validation job, without
+Supabase/OpenAI credentials or live crawling. A read-only QA SQL lookup
+found no Compass 2027 or Peugeot 208 products; existing 2025/2026
+Compass records were not changed. Workflow run 47188547144: 31/31
+isolated tests, both fixture CLI runs, typecheck, lint and monorepo
+build passed. This is a deterministic integration pilot, not live
+configurator extraction or QA persistence. No migrations, production,
+or canonical changes.
+
+
 ## 2026-12-03 — Sprint 27 configurator behavior source discovery (isolated branch)
 
 Brand Connector's research pipeline now annotates existing CONFIGURATOR source
