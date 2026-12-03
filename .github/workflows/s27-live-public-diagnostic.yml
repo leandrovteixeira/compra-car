@@ -1,0 +1,44 @@
+name: Sprint 27 - Read-only public configurator HTTP diagnostic pilot
+# Second and final bounded attempt: document status and failed request counts only.
+on:
+  push:
+    branches:
+      - feature/s27-configurator-evidence-foundation
+    paths:
+      - .github/workflows/s27-live-public-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-public-pilot:
+    name: Public ${{ matrix.source }} configurator
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [jeep, peugeot]
+    env:
+      CI: "true"
+      CONFIGURATOR_REAL_PILOT_CONSENT: read-only-2026-12-03
+      CONFIGURATOR_REAL_PILOT: ${{ matrix.source }}
+      PLAYWRIGHT_MODULE_URL: file:///tmp/s27-browser-harness/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - name: Install locked project dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install test-only Playwright runtime
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm install --prefix /tmp/s27-browser-harness --no-save --no-audit --no-fund playwright@1.65.2
+      - name: One-time official configurator read-only check
+        run: pnpm --filter @compra-car/agents exec tsx configurator/configurator-real-source-pilot.mjs
