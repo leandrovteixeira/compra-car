@@ -351,7 +351,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               <div className="flex flex-wrap gap-2">
                 <button type="submit" name="decision" value="CANONICALIZE"
                   disabled={specPending||!specTargetId||specIsScale}
-                  className="ui-button ui-button--primary ui-button--action">Confirmar correspondência</button>
+                  className="ui-button ui-button--primary ui-button--action">Ensinar equivalência</button>
                 <button type="button" disabled title="Criação de specs na próxima etapa de manutenção do catálogo"
                   className="ui-button ui-button--secondary ui-button--action opacity-50 cursor-not-allowed">
                   Criar (em breve)
@@ -367,14 +367,16 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               {specState.message?<p role={specState.status==='error'?'alert':'status'}
                 className="text-xs">{specState.message}</p>:null}
               <p className="text-xs text-[#526670]">
-                Canonicalizar registra um alias aprovado. Não altera valores das fichas técnicas.
-                Rejeitar se aplica somente a este finding de origem: não bloqueia nomes iguais
-                encontrados em outros documentos, veículos ou tipos de bateria.
+                Ensinar equivalência cria um alias reutilizável, mas não salva o valor na
+                ficha do veículo. A vinculação individual de valor ficará disponível
+                quando a validação documental específica estiver integrada.
               </p>
             </form>
           ):null}
           {row.caseKind==='MMV_GENERATION' && signals.length?
-            <div className="mt-3 space-y-1.5 rounded-md border border-[#D6DEE3] p-2 text-xs">
+            <details className="mt-3 rounded-md border border-[#D6DEE3] p-2 text-xs">
+              <summary className="cursor-pointer font-medium">Comparação técnica</summary>
+              <div className="mt-2 space-y-1.5">
               <p className="font-semibold">Classificação: {String(detail.proposal?.changeType??'—')}</p>
               {signals.map((signal,i)=>(
                 <p key={i} className="flex justify-between gap-3">
@@ -387,12 +389,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                   ?Number(detail.proposal.weightedScore).toLocaleString('pt-BR',{maximumFractionDigits:2})
                   :'não calculado'}
               </p>
-            </div>:null}
-          {!isSpecCase?<p className="mt-2 text-xs leading-5 text-[#526670]">
-            {row.legacyAccepted
-              ? 'Existe uma revisão ACCEPT legada. Ela não comprova alteração canônica.'
-              : 'As ações gerais desta fila continuam em preparação. Connectors podem ser revisados no fluxo administrativo existente.'}
-          </p>:null}
+              </div>
+            </details>:null}
           {row.caseKind==='MMV_GENERATION'?(
             <form action={generationAction} className="mt-3 flex flex-wrap gap-2"
               onClick={event=>event.stopPropagation()}>
@@ -405,10 +403,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               
               {generationState.message?<p className="w-full text-xs"
                 role={generationState.status==='error'?'alert':'status'}>{generationState.message}</p>:null}
-              <p className="w-full text-xs text-[#526670]">
-                Aprovar registra a classificação para uso futuro; não modifica MMVs,
-                specs ou carry-over. Sem evidência suficiente, a aprovação fica indisponível.
-              </p>
+              {detail.proposal?.changeType==='UNKNOWN'?
+                <p className="w-full text-xs text-[#526670]">Sem evidência para classificar. Permanecerá pendente.</p>:null}
             </form>
           ):null}
           {row.caseKind==='MODEL_YEAR_NEW'?(
@@ -426,7 +422,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 Aplicando decisão de ano-modelo...
               </p>:null}
               {yearState.message?<p className="w-full text-xs" role={yearState.status==='error'?'alert':'status'}>{yearState.message}</p>:null}
-              <p className="w-full text-xs text-[#526670]">Aprovar aplica imediatamente o ano-modelo ao catálogo.</p>
+
             </form>
           ):null}
           {(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE')?(
@@ -440,7 +436,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
               
               {connectorState.message?<p className="w-full text-xs" role={connectorState.status==='error'?'alert':'status'}>{connectorState.message}</p>:null}
-              <p className="w-full text-xs text-[#526670]">Aprovar ativa o Connector imediatamente, sem segunda confirmação.</p>
+
             </form>
           ):null}
           {row.caseKind==='MMV_NEW' && typeof row.selectedIdentity?.identityKey==='string' ? (
@@ -455,7 +451,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
               
               {reviewState.message?<p className="w-full text-xs" role={reviewState.status==='error'?'alert':'status'}>{reviewState.message}</p>:null}
-              <p className="w-full text-xs text-[#526670]">Aprovar aplica a identidade ao catálogo automaticamente; Rejeitar não altera o catálogo.</p>
+
             </form>
           ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||isSpecCase)?null:(
             <div className="mt-2">
