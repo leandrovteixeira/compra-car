@@ -2,7 +2,6 @@ import type {
   BrandConnectorResearch,
   BrandConnectorResearchProvider,
 } from '@compra-car/core/agents';
-import { detectConfigurator } from './configurator/configurator-detection';
 import { recognizeConfiguratorBehaviors } from './configurator/configurator-behaviors';
 
 /**
@@ -24,19 +23,12 @@ export function enrichConfiguratorSources(
     // A research summary may describe steps, but that is not an observed
     // browser state. Keep recognized patterns labelled as *hypotheses*.
     const recognized = recognizeConfiguratorBehaviors(signals);
-    const nav = signals.flatMap((s) =>
-      s.split(/[;|→>]/u).map((part) => part.trim()).filter(Boolean),
-    );
-    let confidence = 'UNVERIFIED';
+    // The source URL is not validated by behavioral cues; existing connector
+    // URL/official-domain validation remains authoritative.
     try {
-      const detection = detectConfigurator({
-        url: entry.url,
-        title: relevant[0]?.title ?? '',
-        navigationLabels: nav,
-      });
-      if (detection.isConfigurator) confidence = 'RESEARCH_SIGNALS_' + detection.confidence;
+      const url = new URL(entry.url);
+      if (url.protocol !== 'https:') throw new Error('CONFIGURATOR_UNSAFE_SOURCE');
     } catch {
-      // Research may contain invalid/unverified URLs: do not promote them.
       warnings.push('Configurator source URL needs verification before behavioral analysis.');
     }
     if (recognized.length) verifiedBehaviors++;
@@ -48,9 +40,6 @@ export function enrichConfiguratorSources(
       ...entry,
       notes: ((entry.notes ?? '').slice(0, Math.max(0, 450 - evidenceNote.length)) +
         evidenceNote).slice(0, 450),
-      // Do not infer a manufacturer's platform from URL or behavior alone.
-      // Retain existing URL, priority, type and source review workflow.
-      ...(confidence === 'UNVERIFIED' ? {} : {}),
     };
   });
   if (candidates && !verifiedBehaviors) {
