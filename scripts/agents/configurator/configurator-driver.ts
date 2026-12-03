@@ -17,9 +17,13 @@ export interface ConfiguratorTrim {
   selectorId: string;
 }
 
+export type ConfiguratorCaptureStatus = "CAPTURED" | "EMPTY" | "UNSUPPORTED";
+
 export interface ConfiguratorSnapshot {
   selectedTrimId: string;
   pageUrl: string;
+  /** Empty/unsupported must never be misreported as a complete section. */
+  coverageStatus?: ConfiguratorCaptureStatus;
   /** Items visible in the selected state, captured with exact source text. */
   observations: readonly ConfiguratorObservation[];
 }
@@ -47,6 +51,7 @@ export interface ConfiguratorRunResult {
   evidences: ConfiguratorEvidence[];
   coveredTrims: number;
   statesVisited: number;
+  coverage: readonly { trimId: string; section: "standard" | "packages" | "options"; status: ConfiguratorCaptureStatus }[];
   blockedCanonicalApplication: boolean;
 }
 
@@ -80,6 +85,7 @@ export async function runConfiguratorDiscovery(
   const evidence: ConfiguratorEvidence[] = [];
   let statesVisited = 0;
   let coveredTrims = 0;
+  const coverage: { trimId: string; section: "standard" | "packages" | "options"; status: ConfiguratorCaptureStatus }[] = [];
   try {
     await browser.open(input.sourceUrl);
     const trims = await browser.availableTrims();
@@ -105,6 +111,11 @@ export async function runConfiguratorDiscovery(
       for (const kind of ["standard", "packages", "options"] as const) {
         const capture = await browser.snapshot(kind);
         statesVisited++;
+        const status = capture.coverageStatus ?? (capture.observations.length ? "CAPTURED" : "EMPTY");
+        coverage.push({ trimId: trim.selectorId, section: kind, status });
+        if (status !== "CAPTURED" && capture.observations.length > 0) {
+          throw new Error("CONFIGURATOR_COVERAGE_CONTRADICTION");
+        }
         assertOfficialUrl(capture.pageUrl, input.brand);
         if (capture.selectedTrimId !== trim.selectorId) {
           throw new Error("CONFIGURATOR_TRIM_DRIFT");
@@ -128,7 +139,8 @@ export async function runConfiguratorDiscovery(
       evidences: evidence,
       coveredTrims,
       statesVisited,
-      blockedCanonicalApplication: input.expectedModelYear === null ||
+      coverage,
+      blockedCanonicalApplication: coverage.some((x) => x.status !== "CAPTURED") || input.expectedModelYear === null ||
         evidence.some((item) => item.identity.modelYear === null),
     };
   } finally {
