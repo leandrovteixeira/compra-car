@@ -249,11 +249,13 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const applicableCatalog=detail.canonicalOptions??[];
   const specIsScale=specKind==='scale';
   const scopeOnly=detail.technicalPayload.noProductAssignment===true;
+  const autonomyConflict=isSpecCase&&
+    /autonomia.*eletrica.*combinada/iu.test(specName.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
   return (
     <div className="rounded-b-lg border border-t-0 border-[#D6DEE3] bg-[#F6F7F8] p-3 sm:p-4">
       <div className="grid gap-3 xl:grid-cols-[1fr_1fr_1.1fr]">
         <section className="rounded-md bg-white p-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">Observado</h3>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'1. Dado encontrado':'Observado'}</h3>
           <p className="text-[13px] font-semibold">{observed || detail.title}</p>
           {isSpecCase?(
             <div className="mt-2 space-y-2 rounded-md border border-[#F2C0A0] bg-[#FFF3EA] p-3 text-sm">
@@ -295,7 +297,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
           {detail.reasonCode ? <p className="mt-2 text-xs text-[#526670]">Motivo: <strong>{detail.reasonCode}</strong></p>:null}
         </section>
         <section className="rounded-md bg-white p-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">Proposta e decisão</h3>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'2. Escolher destino':'Proposta e decisão'}</h3>
           <p className="text-[13px] font-semibold">{row.recommendation}</p>
           {row.possibleAppearanceVariant?
             <p className="mt-2 text-xs leading-5 text-[#526670]">
@@ -329,26 +331,19 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                   onChange={setSpecTargetId}
                   disabled={specPending||specIsScale}
                 />
-                {detail.semanticSuggestions?<div className="rounded-md border border-[#D6DEE3] bg-[#EDF4F6] p-2 text-xs text-[#293D47]">
-                  <p className="font-semibold">Reconciliação semântica do catálogo</p>
-                  <p className="mt-1">
-                    {detail.semanticSuggestions.codes.length
-                      ?'Códigos existentes sugeridos: '+detail.semanticSuggestions.codes.join(' · ')
-                      :'Nenhuma correspondência segura encontrada.'}
-                  </p>
-                  <p className="mt-1 text-[#526670]">
-                    Proposta para revisão: {detail.semanticSuggestions.action}.
-                    Uma sugestão não constitui alias aprovado; confira tipo, unidade,
-                    variante e evidência antes de decidir.
-                  </p>
-                </div>:null}
-                {(detail.specReviewHints??[]).length?<p className="text-[11px] text-[#526670]">
-                  Correspondências sugeridas para análise: {(detail.specReviewHints??[])
-                    .map(h=>h.code).join(' · ')}. Nenhuma será selecionada automaticamente.
+                {detail.semanticSuggestions?<p className="text-xs text-[#526670]">
+                  {detail.semanticSuggestions.codes.length
+                    ?'Correspondências candidatas: '+detail.semanticSuggestions.codes.join(' · ')
+                    :'Nenhuma correspondência segura. Confira o catálogo.'}
+                  {' '}A escolha precisa ser conferida; nada é vinculado automaticamente.
                 </p>:null}
-                {specCandidates.length?<p className="text-[11px] text-[#526670]">
-                  Sugestões do agente: {specCandidates.join(', ')}
+                {autonomyConflict?<p role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900">
+                  Atenção: “autonomia elétrica combinada” pode designar autonomia TOTAL
+                  no REEV, com extensor a combustão. Não crie um alias geral entre
+                  autonomia elétrica e total. Confira ciclo WLTP/Inmetro e versão.
                 </p>:null}
+                {!detail.semanticSuggestions&&specCandidates.length?
+                  <p className="text-xs text-[#526670]">Sugestões: {specCandidates.join(' · ')}</p>:null}
                 {specIsScale?<p className="text-xs text-[#A9541B]">
                   Specs de escala exigem vínculo com família de opções; canonicalização desabilitada nesta etapa.
                 </p>:null}
@@ -356,7 +351,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               <div className="flex flex-wrap gap-2">
                 <button type="submit" name="decision" value="CANONICALIZE"
                   disabled={specPending||!specTargetId||specIsScale}
-                  className="ui-button ui-button--primary ui-button--action">Canonicalizar</button>
+                  className="ui-button ui-button--primary ui-button--action">Confirmar correspondência</button>
                 <button type="button" disabled title="Criação de specs na próxima etapa de manutenção do catálogo"
                   className="ui-button ui-button--secondary ui-button--action opacity-50 cursor-not-allowed">
                   Criar (em breve)
@@ -477,7 +472,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
           )}
         </section>
         <section className="rounded-md bg-white p-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">Evidências</h3>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'3. Conferir fonte':'Evidências'}</h3>
           {!detail.evidence.length?<p className="text-xs text-[#526670]">Nenhuma evidência vinculada.</p>:
             <ul className="max-h-44 space-y-2 overflow-y-auto">
               {detail.evidence.slice(0,6).map((e,i)=>(
