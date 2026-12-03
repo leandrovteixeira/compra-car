@@ -60,3 +60,24 @@ review flow.
 - Bind to existing source/evidence and telemetric domain contracts.
 - Create the navigational drivers and record/replay fixtures.
 - Obtain test outcomes; this foundation has **not** been executed in CI.
+
+## 2026-12-03 — Navigation orchestration increment
+
+Implemented the dependency-injected `ConfiguratorBrowserPort` and bounded
+`runConfiguratorDiscovery` in `scripts/agents/configurator/configurator-driver.ts`.
+The adapter validates official source hosts, distinct trim identifiers, exact
+trim/MY identity, every snapshot's selected trim, every observation's source
+host and provenance trace; it also caps trims and evidence count and closes
+the browser on both success and failure. Fixture-based Vitest scenarios are in
+`configurator-driver.test.ts`.
+
+Observed public site evidence: Jeep Compass and Peugeot 208 configurators expose
+Version → Color → Optional Kits → Accessories → Summary steps. This does not
+prove common backend code, accessible JSON APIs or selectors. The Jeep Compass
+page can expose equipment and a model-year label, while the Peugeot 208 page
+may occasionally report no standard equipment for a selected trim; this must
+be treated as missing evidence, not evidence of absence.
+
+**Not implemented:** Playwright/CDP port, live selector discovery, HTTP traffic
+inspection, real browsing, integration to agent findings/review queue,
+telemetry/budget runtime and QA pilot. No CI execution or deployment claimed.
