@@ -208,3 +208,22 @@ MMV creation, migration, QA mutation or production deployment took place.
 Remaining: actual authorized live Brand Connector research, real browser
 driver, evidence-to-spec pipeline integration, downstream MMV identity
 reconciliation, and explicit QA approval for any persistent writes.
+
+## 2026-12-03 — Read-only Spec Agent handoff
+
+Added `configurator-spec-handoff.ts` to project per-trim configurator evidence
+into the existing `SpecDocument27` and `SpecObservation27` domain contracts.
+It requires an externally resolved, explicit productId/MY, rejects any mixed
+brand/model/trim/MY, preserves per-item manufacturer URL/hash/time evidence,
+and maps STD/OPT/UNAVAILABLE into STANDARD/OPTIONAL/NOT_AVAILABLE. Unknown or
+review-needed statuses are excluded from reconciliation and reported as skipped.
+The resulting source document is always marked `completeEquipmentInventory:false`,
+so absent equipment is never inferred as NOT_AVAILABLE merely because a
+configurator hides or omits an item. Pack context is preserved in `feature`.
+The bridge never mutates catalogs, creates MMVs, approves aliases, calls AI or
+writes any product_specs. The canonical data and review pipeline remain
+unchanged. The associated tests exercise the real pure reconciliation kernel.
+
+This is an evidence handoff layer only, **not** a live browser driver or
+a source authorization. Browser implementation and permit-gated live pilot
+remain separate tasks.
