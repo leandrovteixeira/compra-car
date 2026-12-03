@@ -76,6 +76,14 @@ export async function GET(
     canonicalOptions,
     specReviewHints,
     semanticSuggestions,
+    // Current s27_canonicalize_spec_finding SQL is strictly Ford-scoped.
+    // Do not present it as a functional B10/Leapmotor approval path.
+    aliasTeachingAvailable: detail.run.agentType==='SPEC_INTELLIGENCE' &&
+      detail.run.brand?.toLowerCase()==='ford' &&
+      detail.finding.findingType==='UNMATCHED_SPEC' &&
+      ['SPEC_NEW','SPEC_AMBIGUOUS'].includes(
+        String(detail.finding.proposal?.action??'')) &&
+      detail.finding.proposal?.reviewOnly===true,
     title: detail.finding.title,
     summary: detail.finding.summary,
     sourceAgent: detail.run.agentType,
