@@ -743,7 +743,7 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
     row.fipeCandidate?<FipeReviewDetail row={row}/>:
     loading?<div className="p-4 text-sm text-[#526670]" role="status">Carregando detalhes…</div>:
     error?<p role="alert" className="p-4 text-sm text-[#A33737]">{error}</p>:
-    detail&&detail.findingId===row.findingId?<DetailContent detail={detail} row={row}/>:null
+    detail&&detail.findingId===row.findingId?<DetailContent key={row.findingId} detail={detail} row={row}/>:null
   );
   if(!items.length)return (
     <div className="rounded-lg border border-[#D6DEE3] bg-white px-4 py-12 text-center">
