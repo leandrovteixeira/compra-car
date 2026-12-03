@@ -1,0 +1,183 @@
+import type {
+  ConfiguratorBrowserPort, ConfiguratorSnapshot, ConfiguratorTrim,
+} from './configurator-driver';
+import type { ConfiguratorIdentity, ConfiguratorObservation } from './configurator-evidence';
+
+/**
+ * Minimal structural Playwright interface, compatible with a real Page.
+ * Consumers inject a Page launched in their approved, isolated browser
+ * environment. No Playwright dependency or browser launch on import.
+ */
+export interface ConfiguratorLocator {
+  innerText(options?: { timeout?: number }): Promise<string>;
+  click(options?: { timeout?: number }): Promise<void>;
+  count(): Promise<number>;
+  first(): ConfiguratorLocator;
+}
+export interface ConfiguratorPage {
+  goto(url: string, options?: { waitUntil?: 'domcontentloaded'; timeout?: number }): Promise<unknown>;
+  locator(selector: string): ConfiguratorLocator;
+  getByText(text: string, options: { exact: boolean }): ConfiguratorLocator;
+  url(): string;
+  close(): Promise<void>;
+}
+
+export interface BrowserExtractionConfig {
+  brand: string;
+  model: string;
+  market: string;
+  expectedModelYear: number | null;
+  /** Never assume page identity from a product default or marketing headline. */
+  maxTrimCandidates?: number;
+  actionTimeoutMs?: number;
+}
+
+function norm(v: string): string {
+  return v.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLocaleUpperCase('pt-BR').replace(/\s+/g, ' ').trim();
+}
+function selectorId(label: string): string {
+  return norm(label).replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+}
+function section(text: string, start: RegExp, end: RegExp): string {
+  const found = text.search(start);
+  if (found < 0) return '';
+  const following = text.slice(found).replace(start, '');
+  const stop = following.search(end);
+  return (stop < 0 ? following : following.slice(0, stop)).trim();
+}
+
+/**
+ * Extract only version candidates shown in the first configuration step.
+ * This deliberately does not infer MY from prices, URLs, or the current year.
+ */
+export function parseConfiguratorTrims(
+  text: string, model: string, expectedModelYear: number | null,
+  maxCandidates = 30,
+): ConfiguratorTrim[] {
+  const region = section(text, /(?:Escolha uma\s+)?Vers[aã]o\s*\n/iu,
+    /(?:pr[oó]ximo\s*:\s*Cor|Seu carro|Compare as vers[oõ]es\s*\n\s*pr[oó]ximo)/iu);
+  if (!region) return [];
+  const result: ConfiguratorTrim[] = [];
+  const seen = new Set<string>();
+  for (const raw of region.split(/\r?\n/u)) {
+    const label = raw.trim().replace(/\s+/g, ' ');
+    if (label.length < 7 || label.length > 130 || !norm(label).includes(norm(model))) continue;
+    if (/^(?:MAIS DETALHES|R\$|PRE[ÇC]O|IMAGE|VERS[AÃ]O|SEU CARRO)/iu.test(label)) continue;
+    const explicitMY = /\b(?:20\d{2})\b/gu;
+    const foundYears = [...label.matchAll(explicitMY)].map((x) => Number(x[0]));
+    // 26/27 is a commercial label, not authoritative MY. Fail closed.
+    const my = foundYears.length === 1 ? foundYears[0] : null;
+    if (expectedModelYear !== null && my !== expectedModelYear) continue;
+    const key = selectorId(label);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({ label, selectorId: key, modelYear: my });
+    if (result.length > maxCandidates) throw new Error('CONFIGURATOR_TRIM_LIMIT_EXCEEDED');
+  }
+  return result;
+}
+
+export function readConfiguratorStandardEquipment(text: string): string[] {
+  const block = section(text, /Itens de S[eé]rie\s*\n/iu,
+    /(?:CORES DISPON[IÍ]VEIS|PR[EÊ]CO INICIAL|OPCIONAIS|ACESS[OÓ]RIOS|MEU CARRO|RESUMO)/iu);
+  if (!block || /n[aã]o foram encontrados itens de s[eé]rie/iu.test(block)) return [];
+  const seen = new Set<string>();
+  return block.split(/\r?\n/u).map((s) => s.replace(/^[-•*]\s*/u, '').trim())
+    .filter((s) => s.length >= 5 && s.length <= 250)
+    .filter((s) => {
+      if (/^(?:R\$|\d+\.\s|Mais detalhes|ADICIONADO)/iu.test(s)) return false;
+      const key = norm(s);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
+  private trims: ConfiguratorTrim[] = [];
+  private selected: ConfiguratorTrim | null = null;
+  private closed = false;
+  private opened = false;
+  private readonly timeout: number;
+
+  constructor(
+    private readonly page: ConfiguratorPage,
+    private readonly config: BrowserExtractionConfig,
+  ) {
+    this.timeout = Math.min(20000, Math.max(1000, config.actionTimeoutMs ?? 9000));
+  }
+
+  private async visibleText(): Promise<string> {
+    // Main is preferred to avoid duplicated nav/footer content; fallback only
+    // if there is no semantic main container.
+    const locator = this.page.locator('main');
+    const content = (await locator.count()) ? locator.first() : this.page.locator('body');
+    return content.innerText({ timeout: this.timeout });
+  }
+  async open(url: string): Promise<void> {
+    if (this.opened) throw new Error('CONFIGURATOR_ALREADY_OPEN');
+    this.opened = true;
+    await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: this.timeout });
+    const text = await this.visibleText();
+    if (!/Vers[aã]o/iu.test(text)) throw new Error('CONFIGURATOR_VERSION_STEP_NOT_FOUND');
+    if (/captcha|verifique que voc[eê] [eé] humano|access denied/iu.test(text)) {
+      throw new Error('CONFIGURATOR_ACCESS_CHALLENGE');
+    }
+  }
+  async availableTrims(): Promise<readonly ConfiguratorTrim[]> {
+    if (!this.opened) throw new Error('CONFIGURATOR_NOT_OPEN');
+    this.trims = parseConfiguratorTrims(
+      await this.visibleText(), this.config.model, this.config.expectedModelYear,
+      this.config.maxTrimCandidates ?? 30,
+    );
+    if (!this.trims.length) throw new Error('CONFIGURATOR_TRIMS_UNRESOLVED');
+    return this.trims;
+  }
+  async selectTrim(trim: ConfiguratorTrim): Promise<void> {
+    if (!this.trims.some((x) => x.selectorId === trim.selectorId && x.label === trim.label)) {
+      throw new Error('CONFIGURATOR_UNKNOWN_TRIM');
+    }
+    this.selected = null;
+    await this.page.getByText(trim.label, { exact: true }).first().click({ timeout: this.timeout });
+    const pageText = await this.visibleText();
+    const current = section(pageText, /Seu carro\s*\n/iu,
+      /(?:Valor Total|De:\s*R\$|POR:\s*R\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
+    if (!current || !norm(current).includes(norm(trim.label))) {
+      throw new Error('CONFIGURATOR_SELECTED_TRIM_NOT_VERIFIED');
+    }
+    this.selected = trim;
+  }
+  async snapshot(kind: 'standard' | 'packages' | 'options'): Promise<ConfiguratorSnapshot> {
+    if (!this.selected) throw new Error('CONFIGURATOR_TRIM_NOT_CONFIRMED');
+    const text = await this.visibleText();
+    const selected = this.selected;
+    const current = section(text, /Seu carro\s*\n/iu,
+      /(?:Valor Total|De:\s*R\$|POR:\s*R\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
+    if (!norm(current).includes(norm(selected.label))) throw new Error('CONFIGURATOR_TRIM_DRIFT');
+    const identity: ConfiguratorIdentity = {
+      brand: this.config.brand, model: this.config.model,
+      version: selected.label, market: this.config.market, modelYear: selected.modelYear,
+    };
+    const items = kind === 'standard' ? readConfiguratorStandardEquipment(text) : [];
+    // Options/packages require verified interactive state. Never assume an
+    // option from landing-page marketing text; report zero until implemented.
+    const observations: ConfiguratorObservation[] = items.map((label) => ({
+      identity, sourceUrl: this.page.url(),
+      observedAt: new Date().toISOString(),
+      navigationPath: [this.config.model, selected.label, 'Itens de Série'],
+      itemLabel: label, rawAvailability: 'de série',
+      evidenceText: label,
+    }));
+    return {
+      selectedTrimId: selected.selectorId,
+      pageUrl: this.page.url(),
+      observations,
+    };
+  }
+  async close(): Promise<void> {
+    if (this.closed) return;
+    this.closed = true;
+    await this.page.close();
+  }
+}
