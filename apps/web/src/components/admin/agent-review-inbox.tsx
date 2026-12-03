@@ -18,6 +18,7 @@ type FindingDetail = {
   canonicalOptions?: readonly {id:number;code:string;label:string;group:string;type:string}[];
   specReviewHints?: readonly {code:string;label:string;score:number;reasons:readonly string[]}[];
   semanticSuggestions?: {version:string;action:string;codes:string[]} | null;
+  aliasTeachingAvailable?:boolean;
   summary: string | null;
   sourceAgent: string;
   subject: Record<string, unknown>;
@@ -350,7 +351,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               </div>
               <div className="flex flex-wrap gap-2">
                 <button type="submit" name="decision" value="CANONICALIZE"
-                  disabled={specPending||!specTargetId||specIsScale}
+                  disabled={specPending||!specTargetId||specIsScale||!detail.aliasTeachingAvailable}
                   className="ui-button ui-button--primary ui-button--action">Ensinar equivalência</button>
                 <button type="button" disabled title="Criação de specs na próxima etapa de manutenção do catálogo"
                   className="ui-button ui-button--secondary ui-button--action opacity-50 cursor-not-allowed">
@@ -366,11 +367,15 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               </p>:null}
               {specState.message?<p role={specState.status==='error'?'alert':'status'}
                 className="text-xs">{specState.message}</p>:null}
-              <p className="text-xs text-[#526670]">
-                Ensinar equivalência cria um alias reutilizável, mas não salva o valor na
-                ficha do veículo. A vinculação individual de valor ficará disponível
-                quando a validação documental específica estiver integrada.
-              </p>
+              {!detail.aliasTeachingAvailable?
+                <p className="text-xs text-[#526670]">
+                  Vinculação individual de valor e ensino de semântica deste documento
+                  ainda dependem de um contrato seguro de gravação no QA.
+                  Nenhuma decisão fica ativa até essa integração.
+                </p>:
+                <p className="text-xs text-[#526670]">
+                  Ensinar equivalência cria um alias reutilizável, mas não salva o valor no veículo.
+                </p>}
             </form>
           ):null}
           {row.caseKind==='MMV_GENERATION' && signals.length?
