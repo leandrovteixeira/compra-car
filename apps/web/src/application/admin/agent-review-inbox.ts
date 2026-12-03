@@ -252,7 +252,7 @@ export async function loadReviewInbox(options:Readonly<{
     const {data:specReceipts,error:specReceiptsError}=await client
       .from('agent_review_cases').select('source_ref,status,case_kind')
       .eq('status','APPROVED')
-      .in('case_kind',['SPEC_NEW','SPEC_AMBIGUOUS'])
+      .in('case_kind',['SPEC_NEW','SPEC_AMBIGUOUS','SPEC_VALUE_REVIEW'])
       .limit(5000);
     if(specReceiptsError||!specReceipts)
       throw new Error('REVIEW_INBOX_SPEC_RECEIPTS_UNAVAILABLE');
