@@ -97,6 +97,12 @@ begin
  if v_sha='c680751f5cbed9e7773fc9170fe2fcf22486b96014ab4b55af83e418dd2ee138'
  and lower(v_label) like '%pneus traseiros%' then
   raise exception 'OPERATOR_SOURCE_MARKED_UNVERIFIED';end if;
+ if s.type='binary' and p_is_present=false and lower(btrim(v_raw)) not in
+ ('n','nao','não','ausente','não disponível','nao disponivel','not available','false','0')
+ then raise exception 'OPERATOR_ABSENCE_NOT_SUPPORTED_BY_SOURCE';end if;
+ if s.type='binary' and p_is_present=true and lower(btrim(v_raw)) in
+ ('n','nao','não','ausente','não disponível','nao disponivel','not available','false','0')
+ then raise exception 'OPERATOR_PRESENCE_CONTRADICTS_SOURCE';end if;
  if s.code='OW_0008' and v_method not in ('WLTP','OTHER_VERIFIED') then raise exception 'OPERATOR_TOTAL_RANGE_METHOD_REQUIRED';end if;
  if s.code='OW_0007' and v_method<>'INMETRO' then raise exception 'OPERATOR_E_RANGE_INMETRO_REQUIRED';end if;
  select * into binding from public.agent_operator_spec_value_bindings where finding_id=f.id;
