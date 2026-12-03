@@ -39,7 +39,9 @@ function select(name) {
   const port = new PlaywrightConfiguratorPort(page, {
     brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
   });
-  const result = await runAuthorizedConfiguratorDiscovery(port, {
+  let result;
+  try {
+    result = await runAuthorizedConfiguratorDiscovery(port, {
     sourceUrl, brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
   }, {
     sourceId: 'synthetic-browser-smoke',
@@ -48,7 +50,11 @@ function select(name) {
     bulkIngestAuthorized: false,
     factsReuseReviewRequired: false,
     notes: 'Local route intercept only. NEVER use this test policy on the live site.',
-  });
+    });
+  } catch (error) {
+    console.error('SYNTHETIC_DOM_DUMP', JSON.stringify(await page.locator('main').innerText().catch(() => 'PAGE_CLOSED')));
+    throw error;
+  }
   assert.equal(result.coveredTrims, 2);
   assert.equal(result.evidences.length, 4);
   assert(result.evidences.some((e) => e.identity.version.includes('SPORT') && e.itemLabel === 'Seis airbags'));
