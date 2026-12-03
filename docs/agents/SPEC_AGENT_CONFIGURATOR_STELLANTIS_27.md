@@ -276,3 +276,23 @@ justify inventing the MY; exact model-year resolution must be performed
 by the existing MY/FIPE/MMV workflow. The Spec Agent handoff still requires
 an explicit, previously resolved productId and MY. No MMV writer, FIPE agent,
 or auto-activation is wired into this pure lead projection.
+
+## 2026-12-03 — Restricted live-worker preparation
+
+`configurator-live-runner.ts` now registers the two official pilot URLs
+with explicit per-source access policies, both initially disabled.
+`runConfiguredConfiguratorPilot` checks source authorization **before**
+calling the injected browser launcher, preventing network access by
+unapproved sources. `launchRestrictedPlaywright` uses a separately
+installed Playwright worker module, a headless browser, service worker
+blocking, GET/HEAD-only requests, a cap of 150 requests and exact
+allowlisted HTTPS hostnames. All other requests are aborted. Browser
+and context lifecycle stay server-side; the public web app cannot
+invoke this worker. Tests assert Jeep/Peugeot are blocked before launch.
+
+This is **not authorization** for automated crawling of either site.
+The worker is intentionally not enabled for live Jeep/Peugeot execution.
+A real pilot still requires a reviewed source access policy, a pinned
+worker runtime installation, verification of site selectors and then
+an explicitly scoped read-only QA run with no catalog writes. Option
+and package capture remain unsupported and must not be silently enabled.
