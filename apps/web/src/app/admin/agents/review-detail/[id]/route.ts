@@ -18,6 +18,28 @@ export async function GET(
   let canonicalOptions: {id:number;code:string;label:string;type:string;group:string;unit:string|null}[]=[];
   let specReviewHints: {code:string;label:string;score:number;reasons:readonly string[]}[]=[];
   let semanticSuggestions:{version:string;action:string;codes:string[]} | null=null;
+  let existingMmvOptions:{id:string;label:string}[]=[];
+  if(detail.run.agentType==='MMV_DISCOVERY'||
+     detail.finding.findingType==='POSSIBLE_NEW_MMV'||
+     detail.finding.findingType==='PRODUCT_YEAR_CONFLICT'){
+    const subject=detail.finding.subject;
+    const brand=typeof subject.brand==='string'?subject.brand:'';
+    const model=typeof subject.model==='string'?subject.model:'';
+    if(brand&&model){
+      const {data:found,error:lookupError}=await createPrivilegedAdminClient()
+        .from('catalog_mmvs')
+        .select('id,brand,model,official_version_label,powertrain_label')
+        .eq('market','BR').eq('status','ACTIVE')
+        .eq('brand',brand).eq('model',model).limit(100);
+      if(!lookupError&&found)
+        existingMmvOptions=found.map(row=>({
+          id:String(row.id),
+          label:[row.brand,row.model,row.official_version_label,row.powertrain_label]
+            .filter(Boolean).join(' · '),
+        }));
+    }
+  }
+
   if(detail.run.agentType==='SPEC_INTELLIGENCE'){
     const {data:hint}=await createPrivilegedAdminClient()
       .from('agent_finding_semantic_hints')
@@ -76,6 +98,7 @@ export async function GET(
     canonicalOptions,
     specReviewHints,
     semanticSuggestions,
+    existingMmvOptions,
     // Current s27_canonicalize_spec_finding SQL is strictly Ford-scoped.
     // Do not present it as a functional B10/Leapmotor approval path.
     aliasTeachingAvailable: detail.run.agentType==='SPEC_INTELLIGENCE' &&
