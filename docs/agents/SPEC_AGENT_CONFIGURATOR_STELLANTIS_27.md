@@ -351,3 +351,18 @@ configurator automation from the GitHub runner was rejected by the
 source HTTP layer. The latter remains a real access dependency.
 Neither the alternate sources nor the fixture authorize MMV creation,
 product_specs writes or automatic approval.
+
+## 2026-12-03 — Explicit model-year guard from real Peugeot PDF
+
+The official Peugeot 208 technical sheet at
+https://www.peugeot.com.br/content/dam/peugeot/ficha-tecnica/208-my26/fichas-tecnicas-208-my26.pdf
+is explicitly organized as MY26 (including Style, Active, Allure and GT
+pages). The live public Peugeot configurator uses commercial 26/27 labels;
+neither equivalence of version list nor MY2027 identity can be assumed.
+Added `source-model-year-evidence.ts` to detect explicit model-year
+labels (`MY26`, `MY2027`, `MODEL YEAR 2027`), reject conflicting or
+wrong-MY source candidates and leave unlabeled `26/27` unresolved.
+Tests ensure MY26 PDF cannot be silently used for an assumed MY2027
+target while the Jeep Sport Flex MY27 PDF is compatible with 2027.
+These are strict metadata gates for future PDF-to-Spec Agent import
+workflows; they are not a new source scraper and do not create MMVs.
