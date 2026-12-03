@@ -90,7 +90,7 @@ try {
   } catch { /* navigation may have closed the page */ }
   console.log('REAL_SOURCE_PILOT_RESULT', JSON.stringify({
     source: sourceKey,
-    status: 'BLOCKED_OR_UNRESOLVED',
+    status: documentStatus === 403 ? 'ACCESS_DENIED_HTTP_403' : 'BLOCKED_OR_UNRESOLVED',
     error: message.slice(0, 180),
     title: title.slice(0, 100),
     sawVersionHeader: /Vers[aã]o/iu.test(text),
@@ -104,5 +104,6 @@ try {
 } finally {
   await session.close();
 }
-// A source-layout failure is a pilot result, not grounds to bypass access controls.
-if (failed) process.exitCode = 0;
+// Do not report a blocked extraction as a successful live validation.
+// This exit code is a transparent pilot failure, never grounds for bypass.
+if (failed) process.exitCode = 2;
