@@ -39,8 +39,13 @@ export async function GET(
         .select('id,code,display_pt,detail_pt,detail,type,group_name_pt,group_name,unit')
         .eq('type',kind).eq('is_active',true).order('code').limit(600);
       if(error||!catalog)return NextResponse.json({error:'SPEC_CATALOG_UNAVAILABLE'},{status:503});
-      canonicalOptions=catalog.map(c=>({id:Number(c.id),code:String(c.code),
-        label:String(c.display_pt??c.detail_pt??c.detail??c.code),
+      canonicalOptions=catalog.map(c=>({
+        id:Number(c.id),code:String(c.code),
+        // Some legacy spec labels collide; the English technical definition
+        // disambiguates car body width from tire section width.
+        label:c.code==='DM_0002'?'Largura da carroceria / veículo (mm)':
+          c.code==='EX_0003'?'Largura dos pneus (mm)':
+          String(c.display_pt??c.detail_pt??c.detail??c.code),
         group:String(c.group_name_pt??c.group_name??''),type:String(c.type),
         unit:typeof c.unit==='string'?c.unit:null}));
       const sourceLabel=detail.finding.proposal?.sourceLabel;
@@ -54,6 +59,12 @@ export async function GET(
             code:option.code,label:option.label,kind,unit:option.unit
           })),limit:5
         })];
+      }
+      // A body-width measurement must never recommend the tire-width spec.
+      // This is a UI review hint, not a canonical data mutation.
+      if(typeof sourceLabel==='string'&&
+        /largura.*sem espelhos/iu.test(sourceLabel)){
+        specReviewHints=specReviewHints.filter(h=>h.code!=='EX_0003');
       }
     }
   }
