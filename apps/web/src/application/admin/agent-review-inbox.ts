@@ -266,6 +266,23 @@ export async function loadReviewInbox(options:Readonly<{
       }
     }
   }
+  // A controlled operator link resolves an ambiguous MMV without creating
+  // another canonical model. Respect the immutable link receipt in the inbox.
+  const ambiguousIds=all.filter(row=>row.caseKind==='MMV_AMBIGUOUS'&&
+    row.findingType!=='FIPE_MAPPING').map(row=>row.findingId);
+  if(ambiguousIds.length){
+    const linkedIds=new Set<string>();
+    for(let offset=0;offset<ambiguousIds.length;offset+=100){
+      const {data:links,error:linkError}=await client
+        .from('agent_operator_mmv_links').select('finding_id')
+        .in('finding_id',ambiguousIds.slice(offset,offset+100));
+      if(linkError||!links)throw new Error('REVIEW_INBOX_MMV_LINKS_UNAVAILABLE');
+      for(const link of links)linkedIds.add(String(link.finding_id));
+    }
+    for(let i=0;i<all.length;i++){
+      if(linkedIds.has(all[i]!.findingId))all[i]={...all[i]!,status:'APPROVED'};
+    }
+  }
   const statusCounts:Record<ReviewStatus,number>={
     WAITING:0,APPROVED:0,REJECTED:0,POSTPONED:0,
   };
