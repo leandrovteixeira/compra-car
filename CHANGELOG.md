@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-03 — Real official-source accessibility and MY applicability
+
+A bounded one-time live Chromium pilot against official Jeep Compass and
+Peugeot 208 pages returned HTTP 403 for both from GitHub Actions.
+Live automated extraction produced zero specs, no DB writes, and did not
+attempt to bypass access controls. HTTP error responses now surface as
+explicit failures instead of missing version labels. A public-source
+review of official Jeep Compass MY2027 PDF and public configurator
+confirmed small technical fact examples used in regression fixtures.
+Conditional S-Design equipment is no longer treated as standard,
+and model-year labels are excluded from equipment observations.
+The Peugeot MY26 official technical sheet cannot automatically prove
+specs for its advertised 26/27 commercial configurations; a new
+explicit-MY metadata guard rejects mismatches and unresolved MY labels.
+PR #33 remains draft, with real browser automation still blocked.
+
+
 ## 2026-12-03 — Sprint 27 MMV lead projection and restricted live worker
 
 Added non-persisting `MmvDiscoveryIdentity` leads from configurator
