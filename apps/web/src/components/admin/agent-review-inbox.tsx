@@ -57,6 +57,33 @@ const labelClasses:Record<ReviewStatus,string> = {
 function Status({status}:{readonly status:ReviewStatus}){
   return <span className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold ${labelClasses[status]}`}>{statusLabels[status]}</span>;
 }
+/** UI-only proposal. All values remain subject to server-side unit/source checks. */
+function compactSpecDraft(raw:string,unit:string|null):string{
+ const value=raw.trim();
+ if(/^-?\d+(?:,\d+)?$/u.test(value))return value.replace(',','.');
+ // In manufacturer Brazilian tables, 1.885 mm and 1.419 L are thousands,
+ // not decimals. Never infer this pattern for kWh, Nm or seconds.
+ if(['mm','l','kg','km'].includes((unit??'').toLowerCase())&&
+   /^-?\d{1,3}(?:\.\d{3})+$/u.test(value))
+   return value.replace(/\./gu,'');
+ if(/^-?\d+\.\d+$/u.test(value))return value;
+ return '';
+}
+function compactSpecMethod(excerpt:string,label:string):string{
+ const text=(excerpt+' '+label).toUpperCase();
+ if(text.includes('WLTP'))return 'WLTP';
+ if(text.includes('INMETRO'))return 'INMETRO';
+ if(text.includes('EPA'))return 'EPA';
+ return 'OEM_CATALOG';
+}
+function compactSpecPresence(raw:string):string{
+ const normalized=raw.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ if(['n','nao','ausente','nao disponivel','not available','false','0'].includes(normalized))
+   return 'false';
+ if(['','unknown','opt','opcional','a confirmar'].includes(normalized))return '';
+ return 'true';
+}
+
 type CanonicalSpecOption={id:number;code:string;label:string;group:string;type:string};
 function CanonicalSpecCombobox({
   options,value,onChange,disabled,id,suggestedCodes=[],
@@ -194,7 +221,28 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const [yearState,yearAction,yearPending]=useActionState(reviewModelYearAction,{status:'idle' as const,message:''});
   const [generationState,generationAction,generationPending]=useActionState(reviewGenerationDecisionAction,{status:'idle' as const,message:''});
   const [specState,specAction,specPending]=useActionState(reviewSpecFindingAction,{status:'idle' as const,message:''});
-  const [specTargetId,setSpecTargetId]=useState('');
+  const [specTargetId,setSpecTargetId]=useState(()=>{
+    const suggested=detail.semanticSuggestions?.codes??[];
+    if(suggested.length!==1)return '';
+    const target=detail.canonicalOptions?.find(x=>x.code===suggested[0]);
+    return target?String(target.id):'';
+  });
+  const [specNumericDraft,setSpecNumericDraft]=useState(()=>
+    compactSpecDraft(
+      typeof detail.proposal?.rawValue==='string'?detail.proposal.rawValue:'',
+      typeof detail.proposal?.inputUnit==='string'?detail.proposal.inputUnit:null,
+    ));
+  const [specPresentDraft,setSpecPresentDraft]=useState(()=>
+    compactSpecPresence(typeof detail.proposal?.rawValue==='string'
+      ?detail.proposal.rawValue:''));
+  const [specMethodDraft,setSpecMethodDraft]=useState(()=>
+    compactSpecMethod(
+      typeof detail.technicalPayload.sourceExcerpt==='string'
+        ?detail.technicalPayload.sourceExcerpt:'',
+      typeof detail.proposal?.sourceLabel==='string'
+        ?detail.proposal.sourceLabel:'',
+    ));
+  const [specCorrectionsOpen,setSpecCorrectionsOpen]=useState(false);
   const [valueBindingState,valueBindingAction,valueBindingPending]=useActionState(
     decideOperatorSpec,{status:'idle' as const,message:''});
   const [mmvLinkState,mmvLinkAction,mmvLinkPending]=useActionState(
@@ -279,21 +327,21 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
           <p className="text-[13px] font-semibold">{observed || detail.title}</p>
           {isSpecCase?(
             <div className="mt-2 space-y-2 rounded-md border border-[#F2C0A0] bg-[#FFF3EA] p-3 text-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#A9541B]">Especificação identificada na fonte</p>
+              {!userDocumentSpec?<p className="text-[11px] font-semibold uppercase tracking-wide text-[#A9541B]">Especificação identificada na fonte</p>:null}
               <p className="break-words text-base font-bold leading-6 text-[#293D47]">{specName}</p>
               {specValue!==null?<p className="text-sm font-semibold text-[#293D47]">
                 Valor observado: {specValue}{specUnit?' '+specUnit:''}
               </p>:null}
               {specRawLabel&&specRawLabel!==specName?
                 <p className="text-xs text-[#526670]">Texto original: {specRawLabel}</p>:null}
-              <p className="text-xs text-[#526670]">Tipo: {specKind??'não informado'}{specPage?' · Página '+specPage:''}</p>
+              {!userDocumentSpec?<p className="text-xs text-[#526670]">Tipo: {specKind??'não informado'}{specPage?' · Página '+specPage:''}</p>:null}
               {specVersions.length?<p className="text-xs text-[#526670]">Colunas da ficha: {specVersions.join(' · ')}</p>:null}
               {scopeOnly?<p className="text-xs font-medium text-[#A9541B]">
                 Descoberta de vocabulário: ainda não vinculada a uma versão ou MY.
               </p>:null}
             </div>
           ):null}
-          {row.version?<p className="mt-1 text-xs font-medium text-[#526670]">
+          {!userDocumentSpec&&row.version?<p className="mt-1 text-xs font-medium text-[#526670]">
             Versão selecionada: {row.version}
           </p>:null}
           {row.caseKind==='MMV_GENERATION' && previousGenerationMY && currentGenerationMY?
@@ -310,21 +358,21 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
           {!selected && versionLabels.length?<p className="mt-1 text-xs font-medium text-[#526670]">
             Versões observadas: {versionLabels.join(' · ')}
           </p>:null}
-          {detail.summary?<details className="mt-2 text-xs leading-5 text-[#526670]">
+          {!userDocumentSpec&&detail.summary?<details className="mt-2 text-xs leading-5 text-[#526670]">
             <summary className="cursor-pointer line-clamp-2">{detail.summary}</summary>
             <p className="mt-2 whitespace-pre-wrap">{detail.summary}</p>
           </details>:null}
-          {detail.reasonCode ? <p className="mt-2 text-xs text-[#526670]">Motivo: <strong>{detail.reasonCode}</strong></p>:null}
+          {!userDocumentSpec&&detail.reasonCode ? <p className="mt-2 text-xs text-[#526670]">Motivo: <strong>{detail.reasonCode}</strong></p>:null}
         </section>
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'2. Escolher destino':'Proposta e decisão'}</h3>
-          <p className="text-[13px] font-semibold">{row.recommendation}</p>
+          {!userDocumentSpec?<p className="text-[13px] font-semibold">{row.recommendation}</p>:null}
           {row.possibleAppearanceVariant?
             <p className="mt-2 text-xs leading-5 text-[#526670]">
               Possível variação de cor/acabamento: MERGE vincula a versão-base, sem apagar
               informações comerciais ou preços próprios. A escolha exigirá confirmação do destino.
             </p>:null}
-          <p className="mt-1 text-xs text-[#526670]">Confiança {percent(row.confidence)}{readiness?` · Evidência: ${readiness}`:''}</p>
+          {!userDocumentSpec?<p className="mt-1 text-xs text-[#526670]">Confiança {percent(row.confidence)}{readiness?` · Evidência: ${readiness}`:''}</p>:null}
           {isSpecValueReview?<SpecValueReviewControls
             findingId={detail.findingId}
             fingerprint={row.snapshotFingerprint}
@@ -397,8 +445,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 </p>}
             </form>
           ):null}
-          {userDocumentSpec?<div className="mt-3 space-y-3">
-            <p className="text-sm font-semibold">Qual especificação corresponde ao dado?</p>
+          {userDocumentSpec?<div className="mt-3 space-y-2">
             <CanonicalSpecCombobox
               id={'operator-spec-'+detail.findingId}
               options={applicableCatalog}
@@ -408,56 +455,44 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               onChange={setSpecTargetId}
               disabled={valueBindingPending}
             />
-            {detail.semanticSuggestions?.codes.length?
-              <p className="text-xs text-[#526670]">
-                Sugestões: {detail.semanticSuggestions.codes.join(' · ')}
-              </p>:null}
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="text-[#526670]">
+                Valor extraído: <strong className="text-[#293D47]">
+                  {findingValue||'Não identificado'}
+                  {typeof detail.proposal?.inputUnit==='string'
+                    ?' '+detail.proposal.inputUnit:''}
+                </strong>
+              </span>
+              {detail.semanticSuggestions?.codes.length===1?
+                <span className="text-[#526670]">Spec sugerido</span>:null}
+            </div>
             {autonomyConflict?<p role="alert"
-              className="rounded-md border border-amber-400 bg-amber-50 px-3 py-2 text-xs text-[#78350F]">
-              No B10 REEV, 900 km corresponde à autonomia total WLTP, com extensor.
-              Não ensinar a equivalência global com autonomia elétrica.
+              className="rounded-md border border-[#E9BD73] bg-[#FFF7E8] p-2 text-xs font-medium text-[#704414]">
+              Autonomia total WLTP do REEV, não autonomia elétrica.
+              Use Vincular; aprendizado global bloqueado.
             </p>:null}
-            <form action={valueBindingAction} className="space-y-3"
+            <form action={valueBindingAction} className="space-y-2"
               onClick={event=>event.stopPropagation()}>
               <input type="hidden" name="findingId" value={detail.findingId}/>
               <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
               <input type="hidden" name="targetSpecId" value={specTargetId}/>
               <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
-              {selectedSpec?.type==='numeric'?<label className="block text-xs">
-                Valor para este veículo e MY
-                <input name="numericValue" type="text" inputMode="decimal"
-                  key={detail.findingId+'-'+specTargetId}
-                  defaultValue={safeDefaultNumeric}
-                  placeholder="Ex.: 1885 ou 7,8"
-                  className="ui-field mt-1 w-full"/>
-              </label>:null}
-              {selectedSpec?.type==='binary'?<label className="block text-xs">
-                Disponibilidade neste veículo
-                <select name="isPresent" className="ui-field mt-1 w-full" defaultValue="">
-                  <option value="" disabled>Selecione</option>
-                  <option value="true">Presente</option>
-                  <option value="false">Não disponível (evidência explícita)</option>
-                </select>
-              </label>:null}
-              <label className="block text-xs">Método da medição
-                <select name="measurementMethod" key={detail.findingId+'-method'}
-                  defaultValue={methodDefault} className="ui-field mt-1 w-full">
-                  <option value="OEM_CATALOG">Catálogo</option>
-                  <option value="WLTP">WLTP</option>
-                  <option value="INMETRO">Inmetro</option>
-                  <option value="EPA">EPA</option>
-                  <option value="OTHER_VERIFIED">Outro método verificado</option>
-                </select>
-              </label>
-              <div className="flex flex-wrap gap-2">
+              <input type="hidden" name="numericValue" value={specNumericDraft}/>
+              <input type="hidden" name="isPresent" value={specPresentDraft}/>
+              <input type="hidden" name="measurementMethod" value={specMethodDraft}/>
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <button type="submit" name="action" value="LINK"
-                  disabled={valueBindingPending||!specTargetId||specIsScale}
+                  disabled={valueBindingPending||!specTargetId||specIsScale||
+                    (selectedSpec?.type==='numeric'&&!specNumericDraft)||
+                    (selectedSpec?.type==='binary'&&!specPresentDraft)}
                   className="ui-button ui-button--primary ui-button--action">Vincular</button>
                 <button type="submit" name="action" value="LEARN" formNoValidate
                   disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict}
                   className="ui-button ui-button--secondary ui-button--action">Aprender</button>
                 <button type="submit" name="action" value="BOTH"
-                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict}
+                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||
+                    (selectedSpec?.type==='numeric'&&!specNumericDraft)||
+                    (selectedSpec?.type==='binary'&&!specPresentDraft)}
                   className="ui-button ui-button--secondary ui-button--action">Ambos</button>
                 <button type="submit" name="action" value="REJECT" formNoValidate
                   disabled={valueBindingPending}
@@ -466,13 +501,39 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               {valueBindingState.message?
                 <p role={valueBindingState.status==='error'?'alert':'status'}
                   className="text-xs">{valueBindingState.message}</p>:null}
-              <p className="text-xs text-[#526670]">
-                Vincular salva apenas neste veículo/MY. Aprender cria equivalência
-                semântica global para futuras pesquisas. Ambos realiza as duas
-                operações na mesma transação. O botão de confirmação do vínculo
-                declara que a fonte se aplica ao veículo selecionado.
-              </p>
             </form>
+            <button type="button" onClick={()=>setSpecCorrectionsOpen(x=>!x)}
+              className="text-xs font-medium text-[#A9541B] underline underline-offset-2">
+              {specCorrectionsOpen?'Ocultar correção':'Corrigir valor ou método'}
+            </button>
+            {specCorrectionsOpen?<div className="space-y-2 rounded-md border border-[#D6DEE3] bg-[#F8FAFB] p-2">
+              {selectedSpec?.type==='numeric'?<label className="block text-xs">
+                Valor canônico ({selectedSpec?.label??'selecionado'})
+                <input type="text" inputMode="decimal" value={specNumericDraft}
+                  onChange={event=>setSpecNumericDraft(event.target.value)}
+                  placeholder="Ex.: 1885 ou 7.8" className="ui-field mt-1 w-full"/>
+              </label>:null}
+              {selectedSpec?.type==='binary'?<label className="block text-xs">
+                Disponibilidade
+                <select value={specPresentDraft} onChange={event=>setSpecPresentDraft(event.target.value)}
+                  className="ui-field mt-1 w-full">
+                  <option value="">Não identificada</option>
+                  <option value="true">Presente</option>
+                  <option value="false">Não disponível</option>
+                </select>
+              </label>:null}
+              <label className="block text-xs">
+                Método, quando aplicável
+                <select value={specMethodDraft} onChange={event=>setSpecMethodDraft(event.target.value)}
+                  className="ui-field mt-1 w-full">
+                  <option value="OEM_CATALOG">Catálogo</option>
+                  <option value="WLTP">WLTP</option>
+                  <option value="INMETRO">Inmetro</option>
+                  <option value="EPA">EPA</option>
+                  <option value="OTHER_VERIFIED">Outro verificado</option>
+                </select>
+              </label>
+            </div>:null}
           </div>:null}
                     {row.caseKind==='MMV_GENERATION' && signals.length?
             <details className="mt-3 rounded-md border border-[#D6DEE3] p-2 text-xs">
