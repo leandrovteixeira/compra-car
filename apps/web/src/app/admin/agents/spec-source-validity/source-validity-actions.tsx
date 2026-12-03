@@ -23,8 +23,6 @@ export function SourceValidityActions({id,fingerprint,revision}:{
     className="ui-button ui-button--primary ui-button--action">
     Homologar fonte e liberar carry-over
    </button>
-   <button type="submit" name="decision" value="POSTPONE" disabled={pending}
-    className="ui-button ui-button--secondary ui-button--action">Adiar</button>
    <button type="submit" name="decision" value="REJECT" disabled={pending}
     className="ui-button ui-button--destructive ui-button--action">Rejeitar fonte</button>
   </div>
