@@ -47,7 +47,7 @@ export function parseLeapmotorConfiguratorEquipment27(input:{
  return {url:u.toString(),hash:createHash('sha256').update(html).digest('hex'),
   selectedVersion:variant,model:expectedModel,
   items:[...unique.values()].map((label,i)=>({ordinal:i+1,label,
-    rawValue:'presente',kind:'binary',page:1,sourceExcerpt:label})),
+    rawValue:'presente' as const,kind:'binary' as const,page:1 as const,sourceExcerpt:label})),
   yearExplicit:u.searchParams.has('year')?Number(u.searchParams.get('year')):null};
 }
 export async function readLeapmotorConfiguratorEquipment27(input:{
