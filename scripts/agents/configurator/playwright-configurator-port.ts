@@ -12,6 +12,7 @@ export interface ConfiguratorLocator {
   innerText(options?: { timeout?: number }): Promise<string>;
   click(options?: { timeout?: number }): Promise<void>;
   count(): Promise<number>;
+  allInnerTexts(): Promise<string[]>;
   first(): ConfiguratorLocator;
 }
 export interface ConfiguratorPage {
@@ -127,10 +128,23 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
   }
   async availableTrims(): Promise<readonly ConfiguratorTrim[]> {
     if (!this.opened) throw new Error('CONFIGURATOR_NOT_OPEN');
+    const text = await this.visibleText();
+    // Interactive control labels are more reliable than innerText line breaks:
+    // adjacent buttons may render on a single line, even with distinct names.
+    const choiceLabels = await this.page
+      .locator('button, [role="radio"], label, [role="button"]')
+      .allInnerTexts();
+    const controlsAsText = 'Versão\\n' + choiceLabels.join('\\n') + '\\npróximo: Cor';
     this.trims = parseConfiguratorTrims(
-      await this.visibleText(), this.config.model, this.config.expectedModelYear,
+      controlsAsText, this.config.model, this.config.expectedModelYear,
       this.config.maxTrimCandidates ?? 30,
     );
+    if (!this.trims.length) {
+      this.trims = parseConfiguratorTrims(
+        text, this.config.model, this.config.expectedModelYear,
+        this.config.maxTrimCandidates ?? 30,
+      );
+    }
     if (!this.trims.length) throw new Error('CONFIGURATOR_TRIMS_UNRESOLVED');
     return this.trims;
   }
