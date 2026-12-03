@@ -91,7 +91,9 @@ export async function runOfficialLeapmotorHtmlSpecQa(input:{
  }));
  const {data:rawAliases,error:aliasError}=await input.db.from('spec_field_aliases')
   .select('alias,target_spec_id,value_type,locale,source_context_key,status')
-  .eq('locale','pt-BR').eq('source_context_key','LEAPMOTOR')
+  // Canonical aliases learned as GLOBAL must also benefit official OEM
+  // HTML, not only the document Inbox and configurator adapter.
+  .eq('locale','pt-BR').in('source_context_key',['GLOBAL','LEAPMOTOR'])
   .eq('status','CONFIRMED').limit(1000);
  if(aliasError)throw new Error('SPEC_HTML_ALIAS_READ_FAILED');
  const byId=new Map(catalog.map(x=>[x.id,x]));
