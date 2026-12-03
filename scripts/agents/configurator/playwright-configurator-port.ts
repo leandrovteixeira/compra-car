@@ -187,6 +187,9 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
       selectedTrimId: selected.selectorId,
       pageUrl: this.page.url(),
       observations,
+      coverageStatus: kind !== 'standard'
+        ? 'UNSUPPORTED' as const
+        : observations.length ? 'CAPTURED' as const : 'EMPTY' as const,
     };
   }
   async close(): Promise<void> {
