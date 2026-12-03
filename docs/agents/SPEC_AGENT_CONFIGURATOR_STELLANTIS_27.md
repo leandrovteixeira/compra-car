@@ -263,3 +263,16 @@ completeness claims. Full dynamic option/package extraction remains pending
 until source-specific page states are inspected in an authorized live test.
 
 The pilot is not production enabled and was not deployed to QA.
+
+## 2026-12-03 — MMV Agent identity leads (non-persisting)
+
+Added `configurator-mmv-leads.ts` as an intermediate handoff for newly
+discovered trim labels. It uses the existing `MmvDiscoveryIdentity` shape
+with unknown powertrain discriminator fields left null and preserves source
+URL, original commercial trim label and a model year only when actually
+observed. Every lead remains marked as requiring MMV resolution and
+cannot create a products row. Peugeot's commercial "26/27" label does not
+justify inventing the MY; exact model-year resolution must be performed
+by the existing MY/FIPE/MMV workflow. The Spec Agent handoff still requires
+an explicit, previously resolved productId and MY. No MMV writer, FIPE agent,
+or auto-activation is wired into this pure lead projection.
