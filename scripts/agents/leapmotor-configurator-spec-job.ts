@@ -18,7 +18,9 @@ export async function runLeapmotorConfiguratorSpecQa(input:{
  const {data:product,error:pErr}=await input.db.from('products')
   .select('id,brand,model,version,model_year,mmv_id')
   .eq('id',input.productId).maybeSingle();
- if(pErr||!product||!product.mmv_id||product.brand!=='Leapmotor'||product.model!=='B10')
+ // Probe-only never publishes findings or values; a BEV product may be
+ // present before its MMV identity has been resolved in the canonical catalog.
+ if(pErr||!product||(!input.probeOnly&&!product.mmv_id)||product.brand!=='Leapmotor'||product.model!=='B10')
   throw Error('SPEC_CONFIG_PRODUCT_INVALID');
  const variant=product.version==='Ultra-Híbrido'?'REEV':
    product.version==='EV'?'BEV':null;
