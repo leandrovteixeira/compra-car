@@ -42,3 +42,16 @@ The official site `https://veiculos.fipe.org.br/#carro` has a search by code. Do
 - Generation: short classification; evidence URLs; scores collapsed.
 - Specs: single line value, searchable spec; correct effects separated into Link Value vs Teach Semantics; no auto-selection or alias for uncertain types/methods.
 - QA regression: preserve existing Ford, GWM, Leapmotor findings; no unsolicited production deployment; valid pending/approved/rejected counts; no duplicated decisions or aliases.
+
+## QA implementation update — 2026-12-03
+
+Two previously missing operator operations now have QA-only backend and UI implementations:
+
+1. **Spec: Link value, never teach alias** — `s27_operator_bind_document_value` validates admin access, immutable source finding, exact product/trim/MY, target spec type/unit, evidence, method (WLTP / INMETRO / catalog), operator-confirmed applicability, conflicting existing value, and idempotency. Atomically writes `product_specs`, a source-specific `agent_operator_spec_value_bindings` audit record, and review receipts. It does **not** write `spec_field_aliases`. A known B10 catalog rear-tire measurement marked VALIDAR is blocked. The operator must enter unambiguous numbers (for example 1885, not 1.885).
+2. **MMV ambiguous: Link existing** — `s27_operator_link_existing_mmv` verifies brand/model/version against an active BR MMV, records an immutable mapping and review receipt in `agent_operator_mmv_links`, and never creates another MMV. Options in the UI are scoped by exact brand+model. A new/edited ambiguous MMV identity remains outside this action until a separate controlled creation workflow is specified.
+
+Both use a service-role-only RPC called from authorized server actions. SQL source with table grants and function definitions is at `docs/agents/sql/S27_OPERATOR_VALUE_MMV_BINDINGS_QA.sql`. Both functions were exercised successfully inside explicit transactions followed by ROLLBACK; validation tests also verified wrong MY measurement method, wrong MMV version, and false absent equipment against positive catalog evidence are rejected.
+
+**Do not overclaim:** QA builds passing and DB transaction tests do not substitute for authenticated browser click QA. No real B10 spec value, MMV link, or semantically reusable alias was committed during the tests; production remains unchanged.
+
+The original decision tree above records historical design gaps; the two actions above supersede their older "not implemented" labels. Other missing actions (create/correct ambiguous identity, teach alias for user document, generation handover, Price correction) remain pending.
