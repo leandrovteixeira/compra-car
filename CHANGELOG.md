@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-03 — Sprint 27 Chromium DOM extraction and Spec Agent smoke
+
+Added an injected Playwright-compatible browser port for read-only per-version
+standard-equipment capture. It verifies the selected trim in the rendered
+"Seu carro" summary before producing traceable source observations and
+uses interactive control names to avoid inline-layout parsing errors.
+Added hermetic Chromium/Playwright smoke in GitHub Actions: all requests
+intercepted, two synthetic Compass trims selected by real browser clicks,
+four observations kept separate, and four observations reconciled by the
+existing Sprint 27 Spec Agent kernel with no database operations.
+Explicit per-trim section coverage now distinguishes CAPTURED, EMPTY
+and UNSUPPORTED; options/packages remain unsupported and prevent
+canonical auto-application. Added regression tests; no live website
+automation, no QA writes, no package lockfile change, no deployment.
+Playwright is installed only into the temporary CI smoke harness,
+not as an application runtime dependency.
+
+
 ## 2026-12-03 — Compass 2027 and Peugeot 208 source intelligence pilot
 
 Added offline, source-research-grounded configurator fixtures for Jeep
