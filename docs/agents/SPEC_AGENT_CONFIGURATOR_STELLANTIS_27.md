@@ -296,3 +296,58 @@ A real pilot still requires a reviewed source access policy, a pinned
 worker runtime installation, verification of site selectors and then
 an explicitly scoped read-only QA run with no catalog writes. Option
 and package capture remain unsupported and must not be silently enabled.
+
+## 2026-12-03 — Actual official-source pilot / HTTP 403 result
+
+One-time, strictly bounded Playwright Chromium navigation against the
+manufacturer's official Jeep Compass MY2027 and Peugeot 208 configurator
+pages was executed in GitHub Actions run 47193695249. Both main documents
+returned **HTTP 403** to that runner, with no readable page text. The
+pilot obtained **zero** new specs using live Playwright and performed
+**zero** writes. Request routing was limited to the named HTTPS hosts and
+GET/HEAD operations, with no CAPTCHA circumvention, login, retries to
+avoid controls or external asset allowlisting. A green job in this
+diagnostic run means the script finished collecting a failure report,
+**not** that the live extraction passed. The pilot script was then
+updated to emit the accurate ACCESS_DENIED_HTTP_403 status and a nonzero
+exit code for future blocked attempts. The browser port now rejects
+HTTP error responses before attempting to interpret missing version
+headings; an explicit regression test covers this case.
+
+Independent official public sources were accessible through normal
+public-source retrieval on 2026-12-03:
+- Jeep Compass MY2027 Sport Flex configurator:
+  https://www.jeep.com.br/compass/monte.html?mvs=675CA21
+  Public content lists 2027 Sport Flex, Longitude Flex, Longitude Night
+  Eagle MHEV, Série S MHEV and Blackhawk Hurricane Flex; the default
+  Sport Flex state lists equipment but the summary's natural language
+  also mentions "Sport T270", an inconsistent label requiring identity
+  validation rather than blind trust in the summary.
+- Official Jeep Compass Sport Flex MY2027 technical sheet:
+  https://www.jeep.com.br/content/dam/jeep/products/675/receptiva/2027/ficha-tecnica/sport-flex-my27.pdf
+  Manufacturer facts include 176 cv maximum power, 270 Nm torque,
+  4,404 mm length, and explicit optional Pack Tech / Pack Premium.
+- Peugeot 208 public configurator:
+  https://www.peugeot.com.br/gama/peugeot-208/monte.html
+  A selected GT 26/27 state may report no standard equipment on the
+  default page, while a version-specific official public URL contains
+  a populated equipment section. An empty default view is UNKNOWN,
+  not proof the vehicle lacks standard equipment.
+
+A small set of these real **publicly verified technical facts** is used
+as a deterministic regression fixture in
+`configurator-public-source-regression.test.ts`. The fixture is not
+misrepresented as a live Chromium extraction and it uses no external
+network in CI. It exercises the real Sprint 27 reconciliation kernel,
+including power/torque and equipment. A newly found problem is that
+the configurator's visible "Itens de Série" list can include a line
+qualified by "obrigatório S-Design": conditional equipment must be
+marked UNKNOWN/needs review rather than promoted to standard. A
+"MODEL YEAR 2027" row is identity metadata, not an equipment spec;
+the browser adapter now excludes it from emitted observations.
+
+Result: public official-source analysis succeeded; live Chromium
+configurator automation from the GitHub runner was rejected by the
+source HTTP layer. The latter remains a real access dependency.
+Neither the alternate sources nor the fixture authorize MMV creation,
+product_specs writes or automatic approval.
