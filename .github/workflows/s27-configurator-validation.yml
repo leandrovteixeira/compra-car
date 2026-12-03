@@ -28,6 +28,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Configurator and Brand Connector isolated tests
         run: pnpm --filter @compra-car/agents exec vitest run configurator/ brand-configurator-source-intelligence.test.ts
+      - name: Brand Connector offline fixture — Jeep
+        run: pnpm --filter @compra-car/agents exec tsx brand-connector-cli.ts --brand Jeep --market BR --mode discover --provider fixture
+      - name: Brand Connector offline fixture — Peugeot
+        run: pnpm --filter @compra-car/agents exec tsx brand-connector-cli.ts --brand Peugeot --market BR --mode discover --provider fixture
       - name: Agent TypeScript validation
         run: pnpm --filter @compra-car/agents typecheck
       - name: Targeted lint
