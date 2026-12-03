@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-03 — Sprint 27 configurator behavior source discovery (isolated branch)
+
+Brand Connector's research pipeline now annotates existing CONFIGURATOR source
+entries with behavior candidates from research evidence. The opt-in behavior
+knowledge library recognizes 22 interaction patterns; the existing source
+inventory, source types, operator approval and canonical MMV boundaries remain
+unchanged. The research prompt now searches across manufacturers for
+configuration flows and signals incomplete interactive coverage. Pure tests
+were added for metadata enrichment, missing evidence and non-configurator
+regression; tests have not been executed in CI or a local full repository.
+No live browser, website extraction, DB writes, QA activation, deployment,
+changes to Legacy or production occurred.
+
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
 Added a local additive SQL draft for immutable intelligence units, receipts,
