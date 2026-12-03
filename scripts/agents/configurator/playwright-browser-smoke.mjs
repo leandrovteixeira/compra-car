@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { PlaywrightConfiguratorPort } from './playwright-configurator-port';
 import { runAuthorizedConfiguratorDiscovery } from './authorized-configurator-run';
+import { handoffConfiguratorToSpecAgent27 } from './configurator-spec-handoff';
+import { reconcileSpecDocuments27 } from '../../../packages/core/src/agents/spec-agent-reconciliation.ts';
 
 const moduleUrl = process.env.PLAYWRIGHT_MODULE_URL;
 if (!moduleUrl) throw new Error('PLAYWRIGHT_MODULE_URL_REQUIRED');
@@ -63,7 +65,34 @@ function select(name) {
   assert(result.evidences.some((e) => e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Sensor de chuva'));
   assert(!result.evidences.some((e) => e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Seis airbags'));
   assert.equal(result.statesVisited, 6);
-  console.log('PLAYWRIGHT_CHROMIUM_SMOKE_PASS trims=2 evidences=4 cross_mmv=0 live_requests=0');
+  // Exercise the actual Sprint 27 reconciliation kernel with evidence captured
+  // by Chromium. These product IDs are synthetic; no database is touched.
+  const aliases = [
+    { alias: 'Freio de estacionamento eletrônico', specCode: 'E_BRAKE', approved: true },
+    { alias: 'Seis airbags', specCode: 'AIRBAGS', approved: true },
+    { alias: 'Sensor de chuva', specCode: 'RAIN_SENSOR', approved: true },
+  ];
+  const reports = [];
+  for (const version of ['COMPASS SPORT FLEX 2027', 'COMPASS LONGITUDE FLEX 2027']) {
+    const target = {
+      productId: 'synthetic-' + version.toLowerCase().replaceAll(' ', '-'),
+      brand: 'Jeep', model: 'Compass', version, modelYear: 2027,
+    };
+    const evidenceForVersion = result.evidences.filter((e) => e.identity.version === version);
+    const handoff = handoffConfiguratorToSpecAgent27(evidenceForVersion, target);
+    const recon = reconcileSpecDocuments27({
+      target, documents: [handoff.document], aliases,
+      binaryCatalog: ['E_BRAKE', 'AIRBAGS', 'RAIN_SENSOR'], budgetUsd: 2,
+    });
+    assert.equal(recon.telemetry.deterministicMatches, 2);
+    assert.equal(handoff.document.completeEquipmentInventory, false);
+    assert.equal(recon.changes.length, 2);
+    reports.push(recon);
+  }
+  assert(reports[0].specs.some((e) => e.specCode === 'AIRBAGS'));
+  assert(!reports[1].specs.some((e) => e.specCode === 'AIRBAGS'));
+  assert(reports[1].specs.some((e) => e.specCode === 'RAIN_SENSOR'));
+  console.log('PLAYWRIGHT_CHROMIUM_SMOKE_PASS trims=2 evidences=4 reconciled=4 cross_mmv=0 live_requests=0');
   await context.close();
 } finally {
   await browser.close();
