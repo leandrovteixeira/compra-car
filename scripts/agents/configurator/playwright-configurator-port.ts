@@ -95,6 +95,15 @@ export function readConfiguratorStandardEquipment(text: string): string[] {
     });
 }
 
+/** Distinguish conditional marketing/equipment lines from confirmed base STD. */
+export function classifyConfiguratorEquipmentLabel(label: string): 'STD' | 'UNKNOWN' | 'METADATA' {
+  if (/^model\s*year\s*20\d{2}$/iu.test(label.trim())) return 'METADATA';
+  if (/\b(?:obrigat[oó]rio|somente com|requer(?:\s+o)?\s+pacote|se equipado|opcional|sujeito a pacote|dispon[ií]vel no pacote)\b/iu.test(label)) {
+    return 'UNKNOWN';
+  }
+  return 'STD';
+}
+
 export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
   private trims: ConfiguratorTrim[] = [];
   private selected: ConfiguratorTrim | null = null;
@@ -176,13 +185,17 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
     const items = kind === 'standard' ? readConfiguratorStandardEquipment(text) : [];
     // Options/packages require verified interactive state. Never assume an
     // option from landing-page marketing text; report zero until implemented.
-    const observations: ConfiguratorObservation[] = items.map((label) => ({
-      identity, sourceUrl: this.page.url(),
-      observedAt: new Date().toISOString(),
-      navigationPath: [this.config.model, selected.label, 'Itens de Série'],
-      itemLabel: label, rawAvailability: 'de série',
-      evidenceText: label,
-    }));
+    const observations: ConfiguratorObservation[] = items
+      .filter((label) => classifyConfiguratorEquipmentLabel(label) !== 'METADATA')
+      .map((label) => ({
+        identity, sourceUrl: this.page.url(),
+        observedAt: new Date().toISOString(),
+        navigationPath: [this.config.model, selected.label, 'Itens de Série'],
+        itemLabel: label,
+        rawAvailability: classifyConfiguratorEquipmentLabel(label) === 'STD'
+          ? 'de série' : 'não informado',
+        evidenceText: label,
+      }));
     return {
       selectedTrimId: selected.selectorId,
       pageUrl: this.page.url(),
