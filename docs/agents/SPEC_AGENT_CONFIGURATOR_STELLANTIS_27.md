@@ -154,3 +154,19 @@ from synthetic test permissions.
 source registry, CI/QA test execution, telemetry, and evidence-to-review
 integration. No live website was accessed by the new code, no deployment or
 canonical database modification was performed. Tests committed but not run.
+
+## 2026-12-03 — Brand Connector integration
+
+The `run-brand-connector.ts` research pipeline now composes the existing
+product source expansion with `withConfiguratorSourceIntelligence` for
+both real-source and fixture research paths. The enrichment annotates already
+proposed CONFIGURATOR entries using the research's own URL-matched evidence:
+behavior names are **candidates**, not verified runtime navigation.
+Unobserved dynamic behavior creates a warning; existing model pages are
+unchanged and source types, persistence schema, explicit activation and
+canonical specs contracts are preserved. The Brand Connector prompt documents
+cross-brand interaction vocabulary and evidence limits. Pure regression tests
+were written, but they were not executed because no checkout/dependency
+installation was available in this environment. Next step: run the agents
+Vitest/typecheck/build gates and inspect output for representative brand
+fixtures; only after that integrate with the actual evidence collection queue.
