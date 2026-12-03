@@ -84,3 +84,69 @@ export async function linkOperatorExistingMmv(
  return {status:'success',message:data?.status==='ALREADY_LINKED'?
  'MMV já vinculado anteriormente.':'Finding vinculado ao MMV existente, sem criar outro modelo.'};
 }
+
+export async function decideOperatorSpec(
+ _state:OperatorBindingState,form:FormData,
+):Promise<OperatorBindingState>{
+ if(process.env.APP_ENV!=='qa')return bad('Decisão disponível somente em QA.');
+ const {profile}=await requireFeatureIdentity23C('agents','write');
+ const finding=form.get('findingId'),fingerprint=form.get('fingerprint');
+ const action=form.get('action');
+ if(!id(finding)||typeof fingerprint!=='string'||fingerprint.length<16||
+  !['LINK','LEARN','BOTH','REJECT'].includes(String(action)))
+  return bad('Decisão inválida. Atualize o finding.');
+ const target=Number(form.get('targetSpecId'));
+ if(action!=='REJECT'&&(!Number.isSafeInteger(target)||target<1))
+  return bad('Selecione um spec canônico existente.');
+ const kind=form.get('valueKind');
+ const method=String(form.get('measurementMethod')??'OEM_CATALOG');
+ let numberValue:number|null=null;
+ let isPresent:boolean|null=null;
+ if(action==='LINK'||action==='BOTH'){
+  if(kind==='numeric'){
+   const raw=String(form.get('numericValue')??'').trim();
+   if(!/^-?\d+(?:[.,]\d+)?$/u.test(raw))
+    return bad('Digite o valor numérico sem separadores de milhar.');
+   numberValue=Number(raw.replace(',','.'));
+   if(!Number.isFinite(numberValue)||Math.abs(numberValue)>1e7)
+    return bad('Valor numérico fora do intervalo permitido.');
+  }else if(kind==='binary'){
+   const v=String(form.get('isPresent')??'');
+   if(!['true','false'].includes(v))
+    return bad('Selecione a disponibilidade observada do equipamento.');
+   isPresent=v==='true';
+  }else return bad('Tipo de spec ainda não suportado para vinculação.');
+ }
+ const {data,error}=await createPrivilegedAdminClient().rpc('s27_operator_spec_decision',{
+  p_finding:finding,p_fingerprint:fingerprint,
+  p_target_spec:action==='REJECT'?null:target,p_action:action,
+  p_numeric_value:numberValue,p_is_present:isPresent,
+  p_measurement_method:method,p_actor:profile.id,
+ });
+ if(error){
+  const reason=error.message.match(/(?:OPERATOR|SPEC)_[A-Z0-9_]{3,100}/u)?.[0]??'';
+  const explanations:Record<string,string>={
+   OPERATOR_GLOBAL_ALIAS_AMBIGUOUS:'Esta expressão tem significados diferentes conforme o veículo ou a medição. Use Vincular; não é seguro ensinar globalmente.',
+   OPERATOR_GLOBAL_ALIAS_CONFLICT:'Essa expressão já aponta para outro spec. Revise o dicionário antes de ensinar.',
+   OPERATOR_GLOBAL_ALIAS_TYPE_MISMATCH:'O tipo da informação não corresponde ao spec. Aprendizado global bloqueado.',
+   OPERATOR_GLOBAL_ALIAS_UNIT_MISMATCH:'A unidade da fonte e a unidade canônica são diferentes. Aprendizado global bloqueado.',
+   OPERATOR_GLOBAL_ALIAS_UNVERIFIED_SOURCE:'A fonte ainda contém informação marcada como não verificada.',
+   OPERATOR_UNIT_MISMATCH:'A unidade não corresponde à especificação selecionada.',
+   OPERATOR_TYPE_MISMATCH:'O tipo do atributo é incompatível com o spec.',
+   OPERATOR_PRODUCT_VALUE_CONFLICT:'O veículo já possui valor diferente para este spec. Revise o dado antes de confirmar.',
+   OPERATOR_TOTAL_RANGE_METHOD_REQUIRED:'Autonomia total exige método WLTP ou equivalente verificado.',
+   OPERATOR_E_RANGE_INMETRO_REQUIRED:'Autonomia elétrica Inmetro exige medição Inmetro.',
+   OPERATOR_SOURCE_MARKED_UNVERIFIED:'A fonte indica VALIDAR/TBD; busque outra evidência.',
+   OPERATOR_SPEC_ALREADY_REJECTED:'Esta descoberta foi rejeitada anteriormente.',
+  };
+  return bad(explanations[reason]??'Decisão não aplicada. '+(reason||'Confira a fonte e o escopo.'));
+ }
+ revalidatePath('/admin/agents');
+ const messages:Record<string,string>={
+  LINK:'Valor vinculado somente ao veículo e MY. Nenhum alias foi aprendido.',
+  LEARN:'Equivalência global aprendida. Nenhum valor foi registrado no veículo.',
+  BOTH:'Valor vinculado e equivalência global aprendida na mesma transação.',
+  REJECT:'Finding rejeitado sem alterar especificações ou aliases.',
+ };
+ return {status:'success',message:messages[String(action)]??String(data?.status??'Concluído')};
+}
