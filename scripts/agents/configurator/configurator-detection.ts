@@ -25,9 +25,9 @@ export interface ConfiguratorDetection {
 
 const STEP_TERMS: Record<ConfiguratorStep, readonly RegExp[]> = {
   MODEL: [/\bmodelos?\b/i, /\bmodels?\b/i],
-  TRIM: [/\bvers[oõ]es?\b/i, /\bversions?\b/i, /\btrims?\b/i],
+  TRIM: [/\bvers(?:ão|ões|ao|oes|ion|ions)\b/i, /\bversions?\b/i, /\btrims?\b/i],
   POWERTRAIN: [/\bmotor(?:iza[cç][aã]o)?\b/i, /\btransmiss[aã]o\b/i, /\bengine\b/i],
-  COLOR: [/\bcou?lo(?:u)?rs?\b/i, /\bcores?\b/i],
+  COLOR: [/\bcolou?rs?\b/i, /\bcores?\b/i],
   INTERIOR: [/\bacabamento\b/i, /\binterior\b/i],
   WHEELS: [/\brodas?\b/i, /\bwheels?\b/i],
   STANDARD_EQUIPMENT: [/\bitens? de s[eé]rie\b/i, /\bequipamentos? de s[eé]rie\b/i, /\bstandard equipment\b/i],
