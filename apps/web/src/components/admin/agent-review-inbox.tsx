@@ -333,7 +333,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
             payload={detail.technicalPayload}
             status={row.status}
           />:null}
-          {isSpecCase&&!isSpecValueReview?(
+          {isSpecCase&&!isSpecValueReview&&!userDocumentSpec?(
             <form action={specAction} onClick={event=>event.stopPropagation()}
               className="mt-3 space-y-3">
               <input type="hidden" name="findingId" value={detail.findingId}/>
@@ -397,56 +397,90 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 </p>}
             </form>
           ):null}
-              {userDocumentSpec?<div className="rounded-md border border-[#D6DEE3] p-3">
-                <p className="text-sm font-semibold">Vincular valor ao veículo (sem ensinar semântica)</p>
-                <form action={valueBindingAction} className="mt-3 space-y-2"
-                  onClick={event=>event.stopPropagation()}>
-                  <input type="hidden" name="findingId" value={detail.findingId}/>
-                  <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
-                  <input type="hidden" name="targetSpecId" value={specTargetId}/>
-                  <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
-                  {selectedSpec?.type==='numeric'?<label className="block text-xs">
-                    Valor a registrar
-                    <input name="numericValue" type="text" inputMode="decimal"
-                      defaultValue={safeDefaultNumeric}
-                      placeholder="Ex.: 1885 ou 7,8" required
-                      className="ui-field mt-1 w-full"/>
-                  </label>:null}
-                  {selectedSpec?.type==='binary'?<label className="block text-xs">
-                    Equipamento
-                    <select name="isPresent" required className="ui-field mt-1 w-full" defaultValue="">
-                      <option value="" disabled>Selecione</option>
-                      <option value="true">Presente</option>
-                      <option value="false">Não disponível (evidência explícita)</option>
-                    </select>
-                  </label>:null}
-                  <label className="block text-xs">Método de medição
-                    <select name="measurementMethod" defaultValue={methodDefault}
-                      className="ui-field mt-1 w-full">
-                      <option value="OEM_CATALOG">Catálogo oficial</option>
-                      <option value="WLTP">WLTP</option>
-                      <option value="INMETRO">Inmetro</option>
-                      <option value="EPA">EPA</option>
-                      <option value="OTHER_VERIFIED">Outro método comprovado</option>
-                    </select>
-                  </label>
-                  <label className="flex items-start gap-2 text-xs text-[#526670]">
-                    <input type="checkbox" name="confirmApplicability" value="yes" required
-                      className="mt-0.5"/>
-                    Confirmo que a fonte se aplica a este modelo, versão e MY,
-                    conforme a política de continuidade sem evidência de alteração.
-                  </label>
-                  <button type="submit" disabled={valueBindingPending||
-                    !specTargetId||!['numeric','binary'].includes(selectedSpec?.type??'')}
-                    className="ui-button ui-button--primary ui-button--action">
-                    Vincular valor
-                  </button>
-                  {valueBindingState.message?
-                    <p role={valueBindingState.status==='error'?'alert':'status'}
-                      className="text-xs">{valueBindingState.message}</p>:null}
-                </form>
-              </div>:null}
-          {row.caseKind==='MMV_GENERATION' && signals.length?
+          {userDocumentSpec?<div className="mt-3 space-y-3">
+            <p className="text-sm font-semibold">Vincular valor ao veículo</p>
+            <label className="block text-xs font-semibold" htmlFor={'operator-spec-'+detail.findingId}>
+              Especificação correspondente
+            </label>
+            <CanonicalSpecCombobox
+              id={'operator-spec-'+detail.findingId}
+              options={applicableCatalog}
+              suggestedCodes={[...new Set([...(detail.semanticSuggestions?.codes??[]),
+                ...(detail.specReviewHints??[]).map(h=>h.code)])]}
+              value={specTargetId}
+              onChange={setSpecTargetId}
+              disabled={valueBindingPending}
+            />
+            {detail.semanticSuggestions?.codes.length?
+              <p className="text-xs text-[#526670]">
+                Sugestões: {detail.semanticSuggestions.codes.join(' · ')}
+              </p>:null}
+            {autonomyConflict?<p role="alert"
+              className="rounded-md border border-amber-400 bg-amber-50 px-3 py-2 text-xs text-[#78350F]">
+              No B10 REEV, 900 km é autonomia total WLTP, com extensor.
+              Não confundir com autonomia elétrica Inmetro.
+            </p>:null}
+            <form action={valueBindingAction} className="space-y-2"
+              onClick={event=>event.stopPropagation()}>
+              <input type="hidden" name="findingId" value={detail.findingId}/>
+              <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+              <input type="hidden" name="targetSpecId" value={specTargetId}/>
+              <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
+              {selectedSpec?.type==='numeric'?<label className="block text-xs">
+                Valor
+                <input name="numericValue" type="text" inputMode="decimal"
+                  key={detail.findingId+'-'+specTargetId}
+                  defaultValue={safeDefaultNumeric}
+                  placeholder="Ex.: 1885 ou 7,8" required
+                  className="ui-field mt-1 w-full"/>
+              </label>:null}
+              {selectedSpec?.type==='binary'?<label className="block text-xs">
+                Disponibilidade
+                <select name="isPresent" required className="ui-field mt-1 w-full" defaultValue="">
+                  <option value="" disabled>Selecione</option>
+                  <option value="true">Presente</option>
+                  <option value="false">Não disponível (evidência explícita)</option>
+                </select>
+              </label>:null}
+              <label className="block text-xs">Medição
+                <select name="measurementMethod" key={detail.findingId+'-method'}
+                  defaultValue={methodDefault} className="ui-field mt-1 w-full">
+                  <option value="OEM_CATALOG">Catálogo</option>
+                  <option value="WLTP">WLTP</option>
+                  <option value="INMETRO">Inmetro</option>
+                  <option value="EPA">EPA</option>
+                  <option value="OTHER_VERIFIED">Outro método comprovado</option>
+                </select>
+              </label>
+              <label className="flex items-start gap-2 text-xs text-[#526670]">
+                <input type="checkbox" name="confirmApplicability" value="yes" required
+                  className="mt-0.5"/>
+                Confirmo a aplicabilidade ao modelo, versão e MY deste finding.
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" disabled={valueBindingPending||!specTargetId||
+                  !['numeric','binary'].includes(selectedSpec?.type??'')}
+                  className="ui-button ui-button--primary ui-button--action">
+                  Vincular valor
+                </button>
+              </div>
+              {valueBindingState.message?
+                <p role={valueBindingState.status==='error'?'alert':'status'}
+                  className="text-xs">{valueBindingState.message}</p>:null}
+            </form>
+            <form action={specAction} onClick={event=>event.stopPropagation()}>
+              <input type="hidden" name="findingId" value={detail.findingId}/>
+              <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+              <button type="submit" name="decision" value="REJECT" disabled={specPending}
+                className="ui-button ui-button--destructive ui-button--action">Rejeitar finding</button>
+              {specState.message?<p role={specState.status==='error'?'alert':'status'}
+                className="mt-2 text-xs">{specState.message}</p>:null}
+            </form>
+            <p className="text-xs text-[#526670]">
+              A vinculação altera apenas este veículo. Nenhuma regra reutilizável é ensinada.
+            </p>
+          </div>:null}
+                    {row.caseKind==='MMV_GENERATION' && signals.length?
             <details className="mt-3 rounded-md border border-[#D6DEE3] p-2 text-xs">
               <summary className="cursor-pointer font-medium">Comparação técnica</summary>
               <div className="mt-2 space-y-1.5">
