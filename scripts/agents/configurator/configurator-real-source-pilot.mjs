@@ -31,6 +31,20 @@ const moduleUrl = process.env.PLAYWRIGHT_MODULE_URL;
 if (!moduleUrl) throw new Error('PLAYWRIGHT_MODULE_URL_REQUIRED');
 
 const session = await launchRestrictedPlaywright(moduleUrl, [source.host]);
+let documentStatus = null;
+let documentUrl = null;
+let requestFailures = 0;
+let blockedAssets = 0;
+session.page.on('response', (response) => {
+  if (response.request().isNavigationRequest() && response.request().frame() === session.page.mainFrame()) {
+    documentStatus = response.status();
+    documentUrl = response.url().slice(0, 160);
+  }
+});
+session.page.on('requestfailed', (request) => {
+  requestFailures++;
+  if ((request.failure()?.errorText ?? '').includes('BLOCKED_BY_CLIENT')) blockedAssets++;
+});
 let failed = false;
 try {
   const config = {
@@ -84,6 +98,7 @@ try {
     sawEquipmentHeader: /Itens de S[eé]rie/iu.test(text),
     sawChallenge: /captcha|access denied|verifique que voc[eê]/iu.test(text),
     textLength: text.length,
+    documentStatus, documentUrl, requestFailures, blockedAssets,
     canonicalWrites: 0,
   }));
 } finally {
