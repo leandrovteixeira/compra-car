@@ -65,6 +65,8 @@ function select(name) {
   assert(result.evidences.some((e) => e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Sensor de chuva'));
   assert(!result.evidences.some((e) => e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Seis airbags'));
   assert.equal(result.statesVisited, 6);
+  assert.equal(result.coverage.filter((x) => x.status === 'UNSUPPORTED').length, 4);
+  assert.equal(result.blockedCanonicalApplication, true);
   // Exercise the actual Sprint 27 reconciliation kernel with evidence captured
   // by Chromium. These product IDs are synthetic; no database is touched.
   const aliases = [
