@@ -316,6 +316,12 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
     &&detail.technicalPayload.sourceExcerpt.toUpperCase().includes('WLTP')
     ?'WLTP':'OEM_CATALOG';
   const userDocumentSpec=isSpecCase&&detail.technicalPayload.sourceAuthority==='OPERATOR_UPLOADED_UNVERIFIED';
+  // Measurement cycles matter for range/consumption, not dimensional measurements.
+  const methodRelevant=!!selectedSpec&&(
+    /^OW_000[2-8]$/u.test(selectedSpec.code)||
+    /(?:autonomia|consumo|range|wltp|inmetro)/iu.test(specName)
+  );
+
 
   const autonomyConflict=isSpecCase&&
     /autonomia.*eletrica.*combinada/iu.test(specName.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
@@ -504,7 +510,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
             </form>
             <button type="button" onClick={()=>setSpecCorrectionsOpen(x=>!x)}
               className="text-xs font-medium text-[#A9541B] underline underline-offset-2">
-              {specCorrectionsOpen?'Ocultar correção':'Corrigir valor ou método'}
+              {specCorrectionsOpen?'Ocultar correção':methodRelevant?'Corrigir valor ou método':'Corrigir valor'}
             </button>
             {specCorrectionsOpen?<div className="space-y-2 rounded-md border border-[#D6DEE3] bg-[#F8FAFB] p-2">
               {selectedSpec?.type==='numeric'?<label className="block text-xs">
@@ -522,17 +528,17 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                   <option value="false">Não disponível</option>
                 </select>
               </label>:null}
-              <label className="block text-xs">
-                Método, quando aplicável
+              {methodRelevant?<label className="block text-xs">
+                Ciclo de medição
                 <select value={specMethodDraft} onChange={event=>setSpecMethodDraft(event.target.value)}
                   className="ui-field mt-1 w-full">
-                  <option value="OEM_CATALOG">Catálogo</option>
+                  <option value="OEM_CATALOG">Informação do catálogo</option>
                   <option value="WLTP">WLTP</option>
                   <option value="INMETRO">Inmetro</option>
                   <option value="EPA">EPA</option>
                   <option value="OTHER_VERIFIED">Outro verificado</option>
                 </select>
-              </label>
+              </label>:null}
             </div>:null}
           </div>:null}
                     {row.caseKind==='MMV_GENERATION' && signals.length?
