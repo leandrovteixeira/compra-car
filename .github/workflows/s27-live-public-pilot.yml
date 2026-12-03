@@ -1,4 +1,5 @@
-name: Sprint 27 - One-time public configurator read-only pilot
+name: Sprint 27 - Read-only public configurator HTTP diagnostic pilot
+# Second and final bounded attempt: document status and failed request counts only.
 on:
   push:
     branches:
