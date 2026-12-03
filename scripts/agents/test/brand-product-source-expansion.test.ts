@@ -52,7 +52,9 @@ describe('universal Brand Connector product-source expansion',()=>{
  it('records transport and phase telemetry without treating generic price wording as an amount',async()=>{
    const result=await expandBrandProductSources(input,base,fakeFetch);
    expect(result.report).toMatchObject({
-     httpRequests:3,httpFailedRequests:0,httpRedirects:0,
+     // Two bounded fallback probes (homepage+sitemap) return 404 in this fixture.
+     // Count those real requests/failures, but do not treat them as model pages.
+     httpRequests:5,httpFailedRequests:2,httpRedirects:0,
      productPagesVerified:2,productPagesWithBrlAmount:1,
      productPagesWithPriceTermsOnly:0,
    });
