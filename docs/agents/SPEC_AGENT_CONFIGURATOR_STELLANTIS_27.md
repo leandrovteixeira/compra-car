@@ -227,3 +227,39 @@ unchanged. The associated tests exercise the real pure reconciliation kernel.
 This is an evidence handoff layer only, **not** a live browser driver or
 a source authorization. Browser implementation and permit-gated live pilot
 remain separate tasks.
+
+## 2026-12-03 — Playwright-compatible browser adapter and Chromium smoke
+
+Added `playwright-configurator-port.ts`, an injectable Playwright Page adapter
+that navigates the official page structure via semantic text/interactive control
+labels instead of pixel coordinates. It derives version labels from visible
+buttons/labels, validates the live selected configuration using the "Seu carro"
+summary before and during capture, then extracts *visible standard equipment*
+with exact version/URL/time provenance. A live browser runtime is intentionally
+not included in the application bundle; the supported Playwright Page is
+injected by an authorized worker, and no live-site CLI is enabled.
+
+The GitHub Actions runner installs Playwright 1.65.2 in an isolated temporary
+harness and uses the runner's Chromium-compatible Chrome browser to execute
+`playwright-browser-smoke.mjs`. Every HTTP request is intercepted and
+fulfilled with a synthetic site document; **no real Jeep, Peugeot or other
+external configurator was contacted**. The synthetic page changes selected
+trim and equipment in response to real browser clicks. The smoke verifies
+2 trims, 4 standard equipment observations, no trim contamination, and
+reconciles those observations using the actual pure Sprint 27 Spec Agent
+kernel (no DB writes).
+
+The browser UI test revealed that adjacent version buttons can share a
+single `innerText` line; selector discovery was changed to prefer
+interactive-element text to avoid this misclassification.
+
+**Coverage constraint:** the adapter currently implements standard equipment
+capture, *not* genuine option/package navigation or prices. Each snapshot
+now reports CAPTURED, EMPTY or UNSUPPORTED coverage by trim and section;
+`runConfiguratorDiscovery` blocks canonical application when any section
+is empty/unsupported. Browser smoke explicitly verifies that packages and
+options are UNSUPPORTED for both simulated trims. This prevents false
+completeness claims. Full dynamic option/package extraction remains pending
+until source-specific page states are inspected in an authorized live test.
+
+The pilot is not production enabled and was not deployed to QA.
