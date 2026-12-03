@@ -66,7 +66,7 @@ type JobRow = {
     specApprovedAliasFindingId?: string;
     specCarryoverFusionRunId?: string;
     officialLeapmotorHtmlSpecProductId?: number;
-    leapmotorConfiguratorSpec?: {productId:number;url:string};
+    leapmotorConfiguratorSpec?: {productId:number;url:string;probeOnly?:boolean};
     specDocumentInbox?: {productId:number;bucket:string;path:string;sha256:string;fileName:string;mimeType:string;size:number};
     specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
@@ -210,6 +210,7 @@ async function execute(job: JobRow) {
         db:client,jobId:job.id,createdAt:job.created_at,
         productId:job.input.leapmotorConfiguratorSpec.productId,
         url:job.input.leapmotorConfiguratorSpec.url,brand:job.brand,
+        probeOnly:job.input.leapmotorConfiguratorSpec.probeOnly===true,
       });
       await complete(job.id,result.runId);
       await journal('SUCCESS',result.runId);
