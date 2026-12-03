@@ -170,3 +170,41 @@ were written, but they were not executed because no checkout/dependency
 installation was available in this environment. Next step: run the agents
 Vitest/typecheck/build gates and inspect output for representative brand
 fixtures; only after that integrate with the actual evidence collection queue.
+
+## 2026-12-03 — Compass MY2027 and Peugeot 208 pilot
+
+Read-only QA catalog lookup against Compra Car Staging
+(`shfsjyjxmgwnlexmdkcs`) found Jeep Compass entries for MY2025 and
+MY2026, but no Compass MY2027 and no Peugeot 208 products. This lookup
+performed no INSERT/UPDATE/DELETE and did not alter canonical data.
+Compass MY2026 had eight product rows across four distinct version
+names; duplicates/identity reconciliation require independent review.
+
+Publicly accessible source metadata (not a browser automation run):
+- Jeep: https://www.jeep.com.br/compass/monte.html?mvs=675CA21
+  listed 5 Compass 2027 configuration labels (Sport Flex, Longitude Flex,
+  Longitude Night Eagle MHEV, Serie S MHEV, Blackhawk Hurricane Flex).
+- Peugeot: https://www.peugeot.com.br/gama/peugeot-208/monte.html
+  listed 3 208 26/27 configuration labels (Style, Allure, GT MHEV).
+  The source reports no standard equipment found for one selected version.
+  Treat this as UNKNOWN/coverage gap, not equipment unavailability.
+
+Added deterministic `configurator-official-pilot.test.ts` to ensure
+both manufacturer navigation patterns are recognized and the Peugeot
+empty-equipment response never becomes UNAVAILABLE. Added an explicitly
+fixture-only Jeep/Peugeot Brand Connector research provider, used
+solely when `--provider fixture --mode discover` is requested. The
+initial full CLI fixture run failed because the old generic fixture
+only supported Volkswagen; the specific pilot fixtures fixed that
+test setup issue. Source metadata and versions are synthetic inputs
+grounded in public page descriptions, not real extraction.
+
+GitHub Actions run 47188547144 passed 31 isolated tests, Jeep and
+Peugeot fixture CLI executions, agent TypeScript and targeted ESLint.
+The build step was still running when this entry was first prepared.
+No paid OpenAI connector call, browser automation, spec extraction,
+MMV creation, migration, QA mutation or production deployment took place.
+
+Remaining: actual authorized live Brand Connector research, real browser
+driver, evidence-to-spec pipeline integration, downstream MMV identity
+reconciliation, and explicit QA approval for any persistent writes.
