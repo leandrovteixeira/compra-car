@@ -10,7 +10,7 @@ import {AgentPlatformSupabaseAdapter,createLegacySupabaseClient} from '@compra-c
 import type {AgentRunBundle,AgentObject} from '@compra-car/core/agent-platform';
 type Db=ReturnType<typeof createLegacySupabaseClient>;
 export async function runLeapmotorConfiguratorSpecQa(input:{
- db:Db;jobId:string;createdAt:string;productId:number;url:string;brand:string;
+ db:Db;jobId:string;createdAt:string;productId:number;url:string;brand:string;probeOnly?:boolean;
 }):Promise<{runId:string;equipment:number;reviewFindings:number;aliasMatches:number;aiCalls:0}>{
  if(input.brand!=='Leapmotor'||![1011,1216,1237].includes(input.productId)||
   !/^[0-9a-f-]{36}$/iu.test(input.jobId))
@@ -30,7 +30,29 @@ export async function runLeapmotorConfiguratorSpecQa(input:{
  // URL parameters; this is a conservative source-only review by product.
  if(source.yearExplicit!==null&&source.yearExplicit!==Number(product.model_year))
   throw Error('SPEC_CONFIG_YEAR_HINT_CONFLICT');
- const {data:rows,error:catErr}=await input.db.from('specs')
+ if(input.probeOnly){
+   const now=new Date().toISOString();
+   const run:AgentRunBundle['run']={
+     id:input.jobId,agentType:'SPEC_INTELLIGENCE',status:'COMPLETED',
+     market:'BR',brand:'Leapmotor',provider:'deterministic',
+     runMode:'OFFICIAL_CONFIGURATOR_SOURCE_PROBE',
+     schemaVersion:'CONFIGURATOR-PREFLIGHT.1',
+     startedAt:input.createdAt,completedAt:now,
+     input:{productId:input.productId,sourceUrl:source.url,
+       sourceSha256:source.hash,selectedVersion:variant},
+     summary:{detectedEquipment:source.items.length,
+       verifiedVersion:variant,modelYearVerified:false,
+       reviewFindings:0,aiCalls:0,estimatedCostUsd:0,
+       canonicalWrites:false,productSpecWrites:false,
+       sourceStatus:'HTML_EQUIPMENT_READ_SUCCESS'},
+     configSnapshot:{qaOnly:true,probeOnly:true,sourceKind:'CONFIGURATOR'},
+     error:null,sourceCommitSha:null,createdBy:null,createdAt:now,updatedAt:now,
+   };
+   await new AgentPlatformSupabaseAdapter(input.db).persistRunBundle({run,findings:[]});
+   return {runId:input.jobId,equipment:source.items.length,reviewFindings:0,
+     aliasMatches:0,aiCalls:0};
+ }
+  const {data:rows,error:catErr}=await input.db.from('specs')
   .select('id,code,type,display_pt,detail_pt,detail,unit')
   .eq('is_active',true).limit(2000);
  if(catErr||!rows?.length)throw Error('SPEC_CONFIG_CATALOG_UNAVAILABLE');
