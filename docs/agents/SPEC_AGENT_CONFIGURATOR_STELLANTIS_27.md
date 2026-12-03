@@ -81,3 +81,35 @@ be treated as missing evidence, not evidence of absence.
 **Not implemented:** Playwright/CDP port, live selector discovery, HTTP traffic
 inspection, real browsing, integration to agent findings/review queue,
 telemetry/budget runtime and QA pilot. No CI execution or deployment claimed.
+
+## Cross-brand discovery extension — Volkswagen validation (2026-12-03)
+
+Added `scripts/agents/configurator/configurator-detection.ts` with pure,
+brand-neutral pattern recognition of configurable workflows: model, trim,
+powertrain, color, interior, wheels, standard equipment, packages, options,
+accessories and summary. Inputs are already-authorized page navigation labels,
+title, URL and structured field **names**. The detector does not browse or
+extract live content. Fixture tests cover VW's publicly described “Monte o Seu”
+steps and its published URL field names (`modelYear-app`, `modelId-app`,
+`trimName-app`, `options-app`) as well as a Peugeot-style journey and a
+non-configurator page. URL parameters are discovery signals, **not** trusted
+canonical identity or permission to run.
+
+### VW-specific compliance gate
+
+Public Volkswagen Brazil usage terms at
+https://www.vw.com.br/pt/volkswagen/informacoes-legais.html sections 2.3,
+2.4 and 3.1–3.2 restrict alternative technologies, commercial website use
+and copying/distribution of content. The VW example must therefore remain
+**detection/fixture only** pending an approved source-access arrangement or
+legal clearance. Never activate crawler, browser bot, API interception,
+structured data copying or routine commercial ingestion against VW from
+this implementation. This restriction is separate from technical detection.
+
+### Integration TODO
+
+Replace the Stellantis-only brand/host type in configurator-driver with a
+reviewed registry of brand host patterns and access policies; do not assume
+host inclusion means permission. Feed recognized candidates from the existing
+Brand Connector to a permission-gated browser adapter only after approval.
+No live driver, QA deployment, remote extraction, or CI test run performed.
