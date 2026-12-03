@@ -21,6 +21,7 @@ import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
 import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
 import {runInboxSpecDocument} from './spec-document-inbox-job';
+import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
@@ -65,6 +66,7 @@ type JobRow = {
     specApprovedAliasFindingId?: string;
     specCarryoverFusionRunId?: string;
     officialLeapmotorHtmlSpecProductId?: number;
+    leapmotorConfiguratorSpec?: {productId:number;url:string};
     specDocumentInbox?: {productId:number;bucket:string;path:string;sha256:string;fileName:string;mimeType:string;size:number};
     specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
@@ -198,6 +200,22 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.leapmotorConfiguratorSpec){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        job.brand!=='Leapmotor')
+        throw new Error('SPEC_CONFIG_QA_SCOPE_DENIED');
+      // Deterministic HTTP and existing classifier: no OpenAI call,
+      // no spend reservation, no canonical/product spec mutation.
+      const result=await runLeapmotorConfiguratorSpecQa({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:job.input.leapmotorConfiguratorSpec.productId,
+        url:job.input.leapmotorConfiguratorSpec.url,brand:job.brand,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Leapmotor configurator spec source: '+JSON.stringify(result));
+      return;
+    }
     if(job.input.specDocumentSemanticReplayRunId){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
         !/^[0-9a-f-]{36}$/iu.test(job.input.specDocumentSemanticReplayRunId))
@@ -818,10 +836,13 @@ for (;;) {
       const htmlSpecCode=job.input.officialLeapmotorHtmlSpecProductId===1237 &&
         error instanceof Error && /^SPEC_HTML_[A-Z0-9_]{3,85}$/u.test(error.message)
           ?error.message:null;
-      const specReplayCode=job.input.specDocumentSemanticReplayRunId &&
+      const configuratorCode=job.input.leapmotorConfiguratorSpec &&
+        error instanceof Error && /^SPEC_CONFIG_[A-Z0-9_]{3,85}$/u.test(error.message)
+        ?error.message:null;
+            const specReplayCode=job.input.specDocumentSemanticReplayRunId &&
         error instanceof Error && /^SPEC_REPLAY_[A-Z0-9_]{3,85}$/u.test(error.message)
         ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??'AGENT_JOB_EXECUTION_FAILED';
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);
