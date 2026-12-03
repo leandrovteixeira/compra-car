@@ -25,10 +25,13 @@ export async function GET(
       .eq('finding_id',id)
       .order('generated_at',{ascending:false}).limit(1).maybeSingle();
     if(hint&&Array.isArray(hint.candidate_codes)){
+      const originalLabel=detail.finding.proposal?.sourceLabel;
       semanticSuggestions={
         version:String(hint.algorithm_version),
         action:String(hint.suggested_action),
-        codes:hint.candidate_codes.filter((x:unknown):x is string=>typeof x==='string'),
+        codes:hint.candidate_codes.filter((x:unknown):x is string=>
+          typeof x==='string' && !(x==='EX_0003'&&
+            typeof originalLabel==='string'&&/largura.*sem espelhos/iu.test(originalLabel))),
       };
     }
   }
