@@ -59,7 +59,8 @@ describe('Leapmotor configurator — source-bound extraction',()=>{
   expect(()=>parseLeapmotorConfiguratorEquipment27({
    url:'https://www.leapmotor.com.br/b10/monte.html',
    expectedModel:'B10',expectedVersion:'BEV',
-   html:html('B10 Eletrico').replace(/<li>[\s\S]*?<\/li>/gu,''),
+   html:html('B10 Eletrico').replace(/<li>[\s\S]*?<\/li>/gu,'')+
+     '<!-- extra bounded markup without any equipment entries -->'.repeat(20),
   })).toThrow('SPEC_CONFIG_EQUIPMENT_COVERAGE_INVALID');
  });
 });
