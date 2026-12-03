@@ -55,3 +55,18 @@ Both use a service-role-only RPC called from authorized server actions. SQL sour
 **Do not overclaim:** QA builds passing and DB transaction tests do not substitute for authenticated browser click QA. No real B10 spec value, MMV link, or semantically reusable alias was committed during the tests; production remains unchanged.
 
 The original decision tree above records historical design gaps; the two actions above supersede their older "not implemented" labels. Other missing actions (create/correct ambiguous identity, teach alias for user document, generation handover, Price correction) remain pending.
+
+## Decision update — 2026-12-03 12:00 BR
+
+For **operator-uploaded Spec findings**, one selection and **four buttons** replace the earlier checkbox/operation split:
+
+- **Vincular (LINK):** writes the numeric/binary spec value to the *selected product*, i.e., canonical MMV + model year. No global or brand-specific alias.
+- **Aprender (LEARN):** confirms an alias with `source_context_key='GLOBAL'` for same canonical field, kind, unit and Brazilian Portuguese label. Does not write a vehicle value.
+- **Ambos (BOTH):** both effects run in one Postgres transaction. Any failed global semantic guard or value validation rolls back both.
+- **Rejeitar (REJECT):** records an individual rejection. No value or alias mutation.
+
+No `Adiar` action and no checkbox to switch operation mode. The click itself is the explicit operator decision. Value and measurement method remain inputs for LINK/BOTH. A verified model-year still resolves to a product row linked to the MMV; global learning never implies a value on all MYs.
+
+The new `s27_operator_spec_decision` RPC and GLOBAL alias unique index were applied **only in QA**; source SQL is in `docs/agents/sql/S27_OPERATOR_FOUR_ACTIONS_GLOBAL_ALIAS_QA.sql`. It uses the existing product-value RPC for LINK/BOTH and the existing immutable evidence/decision tables. Backend guards reject ambiguous global phrases (notably all autonomy expressions, including REEV 'autonomia elétrica combinada'), generic under-specified concepts, mismatched kind/unit, conflicting aliases, and unverified sources. The future Spec Inbox classifier already reads `GLOBAL` approved aliases; not all legacy agents are proven to consume global aliases, so a wider agent regression remains a separate acceptance gate.
+
+ROLLBACK tests: LINK width 1885 mm → DM_0002, LEARN electronic parking brake → SF_0029, BOTH width, REJECT, duplicate LEARN, unsafe BOTH range 900km blocked without partial write. No persistent B10 values or global aliases were created in those tests. Production untouched.
