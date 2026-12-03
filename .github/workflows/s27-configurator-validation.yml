@@ -28,6 +28,14 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Configurator and Brand Connector isolated tests
         run: pnpm --filter @compra-car/agents exec vitest run configurator/ brand-configurator-source-intelligence.test.ts
+      - name: Install isolated Playwright harness (not application dependency)
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm install --prefix /tmp/s27-browser-harness --no-save --no-audit --no-fund playwright@1.65.2
+      - name: Chromium real-browser smoke (all requests intercepted)
+        env:
+          PLAYWRIGHT_MODULE_URL: file:///tmp/s27-browser-harness/node_modules/playwright/index.mjs
+        run: pnpm --filter @compra-car/agents exec tsx configurator/playwright-browser-smoke.mjs
       - name: Brand Connector offline fixture — Jeep
         run: pnpm --filter @compra-car/agents exec tsx brand-connector-cli.ts --brand Jeep --market BR --mode discover --provider fixture
       - name: Brand Connector offline fixture — Peugeot
