@@ -45,6 +45,16 @@ function pageFixture(): ConfiguratorPage {
   };
 }
 describe('Playwright-compatible browser port', () => {
+  it('reports HTTP 403 as access denied before interpreting missing version labels', async () => {
+    const page = pageFixture();
+    page.goto = vi.fn(async () => ({ status: () => 403 }));
+    const port = new PlaywrightConfiguratorPort(page, {
+      brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
+    });
+    await expect(port.open('https://www.jeep.com.br/compass/monte.html'))
+      .rejects.toThrow('CONFIGURATOR_SOURCE_HTTP_403');
+    await port.close();
+  });
   it('parses version labels without treating price as a trim', () => {
     expect(parseConfiguratorTrims(text, 'Compass', 2027)).toHaveLength(2);
     expect(parseConfiguratorTrims(text, 'Compass', 2026)).toHaveLength(0);
