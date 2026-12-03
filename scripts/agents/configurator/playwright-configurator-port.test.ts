@@ -28,6 +28,7 @@ function pageFixture(): ConfiguratorPage {
   const locator: ConfiguratorLocator = {
     innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
     count: vi.fn(async () => 1),
+    allInnerTexts: vi.fn(async () => ['COMPASS SPORT FLEX 2027', 'COMPASS LONGITUDE FLEX 2027']),
     click: vi.fn(async () => {}),
     first: () => locator,
   };
