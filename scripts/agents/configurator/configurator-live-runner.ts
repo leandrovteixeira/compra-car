@@ -78,7 +78,7 @@ export async function launchRestrictedPlaywright(
 ): Promise<LiveBrowserSession> {
   if (!moduleUrl.trim() || !allowedHosts.length) throw new Error('CONFIGURATOR_BROWSER_CONFIGURATION_REQUIRED');
   const { chromium } = await import(moduleUrl);
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({
     serviceWorkers: 'block', acceptDownloads: false,
   });
