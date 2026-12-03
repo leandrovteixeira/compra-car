@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-03 — Sprint 27 MMV lead projection and restricted live worker
+
+Added non-persisting `MmvDiscoveryIdentity` leads from configurator
+version observations. Unknown MY and powertrain remain null, and the
+Spec Agent handoff requires a separately resolved existing product ID.
+The Jeep Compass MY2027 and Peugeot 208 26/27 URLs are registered in a
+restricted Playwright worker with source automation disabled by default.
+Preflight prevents a browser launch before access approval, and the
+worker restricts requests to exact allowlisted HTTPS hosts, GET/HEAD,
+and 150 requests. Tests assert both pilots fail closed. No live
+manufacturer browsing, database mutation, QA deployment, automatic
+product creation or spec canonicalization occurred.
+
+
 ## 2026-12-03 — Sprint 27 Chromium DOM extraction and Spec Agent smoke
 
 Added an injected Playwright-compatible browser port for read-only per-version
