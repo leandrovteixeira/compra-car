@@ -464,42 +464,43 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
         </section>
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'3. Conferir fonte':'Evidências'}</h3>
-          {!detail.evidence.length?<p className="text-xs text-[#526670]">Nenhuma evidência vinculada.</p>:
-            <ul className="max-h-44 space-y-2 overflow-y-auto">
-              {detail.evidence.slice(0,6).map((e,i)=>(
-                <li key={i} className="border-b border-[#EAF1F4] pb-2 text-xs">
-                  <span className="text-[#526670]">{e.sourceType} · {date(e.capturedAt)}</span>
-                  {row.sourceSheetLabel&&e.sourceType==='TECHNICAL_SHEET'?
-                    <p className="mt-1 font-semibold text-[#A9541B]">{row.sourceSheetLabel}</p>:null}
-                  <p className="mt-1 font-medium">{e.title||'Fonte sem título'}</p>
-                  {e.excerpt?<p className="mt-1 line-clamp-2 text-[#526670]">{e.excerpt}</p>:null}
-                  {e.url&&(e.sourceType==='FIPE'||e.url.startsWith('https://fipe.parallelum.com.br/api/'))?
-                    <div className="mt-1 space-y-1">
-                      <a className="inline-block text-[#A9541B] underline underline-offset-2"
-                        href="https://veiculos.fipe.org.br/" target="_blank" rel="noopener noreferrer">
-                        Consultar no site da Tabela FIPE
-                      </a>
-                      {typeof detail.proposal?.fipeCode==='string'?
-                        <p className="text-[#526670]">Código FIPE: {detail.proposal.fipeCode} (pesquisar no site)</p>:null}
-                      <div><a className="text-[#526670] underline underline-offset-2"
-                        href={e.url} target="_blank" rel="noopener noreferrer">
-                        Ver dados da API (JSON)
-                      </a></div>
-                    </div>
-                    :e.url?<a className="mt-1 inline-block text-[#A9541B] underline underline-offset-2"
-                      href={e.url} target="_blank" rel="noopener noreferrer">Abrir fonte</a>:null}
-                </li>
-              ))}
-            </ul>}
+          {!detail.evidence.length?
+            <p className="text-xs text-[#526670]">Nenhuma fonte disponível.</p>:
+            <div className="max-h-44 space-y-2 overflow-x-auto overflow-y-auto">
+              {detail.evidence.filter(e=>!!e.url)
+                .map((e,i)=>(
+                  <div key={i} className="min-w-0 border-b border-[#EAF1F4] pb-2 text-xs">
+                    <a href={e.url!} target="_blank" rel="noopener noreferrer"
+                      className="block font-medium text-[#A9541B] underline underline-offset-2">
+                      {e.title||e.url}
+                    </a>
+                    {(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE')?
+                      <p className="mt-1 max-w-full whitespace-nowrap font-mono text-[11px] text-[#526670]">{e.url}</p>:null}
+                    {isSpecCase&&e.excerpt?
+                      <p className="mt-1 line-clamp-1 text-[#526670]">{e.excerpt}</p>:null}
+                  </div>
+                ))}
+              {!detail.evidence.some(e=>!!e.url)?
+                <p className="text-xs text-[#526670]">Documentos e evidências disponíveis no histórico.</p>:null}
+              <details className="text-xs text-[#526670]">
+                <summary className="cursor-pointer">Ver detalhes das fontes</summary>
+                {detail.evidence.map((e,i)=>(
+                  <p key={i} className="mt-1 break-words">
+                    {e.sourceType} · {date(e.capturedAt)} · {e.excerpt||e.title||'Fonte'}
+                  </p>
+                ))}
+              </details>
+            </div>}
         </section>
       </div>
-      <div className="mt-3 rounded-md border border-[#D6DEE3] bg-white p-3 text-xs text-[#526670]">
-        <p><strong>Run de origem:</strong> <code>{row.runId}</code></p>
+      <details className="mt-3 rounded-md border border-[#D6DEE3] bg-white p-3 text-xs text-[#526670]">
+        <summary className="cursor-pointer font-medium">Dados da execução</summary>
+        <p className="mt-2"><strong>Run:</strong> <code>{row.runId}</code></p>
         <p><strong>Finding:</strong> <code>{row.findingId}</code></p>
-        <p><strong>Observado em:</strong> {date(row.observedAt)} · {row.priorRuns} observação(ões) consolidada(s)</p>
+        <p><strong>Data:</strong> {date(row.observedAt)} · {row.priorRuns} observação(ões)</p>
         <a className="mt-2 inline-block underline underline-offset-2" href={'/admin/agents/runs/'+row.runId+'?returnTo='+encodeURIComponent(returnTo)}
           onClick={event=>event.stopPropagation()}>Abrir execução de origem</a>
-      </div>
+      </details>
       <details className="mt-3 rounded-md border border-[#D6DEE3] bg-white p-3 text-xs">
         <summary className="cursor-pointer font-medium">Histórico e dados técnicos (sob demanda)</summary>
         <p className="mt-3 font-semibold">Histórico</p>
