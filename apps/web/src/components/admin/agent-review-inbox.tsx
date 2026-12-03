@@ -358,8 +358,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 </button>
                 <button type="submit" name="decision" value="REJECT" disabled={specPending}
                   className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-                <button type="submit" name="decision" value="DEFER" disabled={specPending}
-                  className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+                
               </div>
               {specPending?<p role="status" className="flex items-center gap-2 text-xs font-medium text-[#A9541B]">
                 <span className="inline-block size-3 animate-spin rounded-full border-2 border-[#EF7732] border-t-transparent" aria-hidden="true"/>
@@ -403,8 +402,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--primary ui-button--action">Aprovar</button>
               <button type="submit" name="decision" value="REJECT" disabled={generationPending}
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-              <button type="submit" name="decision" value="DEFER" disabled={generationPending}
-                className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+              
               {generationState.message?<p className="w-full text-xs"
                 role={generationState.status==='error'?'alert':'status'}>{generationState.message}</p>:null}
               <p className="w-full text-xs text-[#526670]">
@@ -422,8 +420,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--primary ui-button--action">Aprovar</button>
               <button type="submit" name="decision" value="REJECT" disabled={yearPending}
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-              <button type="submit" name="decision" value="DEFER" disabled={yearPending}
-                className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+              
               {yearPending?<p className="flex w-full items-center gap-2 text-xs font-medium text-[#A9541B]" role="status" aria-live="polite">
                 <span className="inline-block size-3 animate-spin rounded-full border-2 border-[#EF7732] border-t-transparent" aria-hidden="true"/>
                 Aplicando decisão de ano-modelo...
@@ -441,8 +438,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--primary ui-button--action">Aprovar</button>
               <button type="submit" name="decision" value="REJECT" disabled={connectorPending}
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-              <button type="submit" name="decision" value="DEFER" disabled={connectorPending}
-                className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+              
               {connectorState.message?<p className="w-full text-xs" role={connectorState.status==='error'?'alert':'status'}>{connectorState.message}</p>:null}
               <p className="w-full text-xs text-[#526670]">Aprovar ativa o Connector imediatamente, sem segunda confirmação.</p>
             </form>
@@ -457,10 +453,9 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 className="ui-button ui-button--primary ui-button--action">Aprovar</button>
               <button type="submit" name="decision" value="REJECT" disabled={reviewPending}
                 className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-              <button type="submit" name="decision" value="DEFER" disabled={reviewPending}
-                className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+              
               {reviewState.message?<p className="w-full text-xs" role={reviewState.status==='error'?'alert':'status'}>{reviewState.message}</p>:null}
-              <p className="w-full text-xs text-[#526670]">Aprovar aplica a identidade ao catálogo automaticamente; Rejeitar e Adiar não alteram o catálogo.</p>
+              <p className="w-full text-xs text-[#526670]">Aprovar aplica a identidade ao catálogo automaticamente; Rejeitar não altera o catálogo.</p>
             </form>
           ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||isSpecCase)?null:(
             <div className="mt-2">
@@ -546,7 +541,7 @@ function FipeReviewDetail({row}:{row:ReviewInboxRow}){
         <input type="hidden" name="candidateId" value={candidate.id}/>
         <button type="submit" name="decision" value="ACCEPT" disabled={pending||!['READY','APPLIED'].includes(candidate.dependencyState)} className="ui-button ui-button--primary ui-button--action">Aprovar</button>
         <button type="submit" name="decision" value="REJECT" disabled={pending} className="ui-button ui-button--destructive ui-button--action">Rejeitar</button>
-        <button type="submit" name="decision" value="DEFER" disabled={pending} className="ui-button ui-button--secondary ui-button--action">Adiar</button>
+        
         {state.message?<p role={state.status==='error'?'alert':'status'} className="w-full text-xs">{state.message}</p>:null}
       </form>
       <p className="mt-2 text-xs text-[#526670]">Aprovar vincula a FIPE ao MMV e libera o MY sem outro clique.</p>
