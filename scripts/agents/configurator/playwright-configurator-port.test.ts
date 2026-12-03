@@ -25,7 +25,6 @@ CORES DISPONÍVEIS
 PRETO CARBON`;
 function pageFixture(): ConfiguratorPage {
   let selected = 'COMPASS SPORT FLEX 2027';
-  let closed = false;
   const locator: ConfiguratorLocator = {
     innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
     count: vi.fn(async () => 1),
@@ -41,7 +40,7 @@ function pageFixture(): ConfiguratorPage {
       first() { return this; },
     })),
     url: () => 'https://www.jeep.com.br/compass/monte.html?mvs=675CA21',
-    close: vi.fn(async () => { closed = true; }),
+    close: vi.fn(async () => {}),
   };
 }
 describe('Playwright-compatible browser port', () => {
