@@ -36,6 +36,8 @@ function select(name) {
       await route.abort('blockedbyclient');
     }
   });
+  await page.goto(sourceUrl, { waitUntil: 'domcontentloaded' });
+  console.log('SYNTHETIC_VISIBLE_TEXT', JSON.stringify(await page.locator('main').innerText()));
   const port = new PlaywrightConfiguratorPort(page, {
     brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
   });
