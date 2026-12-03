@@ -85,11 +85,7 @@ export default async function AgentsPage({
               QA · Aprovar aplica decisões elegíveis automaticamente. Correspondências FIPE são revisadas individualmente.
               {inbox.diagnostics.yearToMmvIdentities} pendências de identidade identificadas pelo Ano-modelo.
             </p>
-            {process.env.APP_ENV==='qa' && (agent===''||agent==='SPEC_INTELLIGENCE')?
-              <Link href="/admin/agents/spec-source-validity"
-                className="inline-flex w-fit items-center rounded-md border border-[#D6DEE3] bg-white px-3 py-2 text-xs font-semibold text-[#A9541B] hover:bg-[#FFF1E7]">
-                Homologar vigência das fontes de Specs
-              </Link>:null}
+
             <AgentReviewFilters
               initialSearch={search}
               agent={agent}
