@@ -52,7 +52,9 @@ describe('universal Brand Connector product-source expansion',()=>{
  it('records transport and phase telemetry without treating generic price wording as an amount',async()=>{
    const result=await expandBrandProductSources(input,base,fakeFetch);
    expect(result.report).toMatchObject({
-     httpRequests:3,httpFailedRequests:0,httpRedirects:0,
+     // Two bounded fallback probes (homepage+sitemap) return 404 in this fixture.
+     // Count those real requests/failures, but do not treat them as model pages.
+     httpRequests:5,httpFailedRequests:2,httpRedirects:0,
      productPagesVerified:2,productPagesWithBrlAmount:1,
      productPagesWithPriceTermsOnly:0,
    });
@@ -230,4 +232,88 @@ describe('universal Brand Connector product-source expansion',()=>{
   ]);
   expect(result.research.warnings.some(x=>x.includes('could not be verified'))).toBe(true);
  });
+ it('discovers the real B10 configurator instead of treating b10.html as the configurator',async()=>{
+   const root='https://www.leapmotor.com.br';
+   const fixtures:Record<string,string>={
+     [root+'/']:'<a href="/b10.html">B10</a><a href="/c10.html">C10</a>',
+     [root+'/b10.html']:'<h1>Leapmotor B10</h1><a href="/b10/monte.html#versao">Monte o seu B10</a>',
+     [root+'/c10.html']:'<h1>Leapmotor C10</h1>',
+     [root+'/b10/monte.html']:'<h1>Monte o seu B10</h1><div>B10 Elétrico</div><div>B10 Ultra-Híbrido</div><h2>Itens de série</h2>',
+   };
+   const fetcher:typeof fetch=async url=>new Response(fixtures[String(url)]??'',{
+     status:fixtures[String(url)]===undefined?404:200,
+     headers:{'content-type':'text/html'},
+   });
+   const result=await expandBrandProductSources(
+    {brand:'Leapmotor',market:'BR',mode:'discover'},
+    {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+      {type:'MODEL_INDEX',url:root+'/',priority:1},
+      {type:'MODEL_PAGE',url:root+'/b10.html',priority:1},
+      {type:'CONFIGURATOR',url:root+'/b10.html',priority:2},
+    ],evidence:[{url:root+'/',title:'Official index',excerpt:'B10 C10'}]},
+    fetcher);
+   const config=result.research.sourceEntries.find(x=>
+      x.type==='CONFIGURATOR'&&x.url===root+'/b10/monte.html');
+   expect(config).toBeDefined();
+   expect(config?.notes).toContain('VERSION_SELECTION_UNVERIFIED');
+   expect(result.research.warnings.some(x=>
+      x.includes('no variant-specific equipment is verified'))).toBe(true);
+   expect(result.research.evidence.some(x=>
+      x.url===root+'/b10/monte.html' && x.excerpt.includes('NOT validated'))).toBe(true);
+   expect(result.report.productPagesVerified).toBeGreaterThanOrEqual(1);
+ });
+ it('does not mark unreachable configurators as verified',async()=>{
+   const root='https://www.leapmotor.com.br';
+   const fetcher:typeof fetch=async url=>new Response(
+     String(url)===root+'/b10.html'?'<a href="/b10/monte.html">Monte</a>':'',
+     {status:String(url)===root+'/b10.html'?200:404,
+      headers:{'content-type':'text/html'}});
+   const result=await expandBrandProductSources(
+     {brand:'Leapmotor',market:'BR',mode:'discover'},
+     {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+       {type:'MODEL_PAGE',url:root+'/b10.html',priority:1},
+     ],evidence:[{url:root+'/b10.html',title:'B10',excerpt:'B10'}]},
+     fetcher);
+   expect(result.research.sourceEntries.some(x=>
+     x.type==='CONFIGURATOR'&&x.url===root+'/b10/monte.html')).toBe(false);
+   expect(result.research.warnings.some(x=>x.includes('could not be HTTP-verified'))).toBe(true);
+ });
+
+ it('verifies a user-evidenced official configurator URL without OpenAI calls',async()=>{
+  const url='https://www.leapmotor.com.br/b10/monte.html';
+  const fetcher:typeof fetch=async u=>new Response(String(u)===url?
+    '<h1>B10 Ultra-Híbrido / Elétrico</h1><h2>Itens de Série</h2>':'',
+    {status:String(u)===url?200:404,headers:{'content-type':'text/html'}});
+  const result=await expandBrandProductSources(
+    {brand:'Leapmotor',market:'BR',mode:'discover'},
+    {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[],
+      evidence:[{url,title:'Oficial',excerpt:'Monte'}]},
+    fetcher,[url+'#versao','https://malicious.example/b10/monte.html']);
+  expect(result.report.configuratorsHttpVerified).toBe(1);
+  expect(result.report.configuratorsVariantVerified).toBe(0);
+  expect(result.research.sourceEntries).toContainEqual(expect.objectContaining({
+   type:'CONFIGURATOR',url,notes:expect.stringContaining('VERSION_SELECTION_UNVERIFIED')
+  }));
+  expect(JSON.stringify(result)).not.toContain('malicious.example');
+ });
+ it('finds configurator URLs embedded in JS/JSON, not just anchor tags',async()=>{
+  const baseUrl='https://www.leapmotor.com.br',configure=baseUrl+'/b10/monte.html';
+  const fetcher:typeof fetch=async url=>{
+   const value=String(url);
+   const body=value===baseUrl+'/b10.html'
+     ? '<script>window.paths=["\\/b10\\/monte.html#versao"]</script>':
+       value===configure?'<div>Itens de Série</div>':'';
+   return new Response(body,{status:body?200:404,headers:{'content-type':'text/html'}});
+  };
+  const result=await expandBrandProductSources(
+   {brand:'Leapmotor',market:'BR',mode:'discover'},
+   {...base,candidateDomains:['leapmotor.com.br'],sourceEntries:[
+      {type:'MODEL_PAGE',url:baseUrl+'/b10.html',priority:1}],
+      evidence:[{url:baseUrl+'/b10.html',title:'B10',excerpt:'B10'}]},
+   fetcher);
+  expect(result.report.configuratorsDiscovered).toBe(1);
+  expect(result.report.configuratorsHttpVerified).toBe(1);
+  expect(result.report.configuratorsVariantVerified).toBe(0);
+ });
+
 });

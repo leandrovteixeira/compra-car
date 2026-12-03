@@ -97,6 +97,10 @@ export interface BrandSourceCrawlTelemetry {
   readonly productPagesWithBrlAmount: number;
   readonly productPagesWithPriceTermsOnly: number;
   readonly failedProductPages: readonly string[];
+  /** Entry-point verification is not proof of selected-variant equipment. */
+  readonly configuratorsDiscovered?: number;
+  readonly configuratorsHttpVerified?: number;
+  readonly configuratorsVariantVerified?: number;
   readonly httpRequests: number;
   readonly httpFailedRequests: number;
   readonly httpRedirects: number;

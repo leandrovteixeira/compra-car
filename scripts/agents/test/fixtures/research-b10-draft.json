@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "url": "https://www.leapmotor.com.br/b10/monte.html",
+      "source_type": "CONFIGURATOR",
+      "scope": "Brazilian B10; REEV selection not verified",
+      "source_excerpt": "B10 Elétrico e B10 Ultra-Híbrido são opções de versão"
+    },
+    {
+      "url": "https://www.media.stellantis.com/br-pt/leapmotor/press/leapmotor-b10-ultra-hibrido-2027-amplia-a-unica-gama-com-tecnologia-reev-do-brasil",
+      "source_type": "MEDIA_CENTER",
+      "scope": "Brazilian B10 Ultra-Híbrido 2027 launch",
+      "source_excerpt": "motor elétrico traseiro de 218 cv e 240 Nm, associado a uma bateria de 18,8 kWh"
+    }
+  ],
+  "findings": [
+    {
+      "agent": "BRAND_CONNECTOR",
+      "finding_type": "CONNECTOR_DRIFT",
+      "field": "configurator",
+      "raw_value": "https://www.leapmotor.com.br/b10/monte.html",
+      "unit": null,
+      "source_url": "https://www.leapmotor.com.br/b10/monte.html",
+      "source_excerpt": "B10 Elétrico e B10 Ultra-Híbrido são opções de versão",
+      "notes": "HTTP verified only; no REEV equipment claim"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "finding_type": "UNMATCHED_SPEC",
+      "field": "battery capacity",
+      "raw_value": "18,8",
+      "unit": "kWh",
+      "source_url": "https://www.media.stellantis.com/br-pt/leapmotor/press/leapmotor-b10-ultra-hibrido-2027-amplia-a-unica-gama-com-tecnologia-reev-do-brasil",
+      "source_excerpt": "motor elétrico traseiro de 218 cv e 240 Nm, associado a uma bateria de 18,8 kWh",
+      "notes": "Candidate existing PW_0028; requires human review"
+    }
+  ],
+  "gaps": [
+    {
+      "agent": "WATCHER",
+      "reason": "No incremental news checkpoint available"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "reason": "Reuse prior MY2027 MMV; no new model identity proven"
+    },
+    {
+      "agent": "FIPE_DISCOVERY",
+      "reason": "305004-1 descriptor mapping is pending review"
+    },
+    {
+      "agent": "MODEL_YEAR",
+      "reason": "No new model year discovered; existing MY2027 context only"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "reason": "Brazilian REEV standard-equipment list not captured for selected trim"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "reason": "Current MSRP not verified independently of launch promotion"
+    }
+  ]
+}
