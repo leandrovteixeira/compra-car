@@ -7,6 +7,7 @@ import { reviewModelYearAction } from '@/app/admin/agents/model-year-decisions';
 import { reviewSpecFindingAction } from '@/app/admin/agents/spec-decisions';
 import { reviewFipeCandidateAction } from '@/app/admin/agents/fipe-decisions';
 import { reviewGenerationDecisionAction } from '@/app/admin/agents/generation-decisions';
+import {bindOperatorSpecValue,linkOperatorExistingMmv} from '@/app/admin/agents/operator-binding-actions';
 import {SpecValueReviewControls} from './spec-value-review-controls';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { ReviewStatus } from '@compra-car/core/agent-platform';
@@ -19,6 +20,7 @@ type FindingDetail = {
   specReviewHints?: readonly {code:string;label:string;score:number;reasons:readonly string[]}[];
   semanticSuggestions?: {version:string;action:string;codes:string[]} | null;
   aliasTeachingAvailable?:boolean;
+  existingMmvOptions?:readonly {id:string;label:string}[];
   summary: string | null;
   sourceAgent: string;
   subject: Record<string, unknown>;
@@ -193,7 +195,14 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const [generationState,generationAction,generationPending]=useActionState(reviewGenerationDecisionAction,{status:'idle' as const,message:''});
   const [specState,specAction,specPending]=useActionState(reviewSpecFindingAction,{status:'idle' as const,message:''});
   const [specTargetId,setSpecTargetId]=useState('');
-  useEffect(()=>{if(reviewState.status==='success'||connectorState.status==='success'||yearState.status==='success'||generationState.status==='success'||specState.status==='success')router.refresh();},[reviewState.status,connectorState.status,yearState.status,generationState.status,specState.status,router]);
+  const [valueBindingState,valueBindingAction,valueBindingPending]=useActionState(
+    bindOperatorSpecValue,{status:'idle' as const,message:''});
+  const [mmvLinkState,mmvLinkAction,mmvLinkPending]=useActionState(
+    linkOperatorExistingMmv,{status:'idle' as const,message:''});
+  const [mmvSearch,setMmvSearch]=useState('');
+  const [chosenMmvId,setChosenMmvId]=useState('');
+
+  useEffect(()=>{if(reviewState.status==='success'||connectorState.status==='success'||yearState.status==='success'||generationState.status==='success'||specState.status==='success'||valueBindingState.status==='success'||mmvLinkState.status==='success')router.refresh();},[reviewState.status,connectorState.status,yearState.status,generationState.status,specState.status,valueBindingState.status,mmvLinkState.status,router]);
   const subject = detail.subject ?? {};
   const get = (key:string) => {
     const val=subject[key];
@@ -250,6 +259,16 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const applicableCatalog=detail.canonicalOptions??[];
   const specIsScale=specKind==='scale';
   const scopeOnly=detail.technicalPayload.noProductAssignment===true;
+  const findingValue=typeof detail.proposal?.rawValue==='string'
+    ?detail.proposal.rawValue.trim():'';
+  const safeDefaultNumeric=/^-?\d+(?:,\d+)?$/u.test(findingValue)?
+    findingValue.replace(',','.'):'';
+  const selectedSpec=applicableCatalog.find(x=>String(x.id)===specTargetId);
+  const methodDefault=typeof detail.technicalPayload.sourceExcerpt==='string'
+    &&detail.technicalPayload.sourceExcerpt.toUpperCase().includes('WLTP')
+    ?'WLTP':'OEM_CATALOG';
+  const userDocumentSpec=isSpecCase&&detail.technicalPayload.sourceAuthority==='OPERATOR_UPLOADED_UNVERIFIED';
+
   const autonomyConflict=isSpecCase&&
     /autonomia.*eletrica.*combinada/iu.test(specName.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
   return (
@@ -378,6 +397,55 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 </p>}
             </form>
           ):null}
+              {userDocumentSpec?<div className="rounded-md border border-[#D6DEE3] p-3">
+                <p className="text-sm font-semibold">Vincular valor ao veículo (sem ensinar semântica)</p>
+                <form action={valueBindingAction} className="mt-3 space-y-2"
+                  onClick={event=>event.stopPropagation()}>
+                  <input type="hidden" name="findingId" value={detail.findingId}/>
+                  <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+                  <input type="hidden" name="targetSpecId" value={specTargetId}/>
+                  <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
+                  {selectedSpec?.type==='numeric'?<label className="block text-xs">
+                    Valor a registrar
+                    <input name="numericValue" type="text" inputMode="decimal"
+                      defaultValue={safeDefaultNumeric}
+                      placeholder="Ex.: 1885 ou 7,8" required
+                      className="ui-field mt-1 w-full"/>
+                  </label>:null}
+                  {selectedSpec?.type==='binary'?<label className="block text-xs">
+                    Equipamento
+                    <select name="isPresent" required className="ui-field mt-1 w-full" defaultValue="">
+                      <option value="" disabled>Selecione</option>
+                      <option value="true">Presente</option>
+                      <option value="false">Não disponível (evidência explícita)</option>
+                    </select>
+                  </label>:null}
+                  <label className="block text-xs">Método de medição
+                    <select name="measurementMethod" defaultValue={methodDefault}
+                      className="ui-field mt-1 w-full">
+                      <option value="OEM_CATALOG">Catálogo oficial</option>
+                      <option value="WLTP">WLTP</option>
+                      <option value="INMETRO">Inmetro</option>
+                      <option value="EPA">EPA</option>
+                      <option value="OTHER_VERIFIED">Outro método comprovado</option>
+                    </select>
+                  </label>
+                  <label className="flex items-start gap-2 text-xs text-[#526670]">
+                    <input type="checkbox" name="confirmApplicability" value="yes" required
+                      className="mt-0.5"/>
+                    Confirmo que a fonte se aplica a este modelo, versão e MY,
+                    conforme a política de continuidade sem evidência de alteração.
+                  </label>
+                  <button type="submit" disabled={valueBindingPending||
+                    !specTargetId||!['numeric','binary'].includes(selectedSpec?.type??'')}
+                    className="ui-button ui-button--primary ui-button--action">
+                    Vincular valor
+                  </button>
+                  {valueBindingState.message?
+                    <p role={valueBindingState.status==='error'?'alert':'status'}
+                      className="text-xs">{valueBindingState.message}</p>:null}
+                </form>
+              </div>:null}
           {row.caseKind==='MMV_GENERATION' && signals.length?
             <details className="mt-3 rounded-md border border-[#D6DEE3] p-2 text-xs">
               <summary className="cursor-pointer font-medium">Comparação técnica</summary>
@@ -444,6 +512,44 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
 
             </form>
           ):null}
+          {row.caseKind==='MMV_AMBIGUOUS'?(
+            <div className="mt-3 rounded-md border border-[#D6DEE3] p-3">
+              <p className="text-sm font-semibold">Vincular a um MMV existente</p>
+              <label className="mt-2 block text-xs">Buscar modelo ou versão
+                <input className="ui-field mt-1 w-full" type="search"
+                  value={mmvSearch} onChange={e=>{setMmvSearch(e.target.value);setChosenMmvId('')}}
+                  placeholder="Digite para buscar no catálogo"/>
+              </label>
+              <div className="mt-2 max-h-32 overflow-y-auto">
+                {(detail.existingMmvOptions??[])
+                  .filter(x=>x.label.toLocaleLowerCase('pt-BR')
+                    .includes(mmvSearch.trim().toLocaleLowerCase('pt-BR')))
+                  .map(x=><button type="button" key={x.id}
+                    onClick={()=>setChosenMmvId(x.id)}
+                    className={'block w-full rounded-md p-2 text-left text-xs '+
+                      (chosenMmvId===x.id?'bg-[#EDF4F6] font-semibold':'hover:bg-[#F0F3F5]')}>
+                    {x.label}
+                  </button>)}
+              </div>
+              {!(detail.existingMmvOptions??[]).length?
+                <p className="mt-1 text-xs text-[#526670]">
+                  Nenhum MMV compatível cadastrado. O caso permanece pendente até
+                  uma nova identidade comercial ser criada no Cadastro de Modelos.
+                </p>:null}
+              <form action={mmvLinkAction} className="mt-2 flex flex-wrap items-center gap-2"
+                onClick={e=>e.stopPropagation()}>
+                <input type="hidden" name="findingId" value={detail.findingId}/>
+                <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+                <input type="hidden" name="targetMmvId" value={chosenMmvId}/>
+                <button type="submit" disabled={mmvLinkPending||!chosenMmvId}
+                  className="ui-button ui-button--primary ui-button--action">Vincular MMV</button>
+                <a href="/admin/products"
+                  className="ui-button ui-button--secondary ui-button--action">Cadastro de Modelos</a>
+                {mmvLinkState.message?<p role={mmvLinkState.status==='error'?'alert':'status'}
+                  className="w-full text-xs">{mmvLinkState.message}</p>:null}
+              </form>
+            </div>
+          ):null}
           {row.caseKind==='MMV_NEW' && typeof row.selectedIdentity?.identityKey==='string' ? (
             <form action={reviewAction} className="mt-3 flex flex-wrap gap-2"
               onClick={event=>event.stopPropagation()}>
@@ -458,7 +564,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               {reviewState.message?<p className="w-full text-xs" role={reviewState.status==='error'?'alert':'status'}>{reviewState.message}</p>:null}
 
             </form>
-          ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||isSpecCase)?null:(
+          ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||row.caseKind==='MMV_AMBIGUOUS'||isSpecCase)?null:(
             <div className="mt-2">
               <p className="text-xs text-[#526670]">Ações por identidade indisponíveis neste caso; o finding de origem pode conter múltiplas versões.</p>
               <a className="mt-2 inline-block text-xs text-[#A9541B] underline"
