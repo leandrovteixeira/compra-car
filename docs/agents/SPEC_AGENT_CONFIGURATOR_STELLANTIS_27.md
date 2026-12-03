@@ -131,3 +131,26 @@ without asserting that facts are copyright-protected. Any live browser adapter
 must explicitly consult the policy BEFORE launching navigation, and must fail
 closed unless it returns ALLOW. The current orchestrator is not wired into this
 policy because no live browser adapter exists yet; don't activate it as-is.
+
+## 2026-12-03 — Behavior knowledge and preflight enforcement
+
+Added `configurator-behaviors.ts` with 22 candidate interaction behaviors
+covering model/MY/trim/powertrain selection, standard equipment, comparison,
+pack nesting, dependencies/incompatibility, pricing, persistent state and
+configuration summary. Behavioral cues are discovery heuristics only: the
+browser driver must validate the resulting state and provenance before
+creating evidence. They do not establish equipment availability.
+
+Added `authorized-configurator-run.ts`: policy and exact HTTPS host checks
+now happen before opening the injected browser. A REVIEW_REQUIRED/DENY source
+cannot start a live session through this entrypoint. The original generic
+`runConfiguratorDiscovery` remains callable for isolated fixtures; no live
+Playwright adapter is provided and it MUST NOT be exported as a live entrypoint.
+Synthetic tests cover blocked Volkswagen access, mismatched policy domain,
+approved fixture and insecure URLs. No real Jeep authorization is inferred
+from synthetic test permissions.
+
+**Remaining blockers:** A real browser driver and hardening of runtime imports,
+source registry, CI/QA test execution, telemetry, and evidence-to-review
+integration. No live website was accessed by the new code, no deployment or
+canonical database modification was performed. Tests committed but not run.
