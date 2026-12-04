@@ -481,3 +481,82 @@ UNSUPPORTED and no product_specs records were created.
 produced for recognized compound labels after MMV identity validation;
 they are informational review candidates and never write the catalog.
 The original manufacturer's raw observation remains intact.
+
+## 2026-12-04 — Full local capture handoff contract, QA catalog preview
+
+Added `configurator-complete-capture.ts` and
+`complete-capture-cli.ts` to accept a versioned
+`configurator-full-capture-v1` JSON batch with up to 10 resolved
+version observations. Each includes city, exact brand/model/trim/MY,
+manufacturer URL and observed timestamp, complete untruncated
+equipmentLabels, and explicit confirmations of trim identity and
+equipment-list refresh. The offline CLI only reads the given input
+JSON and writes a **new** report JSON file (never overwrites the
+input). It does not connect to Supabase or call paid AI.
+
+**Local Codex execution contract:**
+1. Keep using isolated Chrome headed with São Paulo in the official
+   City selector; do not force-click or supply arbitrary postal codes.
+2. For each selected version, confirm the "Seu carro" identity and
+   observe equipment-list change/stability before marking either
+   capture confirmation true.
+3. Extract **all** visible entries from "Itens de Série" with no
+   `slice(0,10)`. If the section is virtualized, iterate until the
+   complete actual list is observed; if completeness cannot be proved,
+   leave confirmations false.
+4. Write a new JSON document of the form:
+```json
+{
+  "schemaVersion": "configurator-full-capture-v1",
+  "captures": [
+    {
+      "identity": {
+        "brand": "Jeep",
+        "model": "Compass",
+        "version": "COMPASS LONGITUDE FLEX 2027",
+        "modelYear": 2027,
+        "market": "BR"
+      },
+      "sourceUrl": "https://www.jeep.com.br/compass/monte.html?mvs=675CA21#versao",
+      "observedAt": "2026-12-04T12:00:00Z",
+      "equipmentLabels": ["Entire actual list; no sampling"],
+      "selectedTrimConfirmed": true,
+      "equipmentRefreshConfirmed": true,
+      "locationCity": "São Paulo",
+      "vehiclePriceText": "VALOR INDISPONÍVEL NO MOMENTO"
+    }
+  ]
+}
+```
+5. Validate offline with
+   `pnpm --filter @compra-car/agents exec tsx configurator/complete-capture-cli.ts input.json report.json`,
+   using an environment with the Sprint 27 branch, with no local
+   branch reset, no deletion of untracked files, and no QA writes.
+   Because the user's default local checkout was still on Sprint 26,
+   a separate checkout/worktree or a local temporary script matching
+   this exact JSON contract is safer than altering that checkout.
+
+The report preserves raw manufacturer labels, excludes MY metadata
+from equipment observations, keeps unknown values in review, records
+unavailable MSRP as null, and projects explicit compound-spec
+hints without writing canonical specs.
+
+A **read-only QA catalog inspection** found 321 existing `specs`
+rows, including numeric `CO_0017` (digital cluster), `CO_0019`
+(multimedia), `EX_0002` (wheel diameter), and binary `SF_0043`
+(rain sensor). Matching semantics matter: "Sensor de chuva" does
+not automatically equal the longer catalog description. The new
+`configurator-catalog-preview.ts` accepts the current catalog and
+already-confirmed, appropriately scoped aliases to produce an
+explicit dry-run classification (exact label, confirmed alias,
+ambiguous, unmatched or source review). It cannot create aliases
+or canonical records. Numeric component hints are not treated as
+approved spec mappings. The six confirmed `spec_field_aliases`
+currently found in QA have not been implicitly applied across
+unverified scopes.
+
+**Important:** This first complete-capture contract only represents
+the equipment section; packages/options/technical PDF enrichment
+remain separate coverage dimensions. The first iteration does not
+mark an MMV 100% complete just because all visible equipment labels
+were captured.
