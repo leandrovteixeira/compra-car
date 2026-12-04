@@ -29,6 +29,17 @@ describe('configurator → Spec Agent read-only handoff', () => {
     expect(handoff.document.observations[0]?.evidence.documentHash).toMatch(/^[a-f0-9]{64}$/);
     expect(handoff.blockedCanonicalApplication).toBe(false);
   });
+  it('projects explicit compound values as reviewable hints, not canonical writes', () => {
+    const handoff = handoffConfiguratorToSpecAgent27([
+      make("Rodas em liga aro 18'' e pneus 225/55", 'de série'),
+    ], target);
+    expect(handoff.document.observations).toHaveLength(1);
+    expect(handoff.componentHints.map(h => h.key)).toEqual([
+      'WHEEL_MATERIAL', 'WHEEL_DIAMETER', 'TIRE_SECTION_WIDTH', 'TIRE_ASPECT_RATIO',
+    ]);
+    expect(handoff.componentHints.every(h => h.status ===
+      'CANDIDATE_REQUIRES_CANONICAL_MATCH')).toBe(true);
+  });
   it('never converts unknown information into unavailable equipment', () => {
     const handoff = handoffConfiguratorToSpecAgent27([
       make('Itens de serie', 'Não foram encontrados itens de série'),
