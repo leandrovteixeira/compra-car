@@ -24,3 +24,4 @@ export * from './canonical-model-year-supabase-adapter';
 export * from './spec-agent-coverage-reader';
 
 export * from './spec-agent-telemetry';
+export * from './canonical-spec-review-supabase-adapter';

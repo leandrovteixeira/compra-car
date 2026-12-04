@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Canonical Compass candidates and spec review transactions
+
+Added the Compass identity dry-run, a guarded admin action, and a PostgreSQL transaction draft for spec links, global alias learning and auditable rejection.
+
 ## 2026-12-04 — Semantic spec review preview
 
 Added a dry-run review adapter using the existing queue projection, separate global alias and per-MY MMV link drafts, operator prioritization, and an offline preview.

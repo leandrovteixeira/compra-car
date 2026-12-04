@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Compass identity and transactional spec review
+
+The QA FIPE snapshot is empty. Five Compass MY2027 MVS leads require canonical resolution. Spec review has a local transaction draft and an admin action disabled by default. See docs/agents/S27_CANONICAL_MMV_AND_SPEC_REVIEW.md.
+
 ## 2026-12-04 — Compass Spec Agent review preview
 
 The 104 semantic groups can be previewed using SPEC_INTELLIGENCE queue fields. The five MMV/MY identities have no canonical QA target. No operational SPEC decision RPC exists for these effects. See docs/agents/S27_SEMANTIC_REVIEW_INTEGRATION.md.
