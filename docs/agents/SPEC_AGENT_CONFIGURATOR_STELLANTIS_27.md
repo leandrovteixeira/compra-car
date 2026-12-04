@@ -560,3 +560,7 @@ the equipment section; packages/options/technical PDF enrichment
 remain separate coverage dimensions. The first iteration does not
 mark an MMV 100% complete just because all visible equipment labels
 were captured.
+
+## 2026-12-04 — Browser Worker isolado
+
+Consulte [execução, cobertura e contratos do Browser Worker](S27_BROWSER_WORKER.md).

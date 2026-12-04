@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Sprint 27 Browser Worker
+
+The worker runs separately from Next.js. It verifies Jeep equipment against version-specific manufacturer responses, preserves the v1 batch, and leaves packages and options pending. Railway activation and canonical writes are outside this increment. See [Browser Worker](docs/agents/S27_BROWSER_WORKER.md).
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence (local only)
 
 Owner approved the additive transactional architecture and disposable PostgreSQL
