@@ -3,6 +3,7 @@ import type {
   SpecDocument27, SpecObservation27, SpecTarget27, SpecEvidence27,
 } from '@compra-car/core/agents';
 import type { ConfiguratorEvidence } from './configurator-evidence';
+import { suggestEquipmentComponents, type EquipmentComponentHint } from './configurator-equipment-components';
 
 /**
  * Read-only bridge into the existing Spec Agent reconciliation contract.
@@ -11,6 +12,7 @@ import type { ConfiguratorEvidence } from './configurator-evidence';
 export interface ConfiguratorHandoff27 {
   document: SpecDocument27;
   skipped: readonly { label: string; reason: string }[];
+  componentHints: readonly EquipmentComponentHint[];
   blockedCanonicalApplication: boolean;
 }
 
@@ -51,6 +53,7 @@ export function handoffConfiguratorToSpecAgent27(
   const first = relevant[0]!;
   const evidence = sourceEvidence(first);
   const skipped: { label: string; reason: string }[] = [];
+  const componentHints: EquipmentComponentHint[] = [];
   const observations: SpecObservation27[] = [];
   const observed = new Map<string, string>();
   for (const item of relevant) {
@@ -67,6 +70,7 @@ export function handoffConfiguratorToSpecAgent27(
       continue;
     }
     observed.set(normalized, item.availability);
+    componentHints.push(...suggestEquipmentComponents(item.itemLabel));
     observations.push({
       label: item.itemLabel,
       kind: 'binary',
@@ -85,6 +89,7 @@ export function handoffConfiguratorToSpecAgent27(
       completeEquipmentInventory: false,
     },
     skipped,
+    componentHints,
     blockedCanonicalApplication: sourceUrls.size !== 1 || skipped.length > 0,
   };
 }
