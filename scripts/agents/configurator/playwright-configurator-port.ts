@@ -15,6 +15,7 @@ export interface ConfiguratorLocator {
   isVisible(): Promise<boolean>;
   allInnerTexts(): Promise<string[]>;
   first(): ConfiguratorLocator;
+  filter(options: { hasText: string }): ConfiguratorLocator;
 }
 export interface ConfiguratorPage {
   goto(url: string, options?: { waitUntil?: 'domcontentloaded'; timeout?: number }): Promise<unknown>;
@@ -22,6 +23,7 @@ export interface ConfiguratorPage {
   getByText(text: string, options: { exact: boolean }): ConfiguratorLocator;
   url(): string;
   close(): Promise<void>;
+  waitForTimeout(ms: number): Promise<void>;
 }
 
 export interface BrowserExtractionConfig {
@@ -110,6 +112,7 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
   private selected: ConfiguratorTrim | null = null;
   private closed = false;
   private opened = false;
+  private pendingEquipmentKey: string | null = null;
   private readonly timeout: number;
 
   constructor(
@@ -173,14 +176,69 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
     if (!this.trims.length) throw new Error('CONFIGURATOR_TRIMS_UNRESOLVED');
     return this.trims;
   }
+  private equipmentKey(text: string): string {
+    return JSON.stringify(readConfiguratorStandardEquipment(text).map(norm).sort());
+  }
+
+  /**
+   * The page may update its summary before its equipment list. A summary label
+   * alone is insufficient proof that an item's MMV changed.
+   * Require a changed nonempty equipment list relative to the pre-click state
+   * plus two subsequent stable reads, at least 250ms apart.
+   * If lists genuinely match across versions, fail closed rather than attribute
+   * stale records to another MMV. A future site-specific event hook can
+   * distinguish identical lists from stale state.
+   */
+  private async stableEquipmentText(trim: ConfiguratorTrim): Promise<string> {
+    if (this.pendingEquipmentKey === null) {
+      throw new Error('CONFIGURATOR_EQUIPMENT_BASELINE_MISSING');
+    }
+    let lastKey: string | null = null;
+    let stable = 0;
+    const startedAt = Date.now();
+    while (Date.now() - startedAt < this.timeout) {
+      await this.assertNoBlockingGeolocationForm();
+      const text = await this.visibleText();
+      const current = section(text, /Seu carro\\s*\\n/iu,
+        /(?:Valor Total|De:\\s*R\\$|POR:\\s*R\\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
+      if (!current || !norm(current).includes(norm(trim.label))) {
+        throw new Error('CONFIGURATOR_TRIM_DRIFT');
+      }
+      const items = readConfiguratorStandardEquipment(text);
+      const key = this.equipmentKey(text);
+      if (items.length && key !== this.pendingEquipmentKey) {
+        stable = key === lastKey ? stable + 1 : 1;
+        if (stable >= 3) {
+          this.pendingEquipmentKey = null;
+          return text;
+        }
+      } else {
+        stable = 0;
+      }
+      lastKey = key;
+      await this.page.waitForTimeout(250);
+    }
+    throw new Error('CONFIGURATOR_EQUIPMENT_NOT_REFRESHED');
+  }
+
   async selectTrim(trim: ConfiguratorTrim): Promise<void> {
     if (!this.trims.some((x) => x.selectorId === trim.selectorId && x.label === trim.label)) {
       throw new Error('CONFIGURATOR_UNKNOWN_TRIM');
     }
     this.selected = null;
+    this.pendingEquipmentKey = null;
     await this.assertNoBlockingGeolocationForm();
+    const beforeClick = await this.visibleText();
+    const baseline = this.equipmentKey(beforeClick);
     try {
-      await this.page.getByText(trim.label, { exact: true }).first().click({ timeout: this.timeout });
+      // The live Jeep cards contain <p> headings. Click the containing card,
+      // not a detached or noninteractive title element.
+      const cards = this.page.locator('.car-details-card').filter({ hasText: trim.label });
+      if (await cards.count()) {
+        await cards.first().click({ timeout: this.timeout });
+      } else {
+        await this.page.getByText(trim.label, { exact: true }).first().click({ timeout: this.timeout });
+      }
     } catch (error) {
       // A location form might become visible after the click begins.
       await this.assertNoBlockingGeolocationForm();
@@ -194,12 +252,15 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
       throw new Error('CONFIGURATOR_SELECTED_TRIM_NOT_VERIFIED');
     }
     this.selected = trim;
+    this.pendingEquipmentKey = baseline;
   }
   async snapshot(kind: 'standard' | 'packages' | 'options'): Promise<ConfiguratorSnapshot> {
     if (!this.selected) throw new Error('CONFIGURATOR_TRIM_NOT_CONFIRMED');
     await this.assertNoBlockingGeolocationForm();
-    const text = await this.visibleText();
     const selected = this.selected;
+    const text = kind === 'standard'
+      ? await this.stableEquipmentText(selected)
+      : await this.visibleText();
     const current = section(text, /Seu carro\s*\n/iu,
       /(?:Valor Total|De:\s*R\$|POR:\s*R\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
     if (!norm(current).includes(norm(selected.label))) throw new Error('CONFIGURATOR_TRIM_DRIFT');
