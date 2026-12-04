@@ -25,6 +25,21 @@ CORES DISPONÍVEIS
 PRETO CARBON`;
 function pageFixture(geolocationVisible = false): ConfiguratorPage {
   let selected = 'COMPASS SPORT FLEX 2027';
+  let selectedEquipment: 'NONE' | 'SPORT' | 'LONGITUDE' = 'NONE';
+  const currentText = () => {
+    let rendered = text.replaceAll('COMPASS SPORT FLEX 2027\\nValor Total', selected + '\\nValor Total');
+    if (selectedEquipment === 'NONE') {
+      rendered = rendered.replace('Apple Carplay e Android Auto sem fio\\nFreio de estacionamento eletrônico',
+        'Não foram encontrados itens de série para a versão selecionada.');
+    } else if (selectedEquipment === 'LONGITUDE') {
+      rendered = rendered.replace('Apple Carplay e Android Auto sem fio', 'Piloto automático adaptativo');
+    }
+    return rendered;
+  };
+  const activate = (label: string) => {
+    selected = label;
+    selectedEquipment = label.includes('LONGITUDE') ? 'LONGITUDE' : 'SPORT';
+  };
   const locator: ConfiguratorLocator = {
     innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
     count: vi.fn(async () => 1),
@@ -32,24 +47,39 @@ function pageFixture(geolocationVisible = false): ConfiguratorPage {
     allInnerTexts: vi.fn(async () => ['COMPASS SPORT FLEX 2027', 'COMPASS LONGITUDE FLEX 2027']),
     click: vi.fn(async () => {}),
     first: () => locator,
+    filter: () => locator,
   };
   return {
     goto: vi.fn(async () => {}),
-    locator: vi.fn((selector) => selector === '[data-testid="geolocation-form"]'
-      ? {
+    locator: vi.fn((selector) => {
+      if (selector === '[data-testid="geolocation-form"]') {
+        return {
           ...locator,
           count: vi.fn(async () => geolocationVisible ? 1 : 0),
           isVisible: vi.fn(async () => geolocationVisible),
           first() { return this; },
-        }
-      : locator),
+        };
+      }
+      if (selector === '.car-details-card') {
+        return {
+          ...locator,
+          filter: ({ hasText }: { hasText: string }) => ({
+            ...locator,
+            click: vi.fn(async () => { activate(hasText); }),
+            first() { return this; },
+          }),
+        };
+      }
+      return locator;
+    }),
     getByText: vi.fn((label) => ({
       ...locator,
-      click: vi.fn(async () => { selected = label; }),
+      click: vi.fn(async () => { activate(label); }),
       first() { return this; },
     })),
     url: () => 'https://www.jeep.com.br/compass/monte.html?mvs=675CA21',
     close: vi.fn(async () => {}),
+    waitForTimeout: vi.fn(async () => {}),
   };
 }
 describe('Playwright-compatible browser port', () => {
@@ -108,6 +138,10 @@ describe('Playwright-compatible browser port', () => {
     expect(result.coveredTrims).toBe(2);
     expect(result.evidences).toHaveLength(4);
     expect(result.evidences.every((x) => x.availability === 'STD')).toBe(true);
+    expect(result.evidences.some((e) =>
+      e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Piloto automático adaptativo')).toBe(true);
+    expect(result.evidences.some((e) =>
+      e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Apple Carplay e Android Auto sem fio')).toBe(false);
     expect(page.close).toHaveBeenCalledTimes(1);
   });
 });
