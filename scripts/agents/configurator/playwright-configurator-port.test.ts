@@ -23,18 +23,26 @@ Apple Carplay e Android Auto sem fio
 Freio de estacionamento eletrônico
 CORES DISPONÍVEIS
 PRETO CARBON`;
-function pageFixture(): ConfiguratorPage {
+function pageFixture(geolocationVisible = false): ConfiguratorPage {
   let selected = 'COMPASS SPORT FLEX 2027';
   const locator: ConfiguratorLocator = {
     innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
     count: vi.fn(async () => 1),
+    isVisible: vi.fn(async () => false),
     allInnerTexts: vi.fn(async () => ['COMPASS SPORT FLEX 2027', 'COMPASS LONGITUDE FLEX 2027']),
     click: vi.fn(async () => {}),
     first: () => locator,
   };
   return {
     goto: vi.fn(async () => {}),
-    locator: vi.fn(() => locator),
+    locator: vi.fn((selector) => selector === '[data-testid="geolocation-form"]'
+      ? {
+          ...locator,
+          count: vi.fn(async () => geolocationVisible ? 1 : 0),
+          isVisible: vi.fn(async () => geolocationVisible),
+          first() { return this; },
+        }
+      : locator),
     getByText: vi.fn((label) => ({
       ...locator,
       click: vi.fn(async () => { selected = label; }),
@@ -45,6 +53,29 @@ function pageFixture(): ConfiguratorPage {
   };
 }
 describe('Playwright-compatible browser port', () => {
+  it('stops before the trim click if local geolocation form covers the page', async () => {
+    const page = pageFixture(true);
+    const port = new PlaywrightConfiguratorPort(page, {
+      brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
+    });
+    await port.open('https://www.jeep.com.br/compass/monte.html');
+    const trims = await port.availableTrims();
+    expect(trims).toHaveLength(2);
+    await expect(port.selectTrim(trims[0]!))
+      .rejects.toThrow('CONFIGURATOR_GEOLOCATION_ACTION_REQUIRED');
+    expect(page.getByText).not.toHaveBeenCalled();
+    await port.close();
+  });
+  it('does not interpret an unselected configuration as equipment evidence', async () => {
+    const page = pageFixture(true);
+    const port = new PlaywrightConfiguratorPort(page, {
+      brand: 'Jeep', model: 'Compass', market: 'BR', expectedModelYear: 2027,
+    });
+    await port.open('https://www.jeep.com.br/compass/monte.html');
+    await expect(port.snapshot('standard'))
+      .rejects.toThrow('CONFIGURATOR_TRIM_NOT_CONFIRMED');
+    await port.close();
+  });
   it('reports HTTP 403 as access denied before interpreting missing version labels', async () => {
     const page = pageFixture();
     page.goto = vi.fn(async () => ({ status: () => 403 }));
