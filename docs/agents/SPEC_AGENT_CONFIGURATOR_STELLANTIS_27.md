@@ -403,3 +403,41 @@ The local checkout was on `sprint-26-agent-ux-control-center` at
 `artifacts/`. Preserve them; the PR #33 work stays on
 `feature/s27-configurator-evidence-foundation` and should not be
 checked out over local untracked work without a safe separate worktree.
+
+## 2026-12-04 — São Paulo real configurator navigation and equipment race
+
+The owner completed the local Chrome 158 headed pilot with `pt-BR`,
+`America/Sao_Paulo` and a temporary browser context. The Jeep location
+dialog accepted **Cidade: São Paulo** followed by **TROCAR**; the modal
+closed and the page displayed **SÃO PAULO**. The main document was HTTP
+200. Two Jeep Compass MY2027 trims were selected and confirmed by their
+summary: Sport Flex and Longitude Flex. A bounded sample of 10 visible
+equipment labels per version was collected with nonempty text and URL
+provenance; examples from Sport: 8.4-inch multimedia, dual-zone climate,
+176-cv Turbo Flex. Longitude examples: 10.1-inch multimedia, adaptive
+cruise and park assist. Vehicle price was reported as `VALOR INDISPONÍVEL
+NO MOMENTO`; no MSRP should be invented. No source or QA writes.
+
+**Critical race discovered:** immediately after selecting Longitude, its
+summary could already display Longitude while equipment still belonged
+to Sport. The local diagnostic used a 3-second delay to obtain distinct
+lists (only 2 shared labels among the two 10-item samples). This delay
+is not a reliable production synchronization rule.
+
+**Code hardening:** the port now preferentially clicks the verified
+`.car-details-card` (version title inside `<p>`), captures the
+pre-click equipment fingerprint, then waits for a *changed, nonempty*
+equipment list and two further stable reads separated by 250ms while
+revalidating the selected-trim summary. If equipment never changes or
+stabilizes within the bounded deadline, the adapter fails closed with
+`CONFIGURATOR_EQUIPMENT_NOT_REFRESHED`, rather than misattributing a
+stale list to the new MMV. Deterministic regression reproduces a
+summary-first/list-later update. This is still heuristic refresh
+validation; actual network/component settlement markers can improve
+confidence if the site's structure becomes available.
+
+The original local evidence JSON path is in the user's Windows TEMP
+directory and was **not available** in this GitHub execution context.
+Only the user's reported sample metrics and examples were recorded; the
+20 raw items were not imported, reviewed or canonicalized. Prices,
+packages and option coverage remain unverified; the PR stays draft.
