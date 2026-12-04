@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — QA integration readiness
+
+The legacy QA FIPE tables are empty while the canonical FIPE agent has completed runs for other brands. Five Compass MY2027 FIPE candidates need official verification. The review materialization draft is gated and requires a trusted import run. See docs/agents/S27_QA_INTEGRATION_READINESS.md.
+
 ## 2026-12-04 — Compass identity and transactional spec review
 
 The QA FIPE snapshot is empty. Five Compass MY2027 MVS leads require canonical resolution. Spec review has a local transaction draft and an admin action disabled by default. See docs/agents/S27_CANONICAL_MMV_AND_SPEC_REVIEW.md.

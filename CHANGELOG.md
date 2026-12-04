@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — QA integration readiness
+
+Added a gated server action and SQL draft for materializing verified configurator evidence in the Spec Agent review queue. Documented FIPE candidates and pilot checks.
+
 ## 2026-12-04 — Canonical Compass candidates and spec review transactions
 
 Added the Compass identity dry-run, a guarded admin action, and a PostgreSQL transaction draft for spec links, global alias learning and auditable rejection.

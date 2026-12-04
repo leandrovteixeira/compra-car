@@ -1,7 +1,8 @@
-﻿'use server';
+'use server';
 
 import {
   commitCanonicalSpecReview,
+  materializeCanonicalSpecReview,
   type CanonicalSpecReviewAction,
 } from '@compra-car/adapter-supabase';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
@@ -64,6 +65,23 @@ export async function commitSpecReviewAction(form: FormData) {
     return { status: 'success' as const, receipt };
   } catch {
     // The caller can retry the same idempotency key after an uncertain transport result.
+    return { status: 'unconfirmed' as const };
+  }
+}
+
+export async function materializeSpecReviewAction(sourceRunId: string) {
+  const { profile } = await requireRole('admin');
+  if (process.env.CANONICAL_SPEC_REVIEW_ENABLED !== 'true') return { status: 'disabled' as const };
+  if (typeof sourceRunId !== 'string' || !uuid.test(sourceRunId))
+    return { status: 'invalid' as const };
+  try {
+    const receipt = await materializeCanonicalSpecReview(
+      createPrivilegedAdminClient(),
+      sourceRunId,
+      profile.id,
+    );
+    return { status: 'success' as const, receipt };
+  } catch {
     return { status: 'unconfirmed' as const };
   }
 }

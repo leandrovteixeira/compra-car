@@ -46,3 +46,30 @@ export async function commitCanonicalSpecReview(
     throw new Error('SPEC_REVIEW_RECEIPT_INVALID');
   return { id: receipt.id, status: receipt.status, replayed: receipt.replayed };
 }
+
+export async function materializeCanonicalSpecReview(
+  client: SupabaseClient,
+  sourceRunId: string,
+  actorId: string,
+) {
+  assertLegacyServerRuntime();
+  const { data, error } = await client.rpc('s27_materialize_spec_cases', {
+    p_source_run: sourceRunId,
+    p_actor: actorId,
+  });
+  const receipt = data as {
+    runId: string | null;
+    created: number;
+    revised: number;
+    unchanged: number;
+  } | null;
+  if (
+    error ||
+    !receipt ||
+    ![receipt.created, receipt.revised, receipt.unchanged].every(
+      (n) => Number.isSafeInteger(n) && n >= 0,
+    )
+  )
+    throw new Error('SPEC_REVIEW_MATERIALIZATION_REJECTED');
+  return receipt;
+}
