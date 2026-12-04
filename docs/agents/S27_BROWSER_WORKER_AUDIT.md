@@ -65,3 +65,14 @@ para a Sprint 28. Nenhum deploy foi feito nesta etapa.
 Referências: [Redirecionamentos no Playwright](https://playwright.dev/docs/network#redirects), [Railway Healthchecks](https://docs.railway.com/deployments/healthchecks) e
 [Railway Deployment Actions](https://docs.railway.com/deployments/deployment-actions).
 
+## Comparação de regressão com a branch-base
+
+Comparação em Node 22 entre sprint-27-spec-agent em 3c0af50 e o branch do PR.
+Os seis erros de lint em core ocorreram dos dois lados e o diff não altera packages/core.
+A execução padrão de core reportou 12 falhas na base e 15 no PR. Os três resultados
+adicionais eram timeouts de 5 s. A repetição serial das três suítes comerciais,
+com o timeout padrão, passou 67/67 nos dois checkouts. A formatação reportou 956
+arquivos na base e 996 no PR. Nenhum warning consta nos arquivos alterados nesta
+auditoria. Os 78 testes de configurador, lint do worker, typecheck e build passaram.
+O Dockerfile passou docker build --check e o healthcheck chegou a healthy com o
+healthcheck em formato exec e o código atualizado montado na imagem local.
