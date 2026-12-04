@@ -199,8 +199,8 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
     while (Date.now() - startedAt < this.timeout) {
       await this.assertNoBlockingGeolocationForm();
       const text = await this.visibleText();
-      const current = section(text, /Seu carro\\s*\\n/iu,
-        /(?:Valor Total|De:\\s*R\\$|POR:\\s*R\\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
+      const current = section(text, /Seu carro\s*\n/iu,
+        /(?:Valor Total|De:\s*R\$|POR:\s*R\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
       if (!current || !norm(current).includes(norm(trim.label))) {
         throw new Error('CONFIGURATOR_TRIM_DRIFT');
       }
