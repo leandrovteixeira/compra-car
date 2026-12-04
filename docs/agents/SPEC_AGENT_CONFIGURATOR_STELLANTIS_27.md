@@ -474,3 +474,10 @@ and stable-read checks. Whole-page equipment count remains uncapped
 except for the existing bounded overall observation budget (default
 1,500 items per run). Source-specific packaging/options remain
 UNSUPPORTED and no product_specs records were created.
+
+**Handoff wiring:** `handoffConfiguratorToSpecAgent27` now includes
+`componentHints` alongside its existing raw `SpecDocument27`,
+`skipped` and blocked-application flags. These component hints are
+produced for recognized compound labels after MMV identity validation;
+they are informational review candidates and never write the catalog.
+The original manufacturer's raw observation remains intact.
