@@ -441,3 +441,36 @@ directory and was **not available** in this GitHub execution context.
 Only the user's reported sample metrics and examples were recorded; the
 20 raw items were not imported, reviewed or canonicalized. Prices,
 packages and option coverage remain unverified; the PR stays draft.
+
+## 2026-12-04 — Full Longitude equipment list and composite hints
+
+The owner provided the **complete visible Longitude Flex MY2027 equipment section**
+from the Jeep configurator in São Paulo: **53 lines, including one
+`MODEL YEAR 2027` identity label and 52 equipment descriptions**.
+The previous local pilot's 10 items per version were an explicit
+diagnostic sample limit, not an actual coverage result or product cap.
+
+`configurator-longitude-full-equipment.test.ts` preserves the original
+53 labels as user-supplied regression evidence and verifies that the
+extraction parser returns all 53 lines, with 52 equipment candidates
+after removing the MY metadata. It specifically preserves both
+`Comutação automática dos faróis` and `Acendimento automático dos faróis`
+as separate observed labels until approved canonical alias rules can
+resolve possible equivalence. No silent truncation or auto-deduplication.
+
+`configurator-equipment-components.ts` adds a conservative *hint-only*
+decomposition of a few compound descriptions (e.g. 18-inch alloy
+wheels and 225/55 tires, six airbags and their types, screen diagonal,
+and transmission gears). Every hint retains the original label and
+is marked `CANDIDATE_REQUIRES_CANONICAL_MATCH`; the function does not
+write canonical specs or learn aliases globally. It can feed the
+existing Spec Agent review/dictionary workflow after canonical
+matching is integrated.
+
+The browser adapter's minimum post-click settlement was increased to
+three seconds in response to the actual Longitude summary/list race.
+This is a bounded minimum, not an alternative to the equipment-change
+and stable-read checks. Whole-page equipment count remains uncapped
+except for the existing bounded overall observation budget (default
+1,500 items per run). Source-specific packaging/options remain
+UNSUPPORTED and no product_specs records were created.
