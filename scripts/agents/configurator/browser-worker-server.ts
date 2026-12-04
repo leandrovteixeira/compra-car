@@ -51,6 +51,7 @@ function pump() {
     void runBrowserWorker(jeepSource, {
       id: job.id,
       approved,
+      deployment: 'hosted',
       signal: job.controller.signal,
       limits,
     })

@@ -1,4 +1,5 @@
 import { chromium, type Page } from 'playwright-core';
+import { startBrowserEgress, type EgressNetwork } from './browser-egress';
 import { assessSourceAccess } from './source-access-policy';
 import { CONFIGURATOR_LIVE_SOURCES } from './configurator-live-runner';
 import { buildCompleteCaptureBatchReport } from './complete-capture-cli';
@@ -6,6 +7,7 @@ import type { CompleteConfiguratorEquipmentCapture } from './configurator-comple
 import {
   captureJeep,
   jeepAdapterVersion,
+  jeepEgressHosts,
   jeepRequestAllowed,
   jeepUrl,
 } from './browser-worker-jeep';
@@ -28,6 +30,7 @@ export interface WorkerSource {
   modelYear: number;
   url: string;
   adapterVersion: string;
+  egressHosts: readonly string[];
   allowed: typeof jeepRequestAllowed;
   capture: (page: Page, options: Parameters<typeof captureJeep>[1]) => Promise<void>;
 }
@@ -39,6 +42,7 @@ export const jeepSource: WorkerSource = {
   modelYear: 2027,
   url: jeepUrl,
   adapterVersion: jeepAdapterVersion,
+  egressHosts: jeepEgressHosts,
   allowed: jeepRequestAllowed,
   capture: captureJeep,
 };
@@ -55,6 +59,34 @@ export function jeepApproved(approved: boolean) {
   );
 }
 
+function chromiumEnvironment() {
+  const platform = new Set([
+    'PATH',
+    'SYSTEMROOT',
+    'WINDIR',
+    'SYSTEMDRIVE',
+    'TEMP',
+    'TMP',
+    'TMPDIR',
+    'USERPROFILE',
+    'LOCALAPPDATA',
+    'APPDATA',
+    'HOME',
+    'LANG',
+    'LC_ALL',
+    'DISPLAY',
+    'WAYLAND_DISPLAY',
+    'XDG_RUNTIME_DIR',
+    'XAUTHORITY',
+  ]);
+  return Object.fromEntries(
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] =>
+        typeof entry[1] === 'string' && platform.has(entry[0].toUpperCase()),
+    ),
+  );
+}
+
 export async function runBrowserWorker(
   source: WorkerSource,
   options: {
@@ -64,6 +96,8 @@ export async function runBrowserWorker(
     limits: WorkerLimits;
     headed?: boolean;
     executablePath?: string;
+    deployment?: 'hosted';
+    egressNetwork?: EgressNetwork;
   },
 ) {
   const { id, limits } = options;
@@ -79,19 +113,26 @@ export async function runBrowserWorker(
   let state: WorkerState = 'FAILED';
   let reason: string | undefined;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+  let egress: Awaited<ReturnType<typeof startBrowserEgress>> | undefined;
+  let browserClosing: Promise<void> | undefined;
+  const closeBrowser = () => (browserClosing ??= browser?.close());
   let timer: ReturnType<typeof setTimeout> | undefined;
   let resources: ReturnType<typeof setInterval> | undefined;
   const stop = (code: string) => {
     if (controller.signal.aborted) return;
     reason = code;
     controller.abort(code);
-    if (browser) void browser.close().catch(() => {});
+    void egress?.close().catch(() => {});
+    void closeBrowser()?.catch(() => {});
   };
   const cancelled = () => stop('CANCELLED');
   try {
     if (!options.approved) {
       state = 'BLOCKED';
       reason = 'SOURCE_NOT_AUTHORIZED';
+    } else if (options.deployment === 'hosted') {
+      state = 'BLOCKED';
+      reason = 'HOSTED_EGRESS_UNVERIFIED';
     } else {
       timer = setTimeout(() => stop('RUN_TIMEOUT'), limits.durationMs);
       resources = setInterval(() => {
@@ -101,11 +142,27 @@ export async function runBrowserWorker(
       options.signal.addEventListener('abort', cancelled, { once: true });
       if (options.signal.aborted) cancelled();
       controller.signal.throwIfAborted();
+      egress = await startBrowserEgress(
+        {
+          hosts: source.egressHosts,
+          timeoutMs: limits.stepMs,
+          maxTunnels: limits.requests,
+        },
+        options.egressNetwork,
+      );
+      controller.signal.throwIfAborted();
       browser = await chromium.launch({
+        proxy: { server: egress.server, bypass: '<-loopback>' },
+        args: [
+          '--disable-quic',
+          '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
+          '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+        ],
         headless: !options.headed,
         executablePath: options.executablePath,
         timeout: Math.min(limits.stepMs, limits.durationMs),
         chromiumSandbox: true,
+        env: chromiumEnvironment(),
       });
       controller.signal.throwIfAborted();
       const context = await browser.newContext({
@@ -140,6 +197,27 @@ export async function runBrowserWorker(
       });
       const page = await context.newPage();
       page.setDefaultTimeout(limits.stepMs);
+      context.on('request', (request) => {
+        if (!request.redirectedFrom()) return;
+        const url = new URL(request.url());
+        if (
+          url.protocol !== 'https:' ||
+          url.username ||
+          url.password ||
+          !['GET', 'HEAD'].includes(request.method()) ||
+          !source.allowed(url, request.resourceType(), request.isNavigationRequest())
+        ) {
+          stop('REDIRECT_OUTSIDE_SOURCE_POLICY');
+        } else if (
+          requests >= limits.requests ||
+          (request.isNavigationRequest() && navigations >= limits.navigations)
+        ) {
+          stop('NETWORK_BUDGET_EXCEEDED');
+        } else {
+          requests++;
+          if (request.isNavigationRequest()) navigations++;
+        }
+      });
       context.on('response', (response) => {
         if ([401, 403, 407, 429, 451].includes(response.status())) {
           blockedStatuses.add(response.status());
@@ -167,9 +245,12 @@ export async function runBrowserWorker(
     state =
       reason === 'CANCELLED'
         ? 'CANCELLED'
-        : ['HTTP_ACCESS_BLOCKED', 'ACCESS_CHALLENGE', 'LOCATION_REQUIRES_INTERVENTION'].includes(
-              reason,
-            )
+        : [
+              'HTTP_ACCESS_BLOCKED',
+              'ACCESS_CHALLENGE',
+              'LOCATION_REQUIRES_INTERVENTION',
+              'REDIRECT_OUTSIDE_SOURCE_POLICY',
+            ].includes(reason)
           ? 'BLOCKED'
           : captures.length
             ? 'PARTIAL'
@@ -178,7 +259,7 @@ export async function runBrowserWorker(
     clearTimeout(timer);
     clearInterval(resources);
     options.signal.removeEventListener('abort', cancelled);
-    await browser?.close().catch(() => {});
+    await Promise.allSettled([closeBrowser(), egress?.close()]);
   }
   const batch = { schemaVersion: 'configurator-full-capture-v1' as const, captures };
   return {

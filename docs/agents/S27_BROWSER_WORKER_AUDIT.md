@@ -76,3 +76,58 @@ arquivos na base e 996 no PR. Nenhum warning consta nos arquivos alterados nesta
 auditoria. Os 78 testes de configurador, lint do worker, typecheck e build passaram.
 O Dockerfile passou docker build --check e o healthcheck chegou a healthy com o
 healthcheck em formato exec e o código atualizado montado na imagem local.
+
+## Hardening de egress
+
+Cada execução local aprovada cria um proxy CONNECT em loopback e configura Chromium para
+usá-lo inclusive para destinos em loopback. O proxy só admite nomes DNS exatos do registro
+do fabricante na porta 443. HTTP em claro, IP literal, outros hosts e portas são recusados.
+O proxy consulta A e AAAA, recusa a resposta inteira se houver endereço privado, de
+metadados, local ou reservado e conecta usando apenas o IP numérico aprovado. Antes de
+responder 200 ao túnel, compara o endereço remoto do socket com o IP fixado. Cada novo
+túnel valida o DNS novamente. Chromium mantém a validação TLS para o hostname original.
+
+O proxy limita túneis simultâneos e acumulados. Fechar a execução cancela o DNS, destrói
+os sockets e fecha o navegador. Chromium usa uma sandbox ativa e recebe apenas variáveis
+de ambiente de plataforma. O worker desabilita QUIC, limita WebRTC sem proxy, bloqueia
+WebSockets, downloads e service workers e mantém a política de URLs e os orçamentos no
+Playwright. O proxy trata novas autoridades de redirecionamento. As regras de caminho e
+método continuam no Playwright, que pode sinalizar redirecionamentos após a emissão da
+requisição. Um túnel TLS já aberto para um IP público aprovado não permite inspecionar
+caminho ou método HTTP.
+
+### Bloqueio do ambiente hospedado
+
+A API de trabalhos retorna HOSTED_EGRESS_UNVERIFIED se a configuração tentar habilitar a
+fonte. Alterar BROWSER_WORKER_JEEP_APPROVED só aprova a fonte e não remove a trava hospedada.
+Os flags do Chromium e o proxy de aplicação não impõem uma política de rede ao processo
+ou ao contêiner. A documentação do Railway descreve rede privada, egress IPv4/IPv6 e IP
+estático de saída. Não identificamos uma regra verificável que obrigue todo o tráfego do
+Chromium a passar pelo proxy nesta arquitetura.
+
+Uma topologia elegível deve bloquear por padrão o tráfego direto do processo do navegador
+e permitir somente seu proxy validado. Isso pode ser imposto pelo firewall de um ambiente
+que controle namespaces de rede e pelo gateway de saída com política de IP e DNS próprios.
+Um proxy remoto sem bloqueio de rotas diretas não atende ao requisito. O teste do ambiente
+deve provar que IPv4, IPv6, UDP, DNS direto, rede privada e metadados são inacessíveis ao
+Chromium, que as conexões permitidas chegam apenas pelo proxy e que a sandbox continua ativa.
+O teste local com Docker sem rede externa verifica o código com fixtures, sem comprovar a
+topologia de saída do Railway. A fonte permanece desabilitada no Railway.
+
+Em rollback, mantenha a aprovação de fonte desativada, pause novos trabalhos, cancele os
+ativos e reverta para o último artefato que mantenha o bloqueio. Se voltar a uma imagem
+anterior à trava, confirme a fonte desativada antes de permitir tráfego e mantenha o
+isolamento de rede. Nenhum deploy ou ajuste de variáveis compartilhadas foi executado.
+
+Referências: [Rede de saída do Railway](https://docs.railway.com/networking/outbound-networking)
+e [redirecionamentos do Playwright](https://playwright.dev/docs/network#redirects).
+
+### Validação do hardening
+
+Node 22 executou 109 testes de configurador, lint dos arquivos do worker e TypeScript.
+O build do monorepo passou. O lint e os testes globais pararam em core, sem mudanças
+neste pacote, e a formatação global apontou 996 arquivos. Docker executou 32 testes
+sintéticos sem acesso externo, com seccomp e sandbox Chromium. O teste verificou
+que Chromium encaminha ao proxy uma autoridade com DNS privado simulado, sem
+abrir socket upstream. A inspeção de /proc após a suíte não encontrou processos
+Chromium restantes. A regressão não fez navegação real na Jeep.

@@ -3,7 +3,7 @@
 O processo roda fora do Next.js. O servidor mantém uma fila limitada em memória e entrega
 `configurator-full-capture-v1` em `result.batch`, com o relatório existente em `result.report`.
 O registro autoriza uma fonte fixa por identificador. A configuração inicial mantém a fonte
-bloqueada até aprovação explícita para o ambiente. A execução local de diagnóstico usa o
+bloqueada até aprovação explícita para diagnóstico local. A API hospedada mantém a fonte bloqueada enquanto o egress não for verificável. A execução local usa o
 mesmo adaptador em Chrome visível.
 
 ## Jeep Compass BR MY2027
@@ -52,7 +52,7 @@ destino antes de liberar o piloto.
 
 ## API interna
 
-Todas as rotas exigem `Authorization: Bearer <token>`.
+As rotas de trabalhos exigem `Authorization: Bearer <token>`. O healthcheck `GET /healthz` expõe apenas prontidão.
 
 | Método | Caminho | Entrada ou resultado |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ piloto. O custo de IA é zero. O custo de hospedagem depende do consumo medido e
 Crie um serviço privado separado, com o Dockerfile acima e concorrência 1. Configure um
 segredo exclusivo e mantenha o acesso à fonte desabilitado no primeiro deploy. Verifique
 restrições de rede e disponibilidade da sandbox Chromium usando uma página sintética.
-Depois de aprovar o acesso da origem Railway à fonte, rode um único trabalho Jeep e
+Depois de demonstrar egress obrigatório pelo proxy, verificar a sandbox e aprovar o acesso da origem Railway à fonte, rode um único trabalho Jeep e
 inspecione cobertura, tempo, memória e bloqueios. Encaminhe o resultado para revisão em
 modo de leitura, usando as interfaces do Spec Agent e do catálogo existentes. Nenhuma
 migração ou ativação de escrita faz parte do piloto.
@@ -103,4 +103,4 @@ A execução Chrome com Node 22 verificou cinco versões e 289 linhas brutas. Fo
 - Monorepo: typecheck e build passaram. Lint e testes globais falharam em core, cujos arquivos não foram modificados. Houve 10 falhas nos testes globais de core. A checagem global de formatação também falhou.
 - Railway QA: pendente validar se a infraestrutura permite habilitar a sandbox Chromium com as permissões necessárias.
 
-Consulte [a auditoria, a reconciliação QA e o procedimento de rollback](S27_BROWSER_WORKER_AUDIT.md).
+Consulte [a auditoria, o bloqueio de egress, a reconciliação QA e o procedimento de rollback](S27_BROWSER_WORKER_AUDIT.md).

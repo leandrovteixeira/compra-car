@@ -5,6 +5,11 @@ export const jeepUrl = 'https://www.jeep.com.br/compass/monte.html?mvs=675CA21';
 export const jeepAdapterVersion = 'jeep-compass-br-v1';
 const catalog = 'https://mvs-service.k8s.fcalatam.com.br';
 const equipment = 'https://part-service.k8s.fcalatam.com.br';
+const location = 'https://location-service.k8s.fcalatam.com.br';
+const assets = 'https://performance.commercial.fcalatam.com.br';
+export const jeepEgressHosts = [jeepUrl, catalog, equipment, location, assets].map(
+  (url) => new URL(url).hostname,
+);
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim().toUpperCase();
 const aliases: Readonly<Record<string, string>> = {
   'JEEP COMPASS SPORT T270': 'COMPASS SPORT FLEX 2027',
@@ -21,9 +26,8 @@ export function jeepRequestAllowed(url: URL, type: string, navigation: boolean) 
   if (url.origin === catalog) return url.pathname === '/mvs';
   if (url.origin === equipment)
     return ['/v2/item', '/v2/color', '/v2/coating', '/accessory'].includes(url.pathname);
-  if (url.origin === 'https://location-service.k8s.fcalatam.com.br')
-    return ['fetch', 'xhr'].includes(type);
-  if (url.origin === 'https://performance.commercial.fcalatam.com.br') {
+  if (url.origin === location) return ['fetch', 'xhr'].includes(type);
+  if (url.origin === assets) {
     return (
       /^\/(foundation|car-customizer|components|pages|user|loyalty|offers|funding)\/(assets\/.*|main\.js)$/.test(
         url.pathname,

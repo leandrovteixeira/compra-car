@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Browser Worker egress audit
+
+The local worker validates every CONNECT authority and pins the public DNS answer for the socket. The hosted API blocks the source until external egress and Chromium sandbox are verified. No Railway configuration changed.
+
 ## 2026-12-04 — Sprint 27 reconciliation audit
 
 The Compass batch remains PARTIAL. QA had no canonical Compass MY2027 products. The exact dictionary matches and all unresolved candidates were reviewed in read-only mode. Railway remains pending egress and Chromium sandbox verification. See docs/agents/S27_BROWSER_WORKER_AUDIT.md.

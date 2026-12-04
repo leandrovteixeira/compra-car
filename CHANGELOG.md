@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Browser Worker egress hardening
+
+Added per-run loopback CONNECT filtering, DNS and socket address verification, and a fail-closed hosted worker gate pending network enforcement.
+
 ## 2026-12-04 — Browser Worker audit and QA reconciliation
 
 Added readiness probes, bounded HTTP request handling and WebSocket blocking. Documented the read-only Compass reconciliation, container memory measurement, and Railway pilot gates.
