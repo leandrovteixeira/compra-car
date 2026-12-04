@@ -40,7 +40,7 @@ describe('complete 53-line configurator evidence capture into Spec Agent input',
   it('does not deduplicate similar headlamp names without a canonical decision', () => {
     const result = buildCompleteConfiguratorEquipmentReport(input);
     const headlights = result.normalizedObservations.map(x => x.itemLabel).filter(x =>
-      /(?:comutação|acendimento) automático dos faróis/iu.test(x));
+      /(?:comutação|acendimento) automátic[oa] dos faróis/iu.test(x));
     expect(headlights).toHaveLength(2);
   });
   it('does not permit missing city context or invented price values', () => {
