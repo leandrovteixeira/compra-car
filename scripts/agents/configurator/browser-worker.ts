@@ -114,6 +114,7 @@ export async function runBrowserWorker(
         serviceWorkers: 'block',
         acceptDownloads: false,
       });
+      await context.routeWebSocket('**/*', (socket) => socket.close());
       await context.route('**/*', (route) => {
         const request = route.request();
         const url = new URL(request.url());
@@ -127,12 +128,14 @@ export async function runBrowserWorker(
         )
           return route.abort();
         if (
-          ++requests > limits.requests ||
-          (request.isNavigationRequest() && ++navigations > limits.navigations)
+          requests >= limits.requests ||
+          (request.isNavigationRequest() && navigations >= limits.navigations)
         ) {
           stop('NETWORK_BUDGET_EXCEEDED');
           return route.abort().catch(() => {});
         }
+        requests++;
+        if (request.isNavigationRequest()) navigations++;
         return route.continue();
       });
       const page = await context.newPage();

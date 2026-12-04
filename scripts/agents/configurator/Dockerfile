@@ -11,4 +11,5 @@ RUN pnpm --filter @compra-car/agents... install --frozen-lockfile \
     && chmod -R a+rX /workspace /ms-playwright
 USER node
 EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||8080)+'/healthz').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>{process.exitCode=1})"]
 CMD ["node", "scripts/agents/node_modules/tsx/dist/cli.mjs", "scripts/agents/configurator/browser-worker-server.ts"]

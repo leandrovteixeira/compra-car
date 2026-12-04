@@ -21,6 +21,7 @@ interface Job {
 }
 const jobs = new Map<string, Job>();
 let running = 0;
+let draining = false;
 
 function integer(name: string, fallback: number, maximum: number) {
   const raw = process.env[name];
@@ -117,11 +118,15 @@ async function readRequest(request: IncomingMessage): Promise<unknown> {
 }
 
 async function handle(request: IncomingMessage, response: ServerResponse) {
+  if (request.method === 'GET' && request.url === '/healthz') {
+    return send(response, draining ? 503 : 200, { status: draining ? 'draining' : 'ready' });
+  }
   const auth = Buffer.from(request.headers.authorization ?? '');
   const expected = Buffer.concat([Buffer.from('Bearer '), token]);
   if (auth.length !== expected.length || !timingSafeEqual(auth, expected))
     return send(response, 401, { error: 'UNAUTHORIZED' });
   if (request.method === 'POST' && request.url === '/runs') {
+    if (draining) return send(response, 503, { error: 'DRAINING' });
     const body = (await readRequest(request).catch(() => null)) as {
       id?: unknown;
       sourceId?: unknown;
@@ -161,14 +166,18 @@ async function handle(request: IncomingMessage, response: ServerResponse) {
 }
 
 if (token.length < 32) throw new Error('BROWSER_WORKER_TOKEN must contain at least 32 bytes');
-const server = createServer((request, response) => {
-  void handle(request, response).catch(() => {
-    if (!response.headersSent) send(response, 500, { error: 'INTERNAL_ERROR' });
-  });
-});
+const server = createServer(
+  { headersTimeout: 5000, requestTimeout: 10000, keepAliveTimeout: 3000 },
+  (request, response) => {
+    void handle(request, response).catch(() => {
+      if (!response.headersSent) send(response, 500, { error: 'INTERNAL_ERROR' });
+    });
+  },
+);
 server.listen(integer('PORT', 8080, 65535), process.env.BROWSER_WORKER_HOST ?? '127.0.0.1');
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => {
+    draining = true;
     for (const job of jobs.values()) {
       if (job.state === 'QUEUED') job.state = 'CANCELLED';
       job.controller.abort();

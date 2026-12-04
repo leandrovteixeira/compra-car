@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Browser Worker audit and QA reconciliation
+
+Added readiness probes, bounded HTTP request handling and WebSocket blocking. Documented the read-only Compass reconciliation, container memory measurement, and Railway pilot gates.
+
 ## 2026-12-04 — Browser Worker Sprint 27
 
 Added an isolated configurator worker with source approval, Jeep version-bound full equipment capture, coverage reporting and a dry-run Spec Agent handoff. See [Browser Worker](docs/agents/S27_BROWSER_WORKER.md).

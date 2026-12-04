@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Sprint 27 reconciliation audit
+
+The Compass batch remains PARTIAL. QA had no canonical Compass MY2027 products. The exact dictionary matches and all unresolved candidates were reviewed in read-only mode. Railway remains pending egress and Chromium sandbox verification. See docs/agents/S27_BROWSER_WORKER_AUDIT.md.
+
 ## 2026-12-04 — Sprint 27 Browser Worker
 
 The worker runs separately from Next.js. It verifies Jeep equipment against version-specific manufacturer responses, preserves the v1 batch, and leaves packages and options pending. Railway activation and canonical writes are outside this increment. See [Browser Worker](docs/agents/S27_BROWSER_WORKER.md).

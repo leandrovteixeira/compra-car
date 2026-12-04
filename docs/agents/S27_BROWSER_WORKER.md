@@ -102,3 +102,5 @@ A execução Chrome com Node 22 verificou cinco versões e 289 linhas brutas. Fo
 - Docker Desktop: a regressão sintética passou sem rede externa com o perfil seccomp oficial. O smoke da API no contêiner aceitou o trabalho e bloqueou a fonte desabilitada antes de iniciar o navegador.
 - Monorepo: typecheck e build passaram. Lint e testes globais falharam em core, cujos arquivos não foram modificados. Houve 10 falhas nos testes globais de core. A checagem global de formatação também falhou.
 - Railway QA: pendente validar se a infraestrutura permite habilitar a sandbox Chromium com as permissões necessárias.
+
+Consulte [a auditoria, a reconciliação QA e o procedimento de rollback](S27_BROWSER_WORKER_AUDIT.md).
