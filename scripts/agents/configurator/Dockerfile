@@ -11,6 +11,4 @@ RUN pnpm --filter @compra-car/agents... install --frozen-lockfile \
     && chmod -R a+rX /workspace /ms-playwright
 USER node
 EXPOSE 8080
-CMD ["pnpm", "--filter", "@compra-car/agents", "exec", "tsx", "configurator/browser-worker-server.ts"]
-
-
+CMD ["node", "scripts/agents/node_modules/tsx/dist/cli.mjs", "scripts/agents/configurator/browser-worker-server.ts"]
