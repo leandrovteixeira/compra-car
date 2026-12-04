@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Compass semantic reconciliation
+
+Reconciled the existing Compass capture using a read-only QA catalog snapshot. Typed proposals are review-only. All five canonical products and the AI pass remain pending. See docs/agents/S27_SEMANTIC_SPEC_RECONCILIATION.md.
+
 ## 2026-12-04 — Browser Worker egress audit
 
 The local worker validates every CONNECT authority and pins the public DNS answer for the socket. The hosted API blocks the source until external egress and Chromium sandbox are verified. No Railway configuration changed.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Semantic Spec Reconciliation
+
+Added a typed, offline configurator reconciliation pipeline, with canonical catalog verification, compound evidence and deduplicated review proposals.
+
 ## 2026-12-04 — Browser Worker egress hardening
 
 Added per-run loopback CONNECT filtering, DNS and socket address verification, and a fail-closed hosted worker gate pending network enforcement.
