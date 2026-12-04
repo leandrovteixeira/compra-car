@@ -19,7 +19,7 @@ try {
 <p>próximo: Cor</p><h2>Seu carro</h2>
 <div id="chosen">COMPASS SPORT FLEX 2027</div><div>Valor Total</div>
 <h2>Itens de Série</h2>
-<ul id="equipment"><li>Freio de estacionamento eletrônico</li><li>Seis airbags</li></ul>
+<ul id="equipment"><li>Não foram encontrados itens de série para a versão selecionada.</li></ul>
 <h2>CORES DISPONÍVEIS</h2><div>PRETO CARBON</div>
 </main><script>
 function select(name) {
