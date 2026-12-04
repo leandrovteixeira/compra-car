@@ -29,9 +29,9 @@ function pageFixture(geolocationVisible = false, delayedEquipmentTicks = 0): Con
   let equipmentPending: 'SPORT' | 'LONGITUDE' | null = null;
   let remainingTicks = 0;
   const currentText = () => {
-    let rendered = text.replaceAll('COMPASS SPORT FLEX 2027\\nValor Total', selected + '\\nValor Total');
+    let rendered = text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total');
     if (selectedEquipment === 'NONE') {
-      rendered = rendered.replace('Apple Carplay e Android Auto sem fio\\nFreio de estacionamento eletrônico',
+      rendered = rendered.replace('Apple Carplay e Android Auto sem fio\nFreio de estacionamento eletrônico',
         'Não foram encontrados itens de série para a versão selecionada.');
     } else if (selectedEquipment === 'LONGITUDE') {
       rendered = rendered.replace('Apple Carplay e Android Auto sem fio', 'Piloto automático adaptativo');
@@ -49,7 +49,7 @@ function pageFixture(geolocationVisible = false, delayedEquipmentTicks = 0): Con
     }
   };
   const locator: ConfiguratorLocator = {
-    innerText: vi.fn(async () => text.replaceAll('COMPASS SPORT FLEX 2027\nValor Total', selected + '\nValor Total')),
+    innerText: vi.fn(async () => currentText()),
     count: vi.fn(async () => 1),
     isVisible: vi.fn(async () => false),
     allInnerTexts: vi.fn(async () => ['COMPASS SPORT FLEX 2027', 'COMPASS LONGITUDE FLEX 2027']),
