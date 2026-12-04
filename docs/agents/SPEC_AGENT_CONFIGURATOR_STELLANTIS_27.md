@@ -366,3 +366,40 @@ Tests ensure MY26 PDF cannot be silently used for an assumed MY2027
 target while the Jeep Sport Flex MY27 PDF is compatible with 2027.
 These are strict metadata gates for future PDF-to-Spec Agent import
 workflows; they are not a new source scraper and do not create MMVs.
+
+## 2026-12-04 — Local Chrome 158 / Playwright Core 1.63 diagnostic
+
+The owner ran a **read-only, headed local Chrome test** and supplied the findings:
+- Main document HTTP **200**, final URL
+  `https://www.jeep.com.br/compass/monte.html?mvs=675CA21#versao`.
+- Sport Flex 2027 and Longitude Flex 2027 cards were visible; titles are
+  `<p>` elements inside `.car-details-card`.
+- The Sport click did not complete because the visible
+  `[data-testid="geolocation-form"]` intercepted pointer events.
+  Longitude was not attempted and **zero items** were extracted.
+- "Não foram encontrados itens de série para a versão selecionada" was
+  shown **before a confirmed version selection**. This is an unknown
+  preselection state, not evidence that the vehicle has no equipment.
+- No HTTP 403 was observed in the normal local Chrome session. This
+  differs from the 403 responses received by the GitHub Actions browser.
+
+**Implementation response:** the browser port now detects a *visible*
+geolocation form immediately before clicking any trim, immediately after
+the click, and when capturing equipment. It returns the explicit
+`CONFIGURATOR_GEOLOCATION_ACTION_REQUIRED` condition; it does not
+force-click, dismiss the form, enter a made-up location, or treat the
+unselected page as a valid equipment source. Deterministic tests cover
+the blocked click and lack of preselection evidence.
+
+**Next permitted local test:** the operator may complete the genuine
+geolocation step manually in the temporary headed Chrome session if
+comfortable; then rerun the normal non-forced selection for Sport and
+Longitude, confirm each trim in the summary and capture only attributable
+equipment with URL provenance. Do not reuse personal Chrome profiles or
+cookies or commit local diagnostic files.
+
+The local checkout was on `sprint-26-agent-ux-control-center` at
+`a85e468`, with untracked `Product Price Tool V.76.xlsm` and
+`artifacts/`. Preserve them; the PR #33 work stays on
+`feature/s27-configurator-evidence-foundation` and should not be
+checked out over local untracked work without a safe separate worktree.
