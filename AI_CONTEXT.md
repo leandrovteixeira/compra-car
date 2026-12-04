@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Compass Spec Agent review preview
+
+The 104 semantic groups can be previewed using SPEC_INTELLIGENCE queue fields. The five MMV/MY identities have no canonical QA target. No operational SPEC decision RPC exists for these effects. See docs/agents/S27_SEMANTIC_REVIEW_INTEGRATION.md.
+
 ## 2026-12-04 — Compass semantic reconciliation
 
 Reconciled the existing Compass capture using a read-only QA catalog snapshot. Typed proposals are review-only. All five canonical products and the AI pass remain pending. See docs/agents/S27_SEMANTIC_SPEC_RECONCILIATION.md.

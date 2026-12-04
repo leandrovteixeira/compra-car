@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Semantic spec review preview
+
+Added a dry-run review adapter using the existing queue projection, separate global alias and per-MY MMV link drafts, operator prioritization, and an offline preview.
+
 ## 2026-12-04 — Semantic Spec Reconciliation
 
 Added a typed, offline configurator reconciliation pipeline, with canonical catalog verification, compound evidence and deduplicated review proposals.
