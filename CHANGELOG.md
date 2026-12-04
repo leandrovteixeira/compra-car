@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 — Compass MMV Discovery handoff
+
+Added a local Agent Platform bundle for the five Compass MY2027 identities and documented the MMV, FIPE, MY and Spec acceptance gates.
+
 ## 2026-12-04 — QA integration readiness
 
 Added a gated server action and SQL draft for materializing verified configurator evidence in the Spec Agent review queue. Documented FIPE candidates and pilot checks.

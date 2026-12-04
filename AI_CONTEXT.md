@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-04 — Compass MMV Discovery handoff
+
+The verified Compass capture can produce five review-only MMV Discovery findings. FIPE remains blocked until canonical confirmation. See docs/agents/S27_COMPASS_MMV_DISCOVERY_ACCEPTANCE.md.
+
 ## 2026-12-04 — QA integration readiness
 
 The legacy QA FIPE tables are empty while the canonical FIPE agent has completed runs for other brands. Five Compass MY2027 FIPE candidates need official verification. The review materialization draft is gated and requires a trusted import run. See docs/agents/S27_QA_INTEGRATION_READINESS.md.

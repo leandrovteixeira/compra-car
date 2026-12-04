@@ -6,6 +6,7 @@ interface QaIdentitySnapshot {
   brandActive: boolean;
   fipeRows: number;
   predecessorProducts: {
+    id?: string;
     version: string;
     model_year: number;
     is_active: boolean;
