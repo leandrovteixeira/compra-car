@@ -12,6 +12,7 @@ export interface ConfiguratorLocator {
   innerText(options?: { timeout?: number }): Promise<string>;
   click(options?: { timeout?: number }): Promise<void>;
   count(): Promise<number>;
+  isVisible(): Promise<boolean>;
   allInnerTexts(): Promise<string[]>;
   first(): ConfiguratorLocator;
 }
@@ -118,6 +119,16 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
     this.timeout = Math.min(20000, Math.max(1000, config.actionTimeoutMs ?? 9000));
   }
 
+  private async assertNoBlockingGeolocationForm(): Promise<void> {
+    // Confirmed in local Chrome 158 + Playwright Core 1.63.0 on 2026-12-04:
+    // the form can intercept trim-card clicks even though HTTP and page render succeed.
+    // Do not force the click, dismiss the form, or fabricate a location.
+    const form = this.page.locator('[data-testid="geolocation-form"]');
+    if (await form.count() && await form.first().isVisible()) {
+      throw new Error('CONFIGURATOR_GEOLOCATION_ACTION_REQUIRED');
+    }
+  }
+
   private async visibleText(): Promise<string> {
     // Main is preferred to avoid duplicated nav/footer content; fallback only
     // if there is no semantic main container.
@@ -167,7 +178,15 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
       throw new Error('CONFIGURATOR_UNKNOWN_TRIM');
     }
     this.selected = null;
-    await this.page.getByText(trim.label, { exact: true }).first().click({ timeout: this.timeout });
+    await this.assertNoBlockingGeolocationForm();
+    try {
+      await this.page.getByText(trim.label, { exact: true }).first().click({ timeout: this.timeout });
+    } catch (error) {
+      // A location form might become visible after the click begins.
+      await this.assertNoBlockingGeolocationForm();
+      throw error;
+    }
+    await this.assertNoBlockingGeolocationForm();
     const pageText = await this.visibleText();
     const current = section(pageText, /Seu carro\s*\n/iu,
       /(?:Valor Total|De:\s*R\$|POR:\s*R\$|a partir de|Simule as parcelas|Itens de S[eé]rie)/iu);
@@ -178,6 +197,7 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
   }
   async snapshot(kind: 'standard' | 'packages' | 'options'): Promise<ConfiguratorSnapshot> {
     if (!this.selected) throw new Error('CONFIGURATOR_TRIM_NOT_CONFIRMED');
+    await this.assertNoBlockingGeolocationForm();
     const text = await this.visibleText();
     const selected = this.selected;
     const current = section(text, /Seu carro\s*\n/iu,
