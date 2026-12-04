@@ -17,6 +17,8 @@ export interface CompleteConfiguratorEquipmentCapture {
   locationCity: string;
   /** Optional displayed vehicle price; 'unavailable' must not become zero. */
   vehiclePriceText?: string;
+  equipmentSourceUrl?: string;
+  manufacturerVersionCode?: string;
 }
 export interface CompleteConfiguratorEquipmentReport {
   readonly identity: ConfiguratorIdentity;
