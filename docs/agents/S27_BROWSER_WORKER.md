@@ -1,4 +1,4 @@
-﻿# Browser Worker da Sprint 27
+# Browser Worker da Sprint 27
 
 O processo roda fora do Next.js. O servidor mantém uma fila limitada em memória e entrega
 `configurator-full-capture-v1` em `result.batch`, com o relatório existente em `result.report`.
@@ -41,11 +41,12 @@ não é enviada ao importador, que exige pelo menos uma captura.
 
 ```sh
 docker build -f scripts/agents/configurator/Dockerfile -t compra-car-browser-worker .
-docker run --rm --init --memory=1g --shm-size=256m -p 127.0.0.1:8080:8080 \
+curl -fsSLo playwright-seccomp.json https://raw.githubusercontent.com/microsoft/playwright/v1.63.0/utils/docker/seccomp_profile.json
+docker run --rm --init --memory=1g --shm-size=256m -p 127.0.0.1:8080:8080 --security-opt seccomp=playwright-seccomp.json \
   -e BROWSER_WORKER_TOKEN -e BROWSER_WORKER_JEEP_APPROVED compra-car-browser-worker
 ```
 
-O navegador usa sandbox Chromium. O runtime Linux precisa permitir a criação dos namespaces
+O navegador usa sandbox Chromium com o [perfil seccomp do Playwright](https://playwright.dev/docs/docker#crawling-and-scraping). O perfil padrão do Docker Desktop rejeitou a inicialização da sandbox no teste local. O runtime Linux precisa permitir a criação dos namespaces
 necessários para Chromium como usuário sem privilégios. Valide a execução no runtime de
 destino antes de liberar o piloto.
 
