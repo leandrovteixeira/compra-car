@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-04 — Full configurator capture and read-only catalog preview
+
+Introduced a versioned offline `configurator-full-capture-v1` evidence
+contract and CLI to accept full, independently verified per-version
+equipment lists (São Paulo, source URL, timestamp, explicit MMV/MY,
+selected-trim and refresh confirmations). It rejects unverified/duplicate
+captures, reports metadata separately, preserves original labels and
+candidate compound features, and never writes Supabase. Added a
+read-only preview matching exact current-catalog labels and already
+confirmed, source-scoped aliases, while leaving uncertain matches for
+review. Tests use the full user-provided 53-line Compass Longitude
+MY2027 section (52 equipment candidates plus MY metadata). The local
+Chrome must still generate a full Sport and Longitude JSON using the
+documented contract; the assistant cannot access the user's Windows
+temporary files. No QA/Production changes or Sprint 26 local changes.
+
+
 ## 2026-12-03 — Real official-source accessibility and MY applicability
 
 A bounded one-time live Chromium pilot against official Jeep Compass and
