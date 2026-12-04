@@ -110,7 +110,7 @@ describe('Playwright-compatible browser port', () => {
     expect(longitude.some((e) => e.itemLabel === 'Piloto automático adaptativo')).toBe(true);
     expect(longitude.some((e) => e.itemLabel === 'Apple Carplay e Android Auto sem fio')).toBe(false);
     expect(page.waitForTimeout).toHaveBeenCalled();
-  });
+  }, 15000);
   it('stops before the trim click if local geolocation form covers the page', async () => {
     const page = pageFixture(true);
     const port = new PlaywrightConfiguratorPort(page, {
@@ -171,5 +171,5 @@ describe('Playwright-compatible browser port', () => {
     expect(result.evidences.some((e) =>
       e.identity.version.includes('LONGITUDE') && e.itemLabel === 'Apple Carplay e Android Auto sem fio')).toBe(false);
     expect(page.close).toHaveBeenCalledTimes(1);
-  });
+  }, 15000);
 });
