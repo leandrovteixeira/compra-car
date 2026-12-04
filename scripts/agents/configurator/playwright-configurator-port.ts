@@ -184,7 +184,8 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
    * The page may update its summary before its equipment list. A summary label
    * alone is insufficient proof that an item's MMV changed.
    * Require a changed nonempty equipment list relative to the pre-click state
-   * plus two subsequent stable reads, at least 250ms apart.
+   * plus two subsequent stable reads, at least 250ms apart, AND a minimum
+   * three-second post-click settlement to cover the observed Jeep race.
    * If lists genuinely match across versions, fail closed rather than attribute
    * stale records to another MMV. A future site-specific event hook can
    * distinguish identical lists from stale state.
@@ -208,7 +209,7 @@ export class PlaywrightConfiguratorPort implements ConfiguratorBrowserPort {
       const key = this.equipmentKey(text);
       if (items.length && key !== this.pendingEquipmentKey) {
         stable = key === lastKey ? stable + 1 : 1;
-        if (stable >= 3) {
+        if (stable >= 3 && Date.now() - startedAt >= 3000) {
           this.pendingEquipmentKey = null;
           return text;
         }
