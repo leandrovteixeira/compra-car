@@ -32,7 +32,23 @@ function docker(args, input = '') {
 }
 const sql = (input) =>
   docker(
-    ['exec', '-i', name, 'psql', '-U', 'postgres', '-X', '-q', '-t', '-A', '-v', 'ON_ERROR_STOP=1'],
+    // initdb's temporary server accepts only Unix sockets. TCP proves final-server readiness.
+    [
+      'exec',
+      '-i',
+      name,
+      'psql',
+      '-h',
+      '127.0.0.1',
+      '-U',
+      'postgres',
+      '-X',
+      '-q',
+      '-t',
+      '-A',
+      '-v',
+      'ON_ERROR_STOP=1',
+    ],
     input,
   );
 const file = (path) => readFile(new URL('docs/agents/' + path, root), 'utf8');
@@ -71,13 +87,13 @@ try {
     'postgres:17',
   ]);
   created = true;
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 60; i++) {
     try {
       await sql('select 1');
       break;
     } catch (error) {
-      if (i === 29) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 200));
+      if (i === 59) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 500));
     }
   }
   let smoke = await file('S27_CANONICAL_SPEC_REVIEW_SMOKE.sql');

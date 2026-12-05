@@ -49,6 +49,8 @@ An independent worktree at unchanged `beda9ad6` reproduced the same ten failing 
 
 The existing Node 22 configurator validation workflow now also runs the disposable SQL compatibility/concurrency harness. It has no QA credentials, migration or deployment step.
 
+The first CI run (47511005970) passed configurator tests, synthetic Chromium, brand fixtures and typecheck, then exposed a cold-start race in the new SQL harness: the temporary initdb Unix-socket server was mistaken for the final server. Readiness now requires loopback TCP inside the network-isolated container, with a bounded startup wait. No port is published.
+
 Reproduce SQL compatibility tests from the monorepo root:
 
 ```powershell
