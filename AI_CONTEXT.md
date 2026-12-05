@@ -1,5 +1,49 @@
 # Contexto para agentes de IA
 
+## 2026-12-05 — Restart recovery and final QA pilot readiness
+
+Recovered clean Sprint 27 worktree at d270e9e8, independently matching draft PR #33. Preserved all other worktrees and ignored reports. Recomputed full-schema logical fingerprint and reused unchanged PostgreSQL/Auth validation; push CI 47525402800 passed. Interrupted final-qa logs include build spawn EPERM and test worker timeouts, not a green full rerun. Original five-version/284-equipment capture and identity snapshot were not located in searched local paths; no operational manifest was fabricated. Phase A/B/C acceptance, stop conditions and rollback are documented in docs/agents/S27_FINAL_QA_PILOT_READINESS.md. Pilot remains NO-GO pending originals/ACLs, explicit SQL/write activation approval and QA session/identity/FIPE gates. No remote data mutation, deploy, merge or Legacy edit; safety flags remain unchanged.
+
+## 2026-12-05 — Persistent authenticated review milestone
+
+Server-only Compass source ingestion/sealing, transactional cross-snapshot case materialization and individual MMV review are implemented behind default-OFF application/database gates. The inbox uses persistent IDs/revisions. Original Auth tokens are verified and forwarded; RPCs derive actor/session/profile without actor parameters or fabricated operational claims. Full QA catalog reconstruction and local GoTrue/PostgREST tests passed, including five canonical UUIDs and serial rollback-only FIPE dispatch. Six adapter and ten core baseline failures remain. See docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md and ADR-S27-AUTHENTICATED-REVIEW.md. No QA/Production migration/write/deploy; PR #33 draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED.
+
+## 2026-12-05 — Sprint 27 isolated continuation from beda9ad
+
+Cross-snapshot queue planning and a pure individual-review/verified UUID handoff simulation are implemented for Compass MY2027. Both spec RPC drafts share global alias locks/normalization and actor binding; the nested operator binder is included. Compatibility tests pass in disposable PostgreSQL, but full QA schema/RLS and supported actor-bound credentials remain PENDENTE. Local baseline reproduces 10 failing core tests and 368 format failures. See docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. PR #33 stays draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED remain unchanged. No QA/Production writes.
+
+## 2026-12-04 — Compass MMV Discovery handoff
+
+The verified Compass capture can produce five review-only MMV Discovery findings. FIPE remains blocked until canonical confirmation. See docs/agents/S27_COMPASS_MMV_DISCOVERY_ACCEPTANCE.md.
+
+## 2026-12-04 — QA integration readiness
+
+The legacy QA FIPE tables are empty while the canonical FIPE agent has completed runs for other brands. Five Compass MY2027 FIPE candidates need official verification. The review materialization draft is gated and requires a trusted import run. See docs/agents/S27_QA_INTEGRATION_READINESS.md.
+
+## 2026-12-04 — Compass identity and transactional spec review
+
+The QA FIPE snapshot is empty. Five Compass MY2027 MVS leads require canonical resolution. Spec review has a local transaction draft and an admin action disabled by default. See docs/agents/S27_CANONICAL_MMV_AND_SPEC_REVIEW.md.
+
+## 2026-12-04 — Compass Spec Agent review preview
+
+The 104 semantic groups can be previewed using SPEC_INTELLIGENCE queue fields. The five MMV/MY identities have no canonical QA target. No operational SPEC decision RPC exists for these effects. See docs/agents/S27_SEMANTIC_REVIEW_INTEGRATION.md.
+
+## 2026-12-04 — Compass semantic reconciliation
+
+Reconciled the existing Compass capture using a read-only QA catalog snapshot. Typed proposals are review-only. All five canonical products and the AI pass remain pending. See docs/agents/S27_SEMANTIC_SPEC_RECONCILIATION.md.
+
+## 2026-12-04 — Browser Worker egress audit
+
+The local worker validates every CONNECT authority and pins the public DNS answer for the socket. The hosted API blocks the source until external egress and Chromium sandbox are verified. No Railway configuration changed.
+
+## 2026-12-04 — Sprint 27 reconciliation audit
+
+The Compass batch remains PARTIAL. QA had no canonical Compass MY2027 products. The exact dictionary matches and all unresolved candidates were reviewed in read-only mode. Railway remains pending egress and Chromium sandbox verification. See docs/agents/S27_BROWSER_WORKER_AUDIT.md.
+
+## 2026-12-04 — Sprint 27 Browser Worker
+
+The worker runs separately from Next.js. It verifies Jeep equipment against version-specific manufacturer responses, preserves the v1 batch, and leaves packages and options pending. Railway activation and canonical writes are outside this increment. See [Browser Worker](docs/agents/S27_BROWSER_WORKER.md).
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence (local only)
 
 Owner approved the additive transactional architecture and disposable PostgreSQL

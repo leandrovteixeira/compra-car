@@ -281,3 +281,32 @@ metadata; those belong to the downstream Price Agent.
 When refreshing an existing connector, preserve already verified official
 price pages in the proposed source inventory unless the provider independently
 verifies that they have been retired. Never activate the replacement automatically.
+
+## Configurator behavior intelligence — Sprint 27 (source discovery only)
+
+Search and classify interactive vehicle configurators as reusable official
+source families, rather than relying exclusively on a manufacturer-specific
+"monte o seu" URL. Investigate alternative labels including monte o seu,
+configurador, configure, build & price, personalize, escolha sua versão and
+configure seu veículo. Recognize behavior patterns:
+- model/MY, version, engine/transmission, drive, color, wheels, upholstery;
+- equipment lists, expandable feature groups and version comparisons;
+- standard versus optional features, package contents, option dependencies
+  and incompatibilities, option price versus total vehicle price;
+- summary, disclaimer, reset and persistent configuration identifiers.
+
+When proposing a CONFIGURATOR source, record the exact official URL and
+the interaction vocabulary *actually evidenced* by credible source material
+in the source entry notes. Distinguish observed source text, search-result
+descriptions and hypotheses. Never assert that a behavior was observed in
+a live browser unless a live authorized browser actually verified it.
+Record an incomplete-coverage warning when only a landing page or JavaScript
+shell is accessible. Do not infer version-specific equipment or prices.
+
+If several brands have similar workflows, record reusable behavior labels
+without assuming common software or grouping marques into one identity.
+Do not request or perform browser automation, reverse engineer private
+endpoints, bypass controls or collect technical values in this research
+stage. Source access assessment and live-browser authorization belong to
+a separate explicit operation. The research output remains an operator
+proposal and existing source types/contracts are unchanged.

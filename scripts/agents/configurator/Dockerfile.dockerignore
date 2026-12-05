@@ -1,0 +1,15 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!turbo.json
+!tsconfig.base.json
+!packages/
+!packages/**
+!scripts/
+!scripts/agents/
+!scripts/agents/**
+**/node_modules
+**/dist
+**/.env*
+**/.turbo

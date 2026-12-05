@@ -2,6 +2,7 @@
 
 import { Fragment, useActionState, useEffect, useState } from 'react';
 import { reviewMmvIdentityAction } from '@/app/admin/agents/identity-actions';
+import { decideCompassReviewFormAction } from '@/app/admin/agents/compass-review-actions';
 import { reviewConnectorAction } from '@/app/admin/agents/connector-decisions';
 import { reviewModelYearAction } from '@/app/admin/agents/model-year-decisions';
 import { reviewFipeCandidateAction } from '@/app/admin/agents/fipe-decisions';
@@ -50,6 +51,8 @@ function Status({status}:{readonly status:ReviewStatus}){
 }
 function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:ReviewInboxRow}){
   const router = useRouter();
+  const [compassState,compassAction,compassPending]=useActionState(decideCompassReviewFormAction,{status:'idle' as const,message:''});
+  useEffect(()=>{if(compassState.status==='success')router.refresh();},[compassState.status,router]);
   const [reviewState, reviewAction, reviewPending] = useActionState(reviewMmvIdentityAction, {status:'idle' as const,message:''});
   const [connectorState, connectorAction, connectorPending]=useActionState(reviewConnectorAction,{status:'idle' as const,message:''});
   const [yearState,yearAction,yearPending]=useActionState(reviewModelYearAction,{status:'idle' as const,message:''});
@@ -78,6 +81,26 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
     ? data.readiness : null;
   return (
     <div className="rounded-b-lg border border-t-0 border-[#D6DEE3] bg-[#F6F7F8] p-3 sm:p-4">
+      {row.caseVersion>0&&row.caseKind==='MMV_AMBIGUOUS'&&row.brand==='Jeep'&&row.model==='Compass'&&
+        ['WAITING','POSTPONED'].includes(row.status)?(
+        <form action={compassAction} className="mb-3 flex flex-wrap items-center gap-2 rounded-md bg-white p-3">
+          <input type="hidden" name="caseId" value={row.caseId}/>
+          <input type="hidden" name="revision" value={row.caseVersion}/>
+          <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+          <input type="hidden" name="idempotencyKey" value={'compass-'+row.caseId+'-'+row.caseVersion}/>
+          <label className="text-xs">Identidade revisada
+            <select name="reasonCode" required defaultValue="" className="ml-2 rounded border p-2">
+              <option value="" disabled>Selecione a conclusão</option>
+              <option value="NEW_COMMERCIAL_VARIANT">Nova versão comercial</option>
+              <option value="SAME_LABEL_DISTINCT_POWERTRAIN">Motor distinto com mesmo nome</option>
+            </select>
+          </label>
+          <button name="decision" value="ACCEPT" disabled={compassPending} className="rounded border p-2 text-xs">Aprovar identidade</button>
+          <button name="decision" value="REJECT" disabled={compassPending} className="rounded border p-2 text-xs">Rejeitar</button>
+          <button name="decision" value="DEFER" disabled={compassPending} className="rounded border p-2 text-xs">Adiar</button>
+          {compassState.message?<p role="status" className="w-full text-xs">{compassState.message}</p>:null}
+        </form>
+      ):null}
       <div className="grid gap-3 xl:grid-cols-[1fr_1fr_1.1fr]">
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">Observado</h3>

@@ -20,6 +20,8 @@ import { loadAgentEnvironment } from './agent-environment';
 import { safeAgentFailure } from './agent-diagnostics';
 import { recordAiUsage, estimateAiCostUsd } from './ai-usage';
 import { withProductSourceExpansion } from './brand-product-source-expansion';
+import { withConfiguratorSourceIntelligence } from './brand-configurator-source-intelligence';
+import { ConfiguratorPilotResearchFixture, hasConfiguratorPilotFixture } from './configurator-pilot-fixture';
 export function parseBrandConnectorArguments(args: readonly string[]) {
   const values = args[0] === '--' ? args.slice(1) : args,
     options = new Map<string, string>();
@@ -113,7 +115,9 @@ export async function runBrandConnectorCli(
     const research =
       dependencies.research ??
       (options.provider === 'fixture'
-        ? new FixtureBrandConnectorResearchProvider(options.fixtureState === 'drift')
+        ? (hasConfiguratorPilotFixture(options.brand) && options.mode === 'discover'
+          ? new ConfiguratorPilotResearchFixture()
+          : new FixtureBrandConnectorResearchProvider(options.fixtureState === 'drift'))
         : new OpenAIBrandConnectorResearchProvider({
             apiKey: requireAgentOpenAiApiKey(env, 'BRAND_CONNECTOR'),
             model: env.OPENAI_AGENT_MODEL ?? '',
@@ -127,8 +131,9 @@ export async function runBrandConnectorCli(
           }));
     // The paid research discovers official domains/indexes. A bounded, free
     // traversal then expands concrete product pages before the review proposal.
-    const enrichedResearch = options.provider === 'openai'
+    const expandedResearch = options.provider === 'openai'
       ? withProductSourceExpansion(research) : research;
+    const enrichedResearch = withConfiguratorSourceIntelligence(expandedResearch);
     const baseBundle = await new BrandConnectorAgent(enrichedResearch).run(
       {
         brand: options.brand,

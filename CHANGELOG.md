@@ -1,5 +1,147 @@
 # Changelog
 
+## 2026-12-05 — Sprint 27 restart recovery and pilot runbook
+
+Recovered the published Sprint 27 checkpoint without overwriting local work. Added the final QA pilot plan with phased acceptance, affected tables, interruption and rollback rules, protected-manifest provisioning requirements and explicit missing-original blockers. Recorded recovered validation logs separately from successful push CI and prior PostgreSQL/Auth evidence. No runtime, SQL, safety flag or QA data change.
+
+## 2026-12-05 — Persistent queue and authenticated review execution
+
+Added trusted manifest-based Compass source ingestion, immutable source seals, transactional case deduplication/versioning, individual MMV acceptance and durable UUID-only FIPE handoff intents. Connected persistent case IDs/revisions to the existing inbox and authenticated server actions. Added original-user-token execution, database actor/session/profile gates, Spec source revalidation and unresolved Compass linkage protection. Validated against the reconstructed full QA schema with local Auth/PostgREST and concurrent writers. SQL remains review-only and all execution gates remain OFF; details and existing regression debt are in docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md.
+
+## 2026-12-05 — Sprint 27 review integration and alias conflicts
+
+Added cross-snapshot Compass MMV queue planning, individual-review projection and pure canonical UUID/FIPE handoff simulation. Added shared review-only SQL guards for global alias normalization, concurrent collision protection and actor binding across both spec RPCs. Local PostgreSQL and regression results, baseline failures and remaining activation gates are recorded in docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. No remote mutation or safety-flag activation.
+
+The disposable SQL CI harness waits for final-server TCP readiness, avoiding initdb's temporary Unix-socket server.
+
+## 2026-12-04 — Compass MMV Discovery handoff
+
+Added a local Agent Platform bundle for the five Compass MY2027 identities and documented the MMV, FIPE, MY and Spec acceptance gates.
+
+## 2026-12-04 — QA integration readiness
+
+Added a gated server action and SQL draft for materializing verified configurator evidence in the Spec Agent review queue. Documented FIPE candidates and pilot checks.
+
+## 2026-12-04 — Canonical Compass candidates and spec review transactions
+
+Added the Compass identity dry-run, a guarded admin action, and a PostgreSQL transaction draft for spec links, global alias learning and auditable rejection.
+
+## 2026-12-04 — Semantic spec review preview
+
+Added a dry-run review adapter using the existing queue projection, separate global alias and per-MY MMV link drafts, operator prioritization, and an offline preview.
+
+## 2026-12-04 — Semantic Spec Reconciliation
+
+Added a typed, offline configurator reconciliation pipeline, with canonical catalog verification, compound evidence and deduplicated review proposals.
+
+## 2026-12-04 — Browser Worker egress hardening
+
+Added per-run loopback CONNECT filtering, DNS and socket address verification, and a fail-closed hosted worker gate pending network enforcement.
+
+## 2026-12-04 — Browser Worker audit and QA reconciliation
+
+Added readiness probes, bounded HTTP request handling and WebSocket blocking. Documented the read-only Compass reconciliation, container memory measurement, and Railway pilot gates.
+
+## 2026-12-04 — Browser Worker Sprint 27
+
+Added an isolated configurator worker with source approval, Jeep version-bound full equipment capture, coverage reporting and a dry-run Spec Agent handoff. See [Browser Worker](docs/agents/S27_BROWSER_WORKER.md).
+
+## 2026-12-04 — Full configurator capture and read-only catalog preview
+
+Introduced a versioned offline `configurator-full-capture-v1` evidence
+contract and CLI to accept full, independently verified per-version
+equipment lists (São Paulo, source URL, timestamp, explicit MMV/MY,
+selected-trim and refresh confirmations). It rejects unverified/duplicate
+captures, reports metadata separately, preserves original labels and
+candidate compound features, and never writes Supabase. Added a
+read-only preview matching exact current-catalog labels and already
+confirmed, source-scoped aliases, while leaving uncertain matches for
+review. Tests use the full user-provided 53-line Compass Longitude
+MY2027 section (52 equipment candidates plus MY metadata). The local
+Chrome must still generate a full Sport and Longitude JSON using the
+documented contract; the assistant cannot access the user's Windows
+temporary files. No QA/Production changes or Sprint 26 local changes.
+
+
+## 2026-12-03 — Real official-source accessibility and MY applicability
+
+A bounded one-time live Chromium pilot against official Jeep Compass and
+Peugeot 208 pages returned HTTP 403 for both from GitHub Actions.
+Live automated extraction produced zero specs, no DB writes, and did not
+attempt to bypass access controls. HTTP error responses now surface as
+explicit failures instead of missing version labels. A public-source
+review of official Jeep Compass MY2027 PDF and public configurator
+confirmed small technical fact examples used in regression fixtures.
+Conditional S-Design equipment is no longer treated as standard,
+and model-year labels are excluded from equipment observations.
+The Peugeot MY26 official technical sheet cannot automatically prove
+specs for its advertised 26/27 commercial configurations; a new
+explicit-MY metadata guard rejects mismatches and unresolved MY labels.
+PR #33 remains draft, with real browser automation still blocked.
+
+
+## 2026-12-03 — Sprint 27 MMV lead projection and restricted live worker
+
+Added non-persisting `MmvDiscoveryIdentity` leads from configurator
+version observations. Unknown MY and powertrain remain null, and the
+Spec Agent handoff requires a separately resolved existing product ID.
+The Jeep Compass MY2027 and Peugeot 208 26/27 URLs are registered in a
+restricted Playwright worker with source automation disabled by default.
+Preflight prevents a browser launch before access approval, and the
+worker restricts requests to exact allowlisted HTTPS hosts, GET/HEAD,
+and 150 requests. Tests assert both pilots fail closed. No live
+manufacturer browsing, database mutation, QA deployment, automatic
+product creation or spec canonicalization occurred.
+
+
+## 2026-12-03 — Sprint 27 Chromium DOM extraction and Spec Agent smoke
+
+Added an injected Playwright-compatible browser port for read-only per-version
+standard-equipment capture. It verifies the selected trim in the rendered
+"Seu carro" summary before producing traceable source observations and
+uses interactive control names to avoid inline-layout parsing errors.
+Added hermetic Chromium/Playwright smoke in GitHub Actions: all requests
+intercepted, two synthetic Compass trims selected by real browser clicks,
+four observations kept separate, and four observations reconciled by the
+existing Sprint 27 Spec Agent kernel with no database operations.
+Explicit per-trim section coverage now distinguishes CAPTURED, EMPTY
+and UNSUPPORTED; options/packages remain unsupported and prevent
+canonical auto-application. Added regression tests; no live website
+automation, no QA writes, no package lockfile change, no deployment.
+Playwright is installed only into the temporary CI smoke harness,
+not as an application runtime dependency.
+
+
+## 2026-12-03 — Compass 2027 and Peugeot 208 source intelligence pilot
+
+Added offline, source-research-grounded configurator fixtures for Jeep
+Compass MY2027 and Peugeot 208 26/27, covering multi-trim discovery,
+interactive step recognition, and a fail-closed UNKNOWN classification
+for empty equipment lists. Both fixture-mode Brand Connector CLIs
+now run through the Sprint 27 GitHub Actions validation job, without
+Supabase/OpenAI credentials or live crawling. A read-only QA SQL lookup
+found no Compass 2027 or Peugeot 208 products; existing 2025/2026
+Compass records were not changed. Workflow run 47188547144: 31/31
+isolated tests, both fixture CLI runs, typecheck, lint and monorepo
+build passed. This is a deterministic integration pilot, not live
+configurator extraction or QA persistence. No migrations, production,
+or canonical changes.
+
+
+## 2026-12-03 — Sprint 27 configurator behavior source discovery (isolated branch)
+
+Brand Connector's research pipeline now annotates existing CONFIGURATOR source
+entries with behavior candidates from research evidence. The opt-in behavior
+knowledge library recognizes 22 interaction patterns; the existing source
+inventory, source types, operator approval and canonical MMV boundaries remain
+unchanged. The research prompt now searches across manufacturers for
+configuration flows and signals incomplete interactive coverage. Pure tests
+were added for metadata enrichment, missing evidence and non-configurator
+regression; tests have not been executed in CI or a local full repository.
+No live browser, website extraction, DB writes, QA activation, deployment,
+changes to Legacy or production occurred.
+
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
 Added a local additive SQL draft for immutable intelligence units, receipts,
