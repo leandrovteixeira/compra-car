@@ -5,7 +5,7 @@ import {
   materializeCanonicalSpecReview,
   type CanonicalSpecReviewAction,
 } from '@compra-car/adapter-supabase';
-import { createPrivilegedAdminClient } from '@/auth/admin-client';
+import { createReviewExecutionClient } from '@/auth/review-client';
 import { requireRole } from '@/auth/authorization';
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -51,7 +51,7 @@ export async function commitSpecReviewAction(form: FormData) {
   )
     return { status: 'invalid' as const };
   try {
-    const receipt = await commitCanonicalSpecReview(createPrivilegedAdminClient(), {
+    const receipt = await commitCanonicalSpecReview(await createReviewExecutionClient(profile.id), {
       caseId,
       revision,
       fingerprint,
@@ -60,7 +60,6 @@ export async function commitSpecReviewAction(form: FormData) {
       linkSelection,
       aliasSelection,
       note,
-      actorId: profile.id,
     });
     return { status: 'success' as const, receipt };
   } catch {
@@ -76,9 +75,8 @@ export async function materializeSpecReviewAction(sourceRunId: string) {
     return { status: 'invalid' as const };
   try {
     const receipt = await materializeCanonicalSpecReview(
-      createPrivilegedAdminClient(),
+      await createReviewExecutionClient(profile.id),
       sourceRunId,
-      profile.id,
     );
     return { status: 'success' as const, receipt };
   } catch {

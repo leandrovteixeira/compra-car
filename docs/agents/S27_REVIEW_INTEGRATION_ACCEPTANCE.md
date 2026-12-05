@@ -1,5 +1,7 @@
 # Sprint 27 — MMV review integration and shared alias guard
 
+Continuation: [Persistent queue and authenticated execution](S27_PERSISTENT_REVIEW_ACCEPTANCE.md) records the subsequent implementation and full-schema/Auth validation. The remaining-gate section below describes the 9289c319 checkpoint, not the current local milestone.
+
 Checkpoint: `beda9ad6`. Local validation: 2026-12-05 (America/Sao_Paulo).
 
 ## Compass review bridge

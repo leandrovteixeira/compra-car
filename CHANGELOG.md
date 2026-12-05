@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Persistent queue and authenticated review execution
+
+Added trusted manifest-based Compass source ingestion, immutable source seals, transactional case deduplication/versioning, individual MMV acceptance and durable UUID-only FIPE handoff intents. Connected persistent case IDs/revisions to the existing inbox and authenticated server actions. Added original-user-token execution, database actor/session/profile gates, Spec source revalidation and unresolved Compass linkage protection. Validated against the reconstructed full QA schema with local Auth/PostgREST and concurrent writers. SQL remains review-only and all execution gates remain OFF; details and existing regression debt are in docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md.
+
 ## 2026-12-05 — Sprint 27 review integration and alias conflicts
 
 Added cross-snapshot Compass MMV queue planning, individual-review projection and pure canonical UUID/FIPE handoff simulation. Added shared review-only SQL guards for global alias normalization, concurrent collision protection and actor binding across both spec RPCs. Local PostgreSQL and regression results, baseline failures and remaining activation gates are recorded in docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. No remote mutation or safety-flag activation.

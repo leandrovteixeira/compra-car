@@ -254,7 +254,7 @@ try {
     'PASS legacy direct writers, accents/punctuation normalization and concurrent same target',
   );
   console.log(
-    'LIMIT: compatibility fixture only; full-schema QA clone/RLS remains a release gate. Remote writes=0.',
+    'LIMIT: compatibility fixture only; use full-review-postgres for schema/Auth validation. Remote writes=0.',
   );
 } finally {
   if (created) await docker(['rm', '-f', name]);

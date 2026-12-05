@@ -1,4 +1,5 @@
 import 'server-only';
+import { listPersistentCompassReviewCases } from '@compra-car/adapter-supabase';
 import { loadFipeReviewItems } from './fipe-review-inbox';
 
 import { requireRole } from '@/auth/authorization';
@@ -194,6 +195,31 @@ export async function loadReviewInbox(options:Readonly<{
       all[i]={...row,identityDecision:decision,
         status:decision==='ACCEPT'?'APPROVED':decision==='REJECT'?'REJECTED':'POSTPONED'};
     }
+  }
+  // Durable Compass cases supersede their virtual rows, including older snapshots.
+  const persistent=await listPersistentCompassReviewCases(client);
+  for(const c of persistent) {
+    const original=findings.find(f=>f.id===c.findingId);
+    if(!original)throw new Error('COMPASS_REVIEW_SOURCE_UNAVAILABLE');
+    const source=original.payload?.compassConfigurator as Record<string,unknown>|undefined;
+    const candidate=original.payload?.structuredCandidate as Record<string,unknown>|undefined;
+    if(!source||!candidate)throw new Error('COMPASS_REVIEW_SOURCE_UNAVAILABLE');
+    for(let i=all.length-1;i>=0;i--) {
+      const f=findings.find(f=>f.id===all[i]!.findingId);
+      const m=f?.payload?.compassConfigurator as Record<string,unknown>|undefined;
+      if(m?.manufacturerVersionCode===source.manufacturerVersionCode&&m?.modelYear===2027)all.splice(i,1);
+    }
+    all.push({
+      caseId:c.id,caseKind:'MMV_AMBIGUOUS',findingId:original.id,runId:original.run_id,
+      fipeCandidate:null,identityDecision:null,findingType:original.finding_type,
+      sourceFindingType:original.finding_type,sourceAgent:'MMV_DISCOVERY',agentLabel:'MMV Discovery',
+      reasonCode:null,businessKey:c.scopeKey,brand:'Jeep',model:'Compass',
+      version:String(candidate.officialVersionLabel??''),selectedIdentity:null,
+      possibleAppearanceVariant:false,title:original.title,shortDescription:original.summary??original.title,
+      recommendation:'Revisar identidade individual',confidence:original.confidence==null?null:Number(original.confidence),
+      evidenceCount:0,evidencePreview:null,primaryEvidenceUrl:null,observedAt:c.observedAt,
+      status:c.status,snapshotFingerprint:c.fingerprint,caseVersion:c.revision,legacyAccepted:false,priorRuns:1,
+    });
   }
   const statusCounts:Record<ReviewStatus,number>={
     WAITING:0,APPROVED:0,REJECTED:0,POSTPONED:0,

@@ -28,6 +28,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Configurator and Brand Connector isolated tests
         run: pnpm --filter @compra-car/agents exec vitest run configurator/ brand-configurator-source-intelligence.test.ts
+      - name: Authenticated review adapter and disabled server-action gates
+        run: |
+          pnpm --filter @compra-car/adapter-supabase exec vitest run test/authenticated-review-client.test.ts
+          pnpm --filter @compra-car/web exec vitest run test/compass-review-actions.test.ts
       - name: Install isolated Playwright harness (not application dependency)
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'

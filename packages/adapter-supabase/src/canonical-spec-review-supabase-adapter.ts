@@ -6,7 +6,6 @@ export interface CanonicalSpecReviewCommand {
   caseId: string;
   revision: number;
   fingerprint: string;
-  actorId: string;
   idempotencyKey: string;
   action: CanonicalSpecReviewAction;
   linkSelection?: string;
@@ -24,11 +23,10 @@ export async function commitCanonicalSpecReview(
   command: CanonicalSpecReviewCommand,
 ): Promise<CanonicalSpecReviewReceipt> {
   assertLegacyServerRuntime();
-  const { data, error } = await client.rpc('s27_commit_spec_review', {
+  const { data, error } = await client.rpc('s27_authenticated_spec_review', {
     p_case: command.caseId,
     p_revision: command.revision,
     p_fingerprint: command.fingerprint,
-    p_actor: command.actorId,
     p_idempotency: command.idempotencyKey,
     p_action: command.action,
     p_link: command.linkSelection ?? null,
@@ -47,15 +45,10 @@ export async function commitCanonicalSpecReview(
   return { id: receipt.id, status: receipt.status, replayed: receipt.replayed };
 }
 
-export async function materializeCanonicalSpecReview(
-  client: SupabaseClient,
-  sourceRunId: string,
-  actorId: string,
-) {
+export async function materializeCanonicalSpecReview(client: SupabaseClient, sourceRunId: string) {
   assertLegacyServerRuntime();
-  const { data, error } = await client.rpc('s27_materialize_spec_cases', {
+  const { data, error } = await client.rpc('s27_authenticated_materialize_specs', {
     p_source_run: sourceRunId,
-    p_actor: actorId,
   });
   const receipt = data as {
     runId: string | null;

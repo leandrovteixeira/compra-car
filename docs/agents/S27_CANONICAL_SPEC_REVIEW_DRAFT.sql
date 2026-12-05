@@ -67,6 +67,12 @@ begin
   select * into r from public.agent_runs where id=f.run_id for share;
   if not found or r.agent_type<>'SPEC_INTELLIGENCE' or r.status<>'COMPLETED' or r.market<>'BR'
   then raise exception 'S27_UNVERIFIED_RUN'; end if;
+  if to_jsonb(r)->>'run_mode'='CANONICAL_SPEC_REVIEW_STAGING' then
+    if f.payload->>'sourceRunHash' is null or f.payload->>'sourceFindingHash' is null
+    or f.payload->>'sourceRunHash' is distinct from s27_review_private.run_hash((f.payload->>'sourceRunId')::uuid)
+    or f.payload->>'sourceFindingHash' is distinct from s27_review_private.snapshot_hash((f.payload->>'sourceFindingId')::uuid)
+    then raise exception 'S27_SPEC_SOURCE_CHANGED'; end if;
+  end if;
   if exists (
     select 1 from public.agent_findings n join public.agent_runs nr on nr.id=n.run_id
     where n.created_at>f.created_at and n.subject_key is not distinct from f.subject_key

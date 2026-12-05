@@ -24,14 +24,16 @@ declare
   revised_count int := 0;
   unchanged_count int := 0;
 begin
-  if not exists(select 1 from public.profiles where id=p_actor and role='admin' and status='active' for share)
-  then raise exception 'S27_ADMIN_REQUIRED'; end if;
+  perform public.s27_require_review_actor(p_actor);
   select * into src from public.agent_runs where id=p_source_run for share;
   if not found or src.agent_type<>'SPEC_INTELLIGENCE' or src.status<>'COMPLETED' or src.market<>'BR'
     or src.brand is distinct from 'Jeep' or src.provider is distinct from 'configurator-browser-worker'
     or src.run_mode is distinct from 'VERIFIED_CONFIGURATOR_IMPORT'
     or src.schema_version is distinct from 'CONFIGURATOR-REVIEW-SOURCE-1'
   then raise exception 'S27_UNTRUSTED_SOURCE_RUN'; end if;
+  if src.completed_at is null or src.completed_at>clock_timestamp()
+    or src.started_at<clock_timestamp()-interval '7 days'
+  then raise exception 'S27_STALE_SPEC_SOURCE'; end if;
   select count(*) into expected_group_count from public.agent_findings
     where run_id=src.id and finding_type='CONFIGURATOR_SEMANTIC_GROUP';
   if expected_group_count not between 1 and 500 or exists (
@@ -58,6 +60,7 @@ begin
       if source_row.source_type not in ('CONFIGURATOR_EQUIPMENT','CANONICAL_SPEC_ATTESTATION')
         or source_row.source_url !~ '^https://www[.]jeep[.]com[.]br/compass/monte[.]html([?#]|$)'
         or source_row.captured_at is null or source_row.captured_at>src.completed_at
+        or source_row.captured_at<clock_timestamp()-interval '7 days'
         or length(btrim(coalesce(source_row.excerpt,'')))=0
         or source_row.metadata->>'market' is distinct from 'BR'
         or source_row.metadata->>'brand' is distinct from 'Jeep'
@@ -115,7 +118,13 @@ begin
       from public.products p join public.catalog_mmvs m on m.id=p.mmv_id
       join public.brand_identities b on b.market=m.market and b.canonical_key=lower(btrim(m.brand)) and b.status='ACTIVE'
       where m.status='ACTIVE' and m.market='BR' and m.brand='Jeep' and m.model='Compass'
-        and lower(btrim(m.official_version_label))=lower(btrim(source_row.metadata->>'version'))
+        and (lower(btrim(m.official_version_label))=lower(btrim(source_row.metadata->>'version'))
+          or exists(select 1 from public.mmv_aliases ma where ma.canonical_mmv_id=m.id and ma.status='CONFIRMED'
+            and ma.market=m.market
+            and ma.brand_key=btrim(regexp_replace(lower(public.unaccent(m.brand)),'[^a-z0-9]+',' ','g'))
+            and ma.model_key=btrim(regexp_replace(lower(public.unaccent(m.model)),'[^a-z0-9]+',' ','g'))
+            and ma.commercial_powertrain_key=coalesce(lower(btrim(m.powertrain_label)),'')
+            and ma.alias_key=btrim(regexp_replace(lower(public.unaccent(source_row.metadata->>'version')),'[^a-z0-9]+',' ','g'))))
         and p.is_active and p.model_year=2027 and p.brand=m.brand and p.model=m.model
         and exists(select 1 from public.catalog_mmv_model_years y where y.mmv_id=m.id and y.model_year=p.model_year and y.status='ACTIVE')
         and exists(select 1 from public.catalog_mmv_fipe_mappings fm where fm.mmv_id=m.id and fm.model_year_hint=p.model_year
@@ -137,6 +146,8 @@ begin
     proposal := jsonb_build_object('schemaVersion','canonical-spec-review-v1','links',selected_links,'aliases',selected_aliases);
     fingerprint := encode(sha256(convert_to(jsonb_build_object(
       'scope',scope,'title',grouping.title,'proposal',proposal,'evidence',evidence_bundle,
+      'sourceRunHash',s27_review_private.run_hash(src.id),
+      'sourceFindingHash',s27_review_private.snapshot_hash(grouping.id),
       'draft',grouping.proposal)::text,'UTF8')),'hex');
     if existing.id is not null and existing.source_snapshot_fingerprint=fingerprint then
       unchanged_count := unchanged_count+1;
@@ -153,7 +164,9 @@ begin
     insert into public.agent_findings(id,run_id,finding_type,fingerprint,subject_key,title,summary,
       requires_review,subject,proposal,payload)
     values(new_finding,new_run,'SEMANTIC_SPEC_REVIEW',fingerprint,scope,grouping.title,grouping.summary,
-      true,grouping.subject,proposal,jsonb_build_object('sourceRunId',src.id,'sourceFindingId',grouping.id,'draft',grouping.proposal));
+      true,grouping.subject,proposal,jsonb_build_object('sourceRunId',src.id,'sourceFindingId',grouping.id,
+        'sourceRunHash',s27_review_private.run_hash(src.id),
+        'sourceFindingHash',s27_review_private.snapshot_hash(grouping.id),'draft',grouping.proposal));
     insert into public.agent_evidence(id,finding_id,source_type,source_url,source_domain,title,excerpt,
       evidence_fingerprint,metadata,captured_at)
     select gen_random_uuid(),new_finding,e.source_type,e.source_url,e.source_domain,e.title,e.excerpt,

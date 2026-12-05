@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-05 — Persistent authenticated review milestone
+
+Server-only Compass source ingestion/sealing, transactional cross-snapshot case materialization and individual MMV review are implemented behind default-OFF application/database gates. The inbox uses persistent IDs/revisions. Original Auth tokens are verified and forwarded; RPCs derive actor/session/profile without actor parameters or fabricated operational claims. Full QA catalog reconstruction and local GoTrue/PostgREST tests passed, including five canonical UUIDs and serial rollback-only FIPE dispatch. Six adapter and ten core baseline failures remain. See docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md and ADR-S27-AUTHENTICATED-REVIEW.md. No QA/Production migration/write/deploy; PR #33 draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED.
+
 ## 2026-12-05 — Sprint 27 isolated continuation from beda9ad
 
 Cross-snapshot queue planning and a pure individual-review/verified UUID handoff simulation are implemented for Compass MY2027. Both spec RPC drafts share global alias locks/normalization and actor binding; the nested operator binder is included. Compatibility tests pass in disposable PostgreSQL, but full QA schema/RLS and supported actor-bound credentials remain PENDENTE. Local baseline reproduces 10 failing core tests and 368 format failures. See docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. PR #33 stays draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED remain unchanged. No QA/Production writes.
