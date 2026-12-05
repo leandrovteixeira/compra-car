@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-05 — Restart recovery and final QA pilot readiness
+
+Recovered clean Sprint 27 worktree at d270e9e8, independently matching draft PR #33. Preserved all other worktrees and ignored reports. Recomputed full-schema logical fingerprint and reused unchanged PostgreSQL/Auth validation; push CI 47525402800 passed. Interrupted final-qa logs include build spawn EPERM and test worker timeouts, not a green full rerun. Original five-version/284-equipment capture and identity snapshot were not located in searched local paths; no operational manifest was fabricated. Phase A/B/C acceptance, stop conditions and rollback are documented in docs/agents/S27_FINAL_QA_PILOT_READINESS.md. Pilot remains NO-GO pending originals/ACLs, explicit SQL/write activation approval and QA session/identity/FIPE gates. No remote data mutation, deploy, merge or Legacy edit; safety flags remain unchanged.
+
 ## 2026-12-05 — Persistent authenticated review milestone
 
 Server-only Compass source ingestion/sealing, transactional cross-snapshot case materialization and individual MMV review are implemented behind default-OFF application/database gates. The inbox uses persistent IDs/revisions. Original Auth tokens are verified and forwarded; RPCs derive actor/session/profile without actor parameters or fabricated operational claims. Full QA catalog reconstruction and local GoTrue/PostgREST tests passed, including five canonical UUIDs and serial rollback-only FIPE dispatch. Six adapter and ten core baseline failures remain. See docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md and ADR-S27-AUTHENTICATED-REVIEW.md. No QA/Production migration/write/deploy; PR #33 draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED.

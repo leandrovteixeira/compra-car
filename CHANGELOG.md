@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Sprint 27 restart recovery and pilot runbook
+
+Recovered the published Sprint 27 checkpoint without overwriting local work. Added the final QA pilot plan with phased acceptance, affected tables, interruption and rollback rules, protected-manifest provisioning requirements and explicit missing-original blockers. Recorded recovered validation logs separately from successful push CI and prior PostgreSQL/Auth evidence. No runtime, SQL, safety flag or QA data change.
+
 ## 2026-12-05 — Persistent queue and authenticated review execution
 
 Added trusted manifest-based Compass source ingestion, immutable source seals, transactional case deduplication/versioning, individual MMV acceptance and durable UUID-only FIPE handoff intents. Connected persistent case IDs/revisions to the existing inbox and authenticated server actions. Added original-user-token execution, database actor/session/profile gates, Spec source revalidation and unresolved Compass linkage protection. Validated against the reconstructed full QA schema with local Auth/PostgREST and concurrent writers. SQL remains review-only and all execution gates remain OFF; details and existing regression debt are in docs/agents/S27_PERSISTENT_REVIEW_ACCEPTANCE.md.
