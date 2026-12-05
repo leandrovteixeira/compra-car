@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { canonicalAgentJson } from '@compra-car/core/agent-platform';
+import { canonicalAgentJson, type AgentRunBundle } from '@compra-car/core/agent-platform';
 import { mapMmvRunToPlatform, type NewProductCheckResult } from '@compra-car/core/agents';
 import { buildCompassIdentityPlan } from './configurator-mmv-qa-plan';
 import { parseCompleteCaptureBatch } from './complete-capture-cli';
+import { planCompassReview, type OpenCompassCase } from './compass-mmv-review';
 
 const pressUrl =
   'https://www.media.stellantis.com/br-pt/jeep/press/jeep-compass-2027-estreia-motorizacao-mhev-de-48v-amplia-eficiencia-e-reforca-tecnologia-seguranca-e-vocacao-4x4';
@@ -22,7 +23,7 @@ function snapshotUuid(value: unknown) {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
-export function buildCompassMmvDiscovery(capture: unknown, snapshot: Snapshot) {
+export function buildCompassMmvDiscovery(capture: unknown, snapshot: Snapshot): AgentRunBundle {
   const batch = parseCompleteCaptureBatch(capture);
   const captures = [...batch.captures].sort((a, b) =>
     String(a.manufacturerVersionCode).localeCompare(String(b.manufacturerVersionCode)),
@@ -136,6 +137,7 @@ export function buildCompassMmvDiscovery(capture: unknown, snapshot: Snapshot) {
     'compass-mmv-discovery:v1',
     findings,
     identities,
+    timestamps,
     predecessorProducts.length,
   ]);
   let entityIndex = 0;
@@ -191,14 +193,35 @@ export function buildCompassMmvDiscovery(capture: unknown, snapshot: Snapshot) {
 }
 
 async function main() {
-  const [source, snapshot, target] = process.argv.slice(2);
+  const [source, snapshot, target, queue] = process.argv.slice(2);
   if (!source || !snapshot || !target) throw new Error('COMPASS_MMV_DISCOVERY_ARGUMENTS_REQUIRED');
   const load = async (path: string) =>
     JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
   const bundle = buildCompassMmvDiscovery(await load(source), (await load(snapshot)) as Snapshot);
-  await writeFile(target, JSON.stringify({ dryRun: true, writes: 0, bundle }, null, 2) + '\n', {
-    flag: 'wx',
-  });
+  let reviewPlan: ReturnType<typeof planCompassReview> | null = null;
+  if (queue) {
+    const current = (await load(queue)) as { capturedAt: string; openCases: OpenCompassCase[] };
+    const now = Date.now();
+    const capturedAt = Date.parse(current.capturedAt);
+    if (
+      !Number.isFinite(capturedAt) ||
+      capturedAt > now ||
+      now - capturedAt > 86400000 ||
+      !Array.isArray(current.openCases) ||
+      current.openCases.some(
+        (item) => typeof item?.caseId !== 'string' || !item.caseId || !item.entry,
+      )
+    )
+      throw new Error('COMPASS_OPEN_QUEUE_SNAPSHOT_INVALID_OR_STALE');
+    reviewPlan = planCompassReview(bundle, current.openCases, now);
+  }
+  await writeFile(
+    target,
+    JSON.stringify({ dryRun: true, writes: 0, bundle, reviewPlan }, null, 2) + '\n',
+    {
+      flag: 'wx',
+    },
+  );
 }
 
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('/configurator-compass-mmv-discovery.ts'))

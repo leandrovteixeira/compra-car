@@ -30,8 +30,7 @@ declare
   changed boolean := false;
   learned boolean := false;
 begin
-  if not exists (select 1 from public.profiles where id=p_actor and role='admin' and status='active' for share)
-  then raise exception 'S27_ADMIN_REQUIRED'; end if;
+  perform public.s27_require_review_actor(p_actor);
   if p_case is null or p_revision is null or p_revision < 1
     or coalesce(length(p_fingerprint),0) not between 1 and 256
     or coalesce(length(btrim(p_idempotency)),0) not between 6 and 160
@@ -165,10 +164,9 @@ begin
     then raise exception 'S27_INVALID_GLOBAL_ALIAS'; end if;
     alias_label := btrim(learning->>'label');
     alias_scope := a_spec.spec_set;
-    v_alias_key := btrim(regexp_replace(lower(public.unaccent(alias_label)),'[^a-z0-9]+',' ','g'));
+    v_alias_key := public.s27_lock_global_alias(alias_label,a_spec.id);
     if v_alias_key is null or length(v_alias_key) not between 1 and 250 or length(alias_label)>250
     then raise exception 'S27_INVALID_ALIAS_LABEL'; end if;
-    perform pg_advisory_xact_lock(hashtextextended(jsonb_build_array('pt-BR',alias_scope,'GLOBAL',a_spec.type,v_alias_key)::text,2702));
   end if;
 
   if binding is not null then
@@ -184,9 +182,10 @@ begin
   end if;
 
   if learning is not null then
-    select * into a from public.spec_field_aliases x where x.locale='pt-BR' and x.category_key=alias_scope
-      and x.source_context_key='GLOBAL' and x.value_type=a_spec.type and x.alias_key=v_alias_key and x.status='CONFIRMED'
-      for share;
+    select * into a from public.spec_field_aliases x where x.locale='pt-BR'
+      and x.source_context_key='GLOBAL' and x.value_type=a_spec.type
+      and public.s27_global_alias_key(x.alias)=v_alias_key and x.status='CONFIRMED'
+      order by x.id limit 1 for share;
     if found then
       if a.target_spec_id is distinct from a_spec.id then raise exception 'S27_ALIAS_CONFLICT'; end if;
       v_alias_id := a.id;

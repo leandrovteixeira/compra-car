@@ -1,5 +1,9 @@
 # Contexto para agentes de IA
 
+## 2026-12-05 — Sprint 27 isolated continuation from beda9ad
+
+Cross-snapshot queue planning and a pure individual-review/verified UUID handoff simulation are implemented for Compass MY2027. Both spec RPC drafts share global alias locks/normalization and actor binding; the nested operator binder is included. Compatibility tests pass in disposable PostgreSQL, but full QA schema/RLS and supported actor-bound credentials remain PENDENTE. Local baseline reproduces 10 failing core tests and 368 format failures. See docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. PR #33 stays draft; CANONICAL_SPEC_REVIEW_ENABLED=false and HOSTED_EGRESS_UNVERIFIED remain unchanged. No QA/Production writes.
+
 ## 2026-12-04 — Compass MMV Discovery handoff
 
 The verified Compass capture can produce five review-only MMV Discovery findings. FIPE remains blocked until canonical confirmation. See docs/agents/S27_COMPASS_MMV_DISCOVERY_ACCEPTANCE.md.

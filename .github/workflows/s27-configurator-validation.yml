@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      CI: "true"
+      CI: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -22,7 +22,7 @@ jobs:
           run_install: false
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
           cache: pnpm
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
@@ -30,7 +30,7 @@ jobs:
         run: pnpm --filter @compra-car/agents exec vitest run configurator/ brand-configurator-source-intelligence.test.ts
       - name: Install isolated Playwright harness (not application dependency)
         env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         run: npm install --prefix /tmp/s27-browser-harness --no-save --no-audit --no-fund playwright@1.65.2
       - name: Chromium real-browser smoke (all requests intercepted)
         env:
@@ -42,6 +42,8 @@ jobs:
         run: pnpm --filter @compra-car/agents exec tsx brand-connector-cli.ts --brand Peugeot --market BR --mode discover --provider fixture
       - name: Agent TypeScript validation
         run: pnpm --filter @compra-car/agents typecheck
+      - name: Disposable spec review RPC compatibility and concurrency
+        run: node scripts/agents/configurator/spec-review-postgres.mjs
       - name: Targeted lint
         run: pnpm --filter @compra-car/agents exec eslint configurator/*.ts brand-configurator-source-intelligence.ts brand-configurator-source-intelligence.test.ts run-brand-connector.ts
       - name: Monorepo build

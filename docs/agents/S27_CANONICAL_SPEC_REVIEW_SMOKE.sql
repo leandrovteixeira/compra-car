@@ -4,6 +4,10 @@ create role anon;
 create role authenticated;
 create role service_role;
 create extension unaccent;
+create schema auth;
+create function auth.uid() returns uuid language sql as $$
+ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
+$$;
 create table public.profiles(id uuid primary key, role text, status text);
 create table public.agent_review_cases(id uuid primary key, source_kind text, case_kind text, status text,
  revision bigint, source_ref text, source_snapshot_fingerprint text, updated_at timestamptz);
@@ -27,6 +31,7 @@ create table public.spec_field_aliases(id uuid primary key,locale text,category_
  alias text,alias_key text,target_spec_id bigint,decision_event_id uuid references public.agent_decision_events,
  source_reference text,status text default 'CONFIRMED',
  unique(locale,category_key,source_context_key,value_type,alias_key));
+\ir S27_SHARED_SPEC_REVIEW_GUARD_DRAFT.sql
 \ir S27_CANONICAL_SPEC_REVIEW_DRAFT.sql
 
 DO $test$
@@ -46,6 +51,7 @@ declare
   i int;
 begin
   insert into profiles values(actor,'admin','active'),(seller,'seller','active');
+  perform set_config('request.jwt.claim.sub',actor::text,true);
   insert into brand_identities values('BR','jeep','ACTIVE');
   insert into agent_runs values(run,'SPEC_INTELLIGENCE','COMPLETED','BR');
   insert into specs values(11,'binary',null,'Controle',null,null,true),(12,'binary',null,'Controle',null,null,true),
@@ -97,9 +103,11 @@ begin
   if exists(select 1 from product_specs where product_id=4) or exists(select 1 from agent_decision_events d where d.case_id=cases[4])
   then raise exception 'rollback failed'; end if;
   begin
+    perform set_config('request.jwt.claim.sub',seller::text,true);
     perform public.s27_commit_spec_review(cases[5],1,'fingerprint-5',seller,'reject-005','REJECT');
     raise exception 'seller accepted';
   exception when raise_exception then if sqlerrm<>'S27_ADMIN_REQUIRED' then raise; end if; end;
+  perform set_config('request.jwt.claim.sub',actor::text,true);
   perform public.s27_commit_spec_review(cases[5],1,'fingerprint-5',actor,'reject-005','REJECT');
   if exists(select 1 from product_specs where product_id=5) then raise exception 'reject mutated catalog'; end if;
   begin

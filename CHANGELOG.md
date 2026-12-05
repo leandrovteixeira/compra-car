@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Sprint 27 review integration and alias conflicts
+
+Added cross-snapshot Compass MMV queue planning, individual-review projection and pure canonical UUID/FIPE handoff simulation. Added shared review-only SQL guards for global alias normalization, concurrent collision protection and actor binding across both spec RPCs. Local PostgreSQL and regression results, baseline failures and remaining activation gates are recorded in docs/agents/S27_REVIEW_INTEGRATION_ACCEPTANCE.md. No remote mutation or safety-flag activation.
+
 ## 2026-12-04 — Compass MMV Discovery handoff
 
 Added a local Agent Platform bundle for the five Compass MY2027 identities and documented the MMV, FIPE, MY and Spec acceptance gates.

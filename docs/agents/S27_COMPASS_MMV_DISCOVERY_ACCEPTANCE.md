@@ -1,5 +1,7 @@
 # Sprint 27 — Aceite do Jeep Compass no MMV Discovery
 
+Atualização de 2026-12-05: a continuação local implementa planejamento de deduplicação entre snapshots, projeção para revisão individual e guards compartilhados dos RPCs. Resultados atuais, comparação com o checkpoint e gates ainda pendentes estão em [S27_REVIEW_INTEGRATION_ACCEPTANCE.md](S27_REVIEW_INTEGRATION_ACCEPTANCE.md). Os parágrafos abaixo descrevem o checkpoint anterior; não são autorização de ativação.
+
 O adaptador local converte a captura consolidada em um `AgentRunBundle` do MMV Discovery pelo mapper existente. As cinco observações são `AMBIGUOUS_MMV` para revisão. Elas não trazem proposta de aplicação direta, produto associado, identidade resolvida ou job. O arquivo gerado é um dry-run. A entrega não grava no QA.
 
 | Versão MY2027 | MVS | Motor e propulsão | Tração | Produtos legados MY2026 ativo / inativo |
