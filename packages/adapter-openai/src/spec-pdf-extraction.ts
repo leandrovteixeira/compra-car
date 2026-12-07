@@ -106,7 +106,7 @@ export async function extractManufacturerPdfClaims27(input:{
  const normalizedTarget=s.version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
  const targetWithYear = /^(.*?)\s+(\d{4})$/u.exec(normalizedTarget.trim());
  const separateYearEvidence = targetWithYear?.[2] === String(s.modelYear) &&
-   (year.match(/\b\d{4}\b/gu) ?? []).includes(String(s.modelYear)) &&
+   year.match(/\b\d{4}\b/gu)?.some((value) => value === String(s.modelYear)) === true &&
    normalizedVersion.includes(targetWithYear[1]!);
  if((!s.operatorUploaded&&!year.includes(String(s.modelYear)))||
    (s.operatorUploaded&&!normalizedVersion.includes(s.model.toLowerCase()))||
