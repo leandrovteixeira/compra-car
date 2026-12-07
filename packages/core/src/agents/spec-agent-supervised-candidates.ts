@@ -60,7 +60,7 @@ export function classifySupervisedSpecClaims27(input:{
     const hinted=aliasCodes.length||exactCodes.length?[]:
       suggestDocumentSemanticCandidates27({claim,catalog:input.catalog});
     const hints=hinted.map(x=>x.code);
-    const status=aliasCodes.length===1?'MATCHED_ALIAS':aliasCodes.length>1||
+    const status=aliasCodes.length===1?'MATCHED_ALIAS':traction||aliasCodes.length>1||
       exactCodes.length>0||hints.length>0?'SPEC_AMBIGUOUS':'SPEC_NEW';
     const matchCode=status==='MATCHED_ALIAS'?aliasCodes[0]!:null;
     const candidateCodes=status==='MATCHED_ALIAS'?aliasCodes:

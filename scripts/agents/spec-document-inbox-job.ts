@@ -191,6 +191,7 @@ export async function runInboxSpecDocument(input:{
      subjectKey:JSON.stringify(['BR',s.productId,product.model_year,s.sha256,o.ordinal]),
      title:(String(product.brand)+' '+String(product.model)+' · '+o.label).slice(0,500),
      summary:o.status==='SPEC_NEW'?'New field candidate from operator document':
+      !o.candidateCodes.length?'Known field with no supported canonical option':
       'Potential canonical match from operator document requires review',
      confidence:null,requiresReview:true,
      subject:{brand:product.brand,model:product.model,

@@ -55,6 +55,9 @@ describe('Compass supervised canonical suggestions', () => {
     ['RWD', 'scale', ['PW_0040']],
     ['integral', 'scale', ['PW_0041']],
   ] as const)('requires an explicit axle and compatible kind for %s', (value, kind, codes) => {
-    expect(classify('Tração', value, null, kind)?.candidateCodes).toEqual(codes);
+    expect(classify('Tração', value, null, kind)).toMatchObject({
+      status: 'SPEC_AMBIGUOUS',
+      candidateCodes: codes,
+    });
   });
 });
