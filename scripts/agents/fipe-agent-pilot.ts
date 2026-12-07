@@ -7,6 +7,49 @@ const BASE='https://fipe.parallelum.com.br/api/v2';
 const normalize=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const modelTokens=(s:string)=>normalize(s).split(' ').filter(Boolean);
+
+function splitCommercialModelYear(version: string) {
+  const match = /\s+(19\d{2}|20\d{2}|2100)$/u.exec(version.trim());
+  return match
+    ? { version: version.trim().slice(0, match.index), modelYear: Number(match[1]) }
+    : { version, modelYear: null };
+}
+
+export function fipeDatedVersionMatches(input: {
+  model: string;
+  version: string;
+  label: string;
+  fuel: string;
+  modelYear: number;
+}): boolean {
+  const commercial = splitCommercialModelYear(input.version);
+  if (commercial.modelYear !== input.modelYear || !matchingModel(input, input.label)) {
+    return false;
+  }
+
+  const required = modelTokens(commercial.version);
+  const source = modelTokens(input.label);
+  const fuel = modelTokens(input.fuel);
+  if (
+    ['flex', 'diesel', 'gasolina'].some(
+      (token) => required.includes(token) && !fuel.includes(token),
+    )
+  ) {
+    return false;
+  }
+  if (!required.every((token) => source.includes(token))) return false;
+
+  // Only omit known mechanical descriptors. Additional trim and electrification
+  // terms still distinguish versions such as Longitude and Longitude Night Eagle.
+  const descriptiveLabel = input.label.replace(/\b\d[.,]\d{1,2}\b/gu, '');
+  const known = new Set([...modelTokens(input.model), ...required]);
+  return modelTokens(descriptiveLabel).every(
+    (token) =>
+      known.has(token) ||
+      /^(?:t\d{2,4}|[24]x[24]|\d{1,2}v|v[468]|tb|turbo|aut|at|mt|cvt|flex|diesel|gasolina)$/u.test(token),
+  );
+}
+
 function matchingModel(mmv:Pick<Mmv,'model'>,label:string):boolean {
  const official=modelTokens(mmv.model).filter(t=>t!=='haval'&&t!=='gwm');
  const candidate=modelTokens(label);
@@ -18,7 +61,7 @@ function matchingModel(mmv:Pick<Mmv,'model'>,label:string):boolean {
 export function fipeModelPriority(input:{model:string;version:string|null},label:string):number{
  if(!matchingModel({model:input.model},label))return -1;
  const source=modelTokens(label);
- const version=modelTokens(input.version??'');
+ const version=modelTokens(splitCommercialModelYear(input.version??'').version);
  const overlap=version.filter(token=>source.includes(token)).length;
  const numeric=version.filter(token=>/^\\d+$/u.test(token)||/^v\\d+$/u.test(token));
  const missingPowertrain=numeric.filter(token=>!source.includes(token)).length;
@@ -171,6 +214,14 @@ export async function runFipePilot(
        const h6Phev19=normalize(target.model)==='haval h6' &&
          versionNorm==='phev19' && /\\bh6 19\\b/.test(labelNorm);
        const evidence=fipeVersionEvidence(target.official_version_label||'',label);
+       const commercial = splitCommercialModelYear(target.official_version_label ?? '');
+       const datedMatch = fipeDatedVersionMatches({
+         model: target.model,
+         version: target.official_version_label ?? '',
+         label,
+         fuel: String(detail.fuel ?? ''),
+         modelYear: targetYear,
+       });
        const extender=fipeRangeExtenderDescriptorMatch({
          targetModel:target.model,commercialPowertrain:target.powertrain_label,
          fipeLabel:label,fipeFuel:String(detail.fuel??''),
@@ -178,12 +229,14 @@ export async function runFipePilot(
          validatedModelYears:(approvedYears??[]).filter(y=>y.mmv_id===target.id)
            .map(y=>Number(y.model_year))
        });
-       if(versionNorm&&!evidence.partial&&!h6Phev19&&!extender)continue;
+       if (commercial.modelYear !== null) {
+         if (commercial.modelYear !== targetYear || (!datedMatch && !extender)) continue;
+       } else if (versionNorm && !evidence.partial && !h6Phev19 && !extender) continue;
        const {error:candidateError}=await db.from('agent_fipe_mapping_candidates').upsert({
          mmv_id:target.id,fipe_code:fipeCode,fipe_model_label:label,provider:'parallelum-v2',
          source_url:BASE+'/cars/brands/'+manufacturer.code+'/models/'+model.code+'/years/'+year.code,
-         match_confidence:evidence.strong?0.78:extender?0.76:0.55,
-         evidence:{brandName:manufacturer.name,modelCode:model.code,modelLabel:model.name,yearCode:year.code,modelYear:targetYear,reasonCode:extender?'FIPE_REEV_ICE_DESCRIPTOR':null},
+         match_confidence:evidence.strong||datedMatch?0.78:extender?0.76:0.55,
+         evidence:{brandName:manufacturer.name,modelCode:model.code,modelLabel:model.name,yearCode:year.code,modelYear:targetYear,reasonCode:datedMatch?'FIPE_DATED_VERSION_EQUIVALENCE':extender?'FIPE_REEV_ICE_DESCRIPTOR':null},
        },{onConflict:'mmv_id,fipe_code,provider',ignoreDuplicates:true});
        if(candidateError)throw new Error('FIPE_CANDIDATE_PERSIST_FAILED');
        candidateCount++;
