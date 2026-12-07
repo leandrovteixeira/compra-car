@@ -335,7 +335,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const extractionMethod=configuratorSpec?'HTML_CAPTURE':'PDF_VERIFIED_TEXT';
   const extractionStructure=configuratorSpec?'configurator-full-capture-v1':'operator-verified-pdf';
   const extractionExcerpt=String(detail.technicalPayload.sourceExcerpt??'');
-  const extractionOptions=(configuratorSpec||detail.technicalPayload.extractionVerified===true)
+  const extractionOptions=detail.technicalPayload.extractionLearningAvailable===true&&
+    (configuratorSpec||detail.technicalPayload.extractionVerified===true)
     ?extractionReviewOptions27(extractionMethod,extractionExcerpt):[];
   const extractionOption=extractionOptions.find(o=>o.target.code===extractionCode)??extractionOptions[0];
   const extractionTarget=applicableCatalog.find(o=>o.code===extractionOption?.target.code);

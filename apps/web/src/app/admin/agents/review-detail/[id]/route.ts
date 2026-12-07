@@ -105,6 +105,10 @@ export async function GET(
       if(eligible===true)verifiedConfiguratorAliasSpecId=target.id;
     }
   }
+  const {error:extractionStorageError}=process.env.APP_ENV==='qa'&&
+    detail.run.agentType==='SPEC_INTELLIGENCE'
+    ?await createPrivilegedAdminClient().from('spec_extraction_rules').select('id').limit(0)
+    :{error:true};
   return NextResponse.json({
     findingId: detail.finding.id,
     canonicalOptions,
@@ -129,7 +133,7 @@ export async function GET(
     reasonCode: typeof detail.finding.payload.reasonCode === 'string'
       ? detail.finding.payload.reasonCode : null,
     evidenceAssessment: detail.finding.payload.evidenceAssessment ?? null,
-    technicalPayload: detail.finding.payload,
+    technicalPayload: {...detail.finding.payload,extractionLearningAvailable:!extractionStorageError},
     evidence: detail.evidence.slice(0,50).map((e)=>({
       title:e.title,excerpt:e.excerpt,sourceType:e.sourceType,
       url:safeAgentSourceUrl(e.sourceUrl), capturedAt:e.capturedAt,
