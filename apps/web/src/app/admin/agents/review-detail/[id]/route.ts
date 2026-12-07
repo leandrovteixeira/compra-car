@@ -110,6 +110,7 @@ export async function GET(
     title: detail.finding.title,
     summary: detail.finding.summary,
     sourceAgent: detail.run.agentType,
+    sourceRunMode: detail.run.runMode,
     subject: detail.finding.subject,
     proposal: detail.finding.proposal,
     reasonCode: typeof detail.finding.payload.reasonCode === 'string'

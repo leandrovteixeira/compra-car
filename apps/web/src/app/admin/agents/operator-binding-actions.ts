@@ -115,6 +115,8 @@ export async function decideOperatorSpec(
    if(!['true','false'].includes(v))
     return bad('Selecione a disponibilidade observada do equipamento.');
    isPresent=v==='true';
+  }else if(kind==='scale'&&action==='LINK'){
+   isPresent=true;
   }else return bad('Tipo de spec ainda não suportado para vinculação.');
  }
  const {data,error}=await createPrivilegedAdminClient().rpc('s27_operator_spec_decision',{

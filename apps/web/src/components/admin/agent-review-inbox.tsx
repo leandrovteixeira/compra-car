@@ -23,6 +23,7 @@ type FindingDetail = {
   existingMmvOptions?:readonly {id:string;label:string}[];
   summary: string | null;
   sourceAgent: string;
+  sourceRunMode?: string | null;
   subject: Record<string, unknown>;
   proposal: Record<string, unknown> | null;
   reasonCode: string | null;
@@ -227,7 +228,10 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const [generationState,generationAction,generationPending]=useActionState(reviewGenerationDecisionAction,{status:'idle' as const,message:''});
   const [specState,specAction,specPending]=useActionState(reviewSpecFindingAction,{status:'idle' as const,message:''});
   const [specTargetId,setSpecTargetId]=useState(()=>{
-    const suggested=detail.semanticSuggestions?.codes??[];
+    const suggested=detail.sourceRunMode==='OPERATOR_DOCUMENT_CONFIGURATOR_REVIEW'
+      ? (Array.isArray(detail.proposal?.candidateCodes)?detail.proposal.candidateCodes:[])
+      : (detail.semanticSuggestions?.codes??detail.proposal?.candidateCodes??[]);
+    if(!Array.isArray(suggested))return '';
     if(suggested.length!==1)return '';
     const target=detail.canonicalOptions?.find(x=>x.code===suggested[0]);
     return target?String(target.id):'';
@@ -314,13 +318,16 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const scopeOnly=detail.technicalPayload.noProductAssignment===true;
   const findingValue=typeof detail.proposal?.rawValue==='string'
     ?detail.proposal.rawValue.trim():'';
-  const safeDefaultNumeric=/^-?\d+(?:,\d+)?$/u.test(findingValue)?
+  const safeDefaultNumeric=/^-?\d+(?:[.,]\d+)?$/u.test(findingValue)?
     findingValue.replace(',','.'):'';
   const selectedSpec=applicableCatalog.find(x=>String(x.id)===specTargetId);
   const methodDefault=typeof detail.technicalPayload.sourceExcerpt==='string'
     &&detail.technicalPayload.sourceExcerpt.toUpperCase().includes('WLTP')
     ?'WLTP':'OEM_CATALOG';
   const userDocumentSpec=isSpecCase&&detail.technicalPayload.sourceAuthority==='OPERATOR_UPLOADED_UNVERIFIED';
+  const configuratorSpec=isSpecCase&&detail.sourceRunMode==='OPERATOR_DOCUMENT_CONFIGURATOR_REVIEW'
+    &&detail.technicalPayload.availability==='STD';
+  const operatorSpec=userDocumentSpec||configuratorSpec;
   // Measurement cycles matter for range/consumption, not dimensional measurements.
   const methodRelevant=!!selectedSpec&&(
     /^OW_000[2-8]$/u.test(selectedSpec.code)||
@@ -392,7 +399,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
             payload={detail.technicalPayload}
             status={row.status}
           />:null}
-          {isSpecCase&&!isSpecValueReview&&!userDocumentSpec?(
+          {isSpecCase&&!isSpecValueReview&&!operatorSpec?(
             <form action={specAction} onClick={event=>event.stopPropagation()}
               className="mt-3 space-y-3">
               <input type="hidden" name="findingId" value={detail.findingId}/>
@@ -456,12 +463,12 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 </p>}
             </form>
           ):null}
-          {userDocumentSpec?<div className="mt-3 space-y-2">
+          {operatorSpec?<div className="mt-3 space-y-2">
             <CanonicalSpecCombobox
               id={'operator-spec-'+detail.findingId}
-              options={applicableCatalog}
-              suggestedCodes={[...new Set([...(detail.semanticSuggestions?.codes??[]),
-                ...(detail.specReviewHints??[]).map(h=>h.code)])]}
+              options={configuratorSpec?applicableCatalog.filter(option=>specCandidates.includes(option.code)):applicableCatalog}
+              suggestedCodes={configuratorSpec?specCandidates:[...new Set([...(detail.semanticSuggestions?.codes??[]),
+                ...specCandidates,...(detail.specReviewHints??[]).map(h=>h.code)])]}
               value={specTargetId}
               onChange={setSpecTargetId}
               disabled={valueBindingPending}
@@ -488,20 +495,21 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
               <input type="hidden" name="targetSpecId" value={specTargetId}/>
               <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
-              <input type="hidden" name="numericValue" value={specNumericDraft}/>
-              <input type="hidden" name="isPresent" value={specPresentDraft}/>
-              <input type="hidden" name="measurementMethod" value={specMethodDraft}/>
+                <input type="hidden" name="numericValue" value={configuratorSpec?safeDefaultNumeric:specNumericDraft}/>
+                <input type="hidden" name="isPresent" value={configuratorSpec?'true':specPresentDraft}/>
+                <input type="hidden" name="measurementMethod" value={configuratorSpec?'OEM_CATALOG':specMethodDraft}/>
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <button type="submit" name="action" value="LINK"
-                  disabled={valueBindingPending||!specTargetId||specIsScale||
-                    (selectedSpec?.type==='numeric'&&!specNumericDraft)||
-                    (selectedSpec?.type==='binary'&&!specPresentDraft)}
+                    disabled={valueBindingPending||!selectedSpec||(specIsScale&&!configuratorSpec)||
+                      (configuratorSpec&&!specCandidates.includes(selectedSpec.code))||
+                      (selectedSpec.type==='numeric'&&!(configuratorSpec?safeDefaultNumeric:specNumericDraft))||
+                      (selectedSpec.type==='binary'&&!configuratorSpec&&!specPresentDraft)}
                   className="ui-button ui-button--primary ui-button--action">Vincular</button>
                 <button type="submit" name="action" value="LEARN" formNoValidate
-                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict}
+                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||configuratorSpec}
                   className="ui-button ui-button--secondary ui-button--action">Aprender</button>
                 <button type="submit" name="action" value="BOTH"
-                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||
+                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||configuratorSpec||
                     (selectedSpec?.type==='numeric'&&!specNumericDraft)||
                     (selectedSpec?.type==='binary'&&!specPresentDraft)}
                   className="ui-button ui-button--secondary ui-button--action">Ambos</button>
@@ -513,11 +521,11 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 <p role={valueBindingState.status==='error'?'alert':'status'}
                   className="text-xs">{valueBindingState.message}</p>:null}
             </form>
-            <button type="button" onClick={()=>setSpecCorrectionsOpen(x=>!x)}
+            {!configuratorSpec?<button type="button" onClick={()=>setSpecCorrectionsOpen(x=>!x)}
               className="text-xs font-medium text-[#A9541B] underline underline-offset-2">
               {specCorrectionsOpen?'Ocultar correção':methodRelevant?'Corrigir valor ou método':'Corrigir valor'}
-            </button>
-            {specCorrectionsOpen?<div className="space-y-2 rounded-md border border-[#D6DEE3] bg-[#F8FAFB] p-2">
+            </button>:null}
+            {!configuratorSpec&&specCorrectionsOpen?<div className="space-y-2 rounded-md border border-[#D6DEE3] bg-[#F8FAFB] p-2">
               {selectedSpec?.type==='numeric'?<label className="block text-xs">
                 Valor canônico ({selectedSpec?.label??'selecionado'})
                 <input type="text" inputMode="decimal" value={specNumericDraft}
