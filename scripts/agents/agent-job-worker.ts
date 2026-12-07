@@ -20,7 +20,7 @@ import {reconcileFordXls2027Qa27} from './ford-xls-source-fusion-job';
 import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview';
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
 import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
-import {runInboxSpecDocument} from './spec-document-inbox-job';
+import {runInboxSpecDocument,type SpecInboxSource} from './spec-document-inbox-job';
 import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
@@ -67,7 +67,7 @@ type JobRow = {
     specCarryoverFusionRunId?: string;
     officialLeapmotorHtmlSpecProductId?: number;
     leapmotorConfiguratorSpec?: {productId:number;url:string;probeOnly?:boolean};
-    specDocumentInbox?: {productId:number;bucket:string;path:string;sha256:string;fileName:string;mimeType:string;size:number};
+    specDocumentInbox?: SpecInboxSource;
     specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
     xlsAliasReusePreviewOnly?: boolean;
@@ -231,8 +231,20 @@ async function execute(job: JobRow) {
       return;
     }
     if(job.input.specDocumentInbox){
-      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
-         !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+      const source=job.input.specDocumentInbox;
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR')
+        throw new Error('SPEC_INBOX_QA_SCOPE_DENIED');
+      if(source.validation){
+        const result=await runInboxSpecDocument({
+          db:client,jobId:job.id,createdAt:job.created_at,source,
+          brand:job.brand,market:job.market,apiKey:'',maxCostUsd:0,
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Spec Inbox validation: '+JSON.stringify(result));
+        return;
+      }
+      if(!env.OPENAI_SPEC_AGENT_API_KEY?.trim())
         throw new Error('SPEC_INBOX_QA_SCOPE_DENIED');
       const reservation=await reserveAgentPilotBudget(
         client as unknown as AgentBudgetClient,job);

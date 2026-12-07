@@ -14,13 +14,13 @@ export type DocumentSemanticCandidate27=Readonly<{
 const rules:readonly Rule[]=[
  {pattern:/^(?:0\s+100\s+km\s+h|acelerac[aã]o\s*0\s*[-–]\s*100)/u,codes:['PW_0037']},
  {pattern:/^(?:altura minima do solo|altura livre do solo)/u,codes:['DM_0005']},
- {pattern:/^altura total (?:do veiculo)?$/u,codes:['DM_0003']},
- {pattern:/^comprimento$/u,codes:['DM_0001']},
- {pattern:/^largura.*sem espelhos/u,codes:['DM_0002']},
+ {pattern:/^altura(?: total)?(?: do veiculo)?$/u,codes:['DM_0003']},
+ {pattern:/^comprimento(?: do veiculo)?$/u,codes:['DM_0001']},
+ {pattern:/^largura(?: do veiculo)?(?: sem espelhos)?$/u,codes:['DM_0002']},
  {pattern:/^(?:entre[- ]?eixos|distancia entre eixos)/u,codes:['DM_0004']},
  {pattern:/^peso em ordem de marcha/u,codes:['DM_0008']},
- {pattern:/^(?:dados do porta malas com bancos|porta malas expandido)/u,codes:['DM_0007']},
- {pattern:/^(?:dados do porta malas|porta malas)$/u,codes:['DM_0006']},
+ {pattern:/^(?:dados do porta malas com bancos|porta malas expandido|(?:capacidade|volume) do porta malas com bancos?(?: traseiros?)? rebatidos?)/u,codes:['DM_0007']},
+ {pattern:/^(?:(?:dados|capacidade|volume) do )?porta malas$/u,codes:['DM_0006']},
  {pattern:/^(?:bateria|capacidade da bateria)$/u,codes:['PW_0028']},
  {pattern:/^(?:tanque|capacidade do tanque de combustivel)/u,codes:['OW_0006']},
  {pattern:/^(?:velocidade maxima)/u,codes:['PW_0038']},
@@ -28,8 +28,8 @@ const rules:readonly Rule[]=[
  {pattern:/^potencia de carregamento dc/u,codes:['PW_0030']},
  {pattern:/^potencia (?:de |do )?motor eletrico/u,codes:['PW_0025'],note:'POSITION_NOT_PROVEN'},
  {pattern:/^torque (?:do )?motor eletrico/u,codes:['PW_0026'],note:'POSITION_NOT_PROVEN'},
- {pattern:/^potencia motor a combustao/u,codes:['PW_0011']},
- {pattern:/^torque motor a combustao/u,codes:['PW_0012']},
+ {pattern:/^potencia(?: maxima| motor a combustao)?$/u,codes:['PW_0011']},
+ {pattern:/^torque(?: maximo| motor a combustao)?$/u,codes:['PW_0012']},
  {pattern:/^autonomia eletrica$/u,codes:['OW_0007'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
  {pattern:/^autonomia combinada$/u,codes:['OW_0008'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
  {pattern:/^central multimidia/u,codes:['CO_0019']},
@@ -54,6 +54,7 @@ const rules:readonly Rule[]=[
  {pattern:/^monitoramento direto da pressao dos pneus/u,codes:['SF_0042']},
  {pattern:/^sensores de estacionamento traseiros/u,codes:['SF_0032']},
  {pattern:/^c[aâ]mera 360/u,codes:['SF_0034','SF_0035','SF_0036','SF_1017']},
+ {pattern:/^camera (?:de re|(?:de estacionamento )?traseira)$/u,codes:['SF_0034']},
  {pattern:/^alerta de abertura de porta/u,codes:['AD_0021']},
  {pattern:/^alerta de trafego cruzado traseiro/u,codes:['AD_0007','AD_0008']},
  {pattern:/^alerta de colisao frontal e traseira/u,codes:['AD_0002','AD_0006'],note:'COMPOSITE_CLAIM'},
@@ -73,18 +74,23 @@ const rules:readonly Rule[]=[
  {pattern:/^sistema de direcao/u,codes:['IN_0033']},
  {pattern:/^retrovisores eletricamente ajustaveis/u,codes:['EX_0027','EX_0028','EX_0032'],note:'COMPOSITE_CLAIM'},
  {pattern:/^farois full led automaticos/u,codes:['EX_0008','EX_0009','EX_0011'],note:'COMPOSITE_CLAIM'},
+ {pattern:/^farois (?:dianteiros )?full led$/u,codes:['EX_0009']},
  {pattern:/^lanternas full led/u,codes:['EX_0022']},
  {pattern:/^porta malas (?:com abertura eletrica|eletrico)$/u,codes:['EX_0041'],note:'PROGRAMMABLE_OPENING_NOT_PROVEN'},
  {pattern:/^rodas (?:de liga leve)?/u,codes:['EX_0001','EX_0002'],note:'MATERIAL_DIAMETER_SPLIT'},
  {pattern:/^funcao vehicle to load/u,codes:['PW_0031']},
  {pattern:/^tipo de motor eletrico/u,codes:['PW_0021']},
- {pattern:/^tracao$/u,codes:['PW_0039','PW_0040','PW_0041']},
  {pattern:/^suspensao dianteira/u,codes:['PW_0042']},
  {pattern:/^suspensao traseira/u,codes:['PW_0043','PW_0044']},
 ] as const;
 const unit=(u:string|null|undefined)=>(u??'').toLowerCase().trim()
  .replace('kw/h','kwh').replace('km/h','km/h').replace('kg','kg')
+ .replace(/^(?:litros?|l)$/u,'l')
  .replace('polegadas','inch').replace('polegada','inch').replace('km/l','km/l');
+
+export function isDocumentTractionLabel27(label:string):boolean {
+ return /^tracao(?: (?:dianteira|traseira|integral))?$/u.test(normalizeAliasLabel(label));
+}
 export function suggestDocumentSemanticCandidates27(input:{
  claim:SupervisedSpecClaim27;
  catalog:readonly SupervisedSpecCatalog27[];
@@ -95,9 +101,21 @@ export function suggestDocumentSemanticCandidates27(input:{
  const text=normalizeAliasLabel(input.claim.label);
  const catalog=new Map(input.catalog.map(c=>[c.code,c]));
  const candidates=new Map<string,DocumentSemanticCandidate27>();
- const rule=rules.find(r=>r.pattern.test(text));
+ const traction=isDocumentTractionLabel27(text);
+ const value=normalizeAliasLabel(text+' '+input.claim.rawValue);
+ const tractionOptions=[
+  [/\b(?:dianteira|fwd)\b/u,'PW_0039'],
+  [/\b(?:traseira|rwd)\b/u,'PW_0040'],
+  [/\b(?:integral|awd)\b/u,'PW_0041'],
+ ] as const;
+ const axleCodes=traction
+  ? tractionOptions.filter(([signal])=>signal.test(value)).map(([,code])=>code)
+  : [];
+ if(traction && (input.claim.kind!=='scale'||axleCodes.length!==1))return [];
+ const rule=traction?{codes:axleCodes}:rules.find(r=>r.pattern.test(text));
  if(rule)for(const code of rule.codes){
   const target=catalog.get(code);if(!target)continue;
+  if(traction&&target.kind!=='scale')continue;
   const mismatchedType=target.kind!==input.claim.kind;
   const mismatchedUnit=input.claim.kind==='numeric'&&target.kind==='numeric'&&
    !!unit(input.claim.unit)&&!!unit(target.unit)&&unit(input.claim.unit)!==unit(target.unit);

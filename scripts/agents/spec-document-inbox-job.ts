@@ -2,15 +2,83 @@
  * No autoapproval, canonical value write or MY derivation from filenames.
  */
 import {createHash,randomUUID} from 'node:crypto';
-import {extractManufacturerPdfClaims27} from '@compra-car/adapter-openai';
+import {extractManufacturerPdfClaims27,type ExtractedManufacturerClaim} from '@compra-car/adapter-openai';
 import {classifySupervisedSpecClaims27,
  type SupervisedSpecCatalog27,type SupervisedSpecAlias27} from '@compra-car/core/agents';
 import type {AgentRunBundle,AgentObject} from '@compra-car/core/agent-platform';
 import {AgentPlatformSupabaseAdapter,createLegacySupabaseClient} from '@compra-car/adapter-supabase';
 type Db=ReturnType<typeof createLegacySupabaseClient>;
-type Source=Readonly<{productId:number;bucket:string;path:string;sha256:string;
- fileName:string;mimeType:string;size:number}>;
+type VerifiedClaim=Omit<ExtractedManufacturerClaim,'ordinal'|'rawLabel'> & {
+  corroboration?:string;
+};
+type Validation=Readonly<{
+  baselineRunId:string;pdfUrl:string;configuratorUrl:string;
+  corrections:readonly VerifiedClaim[];additions:readonly VerifiedClaim[];
+}>;
+export type SpecInboxSource=Readonly<{productId:number;bucket:string;path:string;sha256:string;
+ fileName:string;mimeType:string;size:number;validation?:Validation}>;
+type Source=SpecInboxSource;
 const sha=(text:string)=>createHash('sha256').update(text).digest('hex');
+const claimKey=(label:string)=>label.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+
+function officialEvidenceUrl(value:string):URL {
+ const url=new URL(value);
+ if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash)
+  throw Error('SPEC_INBOX_VALIDATION_SOURCE_INVALID');
+ return url;
+}
+
+export function mergeVerifiedInboxClaims(
+ baseline:readonly ExtractedManufacturerClaim[],
+ validation:Pick<Validation,'corrections'|'additions'>,
+) {
+ const byLabel=new Map(baseline.map(claim=>[claimKey(claim.label),claim]));
+ if(byLabel.size!==baseline.length)
+  throw Error('SPEC_INBOX_VALIDATION_DUPLICATE_BASELINE');
+ const corrected=new Set<string>();
+ const added=new Set<string>();
+ for(const [operation,claims] of [['correct',validation.corrections],['add',validation.additions]] as const){
+  for(const claim of claims){
+   const key=claimKey(claim.label);
+   const previous=byLabel.get(key);
+   if(!key||!claim.sourceExcerpt.trim()||!claim.rawValue.trim()||
+      (operation==='correct'&&(!previous||previous.rawValue===claim.rawValue||corrected.has(key)))||
+      (operation==='add'&&(previous||!claim.corroboration?.trim())))
+    throw Error('SPEC_INBOX_VALIDATION_CLAIM_INVALID');
+   (operation==='correct'?corrected:added).add(key);
+   byLabel.set(key,{...claim,rawLabel:claim.label,ordinal:previous?.ordinal??byLabel.size+1});
+  }
+ }
+ return {claims:[...byLabel.values()],corrected,added};
+}
+
+async function loadInboxValidation(db:Db,source:Source,validation:Validation,sourceUrl:string) {
+ const pdf=officialEvidenceUrl(validation.pdfUrl);
+ const config=officialEvidenceUrl(validation.configuratorUrl);
+ if(pdf.hostname!==config.hostname||!pdf.pathname.endsWith('.pdf')||
+    !/^[a-f0-9-]{36}$/iu.test(validation.baselineRunId))
+  throw Error('SPEC_INBOX_VALIDATION_SOURCE_INVALID');
+ const {data:run,error:runError}=await db.from('agent_runs')
+  .select('input,summary,status,run_mode').eq('id',validation.baselineRunId).single();
+ if(runError||run?.status!=='COMPLETED'||run.run_mode!=='OPERATOR_DOCUMENT_INBOX_REVIEW'||
+    run.input?.productId!==source.productId||run.input?.sourceSha256!==source.sha256)
+  throw Error('SPEC_INBOX_VALIDATION_BASELINE_INVALID');
+ const {data:rows,error:rowsError}=await db.from('agent_findings')
+  .select('id,proposal,payload').eq('run_id',validation.baselineRunId).order('subject_key');
+ if(rowsError||!rows?.length||rows.length!==run.summary?.extractedClaims||
+    rows.some(row=>row.payload?.sourceUrl!==sourceUrl))
+  throw Error('SPEC_INBOX_VALIDATION_BASELINE_INVALID');
+ const prior=new Map<string,{id:string;codes:string[]}>();
+ const baseline:ExtractedManufacturerClaim[]=rows.map((row,index)=>{
+  const p=row.proposal;
+  const label=String(p.sourceLabel);
+  prior.set(claimKey(label),{id:row.id,codes:p.candidateCodes??[]});
+  return {ordinal:index+1,page:Number(p.sourcePage),label,rawLabel:label,kind:p.kind,
+   rawValue:String(p.rawValue),unit:p.inputUnit??null,sourceExcerpt:String(row.payload.sourceExcerpt)};
+ });
+ return {...mergeVerifiedInboxClaims(baseline,validation),prior,
+  year:String(run.summary?.documentYearEvidence),version:String(run.summary?.documentIdentityEvidence)};
+}
 
 function validateSource(s:Source):void{
  if(!s||!Number.isSafeInteger(s.productId)||s.productId<1||
@@ -31,7 +99,7 @@ export async function runInboxSpecDocument(input:{
  const {db,source:s}=input;
  validateSource(s);
  if(input.market!=='BR'||!/^[a-f0-9-]{36}$/iu.test(input.jobId)||
-  !input.apiKey?.trim())throw Error('SPEC_INBOX_JOB_INVALID');
+  (!s.validation&&!input.apiKey?.trim()))throw Error('SPEC_INBOX_JOB_INVALID');
  const {data:product,error:productError}=await db.from('products')
   .select('id,brand,model,version,model_year,mmv_id')
   .eq('id',s.productId).maybeSingle();
@@ -68,7 +136,11 @@ export async function runInboxSpecDocument(input:{
  const now=new Date().toISOString();
  const sourceUrl='https://shfsjyjxmgwnlexmdkcs.supabase.co/storage/v1/object/authenticated/'
   +s.bucket+'/'+s.path;
- const extracted=await extractManufacturerPdfClaims27({
+ const validation=s.validation?await loadInboxValidation(db,s,s.validation,sourceUrl):null;
+ const extracted=validation?{
+  claims:validation.claims,declaredYearEvidence:validation.year,
+  declaredVersionEvidence:validation.version,estimatedCostUsd:0,
+ }:await extractManufacturerPdfClaims27({
   source:{brand:String(product.brand),model:String(product.model),
    version:String(product.version),modelYear:Number(product.model_year),
    sourceUrl,bytes,operatorUploaded:true},
@@ -101,8 +173,15 @@ export async function runInboxSpecDocument(input:{
  });
  const evidenceByOrdinal=new Map(extraction.claims.map(c=>[c.ordinal,c]));
 
- const findings:AgentRunBundle['findings']=observations.filter(o=>o.requiresReview)
-  .map(o=>{
+ const findings:AgentRunBundle['findings']=observations.filter(o=>{
+  if(!o.requiresReview||!validation)return o.requiresReview;
+  const key=claimKey(o.label);
+  if(validation.corrected.has(key)||validation.added.has(key))return true;
+  const previous=validation.prior.get(key);
+  return !!previous&&(o.candidateCodes.length===1&&!previous.codes.includes(o.candidateCodes[0]!)||
+    previous.codes.length>1&&o.candidateCodes.length===0);
+ })
+ .map((o):AgentRunBundle['findings'][number]=>{
    const claim=evidenceByOrdinal.get(o.ordinal)!;
    const id=randomUUID();
    return {
@@ -120,7 +199,12 @@ export async function runInboxSpecDocument(input:{
      proposal:{action:o.status,reviewOnly:true,sourceLabel:o.label,
       rawValue:o.rawValue,inputUnit:claim.unit,kind:o.kind,
       candidateCodes:[...o.candidateCodes],sourcePage:claim.page} as AgentObject,
-     payload:{reasonCode:o.status,sourceUrl,sourceDocumentSha256:s.sha256,
+    payload:{reasonCode:o.status,sourceUrl,sourceDocumentSha256:s.sha256,
+      ...(validation?{baselineRunId:s.validation!.baselineRunId,
+       baselineFindingId:validation.prior.get(claimKey(o.label))?.id??null,
+       officialPdfUrl:s.validation!.pdfUrl,
+       corroboration:s.validation!.additions.find(added=>claimKey(added.label)===claimKey(o.label))?.corroboration??null,
+       configuratorUrl:validation.added.has(claimKey(o.label))?s.validation!.configuratorUrl:null}:{}),
       sourceExcerpt:claim.sourceExcerpt,sourcePage:claim.page,
       sourceFileName:s.fileName,sourceAuthority:'OPERATOR_UPLOADED_UNVERIFIED',
       documentedMyEvidence:extraction.documentYearEvidence,
@@ -137,20 +221,27 @@ export async function runInboxSpecDocument(input:{
      metadata:{sourceSha256:s.sha256,sourceBucket:s.bucket,
       sourcePath:s.path,page:claim.page,modelYear:Number(product.model_year),
       documentModelYearEvidence:extraction.documentYearEvidence,
-      sourceScope:'USER_DOCUMENT_QA_REVIEW_ONLY'},
+      sourceScope:'USER_DOCUMENT_QA_REVIEW_ONLY'} as AgentObject,
      capturedAt:now,createdAt:now,
-    }]
+    },...(s.validation&&validation?.added.has(claimKey(o.label))?[{
+     id:randomUUID(),findingId:id,sourceType:'OFFICIAL_HTML' as const,
+     sourceUrl:s.validation.configuratorUrl,sourceDomain:new URL(s.validation.configuratorUrl).hostname,
+     title:'Configurador oficial',excerpt:s.validation.additions.find(a=>claimKey(a.label)===claimKey(o.label))!.corroboration!,
+     evidenceFingerprint:sha(s.validation.configuratorUrl+':'+o.ordinal),
+     metadata:{productId:s.productId,modelYear:Number(product.model_year)} as AgentObject,capturedAt:now,createdAt:now,
+    }]:[])]
    };
   });
  const run:AgentRunBundle['run']={
   id:input.jobId,agentType:'SPEC_INTELLIGENCE',status:'COMPLETED',
-  market:'BR',brand:String(product.brand),provider:'openai',
-  runMode:'OPERATOR_DOCUMENT_INBOX_REVIEW',
+  market:'BR',brand:String(product.brand),provider:validation?'deterministic':'openai',
+  runMode:validation?'OPERATOR_DOCUMENT_INBOX_VALIDATION':'OPERATOR_DOCUMENT_INBOX_REVIEW',
   schemaVersion:'SPEC-DOC-INBOX.1',
   startedAt:input.createdAt,completedAt:now,
   input:{productId:s.productId,modelYear:Number(product.model_year),
    sourceSha256:s.sha256,sourceBucket:s.bucket,sourcePath:s.path,
-   sourceFileName:s.fileName},
+   sourceFileName:s.fileName,...(s.validation?{baselineRunId:s.validation.baselineRunId,
+    officialPdfUrl:s.validation.pdfUrl,configuratorUrl:s.validation.configuratorUrl}:{})},
   summary:{extractedClaims:extraction.claims.length,
    reviewFindings:findings.length,
    newSpecCandidates:observations.filter(o=>o.status==='SPEC_NEW').length,
@@ -161,7 +252,9 @@ export async function runInboxSpecDocument(input:{
    documentChangeEvidence:extraction.changeEvidence,
    modelYearApplicability:'CARRYOVER_REVIEW_REQUIRED',
    coverageStatus:'DOCUMENT_ONLY_NOT_COMPLETE_VEHICLE',
-   aiCalls:1,estimatedCostUsd:extraction.costUsd,
+   withCandidates:observations.filter(o=>o.candidateCodes.length>0).length,
+   correctedClaims:validation?.corrected.size??0,addedClaims:validation?.added.size??0,
+   aiCalls:validation?0:1,estimatedCostUsd:extraction.costUsd,
    canonicalWrites:false,productSpecWrites:false},
   configSnapshot:{qaOnly:true,sourceAuthority:'OPERATOR_UPLOADED_UNVERIFIED',
    sourceKind:'PDF',reviewOnly:true},

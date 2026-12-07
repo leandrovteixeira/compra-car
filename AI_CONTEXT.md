@@ -2692,3 +2692,14 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 - Local execution is optional for coding/debugging and is not a third persistent environment.
 - If the target environment cannot be proven, fail closed instead of assuming.
 - Canonical reference: `docs/architecture/decisions/ADR-020-ONLINE-QA-AND-PRODUCTION-ENVIRONMENTS.md`.
+
+## Sprint 27 Spec Inbox em QA
+
+- O worker QA em `f1c51f91` concluiu a extração da ficha oficial do Jeep
+  Compass Sport Flex MY2027, produto 1238, na execução
+  `bccedfe3-2e35-44ba-9444-47a063198e39`. Publicou 19 findings para revisão,
+  com 5 sugestões canônicas, 14 sem candidato e zero gravações em `product_specs`.
+- PENDENTE de revisão: a ficha mostra 1.632 mm de altura e a extração devolveu
+  1.637 mm. A seção de equipamentos de série não entrou nas propostas. As
+  dimensões, capacidade de porta-malas, potência e torque precisam de revisão
+  de correspondência com os campos ativos do catálogo.

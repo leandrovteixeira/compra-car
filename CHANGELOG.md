@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 - Sprint 27 Spec Inbox source validation
+
+The Spec Inbox can validate an existing QA extraction against verified source
+excerpts and publish only changed review proposals. PDF extraction now directs
+attention to small technical figures and standard equipment. Canonical hints
+cover common dimension, trunk, power and torque labels and require explicit
+driven-axle evidence for traction codes.
+
 ## 2026-12-07 - Sprint 27 Spec Inbox version evidence
 
 Spec PDF extraction recognizes commercial labels with a model-year suffix when
