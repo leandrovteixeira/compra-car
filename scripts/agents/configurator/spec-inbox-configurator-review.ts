@@ -9,6 +9,8 @@ import {
   type SpecInboxConfiguratorSnapshot,
 } from './spec-inbox-configurator-preview';
 import { semanticKey } from './configurator-semantic-rules';
+import type { SpecExtractionRule27 } from '@compra-car/core/agents';
+import { replayVerifiedExcerpt } from '../spec-extraction-replay';
 
 export type SpecConfiguratorReviewInput = {
   productId: number;
@@ -242,6 +244,27 @@ export async function runSpecInboxConfiguratorReview(input: {
   const sourceHost = new URL(configUrl).hostname;
   if (preview.equipment.some((row) => new URL(row.evidence.sourceUrl).hostname !== sourceHost))
     throw Error('SPEC_INBOX_CONFIGURATOR_SOURCE_INVALID');
+  const learned = await db.from('spec_extraction_rules').select('id,rule,revision')
+    .eq('brand',product.brand).eq('method','HTML_CAPTURE').order('revision',{ascending:false});
+  if (learned.error && !['42P01', 'PGRST205'].includes(learned.error.code))
+    throw Error('SPEC_EXTRACTION_RULES_UNAVAILABLE');
+  const rules = (learned.data??[]).map(row=>({...row.rule,decisionId:row.id}) as SpecExtractionRule27);
+  for (const row of preview.equipment) {
+    const proposals = replayVerifiedExcerpt(rules,{
+      method:'HTML_CAPTURE',structure:'configurator-full-capture-v1',
+      sha256:hash(JSON.stringify([row.evidence.sourceUrl,row.rawLabel,manufacturerVersionCode,product.model_year])),
+      url:row.evidence.sourceUrl,locator:'equipamentos de série',excerpt:row.rawLabel,
+      standard:row.evidence.availability==='STD',
+    });
+    for(const proposal of proposals) {
+      const spec=snapshot.catalog.find(item=>item.code===proposal.code&&item.kind===proposal.kind&&
+        (item.unit??null)===proposal.unit);
+      if(!spec || row.proposals.some(item=>item.conflict||item.spec?.code===proposal.code) ||
+        (spec.kind==='scale'&&semanticKey(spec.scaleOption??'')!==semanticKey(proposal.rawValue))) continue;
+      row.proposals.push({basis:'SEMANTIC',label:spec.label,spec,kind:spec.kind,
+        value:proposal.rawValue,unit:spec.unit,rationale:'Regra de extração aprovada '+proposal.extractionDecisionId});
+    }
+  }
   const now = new Date().toISOString();
   const selected = selectConfiguratorReviewProposals(preview, earlier);
   const findings: AgentRunBundle['findings'] = selected.map(
@@ -320,6 +343,8 @@ export async function runSpecInboxConfiguratorReview(input: {
             equipmentSourceUrl: row.equipmentSourceUrl,
             pdfRunId: validation.id,
             aliasProposal: alias?.rawLabel ?? null,
+            extractionRuleId: 'rationale' in proposal && proposal.rationale.startsWith('Regra de extração aprovada ')
+              ? proposal.rationale.split(' ').at(-1) ?? null : null,
             canonicalWrites: false,
             productSpecWrites: false,
           },

@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint 27: piloto local de replay de regras de extração de specs com
+  evidência atual e propostas supervisionadas para PDF e configurador.
+- Sprint 27: integração local do aprendizado na revisão de specs, com
+  prévia do replay e migração de regras supervisionadas para QA.
+
 ## 2026-12-07 - Independent height verification in Spec Inbox
 
 PDF vehicle height stays in the audit payload until an independently checked

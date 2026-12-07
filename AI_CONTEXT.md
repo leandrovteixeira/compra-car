@@ -2739,3 +2739,8 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   veículo antes de gerar proposta documental. As regressões cobrem 1.632 mm
   no Sport e 1.628 mm no Longitude. O replay local dos casos Longitude
   separou variantes de carregador, eixo motriz e observações compostas.
+- O piloto local de aprendizado de extração reaplica transformações
+  supervisionadas sobre segmentos de PDF e HTML. A proposta de integração
+  e de revisão está em `docs/agents/S27_SPEC_EXTRACTION_LEARNING.md`.
+- A integração local preserva as branches distintas de web e worker.
+  A migração e o RPC foram exercitados em transação revertida no QA.

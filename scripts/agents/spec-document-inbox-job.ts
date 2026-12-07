@@ -2,6 +2,8 @@
  * No autoapproval, canonical value write or MY derivation from filenames.
  */
 import {createHash,randomUUID} from 'node:crypto';
+import type {SpecExtractionRule27} from '@compra-car/core/agents';
+import {replayVerifiedExcerpt} from './spec-extraction-replay';
 import {extractManufacturerPdfClaims27,type ExtractedManufacturerClaim} from '@compra-car/adapter-openai';
 import {classifySupervisedSpecClaims27,
  type SupervisedSpecCatalog27,type SupervisedSpecAlias27} from '@compra-car/core/agents';
@@ -181,8 +183,21 @@ export async function runInboxSpecDocument(input:{
    if(error)throw Error('SPEC_INBOX_USAGE_WRITE_FAILED');
   }
  });
+ const learned=validation?await db.from('spec_extraction_rules').select('id,rule,revision')
+  .eq('brand',input.brand).eq('method','PDF_VERIFIED_TEXT').order('revision',{ascending:false}):null;
+ if(learned?.error&&!['42P01','PGRST205'].includes(learned.error.code))throw Error('SPEC_EXTRACTION_RULES_UNAVAILABLE');
+ const rules=(learned?.data??[]).map(row=>({...row.rule,decisionId:row.id}) as SpecExtractionRule27);
+ const claims=extracted.claims.map(claim=>{
+  if(!validation?.corrected.has(claimKey(claim.label)))return claim;
+  const [verified]=replayVerifiedExcerpt(rules,{
+   method:'PDF_VERIFIED_TEXT',structure:'operator-verified-pdf',sha256:s.sha256,url:sourceUrl,
+   locator:String(claim.page),excerpt:claim.sourceExcerpt,standard:true,
+  }).filter(x=>x.code==='DM_0003'&&x.kind===claim.kind&&x.unit===claim.unit);
+  return verified&&requiresIndependentPdfHeightEvidence(claim)&&
+   verified.rawValue===claim.rawValue.replaceAll('.','')?{...claim,rawValue:verified.rawValue}:claim;
+ });
  const extraction={
-  claims:extracted.claims,documentYearEvidence:extracted.declaredYearEvidence,
+  claims,documentYearEvidence:extracted.declaredYearEvidence,
   documentIdentityEvidence:extracted.declaredVersionEvidence,
   changeEvidence:'Document attested for variant only; MY change monitoring required',
   costUsd:extracted.estimatedCostUsd
@@ -242,6 +257,7 @@ export async function runInboxSpecDocument(input:{
        corroboration:s.validation!.additions.find(added=>claimKey(added.label)===claimKey(o.label))?.corroboration??null,
        configuratorUrl:validation.added.has(claimKey(o.label))?s.validation!.configuratorUrl:null}:{}),
       sourceExcerpt:claim.sourceExcerpt,sourcePage:claim.page,
+      extractionVerified:validation?.corrected.has(claimKey(o.label))===true,
       sourceFileName:s.fileName,sourceAuthority:'OPERATOR_UPLOADED_UNVERIFIED',
       documentedMyEvidence:extraction.documentYearEvidence,
       carryover:'REVIEW_REQUIRED_NO_AUTO_MY_INFERENCE',
