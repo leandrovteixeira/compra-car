@@ -843,7 +843,10 @@ for (;;) {
             const specReplayCode=job.input.specDocumentSemanticReplayRunId &&
         error instanceof Error && /^SPEC_REPLAY_[A-Z0-9_]{3,85}$/u.test(error.message)
         ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??'AGENT_JOB_EXECUTION_FAILED';
+      const inboxCode=job.input.specDocumentInbox && error instanceof Error &&
+        /^SPEC_(?:INBOX|PDF|SUPERVISED)_[A-Z0-9_]{3,70}$/u.test(error.message)
+        ?error.message:null;
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         await fail(job.id,failureCode);

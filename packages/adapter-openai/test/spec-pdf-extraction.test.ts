@@ -72,6 +72,23 @@ describe('manufacturer PDF supervised adapter',()=>{
   expect(result.declaredYearEvidence).toBe('2026');
   expect(result.claims).toHaveLength(1);
  });
+ it.each([
+  ['Jeep Compass Sport Flex', 'Dados técnicos modelo 2027', true],
+  ['Jeep Compass Sport Flex', 'Dados técnicos modelo 2026', false],
+  ['Jeep Compass Longitude Flex', 'Dados técnicos modelo 2027', false],
+ ])('checks a dated commercial label against separate PDF evidence (%s, %s)',async(version,year,valid)=>{
+  const mock={...response(),output_text:JSON.stringify({
+   modelYearEvidence:year,versionEvidence:version,
+   claims:[{ordinal:1,page:1,label:'Torque máximo',kind:'numeric',
+     rawValue:'270',unit:'Nm',sourceExcerpt:'Torque máximo 270 Nm'}]
+  })} as unknown as Response;
+  const extraction=extractManufacturerPdfClaims27({
+   source:{...source,brand:'Jeep',model:'Compass',version:'SPORT FLEX 2027',operatorUploaded:true},
+   apiKey:'test',transport:async()=>mock
+  });
+  if(valid) await expect(extraction).resolves.toMatchObject({declaredYearEvidence:year,declaredVersionEvidence:version});
+  else await expect(extraction).rejects.toThrow('SPEC_PDF_MY_VERSION_UNVERIFIED');
+ });
  it('does not accept a different commercial version in uploaded PDF',async()=>{
   const operator={...source,brand:'Leapmotor',model:'B10',
    version:'Ultra-Híbrido',modelYear:2027,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 - Sprint 27 Spec Inbox version evidence
+
+Spec PDF extraction recognizes commercial labels with a model-year suffix when
+the document prints the version and the matching model year separately. QA
+worker diagnostics retain stable Spec Inbox and PDF validation codes.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
 Added a local additive SQL draft for immutable intelligence units, receipts,

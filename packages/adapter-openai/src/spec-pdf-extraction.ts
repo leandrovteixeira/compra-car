@@ -104,9 +104,13 @@ export async function extractManufacturerPdfClaims27(input:{
  const year=String(p.modelYearEvidence??''),version=String(p.versionEvidence??'');
  const normalizedVersion=version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
  const normalizedTarget=s.version.normalize('NFD').replace(/[\u0300-\u036f]/gu,'').toLowerCase();
+ const targetWithYear = /^(.*?)\s+(\d{4})$/u.exec(normalizedTarget.trim());
+ const separateYearEvidence = targetWithYear?.[2] === String(s.modelYear) &&
+   (year.match(/\b\d{4}\b/gu) ?? []).includes(String(s.modelYear)) &&
+   normalizedVersion.includes(targetWithYear[1]!);
  if((!s.operatorUploaded&&!year.includes(String(s.modelYear)))||
    (s.operatorUploaded&&!normalizedVersion.includes(s.model.toLowerCase()))||
-   !normalizedVersion.includes(normalizedTarget)||
+   (!normalizedVersion.includes(normalizedTarget)&&!separateYearEvidence)||
    !Array.isArray(p.claims)||p.claims.length<1||p.claims.length>180)
    throw new Error('SPEC_PDF_MY_VERSION_UNVERIFIED');
  const seen=new Set<number>();
