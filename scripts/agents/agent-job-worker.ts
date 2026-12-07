@@ -21,6 +21,7 @@ import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview
 import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
 import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
 import {runInboxSpecDocument,type SpecInboxSource} from './spec-document-inbox-job';
+import {runSpecInboxConfiguratorReview,type SpecConfiguratorReviewInput} from './configurator/spec-inbox-configurator-review';
 import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
@@ -68,6 +69,7 @@ type JobRow = {
     officialLeapmotorHtmlSpecProductId?: number;
     leapmotorConfiguratorSpec?: {productId:number;url:string;probeOnly?:boolean};
     specDocumentInbox?: SpecInboxSource;
+    specInboxConfiguratorReview?: SpecConfiguratorReviewInput;
     specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
     xlsAliasReusePreviewOnly?: boolean;
@@ -228,6 +230,18 @@ async function execute(job: JobRow) {
       await complete(job.id,result.runId);
       await journal('SUCCESS',result.runId);
       log('Spec Inbox semantic replay: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.specInboxConfiguratorReview){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR')
+        throw new Error('SPEC_INBOX_CONFIGURATOR_QA_SCOPE_DENIED');
+      const result=await runSpecInboxConfiguratorReview({
+        db:client,jobId:job.id,createdAt:job.created_at,brand:job.brand,
+        source:job.input.specInboxConfiguratorReview,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Spec Inbox configurator review: '+JSON.stringify(result));
       return;
     }
     if(job.input.specDocumentInbox){
@@ -855,7 +869,7 @@ for (;;) {
             const specReplayCode=job.input.specDocumentSemanticReplayRunId &&
         error instanceof Error && /^SPEC_REPLAY_[A-Z0-9_]{3,85}$/u.test(error.message)
         ?error.message:null;
-      const inboxCode=job.input.specDocumentInbox && error instanceof Error &&
+      const inboxCode=(job.input.specDocumentInbox||job.input.specInboxConfiguratorReview) && error instanceof Error &&
         /^SPEC_(?:INBOX|PDF|SUPERVISED)_[A-Z0-9_]{3,70}$/u.test(error.message)
         ?error.message:null;
       const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??'AGENT_JOB_EXECUTION_FAILED';

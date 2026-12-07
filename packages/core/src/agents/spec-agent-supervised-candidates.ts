@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {normalizeAliasLabel} from '../agent-platform/canonical-alias-contract';
-import {isDocumentTractionLabel27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
+import {hasDocumentValueSpecificOptions27,isDocumentTractionLabel27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
 
 /** Read-only, brand-independent source claim reconciliation.
  * An exact label is an identification hint, NOT proof of canonical equivalence;
@@ -51,7 +51,7 @@ export function classifySupervisedSpecClaims27(input:{
     const aliasCodes=traction?[]:[...new Set(input.aliases.filter(a=>a.approved&&
       [normalized,normalizedRaw].includes(normalizeAliasLabel(a.label))&&canonical.has(a.specCode)&&
       eligible(canonical.get(a.specCode)!)).map(a=>a.specCode))].sort();
-    const exactCodes=traction?[]:[...new Set(input.catalog.filter(c=>
+    const exactCodes=hasDocumentValueSpecificOptions27(claim.label)?[]:[...new Set(input.catalog.filter(c=>
       eligible(c)&&normalizeAliasLabel(c.label)===normalized).map(c=>c.code))].sort();
     // Deterministic semantic hints are review candidates, never approved mappings.
     // A PDF kind (e.g. numeric seat adjustment positions) may not have the

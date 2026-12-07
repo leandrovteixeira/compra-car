@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-07 - Spec Inbox configurator review in QA
+
+The existing QA worker can stage typed configurator proposals from a verified
+capture and linked PDF runs. Equivalent earlier findings are skipped and
+package-dependent evidence is retained separately in the run summary.
+
+## 2026-12-07 - Spec Inbox configurator dry-run
+
+The Spec Inbox preview reads the Browser Worker full-capture contract and the
+document extraction for one verified product. It keeps source evidence and
+package conditions, reports typed catalog suggestions and proposes only
+reviewable aliases. The preview makes no canonical writes.
+
+## 2026-12-07 - Spec review of compound powertrain claims
+
+Document matching uses explicitly reported transmission technology, gear
+count, turbo and fuel to suggest individual catalog options for review.
+PDF extraction requests separate typed claims for those source facts.
+
 ## 2026-12-07 - Sprint 27 Spec Inbox source validation
 
 The Spec Inbox can validate an existing QA extraction against verified source

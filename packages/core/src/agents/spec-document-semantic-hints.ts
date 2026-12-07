@@ -30,6 +30,7 @@ const rules:readonly Rule[]=[
  {pattern:/^torque (?:do )?motor eletrico/u,codes:['PW_0026'],note:'POSITION_NOT_PROVEN'},
  {pattern:/^potencia(?: maxima| motor a combustao)?$/u,codes:['PW_0011']},
  {pattern:/^torque(?: maximo| motor a combustao)?$/u,codes:['PW_0012']},
+ {pattern:/^(?:numero|quantidade) de (?:marchas|velocidades)$/u,codes:['PW_0020']},
  {pattern:/^autonomia eletrica$/u,codes:['OW_0007'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
  {pattern:/^autonomia combinada$/u,codes:['OW_0008'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
  {pattern:/^central multimidia/u,codes:['CO_0019']},
@@ -86,10 +87,57 @@ const rules:readonly Rule[]=[
 const unit=(u:string|null|undefined)=>(u??'').toLowerCase().trim()
  .replace('kw/h','kwh').replace('km/h','km/h').replace('kg','kg')
  .replace(/^(?:litros?|l)$/u,'l')
+ .replace(/^(?:marchas|velocidades|unidades?)$/u,'unit')
  .replace('polegadas','inch').replace('polegada','inch').replace('km/l','km/l');
 
 export function isDocumentTractionLabel27(label:string):boolean {
  return /^tracao(?: (?:dianteira|traseira|integral))?$/u.test(normalizeAliasLabel(label));
+}
+
+const transmissionLabel = /^(?:transmissao|transmission|cambio|gearbox)$/u;
+const engineLabel = /^(?:motorizacao|motorization|motorisation)$/u;
+const fuelLabel = /^(?:tipo de combustivel|fuel type)$/u;
+
+export function hasDocumentValueSpecificOptions27(label:string):boolean {
+ const text=normalizeAliasLabel(label);
+ return isDocumentTractionLabel27(text)||transmissionLabel.test(text)||
+   engineLabel.test(text)||fuelLabel.test(text)||text==='turbo';
+}
+
+function documentedPowertrainOptions(claim:SupervisedSpecClaim27,text:string):readonly string[] {
+ const value=normalizeAliasLabel(claim.rawValue+' '+(claim.unit??''));
+ if(transmissionLabel.test(text)){
+  const options=[
+   [/\b(?:cvt|continuamente variavel)\b/u,'PW_0018'],
+   [/\b(?:dct|dupla embreagem|dual clutch)\b/u,'PW_0017'],
+   [/\b(?:dht|hibrida dedicada)\b/u,'PW_0019'],
+   [/\b(?:manual|mt)\b/u,'PW_0016'],
+  ] as const;
+  const types=options.filter(([pattern])=>pattern.test(value)).map(([,code]):string=>code);
+  if(!types.length&&/\b(?:automatic[ao]?|at)\b/u.test(value))types.push('PW_1045');
+  const gears=claim.kind==='numeric'&&/^\d+$/u.test(claim.rawValue.trim())&&
+    /\b(?:marchas|velocidades|gears|speeds)\b/u.test(value);
+  return [...(types.length===1?types:[]),...(gears?['PW_0020']:[])];
+ }
+ const flex=/\bflex\b/u.test(value)?['PW_FUEL_003']:[];
+ const hasTurbo=/\bturbo\b/u.test(value)&&!/\b(?:sem|without) turbo\b/u.test(value);
+ const directInjection=/\b(?:injecao direta|direct injection)\b/u.test(value)&&
+  !/\b(?:sem|without) (?:injecao direta|direct injection)\b/u.test(value);
+ const turbo=hasTurbo?[directInjection?'PW_0007':'PW_0006']:[];
+ if(engineLabel.test(text))return [...flex,...turbo];
+ if(fuelLabel.test(text)){
+  const fuels=[
+   [/\b(?:gasolina|gasoline)\b/u,'PW_FUEL_001'],
+   [/\b(?:etanol|ethanol)\b/u,'PW_FUEL_002'],
+   [/\bflex\b/u,'PW_FUEL_003'],
+   [/\bdiesel\b/u,'PW_FUEL_004'],
+   [/\b(?:hidrogenio|hydrogen)\b/u,'PW_FUEL_005'],
+   [/\b(?:eletric[ao]|electric)\b/u,'PW_FUEL_006'],
+  ] as const;
+  const matches=fuels.filter(([pattern])=>pattern.test(value)).map(([,code])=>code);
+  return matches.length===1?matches:[];
+ }
+ return turbo.length?turbo:/^(?:aspirado|naturally aspirated)$/u.test(value)?['PW_1008']:[];
 }
 export function suggestDocumentSemanticCandidates27(input:{
  claim:SupervisedSpecClaim27;
@@ -112,7 +160,9 @@ export function suggestDocumentSemanticCandidates27(input:{
   ? tractionOptions.filter(([signal])=>signal.test(value)).map(([,code])=>code)
   : [];
  if(traction && (input.claim.kind!=='scale'||axleCodes.length!==1))return [];
- const rule=traction?{codes:axleCodes}:rules.find(r=>r.pattern.test(text));
+ const rule=traction?{codes:axleCodes}:hasDocumentValueSpecificOptions27(text)
+  ? {codes:documentedPowertrainOptions(input.claim,text)}
+  : rules.find(r=>r.pattern.test(text));
  if(rule)for(const code of rule.codes){
   const target=catalog.get(code);if(!target)continue;
   if(traction&&target.kind!=='scale')continue;

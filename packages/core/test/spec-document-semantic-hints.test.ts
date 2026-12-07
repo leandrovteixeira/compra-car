@@ -60,4 +60,30 @@ describe('document semantic candidate reconciliation',()=>{
    status:'MATCHED_ALIAS',matchCode:'SF_0029',requiresReview:false
   });
  });
+ it.each([
+  ['transmission','6','marchas automático','numeric',['PW_0020','PW_1045']],
+  ['Transmissão','CVT automático',null,'scale',['PW_0018']],
+  ['Câmbio','manual',null,'scale',['PW_0016']],
+  ['Número de marchas','6','marchas','numeric',['PW_0020']],
+  ['Transmissão','6',null,'numeric',[]],
+  ['motorization','Turbo Flex',null,'binary',['PW_0006','PW_FUEL_003']],
+  ['Motorização','Turbo com injeção direta',null,'scale',['PW_0007']],
+  ['Motorização','Turbo sem injeção direta',null,'scale',['PW_0006']],
+  ['Tipo de combustível','diesel',null,'scale',['PW_FUEL_004']],
+  ['Tipo de combustível','gasolina ou etanol',null,'scale',[]],
+  ['peso máximo rebocável (reboque sem freio)','400','kg','numeric',[]],
+ ] as const)('uses explicit evidence and canonical options for %s (%s)',(label,rawValue,unit,kind,codes)=>{
+  const scale=[
+   ['PW_1045','Transmissão'],['PW_0016','Transmissão'],['PW_0017','Transmissão'],
+   ['PW_0018','Transmissão'],['PW_0019','Transmissão'],['PW_0006','Turbo'],
+   ['PW_0007','Turbo'],['PW_FUEL_001','Tipo de combustível'],
+   ['PW_FUEL_002','Tipo de combustível'],['PW_FUEL_003','Tipo de combustível'],
+   ['PW_FUEL_004','Tipo de combustível'],
+  ].map(([code,name])=>({id:code!,code:code!,label:name!,kind:'scale' as const}));
+  const [result]=classifySupervisedSpecClaims27({...basis,catalog:[
+   ...scale,{id:'PW_0020',code:'PW_0020',label:'Número de velocidades',kind:'numeric',unit:'unit'},
+   {id:'DM_0011',code:'DM_0011',label:'Capacidade máxima de tração (kg)',kind:'numeric',unit:'kg'},
+  ],claims:[{ordinal:1,page:1,label,rawValue,unit,kind}]});
+  expect(result).toMatchObject({candidateCodes:codes,requiresReview:true,matchCode:null});
+ });
 });

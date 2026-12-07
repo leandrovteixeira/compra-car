@@ -79,6 +79,7 @@ export async function extractManufacturerPdfClaims27(input:{
    'Before returning a numeric claim, re-read each digit in its own source row and preserve the exact printed number in the excerpt. Do not confuse overall vehicle height with ground clearance.',
    'Read standard equipment separately from optional packages. Extract airbag count and explicitly printed positions, rear camera, headlamp technology, and the standard multimedia screen size when printed. Keep an optional larger screen separate from standard equipment.',
    'Return camera and headlamp technology as scale options. A 4x2 ratio does not specify which axle is driven; report front, rear, or all-wheel drive only when the source states it.',
+   'For composite facts, emit separate typed claims when explicit: transmission technology as a scale, gear count as a number in units, turbo technology and fuel type as separate scales. Never treat the gear count as the transmission type or infer direct injection from Turbo Flex.',
    'Supply literal excerpts proving the model year if present and exact commercial version from the document.',
    s.operatorUploaded?
     'This PDF was uploaded by a human operator. Require the model and commercial variant in the DOCUMENT CONTENT; do not require the target MY to appear, do not infer MY from filename. Report the actual printed MY, if any. Same-generation prior-MY facts are only candidates until a separate verified change-monitoring and carry-over check. Exclude any line marked VALIDAR, TBD or unclear.':

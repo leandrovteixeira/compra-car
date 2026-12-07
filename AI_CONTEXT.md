@@ -2703,3 +2703,21 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   1.637 mm. A seção de equipamentos de série não entrou nas propostas. As
   dimensões, capacidade de porta-malas, potência e torque precisam de revisão
   de correspondência com os campos ativos do catálogo.
+- A validação `a6ae10d1-ee5b-467c-889b-55e1c0ca31f8` reutilizou o mesmo PDF e
+  corroborou quatro equipamentos no configurador Sport MY2027. Foram 23
+  observações, 14 com sugestão canônica e 12 novos findings pendentes. A
+  altura corrigida é 1.632 mm. A tração 4x2 segue sem código por falta de
+  especificação do eixo motriz. A execução original e `product_specs`
+  permaneceram intactos.
+- Na auditoria posterior do configurador Sport MY2027, 4 de 41 linhas
+  estavam totalmente representadas, 2 parcialmente e 35 ausentes dos
+  23 dados da validação. Entre os 9 sem código, câmbio e motorização tinham
+  equivalências compostas. O matcher local passou a sugerir as opções
+  separadamente conforme a evidência. A auditoria não alterou findings
+  ou valores de produto.
+- A prévia integrada em `scripts/agents/configurator/spec-inbox-configurator-preview.ts`
+  recebe o lote v1 do Browser Worker e as observações da ficha para um
+  produto verificado. No Compass Sport MY2027 (1238), a captura original
+  trouxe 41 itens, 40 de série e um condicionado ao S-Design. Com os
+  23 dados da ficha, a prévia sugeriu 38 códigos distintos e 9 aliases
+  para revisão, sem escrita canônica.
