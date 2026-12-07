@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {normalizeAliasLabel} from '../agent-platform/canonical-alias-contract';
-import {documentedEquipmentEquivalence27,hasDocumentValueSpecificOptions27,isDocumentTractionLabel27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
+import {documentedEquipmentEquivalence27,hasDocumentValueSpecificOptions27,isDocumentTractionLabel27,isDocumentUnspecifiedCharger27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
 
 /** Read-only, brand-independent source claim reconciliation.
  * An exact label is an identification hint, NOT proof of canonical equivalence;
@@ -48,12 +48,13 @@ export function classifySupervisedSpecClaims27(input:{
       c.kind===claim.kind && (claim.kind!=='numeric'||
         !claim.unit||!c.unit||claim.unit.trim().toLowerCase()===c.unit.trim().toLowerCase());
     const traction=isDocumentTractionLabel27(claim.label);
+    const unresolvedCharger=isDocumentUnspecifiedCharger27(claim.label);
     const equivalent=documentedEquipmentEquivalence27(claim.label);
-    const aliasCodes=traction?[]:[...new Set(input.aliases.filter(a=>a.approved&&
+    const aliasCodes=traction||unresolvedCharger?[]:[...new Set(input.aliases.filter(a=>a.approved&&
       ([normalized,normalizedRaw].includes(normalizeAliasLabel(a.label))||
         (equivalent!==undefined&&documentedEquipmentEquivalence27(a.label)===equivalent))&&canonical.has(a.specCode)&&
       eligible(canonical.get(a.specCode)!)).map(a=>a.specCode))].sort();
-    const exactCodes=hasDocumentValueSpecificOptions27(claim.label)?[]:[...new Set(input.catalog.filter(c=>
+    const exactCodes=unresolvedCharger||hasDocumentValueSpecificOptions27(claim.label)?[]:[...new Set(input.catalog.filter(c=>
       eligible(c)&&normalizeAliasLabel(c.label)===normalized).map(c=>c.code))].sort();
     // Deterministic semantic hints are review candidates, never approved mappings.
     // A PDF kind (e.g. numeric seat adjustment positions) may not have the
@@ -65,7 +66,7 @@ export function classifySupervisedSpecClaims27(input:{
     const hints=hinted.map(x=>x.code);
     const canReuseAlias=aliasCodes.length===1&&(!provenLabel||
       (hints.length===1&&hints[0]===aliasCodes[0]&&exactCodes.every(code=>code===hints[0])));
-    const status=canReuseAlias?'MATCHED_ALIAS':provenLabel||traction||aliasCodes.length>0||
+    const status=canReuseAlias?'MATCHED_ALIAS':provenLabel||traction||unresolvedCharger||aliasCodes.length>0||
       exactCodes.length>0||hints.length>0?'SPEC_AMBIGUOUS':'SPEC_NEW';
     const matchCode=status==='MATCHED_ALIAS'?aliasCodes[0]!:null;
     const candidateCodes=provenLabel&&!hints.length?[]:status==='MATCHED_ALIAS'?aliasCodes:

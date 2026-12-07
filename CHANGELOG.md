@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 - Independent height verification in Spec Inbox
+
+PDF vehicle height stays in the audit payload until an independently checked
+excerpt confirms the millimetre value. Catalog hints distinguish internal
+mirrors, measured wheel diameter and built-in GPS. Unspecified charger options
+remain pending.
+
 ## 2026-12-07 - Spec Inbox multi-source review with confirmed aliases
 
 Document-only validation preserves distinct findings that share a label and

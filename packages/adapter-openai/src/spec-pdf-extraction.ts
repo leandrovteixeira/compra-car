@@ -77,6 +77,7 @@ export async function extractManufacturerPdfClaims27(input:{
    'Report page and short source excerpt supporting each claim, including raw value and unit.',
    'Systematically read every page region: technical tables, labeled images, and all columns of standard equipment. Inspect small or image-only text; do not stop after the technical table.',
    'Before returning a numeric claim, re-read each digit in its own source row and preserve the exact printed number in the excerpt. Do not confuse overall vehicle height with ground clearance.',
+   'Use separate claims for wheel material and wheel diameter, and for the screen size and integrated navigation. Do not infer the type of a charger or driven axle from an unspecified label.',
    'Read standard equipment separately from optional packages. Extract airbag count and explicitly printed positions, rear camera, headlamp technology, and the standard multimedia screen size when printed. Keep an optional larger screen separate from standard equipment.',
    'Return camera and headlamp technology as scale options. A 4x2 ratio does not specify which axle is driven; report front, rear, or all-wheel drive only when the source states it.',
    'For composite facts, emit separate typed claims when explicit: transmission technology as a scale, gear count as a number in units, turbo technology and fuel type as separate scales. Never treat the gear count as the transmission type or infer direct injection from Turbo Flex.',

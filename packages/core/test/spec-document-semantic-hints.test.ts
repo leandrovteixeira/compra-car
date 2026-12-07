@@ -14,6 +14,25 @@ const catalog=[
 const basis={brand:'Leapmotor',model:'B10',version:'Ultra-Híbrido',
  modelYear:2027,documentSha256:'a'.repeat(64),catalog,aliases:[]};
 describe('document semantic candidate reconciliation',()=>{
+ it.each([
+  ['retrovisor interno eletrocromico','present','binary',null,['IN_0049']],
+  ['rodas de liga leve','18','numeric','inch',['EX_0002']],
+  ['central multimídia com comando de voz avançado e GPS','present','binary',null,['CO_0024']],
+  ['carregador de celular por indução','present','binary',null,[]],
+ ] as const)('keeps only evidence-backed options for %s',(label,rawValue,kind,unit,codes)=>{
+  const actual=[
+   {id:'mirror-out',code:'EX_0033',label:'Retrovisor externo eletrocrômico',kind:'binary' as const},
+   {id:'mirror-in',code:'IN_0049',label:'Espelho retrovisor interno eletrocrômico',kind:'binary' as const},
+   {id:'wheel',code:'EX_0001',label:'Rodas de liga leve',kind:'binary' as const},
+   {id:'rim',code:'EX_0002',label:'Diâmetro das rodas',kind:'numeric' as const,unit:'inch'},
+   {id:'screen',code:'CO_0019',label:'Central multimídia',kind:'numeric' as const,unit:'inch'},
+   {id:'gps',code:'CO_0024',label:'Sistema built-in de navegação GPS',kind:'binary' as const},
+   ...['CO_0014','CO_0015','CO_1014'].map(code=>({id:code,code,label:'Carregador de celular por indução',kind:'scale' as const})),
+  ];
+  const [result]=classifySupervisedSpecClaims27({...basis,catalog:actual,
+   claims:[{ordinal:1,page:1,label,rawValue,kind,unit}]});
+  expect(result).toMatchObject({candidateCodes:codes,requiresReview:true});
+ });
  it('finds code candidates for real B10 labels without creating new specs',()=>{
   const claims=[
    {ordinal:1,page:19,label:'0 – 100 km/h',kind:'numeric' as const,unit:'s',rawValue:'7,8'},

@@ -1,7 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { mergeVerifiedInboxClaims } from '../spec-document-inbox-job';
+import { mergeVerifiedInboxClaims, requiresIndependentPdfHeightEvidence } from '../spec-document-inbox-job';
 
 describe('Spec Inbox source verification', () => {
+  it.each([['1.637','1.632'],['1.629','1.628']])(
+    'requires an independent read of the height: OCR %s, verified %s',
+    (ocr,verified)=>{
+      const claim={ordinal:1,page:1,label:'altura do veículo',rawLabel:'altura do veículo',
+        kind:'numeric' as const,rawValue:ocr,unit:'mm',
+        sourceExcerpt:'ALTURA DO VEÍCULO (MM.): '+ocr+' / ALTURA DO SOLO (MM.): 205'};
+      expect(requiresIndependentPdfHeightEvidence(claim)).toBe(true);
+      expect(requiresIndependentPdfHeightEvidence({...claim,label:'altura do solo'})).toBe(false);
+      const confirmed={...claim,rawValue:verified.replace('.',''),
+        sourceExcerpt:'ALTURA DO VEÍCULO (MM): '+verified+' / ALTURA DO SOLO (MM): 205'};
+      expect(mergeVerifiedInboxClaims([claim],{corrections:[confirmed],additions:[]}).claims[0]?.rawValue)
+        .toBe(verified.replace('.',''));
+      expect(()=>mergeVerifiedInboxClaims([claim],{
+        corrections:[{...confirmed,sourceExcerpt:claim.sourceExcerpt}],additions:[],
+      })).toThrow('SPEC_INBOX_VALIDATION_CLAIM_INVALID');
+    },
+  );
   it('keeps the original extract and uses the verified PDF height and corroborated equipment', () => {
     const height = {
       ordinal: 1,

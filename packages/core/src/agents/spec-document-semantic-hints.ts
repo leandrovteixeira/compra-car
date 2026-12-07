@@ -47,14 +47,15 @@ const rules:readonly Rule[]=[
  {pattern:/^(?:numero|quantidade) de (?:marchas|velocidades)$/u,codes:['PW_0020']},
  {pattern:/^autonomia eletrica$/u,codes:['OW_0007'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
  {pattern:/^autonomia combinada$/u,codes:['OW_0008'],note:'MEASUREMENT_CYCLE_NOT_PROVEN'},
- {pattern:/^central multimidia/u,codes:['CO_0019']},
+ {pattern:/^central multimidia$/u,codes:['CO_0019']},
+ {pattern:/^central multimidia(?: com tela)? com comando de voz avancado e gps$/u,codes:['CO_0024']},
  {pattern:/^painel de instrumentos (?:digital|lcd)/u,codes:['CO_0017']},
  {pattern:/^theater sound system/u,codes:['CO_0027'],note:'SPEAKER_COUNT_REQUIRES_CHECK'},
  {pattern:/^android auto e apple carplay/u,codes:['CO_0022','CO_0023','CO_1003']},
  {pattern:/^gps integrado/u,codes:['CO_0024']},
  {pattern:/^conexao 4g com atualizacoes remotas/u,codes:['CO_0025']},
  {pattern:/^leap connect/u,codes:['CO_0008']},
- {pattern:/^carregador de celular por inducao/u,codes:['CO_0014','CO_0015','CO_1014']},
+ {pattern:/^retrovisor interno eletrocromico$/u,codes:['IN_0049']},
  {pattern:/^a c digital com saida/u,codes:['CO_0041']},
  {pattern:/^auto hold/u,codes:['SF_0030']},
  {pattern:/^freio de estacionamento eletronico/u,codes:['SF_0029']},
@@ -100,12 +101,16 @@ const rules:readonly Rule[]=[
 ] as const;
 const unit=(u:string|null|undefined)=>(u??'').toLowerCase().trim()
  .replace('kw/h','kwh').replace('km/h','km/h').replace('kg','kg')
- .replace(/^(?:litros?|l)$/u,'l')
+ .replace(/^(?:litros?|liters?|litres?|l)$/u,'l')
  .replace(/^(?:marchas|velocidades|unidades?)$/u,'unit')
  .replace('polegadas','inch').replace('polegada','inch').replace('km/l','km/l');
 
 export function isDocumentTractionLabel27(label:string):boolean {
  return /^tracao(?: (?:dianteira|traseira|integral))?$/u.test(normalizeAliasLabel(label));
+}
+
+export function isDocumentUnspecifiedCharger27(label:string):boolean {
+ return /^(?:carregador de celular por inducao|carregamento de celular por inducao)$/u.test(normalizeAliasLabel(label));
 }
 
 const transmissionLabel = /^(?:transmissao|transmission|cambio|gearbox)$/u;
@@ -162,6 +167,12 @@ export function suggestDocumentSemanticCandidates27(input:{
  if(!Number.isInteger(limit)||limit<1||limit>20)throw Error('SPEC_SEMANTIC_HINT_LIMIT');
  const text=normalizeAliasLabel(input.claim.label);
  const catalog=new Map(input.catalog.map(c=>[c.code,c]));
+ if(isDocumentUnspecifiedCharger27(text))return [];
+ if(input.claim.kind==='numeric'&&unit(input.claim.unit)==='inch'&&/^rodas(?: de liga leve)?$/u.test(text)){
+  const diameter=catalog.get('EX_0002');
+  return diameter?.kind==='numeric'&&unit(diameter.unit)==='inch'
+   ?[{code:diameter.code,score:0.98,reason:'CONCEPT_REVIEW'}]:[];
+ }
  const equivalent=documentedEquipmentEquivalence27(input.claim.label);
  if(equivalent){
   const spec=catalog.get(equivalent);

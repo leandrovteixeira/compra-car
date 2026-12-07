@@ -21,6 +21,18 @@ type Source=SpecInboxSource;
 const sha=(text:string)=>createHash('sha256').update(text).digest('hex');
 const claimKey=(label:string)=>label.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 
+export function requiresIndependentPdfHeightEvidence(claim:Pick<ExtractedManufacturerClaim,'label'|'kind'>):boolean {
+ return claim.kind==='numeric'&&/^(?:altura(?: total| externa)?(?: do veiculo)?|(?:overall|vehicle) height)(?:\s*\(mm\))?$/u.test(claimKey(claim.label));
+}
+
+function verifiedHeightMatchesExcerpt(claim:Pick<VerifiedClaim,'unit'|'rawValue'|'sourceExcerpt'>):boolean {
+ if(claim.unit?.trim().toLowerCase()!=='mm')return false;
+ const literal=/\b(?:altura(?: total| externa)?(?: do ve[ií]culo)?|(?:overall|vehicle) height)\s*(?:\(mm\.?\))?\s*:\s*(\d{1,3}(?:\.\d{3})+|\d{3,4})(?![\d.,])/iu.exec(claim.sourceExcerpt)?.[1];
+ const value=claim.rawValue.trim();
+ return !!literal&&/^(?:\d{3,4}|\d{1,3}(?:\.\d{3})+)$/u.test(value)&&
+  literal.replaceAll('.','')===value.replaceAll('.','');
+}
+
 function officialEvidenceUrl(value:string):URL {
  const url=new URL(value);
  if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash)
@@ -31,25 +43,30 @@ function officialEvidenceUrl(value:string):URL {
 export function mergeVerifiedInboxClaims(
  baseline:readonly ExtractedManufacturerClaim[],
  validation:Pick<Validation,'corrections'|'additions'>,
+ heldKeys:ReadonlySet<string>=new Set(),
 ) {
- const byLabel=new Map(baseline.map(claim=>[claimKey(claim.label),claim]));
- if(byLabel.size!==baseline.length)
-  throw Error('SPEC_INBOX_VALIDATION_DUPLICATE_BASELINE');
+ const rows=[...baseline];
  const corrected=new Set<string>();
  const added=new Set<string>();
  for(const [operation,claims] of [['correct',validation.corrections],['add',validation.additions]] as const){
   for(const claim of claims){
    const key=claimKey(claim.label);
-   const previous=byLabel.get(key);
+   const related=rows.filter(row=>claimKey(row.label)===key);
+   const previous=related[0];
+   const height=requiresIndependentPdfHeightEvidence(claim);
    if(!key||!claim.sourceExcerpt.trim()||!claim.rawValue.trim()||
-      (operation==='correct'&&(!previous||previous.rawValue===claim.rawValue||corrected.has(key)))||
+      (height&&!verifiedHeightMatchesExcerpt(claim))||
+      (operation==='correct'&&(related.length!==1||!previous||
+        (previous.rawValue===claim.rawValue&&!heldKeys.has(key))||corrected.has(key)))||
       (operation==='add'&&(previous||!claim.corroboration?.trim())))
     throw Error('SPEC_INBOX_VALIDATION_CLAIM_INVALID');
    (operation==='correct'?corrected:added).add(key);
-   byLabel.set(key,{...claim,rawLabel:claim.label,ordinal:previous?.ordinal??byLabel.size+1});
+   const verified={...claim,rawLabel:claim.label,ordinal:previous?.ordinal??rows.length+1};
+   if(previous)rows[rows.indexOf(previous)]=verified;
+   else rows.push(verified);
   }
  }
- return {claims:[...byLabel.values()],corrected,added};
+ return {claims:rows,corrected,added};
 }
 
 async function loadInboxValidation(db:Db,source:Source,validation:Validation,sourceUrl:string) {
@@ -66,7 +83,9 @@ async function loadInboxValidation(db:Db,source:Source,validation:Validation,sou
  const {data:rows,error:rowsError}=await db.from('agent_findings')
   .select('id,proposal,payload').eq('run_id',validation.baselineRunId).order('subject_key');
  const evidenceOnly=validation.corrections.length===0&&validation.additions.length===0;
- const expectedCount=evidenceOnly?run.summary?.reviewFindings:run.summary?.extractedClaims;
+ const held:ExtractedManufacturerClaim[]=Array.isArray(run.summary?.unverifiedVisualMeasurements)
+  ?run.summary.unverifiedVisualMeasurements:[];
+ const expectedCount=run.summary?.reviewFindings;
  if(rowsError||!rows?.length||rows.length!==expectedCount||
     rows.some(row=>row.payload?.sourceUrl!==sourceUrl))
   throw Error('SPEC_INBOX_VALIDATION_BASELINE_INVALID');
@@ -79,9 +98,10 @@ async function loadInboxValidation(db:Db,source:Source,validation:Validation,sou
    rawValue:String(p.rawValue),unit:p.inputUnit??null,sourceExcerpt:String(row.payload.sourceExcerpt)};
  });
  const merged=evidenceOnly?{claims:baseline,corrected:new Set<string>(),added:new Set<string>()}:
-  mergeVerifiedInboxClaims(baseline,validation);
+  mergeVerifiedInboxClaims([...baseline,...held.map((claim,index)=>({...claim,ordinal:baseline.length+index+1}))],
+    validation,new Set(held.map(claim=>claimKey(claim.label))));
  return {...merged,prior,baselineExtractedClaims:Number(run.summary?.extractedClaims),
-  unpersistedAliasMatches:evidenceOnly?Number(run.summary?.approvedAliasMatches??0):0,
+  unpersistedAliasMatches:Number(run.summary?.approvedAliasMatches??0),
   year:String(run.summary?.documentYearEvidence),version:String(run.summary?.documentIdentityEvidence)};
 }
 
@@ -177,8 +197,17 @@ export async function runInboxSpecDocument(input:{
   })),catalog,aliases,
  });
  const evidenceByOrdinal=new Map(extraction.claims.map(c=>[c.ordinal,c]));
+ const unverifiedVisualMeasurements=observations.flatMap(observation=>{
+  const claim=evidenceByOrdinal.get(observation.ordinal)!;
+  const height=requiresIndependentPdfHeightEvidence(claim)||observation.candidateCodes.includes('DM_0003');
+  const key=claimKey(claim.label);
+  const verified=validation&&(validation.corrected.has(key)||validation.added.has(key))&&verifiedHeightMatchesExcerpt(claim);
+  return height&&!verified?[claim]:[];
+ });
+ const unverifiedOrdinals=new Set(unverifiedVisualMeasurements.map(claim=>claim.ordinal));
 
  const findings:AgentRunBundle['findings']=observations.filter(o=>{
+  if(unverifiedOrdinals.has(o.ordinal))return false;
   if(!o.requiresReview||!validation)return o.requiresReview;
   const key=claimKey(o.label);
   if(validation.corrected.has(key)||validation.added.has(key))return true;
@@ -259,7 +288,8 @@ export async function runInboxSpecDocument(input:{
    documentChangeEvidence:extraction.changeEvidence,
    modelYearApplicability:'CARRYOVER_REVIEW_REQUIRED',
    coverageStatus:'DOCUMENT_ONLY_NOT_COMPLETE_VEHICLE',
-   withCandidates:observations.filter(o=>o.candidateCodes.length>0).length,
+   withCandidates:observations.filter(o=>o.candidateCodes.length>0&&!unverifiedOrdinals.has(o.ordinal)).length,
+   unverifiedVisualMeasurements,
    correctedClaims:validation?.corrected.size??0,addedClaims:validation?.added.size??0,
    ...(validation?{baselineExtractedClaims:validation.baselineExtractedClaims,
     unpersistedAliasMatches:validation.unpersistedAliasMatches}:{}),

@@ -2729,3 +2729,13 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   verificados de equipamentos em documentos e no configurador. A comparação
   offline preservou as decisões do Sport. O Longitude Flex MY2027 tem captura
   MVS `675CD21` e ficha oficial preparadas, mas aguarda MY e produto canônicos.
+- Com o produto QA `1239` disponível, a ficha Longitude teve 46 observações
+  na execução `6499c913-39a9-4a66-9ece-983b6b1226fe`. A revisão combinada
+  `cdbaa039-e4d2-49a2-a2b3-4b676a9bfef9` publicou 33 findings do
+  configurador sem escrita em `product_specs`. PENDENTE: a ficha traz altura
+  de 1.628 mm e o extrator registrou 1.629 mm. A interface QA passou a
+  exibir o MY uma vez quando ele já aparece na versão.
+- A correção local de qualidade exige leitura independente da altura do
+  veículo antes de gerar proposta documental. As regressões cobrem 1.632 mm
+  no Sport e 1.628 mm no Longitude. O replay local dos casos Longitude
+  separou variantes de carregador, eixo motriz e observações compostas.
