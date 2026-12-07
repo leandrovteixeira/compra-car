@@ -10,6 +10,7 @@ import { reviewGenerationDecisionAction } from '@/app/admin/agents/generation-de
 import {decideOperatorSpec,linkOperatorExistingMmv} from '@/app/admin/agents/operator-binding-actions';
 import {SpecValueReviewControls} from './spec-value-review-controls';
 import { allowsOperatorSpecLearning } from '@/application/admin/spec-operator-learning';
+import { formatReviewVehicle } from '@/application/admin/format-review-vehicle';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { ReviewStatus } from '@compra-car/core/agent-platform';
 import type { ReviewInboxRow, ReviewSort, ReviewDirection } from '@/application/admin/agent-review-inbox';
@@ -267,9 +268,9 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
     const val=subject[key];
     return typeof val==='string'||typeof val==='number'?String(val):null;
   };
-  const observed = [
+  const observed=formatReviewVehicle(
     get('brand')||row.brand,get('model')||row.model,row.version||get('officialVersionLabel'),get('modelYear'),
-  ].filter(Boolean).join(' ');
+  );
   const proposal=detail.proposal&&Array.isArray(detail.proposal.identities)
     ?detail.proposal.identities as Record<string,unknown>[]:[];
   const selected=row.selectedIdentity;
