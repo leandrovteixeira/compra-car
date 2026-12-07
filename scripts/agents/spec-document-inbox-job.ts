@@ -65,7 +65,9 @@ async function loadInboxValidation(db:Db,source:Source,validation:Validation,sou
   throw Error('SPEC_INBOX_VALIDATION_BASELINE_INVALID');
  const {data:rows,error:rowsError}=await db.from('agent_findings')
   .select('id,proposal,payload').eq('run_id',validation.baselineRunId).order('subject_key');
- if(rowsError||!rows?.length||rows.length!==run.summary?.extractedClaims||
+ const evidenceOnly=validation.corrections.length===0&&validation.additions.length===0;
+ const expectedCount=evidenceOnly?run.summary?.reviewFindings:run.summary?.extractedClaims;
+ if(rowsError||!rows?.length||rows.length!==expectedCount||
     rows.some(row=>row.payload?.sourceUrl!==sourceUrl))
   throw Error('SPEC_INBOX_VALIDATION_BASELINE_INVALID');
  const prior=new Map<string,{id:string;codes:string[]}>();
@@ -76,7 +78,10 @@ async function loadInboxValidation(db:Db,source:Source,validation:Validation,sou
   return {ordinal:index+1,page:Number(p.sourcePage),label,rawLabel:label,kind:p.kind,
    rawValue:String(p.rawValue),unit:p.inputUnit??null,sourceExcerpt:String(row.payload.sourceExcerpt)};
  });
- return {...mergeVerifiedInboxClaims(baseline,validation),prior,
+ const merged=evidenceOnly?{claims:baseline,corrected:new Set<string>(),added:new Set<string>()}:
+  mergeVerifiedInboxClaims(baseline,validation);
+ return {...merged,prior,baselineExtractedClaims:Number(run.summary?.extractedClaims),
+  unpersistedAliasMatches:evidenceOnly?Number(run.summary?.approvedAliasMatches??0):0,
   year:String(run.summary?.documentYearEvidence),version:String(run.summary?.documentIdentityEvidence)};
 }
 
@@ -178,6 +183,7 @@ export async function runInboxSpecDocument(input:{
   const key=claimKey(o.label);
   if(validation.corrected.has(key)||validation.added.has(key))return true;
   const previous=validation.prior.get(key);
+  if(!s.validation?.corrections.length&&!s.validation?.additions.length)return false;
   return !!previous&&(o.candidateCodes.length===1&&!previous.codes.includes(o.candidateCodes[0]!)||
     previous.codes.length>1&&o.candidateCodes.length===0);
  })
@@ -255,6 +261,8 @@ export async function runInboxSpecDocument(input:{
    coverageStatus:'DOCUMENT_ONLY_NOT_COMPLETE_VEHICLE',
    withCandidates:observations.filter(o=>o.candidateCodes.length>0).length,
    correctedClaims:validation?.corrected.size??0,addedClaims:validation?.added.size??0,
+   ...(validation?{baselineExtractedClaims:validation.baselineExtractedClaims,
+    unpersistedAliasMatches:validation.unpersistedAliasMatches}:{}),
    aiCalls:validation?0:1,estimatedCostUsd:extraction.costUsd,
    canonicalWrites:false,productSpecWrites:false},
   configSnapshot:{qaOnly:true,sourceAuthority:'OPERATOR_UPLOADED_UNVERIFIED',

@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {normalizeAliasLabel} from '../agent-platform/canonical-alias-contract';
-import {hasDocumentValueSpecificOptions27,isDocumentTractionLabel27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
+import {documentedEquipmentEquivalence27,hasDocumentValueSpecificOptions27,isDocumentTractionLabel27,suggestDocumentSemanticCandidates27} from './spec-document-semantic-hints';
 
 /** Read-only, brand-independent source claim reconciliation.
  * An exact label is an identification hint, NOT proof of canonical equivalence;
@@ -48,8 +48,10 @@ export function classifySupervisedSpecClaims27(input:{
       c.kind===claim.kind && (claim.kind!=='numeric'||
         !claim.unit||!c.unit||claim.unit.trim().toLowerCase()===c.unit.trim().toLowerCase());
     const traction=isDocumentTractionLabel27(claim.label);
+    const equivalent=documentedEquipmentEquivalence27(claim.label);
     const aliasCodes=traction?[]:[...new Set(input.aliases.filter(a=>a.approved&&
-      [normalized,normalizedRaw].includes(normalizeAliasLabel(a.label))&&canonical.has(a.specCode)&&
+      ([normalized,normalizedRaw].includes(normalizeAliasLabel(a.label))||
+        (equivalent!==undefined&&documentedEquipmentEquivalence27(a.label)===equivalent))&&canonical.has(a.specCode)&&
       eligible(canonical.get(a.specCode)!)).map(a=>a.specCode))].sort();
     const exactCodes=hasDocumentValueSpecificOptions27(claim.label)?[]:[...new Set(input.catalog.filter(c=>
       eligible(c)&&normalizeAliasLabel(c.label)===normalized).map(c=>c.code))].sort();
@@ -57,13 +59,16 @@ export function classifySupervisedSpecClaims27(input:{
     // A PDF kind (e.g. numeric seat adjustment positions) may not have the
     // same representation as the canonical boolean field. Such cases must
     // be reviewed rather than silently created as new dictionary entries.
-    const hinted=aliasCodes.length||exactCodes.length?[]:
+    const provenLabel=equivalent!==undefined;
+    const hinted=(aliasCodes.length||exactCodes.length)&&!provenLabel?[]:
       suggestDocumentSemanticCandidates27({claim,catalog:input.catalog});
     const hints=hinted.map(x=>x.code);
-    const status=aliasCodes.length===1?'MATCHED_ALIAS':traction||aliasCodes.length>1||
+    const canReuseAlias=aliasCodes.length===1&&(!provenLabel||
+      (hints.length===1&&hints[0]===aliasCodes[0]&&exactCodes.every(code=>code===hints[0])));
+    const status=canReuseAlias?'MATCHED_ALIAS':provenLabel||traction||aliasCodes.length>0||
       exactCodes.length>0||hints.length>0?'SPEC_AMBIGUOUS':'SPEC_NEW';
     const matchCode=status==='MATCHED_ALIAS'?aliasCodes[0]!:null;
-    const candidateCodes=status==='MATCHED_ALIAS'?aliasCodes:
+    const candidateCodes=provenLabel&&!hints.length?[]:status==='MATCHED_ALIAS'?aliasCodes:
       [...new Set([...aliasCodes,...exactCodes,...hints])].sort();
     const fingerprint=createHash('sha256').update(JSON.stringify([
       'SPEC_SUPERVISED_V1',input.brand,input.model,input.version,input.modelYear,

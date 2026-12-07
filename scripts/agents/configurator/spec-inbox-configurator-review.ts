@@ -41,6 +41,55 @@ const unitKey = (unit?: string | null) =>
       ? 'unit'
       : (unit ?? '').toLowerCase();
 
+export function selectConfiguratorDocumentRows<
+  T extends {
+    run_id: string;
+    proposal?: { sourceLabel?: string } | null;
+  },
+>(rows: readonly T[], runIds: readonly string[], evidenceOnly: boolean): readonly T[] {
+  if (evidenceOnly)
+    return rows.filter(
+      (row) => row.run_id === runIds[0] && typeof row.proposal?.sourceLabel === 'string',
+    );
+  const byLabel = new Map<string, T>();
+  for (const runId of runIds)
+    for (const row of rows.filter((f) => f.run_id === runId)) {
+      const label = row.proposal?.sourceLabel;
+      if (typeof label === 'string') byLabel.set(label, row);
+    }
+  return [...byLabel.values()];
+}
+
+export function configuratorReviewSourceUrl(
+  capturePageUrl: string,
+  equipmentSourceUrl: string | null,
+  configuredUrl: string,
+  versionCode: string,
+  modelYear: number,
+): string {
+  const capture = new URL(capturePageUrl);
+  const configured = new URL(configuredUrl);
+  if (
+    capture.protocol !== 'https:' ||
+    capture.origin !== configured.origin ||
+    capture.pathname !== configured.pathname
+  )
+    throw Error('SPEC_INBOX_CONFIGURATOR_SOURCE_INVALID');
+  if (capture.searchParams.get('mvs') === versionCode) return capturePageUrl;
+  // A trim click can update the equipment list without changing the address bar.
+  // Only use the version deep link when the captured equipment request proves it.
+  const equipment = equipmentSourceUrl ? new URL(equipmentSourceUrl) : null;
+  if (
+    equipment?.protocol !== 'https:' ||
+    equipment.searchParams.get('mvsCode') !== versionCode ||
+    equipment.searchParams.get('year') !== String(modelYear) ||
+    configured.searchParams.get('mvs') !== versionCode ||
+    configured.searchParams.get('year') !== String(modelYear)
+  )
+    throw Error('SPEC_INBOX_CONFIGURATOR_SOURCE_INVALID');
+  return configuredUrl;
+}
+
 export function selectConfiguratorReviewProposals(
   preview: Preview,
   previous: readonly PriorFinding[],
@@ -132,13 +181,12 @@ export async function runSpecInboxConfiguratorReview(input: {
     throw Error('SPEC_INBOX_CONFIGURATOR_PDF_SCOPE_INVALID');
   const manufacturerVersionCode = new URL(configUrl).searchParams.get('mvs') ?? '';
   const earlier = prior.data ?? [];
-  const byLabel = new Map<string, (typeof earlier)[number]>();
-  for (const runId of runIds)
-    for (const row of earlier.filter((f) => f.run_id === runId)) {
-      const label = row.proposal?.sourceLabel;
-      if (typeof label === 'string') byLabel.set(label, row);
-    }
-  if (byLabel.size !== validation.summary?.extractedClaims)
+  const evidenceOnly =
+    validation.summary?.baselineExtractedClaims !== undefined &&
+    validation.summary?.correctedClaims === 0 &&
+    validation.summary?.addedClaims === 0;
+  const documentRows = selectConfiguratorDocumentRows(earlier, runIds, evidenceOnly);
+  if (documentRows.length !== validation.summary?.extractedClaims)
     throw Error('SPEC_INBOX_CONFIGURATOR_PDF_CLAIMS_INVALID');
   const bySpec = new Map(specs.data.map((row) => [row.id, row]));
   const snapshot: SpecInboxConfiguratorSnapshot = {
@@ -179,9 +227,9 @@ export async function runSpecInboxConfiguratorReview(input: {
       runId: validation.id,
       sourceUrl: pdfUrl,
       documentSha256: document.input.sourceSha256,
-      claims: [...byLabel].map(([label, row], i) => ({
+      claims: documentRows.map((row, i) => ({
         ordinal: i + 1,
-        label,
+        label: row.proposal.sourceLabel,
         page: row.proposal.sourcePage,
         kind: row.proposal.kind,
         rawValue: row.proposal.rawValue,
@@ -199,6 +247,13 @@ export async function runSpecInboxConfiguratorReview(input: {
   const findings: AgentRunBundle['findings'] = selected.map(
     ({ row, proposal, code, kind, unit, key }) => {
       const id = randomUUID();
+      const reviewUrl = configuratorReviewSourceUrl(
+        row.evidence.sourceUrl,
+        row.equipmentSourceUrl,
+        configUrl,
+        manufacturerVersionCode,
+        product.model_year,
+      );
       const rawValue = String(proposal.value);
       const makeEvidence = (
         url: string,
@@ -258,7 +313,8 @@ export async function runSpecInboxConfiguratorReview(input: {
           },
           payload: {
             reasonCode: 'SPEC_AMBIGUOUS',
-            sourceUrl: row.evidence.sourceUrl,
+            sourceUrl: reviewUrl,
+            capturePageUrl: row.evidence.sourceUrl,
             sourceExcerpt: row.rawLabel,
             availability: 'STD',
             equipmentSourceUrl: row.equipmentSourceUrl,
@@ -272,7 +328,7 @@ export async function runSpecInboxConfiguratorReview(input: {
         },
         evidence: [
           makeEvidence(
-            row.evidence.sourceUrl,
+            reviewUrl,
             row.evidence.evidenceText,
             'OFFICIAL_HTML',
             row.evidence.observedAt,
@@ -302,6 +358,8 @@ export async function runSpecInboxConfiguratorReview(input: {
     },
     summary: {
       ...preview.summary,
+      pdfBaselineObservations: document.summary?.extractedClaims ?? preview.summary.pdfObservations,
+      pdfApprovedAliasMatches: document.summary?.approvedAliasMatches ?? 0,
       reviewFindings: findings.length,
       skippedExistingOrRepeated: preview.summary.configuratorSuggestions - findings.length,
       conditionalEquipmentEvidence: preview.equipment

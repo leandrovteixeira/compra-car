@@ -1,3 +1,4 @@
+import { documentedEquipmentEquivalence27 } from '@compra-car/core/agents';
 import { buildCompleteConfiguratorEquipmentReport } from './configurator-complete-capture';
 import { parseCompleteCaptureBatch } from './complete-capture-cli';
 import { identityKey, type ConfiguratorEvidence } from './configurator-evidence';
@@ -94,6 +95,7 @@ function matchEquipment(
     );
   const explicit = /^\[([A-Z0-9_]+)\](?:\s*:\s*(.+))?$/.exec(label);
   const [name, raw] = explicit ? [label, explicit[2]] : label.split(/:\s+(.+)/, 2);
+  const equivalent = !explicit && raw===undefined ? documentedEquipmentEquivalence27(name!) : undefined;
   const exact = explicit
     ? catalog.filter((spec) => spec.code === explicit[1])
     : catalog.filter((spec) => semanticKey(spec.label) === semanticKey(name!));
@@ -105,7 +107,9 @@ function matchEquipment(
           alias.locale === 'pt-BR' &&
           alias.scope === 'GLOBAL' &&
           evidence.identity.market === 'BR' &&
-          semanticKey(alias.label) === semanticKey(name!) &&
+          (semanticKey(alias.label) === semanticKey(name!) ||
+            (equivalent!==undefined&&alias.kind==='binary'&&
+              documentedEquipmentEquivalence27(alias.label)===equivalent)) &&
           catalog.some((spec) => spec.code === alias.code && spec.kind === alias.kind),
       )
       .map((alias) => alias.code),
@@ -118,6 +122,15 @@ function matchEquipment(
       ]),
     ).values(),
   ];
+  if(equivalent){
+    const spec=catalog.find(candidate=>candidate.code===equivalent&&candidate.kind==='binary'&&
+      !candidate.unit&&documentedEquipmentEquivalence27(candidate.label)===equivalent);
+    if(!spec||matches.some(candidate=>candidate.code!==spec.code))
+      return unresolved('AMBIGUOUS','Equivalência textual sem alvo compatível ou em conflito com o catálogo ou alias.');
+    if(!matches.length)
+      return [{basis:'SEMANTIC',label,kind:'binary',spec,value:'STANDARD',
+        rationale:'O nome da função e a sigla explicativa identificam o mesmo equipamento de série.'}];
+  }
   if (explicit || matches.length) {
     const candidates =
       matches.length > 1 && !aliasCodes.size && matches.every((spec) => spec.kind === 'scale')

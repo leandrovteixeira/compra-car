@@ -2725,3 +2725,7 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   existente. A regressão de proveniência inclui o finding de altura de
   1.632 mm do produto 1238 e os 24 findings de configurador. O aceite do
   operador é necessário para gravar o valor.
+- Bootsy passou a reconhecer nomes completos, siglas explicativas e sinônimos
+  verificados de equipamentos em documentos e no configurador. A comparação
+  offline preservou as decisões do Sport. O Longitude Flex MY2027 tem captura
+  MVS `675CD21` e ficha oficial preparadas, mas aguarda MY e produto canônicos.

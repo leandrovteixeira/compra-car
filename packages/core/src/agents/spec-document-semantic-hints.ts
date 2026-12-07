@@ -11,6 +11,20 @@ export type DocumentSemanticCandidate27=Readonly<{
  code:string;reason:'CONCEPT_REVIEW'|'LEXICAL_REVIEW'|'TYPE_MISMATCH_REVIEW'|'UNIT_MISMATCH_REVIEW';
  score:number;
 }>;
+
+const equipmentEquivalences = [
+ ['SF_0022', /^(?:controle eletronico de estabilidade(?: esc)?|electronic stability control(?: esc)?)$/u],
+ ['SF_0023', /^(?:(?:assistente|assistencia) de partida em rampas?(?: hill start assist(?: control)?| hsa| hac)?|hill start assist(?: control)?(?: hsa| hac)?)$/u],
+ ['SF_0017', /^(?:controle (?:eletronico de )?tracao(?: tcs)?|traction control system(?: tcs)?)$/u],
+ ['SF_0042', /^(?:(?:sistema de )?monitoramento (?:da|de) pressao dos pneus(?: tpms)?|tire pressure monitoring system(?: tpms)?)$/u],
+ ['EX_0011', /^(?:acendimento|acionamento) automatico dos farois$/u],
+] as const;
+
+export function documentedEquipmentEquivalence27(label:string):string|undefined {
+ if(!/[a-z0-9]/iu.test(label.normalize('NFKD'))||label.length>250)return;
+ const key=normalizeAliasLabel(label);
+ return equipmentEquivalences.find(([,pattern])=>pattern.test(key))?.[0];
+}
 const rules:readonly Rule[]=[
  {pattern:/^(?:0\s+100\s+km\s+h|acelerac[aã]o\s*0\s*[-–]\s*100)/u,codes:['PW_0037']},
  {pattern:/^(?:altura minima do solo|altura livre do solo)/u,codes:['DM_0005']},
@@ -148,6 +162,18 @@ export function suggestDocumentSemanticCandidates27(input:{
  if(!Number.isInteger(limit)||limit<1||limit>20)throw Error('SPEC_SEMANTIC_HINT_LIMIT');
  const text=normalizeAliasLabel(input.claim.label);
  const catalog=new Map(input.catalog.map(c=>[c.code,c]));
+ const equivalent=documentedEquipmentEquivalence27(input.claim.label);
+ if(equivalent){
+  const spec=catalog.get(equivalent);
+  const raw=input.claim.rawValue;
+  const value=raw.length<=250&&/[a-z0-9]/iu.test(raw.normalize('NFKD'))
+    ?normalizeAliasLabel(raw):'';
+  return spec?.kind==='binary'&&!spec.unit&&
+   documentedEquipmentEquivalence27(spec.label)===equivalent&&
+   input.claim.kind==='binary'&&!input.claim.unit&&
+   /^(?:s|sim|true|standard|presente|de serie|n|nao|false|ausente|not available)$/u.test(value)
+    ? [{code:equivalent,reason:'CONCEPT_REVIEW',score:0.98}] : [];
+ }
  const candidates=new Map<string,DocumentSemanticCandidate27>();
  const traction=isDocumentTractionLabel27(text);
  const value=normalizeAliasLabel(text+' '+input.claim.rawValue);

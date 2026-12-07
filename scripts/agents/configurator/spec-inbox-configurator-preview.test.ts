@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { selectConfiguratorReviewProposals } from './spec-inbox-configurator-review';
+import {
+  configuratorReviewSourceUrl,
+  selectConfiguratorDocumentRows,
+  selectConfiguratorReviewProposals,
+} from './spec-inbox-configurator-review';
 import {
   previewInboxSpecWithConfigurator,
   type SpecInboxConfiguratorSnapshot,
@@ -105,6 +109,79 @@ const snapshot: SpecInboxConfiguratorSnapshot = {
 };
 
 describe('Spec Inbox preview with the complete Browser Worker capture', () => {
+  it('uses the selected trim deep link only with matching equipment response evidence', () => {
+    const defaultUrl = 'https://fabricante.example/configurador?mvs=SPORT27';
+    const longitude = 'https://fabricante.example/configurador?mvs=LONG27&year=2027';
+    const endpoint = 'https://fabricante.example/equipamentos?mvsCode=LONG27&year=2027';
+    expect(configuratorReviewSourceUrl(defaultUrl, endpoint, longitude, 'LONG27', 2027)).toBe(
+      longitude,
+    );
+    expect(() =>
+      configuratorReviewSourceUrl(defaultUrl, endpoint, longitude, 'OTHER', 2027),
+    ).toThrow('SPEC_INBOX_CONFIGURATOR_SOURCE_INVALID');
+  });
+  it('keeps distinct observations with the same PDF label in evidence-only review', () => {
+    const rows = [
+      { run_id: 'pdf', proposal: { sourceLabel: 'transmissão', kind: 'numeric' } },
+      { run_id: 'pdf', proposal: { sourceLabel: 'transmissão', kind: 'scale' } },
+      { run_id: 'different', proposal: { sourceLabel: 'transmissão', kind: 'scale' } },
+    ];
+    expect(selectConfiguratorDocumentRows(rows, ['pdf', 'validation'], true)).toEqual(
+      rows.slice(0, 2),
+    );
+  });
+  it('matches an explicit synonym but withholds a conflicting alias or package item', () => {
+    const hill = {
+      code: 'SF_0023',
+      kind: 'binary' as const,
+      label: 'Assistente de partida em rampa (HAC)',
+      category: 'Segurança',
+    };
+    const descent = { ...hill, code: 'SF_0024', label: 'Assistente de controle de descida (HDC)' };
+    const captureWithSynonym = {
+      ...capture,
+      equipmentLabels: [
+        'Hill Start Assist Control (HAC)',
+        'Assistente de partida em rampa (opcional)',
+      ],
+    };
+    const scoped = { ...batch, captures: [captureWithSynonym] };
+    const input = { ...snapshot, catalog: [...snapshot.catalog, hill, descent] };
+    const result = previewInboxSpecWithConfigurator(scoped, input);
+    expect(result.equipment.map((row) => row.coverage)).toEqual(['INTEGRAL', 'ABSENT']);
+    const withConfirmed = previewInboxSpecWithConfigurator(scoped, {
+      ...input,
+      aliases: [
+        {
+          label: 'Assistente de partida em rampa',
+          code: hill.code,
+          kind: 'binary',
+          locale: 'pt-BR',
+          scope: 'GLOBAL',
+          status: 'CONFIRMED',
+        },
+      ],
+    });
+    expect(withConfirmed.equipment[0]?.proposals[0]).toMatchObject({
+      basis: 'CONFIRMED_GLOBAL_ALIAS',
+    });
+    const conflicted = previewInboxSpecWithConfigurator(scoped, {
+      ...input,
+      aliases: [
+        {
+          label: 'Assistente de partida em rampa',
+          code: descent.code,
+          kind: 'binary',
+          locale: 'pt-BR',
+          scope: 'GLOBAL',
+          status: 'CONFIRMED',
+        },
+      ],
+    });
+    expect(conflicted.equipment[0]?.proposals[0]).toMatchObject({ basis: 'AMBIGUOUS' });
+    expect(conflicted.suggestions.some((row) => row.source === 'CONFIGURATOR')).toBe(false);
+  });
+
   it('omits equivalent prior findings and keeps only proven standard proposals', () => {
     const preview = previewInboxSpecWithConfigurator(batch, snapshot);
     const selected = selectConfiguratorReviewProposals(preview, [

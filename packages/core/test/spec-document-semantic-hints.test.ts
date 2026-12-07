@@ -60,6 +60,20 @@ describe('document semantic candidate reconciliation',()=>{
    status:'MATCHED_ALIAS',matchCode:'SF_0029',requiresReview:false
   });
  });
+ it('matches an explanatory acronym or bilingual name without learning an alias',()=>{
+  const hill={id:'hill',code:'SF_0023',label:'Assistente de partida em rampa (HAC)',kind:'binary' as const};
+  const claim={ordinal:1,page:1,label:'Hill Start Assist Control (HAC)',rawValue:'STANDARD',kind:'binary' as const};
+  const [result]=classifySupervisedSpecClaims27({...basis,catalog:[hill],claims:[claim]});
+  expect(result).toMatchObject({candidateCodes:['SF_0023'],requiresReview:true,matchCode:null});
+  const [badUnit]=classifySupervisedSpecClaims27({...basis,catalog:[hill],claims:[{...claim,unit:'mm'}]});
+  expect(badUnit).toMatchObject({candidateCodes:[],requiresReview:true});
+  const [unknownValue]=classifySupervisedSpecClaims27({...basis,catalog:[hill],claims:[{...claim,rawValue:'—'}]});
+  expect(unknownValue).toMatchObject({candidateCodes:[],requiresReview:true});
+  const other={...hill,id:'descent',code:'SF_0024',label:'Assistente de descida'};
+  const [conflict]=classifySupervisedSpecClaims27({...basis,catalog:[hill,other],claims:[claim],
+   aliases:[{label:claim.label,specCode:other.code,approved:true}]});
+  expect(conflict).toMatchObject({candidateCodes:['SF_0023','SF_0024'],requiresReview:true,matchCode:null});
+ });
  it.each([
   ['transmission','6','marchas automático','numeric',['PW_0020','PW_1045']],
   ['Transmissão','CVT automático',null,'scale',['PW_0018']],

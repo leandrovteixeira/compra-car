@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 - Spec Inbox multi-source review with confirmed aliases
+
+Document-only validation preserves distinct findings that share a label and
+reports prior alias matches separately. Configurator review verifies the
+equipment response before using a trim-specific link when the browser retained
+the original page URL.
+
+## 2026-12-07 - Bootsy semantic equipment equivalences
+
+Document and configurator previews recognize complete equipment names and
+their explanatory acronyms without requiring learned aliases. Incompatible
+types, units, values and conflicting aliases stay subject to review.
+
 ## 2026-12-07 - Verified configurator alias review
 
 QA permits operator learning for the exact Hill Start Assist equivalence
