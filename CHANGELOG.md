@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 - Verified configurator alias review
+
+QA permits operator learning for the exact Hill Start Assist equivalence
+to `SF_0023` when the official standard-equipment evidence matches. Document
+learning and ambiguity, type, unit and conflict checks remain in force.
+
 ## 2026-12-07 - QA Spec operator source routing
 
 The operator review RPC recognizes verified PDF validations and configurator
