@@ -73,3 +73,5 @@ export * from './mmv-generation-change-classifier';
 export * from './mmv-generation-review';
 export * from './spec-claim-value-separation';
 export * from './spec-vocabulary-hints';
+export * from './spec-extraction-learning';
+export * from './spec-extraction-review';

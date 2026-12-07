@@ -2,6 +2,8 @@
 import {revalidatePath} from 'next/cache';
 import {requireFeatureIdentity23C} from '@/auth/account-tier-server';
 import {createPrivilegedAdminClient} from '@/auth/admin-client';
+import {extractionReviewOptions27} from '@compra-car/core/spec-extraction-review';
+import {replaySpecExtraction27} from '@compra-car/core/spec-extraction-learning';
 
 export type OperatorBindingState={status:'idle'|'success'|'error';message:string};
 const bad=(message:string):OperatorBindingState=>({status:'error',message});
@@ -92,10 +94,11 @@ export async function decideOperatorSpec(
  const {profile}=await requireFeatureIdentity23C('agents','write');
  const finding=form.get('findingId'),fingerprint=form.get('fingerprint');
  const action=form.get('action');
+ const extraction=(action==='LEARN'||action==='BOTH')&&form.get('learningKind')==='EXTRACTION';
  if(!id(finding)||typeof fingerprint!=='string'||fingerprint.length<16||
   !['LINK','LEARN','BOTH','REJECT'].includes(String(action)))
   return bad('Decisão inválida. Atualize o finding.');
- const target=Number(form.get('targetSpecId'));
+ const target=Number(form.get(extraction?'extractionTargetSpecId':'targetSpecId'));
  if(action!=='REJECT'&&(!Number.isSafeInteger(target)||target<1))
   return bad('Selecione um spec canônico existente.');
  const kind=form.get('valueKind');
@@ -115,11 +118,42 @@ export async function decideOperatorSpec(
    if(!['true','false'].includes(v))
     return bad('Selecione a disponibilidade observada do equipamento.');
    isPresent=v==='true';
-  }else if(kind==='scale'&&action==='LINK'){
+  }else if(kind==='scale'&&(action==='LINK'||extraction)){
    isPresent=true;
   }else return bad('Tipo de spec ainda não suportado para vinculação.');
  }
- const {data,error}=await createPrivilegedAdminClient().rpc('s27_operator_spec_decision',{
+ const client=createPrivilegedAdminClient();
+ if(extraction){
+  const {data:findingData,error:readError}=await client.from('agent_findings')
+   .select('payload').eq('id',finding).eq('fingerprint',fingerprint).maybeSingle();
+  const payload=findingData?.payload;
+  const excerpt=payload?.sourceExcerpt;
+  if(readError||typeof excerpt!=='string')return bad('Evidência indisponível. Atualize o finding.');
+  const sourceMethod=payload.availability==='STD'?'HTML_CAPTURE':'PDF_VERIFIED_TEXT';
+  if(sourceMethod==='PDF_VERIFIED_TEXT'&&payload.extractionVerified!==true)
+   return bad('Confira o trecho no PDF antes de ensinar sua extração.');
+  const option=extractionReviewOptions27(sourceMethod,excerpt).find(o=>o.target.code===form.get('extractionCode'));
+  if(!option)return bad('Selecione um destino comprovado pelo trecho.');
+  const {literal:verifiedLiteral,...rule}=option;
+  if(form.get('extractionLiteral')!==verifiedLiteral)return bad('O trecho mudou. Atualize a revisão.');
+  const structure=sourceMethod==='HTML_CAPTURE'?'configurator-full-capture-v1':'operator-verified-pdf';
+  const evidence={sha256:'0'.repeat(64),url:'https://preview.invalid',locator:'revisão'};
+  const [replay]=replaySpecExtraction27([{...rule,method:sourceMethod,structure,decisionId:'preview',evidence}],{
+   evidence,method:sourceMethod,structure,label:rule.anchor,literal:verifiedLiteral,
+   availability:sourceMethod==='HTML_CAPTURE'?'STANDARD':'TECHNICAL_DATA',identityVerified:true,
+  });
+  if(!replay||(action==='BOTH'&&replay.kind==='numeric'&&numberValue!==Number(replay.rawValue)))
+   return bad('O valor a vincular deve corresponder ao replay da evidência.');
+  const {error}=await client.rpc('s27_teach_spec_extraction',{
+   p_finding:finding,p_fingerprint:fingerprint,p_actor:profile.id,p_target:target,
+   p_rule:{...rule,method:sourceMethod,excerpt,structure},
+   p_link:action==='BOTH',p_numeric:numberValue,p_present:isPresent,p_measurement:method,
+  });
+  if(error)return bad('Regra não registrada. Confira a evidência, o destino e a decisão anterior.');
+  revalidatePath('/admin/agents');
+  return {status:'success',message:action==='BOTH'?'Valor vinculado e regra aprovada.':'Regra de extração aprovada.'};
+ }
+ const {data,error}=await client.rpc('s27_operator_spec_decision',{
   p_finding:finding,p_fingerprint:fingerprint,
   p_target_spec:action==='REJECT'?null:target,p_action:action,
   p_numeric_value:numberValue,p_is_present:isPresent,

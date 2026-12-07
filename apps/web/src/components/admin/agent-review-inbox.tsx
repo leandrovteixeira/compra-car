@@ -1,4 +1,6 @@
 'use client';
+import {extractionReviewOptions27} from '@compra-car/core/spec-extraction-review';
+import {replaySpecExtraction27} from '@compra-car/core/spec-extraction-learning';
 
 import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
 import { reviewMmvIdentityAction } from '@/app/admin/agents/identity-actions';
@@ -255,6 +257,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
         ?detail.proposal.sourceLabel:'',
     ));
   const [specCorrectionsOpen,setSpecCorrectionsOpen]=useState(false);
+  const [learningKind,setLearningKind]=useState('ALIAS');
+  const [extractionCode,setExtractionCode]=useState('');
   const [valueBindingState,valueBindingAction,valueBindingPending]=useActionState(
     decideOperatorSpec,{status:'idle' as const,message:''});
   const [mmvLinkState,mmvLinkAction,mmvLinkPending]=useActionState(
@@ -324,13 +328,28 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const safeDefaultNumeric=/^-?\d+(?:[.,]\d+)?$/u.test(findingValue)?
     findingValue.replace(',','.'):'';
   const selectedSpec=applicableCatalog.find(x=>String(x.id)===specTargetId);
-  const methodDefault=typeof detail.technicalPayload.sourceExcerpt==='string'
-    &&detail.technicalPayload.sourceExcerpt.toUpperCase().includes('WLTP')
-    ?'WLTP':'OEM_CATALOG';
   const userDocumentSpec=isSpecCase&&detail.technicalPayload.sourceAuthority==='OPERATOR_UPLOADED_UNVERIFIED';
   const configuratorSpec=isSpecCase&&detail.sourceRunMode==='OPERATOR_DOCUMENT_CONFIGURATOR_REVIEW'
     &&detail.technicalPayload.availability==='STD';
   const operatorSpec=userDocumentSpec||configuratorSpec;
+  const extractionMethod=configuratorSpec?'HTML_CAPTURE':'PDF_VERIFIED_TEXT';
+  const extractionStructure=configuratorSpec?'configurator-full-capture-v1':'operator-verified-pdf';
+  const extractionExcerpt=String(detail.technicalPayload.sourceExcerpt??'');
+  const extractionOptions=(configuratorSpec||detail.technicalPayload.extractionVerified===true)
+    ?extractionReviewOptions27(extractionMethod,extractionExcerpt):[];
+  const extractionOption=extractionOptions.find(o=>o.target.code===extractionCode)??extractionOptions[0];
+  const extractionTarget=applicableCatalog.find(o=>o.code===extractionOption?.target.code);
+  const extractionSource={sha256:'0'.repeat(64),url:'https://preview.invalid',
+    locator:configuratorSpec?'Equipamentos de série':String(detail.proposal?.sourcePage??'')};
+  const extractionPreview=extractionOption?replaySpecExtraction27([{
+    ...extractionOption,decisionId:'preview',evidence:extractionSource,
+    method:extractionMethod,structure:extractionStructure,
+  }],{
+    method:extractionMethod,structure:extractionStructure,identityVerified:true,
+    availability:configuratorSpec?'STANDARD':'TECHNICAL_DATA',
+    evidence:extractionSource,label:extractionOption.anchor,literal:extractionOption.literal,
+  })[0]:null;
+  const learningExtraction=learningKind==='EXTRACTION'&&!!extractionPreview&&!!extractionTarget;
   // Measurement cycles matter for range/consumption, not dimensional measurements.
   const methodRelevant=!!selectedSpec&&(
     /^OW_000[2-8]$/u.test(selectedSpec.code)||
@@ -503,6 +522,28 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               onClick={event=>event.stopPropagation()}>
               <input type="hidden" name="findingId" value={detail.findingId}/>
               <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
+              {extractionOptions.length?<fieldset className="space-y-2 rounded border p-2 text-xs">
+                <legend>Tipo de aprendizado</legend>
+                <select value={learningKind} onChange={e=>setLearningKind(e.target.value)} aria-label="Tipo de aprendizado">
+                  <option value="ALIAS">Alias</option>
+                  <option value="EXTRACTION">Regra de extração</option>
+                </select>
+                {learningKind==='EXTRACTION'?<>
+                  <label className="block">Destino
+                    <select className="ml-2" value={extractionOption?.target.code??''}
+                      onChange={e=>setExtractionCode(e.target.value)}>
+                      {extractionOptions.map(o=><option key={o.target.code} value={o.target.code}>{o.target.code}</option>)}
+                    </select>
+                  </label>
+                  <p>{extractionSource.locator} · {extractionOption?.transform}</p>
+                  <p>{extractionExcerpt}</p>
+                  <p>Resultado do replay: <strong>{extractionPreview?.rawValue} {extractionPreview?.unit}</strong></p>
+                </>:null}
+              </fieldset>:null}
+              <input type="hidden" name="learningKind" value={learningKind}/>
+              <input type="hidden" name="extractionCode" value={extractionOption?.target.code??''}/>
+              <input type="hidden" name="extractionLiteral" value={extractionOption?.literal??''}/>
+              <input type="hidden" name="extractionTargetSpecId" value={String(extractionTarget?.id??'')}/>
               <input type="hidden" name="targetSpecId" value={specTargetId}/>
               <input type="hidden" name="valueKind" value={selectedSpec?.type??''}/>
                 <input type="hidden" name="numericValue" value={configuratorSpec?safeDefaultNumeric:specNumericDraft}/>
@@ -516,10 +557,11 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                       (selectedSpec.type==='binary'&&!configuratorSpec&&!specPresentDraft)}
                   className="ui-button ui-button--primary ui-button--action">Vincular</button>
                 <button type="submit" name="action" value="LEARN" formNoValidate
-                  disabled={valueBindingPending||!canLearnOperatorAlias}
+                  disabled={valueBindingPending||!(learningKind==='EXTRACTION'?learningExtraction:canLearnOperatorAlias)}
                   className="ui-button ui-button--secondary ui-button--action">Aprender</button>
                 <button type="submit" name="action" value="BOTH"
-                  disabled={valueBindingPending||!canLearnOperatorAlias||
+                  disabled={valueBindingPending||!(learningKind==='EXTRACTION'
+                    ?learningExtraction&&extractionTarget?.id===selectedSpec?.id:canLearnOperatorAlias)||
                     (selectedSpec?.type==='numeric'&&!(configuratorSpec?safeDefaultNumeric:specNumericDraft))||
                     (selectedSpec?.type==='binary'&&!configuratorSpec&&!specPresentDraft)}
                   className="ui-button ui-button--secondary ui-button--action">Ambos</button>
