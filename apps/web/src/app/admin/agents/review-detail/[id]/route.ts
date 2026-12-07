@@ -93,6 +93,18 @@ export async function GET(
       }
     }
   }
+  let verifiedConfiguratorAliasSpecId: number | null = null;
+  const candidateCodes=detail.finding.proposal?.candidateCodes;
+  if(detail.run.runMode==='OPERATOR_DOCUMENT_CONFIGURATOR_REVIEW' &&
+    Array.isArray(candidateCodes)&&candidateCodes.length===1&&candidateCodes[0]==='SF_0023'){
+    const target=canonicalOptions.find(option=>option.code===candidateCodes[0]&&option.type==='binary');
+    if(target){
+      const {data:eligible}=await createPrivilegedAdminClient().rpc('s27_configurator_alias_can_learn',{
+        p_finding:detail.finding.id,p_spec:target.id,
+      });
+      if(eligible===true)verifiedConfiguratorAliasSpecId=target.id;
+    }
+  }
   return NextResponse.json({
     findingId: detail.finding.id,
     canonicalOptions,
@@ -111,6 +123,7 @@ export async function GET(
     summary: detail.finding.summary,
     sourceAgent: detail.run.agentType,
     sourceRunMode: detail.run.runMode,
+    verifiedConfiguratorAliasSpecId,
     subject: detail.finding.subject,
     proposal: detail.finding.proposal,
     reasonCode: typeof detail.finding.payload.reasonCode === 'string'

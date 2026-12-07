@@ -9,6 +9,7 @@ import { reviewFipeCandidateAction } from '@/app/admin/agents/fipe-decisions';
 import { reviewGenerationDecisionAction } from '@/app/admin/agents/generation-decisions';
 import {decideOperatorSpec,linkOperatorExistingMmv} from '@/app/admin/agents/operator-binding-actions';
 import {SpecValueReviewControls} from './spec-value-review-controls';
+import { allowsOperatorSpecLearning } from '@/application/admin/spec-operator-learning';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { ReviewStatus } from '@compra-car/core/agent-platform';
 import type { ReviewInboxRow, ReviewSort, ReviewDirection } from '@/application/admin/agent-review-inbox';
@@ -24,6 +25,7 @@ type FindingDetail = {
   summary: string | null;
   sourceAgent: string;
   sourceRunMode?: string | null;
+  verifiedConfiguratorAliasSpecId?: number | null;
   subject: Record<string, unknown>;
   proposal: Record<string, unknown> | null;
   reasonCode: string | null;
@@ -337,6 +339,13 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
 
   const autonomyConflict=isSpecCase&&
     /autonomia.*eletrica.*combinada/iu.test(specName.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
+  const canLearnOperatorAlias=allowsOperatorSpecLearning({
+    source:configuratorSpec?'configurator':'document',
+    kind:specKind,
+    ambiguous:autonomyConflict,
+    selectedSpecId:selectedSpec?.id,
+    verifiedConfiguratorAliasSpecId:detail.verifiedConfiguratorAliasSpecId??null,
+  });
   return (
     <div className="rounded-b-lg border border-t-0 border-[#D6DEE3] bg-[#F6F7F8] p-3 sm:p-4">
       <div className="grid gap-3 xl:grid-cols-[1fr_1fr_1.1fr]">
@@ -506,12 +515,12 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                       (selectedSpec.type==='binary'&&!configuratorSpec&&!specPresentDraft)}
                   className="ui-button ui-button--primary ui-button--action">Vincular</button>
                 <button type="submit" name="action" value="LEARN" formNoValidate
-                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||configuratorSpec}
+                  disabled={valueBindingPending||!canLearnOperatorAlias}
                   className="ui-button ui-button--secondary ui-button--action">Aprender</button>
                 <button type="submit" name="action" value="BOTH"
-                  disabled={valueBindingPending||!specTargetId||specIsScale||autonomyConflict||configuratorSpec||
-                    (selectedSpec?.type==='numeric'&&!specNumericDraft)||
-                    (selectedSpec?.type==='binary'&&!specPresentDraft)}
+                  disabled={valueBindingPending||!canLearnOperatorAlias||
+                    (selectedSpec?.type==='numeric'&&!(configuratorSpec?safeDefaultNumeric:specNumericDraft))||
+                    (selectedSpec?.type==='binary'&&!configuratorSpec&&!specPresentDraft)}
                   className="ui-button ui-button--secondary ui-button--action">Ambos</button>
                 <button type="submit" name="action" value="REJECT" formNoValidate
                   disabled={valueBindingPending}
