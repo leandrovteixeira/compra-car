@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 - QA Spec operator source routing
+
+The operator review RPC recognizes verified PDF validations and configurator
+findings through their original provenance. Configurator links require the
+observed standard item and its exact typed canonical option. Document alias
+learning and the operator decision ledger remain in the existing transaction.
+
 ## 2026-12-07 - Spec Inbox configurator review in QA
 
 The existing QA worker can stage typed configurator proposals from a verified

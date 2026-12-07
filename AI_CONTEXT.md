@@ -2721,3 +2721,7 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   trouxe 41 itens, 40 de série e um condicionado ao S-Design. Com os
   23 dados da ficha, a prévia sugeriu 38 códigos distintos e 9 aliases
   para revisão, sem escrita canônica.
+- A revisão em QA distingue PDF, validação da ficha e HTML oficial no RPC
+  existente. A regressão de proveniência inclui o finding de altura de
+  1.632 mm do produto 1238 e os 24 findings de configurador. O aceite do
+  operador é necessário para gravar o valor.
