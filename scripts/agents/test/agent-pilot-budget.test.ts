@@ -75,4 +75,18 @@ describe('Sprint 26 GWM capped pilot',()=>{
     await expect(reserveAgentPilotBudget({rpc},{...job('BRAND_CONNECTOR'),id:'job-id'}))
       .rejects.toThrow('COST_JOB_ALREADY_ADMITTED');
   });
+  it('fails closed before reserving when no execution envelope fits the opt-in contract',async()=>{
+    vi.stubEnv('QA_S28_BUDGET_CONTROL','1');
+    try{
+      const rpc=vi.fn(async()=>({data:null,error:null}));
+      for(const candidate of [job('BRAND_CONNECTOR'),job('MMV_DISCOVERY'),job('PRODUCT_YEAR'),
+        job('SPEC_INTELLIGENCE'),job('PRICE_INTELLIGENCE',{provider:'compact-match'})]){
+        await expect(reserveAgentPilotBudget({rpc},{...candidate,id:'job-id'}))
+          .rejects.toThrow('COST_EXECUTION_ENVELOPE_UNPROVEN');
+      }
+      expect(rpc).not.toHaveBeenCalled();
+    }finally{
+      vi.unstubAllEnvs();
+    }
+  });
 });

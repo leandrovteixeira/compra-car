@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import Ajv from 'ajv';
 import type { Response, ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
 import type {
@@ -77,7 +77,7 @@ export class OpenAIMmvMarketLookupProvider implements MmvMarketLookupPort {
       throw new Error('OPENAI_AGENT_CONFIG_REQUIRED');
     const client = options.transport
       ? undefined
-      : new OpenAI({ apiKey: options.apiKey, timeout: 120000, maxRetries: 0, logLevel: 'off' });
+      : createGatedOpenAi('MMV_DISCOVERY',{ apiKey: options.apiKey, timeout: 120000, maxRetries: 0, logLevel: 'off' });
     this.transport = options.transport ?? ((request) => client!.responses.create(request));
   }
 

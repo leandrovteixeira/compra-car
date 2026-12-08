@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import Ajv from 'ajv';
 import type { Response, ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
 import type { GenerationImageComparison, GenerationVisionResult } from '@compra-car/core/agents';
@@ -79,7 +79,7 @@ export class OpenAIGenerationVisionAdapter {
       !finiteRate(opts.pricing.outputUsdPerMillion)||
       !finiteRate(opts.pricing.cachedInputUsdPerMillion))
       throw new GenerationVisionError('GENERATION_PRICE_CONFIG_REQUIRED');
-    const client=opts.transport?null:new OpenAI({
+    const client=opts.transport?null:createGatedOpenAi('GENERATION_CLASSIFIER',{
       apiKey:opts.apiKey,timeout:90000,maxRetries:0,logLevel:'off',
     });
     this.transport=opts.transport??(request=>client!.responses.create(request));

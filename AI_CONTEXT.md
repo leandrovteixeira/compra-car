@@ -2744,3 +2744,17 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
   e de revisão está em `docs/agents/S27_SPEC_EXTRACTION_LEARNING.md`.
 - A integração local preserva as branches distintas de web e worker.
   A migração e o RPC foram exercitados em transação revertida no QA.
+- Sprint 28A: a admissão diária/mensal QA está implementada localmente
+  atrás de gate desabilitado. A auditoria dos PRs 34 e 35 e os
+  bloqueios de ativação estão no ADR `docs/agents/S28A_BUDGET_CONTROL_ADR.md`.
+- Sprint 28A.2: a matriz de custos e envelopes está em
+  `docs/agents/S28A2_COST_CALIBRATION.md`. O dispatcher permanece inativo.
+- Sprint 28A.3: envelope textual e revisões de política QA locais em
+  `docs/agents/S28A3_BOUNDED_EXECUTION_ADR.md`. Price segue sem ativação.
+- Sprint 28A.4: o worker local prepara e conta antes da reserva no caminho
+  compacto supervisionado. A política permanece pausada e a exposição
+  histórica impediu admissão na fixture revertida em QA.
+- Sprint 28A.5: corte QA e permit unitário descritos em docs/agents/S28A5_FINANCIAL_BASELINE_ADR.md. O corte não foi executado.
+- Sprint 28A.6: homologação e dependências registradas em docs/agents/S28A6_QA_HOMOLOGATION.md. Sem ativação.
+- Sprint 28A instalada em QA em 2026-12-08. Revisão 1 DISABLED/pausada, opt-in ausente. Corte pendente. Evidências no ADR S28A_CLOSURE.md.
+- Sprint 28A: Global AI Gate local, sem deploy. Inventário e dependências em docs/agents/S28_GLOBAL_AI_GATE_ADR.md.

@@ -172,10 +172,13 @@ async function supplementalMappingSnapshots(
   return out;
 }
 
+type CompactPriceExecution = import('@compra-car/adapter-openai').CompactPriceExecution;
+
 async function operationalResearch(
   env: Readonly<Record<string, string | undefined>>,
   diagnostic: (line: string) => void = () => {},
   connectorOnly = false,
+  compactExecution?: CompactPriceExecution,
 ) {
   const requestCache = new Map<string, Promise<{ body: string; finalUrl: string } | null>>();
   const compactEnabled = env.PRICE_AGENT_COMPACT_MATCH_ENABLED === '1';
@@ -191,6 +194,7 @@ async function operationalResearch(
   const compactMatcher = compactEnabled
     ? new (await import('@compra-car/adapter-openai')).OpenAICompactPriceMatcher(
         requireAgentOpenAiApiKey(env,'PRICE_INTELLIGENCE'),
+        compactExecution,
       ) : undefined;
   return new DeterministicFirstPriceResearch({
     reconciliation,
@@ -299,6 +303,7 @@ export async function runPriceCli(
   dependencies: {
     agent?: PriceAgent;
     persistence?: Pick<AgentPlatformRepository, 'persistRunBundle'>;
+    compactExecution?: CompactPriceExecution;
   } = {},
 ): Promise<number> {
   const started = performance.now();
@@ -379,7 +384,7 @@ export async function runPriceCli(
               ...shadowSources!.sourceEntries.filter(s=>!existing.has(s.url))]};
           },
         } : connectors,
-        research: await operationalResearch(env,log,Boolean(shadowConnectorRunId)),
+        research: await operationalResearch(env,log,Boolean(shadowConnectorRunId),dependencies.compactExecution),
       });
     }
 

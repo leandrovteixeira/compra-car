@@ -2,7 +2,7 @@
  * version column; never assigns publication date to model year.
  * Requires separate MY2027 HTML source audit before source fusion.
  */
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import type {Response,ResponseCreateParamsNonStreaming} from 'openai/resources/responses/responses';
 import {createHash} from 'node:crypto';
 import {
@@ -61,7 +61,7 @@ export async function extractFordRangerXlsMatrix27(input:{
  if(!Number.isFinite(cap)||cap<=0||cap>2||
   (300000*0.75+11000*4.5)/1e6>cap)
   throw new Error('FORD_XLS_MATRIX_BUDGET_INVALID');
- const client=input.transport?null:new OpenAI({
+ const client=input.transport?null:createGatedOpenAi('SPEC_INTELLIGENCE',{
   apiKey:input.apiKey,maxRetries:0,timeout:120000
  });
  const send:Transport=input.transport??(req=>client!.responses.create(req));

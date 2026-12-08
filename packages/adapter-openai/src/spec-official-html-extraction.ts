@@ -1,7 +1,7 @@
 /** Brand-neutral, source-scoped extraction of official manufacturer HTML claims.
  * Does not apply catalog values or infer a model-year from page publication date.
  */
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 export interface OfficialHtmlSpecClaim {
  ordinal:number;label:string;kind:'binary'|'numeric'|'scale';
  rawValue:string;unit:string|null;sourceExcerpt:string;
@@ -132,7 +132,7 @@ export async function extractOfficialHtmlSpecClaims(input:{
     input.sourceText.length>65000||!input.brand.trim()||!input.model.trim()||
     !input.version.trim()||!Number.isInteger(input.modelYear))
   throw new Error('SPEC_HTML_SOURCE_INPUT_INVALID');
- const client=new OpenAI({apiKey:input.apiKey,maxRetries:0,timeout:120000});
+ const client=createGatedOpenAi('SPEC_INTELLIGENCE',{apiKey:input.apiKey,maxRetries:0,timeout:120000});
  const response=await client.responses.create({
   model:'gpt-5.4-mini-2026-03-17',store:false,max_output_tokens:10500,
   instructions:[

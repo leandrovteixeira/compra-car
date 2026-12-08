@@ -1,3 +1,4 @@
+import { createGatedOpenAi } from './global-ai-gate';
 import OpenAI from 'openai';
 import Ajv from 'ajv';
 import type { AgentCostAdmission } from './agent-cost-admission';
@@ -118,7 +119,7 @@ export class OpenAIBrandConnectorResearchProvider implements BrandConnectorResea
       throw new Error('OPENAI_AGENT_CONFIG_REQUIRED');
     const client = options.transport
       ? undefined
-      : new OpenAI({ apiKey: options.apiKey, timeout: 120000, maxRetries: 0, logLevel: 'off' });
+      : createGatedOpenAi('BRAND_CONNECTOR',{ apiKey: options.apiKey, timeout: 120000, maxRetries: 0, logLevel: 'off' });
     this.transport = options.transport ?? ((request) => client!.responses.create(request));
   }
   async researchConnector(input: BrandConnectorResearchInput): Promise<BrandConnectorResearch> {

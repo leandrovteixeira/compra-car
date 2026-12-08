@@ -1,4 +1,5 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
+import type OpenAI from 'openai';
 import Ajv from 'ajv';
 import type { ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
 import type {
@@ -178,7 +179,7 @@ export class OpenAIPriceReconciliationProvider implements PriceReconciliationPro
       maxOutputTokens?: number;
     },
   ) {
-    this.client = new OpenAI({ apiKey: options.apiKey, maxRetries: 0, timeout: 120000 });
+    this.client = createGatedOpenAi('PRICE_INTELLIGENCE',{ apiKey: options.apiKey, maxRetries: 0, timeout: 120000 });
   }
 
   async reconcile(

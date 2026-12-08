@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import {validateFordRangerXlsMatrix27,RANGER_XLS_MATRIX_PDF,
  type RangerXlsMatrixCell27,type RangerXlsMatrixBinding27} from '@compra-car/core/agents';
 type Image={region:string;imagePng:Uint8Array};
@@ -20,7 +20,7 @@ export async function extractFordXlsCroppedMatrix27(input:{
   !input.apiKey.trim()||input.images.length!==3||
   !['EXTERIOR_AND_MULTIMEDIA','INTERIOR_AND_SAFETY','TECHNOLOGY_AND_TECHNICAL']
   .every(k=>input.images.some(i=>i.region===k)))throw new Error('FORD_XLS_CROP_INPUT_INVALID');
- const client=new OpenAI({apiKey:input.apiKey,maxRetries:0,timeout:120000});
+ const client=createGatedOpenAi('SPEC_INTELLIGENCE',{apiKey:input.apiKey,maxRetries:0,timeout:120000});
  const items:({type:'input_text';text:string}|{type:'input_image';image_url:string;detail:'high'})[]=[
   {type:'input_text',text:'Extract the Ford Ranger XLS 4WD equipment table from each of three cropped images, preserving all five printed cells in every row. Return the entire table with no guesses.'}
  ];

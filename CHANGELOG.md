@@ -1,5 +1,29 @@
 # Changelog
 
+- Sprint 28A: transporte OpenAI QA condicionado à política persistida
+  e ao registro de autorização por envio, em implementação local.
+
+- Sprint 28A: três migrações instaladas em uma transação no Supabase QA,
+  com revisão inicial desabilitada, postflight e histórico verificado.
+
+- Sprint 28A.6: ordem de migrações, roteiro de homologação e validação
+  do contrato financeiro em transações revertidas no QA.
+
+- Sprint 28A.5: preflight do marco financeiro QA, permissão de um job
+  Price e pausa auditável sem corte ou ativação automática.
+
+- Sprint 28A.4: contagem oficial no adaptador compacto e ligação opt-in
+  à admissão e autorização transacional em QA.
+
+- Sprint 28A.3: envelope textual do Price compacto e contrato local de
+  revisões de política e autorização de tentativa em QA.
+
+- Sprint 28A.2: bloqueio de envelopes sem teto demonstrável e registro
+  local de evidência de overage no contrato de admissão QA.
+
+- Sprint 28A: contrato QA opt-in de admissão financeira diária/mensal,
+  integração local do coletor e contrato do futuro planner.
+
 - Sprint 27: piloto local de replay de regras de extração de specs com
   evidência atual e propostas supervisionadas para PDF e configurador.
 - Sprint 27: integração local do aprendizado na revisão de specs, com

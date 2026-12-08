@@ -1,7 +1,7 @@
 /** QA-only official Ford catalogue vocabulary extraction.
  * Inventory of literal technical feature labels, not assignments to MY or trim.
  */
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import {createHash} from 'node:crypto';
 import type {Response,ResponseCreateParamsNonStreaming} from 'openai/resources/responses/responses';
 type Transport=(request:ResponseCreateParamsNonStreaming)=>Promise<Response>;
@@ -49,7 +49,7 @@ export async function extractFordSpecVocabulary27(input:{
  const admission=(300000*0.75+12000*4.5)/1e6;
  if(!Number.isFinite(cap)||cap<=0||cap>2||admission>cap)
   throw new Error('FORD_VOCAB_BUDGET_EXCEEDED');
- const sdk=input.transport?null:new OpenAI({apiKey:input.apiKey,timeout:120000,maxRetries:0});
+ const sdk=input.transport?null:createGatedOpenAi('SPEC_INTELLIGENCE',{apiKey:input.apiKey,timeout:120000,maxRetries:0});
  const transport:Transport=input.transport??(p=>sdk!.responses.create(p));
  const response=await transport({
   model:'gpt-5.4-mini-2026-03-17',store:false,max_output_tokens:12000,

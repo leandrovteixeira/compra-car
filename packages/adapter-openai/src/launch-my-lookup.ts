@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 
 export type LaunchMyLookup = Readonly<{
  modelYear:number|null; confidence:number;
@@ -25,7 +25,7 @@ const schema={
 export async function lookupLaunchModelYear(input:Readonly<{
  apiKey:string;model:string;brand:string;vehicleModel:string;version:string|null;
 }>):Promise<{result:LaunchMyLookup;usage:LaunchMyUsage}>{
- const client=new OpenAI({apiKey:input.apiKey,timeout:60_000,maxRetries:0,logLevel:'off'});
+ const client=createGatedOpenAi('PRODUCT_YEAR',{apiKey:input.apiKey,timeout:60_000,maxRetries:0,logLevel:'off'});
  const query=[input.brand,input.vehicleModel,input.version??'','ano modelo MY Brasil 0km condições comerciais concessionária'].filter(Boolean).join(' ');
  const instructions=[
   'Determine ONLY the Brazilian launch model year (MY) of this exact commercial vehicle version.',

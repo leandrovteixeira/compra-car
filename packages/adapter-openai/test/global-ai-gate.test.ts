@@ -1,0 +1,76 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import OpenAI from 'openai';
+import { guardedOpenAiFetch, withOpenAiScope } from '../src/global-ai-gate';
+import { prepareBoundedRequest } from '../src/bounded-execution';
+
+const qa = { APP_ENV:'qa', SUPABASE_URL:'https://shfsjyjxmgwnlexmdkcs.supabase.co', SUPABASE_SERVER_KEY:'synthetic' };
+const url = 'https://api.openai.com/v1/responses';
+
+describe('QA OpenAI transport gate', () => {
+  it('matches the SDK wire hash to the authorized full request and refuses a second send', async () => {
+    const request = {
+      model:'gpt-5.6-luna', input:'payload', instructions:'review-only',
+      max_output_tokens:1100, service_tier:'default', prompt_cache_retention:'in_memory',
+      reasoning:{effort:'low'},store:false,
+      text:{format:{type:'json_schema',name:'fixture',strict:true,schema:{type:'object',properties:{},additionalProperties:false}}},
+    } as const;
+    const scope={agent:'PRICE_INTELLIGENCE',jobId:'fixture',target:'BR:fixture'};
+    const envelope=await prepareBoundedRequest(scope,request,{
+      version:1,model:request.model,inputTokens:20000,outputTokens:1100,
+      marginBasisPoints:2000,inputUsdPerMillion:1,outputUsdPerMillion:2.4,maximumUsd:.03,
+    },async()=>100);
+    let consumed=false;
+    const payloads:unknown[]=[];
+    const send:typeof fetch=async (input,init)=>{
+      const body=JSON.parse(String(init?.body));
+      if(String(input).includes('/rest/v1/rpc/')){
+        if(consumed || body.p_hash!==envelope.authorization.requestHash || body.p_job!==scope.jobId)
+          return Response.json('DENIED');
+        consumed=true;
+        return Response.json('ALLOWED');
+      }
+      payloads.push(body);
+      return Response.json({id:'fixture-response'});
+    };
+    const sdk=new OpenAI({apiKey:'synthetic',maxRetries:0,fetch:guardedOpenAiFetch('PRICE_INTELLIGENCE',send,qa)});
+    await withOpenAiScope(scope,()=>envelope.execute(async()=>undefined,
+      approved=>sdk.responses.create(approved as typeof request)));
+    await expect(withOpenAiScope(scope,()=>sdk.responses.create(request))).rejects.toThrow();
+    expect(payloads).toEqual([request]);
+  });
+  it.each(['OFF','SHADOW','AUTHORIZATION_REQUIRED','DISPATCHER_UNAVAILABLE',null])(
+    'never sends provider requests for gate decision %s', async decision => {
+      const send = vi.fn(async () => Response.json(decision));
+      for (const agent of ['WATCHER_AI','WEB_EXTRACTION','BATCH_RESEARCH','SPEC_INTELLIGENCE'])
+        await expect(guardedOpenAiFetch(agent,send,qa)(url,{method:'POST'}))
+          .rejects.toThrow('GLOBAL_AI_GATE_DENIED');
+      expect(send.mock.calls).toHaveLength(4);
+    },
+  );
+  it('fails closed if policy cannot be read or QA identity is ambiguous', async () => {
+    const send = vi.fn(async () => new Response(null,{status:503}));
+    await expect(guardedOpenAiFetch('PRICE',send,qa)(url)).rejects.toThrow('UNAVAILABLE');
+    await expect(guardedOpenAiFetch('PRICE',send,{})(url)).rejects.toThrow('UNAVAILABLE');
+    expect(send).toHaveBeenCalledTimes(1);
+  });
+  it('checks the dispatched body hash and isolates async job scopes', async () => {
+    const calls: string[]=[];
+    const send: typeof fetch = async (input,init) => {
+      if(String(input)===url) return Response.json({ok:true});
+      calls.push(String(init?.body));
+      return Response.json('ALLOWED');
+    };
+    const transport=guardedOpenAiFetch('PRICE',send,qa);
+    await Promise.all(['first','second'].map(jobId=>withOpenAiScope({agent:'PRICE',jobId},()=>
+      transport(url,{method:'POST',body:JSON.stringify({jobId})}))));
+    expect(calls.map(item=>JSON.parse(item))).toEqual(expect.arrayContaining(
+      ['first','second'].map(jobId=>expect.objectContaining({p_job:jobId,
+        p_hash:createHash('sha256').update(JSON.stringify({jobId})).digest('hex')}))));
+  });
+  it('does not consult QA policy for explicitly separate production',async()=>{
+    const send=vi.fn(async()=>Response.json({ok:true}));
+    await guardedOpenAiFetch('WEB',send,{APP_ENV:'production',SUPABASE_URL:'https://other.supabase.co'})(url);
+    expect(send).toHaveBeenCalledWith(url,undefined);
+  });
+});
