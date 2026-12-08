@@ -53,8 +53,26 @@ describe('Sprint 26 GWM capped pilot',()=>{
     }
   });
   it('rejects invalid scope instead of dispatching an unknown paid job',()=>{
-    expect(()=>agentPilotBudgetKey(job('SPEC_INTELLIGENCE'))).toThrow('COST_INVALID_SCOPE');
+    expect(agentPilotBudgetKey(job('SPEC_INTELLIGENCE'))).toBe('qa:BR:GWM:SPEC_INTELLIGENCE');
     expect(()=>agentPilotBudgetKey({job_type:'MMV_DISCOVERY',market:'USA',brand:'GWM'}))
       .toThrow('COST_INVALID_SCOPE');
+  });
+  it('binds admission and closing to the worker job',async()=>{
+    const rpc=vi.fn(async(name:string)=>({
+      data:name==='qa_agent_spend_admit_job'?{id:'reservation',reservedUsd:2}:'UNKNOWN',
+      error:null,
+    }));
+    const reservation=await reserveAgentPilotBudget({rpc},{...job('BRAND_CONNECTOR'),id:'job-id'});
+    expect(rpc).toHaveBeenCalledWith('qa_agent_spend_admit_job',{
+      p_job_id:'job-id',p_budget_key:'qa:BR:GWM:BRAND_CONNECTOR',
+      p_model:'BRAND_CONNECTOR',p_max_amount_usd:2,
+    });
+    await finishAgentPilotBudget({rpc},reservation);
+    expect(rpc).toHaveBeenLastCalledWith('qa_agent_spend_close_job',{p_id:'reservation'});
+  });
+  it('rejects a duplicate admitted job before it can call the provider',async()=>{
+    const rpc=vi.fn(async()=>({data:null,error:{message:'COST_JOB_ALREADY_ADMITTED'}}));
+    await expect(reserveAgentPilotBudget({rpc},{...job('BRAND_CONNECTOR'),id:'job-id'}))
+      .rejects.toThrow('COST_JOB_ALREADY_ADMITTED');
   });
 });
