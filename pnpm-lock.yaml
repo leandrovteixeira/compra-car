@@ -26,6 +26,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@compra-car/adapter-openai':
+        specifier: workspace:*
+        version: link:../../packages/adapter-openai
       '@compra-car/agents':
         specifier: workspace:*
         version: link:../../scripts/agents

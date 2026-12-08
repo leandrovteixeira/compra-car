@@ -7,3 +7,4 @@ export * from './mmv-ambiguity-adjudicator';
 
 export * from './price-reconciliation-provider';
 export * from './agent-cost-admission';
+export * from './global-ai-gate';
