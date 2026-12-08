@@ -4,6 +4,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import type {SpecExtractionRule27} from '@compra-car/core/agents';
 import {replayVerifiedExcerpt} from './spec-extraction-replay';
+import {readVehicleHeightLiteral27} from '@compra-car/core/spec-extraction-review';
 import {extractManufacturerPdfClaims27,type ExtractedManufacturerClaim} from '@compra-car/adapter-openai';
 import {classifySupervisedSpecClaims27,
  type SupervisedSpecCatalog27,type SupervisedSpecAlias27} from '@compra-car/core/agents';
@@ -29,7 +30,7 @@ export function requiresIndependentPdfHeightEvidence(claim:Pick<ExtractedManufac
 
 function verifiedHeightMatchesExcerpt(claim:Pick<VerifiedClaim,'unit'|'rawValue'|'sourceExcerpt'>):boolean {
  if(claim.unit?.trim().toLowerCase()!=='mm')return false;
- const literal=/\b(?:altura(?: total| externa)?(?: do ve[ií]culo)?|(?:overall|vehicle) height)\s*(?:\(mm\.?\))?\s*:\s*(\d{1,3}(?:\.\d{3})+|\d{3,4})(?![\d.,])/iu.exec(claim.sourceExcerpt)?.[1];
+ const literal=readVehicleHeightLiteral27(claim.sourceExcerpt);
  const value=claim.rawValue.trim();
  return !!literal&&/^(?:\d{3,4}|\d{1,3}(?:\.\d{3})+)$/u.test(value)&&
   literal.replaceAll('.','')===value.replaceAll('.','');

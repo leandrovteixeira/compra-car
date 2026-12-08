@@ -6,12 +6,21 @@ export type ExtractionOption27 = Pick<SpecExtractionRule27, 'anchor' | 'transfor
 const numeric = (code: string, unit: string) => ({ code, unit, kind: 'numeric' as const });
 const scale = (code: string) => ({ code, unit: null, kind: 'scale' as const });
 
+export function readVehicleHeightLiteral27(excerpt: string): string | undefined {
+  const fields = excerpt.split(/[\/\r\n;|]+/u);
+  const matches = fields.flatMap(field => {
+    const match = /^altura do ve[ií]culo\s*\(mm\.?\)\s*:\s*([1-9](?:\.\d{3}|\d{3}))$/iu.exec(field.trim());
+    return match?.[1] ? [match[1]] : [];
+  });
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 /** Derive bounded options from a verified source, independently of the proposed value. */
 export function extractionReviewOptions27(method: SpecExtractionRule27['method'], excerpt: string) {
   const label = normalizeAliasLabel(excerpt);
   if (method === 'PDF_VERIFIED_TEXT') {
-    const height = /^altura do ve[ií]culo\s*\(mm\.?\)\s*:\s*([1-9](?:\.\d{3}|\d{3}))(?=\s*(?:\/|$))/iu.exec(excerpt.trim());
-    if (height) return [{ anchor: 'Altura do veículo', literal: height[1]!,
+    const height = readVehicleHeightLiteral27(excerpt);
+    if (height) return [{ anchor: 'ALTURA DO VEÍCULO (MM)', literal: height,
       transform: 'PT_INTEGER', target: numeric('DM_0003', 'mm') }] as const;
   }
   const options: (ExtractionOption27 & { literal: string })[] = [];

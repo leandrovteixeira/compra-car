@@ -48,6 +48,22 @@ const equipment = {
 } as const;
 
 describe('Spec extraction learning replay', () => {
+  it.each([
+    ['ALTURA DO VEÍCULO (MM): 1.632 / ALTURA DO SOLO (MM): 192,1', '1632'],
+    ['ALTURA DO VEÍCULO (MM.): 1.628 / ALTURA DO SOLO (MM.): 205', '1628'],
+    ['ALTURA DO SOLO (MM): 205', undefined],
+    ['ALTURA DO SOLO (MM): 205 / ALTURA DO VEÍCULO (MM): 1.628', '1628'],
+    ['ALTURA DO SOLO (MM): 1.629 / ALTURA DO VEÍCULO (MM): 1.628', '1628'],
+    ['ALTURA DO VEÍCULO (MM): 1.628 / ALTURA DO VEÍCULO (MM): 1.629', undefined],
+  ])('replays only the exact vehicle-height field in %s', (excerpt, expected) => {
+    const option = extractionReviewOptions27('PDF_VERIFIED_TEXT', excerpt)[0];
+    const rule = { ...height, anchor: 'ALTURA DO VEÍCULO (MM)' };
+    expect(option?.anchor).toBe(expected ? rule.anchor : undefined);
+    const result = option && replaySpecExtraction27([rule], {
+      ...technical, evidence: longitude, label: option.anchor, literal: option.literal,
+    })[0];
+    expect(result?.rawValue).toBe(expected);
+  });
   it('derives review controls from official source excerpts', () => {
     expect(extractionReviewOptions27('PDF_VERIFIED_TEXT', 'ALTURA DO VEÍCULO (MM.): 1.628 / ALTURA DO SOLO (MM.): 205')[0]?.literal).toBe('1.628');
     expect(extractionReviewOptions27('HTML_CAPTURE', 'Rodas em liga aro 18\'\' e pneus 225/55').map(x=>x.target.code))
