@@ -15,6 +15,7 @@ import { AgentReviewInbox } from '@/components/admin/agent-review-inbox';
 import { AgentRunLauncher } from '@/components/admin/agent-run-launcher';
 import { AgentJobQueue } from '@/components/admin/agent-job-queue';
 import { PageHeader } from '@/components/admin/page-header';
+import { AgentFinancePanel } from '@/components/admin/agent-finance-panel';
 
 export default async function AgentsPage({
   searchParams,
@@ -106,13 +107,7 @@ export default async function AgentsPage({
           <div className="space-y-6">
             <AgentControlCenterOverview summary={summary}/>
             {handoffs ? <AgentHandoffPanel summary={handoffs} /> : null}
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">Custos e limites</h2>
-              <div className="ui-surface p-4 text-sm text-text-secondary">
-                A consolidação dos custos por agente e do orçamento mensal ainda depende do
-                ledger de utilização. Nenhum valor estimado será apresentado como gasto real.
-              </div>
-            </section>
+            {process.env.APP_ENV==='qa'?<AgentFinancePanel/>:null}
             <section className="space-y-3">
               <h2 className="text-base font-semibold">Jobs e execuções recentes</h2>
               {process.env.APP_ENV==='qa'?<AgentJobQueue items={jobs}/>:null}
