@@ -27,6 +27,8 @@
     "./commercial-import-xlsx-parser": "./src/import/commercial-import-xlsx-parser.ts",
     "./commercial-import-structural-validator": "./src/import/commercial-import-structural-validator.ts",
     "./agents": "./src/agents/index.ts",
+    "./spec-extraction-learning": "./src/agents/spec-extraction-learning.ts",
+    "./spec-extraction-review": "./src/agents/spec-extraction-review.ts",
     "./agent-platform": "./src/agent-platform/index.ts",
     "./agent-platform/testing": "./src/agent-platform/testing.ts"
   },

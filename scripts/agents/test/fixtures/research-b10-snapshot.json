@@ -1,0 +1,36 @@
+{
+  "market": "BR",
+  "brand": "Leapmotor",
+  "model": "B10",
+  "version": "Ultra-Híbrido",
+  "model_year": 2027,
+  "product_id": 1237,
+  "mmv_id": "3c69265e-176d-4e2e-bab7-2bb026c6eadf",
+  "canonical_snapshot_ref": "QA_B10_REEV_2026-12-02_MANUALLY_REVIEWED_CONTEXT",
+  "previous_batch_id": null,
+  "approved_facts": {
+    "model_year": 2027,
+    "vehicle_family": "B10",
+    "market": "BR",
+    "version": "Ultra-Híbrido"
+  },
+  "pending_findings": [
+    {
+      "agent": "FIPE_DISCOVERY",
+      "code": "305004-1",
+      "model": "B10 1.5 16V",
+      "status": "PENDING",
+      "confidence": 0.76
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "source": "https://www.leapmotor.com.br/b10/monte.html",
+      "status": "HTTP_VERIFIED",
+      "variant": "UNVERIFIED"
+    }
+  ],
+  "known_sources": [
+    "https://www.leapmotor.com.br/b10/monte.html",
+    "https://www.media.stellantis.com/br-pt/leapmotor/press/leapmotor-b10-ultra-hibrido-2027-amplia-a-unica-gama-com-tecnologia-reev-do-brasil"
+  ]
+}

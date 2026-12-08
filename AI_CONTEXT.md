@@ -2692,3 +2692,55 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 - Local execution is optional for coding/debugging and is not a third persistent environment.
 - If the target environment cannot be proven, fail closed instead of assuming.
 - Canonical reference: `docs/architecture/decisions/ADR-020-ONLINE-QA-AND-PRODUCTION-ENVIRONMENTS.md`.
+
+## Sprint 27 Spec Inbox em QA
+
+- O worker QA em `f1c51f91` concluiu a extração da ficha oficial do Jeep
+  Compass Sport Flex MY2027, produto 1238, na execução
+  `bccedfe3-2e35-44ba-9444-47a063198e39`. Publicou 19 findings para revisão,
+  com 5 sugestões canônicas, 14 sem candidato e zero gravações em `product_specs`.
+- PENDENTE de revisão: a ficha mostra 1.632 mm de altura e a extração devolveu
+  1.637 mm. A seção de equipamentos de série não entrou nas propostas. As
+  dimensões, capacidade de porta-malas, potência e torque precisam de revisão
+  de correspondência com os campos ativos do catálogo.
+- A validação `a6ae10d1-ee5b-467c-889b-55e1c0ca31f8` reutilizou o mesmo PDF e
+  corroborou quatro equipamentos no configurador Sport MY2027. Foram 23
+  observações, 14 com sugestão canônica e 12 novos findings pendentes. A
+  altura corrigida é 1.632 mm. A tração 4x2 segue sem código por falta de
+  especificação do eixo motriz. A execução original e `product_specs`
+  permaneceram intactos.
+- Na auditoria posterior do configurador Sport MY2027, 4 de 41 linhas
+  estavam totalmente representadas, 2 parcialmente e 35 ausentes dos
+  23 dados da validação. Entre os 9 sem código, câmbio e motorização tinham
+  equivalências compostas. O matcher local passou a sugerir as opções
+  separadamente conforme a evidência. A auditoria não alterou findings
+  ou valores de produto.
+- A prévia integrada em `scripts/agents/configurator/spec-inbox-configurator-preview.ts`
+  recebe o lote v1 do Browser Worker e as observações da ficha para um
+  produto verificado. No Compass Sport MY2027 (1238), a captura original
+  trouxe 41 itens, 40 de série e um condicionado ao S-Design. Com os
+  23 dados da ficha, a prévia sugeriu 38 códigos distintos e 9 aliases
+  para revisão, sem escrita canônica.
+- A revisão em QA distingue PDF, validação da ficha e HTML oficial no RPC
+  existente. A regressão de proveniência inclui o finding de altura de
+  1.632 mm do produto 1238 e os 24 findings de configurador. O aceite do
+  operador é necessário para gravar o valor.
+- Bootsy passou a reconhecer nomes completos, siglas explicativas e sinônimos
+  verificados de equipamentos em documentos e no configurador. A comparação
+  offline preservou as decisões do Sport. O Longitude Flex MY2027 tem captura
+  MVS `675CD21` e ficha oficial preparadas, mas aguarda MY e produto canônicos.
+- Com o produto QA `1239` disponível, a ficha Longitude teve 46 observações
+  na execução `6499c913-39a9-4a66-9ece-983b6b1226fe`. A revisão combinada
+  `cdbaa039-e4d2-49a2-a2b3-4b676a9bfef9` publicou 33 findings do
+  configurador sem escrita em `product_specs`. PENDENTE: a ficha traz altura
+  de 1.628 mm e o extrator registrou 1.629 mm. A interface QA passou a
+  exibir o MY uma vez quando ele já aparece na versão.
+- A correção local de qualidade exige leitura independente da altura do
+  veículo antes de gerar proposta documental. As regressões cobrem 1.632 mm
+  no Sport e 1.628 mm no Longitude. O replay local dos casos Longitude
+  separou variantes de carregador, eixo motriz e observações compostas.
+- O piloto local de aprendizado de extração reaplica transformações
+  supervisionadas sobre segmentos de PDF e HTML. A proposta de integração
+  e de revisão está em `docs/agents/S27_SPEC_EXTRACTION_LEARNING.md`.
+- A integração local preserva as branches distintas de web e worker.
+  A migração e o RPC foram exercitados em transação revertida no QA.

@@ -10,6 +10,20 @@ import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
 import { runOra5PriceProbe } from './price-ora5-direct-probe';
+import { runSupervisedFordSpecJob, type SupervisedSpecSourceSnapshot } from './spec-supervised-worker';
+import {runSupervisedFordPdfJob,type SupervisedFordPdfJob} from './ford-supervised-pdf-job';
+import {runFordSpecVocabularyJob} from './ford-spec-vocabulary-worker';
+import {auditFordXls2027SourceJob} from './ford-xls-2027-source-audit-job';
+import {stageFordRangerXlsMatrix27} from './ford-xls-matrix-staging-job';
+import {runFordXlsCoordinateProbe27} from './ford-xls-coordinate-probe';
+import {reconcileFordXls2027Qa27} from './ford-xls-source-fusion-job';
+import {previewFordXlsCanonicalReview27} from './ford-xls-quality-review-preview';
+import {runFordXlsAliasReusePreview27} from './ford-xls-approved-alias-reuse-preview';
+import {runOfficialLeapmotorHtmlSpecQa,preflightOfficialLeapmotorHtmlSpecQa} from './official-leapmotor-html-spec-job';
+import {runInboxSpecDocument,type SpecInboxSource} from './spec-document-inbox-job';
+import {runSpecInboxConfiguratorReview,type SpecConfiguratorReviewInput} from './configurator/spec-inbox-configurator-review';
+import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
+import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -22,6 +36,7 @@ type JobRow = {
   market: string;
   brand: string;
   created_by?: string | null;
+  created_at: string;
   input: {
     provider?: string;
     persistFindings?: boolean;
@@ -39,9 +54,33 @@ type JobRow = {
     shadowConnectorRunId?: string;
     brandPriceSourceRefresh?: boolean;
     brandSourceExpandRunId?: string;
+    brandSourceSeedUrls?: string[];
     priceAuditOnly?: boolean;
     priceDirectProbe?: boolean;
     priceProbeModel?: 'ORA5' | 'WEY07';
+    supervisedSpecSnapshot?: SupervisedSpecSourceSnapshot;
+    supervisedPdfSource?: SupervisedFordPdfJob;
+    vocabularySourceRunId?: string;
+    vocabularyPdfUrl?: string;
+    sourceAuditOnly?: boolean;
+    sourceAuditProductId?: number;
+    specApprovedAliasFindingId?: string;
+    specCarryoverFusionRunId?: string;
+    officialLeapmotorHtmlSpecProductId?: number;
+    leapmotorConfiguratorSpec?: {productId:number;url:string;probeOnly?:boolean};
+    specDocumentInbox?: SpecInboxSource;
+    specInboxConfiguratorReview?: SpecConfiguratorReviewInput;
+    specDocumentSemanticReplayRunId?: string;
+    specCarryoverProductId?: number;
+    xlsAliasReusePreviewOnly?: boolean;
+    xlsAliasReuseFusionRunId?: string;
+    xlsReviewPreviewOnly?: boolean;
+    xlsReviewFusionRunId?: string;
+    xlsFusionOnly?: boolean;
+    xlsFusionPdfRunId?: string;
+    xlsCoordinateProbeOnly?: boolean;
+    xlsMatrixStageOnly?: boolean;
+    xlsMatrixProductId?: number;
   };
 };
 
@@ -135,6 +174,8 @@ async function execute(job: JobRow) {
     if (job.market !== 'BR') throw new Error('BRAND_REPLAY_MARKET_UNSUPPORTED');
     const replay = await replayBrandProductSourceExpansion(
       client, job.input.brandSourceExpandRunId, job.brand, log,
+      Array.isArray(job.input.brandSourceSeedUrls)
+        ? job.input.brandSourceSeedUrls.slice(0,12) : [],
     );
     await complete(job.id, replay.runId);
     await journal('SUCCESS', replay.runId);
@@ -157,13 +198,340 @@ async function execute(job: JobRow) {
     return;
   }
 
+  // Explicitly supervised QA pilot only: source claims must already have been
+  // extracted, verified and bound to the actual Ford MY and product.
+  // Review proposals only; no product_specs or canonical dictionary mutations.
+  if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.leapmotorConfiguratorSpec){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        job.brand!=='Leapmotor')
+        throw new Error('SPEC_CONFIG_QA_SCOPE_DENIED');
+      // Deterministic HTTP and existing classifier: no OpenAI call,
+      // no spend reservation, no canonical/product spec mutation.
+      const result=await runLeapmotorConfiguratorSpecQa({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:job.input.leapmotorConfiguratorSpec.productId,
+        url:job.input.leapmotorConfiguratorSpec.url,brand:job.brand,
+        probeOnly:job.input.leapmotorConfiguratorSpec.probeOnly===true,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Leapmotor configurator spec source: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.specDocumentSemanticReplayRunId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        !/^[0-9a-f-]{36}$/iu.test(job.input.specDocumentSemanticReplayRunId))
+        throw new Error('SPEC_REPLAY_QA_SCOPE_DENIED');
+      const result=await runInboxSemanticReplay27({
+        db:client,runId:job.input.specDocumentSemanticReplayRunId,
+        replayJobId:job.id,brand:job.brand,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Spec Inbox semantic replay: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.specInboxConfiguratorReview){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR')
+        throw new Error('SPEC_INBOX_CONFIGURATOR_QA_SCOPE_DENIED');
+      const result=await runSpecInboxConfiguratorReview({
+        db:client,jobId:job.id,createdAt:job.created_at,brand:job.brand,
+        source:job.input.specInboxConfiguratorReview,
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Spec Inbox configurator review: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.specDocumentInbox){
+      const source=job.input.specDocumentInbox;
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR')
+        throw new Error('SPEC_INBOX_QA_SCOPE_DENIED');
+      if(source.validation){
+        const result=await runInboxSpecDocument({
+          db:client,jobId:job.id,createdAt:job.created_at,source,
+          brand:job.brand,market:job.market,apiKey:'',maxCostUsd:0,
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Spec Inbox validation: '+JSON.stringify(result));
+        return;
+      }
+      if(!env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+        throw new Error('SPEC_INBOX_QA_SCOPE_DENIED');
+      const reservation=await reserveAgentPilotBudget(
+        client as unknown as AgentBudgetClient,job);
+      try{
+        const result=await runInboxSpecDocument({
+          db:client,jobId:job.id,createdAt:job.created_at,
+          source:job.input.specDocumentInbox,brand:job.brand,market:job.market,
+          apiKey:env.OPENAI_SPEC_AGENT_API_KEY,
+          maxCostUsd:Math.min(reservation.reservedUsd,2),
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Spec Inbox PDF reviewed: '+JSON.stringify(result));
+      }finally{
+        await finishAgentPilotBudget(client as unknown as AgentBudgetClient,reservation);
+      }
+      return;
+    }
+    if(job.input.officialLeapmotorHtmlSpecProductId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Leapmotor'||job.input.officialLeapmotorHtmlSpecProductId!==1237||
+         !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+        throw new Error('SPEC_HTML_QA_SCOPE_DENIED');
+      // Network/version validation is free. Reserve USD only after an
+      // official, MY-specific source has passed all preflight checks.
+      const preflight=await preflightOfficialLeapmotorHtmlSpecQa();
+      const reservation=await reserveAgentPilotBudget(
+        client as unknown as AgentBudgetClient,job);
+      try{
+        const result=await runOfficialLeapmotorHtmlSpecQa({
+          db:client,jobId:job.id,createdAt:job.created_at,
+          productId:1237,apiKey:env.OPENAI_SPEC_AGENT_API_KEY,
+          preflight
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Leapmotor official MY2027 HTML spec extraction: '+JSON.stringify(result));
+      }finally{
+        await finishAgentPilotBudget(client as unknown as AgentBudgetClient,reservation);
+      }
+      return;
+    }
+    if(job.input.specCarryoverFusionRunId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Ford'||job.input.specCarryoverProductId!==1236||
+         !/^[0-9a-f-]{36}$/iu.test(job.input.specCarryoverFusionRunId))
+        throw new Error('S27F_CARRYOVER_QA_SCOPE_DENIED');
+      // Source-level approval is separately checked inside this
+      // service-role-only transaction. Missing or stale source applicability
+      // creates NO product values. All rows use canonical alias and unit gates.
+      const {data:receipt,error:carryError}=await client.rpc(
+        's27f_run_verified_carryover',{
+          p_product_id:1236,
+          p_fusion_run_id:job.input.specCarryoverFusionRunId,
+          p_dry_run:false
+        }
+      );
+      if(carryError)throw new Error('S27F_CARRYOVER_BATCH_FAILED');
+      const status=typeof receipt?.status==='string'?receipt.status:'UNEXPECTED';
+      if(!['PROCESSED','SOURCE_ATTESTATION_REQUIRED'].includes(status))
+        throw new Error('S27F_CARRYOVER_RECEIPT_INVALID');
+      const {error:runError}=await client.from('agent_runs').insert({
+        id:job.id,agent_type:'SPEC_INTELLIGENCE',status:'COMPLETED',
+        market:'BR',brand:'Ford',provider:'deterministic',
+        run_mode:'SOURCE_VALIDITY_CARRYOVER_APPLICATION',
+        schema_version:'S27F-VALIDITY-CARRYOVER.1',
+        started_at:job.created_at,completed_at:new Date().toISOString(),
+        input:{productId:1236,sourceFusionRunId:job.input.specCarryoverFusionRunId},
+        summary:{receipt,aiCalls:0,estimatedCostUsd:0,
+          policy:'VERIFIED_SOURCE_VALIDITY_WITH_GENERATION_AND_SPEC_EVENTS'},
+        config_snapshot:{qaOnly:true,sourceScopeApprovalRequired:true}
+      });
+      if(runError){
+        console.error('[s27f] audit run persist unavailable; receipts remain in DB',job.id);
+        await completeWithoutRun(job.id);
+      }else await complete(job.id,job.id);
+      await journal('SUCCESS',job.id);
+      log('S27F source validity carryover: '+JSON.stringify({status,runId:job.id}));
+      return;
+    }
+    if(job.input.specApprovedAliasFindingId){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        job.brand!=='Ford'||!/^[-a-f0-9]{36}$/iu.test(job.input.specApprovedAliasFindingId))
+        throw new Error('S27E_ALIAS_AUTO_QA_SCOPE_INVALID');
+      // The service-role-only SQL function independently checks version,
+      // PDF+HTML evidence, alias decision, exact type/unit and existing values.
+      const {data:receipt,error:commitError}=await client.rpc(
+        's27e_auto_apply_approved_spec_alias',
+        {p_finding:job.input.specApprovedAliasFindingId}
+      );
+      if(commitError)throw new Error('S27E_ALIAS_AUTO_ATOMIC_COMMIT_FAILED');
+      const status=typeof receipt?.status==='string'?receipt.status:'UNEXPECTED';
+      if(!['AUTO_APPLIED','SKIP_ALREADY_APPLIED',
+          'SKIP_REVIEW_ALREADY_RESOLVED','REVIEW_REQUIRED'].includes(status))
+        throw new Error('S27E_ALIAS_AUTO_INVALID_RECEIPT');
+      const {error:runError}=await client.from('agent_runs').insert({
+        id:job.id,agent_type:'SPEC_INTELLIGENCE',status:'COMPLETED',
+        market:'BR',brand:'Ford',provider:'deterministic',
+        run_mode:'APPROVED_ALIAS_AUTO_APPLICATION',
+        schema_version:'S27E-ALIAS-AUTO.1',
+        started_at:job.created_at,completed_at:new Date().toISOString(),
+        input:{findingId:job.input.specApprovedAliasFindingId},
+        summary:{receipt,aiCalls:0,estimatedCostUsd:0,
+          operatorApprovedAliasRequired:true,sourceQualityRequired:'CORROBORATED'},
+        config_snapshot:{qaOnly:true,verifiedSourceOnly:true}
+      });
+      if(runError){
+        // The DB transaction already committed or intentionally abstained.
+        // Never mislabel a committed value as a failed job or retry payment.
+        console.error('[s27e] journal run unavailable; atomic receipt is authoritative',job.id);
+        await completeWithoutRun(job.id);
+        await journal('SUCCESS',job.id);
+        return;
+      }
+      await complete(job.id,job.id);
+      await journal('SUCCESS',job.id);
+      log('S27E approved alias auto-apply: '+JSON.stringify({status,runId:job.id}));
+      return;
+    }
+    if(job.input.xlsAliasReusePreviewOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+         job.brand!=='Ford'||job.input.xlsMatrixProductId!==1236||
+         !job.input.xlsAliasReuseFusionRunId)
+        throw new Error('S27E_ALIAS_REUSE_QA_SCOPE_INVALID');
+      const result=await runFordXlsAliasReusePreview27({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:1236,fusionRunId:job.input.xlsAliasReuseFusionRunId
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('S27E approved-alias QA dry run: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.xlsReviewPreviewOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
+        job.brand!=='Ford'||job.input.xlsMatrixProductId!==1236||
+        !job.input.xlsReviewFusionRunId)
+        throw new Error('FORD_S27D_REVIEW_QA_SCOPE_DENIED');
+      const result=await previewFordXlsCanonicalReview27({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:1236,fusionRunId:job.input.xlsReviewFusionRunId
+      });
+      // Automatic safe dispatch: previously approved aliases take the worker
+      // path, while unknown/ambiguous mappings enter the human review queue.
+      // The DB staging function rechecks source identity and deduplicates by
+      // fusion-run + row; its trigger only enqueues, never applies a value.
+      const {data:staging,error:stagingError}=await client.rpc(
+        's27e_stage_spec_alias_or_review',{p_preview_run:result.runId}
+      );
+      if(stagingError)
+        throw new Error('S27E_ALIAS_REUSE_STAGE_FAILED');
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Ford XLS canonical reuse / review stage: '+JSON.stringify({result,staging}));
+      return;
+    }
+    if(job.input.xlsFusionOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.brand!=='Ford'||
+         job.market!=='BR'||job.input.xlsMatrixProductId!==1236||
+         !job.input.xlsFusionPdfRunId)
+        throw new Error('FORD_XLS_FUSION_QA_SCOPE_DENIED');
+      const result=await reconcileFordXls2027Qa27({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:job.input.xlsMatrixProductId,
+        pdfRunId:job.input.xlsFusionPdfRunId
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Ford XLS MY2027 PDF/HTML review fusion: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.xlsCoordinateProbeOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.brand!=='Ford'||
+         job.market!=='BR'||job.input.xlsMatrixProductId!==1236)
+        throw new Error('FORD_XLS_GEOMETRY_QA_SCOPE_DENIED');
+      const result=await runFordXlsCoordinateProbe27({
+        db:client,jobId:job.id,createdAt:job.created_at,
+        productId:job.input.xlsMatrixProductId
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Ford XLS zero-AI geometry: '+JSON.stringify(result));
+      return;
+    }
+    if(job.input.xlsMatrixStageOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.brand!=='Ford'||
+        job.market!=='BR'||job.input.xlsMatrixProductId!==1236||
+        !env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+        throw new Error('FORD_XLS_MATRIX_QA_SCOPE_DENIED');
+      const reservation=await reserveAgentPilotBudget(
+        client as unknown as AgentBudgetClient,job);
+      try{
+        const result=await stageFordRangerXlsMatrix27({
+          db:client,jobId:job.id,jobCreatedAt:job.created_at,
+          productId:job.input.xlsMatrixProductId,
+          apiKey:env.OPENAI_SPEC_AGENT_API_KEY
+        });
+        await complete(job.id,result.runId);
+        await journal('SUCCESS',result.runId);
+        log('Ford XLS exact-column matrix staged for review: '+JSON.stringify(result));
+      }finally{
+        await finishAgentPilotBudget(client as unknown as AgentBudgetClient,reservation);
+      }
+      return;
+    }
+    if(job.input.sourceAuditOnly===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.brand!=='Ford'||
+         job.market!=='BR'||job.input.sourceAuditProductId!==1236)
+        throw new Error('FORD_XLS_AUDIT_QA_SCOPE_DENIED');
+      const result=await auditFordXls2027SourceJob({
+        db:client,runId:job.id,createdAt:job.created_at,
+        productId:job.input.sourceAuditProductId
+      });
+      await complete(job.id,result.runId);
+      await journal('SUCCESS',result.runId);
+      log('Ford XLS MY source audit only: '+JSON.stringify(result));
+      return;
+    }
+    const vocabulary=Boolean(job.input.vocabularySourceRunId && job.input.vocabularyPdfUrl);
+    const attested=Boolean(job.input.supervisedSpecSnapshot);
+    const pdf=Boolean(job.input.supervisedPdfSource);
+    if(env.QA_SUPERVISED_SPEC_ENABLED!=='1' ||
+       job.market!=='BR'||job.brand.toUpperCase()!=='FORD'||
+       Number(vocabulary)+Number(attested)+Number(pdf)!==1)
+      throw new Error('SPEC_SUPERVISED_DISABLED_OR_SOURCE_MISSING');
+    const paidSpec=vocabulary||pdf;
+    if(paidSpec&&!env.OPENAI_SPEC_AGENT_API_KEY?.trim())
+      throw new Error('SPEC_DEDICATED_KEY_REQUIRED');
+    const specReservation=paidSpec
+      ?await reserveAgentPilotBudget(client as unknown as AgentBudgetClient,job)
+      :null;
+    try{
+      if(vocabulary){
+        const r=await runFordSpecVocabularyJob({
+          jobId:job.id,jobCreatedAt:job.created_at,
+          market:job.market,brand:job.brand,db:client,
+          sourceRunId:job.input.vocabularySourceRunId!,
+          pdfUrl:job.input.vocabularyPdfUrl!,
+          apiKey:env.OPENAI_SPEC_AGENT_API_KEY!
+        });
+        await complete(job.id,r.runId);
+        await journal('SUCCESS',r.runId);
+        log('Spec vocabulary review-only: '+JSON.stringify(r));
+      }else{
+        const r=pdf
+          ?await runSupervisedFordPdfJob({
+            jobId:job.id,jobCreatedAt:job.created_at,
+            market:job.market,brand:job.brand,
+            source:job.input.supervisedPdfSource!,db:client,
+            apiKey:env.OPENAI_SPEC_AGENT_API_KEY!
+          })
+          :await runSupervisedFordSpecJob({
+            jobId:job.id,jobCreatedAt:job.created_at,
+            market:job.market,brand:job.brand,
+            snapshot:job.input.supervisedSpecSnapshot!,db:client
+          });
+        await complete(job.id,r.runId);
+        await journal('SUCCESS',r.runId);
+        log('Spec review-only: '+JSON.stringify(r));
+      }
+    }finally{
+      if(specReservation)
+        await finishAgentPilotBudget(client as unknown as AgentBudgetClient,specReservation);
+    }
+    return;
+  }
+
   // A non-reserved paid job never reaches any OpenAI CLI. The entire USD 2
   // reservation is held until independent reconciliation of real provider usage.
   const paid=needsAgentBudget(job,env);
   const reservation=paid
     ?await reserveAgentPilotBudget(client as unknown as AgentBudgetClient,job)
     :null;
-  let completedRunId: string | null = null;
   try {
   let code: number = 1;
   if (job.job_type === 'MMV_DISCOVERY') {
@@ -325,7 +693,6 @@ async function execute(job: JobRow) {
     return;
   }
   await complete(job.id, runId);
-  completedRunId = runId;
   await journal('SUCCESS',runId);
 
   if (job.job_type === 'MMV_DISCOVERY' && !job.input.shadowConnectorRunId) {
@@ -341,40 +708,9 @@ async function execute(job: JobRow) {
   } finally {
     if(reservation){
       try{
-        // Complete as UNKNOWN first; release unused reserve only after both
-        // provider usage and run summary agree on the number of API calls.
+        // Token receipts contain estimates. Only confirmed financial evidence
+        // can release unused admission capacity.
         await finishAgentPilotBudget(client as unknown as AgentBudgetClient,reservation);
-        if(job.job_type==='PRICE_INTELLIGENCE' &&
-           job.input.provider==='compact-match' && completedRunId){
-          const {data:run,error:runErr}=await client.from('agent_runs')
-            .select('summary').eq('id',completedRunId).single();
-          const {data:receipts,error:receiptErr}=await client
-            .from('agent_ai_usage_events')
-            .select('model,reason,estimated_cost_usd,input_tokens,output_tokens,web_search_count')
-            .eq('intended_run_id',completedRunId).eq('reason','PRICE_COMPACT_IDENTITY_ONLY');
-          const measured=Number(run?.summary?.llmCalls);
-          const listed=receipts??[];
-          const valid=!runErr&&!receiptErr&&Number.isInteger(measured)&&
-            measured>=0&&measured<=1&&listed.length===measured&&
-            listed.every(r=>r.model==='gpt-5.6-luna' &&
-              Number(r.web_search_count)===0 &&
-              Number.isFinite(Number(r.estimated_cost_usd)) &&
-              Number(r.estimated_cost_usd)>=0 &&
-              Number(r.input_tokens)>0&&Number(r.output_tokens)>=0);
-          if(valid){
-            const actual=listed.reduce((v,r)=>v+Number(r.estimated_cost_usd),0);
-            if(actual<=reservation.reservedUsd){
-              const {error:reconcileErr}=await client.rpc('agent_spend_reconcile',{
-                p_reservation_id:reservation.id,
-                p_actual_usd:actual,
-                p_source:'PROVIDER_USAGE',
-              });
-              if(reconcileErr)throw new Error('PRICE_COMPACT_RESERVATION_RECONCILE_FAILED');
-              console.log('[price-budget] compact',job.id,
-                'provider-metered tokens, estimated USD',actual.toFixed(6));
-            }
-          }
-        }
       }catch{
         // Retain UNKNOWN whenever usage is incomplete; never release a reserve
         // using a guess or an unrelated agent's token receipt.
@@ -402,12 +738,65 @@ for (;;) {
           'COST_INVALID_SCOPE','COST_INVALID_RESERVATION',
           'COST_ADMISSION_FAILED'].includes(error.message)
           ? error.message : null;
-      console.error('[agent-worker] execution failed', job.id,
-        budgetError ?? 'AGENT_JOB_EXECUTION_FAILED');
+      // Preserve only allowlisted, non-sensitive FIPE failure codes so QA
+      // pilots can distinguish rate limit, HTTP, identity, mapping and DB
+      // failures. Never persist raw provider bodies or credentials.
+      const fipeCode = job.job_type==='FIPE_DISCOVERY' &&
+        error instanceof Error &&
+        /^FIPE_(?:[A-Z][A-Z0-9_]{2,80}|HTTP_[0-9]{3})$/u.test(error.message)
+        ? error.message : null;
+      // Persist only enumerated Ford matrix validation codes; never raw
+      // model/provider responses or secrets. Distinguish source extraction
+      // refusal from infrastructure failure in QA telemetry.
+      const matrixCode=job.job_type==='SPEC_INTELLIGENCE' &&
+        job.input.xlsMatrixStageOnly===true && error instanceof Error &&
+        /^FORD_XLS_MATRIX_(?:INVALID_RESULT|INVALID_JSON|INCOMPLETE|CELL_INVALID|COLUMN_IDENTITY_UNVERIFIED|AVAILABILITY_MISMATCH|GOLDEN_ROW_MISMATCH|ROW_EVIDENCE_MISSING|SOURCE_INVALID|PDF_INVALID|USAGE_MISSING|BUDGET_EXCEEDED|RUN_PERSIST_FAILED|TARGET_NOT_CANONICAL)$/u.test(error.message)
+        ?error.message:null;
+      const geometryCode=job.input.xlsCoordinateProbeOnly===true &&
+        error instanceof Error && [
+        'FORD_PDF_BBOX_PAGE_UNREADABLE','FORD_PDF_BBOX_DIMENSIONS_INVALID',
+        'FORD_PDF_BBOX_WORD_INVALID','FORD_PDF_BBOX_TOO_MANY_WORDS',
+        'FORD_PDF_BBOX_TEXT_MISSING','FORD_PDF_POPPLER_UNAVAILABLE',
+        'FORD_PDF_POPPLER_TIMEOUT','FORD_PDF_POPPLER_FAILED',
+        'FORD_XLS_GEOMETRY_RUN_PERSIST_FAILED','FORD_PDF_FETCH_FAILED'
+        ].includes(error.message)?error.message:null;
+      const fusionCode=job.input.xlsFusionOnly===true && error instanceof Error &&
+        /^FORD_XLS_FUSION_[A-Z0-9_]{3,70}$/u.test(error.message)
+        ?error.message:null;
+      const reviewPreviewCode=job.input.xlsReviewPreviewOnly===true &&
+        error instanceof Error &&
+        /^FORD_S27D_REVIEW_[A-Z0-9_]{3,70}$/u.test(error.message)
+          ?error.message:null;
+      const aliasReuseCode=job.input.xlsAliasReusePreviewOnly===true &&
+        error instanceof Error && /^S27E_ALIAS_REUSE_[A-Z0-9_]{3,70}$/u.test(error.message)
+          ?error.message:null;
+      const validityCode=job.input.specCarryoverFusionRunId &&
+        error instanceof Error && /^S27F_CARRYOVER_[A-Z0-9_]{3,70}$/u.test(error.message)?
+          error.message:null;
+      const aliasStageCode=job.input.xlsReviewPreviewOnly===true &&
+        error instanceof Error && error.message==='S27E_ALIAS_REUSE_STAGE_FAILED'?
+          error.message:null;
+      const aliasAutoCode=job.input.specApprovedAliasFindingId &&
+        error instanceof Error && /^S27E_ALIAS_AUTO_[A-Z0-9_]{3,70}$/u.test(error.message)
+          ?error.message:null;
+      const htmlSpecCode=job.input.officialLeapmotorHtmlSpecProductId===1237 &&
+        error instanceof Error && /^SPEC_HTML_[A-Z0-9_]{3,85}$/u.test(error.message)
+          ?error.message:null;
+      const configuratorCode=job.input.leapmotorConfiguratorSpec &&
+        error instanceof Error && /^SPEC_CONFIG_[A-Z0-9_]{3,85}$/u.test(error.message)
+        ?error.message:null;
+            const specReplayCode=job.input.specDocumentSemanticReplayRunId &&
+        error instanceof Error && /^SPEC_REPLAY_[A-Z0-9_]{3,85}$/u.test(error.message)
+        ?error.message:null;
+      const inboxCode=(job.input.specDocumentInbox||job.input.specInboxConfiguratorReview) && error instanceof Error &&
+        /^SPEC_(?:INBOX|PDF|SUPERVISED)_[A-Z0-9_]{3,70}$/u.test(error.message)
+        ?error.message:null;
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??'AGENT_JOB_EXECUTION_FAILED';
+      console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
-        await fail(job.id, budgetError ?? 'AGENT_JOB_EXECUTION_FAILED');
+        await fail(job.id,failureCode);
         try {await journalWorkerJob(client,{runId:job.id,jobType:job.job_type,brand:job.brand,
-          startedAtMs:Date.now(),status:'FAILED',failureCode:'AGENT_JOB_EXECUTION_FAILED'});}
+          startedAtMs:Date.now(),status:'FAILED',failureCode});}
         catch {console.error('[engineering] QA central failure logging unavailable',job.id);}
       } catch (failError) {
         console.error('[agent-worker] could not mark failed', job.id, failError);

@@ -1,5 +1,76 @@
 # Changelog
 
+- Sprint 27: piloto local de replay de regras de extração de specs com
+  evidência atual e propostas supervisionadas para PDF e configurador.
+- Sprint 27: integração local do aprendizado na revisão de specs, com
+  prévia do replay e migração de regras supervisionadas para QA.
+
+## 2026-12-07 - Independent height verification in Spec Inbox
+
+PDF vehicle height stays in the audit payload until an independently checked
+excerpt confirms the millimetre value. Catalog hints distinguish internal
+mirrors, measured wheel diameter and built-in GPS. Unspecified charger options
+remain pending.
+
+## 2026-12-07 - Spec Inbox multi-source review with confirmed aliases
+
+Document-only validation preserves distinct findings that share a label and
+reports prior alias matches separately. Configurator review verifies the
+equipment response before using a trim-specific link when the browser retained
+the original page URL.
+
+## 2026-12-07 - Bootsy semantic equipment equivalences
+
+Document and configurator previews recognize complete equipment names and
+their explanatory acronyms without requiring learned aliases. Incompatible
+types, units, values and conflicting aliases stay subject to review.
+
+## 2026-12-07 - Verified configurator alias review
+
+QA permits operator learning for the exact Hill Start Assist equivalence
+to `SF_0023` when the official standard-equipment evidence matches. Document
+learning and ambiguity, type, unit and conflict checks remain in force.
+
+## 2026-12-07 - QA Spec operator source routing
+
+The operator review RPC recognizes verified PDF validations and configurator
+findings through their original provenance. Configurator links require the
+observed standard item and its exact typed canonical option. Document alias
+learning and the operator decision ledger remain in the existing transaction.
+
+## 2026-12-07 - Spec Inbox configurator review in QA
+
+The existing QA worker can stage typed configurator proposals from a verified
+capture and linked PDF runs. Equivalent earlier findings are skipped and
+package-dependent evidence is retained separately in the run summary.
+
+## 2026-12-07 - Spec Inbox configurator dry-run
+
+The Spec Inbox preview reads the Browser Worker full-capture contract and the
+document extraction for one verified product. It keeps source evidence and
+package conditions, reports typed catalog suggestions and proposes only
+reviewable aliases. The preview makes no canonical writes.
+
+## 2026-12-07 - Spec review of compound powertrain claims
+
+Document matching uses explicitly reported transmission technology, gear
+count, turbo and fuel to suggest individual catalog options for review.
+PDF extraction requests separate typed claims for those source facts.
+
+## 2026-12-07 - Sprint 27 Spec Inbox source validation
+
+The Spec Inbox can validate an existing QA extraction against verified source
+excerpts and publish only changed review proposals. PDF extraction now directs
+attention to small technical figures and standard equipment. Canonical hints
+cover common dimension, trunk, power and torque labels and require explicit
+driven-axle evidence for traction codes.
+
+## 2026-12-07 - Sprint 27 Spec Inbox version evidence
+
+Spec PDF extraction recognizes commercial labels with a model-year suffix when
+the document prints the version and the matching model year separately. QA
+worker diagnostics retain stable Spec Inbox and PDF validation codes.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
 Added a local additive SQL draft for immutable intelligence units, receipts,

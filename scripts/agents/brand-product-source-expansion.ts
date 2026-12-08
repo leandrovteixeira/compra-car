@@ -29,7 +29,10 @@ type NetworkStats = {
 function officialUrl(raw: string, base: string, allowed: readonly string[]): string | null {
   try {
     const full = new URL(raw.replace(/&amp;/giu, '&'), base);
-    if (full.protocol !== 'https:' || full.search || full.hash) return null;
+    // Fragment anchors navigate within the same resource; never use them as
+    // evidence that a particular dynamic vehicle variant is selected.
+    if (full.protocol !== 'https:' || full.search || full.username || full.password) return null;
+    full.hash = '';
     const safe = safeConnectorUrl(full.href, allowed);
     return safe?.startsWith('https://') ? safe : null;
   } catch { return null; }
@@ -88,6 +91,17 @@ function linkedUrls(html: string, base: string, allowed: readonly string[]): str
   return [...discovered];
 }
 
+/** URLs embedded in JS/JSON are navigation hints only; HTTP-check every candidate. */
+function embeddedConfiguratorUrls(html:string,base:string,domains:readonly string[]):string[]{
+ const found=new Set<string>();
+ const normalized=html.replace(/\\\//gu,'/');
+ for(const match of normalized.matchAll(/(?:https:\/\/[a-z0-9.-]+)?\/(?:[a-z0-9_-]+\/){0,4}(?:monte|configurar|configure|configurador)(?:\.html)?(?:#[a-z0-9_-]+)?/giu)){
+  const candidate=officialUrl(match[0],base,domains);
+  if(candidate&&kindForUrl(candidate)==='CONFIGURATOR')found.add(candidate);
+  if(found.size>=12)break;
+ }
+ return [...found];
+}
 function kindForUrl(url: string): ConnectorSourceEntry['type'] | null {
   const path = new URL(url).pathname.toLowerCase();
   // Prevent sitemap-only navigation, checkout and media pages from being
@@ -96,9 +110,11 @@ function kindForUrl(url: string): ConnectorSourceEntry['type'] | null {
       /\/(?:pedido|pedidos|login|checkout|reserve|reserva|carrinho|configurador)$/u.test(path))
     return null;
   // A product page is a concrete leaf, not a generic model index.
-  if (/\/(?:modelos|veiculos(?:-[a-z]+){0,2}|carros|suvs|electric-vehicles|hybrid-vehicles|commercial-vehicles|utilitarios)\/[a-z0-9][a-z0-9-]*(?:\.html)?$/u.test(path))
+  if (/\/(?:modelos|veiculos(?:-[a-z]+){0,2}|carros|suvs|electric-vehicles|hybrid-vehicles|commercial-vehicles|utilitarios)\/[a-z0-9][a-z0-9-]*(?:\.html)?$/u.test(path) ||
+      /^\/[a-z]+[0-9][a-z0-9-]{0,20}\.html$/u.test(path))
     return 'MODEL_PAGE';
-  if (/\/(?:configurador|configure|monte-o-seu)(?:\/|$)/u.test(path))
+  if (/\/(?:configurador|configure|monte-o-seu)(?:\/|$)/u.test(path) ||
+      /\/(?:monte|configurar|configurador)(?:\.html)?$/u.test(path))
     return 'CONFIGURATOR';
   if (/\/(?:precos|tabela-de-precos|condicoes-comerciais)(?:\/|\.html|$)/u.test(path))
     return 'PRICE_LIST';
@@ -142,6 +158,7 @@ export async function expandBrandProductSources(
   input: BrandConnectorResearchInput,
   research: BrandConnectorResearch,
   fetcher: Fetcher = fetch,
+  sourceSeedUrls: readonly string[] = [],
 ): Promise<{ research: BrandConnectorResearch; report: BrandSourceExpansionReport }> {
   const startedAt = Date.now();
   const stats: NetworkStats = {httpRequests:0,httpFailedRequests:0,httpRedirects:0,htmlBytesDownloaded:0};
@@ -153,12 +170,19 @@ export async function expandBrandProductSources(
     .filter((u): u is string => u !== null);
   const indexes = [...new Set(seed)].slice(0, MAX_INDEXES);
   const candidates: LinkedPage[] = [];
+  const configuratorCandidates=new Set<string>();
+  for(const raw of sourceSeedUrls.slice(0,12)){
+    const url=officialUrl(raw,raw,domains);
+    if(url&&kindForUrl(url)==='CONFIGURATOR')configuratorCandidates.add(url);
+  }
   let checked = 0;
   const indexStart = Date.now();
   for (const index of indexes) {
     const page = await officialHtml(index, domains, fetcher, stats);
     if (!page) continue;
     checked++;
+    for(const url of embeddedConfiguratorUrls(page.html,page.url,domains))
+      configuratorCandidates.add(url);
     for (const url of [
       ...linkedUrls(page.html, page.url, domains),
       ...findEmbeddedProductUrls(page.html, page.url, domains),
@@ -215,6 +239,10 @@ export async function expandBrandProductSources(
         continue;
       }
       verified++;
+      for (const link of [...linkedUrls(page.html,page.url,domains),
+        ...embeddedConfiguratorUrls(page.html,page.url,domains)]) {
+        if(kindForUrl(link)==='CONFIGURATOR')configuratorCandidates.add(link);
+      }
       const signals = pageSignals(page.html);
       if (signals.includes('BRL_AMOUNT_VISIBLE')) productPagesWithBrlAmount++;
       else if (signals.includes('PRICE_TERMS_ONLY')) productPagesWithPriceTermsOnly++;
@@ -233,11 +261,39 @@ export async function expandBrandProductSources(
     }
   }
 
+  // Official configurators are separate downstream capabilities; an HTTP
+  // response is never proof that equipment for a selected trim is available.
+  for(const entry of [...research.sourceEntries,...(input.activeConnector?.sourceEntries??[])]){
+    if(entry.type!=='CONFIGURATOR')continue;
+    const url=officialUrl(entry.url,entry.url,domains);
+    if(url&&kindForUrl(url)==='CONFIGURATOR')configuratorCandidates.add(url);
+  }
+  const verifiedConfigurators:ConnectorSourceEntry[]=[];
+  const unverifiedConfiguratorUrls:string[]=[];
+  for(const url of [...configuratorCandidates].slice(0,12)){
+    const page=await officialHtml(url,domains,fetcher,stats);
+    if(!page){unverifiedConfiguratorUrls.push(url);continue;}
+    verifiedConfigurators.push({
+      type:'CONFIGURATOR',url:page.url,priority:2,
+      notes:'HTTP_VERIFIED; VERSION_SELECTION_UNVERIFIED; dynamic variant/equipment gate required',
+    });
+    newEvidence.push({url:page.url,title:'Official configurator entry point',
+      excerpt:'HTTP-verified HTTPS configurator. Trim selection and standard equipment NOT validated.'});
+  }
   const productPhaseMs = Date.now()-productStart;
   // An official storefront home page is not a per-vehicle MODEL_PAGE.
   // Retain its URL under the configured CONFIGURATOR type, or classify it
   // as OTHER_OFFICIAL if there is no configurator entry.
+  const verifiedConfiguratorByUrl=new Map<string,ConnectorSourceEntry>(
+    verifiedConfigurators.map(e=>[e.url,e] as const));
   const existingEntries = research.sourceEntries.flatMap(e => {
+    if(e.type==='CONFIGURATOR') {
+      const url=officialUrl(e.url,e.url,domains);
+      // Do not keep a model landing page mislabeled as a configurator.
+      if(url&&kindForUrl(url)==='MODEL_PAGE')return [];
+      const verifiedEntry=url?verifiedConfiguratorByUrl.get(url):null;
+      return [verifiedEntry?{...e,notes:verifiedEntry.notes}:e];
+    }
     if (e.type !== 'MODEL_PAGE') return [e];
     let isRoot = false;
     try { isRoot = new URL(e.url).pathname === '/'; } catch { /* validated later */ }
@@ -255,6 +311,7 @@ export async function expandBrandProductSources(
     ...(input.activeConnector?.sourceEntries ?? []).filter(e =>
       !known.has(e.type + '|' + e.url)),
     ...newEntries,
+    ...verifiedConfigurators,
   ];
   const seen = new Set<string>();
   const sourceEntries = allEntries.filter(e => {
@@ -276,6 +333,9 @@ export async function expandBrandProductSources(
     productPagesWithBrlAmount,
     productPagesWithPriceTermsOnly,
     failedProductPages: failed,
+    configuratorsDiscovered: configuratorCandidates.size,
+    configuratorsHttpVerified: verifiedConfigurators.length,
+    configuratorsVariantVerified: 0,
     ...stats,
     elapsedMs: Date.now()-startedAt,
     indexPhaseMs,
@@ -291,6 +351,10 @@ export async function expandBrandProductSources(
     warnings.push(failed.length + ' official product URLs could not be verified.');
   if (!checked)
     warnings.push('Model index traversal unavailable; complete product-page coverage not confirmed.');
+  if(unverifiedConfiguratorUrls.length)
+    warnings.push(unverifiedConfiguratorUrls.length+' configurators could not be HTTP-verified.');
+  if(verifiedConfigurators.length)
+    warnings.push('Configurator entry points verified, but no variant-specific equipment is verified.');
   return {
     report,
     research: {
@@ -303,6 +367,7 @@ export async function expandBrandProductSources(
       checksPerformed: [
         ...research.checksPerformed, 'Deterministic HTTPS traversal of official model index',
         'HTTP verification of linked per-model product pages',
+        'Official configurator entry-point verification; variant-specific content remains unverified',
       ].slice(0, 100),
       warnings: warnings.slice(0, 40),
       verificationSummary: (research.verificationSummary + summary).slice(0, 1950),
