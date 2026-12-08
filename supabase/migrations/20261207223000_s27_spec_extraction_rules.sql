@@ -24,6 +24,8 @@ create function public.s27_teach_spec_extraction(
 declare
   f public.agent_findings; r public.agent_runs; s public.specs; origin jsonb;
   rule_id uuid; learned public.spec_extraction_rules; v_method text; v_structure text;
+  v_key text; v_command jsonb; v_case public.agent_review_cases;
+  v_event public.agent_decision_events; v_receipt jsonb; v_link_receipt jsonb;
 begin
   if current_setting('request.jwt.claims',true)::jsonb->>'role' is distinct from 'service_role'
     or not exists(select 1 from public.profiles where id=p_actor and status='active'
@@ -51,6 +53,20 @@ begin
     or p_rule->>'excerpt' is distinct from f.payload->>'sourceExcerpt'
     or length(btrim(coalesce(p_rule->>'anchor',''))) not between 1 and 200
   then raise exception 'OPERATOR_EXTRACTION_RULE_INVALID'; end if;
+  v_key:=format('s27:spec-extraction:%s:%s:%s',f.id,s.id,
+    case when p_link then 'BOTH' else 'LEARN' end);
+  v_command:=jsonb_build_object('rule',p_rule,'link',coalesce(p_link,false),
+    'numericValue',case when p_link then p_numeric end,
+    'isPresent',case when p_link then p_present end,
+    'measurementMethod',case when p_link then p_measurement end);
+  select * into v_event from public.agent_decision_events where idempotency_key=v_key;
+  if found then
+    if v_event.actor_id is distinct from p_actor
+      or v_event.snapshot_fingerprint is distinct from p_fingerprint
+      or v_event.effect_receipt->'command' is distinct from v_command
+    then raise exception 'OPERATOR_EXTRACTION_IDEMPOTENCY_CONFLICT'; end if;
+    return v_event.effect_receipt->'result';
+  end if;
   insert into public.spec_extraction_rules(brand,structure,method,anchor,spec_id,transform,rule,source_finding_id,actor_id)
     values(r.brand,v_structure,v_method,lower(btrim(p_rule->>'anchor')),s.id,p_rule->>'transform',
       (p_rule-'excerpt')||jsonb_build_object('evidence',jsonb_build_object('sha256',origin->>'sha',
@@ -66,9 +82,21 @@ begin
     rule_id:=learned.id;
   end if;
   if p_link then
-    perform public.s27_operator_spec_decision(p_finding,p_fingerprint,p_target,'LINK',p_numeric,p_present,p_measurement,p_actor);
+    v_link_receipt:=public.s27_operator_spec_decision(p_finding,p_fingerprint,p_target,'LINK',p_numeric,p_present,p_measurement,p_actor);
   end if;
-  return jsonb_build_object('status','APPROVED','ruleId',rule_id);
+  insert into public.agent_review_cases(scope_key,case_kind,source_kind,source_ref,
+    source_snapshot_fingerprint,source_observed_at,status)
+  values(v_key,'SPEC_VALUE_REVIEW','AGENT_PLATFORM',f.id::text,f.fingerprint,f.created_at,'WAITING')
+  returning * into v_case;
+  v_receipt:=jsonb_build_object('status','APPROVED','ruleId',rule_id);
+  insert into public.agent_decision_events(case_id,prior_case_revision,snapshot_fingerprint,
+    action,resulting_status,actor_id,idempotency_key,canonical_kind,canonical_target_ref,effect_receipt,note)
+  values(v_case.id,v_case.revision,f.fingerprint,'APPROVE','APPROVED',p_actor,v_key,'SPEC_FIELD',s.id::text,
+    jsonb_build_object('command',v_command,'result',v_receipt,'linkReceipt',v_link_receipt,
+      'source',origin), 'Regra de extração aprovada pelo operador');
+  update public.agent_review_cases set status='APPROVED',revision=revision+1,updated_at=now()
+    where id=v_case.id;
+  return v_receipt;
 end;
 $$;
 revoke all on function public.s27_teach_spec_extraction(uuid,text,bigint,jsonb,uuid,boolean,numeric,boolean,text) from public,anon,authenticated;
