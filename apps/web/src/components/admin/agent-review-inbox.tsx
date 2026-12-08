@@ -90,11 +90,12 @@ function compactSpecPresence(raw:string):string{
  return 'true';
 }
 
-type CanonicalSpecOption={id:number;code:string;label:string;group:string;type:string};
+type ChoiceOption={id:number|string;code:string;label:string;group:string};
 function CanonicalSpecCombobox({
-  options,value,onChange,disabled,id,suggestedCodes=[],
+  options,value,onChange,disabled,id,suggestedCodes=[],compact=false,
 }:{
-  options:readonly CanonicalSpecOption[];
+  options:readonly ChoiceOption[];
+  compact?:boolean;
   suggestedCodes?:readonly string[];
   value:string;
   onChange:(next:string)=>void;
@@ -123,7 +124,7 @@ function CanonicalSpecCombobox({
   const scoped=words.length?ranked.filter(option=>{
     const haystack=normalize([option.code,option.label,option.group].join(' '));
     return words.every(word=>haystack.includes(word));
-  }):showAll?ranked:ranked.filter(option=>suggestedCodes.includes(option.code));
+  }):showAll||compact?ranked:ranked.filter(option=>suggestedCodes.includes(option.code));
   const matches=scoped.slice(0,50);
   useEffect(()=>{
     const outside=(event:PointerEvent)=>{
@@ -132,7 +133,7 @@ function CanonicalSpecCombobox({
     document.addEventListener('pointerdown',outside);
     return ()=>document.removeEventListener('pointerdown',outside);
   },[]);
-  const choose=(option:CanonicalSpecOption)=>{
+  const choose=(option:ChoiceOption)=>{
     onChange(String(option.id));
     setQuery('');
     setOpen(false);
@@ -141,7 +142,7 @@ function CanonicalSpecCombobox({
   };
   const listId=id+'-options';
   return <div ref={root} className="relative w-full">
-    <input type="hidden" name="targetSpecId" value={value}/>
+    {!compact?<input type="hidden" name="targetSpecId" value={value}/>:null}
     <div className="relative">
       <input
         ref={input}
@@ -155,13 +156,13 @@ function CanonicalSpecCombobox({
         aria-activedescendant={open&&matches.length?listId+'-'+active:undefined}
         autoComplete="off"
         disabled={disabled}
-        value={open?query:(selected?selected.code+' · '+selected.label:query)}
-        placeholder="Buscar spec por código ou descrição..."
+        value={open?query:(selected?compact?selected.label:selected.code+' · '+selected.label:query)}
+        placeholder={compact?'Escolher tipo de aprendizado':'Buscar spec por código ou descrição...'}
         className="w-full rounded-md border border-[#BCCAD0] bg-white py-2 pl-3 pr-9 text-xs outline-none focus:border-[#EF7732] focus:ring-1 focus:ring-[#EF7732]"
         onFocus={()=>{setQuery('');setOpen(true);setActive(0);setShowAll(false);}}
         onChange={event=>{
           setQuery(event.target.value);
-          onChange('');
+          if(!compact)onChange('');
           setOpen(true);
           setActive(0);
           setShowAll(false);
@@ -181,7 +182,7 @@ function CanonicalSpecCombobox({
           }
         }}
       />
-      <button type="button" tabIndex={-1} aria-label="Mostrar especificações"
+      <button type="button" tabIndex={-1} aria-label={compact?'Mostrar tipos de aprendizado':'Mostrar especificações'}
         disabled={disabled}
         onClick={()=>{setOpen(prev=>!prev);input.current?.focus();}}
         className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-[#526670]"
@@ -193,7 +194,7 @@ function CanonicalSpecCombobox({
       </svg></button>
     </div>
     {open&&!disabled?<div id={listId} role="listbox"
-      aria-label="Especificações canônicas compatíveis"
+      aria-label={compact?'Tipos de aprendizado':'Especificações canônicas compatíveis'}
       className="absolute left-0 right-0 z-40 mt-1 max-h-60 overflow-y-auto rounded-md border border-[#BCCAD0] bg-white p-1 shadow-lg">
       {matches.length?matches.map((option,i)=>
         <button type="button" key={option.id} role="option"
@@ -205,12 +206,12 @@ function CanonicalSpecCombobox({
           className={'block w-full rounded px-3 py-2 text-left text-xs '+
             (i===active?'bg-[#EDF4F6] text-[#293D47]':'hover:bg-[#EDF4F6]')}
         >
-          <span className="font-semibold">{option.code}</span> · {option.label}
+          {compact?option.label:<><span className="font-semibold">{option.code}</span> · {option.label}</>}
           {suggestedCodes.includes(option.code)?<span className="ml-1 text-[10px] text-[#A9541B]">· Sugestão para revisão</span>:null}
           {option.group?<span className="ml-1 text-[#526670]">— {option.group}</span>:null}
         </button>
       ):<p className="px-3 py-2 text-xs text-[#526670]">{words.length?'Nenhum spec encontrado.':'Nenhuma sugestão segura para este item.'}</p>}
-      {!words.length&&!showAll?(
+      {!compact&&!words.length&&!showAll?(
         <button type="button" onMouseDown={event=>event.preventDefault()}
           onClick={()=>{setShowAll(true);setActive(0);}}
           className="mt-1 w-full border-t border-[#EAF1F4] px-3 py-2 text-left text-xs font-medium text-[#A9541B] hover:bg-[#EDF4F6]">
@@ -525,10 +526,13 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               <input type="hidden" name="fingerprint" value={row.snapshotFingerprint}/>
               {extractionOptions.length?<fieldset className="space-y-2 rounded border p-2 text-xs">
                 <legend>Tipo de aprendizado</legend>
-                <select value={learningKind} onChange={e=>setLearningKind(e.target.value)} aria-label="Tipo de aprendizado">
-                  <option value="ALIAS">Alias</option>
-                  <option value="EXTRACTION">Regra de extração</option>
-                </select>
+                <label className="sr-only" htmlFor={'learning-kind-'+detail.findingId}>Tipo de aprendizado</label>
+                <CanonicalSpecCombobox compact id={'learning-kind-'+detail.findingId}
+                  value={learningKind} onChange={setLearningKind} disabled={valueBindingPending}
+                  options={[
+                    {id:'ALIAS',code:'1',label:'Alias',group:''},
+                    {id:'EXTRACTION',code:'2',label:'Regra de extração',group:''},
+                  ]}/>
                 {learningKind==='EXTRACTION'?<>
                   <label className="block">Destino
                     <select className="ml-2" value={extractionOption?.target.code??''}
@@ -536,9 +540,13 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                       {extractionOptions.map(o=><option key={o.target.code} value={o.target.code}>{o.target.code}</option>)}
                     </select>
                   </label>
-                  <p>{extractionSource.locator} · {extractionOption?.transform}</p>
-                  <p>{extractionExcerpt}</p>
-                  <p>Resultado do replay: <strong>{extractionPreview?.rawValue} {extractionPreview?.unit}</strong></p>
+                  <dl className="space-y-2">
+                    <div><dt className="font-semibold">Spec de destino</dt><dd>{extractionOption?.target.code} · {extractionTarget?.label}</dd></div>
+                    <div><dt className="font-semibold">Âncora</dt><dd>{extractionOption?.anchor}</dd></div>
+                    <div><dt className="font-semibold">Método de extração</dt><dd>{configuratorSpec?'Captura do configurador':'Trecho conferido do PDF'} · {extractionOption?.transform}</dd></div>
+                    <div><dt className="font-semibold">Trecho original · {configuratorSpec?extractionSource.locator:'página '+extractionSource.locator}</dt><dd className="whitespace-pre-wrap">{extractionExcerpt}</dd></div>
+                    <div><dt className="font-semibold">Valor extraído</dt><dd>{extractionPreview?.rawValue} {extractionPreview?.unit}</dd></div>
+                  </dl>
                 </>:null}
               </fieldset>:null}
               <input type="hidden" name="learningKind" value={learningKind}/>
