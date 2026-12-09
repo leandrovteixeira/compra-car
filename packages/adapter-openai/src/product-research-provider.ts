@@ -1,3 +1,4 @@
+import { createGatedOpenAi } from './global-ai-gate';
 import OpenAI from 'openai';
 import type {
   Response,
@@ -103,7 +104,7 @@ export class OpenAIProductResearchProvider implements ProductResearchProvider {
     // No SDK debug logging and no propagation of raw API errors/responses.
     const client = options.transport
       ? undefined
-      : new OpenAI({ apiKey: options.apiKey, timeout: 60_000, maxRetries: 0, logLevel: 'off' });
+      : createGatedOpenAi('MMV_DISCOVERY',{ apiKey: options.apiKey, timeout: 60_000, maxRetries: 0, logLevel: 'off' });
     const injected = options.transport;
     this.transport =
       typeof injected === 'function'

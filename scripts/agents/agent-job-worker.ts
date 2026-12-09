@@ -9,6 +9,7 @@ import { runLaunchMyJob } from './run-launch-my';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
+import { withOpenAiScope } from '@compra-car/adapter-openai';
 import { runOra5PriceProbe } from './price-ora5-direct-probe';
 import { runSupervisedFordSpecJob, type SupervisedSpecSourceSnapshot } from './spec-supervised-worker';
 import {runSupervisedFordPdfJob,type SupervisedFordPdfJob} from './ford-supervised-pdf-job';
@@ -37,8 +38,11 @@ type JobRow = {
   brand: string;
   created_by?: string | null;
   created_at: string;
+  claimed_at?: string | null;
   input: {
     provider?: string;
+    supervisedPrice?: boolean;
+    expectedRequestHash?: string;
     persistFindings?: boolean;
     marketReconcile?: boolean;
     marketModel?: string | null;
@@ -529,7 +533,10 @@ async function execute(job: JobRow) {
   // A non-reserved paid job never reaches any OpenAI CLI. The entire USD 2
   // reservation is held until independent reconciliation of real provider usage.
   const paid=needsAgentBudget(job,env);
-  const reservation=paid
+  const boundedCompact=env.QA_S28_BUDGET_CONTROL==='1'&&job.job_type==='PRICE_INTELLIGENCE'&&
+    job.input.provider==='compact-match';
+  if(job.input.supervisedPrice===true&&!boundedCompact)throw Error('COST_POLICY_NOT_ACTIVE');
+  let reservation=paid&&!boundedCompact
     ?await reserveAgentPilotBudget(client as unknown as AgentBudgetClient,job)
     :null;
   try {
@@ -628,9 +635,37 @@ async function execute(job: JobRow) {
             PRICE_AGENT_LLM_ENABLED: '1', PRICE_AGENT_HARD_COST_CAP_USD: '2' }
         : { ...env, PRICE_AGENT_COMPACT_MATCH_ENABLED: '0',
             PRICE_AGENT_LLM_ENABLED: '0', PRICE_AGENT_HARD_COST_CAP_USD: '2' };
+    let compactExecution: import('@compra-car/adapter-openai').CompactPriceExecution|undefined;
+    if(boundedCompact){
+      if(!/^[a-f0-9]{64}$/u.test(job.input.expectedRequestHash??''))
+        throw Error('COST_PREVIEW_HASH_REQUIRED');
+      if(env.APP_ENV!=='qa'||env.SUPABASE_URL!=='https://shfsjyjxmgwnlexmdkcs.supabase.co'||!job.claimed_at)
+        throw Error('COST_JOB_LEASE_INVALID');
+      const {data,error}=await client.from('qa_execution_policy_revisions')
+        .select('version,mode,paused,profiles').order('version',{ascending:false}).limit(1).single();
+      if(error||!data||data.paused||data.mode!=='SUPERVISED')throw Error('COST_POLICY_NOT_ACTIVE');
+      const profile=data.profiles?.priceCompact;
+      if(!profile||profile.model!=='gpt-5.6-luna'||profile.inputUsdPerMillion<1||
+         profile.outputUsdPerMillion<2.4||profile.marginBasisPoints!==2000||
+         profile.inputTokens!==20000||profile.outputTokens!==1100||profile.maximumUsd>.03)
+        throw Error('COST_EXECUTION_POLICY_INVALID');
+      compactExecution={
+        expectedRequestHash:job.input.expectedRequestHash,
+        scope:{jobId:job.id,agent:job.job_type,target:job.market+':'+job.brand},
+        policy:{...profile,version:Number(data.version)},
+        authorize:async evidence=>{
+          const {data:ticket,error:admitError}=await client.rpc('qa_s28_admit_compact_request',{
+            p_job:job.id,p_claimed:job.claimed_at,p_version:evidence.version,p_hash:evidence.requestHash,
+            p_model:evidence.model,p_input:evidence.inputTokens,p_output:evidence.outputTokens,p_usd:evidence.maximumUsd,
+          });
+          if(admitError||!ticket?.id)throw Error(ticket?.blocked??'COST_ADMISSION_FAILED');
+          reservation={id:ticket.id,budgetKey:'',reservedUsd:Number(ticket.reservedUsd),jobId:job.id};
+        },
+      };
+    }
     code = await runPriceCli(['--brand',job.brand,
       job.input.priceAuditOnly === true ? '--audit-only' : '--persist-findings',
-      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot);
+      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution});
   } else if (job.job_type === 'SOURCE_MONITOR') {
     const result = await monitorBrandSources(client, job.brand, job.market);
     console.log('[source-monitor]', job.id, JSON.stringify(result));
@@ -731,7 +766,7 @@ for (;;) {
     }
     console.log('[agent-worker] claimed', job.id, job.brand);
     try {
-      await execute(job);
+      await withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
     } catch (error) {
       const budgetError = error instanceof Error &&
         ['COST_BUDGET_NOT_CONFIGURED','COST_BUDGET_EXHAUSTED',

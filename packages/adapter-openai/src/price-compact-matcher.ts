@@ -1,10 +1,21 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
+import type OpenAI from 'openai';
 import Ajv from 'ajv';
 import type {
   BrandConnector, PriceCompactMatchProvider, PriceCompactMatchDecision,
   PriceTarget, PriceAiUsage, SourceFirstPriceCandidate,
 } from '@compra-car/core/agents';
 import { priceAiCost } from './price-reconciliation-provider';
+import { hashBoundedRequest, prepareBoundedRequest, type ExecutionPolicy } from './bounded-execution';
+import type { ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
+import type { InputTokenCountParams } from 'openai/resources/responses/input-tokens';
+
+export type CompactPriceExecution = {
+  expectedRequestHash?:string;
+  scope:Parameters<typeof prepareBoundedRequest>[0];
+  policy:ExecutionPolicy;
+  authorize:Parameters<Awaited<ReturnType<typeof prepareBoundedRequest>>['execute']>[0];
+};
 
 const MODEL = 'gpt-5.6-luna';
 const schema = {
@@ -24,25 +35,17 @@ const validate=new Ajv({strict:true}).compile<{
   decisions:PriceCompactMatchDecision[];
 }>(schema);
 
-export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
-  private readonly client:OpenAI;
-  constructor(apiKey:string){
-    this.client=new OpenAI({apiKey,maxRetries:0,timeout:45000});
-  }
-  async match(
+export function buildCompactPriceRequest(
     candidates:readonly SourceFirstPriceCandidate[],
     targets:readonly PriceTarget[],
-    connector:BrandConnector,
-    budgetUsd:number,
-  ):Promise<{decisions:readonly PriceCompactMatchDecision[];usage:readonly PriceAiUsage[]}>{
-    if(!candidates.length)return {decisions:[],usage:[]};
+    connector:Pick<BrandConnector,'market'|'brand'>,
+){
     // Exactly ONE request, no browsing/research tools and no full HTML.
     if(candidates.length>16||targets.length>100)throw new Error('PRICE_COMPACT_INPUT_TOO_LARGE');
     const candidateInput=candidates.map((c,i)=>({
       index:i,sourceUrl:c.sourceUrl,amount:c.amount,kind:c.kind,
       candidateProductIds:c.candidateProductIds.slice(0,8),reason:c.reason,
     }));
-    const targetIds=new Set(targets.map(t=>t.productId));
     const brief=targets.map(t=>({
       productId:t.productId,model:t.model,version:t.version,modelYear:t.modelYear,
       aliases:(t.knownPriceAliases??[]).slice(0,4),
@@ -52,12 +55,8 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
       candidates:candidateInput,canonicalTargets:brief,
     });
     if(body.length>18000)throw new Error('PRICE_COMPACT_PROMPT_TOO_LARGE');
-    // Conservative request admission with a strict response cap.
-    // Once called, actual usage is recorded, including unresolved results.
-    const worstCase=(Math.ceil(body.length/2)*0.2+1100*1.2)/1e6;
-    if(worstCase>budgetUsd)throw new Error('PRICE_COMPACT_BUDGET_NOT_ENOUGH');
-    const response=await this.client.responses.create({
-      model:MODEL,store:false,
+    return {
+      model:MODEL,store:false,service_tier:'default',prompt_cache_retention:'in_memory',
       reasoning:{effort:'low'},
       instructions:[
         'Only match the supplied official-price observations to the supplied canonical vehicle identity IDs.',
@@ -70,7 +69,32 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
       ].join(' '),
       input:body,max_output_tokens:1100,
       text:{format:{type:'json_schema',name:'compact_price_identity_match',strict:true,schema}},
-    });
+    } as const satisfies ResponseCreateParamsNonStreaming;
+}
+
+export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
+  private readonly client:OpenAI;
+  constructor(apiKey:string, private readonly envelope?:CompactPriceExecution){
+    this.client=createGatedOpenAi('PRICE_INTELLIGENCE',{apiKey,maxRetries:0,timeout:45000});
+  }
+  async match(
+    candidates:readonly SourceFirstPriceCandidate[],
+    targets:readonly PriceTarget[],
+    connector:BrandConnector,
+    budgetUsd:number,
+  ):Promise<{decisions:readonly PriceCompactMatchDecision[];usage:readonly PriceAiUsage[]}>{
+    if(!candidates.length)return {decisions:[],usage:[]};
+    const targetIds=new Set(targets.map(t=>t.productId));
+    const request=buildCompactPriceRequest(candidates,targets,connector);
+    const worstCase=(Math.ceil(request.input.length/2)*0.2+1100*1.2)/1e6;
+    if(!this.envelope&&worstCase>budgetUsd)throw new Error('PRICE_COMPACT_BUDGET_NOT_ENOUGH');
+    if(this.envelope?.expectedRequestHash&&hashBoundedRequest(request)!==this.envelope.expectedRequestHash)
+      throw Error('COST_PREVIEW_HASH_MISMATCH');
+    const response=this.envelope
+      ? await (await prepareBoundedRequest(this.envelope.scope,request,this.envelope.policy,
+          async input=>(await this.client.responses.inputTokens.count(input as InputTokenCountParams)).input_tokens))
+          .execute(this.envelope.authorize, approved=>this.client.responses.create(approved as ResponseCreateParamsNonStreaming))
+      : await this.client.responses.create(request);
     if(!response.usage)throw new Error('PRICE_COMPACT_USAGE_MISSING');
     const measured={
       inputTokens:response.usage.input_tokens,

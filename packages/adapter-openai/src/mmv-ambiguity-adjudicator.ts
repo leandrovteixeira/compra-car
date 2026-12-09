@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import Ajv from 'ajv';
 import type {
   MmvAmbiguityAdjudicator,
@@ -58,7 +58,7 @@ export class OpenAIMmvAmbiguityAdjudicator implements MmvAmbiguityAdjudicator {
     ];
     if (!domains.length) return null;
 
-    const client = new OpenAI({
+    const client = createGatedOpenAi('MMV_DISCOVERY',{
       apiKey: this.options.apiKey,
       timeout: 90000,
       maxRetries: 0,

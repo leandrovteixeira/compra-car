@@ -229,7 +229,7 @@ describe('Brand connector provider with injected transport only', () => {
       expect.objectContaining({
         max_output_tokens:6000,
         reasoning:{effort:'low'},
-        instructions:expect.stringContaining('at most 8 official sourceEntries'),
+        instructions:expect.stringContaining('at most 16 official sourceEntries'),
       }),
     );
   });

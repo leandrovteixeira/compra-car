@@ -1,3 +1,4 @@
+import { guardedOpenAiFetch } from '@compra-car/adapter-openai';
 /**
  * One-shot H6 PHEV19 2027 semantic reconciliation.
  * Real provider call is enabled ONLY with OPENAI_API_KEY and --execute.
@@ -107,7 +108,7 @@ if(!key){
 const started=Date.now();
 let raw:unknown;
 try{
- const response=await fetch('https://api.openai.com/v1/responses',{
+ const response=await guardedOpenAiFetch('SPEC_INTELLIGENCE')('https://api.openai.com/v1/responses',{
   method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
   body:JSON.stringify(payload),signal:AbortSignal.timeout(120000),
  });

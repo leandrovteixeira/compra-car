@@ -1,3 +1,5 @@
+import {requireCalibratedReservation} from './agent-execution-envelope';
+
 /** Sprint 26 QA pilot: one conservative DB admission per paid agent job.
  * Full reservation is retained: this is a dispatch gate, NOT proof that an
  * in-flight OpenAI request can never exceed the declared USD ceiling.
@@ -53,11 +55,13 @@ export async function reserveAgentPilotBudget(
   const budgetKey=agentPilotBudgetKey(job);
   // Reconciled prior usage remains charged to the same US$ 2 pilot cap.
   // Reserve the remaining amount atomically, up to a maximum of US$ 2.
-  const maxReserve=job.job_type==='PRODUCT_YEAR'
+  const legacyMaximum=job.job_type==='PRODUCT_YEAR'
     ? MY_LAUNCH_RESERVATION_USD
     : job.job_type==='PRICE_INTELLIGENCE' && job.input?.provider==='compact-match'
       ? PRICE_COMPACT_RESERVATION_USD : GWM_PILOT_RESERVATION_USD;
-  const {data,error}=await client.rpc(job.id?'qa_agent_spend_admit_job':'agent_spend_reserve_remaining',{
+  const useS28=!!job.id&&process.env.QA_S28_BUDGET_CONTROL==='1';
+  const maxReserve=useS28?requireCalibratedReservation(job,legacyMaximum):legacyMaximum;
+  const {data,error}=await client.rpc(job.id?(useS28?'qa_s28_admit_job':'qa_agent_spend_admit_job'):'agent_spend_reserve_remaining',{
     ...(job.id?{p_job_id:job.id}:{}),
     p_budget_key:budgetKey,p_model:job.job_type,
     p_max_amount_usd:maxReserve,
@@ -65,6 +69,7 @@ export async function reserveAgentPilotBudget(
   if(error)throw new Error(cleanCode(error));
   const result = data && typeof data==='object' && !Array.isArray(data)
     ? data as Record<string,unknown> : null;
+  if(useS28&&typeof result?.blocked==='string')throw new Error(result.blocked);
   const id=result?.id;
   const reservedUsd=Number(result?.reservedUsd);
   if(typeof id!=='string'||!id.trim()||!Number.isFinite(reservedUsd)||

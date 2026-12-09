@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 import type {Response,ResponseCreateParamsNonStreaming} from 'openai/resources/responses/responses';
 import {createHash} from 'node:crypto';
 import {separateSpecConceptAndValue27} from '@compra-car/core/agents';
@@ -62,7 +62,7 @@ export async function extractManufacturerPdfClaims27(input:{
  const admission=(300_000*0.75+8000*4.5)/1e6;
  if(!Number.isFinite(cap)||cap<=0||cap>2||admission>cap)
    throw new Error('SPEC_PDF_BUDGET_PRECHECK_FAILED');
- const client=input.transport?null:new OpenAI({apiKey:input.apiKey,maxRetries:0,timeout:120000});
+ const client=input.transport?null:createGatedOpenAi('SPEC_INTELLIGENCE',{apiKey:input.apiKey,maxRetries:0,timeout:120000});
  const call:Transport=input.transport??(p=>client!.responses.create(p));
  const response=await call({
   model:'gpt-5.4-mini-2026-03-17',

@@ -1,3 +1,4 @@
+import { guardedOpenAiFetch } from '@compra-car/adapter-openai';
 /** GitHub Actions research pilot: a single read-only API run produces one TXT/JSON.
  * No Supabase writes, no approvals, no cron, no branch mutations.
  */
@@ -83,7 +84,7 @@ async function researchLive(snapshot:ResearchSnapshot):
   text:{format:{type:'json_schema',name:'cc_research_draft_v1',strict:true,
    schema:draftSchema}},
  };
- const response=await fetch('https://api.openai.com/v1/responses',{
+ const response=await guardedOpenAiFetch('BATCH_RESEARCH')('https://api.openai.com/v1/responses',{
   method:'POST',headers:{'authorization':'Bearer '+key,
    'content-type':'application/json'},
   body:JSON.stringify(body),signal:AbortSignal.timeout(180000),

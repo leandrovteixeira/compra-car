@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      APP_ENV: qa
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       SPEC_AGENT_OPENAI_API_KEY: ${{ secrets.OPENAI_SPEC_AGENT_API_KEY }}
       SPEC_AI_REPORT_PATH: /tmp/gwm-spec-ai-pilot.json
