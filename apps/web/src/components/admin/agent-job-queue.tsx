@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { AgentJobListItem } from '@/application/admin/agent-runner';
 
 const labels: Record<string, string> = {
-  QUEUED: 'Na fila',
+  QUEUED: 'Materializado · na fila',
   RUNNING: 'Executando',
   COMPLETED: 'Concluído',
   FAILED: 'Falhou',
@@ -43,11 +43,20 @@ export function AgentJobQueue({ items }: { readonly items: readonly AgentJobList
                   </td>
                   <td className="p-3">
                     {job.runId ? (
-                      <Link className="underline-offset-2 hover:underline" href={'/admin/agents/runs/' + job.runId}>
+                      <Link
+                        className="underline-offset-2 hover:underline"
+                        href={'/admin/agents/runs/' + job.runId}
+                      >
                         Abrir run
                       </Link>
                     ) : job.status === 'FAILED' ? (
-                      <span className="text-text-muted">{String(job.error?.code ?? 'Erro')}</span>
+                      <span className="break-all text-text-muted">
+                        {typeof job.error?.code === 'string' &&
+                        job.error.code.startsWith('COST_BUDGET_')
+                          ? 'Bloqueio financeiro · '
+                          : null}
+                        {String(job.error?.code ?? 'Erro')}
+                      </span>
                     ) : (
                       '—'
                     )}

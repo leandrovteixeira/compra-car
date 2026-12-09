@@ -1,4 +1,5 @@
 import 'server-only';
+import { createFlightControlAdapter } from '@compra-car/adapter-supabase';
 
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
@@ -19,43 +20,17 @@ export type AgentControlCenterSummary = Readonly<{
   families: readonly AgentFamilyHealth[];
 }>;
 
-async function pendingForTypes(client: ReturnType<typeof createPrivilegedAdminClient>, types: readonly string[]) {
-  const { data: findings, error } = await client
-    .from('agent_findings')
-    .select('id,run_id')
-    .eq('requires_review', true);
-  if (error || !findings?.length) return 0;
-
-  const runIds = [...new Set(findings.map((f) => f.run_id))];
-  const { data: runs, error: runError } = await client
-    .from('agent_runs')
-    .select('id,agent_type')
-    .in('id', runIds);
-  if (runError || !runs) return 0;
-
-  const allowedRunIds = new Set(runs.filter((r) => types.includes(r.agent_type)).map((r) => r.id));
-  const candidateIds = findings.filter((f) => allowedRunIds.has(f.run_id)).map((f) => f.id);
-  if (!candidateIds.length) return 0;
-
-  const { data: reviews, error: reviewError } = await client
-    .from('agent_reviews')
-    .select('finding_id')
-    .in('finding_id', candidateIds);
-  if (reviewError) return candidateIds.length;
-  const reviewed = new Set((reviews ?? []).map((r) => r.finding_id));
-  return candidateIds.filter((id) => !reviewed.has(id)).length;
-}
-
 async function lastRunForTypes(
   client: ReturnType<typeof createPrivilegedAdminClient>,
   types: readonly string[],
 ) {
-  const { data } = await client
+  const { data, error } = await client
     .from('agent_runs')
     .select('created_at,status,agent_type')
     .in('agent_type', types)
     .order('created_at', { ascending: false })
     .limit(1);
+  if (error) throw new Error('AGENT_LAST_RUN_UNAVAILABLE');
   return data?.[0] ?? null;
 }
 
@@ -63,20 +38,18 @@ export async function loadAgentControlCenterSummary(): Promise<AgentControlCente
   await requireFeatureIdentity23C('agents', 'write');
   const client = createPrivilegedAdminClient();
 
-  const [brandPending, mmvPending, yearPending, brandRun, mmvRun, yearRun, jobs] =
-    await Promise.all([
-      pendingForTypes(client, ['BRAND_CONNECTOR']),
-      pendingForTypes(client, ['MMV_DISCOVERY']),
-      pendingForTypes(client, ['MODEL_YEAR', 'PRODUCT_YEAR']),
-      lastRunForTypes(client, ['BRAND_CONNECTOR']),
-      lastRunForTypes(client, ['MMV_DISCOVERY']),
-      lastRunForTypes(client, ['MODEL_YEAR', 'PRODUCT_YEAR']),
-      client
-        .from('agent_jobs')
-        .select('status')
-        .in('status', ['QUEUED', 'RUNNING']),
-    ]);
+  const [pending, brandRun, mmvRun, yearRun, jobs] = await Promise.all([
+    createFlightControlAdapter(client).readUnreviewedFindingCounts(),
+    lastRunForTypes(client, ['BRAND_CONNECTOR']),
+    lastRunForTypes(client, ['MMV_DISCOVERY']),
+    lastRunForTypes(client, ['MODEL_YEAR', 'PRODUCT_YEAR']),
+    client.from('agent_jobs').select('status').in('status', ['QUEUED', 'RUNNING']),
+  ]);
 
+  if (jobs.error) throw new Error('AGENT_ACTIVE_JOBS_UNAVAILABLE');
+  const brandPending = pending.get('BRAND_CONNECTOR') ?? 0;
+  const mmvPending = pending.get('MMV_DISCOVERY') ?? 0;
+  const yearPending = (pending.get('MODEL_YEAR') ?? 0) + (pending.get('PRODUCT_YEAR') ?? 0);
   let watcherPending = 0;
   let watcherLastActivityAt: string | null = null;
   let watcherFailures = 0;
@@ -97,6 +70,8 @@ export async function loadAgentControlCenterSummary(): Promise<AgentControlCente
         .order('claimed_at', { ascending: false })
         .limit(10),
     ]);
+    if (candidates.error || schedule.error || aiJobs.error)
+      throw new Error('WATCHER_SUMMARY_UNAVAILABLE');
     watcherPending = candidates.data?.length ?? 0;
     const latestSchedule = schedule.data?.[0];
     watcherLastActivityAt = latestSchedule?.completed_at ?? latestSchedule?.created_at ?? null;
@@ -131,7 +106,13 @@ export async function loadAgentControlCenterSummary(): Promise<AgentControlCente
   });
 
   const families: AgentFamilyHealth[] = [
-    family('BRAND', 'Brand Connector', brandPending, brandRun, 'Fontes, domínios e identidade da marca.'),
+    family(
+      'BRAND',
+      'Brand Connector',
+      brandPending,
+      brandRun,
+      'Fontes, domínios e identidade da marca.',
+    ),
     family('MMV', 'MMV', mmvPending, mmvRun, 'Modelos, versões e reconciliação de identidade.'),
     family(
       'MODEL_YEAR',

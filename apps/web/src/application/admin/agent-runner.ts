@@ -30,9 +30,7 @@ function inputText(data: FormData, name: string, maxLength: number): string {
   return trimmed;
 }
 
-export async function launchSourceMonitor(
-  data: FormData,
-): Promise<AgentLaunchState> {
+export async function launchSourceMonitor(data: FormData): Promise<AgentLaunchState> {
   const { profile } = await requireFeatureIdentity23C('agents', 'write');
 
   if (process.env.APP_ENV !== 'qa') {
@@ -69,10 +67,7 @@ export async function launchSourceMonitor(
   }
 }
 
-
-export async function launchForceMmv(
-  data: FormData,
-): Promise<AgentLaunchState> {
+export async function launchForceMmv(data: FormData): Promise<AgentLaunchState> {
   const { profile } = await requireFeatureIdentity23C('agents', 'write');
 
   if (process.env.APP_ENV !== 'qa') {
@@ -119,7 +114,7 @@ export async function loadAgentJobs(limit = 20): Promise<readonly AgentJobListIt
     .select('id,job_type,status,brand,input,run_id,error,created_at,claimed_at,completed_at')
     .order('created_at', { ascending: false })
     .limit(Math.max(1, Math.min(limit, 100)));
-  if (error || !data) return [];
+  if (error || !data) throw new Error('AGENT_JOBS_READ_UNAVAILABLE');
 
   return data.map((row) => ({
     id: row.id,

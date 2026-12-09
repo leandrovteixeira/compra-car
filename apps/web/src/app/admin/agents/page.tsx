@@ -1,21 +1,10 @@
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { REVIEW_STATUSES, type ReviewStatus } from '@compra-car/core/agent-platform';
-import { canonicalVehicleBrand } from '@compra-car/core/agents';
-import { loadAgentRuns } from '@/application/admin/agent-platform';
-import { loadAgentJobs } from '@/application/admin/agent-runner';
-import { loadBrandTargets } from '@/application/admin/brand-connectors';
-import { loadAgentControlCenterSummary } from '@/application/admin/agent-control-center';
-import { loadAgentHandoffSummary } from '@/application/admin/agent-handoff-summary';
-import { AgentHandoffPanel } from '@/components/admin/agent-handoff-panel';
 import { loadReviewInbox, type ReviewSort, type ReviewDirection } from '@/application/admin/agent-review-inbox';
 import { AgentReviewFilters, type AgentFilter } from '@/components/admin/agent-review-filters';
-import { AgentRunHistory } from '@/components/admin/agent-platform-views';
-import { AgentControlCenterOverview } from '@/components/admin/agent-control-center-overview';
 import { AgentReviewInbox } from '@/components/admin/agent-review-inbox';
-import { AgentRunLauncher } from '@/components/admin/agent-run-launcher';
-import { AgentJobQueue } from '@/components/admin/agent-job-queue';
 import { PageHeader } from '@/components/admin/page-header';
-import { AgentFinancePanel } from '@/components/admin/agent-finance-panel';
 
 export default async function AgentsPage({
   searchParams,
@@ -23,7 +12,10 @@ export default async function AgentsPage({
   readonly searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params=await searchParams;
-  const flight=['flight','runs','controls','overview'].includes(String(params.tab??''));
+  if (params.tab === 'flight' || params.tab === 'overview') redirect('/admin/agents/flight-control');
+  if (params.tab === 'runs' || params.tab === 'controls') {
+    redirect('/admin/agents/flight-control?area=' + (params.tab === 'runs' ? 'orchestration' : 'policies'));
+  }
   const status=typeof params.status==='string' &&
     (params.status==='ALL' || REVIEW_STATUSES.includes(params.status as ReviewStatus))
       ? params.status as ReviewStatus|'ALL' : 'WAITING';
@@ -41,17 +33,7 @@ export default async function AgentsPage({
   const requestedPage=typeof params.page==='string'?Number(params.page):1;
   const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1;
 
-  const [inbox, summary, brandTargets, jobs, runs, handoffs] = await Promise.all([
-    !flight ? loadReviewInbox({page,limit:25,status,agent,search,sort,direction}) : Promise.resolve(null),
-    flight ? loadAgentControlCenterSummary() : Promise.resolve(null),
-    flight && process.env.APP_ENV==='qa' ? loadBrandTargets() : Promise.resolve([]),
-    flight && process.env.APP_ENV==='qa' ? loadAgentJobs(20) : Promise.resolve([]),
-    flight ? loadAgentRuns({limit:20,offset:0,agentType:agent&&agent!=='YEAR'&&agent!=='FIPE_DISCOVERY'&&agent!=='GENERATION_CLASSIFIER'?agent:undefined}) : Promise.resolve(null),
-    flight ? loadAgentHandoffSummary() : Promise.resolve(null),
-  ]);
-  const launcherBrands=[...new Set(brandTargets
-    .filter(({target})=>target.enabled).map(({target})=>canonicalVehicleBrand(target.brand)))]
-    .sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const inbox = await loadReviewInbox({page,limit:25,status,agent,search,sort,direction});
 
   const pageLink=(p:number)=>'/admin/agents?'+new URLSearchParams({
     status,...(agent?{agent}:{}),...(search?{q:search}:{}),sort,direction,page:String(p),
@@ -60,14 +42,12 @@ export default async function AgentsPage({
   return (
     <>
       <PageHeader
-        title={flight ? 'Flight Control' : 'Revisões'}
-        description={flight
-          ? 'Execuções, custos, agendamentos e saúde operacional dos agentes.'
-          : 'Descobertas para decisão dos operadores.'}
+        title="Revisões"
+        description="Descobertas para decisão dos operadores."
         compact
       />
       <div className="mt-4 space-y-4" data-agent-workspace>
-        {!flight && inbox ? (
+        {inbox ? (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-text-secondary">
@@ -103,31 +83,6 @@ export default async function AgentsPage({
           </>
         ):null}
 
-        {flight && summary?(
-          <div className="space-y-6">
-            <AgentControlCenterOverview summary={summary}/>
-            {handoffs ? <AgentHandoffPanel summary={handoffs} /> : null}
-            {process.env.APP_ENV==='qa'?<AgentFinancePanel/>:null}
-            <section className="space-y-3">
-              <h2 className="text-base font-semibold">Jobs e execuções recentes</h2>
-              {process.env.APP_ENV==='qa'?<AgentJobQueue items={jobs}/>:null}
-              {runs?<AgentRunHistory items={runs.items}/>:null}
-              <Link className="text-xs font-semibold text-[#A9541B] underline"
-                href="/admin/agents/flight-control">Atualizar execuções</Link>
-            </section>
-            <section className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-semibold">Controles e fontes</h2>
-                <Link href="/admin/agents/brands" className="ui-button ui-button--secondary ui-button--action">
-                  Administrar marcas
-                </Link>
-              </div>
-              {process.env.APP_ENV==='qa'
-                ?<AgentRunLauncher brands={launcherBrands}/>
-                :<p className="text-sm text-text-muted">Controles de execução disponíveis apenas no QA.</p>}
-            </section>
-          </div>
-        ):null}
       </div>
     </>
   );

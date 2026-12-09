@@ -20,6 +20,7 @@
     "vitest": "4.1.10"
   },
   "exports": {
-    "./run-new-product-check": "./run-new-product-check.ts"
+    "./run-new-product-check": "./run-new-product-check.ts",
+    "./catalog-completion": "./catalog-completion.ts"
   }
 }

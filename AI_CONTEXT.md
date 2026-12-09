@@ -2481,3 +2481,11 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 - Local execution is optional for coding/debugging and is not a third persistent environment.
 - If the target environment cannot be proven, fail closed instead of assuming.
 - Canonical reference: `docs/architecture/decisions/ADR-020-ONLINE-QA-AND-PRODUCTION-ENVIRONMENTS.md`.
+
+## Sprint 28C — Flight Control
+
+A rota atual tem seis áreas e exibe a política, o gate, o catálogo e a elegibilidade quando disponível. A edição protegida vem desabilitada por padrão. QA permanece DISABLED e pausado na revisão 1, sem perfil do planner. Consulte [o ADR](docs/agents/S28C_FLIGHT_CONTROL_ADR.md) para lacunas e homologação.
+
+A [homologação local de UX](docs/agents/S28C_FLIGHT_CONTROL_UX_VALIDATION.md) documenta a origem dos indicadores, os filtros do catálogo e a matriz para configurar políticas. A edição e o lançamento ficam desabilitados no Flight Control somente leitura.
+
+A integração Railway parte do SHA ativo da Web QA e exige startup somente leitura, com validação da identidade QA e da política pausada. A resolução de credenciais e o fluxo de Revisões permanecem os da aplicação.

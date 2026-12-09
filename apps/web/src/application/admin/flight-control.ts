@@ -1,0 +1,114 @@
+import 'server-only';
+
+import { catalogCompletion } from '@compra-car/agents/catalog-completion';
+
+import {
+  createBrandPlannerSupabaseAdapter,
+  createFlightControlAdapter,
+  type FlightPolicy,
+} from '@compra-car/adapter-supabase';
+import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
+import { createPrivilegedAdminClient } from '@/auth/admin-client';
+import { plannerProfile, qaFlightProject, type flightCatalogFilters } from './flight-control-model';
+
+type Receipt = {
+  eligibility: boolean | string;
+  reviewBlocked?: boolean;
+  reason?: string;
+  evidenceVersion: string;
+};
+
+export async function readFlightPolicy() {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readPolicy();
+}
+
+export async function readFlightGateEvidence() {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readGateEvidence();
+}
+
+export async function readFlightCatalog(
+  page: number,
+  policy: FlightPolicy | null,
+  filters: ReturnType<typeof flightCatalogFilters>,
+) {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  const client = createPrivilegedAdminClient();
+  const adapter = createFlightControlAdapter(client);
+  const planner = createBrandPlannerSupabaseAdapter(client);
+  const catalog = await adapter.readCatalog(page, filters);
+  const settings = plannerProfile(policy);
+  const items = await Promise.all(
+    catalog.items.map(async (row) => {
+      const target = {
+        mmvId: row.id,
+        model: row.model,
+        version: row.version,
+        modelYear: row.year,
+        productId: row.productId,
+      };
+      const stages =
+        row.year === null
+          ? ['FIPE_DISCOVERY', 'PRODUCT_YEAR']
+          : row.productId !== null
+            ? ['PRICE_INTELLIGENCE', 'SPEC_INTELLIGENCE']
+            : [];
+      const receipts = settings
+        ? await Promise.all(
+            stages
+              .filter((agent) => settings.enabledStages.includes(agent))
+              .map(async (agent) => {
+                try {
+                  const receipt = (
+                    agent === 'FIPE_DISCOVERY'
+                      ? await planner.readFipeProposal(row.id)
+                      : await planner.readStageProposal({ agent, brand: row.brand, target })
+                  ) as Receipt | null;
+                  if (!receipt?.evidenceVersion) return { agent, state: 'missing' } as const;
+                  return {
+                    agent,
+                    state: 'available',
+                    evidenceVersion: receipt.evidenceVersion,
+                    paid: agent !== 'FIPE_DISCOVERY',
+                    eligible:
+                      receipt.eligibility === true ||
+                      (agent === 'FIPE_DISCOVERY' &&
+                        receipt.eligibility === 'ELIGIBLE' &&
+                        receipt.reviewBlocked === false),
+                    reviewBlocked: receipt.reviewBlocked === true,
+                    reason: receipt.reason ?? String(receipt.eligibility),
+                    priority: settings.priorityByStage[agent] ?? null,
+                  } as const;
+                } catch {
+                  return { agent, state: 'unavailable' } as const;
+                }
+              }),
+          )
+        : null;
+      const completion =
+        row.validSpecIds === null
+          ? null
+          : catalogCompletion({
+              mmvId: row.id,
+              productId: row.productId ?? undefined,
+              modelYear: row.year,
+              validSpecIds: row.validSpecIds,
+              applicability: null,
+              pendingReviews:
+                receipts?.filter(
+                  (receipt) => receipt.state === 'available' && receipt.reviewBlocked,
+                ).length ?? 0,
+              source: 'Catálogo de especificações do produto',
+              updatedAt: row.specUpdatedAt,
+            });
+      return { ...row, receipts, completion };
+    }),
+  );
+  return { ...catalog, items };
+}
+
+export type FlightCatalog = NonNullable<Awaited<ReturnType<typeof readFlightCatalog>>>;

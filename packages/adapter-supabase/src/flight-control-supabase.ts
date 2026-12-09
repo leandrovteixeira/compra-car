@@ -1,0 +1,369 @@
+import type { LegacySupabaseClient } from './client';
+
+type Result<T> = { data: T | null; error: unknown };
+function checked<T>(result: Result<T>): T | null {
+  if (result.error) throw result.error;
+  return result.data;
+}
+
+async function readPages<T>(query: (start: number, end: number) => PromiseLike<Result<T[]>>) {
+  const rows: T[] = [];
+  for (let start = 0; ; start += 500) {
+    const page = checked(await query(start, start + 499)) ?? [];
+    rows.push(...page);
+    if (page.length < 500) return rows;
+  }
+}
+
+async function readScopedReviews(client: LegacySupabaseClient, ids: string[]) {
+  const by = (column: string) =>
+    readPages((start, end) =>
+      client
+        .from('agent_findings')
+        .select('id,subject_key,subject')
+        .eq('requires_review', true)
+        .in(column, ids)
+        .order('id')
+        .range(start, end),
+    );
+  const findings = [
+    ...new Map(
+      (await Promise.all([by('subject_key'), by('subject->>mmvId')]))
+        .flat()
+        .map((finding) => [finding.id, finding]),
+    ).values(),
+  ];
+  const open = new Map<string, Array<number | null>>();
+  for (let start = 0; start < findings.length; start += 100) {
+    const batch = findings.slice(start, start + 100);
+    const refs = batch.map((finding) => finding.id);
+    const [reviews, cases] = await Promise.all([
+      readPages((from, to) =>
+        client
+          .from('agent_reviews')
+          .select('id,finding_id')
+          .in('finding_id', refs)
+          .order('id')
+          .range(from, to),
+      ),
+      readPages((from, to) =>
+        client
+          .from('agent_review_cases')
+          .select('id,source_ref,status')
+          .eq('source_kind', 'AGENT_PLATFORM')
+          .in('source_ref', refs)
+          .order('id')
+          .range(from, to),
+      ),
+    ]);
+    const decided = new Set(reviews.map((review) => review.finding_id));
+    for (const finding of batch) {
+      const projected = cases.filter((item) => item.source_ref === finding.id);
+      if (
+        projected.length
+          ? !projected.some((item) => item.status === 'WAITING')
+          : decided.has(finding.id)
+      )
+        continue;
+      const id = String(finding.subject?.mmvId ?? finding.subject_key);
+      const year = Number(finding.subject?.modelYear);
+      const values = open.get(id) ?? [];
+      values.push(Number.isInteger(year) && year >= 1900 ? year : null);
+      open.set(id, values);
+    }
+  }
+  return open;
+}
+
+async function readValidSpecIds(client: LegacySupabaseClient, ids: number[]) {
+  const rows: Array<{
+    product_id: number;
+    equipment_id: number;
+    is_present: boolean | null;
+    value: number | string | null;
+    created_at: string;
+  }> = [];
+  for (let from = 0; ; from += 500) {
+    const page =
+      checked(
+        await client
+          .from('product_specs')
+          .select('product_id,equipment_id,is_present,value,created_at')
+          .in('product_id', ids)
+          .order('id')
+          .range(from, from + 499),
+      ) ?? [];
+    rows.push(...page);
+    if (page.length < 500) break;
+  }
+  const result = new Map<number, { ids: Set<number>; updatedAt: string }>();
+  const equipment = [...new Set(rows.map((row) => row.equipment_id))];
+  for (let from = 0; from < equipment.length; from += 100) {
+    const scope = equipment.slice(from, from + 100);
+    const [specs, options] = await Promise.all([
+      client.from('specs').select('id,type').eq('is_active', true).in('id', scope),
+      client.from('spec_scale_family_options').select('spec_id').in('spec_id', scope),
+    ]);
+    const types = new Map((checked(specs) ?? []).map((entry) => [entry.id, entry.type]));
+    const scale = new Set((checked(options) ?? []).map((entry) => entry.spec_id));
+    for (const row of rows) {
+      const type = types.get(row.equipment_id);
+      const valid =
+        type === 'numeric'
+          ? row.value !== null &&
+            String(row.value).trim() !== '' &&
+            Number.isFinite(Number(row.value))
+          : type === 'binary'
+            ? typeof row.is_present === 'boolean'
+            : type === 'scale' && row.is_present === true && scale.has(row.equipment_id);
+      if (!valid) continue;
+      const entries = result.get(row.product_id) ?? {
+        ids: new Set<number>(),
+        updatedAt: row.created_at,
+      };
+      entries.ids.add(row.equipment_id);
+      if (Date.parse(row.created_at) > Date.parse(entries.updatedAt))
+        entries.updatedAt = row.created_at;
+      result.set(row.product_id, entries);
+    }
+  }
+  return result;
+}
+
+export type FlightPolicy = {
+  version: number;
+  mode: string;
+  paused: boolean;
+  month_usd: number;
+  day_usd: number;
+  agent_day_usd: number;
+  global_slots: number;
+  brand_slots: number;
+  profiles: Record<string, unknown>;
+};
+
+export function createFlightControlAdapter(client: LegacySupabaseClient) {
+  return {
+    async readUnreviewedFindingCounts() {
+      const [findings, runs, reviews] = await Promise.all([
+        readPages((from, to) =>
+          client
+            .from('agent_findings')
+            .select('id,run_id')
+            .eq('requires_review', true)
+            .order('id')
+            .range(from, to),
+        ),
+        readPages((from, to) =>
+          client.from('agent_runs').select('id,agent_type').order('id').range(from, to),
+        ),
+        readPages((from, to) =>
+          client.from('agent_reviews').select('finding_id').order('id').range(from, to),
+        ),
+      ]);
+      const types = new Map(runs.map((run) => [run.id, String(run.agent_type)]));
+      const decided = new Set(reviews.map((review) => review.finding_id));
+      const counts = new Map<string, number>();
+      for (const finding of findings) {
+        const type = types.get(finding.run_id);
+        if (type && !decided.has(finding.id)) counts.set(type, (counts.get(type) ?? 0) + 1);
+      }
+      return counts;
+    },
+    async readPolicy(): Promise<FlightPolicy | null> {
+      return checked(
+        await client
+          .from('qa_execution_policy_revisions')
+          .select(
+            'version,mode,paused,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,profiles',
+          )
+          .order('version', { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+      );
+    },
+    async readGateEvidence() {
+      return (
+        checked(
+          await client
+            .from('qa_openai_send_decisions')
+            .select('agent,result,policy_version,created_at')
+            .order('id', { ascending: false })
+            .limit(15),
+        ) ?? []
+      );
+    },
+    async readCatalog(
+      page: number,
+      filters: { brand: string; model: string; version: string; my: string },
+    ) {
+      const size = 10;
+      const start = (page - 1) * size;
+      let query = client
+        .from('catalog_mmvs')
+        .select('id,brand,model,official_version_label,updated_at')
+        .eq('market', 'BR')
+        .eq('status', 'ACTIVE');
+      if (filters.brand) query = query.ilike('brand', '%' + filters.brand + '%');
+      if (filters.model) query = query.ilike('model', '%' + filters.model + '%');
+      if (filters.version)
+        query = query.ilike('official_version_label', '%' + filters.version + '%');
+      if (filters.my) {
+        const matches = await readPages((from, to) =>
+          client
+            .from('catalog_mmv_model_years')
+            .select('mmv_id')
+            .eq('model_year', Number(filters.my))
+            .order('mmv_id')
+            .range(from, to),
+        );
+        if (!matches.length) return { items: [], hasNext: false };
+        query = query.in(
+          'id',
+          matches.map((item) => item.mmv_id),
+        );
+      }
+      const mmvs =
+        checked(
+          await query
+            .order('brand')
+            .order('model')
+            .order('official_version_label')
+            .order('id')
+            .range(start, start + size),
+        ) ?? [];
+      const hasNext = mmvs.length > size;
+      const items = mmvs.slice(0, size);
+      if (!items.length) return { items: [], hasNext };
+      const ids = items.map((item) => item.id);
+      const [yearsResult, fipeResult, eligibilityResult, productResult, openReviews] =
+        await Promise.all([
+          client.from('catalog_mmv_model_years').select('mmv_id,model_year').in('mmv_id', ids),
+          client
+            .from('catalog_mmv_fipe_mappings')
+            .select('mmv_id,fipe_code,model_year_hint,status,updated_at')
+            .in('mmv_id', ids)
+            .neq('status', 'REJECTED'),
+          client.from('agent_my_launch_eligibility').select('mmv_id,eligibility').in('mmv_id', ids),
+          client
+            .from('products')
+            .select('id,mmv_id,model_year')
+            .in('mmv_id', ids)
+            .eq('is_active', true),
+          readScopedReviews(client, ids).catch(() => null),
+        ]);
+      const years = checked(yearsResult) ?? [];
+      const fipecodes = checked(fipeResult) ?? [];
+      const eligibility = checked(eligibilityResult) ?? [];
+      const products = checked(productResult) ?? [];
+      const productIds = products.map((item) => item.id);
+      const [priceResult, specResult, sourceResult, validSpecs] = productIds.length
+        ? await Promise.all([
+            client
+              .from('vw_current_product_public_prices')
+              .select('product_id,amount,currency_code,starts_on')
+              .in('product_id', productIds),
+            client
+              .from('agent_spec_coverage')
+              .select('product_id,confirmed_count,pending_count,status,updated_at')
+              .in('product_id', productIds),
+            client
+              .from('agent_spec_source_validities')
+              .select('mmv_id,valid_from_my,checked_through_my,valid_until_my,source_document_id')
+              .in('mmv_id', ids)
+              .eq('status', 'VERIFIED'),
+            readValidSpecIds(client, productIds).catch(() => null),
+          ])
+        : [null, null, null, null];
+      const prices = priceResult?.data ?? [];
+      const specs = specResult?.data ?? [];
+      const sources = sourceResult?.data ?? [];
+      return {
+        hasNext,
+        items: items.flatMap((item) => {
+          const modelYears = years.filter(
+            (year) =>
+              year.mmv_id === item.id && (!filters.my || year.model_year === Number(filters.my)),
+          );
+          return (modelYears.length ? modelYears.map((year) => year.model_year) : [null]).map(
+            (year) => {
+              const matches = products.filter(
+                (product) => product.mmv_id === item.id && product.model_year === year,
+              );
+              const product = matches.length === 1 ? matches[0] : undefined;
+              const coverage =
+                product && !specResult?.error
+                  ? specs.find((entry) => entry.product_id === product.id)
+                  : undefined;
+              return {
+                id: item.id as string,
+                brand: item.brand as string,
+                model: item.model as string,
+                version: item.official_version_label as string,
+                updatedAt: item.updated_at as string,
+                year: year as number | null,
+                productId: (product?.id ?? null) as number | null,
+                ambiguousProduct: matches.length > 1,
+                fipe: fipecodes.filter(
+                  (entry) =>
+                    entry.mmv_id === item.id &&
+                    (entry.model_year_hint === null ||
+                      entry.model_year_hint === year ||
+                      year === null),
+                ),
+                eligibility:
+                  eligibility.find((entry) => entry.mmv_id === item.id)?.eligibility ?? null,
+                price:
+                  product && !priceResult?.error
+                    ? (prices.find((entry) => entry.product_id === product.id) ?? null)
+                    : null,
+                priceVerified: Boolean(product && priceResult && !priceResult.error),
+                validSpecIds:
+                  product && validSpecs ? [...(validSpecs.get(product.id)?.ids ?? [])] : null,
+                pendingReviews: openReviews
+                  ? (openReviews.get(item.id) ?? []).filter(
+                      (value) => value === null || value === year,
+                    ).length
+                  : null,
+                pendingSpecs: (coverage?.pending_count ?? null) as number | null,
+                specStage: (coverage?.status ?? null) as string | null,
+                specUpdatedAt:
+                  (product && validSpecs?.get(product.id)?.updatedAt) ||
+                  coverage?.updated_at ||
+                  null,
+                sourceDocuments:
+                  year !== null && sourceResult && !sourceResult.error
+                    ? [
+                        ...new Set(
+                          sources
+                            .filter(
+                              (source) =>
+                                source.mmv_id === item.id &&
+                                year >= source.valid_from_my &&
+                                year <=
+                                  Math.min(
+                                    source.checked_through_my,
+                                    source.valid_until_my ?? source.checked_through_my,
+                                  ),
+                            )
+                            .map((source) => String(source.source_document_id)),
+                        ),
+                      ]
+                    : null,
+              };
+            },
+          );
+        }),
+      };
+    },
+    async pause(expected: number, actor: string, reason: string) {
+      return checked(
+        await client.rpc('qa_s28_pause_admissions', {
+          p_expected: expected,
+          p_actor: actor,
+          p_reason: reason,
+        }),
+      );
+    },
+  };
+}
