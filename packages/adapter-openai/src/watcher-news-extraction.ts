@@ -1,4 +1,4 @@
-import OpenAI from 'openai';
+import { createGatedOpenAi } from './global-ai-gate';
 
 export type WatcherAiExtractedEvent = Readonly<{
   category: 'NEW_MODEL' | 'NEW_VERSION' | 'MODEL_YEAR' | 'POWERTRAIN' | 'FACELIFT' |
@@ -34,7 +34,7 @@ const schema = {
 export async function extractWatcherNewsWithOpenAi(input: {
   apiKey: string; model: 'gpt-5.4-mini'; text: string;
 }): Promise<{events: readonly WatcherAiExtractedEvent[]; inputTokens: number; outputTokens: number}> {
-  const client = new OpenAI({apiKey: input.apiKey, maxRetries:0, timeout:20_000});
+  const client = createGatedOpenAi('WATCHER_AI',{apiKey: input.apiKey, maxRetries:0, timeout:20_000});
   const response = await client.responses.create({
     model:input.model, max_output_tokens:400,
     reasoning:{effort:'none'},
