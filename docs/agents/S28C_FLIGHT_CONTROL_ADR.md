@@ -48,3 +48,5 @@ A edição operacional usa QA_FLIGHT_OPERATIONAL_POLICY_WRITES. Manter a flag le
 O envelope administrativo pertence à constraint da tabela de revisões. Startup e sliders mantêm contratos separados. O gravador de perfil copia a política financeira vigente.
 
 Os controles individuais e a autorização determinística de escopo único usam a mesma revisão de política. O fluxo de aprovação e o tratamento da fila estão no [contrato de controles individuais e FIPE](S28_INDIVIDUAL_CONTROLS_FIPE.md).
+
+O lote FIPE estende a autorização na mesma política e avança pelo claim existente. A decisão e o resultado do primeiro lote em QA estão no [ADR do lote FIPE](S28B_DETERMINISTIC_FIPE_BATCH.md).

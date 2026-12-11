@@ -2253,3 +2253,5 @@ Flight Control 28C passa a aceitar revisões financeiras configuráveis dentro d
 Controles individuais auditados para oito agentes e autorização FIPE determinística de escopo único, com revalidação pela fila, Worker e materializador existentes.
 
 O claim existente agora pode avançar um lote FIPE determinístico autorizado de Ford e Jeep, com pausa, revalidação, unicidade, fechamento auditado e sem admissão OpenAI.
+
+O primeiro lote QA processou 11 propostas, encerrou com nove jobs concluídos e dois falhos, e enviou nove findings a Revisões. Gate OFF e Soft Launch preservados após o fechamento automático.
