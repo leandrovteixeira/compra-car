@@ -3,13 +3,41 @@ import { describe, expect, it, vi } from 'vitest';
 import { FlightCatalogView, FlightNav, FlightPolicies } from './flight-control-views';
 import { AgentJobQueue } from './agent-job-queue';
 import { FlightBudgetScale } from './flight-budget-scale';
-import { exceptionKind, plannerReasonLabel } from '@/application/admin/flight-agent-labels';
+import {
+  exceptionKind,
+  flightAgents,
+  plannerReasonLabel,
+} from '@/application/admin/flight-agent-labels';
+import { FlightAgentControl } from './flight-policy-controls';
 
 vi.mock('@/application/admin/flight-control-actions', () => ({
   changeFlightPolicy: vi.fn(),
 }));
+vi.mock('@/application/admin/flight-operational-actions', () => ({
+  changeOperationalPolicy: vi.fn(),
+}));
 
 describe('Flight Control views', () => {
+  it('renders eight named individual switches and exposes no writes in read-only mode', () => {
+    const html = renderToStaticMarkup(
+      <>
+        {flightAgents.map((agent) => (
+          <FlightAgentControl
+            key={agent.key}
+            agent={agent.key}
+            label={agent.label}
+            enabled={agent.key !== 'FIPE_DISCOVERY'}
+            editable={false}
+            revision={10}
+          />
+        ))}
+      </>,
+    );
+    expect(html.match(/role="switch"/gu)).toHaveLength(8);
+    expect(html.match(/disabled=""/gu)).toHaveLength(8);
+    expect(html.match(/checked=""/gu)).toHaveLength(7);
+    expect(html).not.toContain('<form');
+  });
   it('expands the visual range to the persisted value and keeps both inputs read-only', () => {
     const html = renderToStaticMarkup(
       <FlightBudgetScale label="Teto" value={1500} initialScale={1000} unit="US$" />,

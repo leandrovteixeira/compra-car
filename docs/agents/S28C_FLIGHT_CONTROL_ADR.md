@@ -46,3 +46,5 @@ A publicação autorizada da v2 parte da Web QA em 22887eafd934fd09eed4d4c82fb52
 A edição operacional usa QA_FLIGHT_OPERATIONAL_POLICY_WRITES. Manter a flag legada QA_FLIGHT_POLICY_WRITES e o lançador fechados. O startup confirma identidade de QA, SHA, revisão efetiva, envelope financeiro e trava de admissão antes de iniciar a Web.
 
 O envelope administrativo pertence à constraint da tabela de revisões. Startup e sliders mantêm contratos separados. O gravador de perfil copia a política financeira vigente.
+
+Os controles individuais e a autorização determinística de escopo único usam a mesma revisão de política. O fluxo de aprovação e o tratamento da fila estão no [contrato de controles individuais e FIPE](S28_INDIVIDUAL_CONTROLS_FIPE.md).

@@ -114,6 +114,21 @@ export async function runNewProductCheckCli(
     ) {
       throw new Error('SUPABASE_AGENT_CONFIG_REQUIRED');
     }
+    if (
+      env.APP_ENV === 'qa' &&
+      generationEvidencePath !== null &&
+      (provider === 'openai' || (persistFindings && !persistence))
+    ) {
+      const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
+      const client = createLegacySupabaseClient({
+        url: env.SUPABASE_URL!,
+        serverKey: env.SUPABASE_SERVER_KEY!,
+      });
+      const { data, error } = await client.rpc('qa_s28_read_agent_control', {
+        p_agent: 'GENERATION_CLASSIFIER',
+      });
+      if (error || data !== true) throw new Error('GENERATION_AGENT_ADMISSION_DISABLED');
+    }
     const secrets = [env.OPENAI_API_KEY ?? '', env.SUPABASE_SERVER_KEY ?? ''];
     const reports = new LocalProductReportWriter(repositoryRoot, secrets);
     const connectorResolver =

@@ -150,6 +150,17 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
       reason: string;
       changes: Record<string, string | number | boolean>;
     }): Promise<number | null> {
+      if (typeof input.changes.agent === 'string' && typeof input.changes.enabled === 'boolean') {
+        return checked(
+          await client.rpc('qa_s28_edit_agent_control', {
+            p_expected: input.expected,
+            p_actor: input.actorId,
+            p_reason: input.reason,
+            p_agent: input.changes.agent,
+            p_enabled: input.changes.enabled,
+          }),
+        );
+      }
       return checked(
         await client.rpc('qa_s28_edit_flight_policy', {
           p_expected: input.expected,
@@ -204,7 +215,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
         checked(
           await client
             .from('qa_execution_policy_revisions')
-            .select('version,mode,paused,actor_id,reason,created_at')
+            .select('version,mode,paused,actor_id,reason,created_at,profiles')
             .order('version', { ascending: false })
             .limit(20),
         ) ?? []

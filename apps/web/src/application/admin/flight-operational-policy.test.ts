@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseOperationalPolicy } from './flight-operational-policy';
+import { flightAgents } from './flight-agent-labels';
 
 const deps = vi.hoisted(() => ({
   identity: vi.fn(),
@@ -50,6 +51,42 @@ afterEach(() => {
 });
 
 describe('Flight Control operational policy', () => {
+  it('accepts only the eight canonical agent switches and requires confirmation', () => {
+    for (const agent of flightAgents) {
+      for (const enabled of ['false', 'true']) {
+        expect(
+          parseOperationalPolicy(budget({ operation: 'agent', agent: agent.key, enabled }))
+            ?.changes,
+        ).toEqual({ agent: agent.key, enabled: enabled === 'true' });
+      }
+    }
+    expect(
+      parseOperationalPolicy(budget({ operation: 'agent', agent: 'MODEL_YEAR', enabled: 'true' })),
+    ).toBeNull();
+    expect(
+      parseOperationalPolicy(
+        budget({ operation: 'agent', agent: 'WATCHER', enabled: 'false', confirmed: '' }),
+      ),
+    ).toBeNull();
+  });
+
+  it('dispatches an agent update only with the dedicated QA flag and the server actor', async () => {
+    const form = budget({ operation: 'agent', agent: 'FIPE_DISCOVERY', enabled: 'false' });
+    configure();
+    vi.stubEnv('QA_FLIGHT_AGENT_CONTROLS_WRITES', 'false');
+    await expect(changeOperationalPolicy(form)).rejects.toThrow('policyResult=disabled');
+    expect(deps.editPolicy).not.toHaveBeenCalled();
+    vi.stubEnv('QA_FLIGHT_AGENT_CONTROLS_WRITES', 'true');
+    deps.editPolicy.mockResolvedValue(1);
+    await expect(changeOperationalPolicy(form)).rejects.toThrow('policyResult=unchanged');
+    expect(deps.editPolicy).toHaveBeenCalledWith({
+      actorId: 'session-actor',
+      expected: 1,
+      reason: 'Ajuste local autorizado',
+      changes: { agent: 'FIPE_DISCOVERY', enabled: false },
+    });
+  });
+
   it('requires explicit confirmation and rejects fractional concurrency', () => {
     expect(parseOperationalPolicy(budget({ confirmed: '' }))).toBeNull();
     expect(parseOperationalPolicy(budget({ globalSlots: '1.5' }))).toBeNull();

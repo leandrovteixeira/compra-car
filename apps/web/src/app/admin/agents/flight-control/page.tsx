@@ -19,7 +19,10 @@ import {
   plannerProfile,
 } from '@/application/admin/flight-control-model';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
-import { canEditFlightOperations } from '@/application/admin/flight-operational-policy';
+import {
+  canEditAgentControls,
+  canEditFlightOperations,
+} from '@/application/admin/flight-operational-policy';
 import {
   FlightGlobalControl,
   OperationalPolicyFeedback,
@@ -208,7 +211,13 @@ export default async function FlightControlPage({
             eligiblePaidStages={eligiblePaidStages}
           />
         )}
-        {area === 'policies' && <FlightPoliciesV2 policy={policy} history={history} />}
+        {area === 'policies' && (
+          <FlightPoliciesV2
+            policy={policy}
+            history={history}
+            agentControlsEditable={editable && canEditAgentControls(process.env)}
+          />
+        )}
         {area === 'exceptions' && (
           <>
             <Link href={reviewsPath} className="text-sm underline">

@@ -5,7 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { createFlightControlAdapter } from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
-import { canEditFlightOperations, parseOperationalPolicy } from './flight-operational-policy';
+import {
+  canEditAgentControls,
+  canEditFlightOperations,
+  parseOperationalPolicy,
+} from './flight-operational-policy';
 
 const path = '/admin/agents/flight-control';
 
@@ -16,6 +20,8 @@ export async function changeOperationalPolicy(form: FormData) {
   if (!['admin', 'master'].includes(String(profile.role).toLowerCase()))
     redirect(target + 'denied');
   if (!canEditFlightOperations(process.env)) redirect(target + 'disabled');
+  if (form.get('operation') === 'agent' && !canEditAgentControls(process.env))
+    redirect(target + 'disabled');
   const input = parseOperationalPolicy(form);
   if (!input) redirect(target + 'invalid');
 
@@ -30,6 +36,7 @@ export async function changeOperationalPolicy(form: FormData) {
       result = 'saved';
       savedRevision = revision;
     }
+    if (form.get('operation') === 'agent' && revision === input.expected) result = 'unchanged';
   } catch (error) {
     const message = (error as { message?: string } | null)?.message;
     if (message?.includes('COST_POLICY_STALE')) result = 'stale';

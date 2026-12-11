@@ -9,7 +9,12 @@ import {
 } from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
-import { plannerProfile, qaFlightProject, type flightCatalogFilters } from './flight-control-model';
+import {
+  flightAgentEnabled,
+  plannerProfile,
+  qaFlightProject,
+  type flightCatalogFilters,
+} from './flight-control-model';
 
 type Receipt = {
   eligibility: boolean | string;
@@ -82,12 +87,15 @@ export async function readFlightCatalog(
                     evidenceVersion: receipt.evidenceVersion,
                     paid: agent !== 'FIPE_DISCOVERY',
                     eligible:
-                      receipt.eligibility === true ||
-                      (agent === 'FIPE_DISCOVERY' &&
-                        receipt.eligibility === 'ELIGIBLE' &&
-                        receipt.reviewBlocked === false),
+                      flightAgentEnabled(policy, agent) &&
+                      (receipt.eligibility === true ||
+                        (agent === 'FIPE_DISCOVERY' &&
+                          receipt.eligibility === 'ELIGIBLE' &&
+                          receipt.reviewBlocked === false)),
                     reviewBlocked: receipt.reviewBlocked === true,
-                    reason: receipt.reason ?? String(receipt.eligibility),
+                    reason: flightAgentEnabled(policy, agent)
+                      ? (receipt.reason ?? String(receipt.eligibility))
+                      : 'AGENT_ADMISSION_DISABLED',
                     priority: settings.priorityByStage[agent] ?? null,
                   } as const;
                 } catch {

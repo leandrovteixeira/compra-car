@@ -1,4 +1,5 @@
 import { qaFlightProject } from './flight-control-model';
+import { flightAgents } from './flight-agent-labels';
 
 export const canEditFlightOperations = (env: Record<string, string | undefined>) =>
   qaFlightProject(env) &&
@@ -6,7 +7,14 @@ export const canEditFlightOperations = (env: Record<string, string | undefined>)
   env.QA_FLIGHT_POLICY_WRITES !== 'true' &&
   env.QA_FLIGHT_RUN_LAUNCHER !== 'true';
 
-export function parseOperationalPolicy(form: FormData) {
+export const canEditAgentControls = (env: Record<string, string | undefined>) =>
+  canEditFlightOperations(env) && env.QA_FLIGHT_AGENT_CONTROLS_WRITES === 'true';
+
+export function parseOperationalPolicy(form: FormData): {
+  expected: number;
+  reason: string;
+  changes: Record<string, string | number | boolean>;
+} | null {
   const expectedText = form.get('revision');
   const expected = Number(expectedText);
   const reason = form.get('reason');
@@ -21,6 +29,20 @@ export function parseOperationalPolicy(form: FormData) {
   )
     return null;
   const operation = form.get('operation');
+  if (operation === 'agent') {
+    const agent = form.get('agent');
+    const enabled = form.get('enabled');
+    if (
+      !flightAgents.some((item) => item.key === agent) ||
+      (enabled !== 'true' && enabled !== 'false')
+    )
+      return null;
+    return {
+      expected,
+      reason: reason.trim(),
+      changes: { agent: String(agent), enabled: enabled === 'true' },
+    };
+  }
   if (operation === 'gate') {
     const mode = form.get('mode');
     const paused = form.get('paused');

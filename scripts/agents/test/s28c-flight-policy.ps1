@@ -18,11 +18,13 @@ function Invoke-LocalSql([string]$Query) {
 docker run --pull never --rm --detach --name $container --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17 | Out-Null
 if($LASTEXITCODE -ne 0){throw 'Could not start disposable PostgreSQL 17'}
 try {
+  $ready=$false
   for($i=0;$i -lt 25;$i++){
-    docker exec $container pg_isready -U postgres | Out-Null
-    if($LASTEXITCODE -eq 0){break}
+    docker exec $container pg_isready -h 127.0.0.1 -U postgres | Out-Null
+    if($LASTEXITCODE -eq 0){$ready=$true;break}
     Start-Sleep -Seconds 1
   }
+  if(!$ready){throw 'Disposable PostgreSQL did not finish initialization'}
   foreach($file in @(
     'scripts/agents/test/s28-postgres-fixture.sql',
     'supabase/migrations/20261009180000_sprint_22_5_agent_spend_budget.sql',

@@ -16,11 +16,15 @@ import {
   flightAgents,
   statusLabel,
 } from '@/application/admin/flight-agent-labels';
-import { gateFromPolicy, plannerProfile } from '@/application/admin/flight-control-model';
+import {
+  flightAgentEnabled,
+  gateFromPolicy,
+  plannerProfile,
+} from '@/application/admin/flight-control-model';
 import { FlightStatus, GateSummary } from './flight-control-views';
 import { FlightReadDrawer } from './flight-read-drawer';
 import { FlightBudgetScale } from './flight-budget-scale';
-import { PolicyConfirmation } from './flight-policy-controls';
+import { FlightAgentControl, PolicyConfirmation } from './flight-policy-controls';
 import { changeOperationalPolicy } from '@/application/admin/flight-operational-actions';
 
 const money = (value: number | null | undefined) =>
@@ -312,9 +316,11 @@ const dependencies: Record<string, string> = {
 export function FlightPoliciesV2({
   policy,
   history,
+  agentControlsEditable = false,
 }: {
   policy: FlightPolicy | null;
   history: Awaited<ReturnType<typeof readFlightPolicyHistory>>;
+  agentControlsEditable?: boolean;
 }) {
   const settings = plannerProfile(policy);
   const stageLimits = settings?.limitsByStage as
@@ -367,6 +373,10 @@ export function FlightPoliciesV2({
       </section>
       <section className="space-y-2">
         <h2 className="font-semibold">Configuração individual dos agentes</h2>
+        <p className="text-sm text-text-secondary">
+          Desligar bloqueia novas admissões e mantém os jobs na fila. Jobs determinísticos já
+          iniciados podem concluir. Os envios pagos seguem sujeitos ao gate e ao orçamento.
+        </p>
         {flightAgents.map((agent) => {
           const limits = stageLimits?.[agent.key];
           const config =
@@ -386,20 +396,31 @@ export function FlightPoliciesV2({
                 )
               : parameters;
           return (
-            <details className="ui-surface p-4 text-sm" key={agent.key}>
-              <summary className="cursor-pointer font-medium">{agent.label}</summary>
-              <dl className="mt-3 grid gap-3 sm:grid-cols-3">
-                {fields.map(([key, label]) => (
-                  <div key={key}>
-                    <dt>{label}</dt>
-                    <dd className="text-text-secondary">
-                      {value(key ? config?.[key] : undefined)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-2">Dependências · {dependencies[agent.key]}</p>
-            </details>
+            <section className="ui-surface space-y-3 p-4 text-sm" key={agent.key}>
+              <h3 className="font-medium">{agent.label}</h3>
+              <FlightAgentControl
+                key={policy?.version}
+                agent={agent.key}
+                label={agent.label}
+                revision={policy?.version}
+                enabled={flightAgentEnabled(policy, agent.key)}
+                editable={agentControlsEditable}
+              />
+              <details>
+                <summary className="cursor-pointer font-medium">Limites e dependências</summary>
+                <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+                  {fields.map(([key, label]) => (
+                    <div key={key}>
+                      <dt>{label}</dt>
+                      <dd className="text-text-secondary">
+                        {value(key ? config?.[key] : undefined)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-2">Dependências · {dependencies[agent.key]}</p>
+              </details>
+            </section>
           );
         })}
       </section>
@@ -413,17 +434,34 @@ export function FlightPoliciesV2({
           <FlightStatus>Histórico de políticas indisponível.</FlightStatus>
         ) : history.length ? (
           <Table headings={['Revisão', 'Modo', 'Autor', 'Justificativa', 'Data']}>
-            {history.map((row) => (
-              <tr key={row.version}>
-                <td>{row.version}</td>
-                <td>
-                  {statusLabel(row.mode)} ({row.mode})
-                </td>
-                <td className="break-all">{row.actor_id ?? 'Indisponível'}</td>
-                <td>{row.reason ?? 'Indisponível'}</td>
-                <td>{row.created_at ? timestamp(row.created_at) : 'Indisponível'}</td>
-              </tr>
-            ))}
+            {history.map((row, index) => {
+              const profiles = row.profiles as Record<string, unknown> | null;
+              const change = profiles?.agentControlChange as
+                | { previousRevision?: number; agent?: string; before?: boolean; after?: boolean }
+                | undefined;
+              const audited =
+                change?.previousRevision === history[index + 1]?.version && change?.agent;
+              return (
+                <tr key={row.version}>
+                  <td>{row.version}</td>
+                  <td>
+                    {statusLabel(row.mode)} ({row.mode})
+                  </td>
+                  <td className="break-all">{row.actor_id ?? 'Indisponível'}</td>
+                  <td>
+                    {row.reason ?? 'Indisponível'}
+                    {audited && (
+                      <p>
+                        {agentLabel(audited)} · {change?.before ? 'ligado' : 'desligado'} →{' '}
+                        {change?.after ? 'ligado' : 'desligado'} · revisão{' '}
+                        {change?.previousRevision}
+                      </p>
+                    )}
+                  </td>
+                  <td>{row.created_at ? timestamp(row.created_at) : 'Indisponível'}</td>
+                </tr>
+              );
+            })}
           </Table>
         ) : (
           <p>Nenhuma revisão registrada.</p>

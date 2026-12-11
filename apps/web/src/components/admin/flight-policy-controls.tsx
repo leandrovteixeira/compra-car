@@ -7,6 +7,7 @@ import { changeOperationalPolicy } from '@/application/admin/flight-operational-
 import { gateFromPolicy } from '@/application/admin/flight-control-model';
 
 const results: Record<string, string> = {
+  unchanged: 'O controle já estava no estado selecionado.',
   saved: 'Revisão salva. Valores efetivos recarregados.',
   stale: 'A política mudou. Confira a revisão atual e revise suas alterações.',
   denied: 'Perfil sem permissão para editar políticas.',
@@ -14,6 +15,49 @@ const results: Record<string, string> = {
   invalid: 'Configuração rejeitada. Confira os tetos homologados, a confirmação e a justificativa.',
   unavailable: 'O backend não confirmou a alteração. Confira a revisão vigente.',
 };
+
+export function FlightAgentControl({
+  agent,
+  label,
+  enabled,
+  revision,
+  editable,
+}: {
+  agent: string;
+  label: string;
+  enabled: boolean;
+  revision: number | undefined;
+  editable: boolean;
+}) {
+  const [next, setNext] = useState(enabled);
+  const control = (
+    <label className="ui-label flex items-center gap-2">
+      <input
+        type="checkbox"
+        role="switch"
+        checked={next}
+        disabled={!editable}
+        onChange={(event) => setNext(event.target.checked)}
+      />
+      Admitir novos jobs de {label}
+    </label>
+  );
+  if (!editable || revision === undefined) return control;
+  return (
+    <form
+      action={changeOperationalPolicy}
+      className="mt-3 space-y-3"
+      aria-label={'Controle de ' + label}
+    >
+      <input type="hidden" name="operation" value="agent" />
+      <input type="hidden" name="revision" value={revision} />
+      <input type="hidden" name="agent" value={agent} />
+      <input type="hidden" name="enabled" value={String(next)} />
+      {control}
+      {next !== enabled && <PolicyConfirmation label="Salvar controle do agente" />}
+    </form>
+  );
+}
 
 export function OperationalPolicyFeedback({ result }: { result: unknown }) {
   return typeof result === 'string' && Object.hasOwn(results, result) ? (

@@ -9,6 +9,14 @@ export const flightAreas = {
   exceptions: 'Exceções',
 } as const;
 
+export function flightAgentEnabled(policy: FlightPolicy | null, agent: string) {
+  const controls = policy?.profiles?.agentControls;
+  if (!policy) return false;
+  if (typeof controls !== 'object' || controls === null || !Object.hasOwn(controls, agent))
+    return true;
+  return (controls as Record<string, unknown>)[agent] === true;
+}
+
 export type FlightArea = keyof typeof flightAreas;
 export function flightArea(value: unknown): FlightArea {
   return typeof value === 'string' && Object.hasOwn(flightAreas, value)

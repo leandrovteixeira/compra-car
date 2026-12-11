@@ -44,6 +44,7 @@ export const statusLabel = (code: string | null) =>
   code ? (statuses[code] ?? 'Estado sem tradução cadastrada') : 'Indisponível';
 
 const plannerReasons: Record<string, string> = {
+  AGENT_ADMISSION_DISABLED: 'Admissão desabilitada para este agente',
   ELIGIBLE: 'Elegibilidade verificada',
   DEPENDENCY_OR_REVIEW_BLOCKED: 'Dependência ou revisão pendente',
   CANONICAL_MY_EXISTS: 'Ano-modelo canônico existente',
