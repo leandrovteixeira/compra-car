@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$BackendWorktree,[switch]$BatchCheck)
+param([Parameter(Mandatory=$true)][string]$BackendWorktree,[switch]$BatchCheck,[switch]$RecoveryCheck)
 $ErrorActionPreference='Stop'
 $backend=(Resolve-Path -LiteralPath $BackendWorktree).Path
 $callback={
@@ -48,6 +48,12 @@ create table public.watcher_source_state(source_id text,lease_token uuid,lease_o
       'Two connections contending for the autonomous batch produced a single claim.'
     } finally {
       $claims | Remove-Job -Force
+    }
+    if($RecoveryCheck){
+      LoadSql (Join-Path $root 'supabase/migrations/20261211201500_qa_s28b_fipe_transient_recovery.sql')
+      Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'scripts/agents/test/s28-fipe-recovery.sql') |
+        docker exec -i $container psql -U postgres -XqAt -v ON_ERROR_STOP=1
+      if($LASTEXITCODE -ne 0){throw 'FIPE recovery transaction failed'}
     }
   }
 }.GetNewClosure()

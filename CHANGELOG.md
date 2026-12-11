@@ -2255,3 +2255,5 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
 O claim existente agora pode avançar um lote FIPE determinístico autorizado de Ford e Jeep, com pausa, revalidação, unicidade, fechamento auditado e sem admissão OpenAI.
 
 O primeiro lote QA processou 11 propostas, encerrou com nove jobs concluídos e dois falhos, e enviou nove findings a Revisões. Gate OFF e Soft Launch preservados após o fechamento automático.
+
+O Worker FIPE passou a diagnosticar falhas de transporte e a repetir uma leitura transitória dentro do orçamento. A recuperação auditada de um job falho reutiliza seu ID e exclui falhas genéricas e jobs concluídos.

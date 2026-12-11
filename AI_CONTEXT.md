@@ -2505,3 +2505,5 @@ Controles individuais e autorização FIPE única implementados localmente. QA p
 A fila FIPE em lote utiliza o mesmo claim, materializador e política versionada. O ADR e a operação estão em docs/agents/S28B_DETERMINISTIC_FIPE_BATCH.md.
 
 O primeiro lote Ford/Jeep em QA fechou na revisão 29, DISABLED e pausada. Foram 11 jobs, nove conclusões e dois erros, com nove findings para revisão em cinco MMVs, zero OpenAI e ledger preservado.
+
+A recuperação FIPE transitória reutiliza a identidade do Agent Job e permite uma única segunda tentativa de job, com retry de leitura limitado no Worker. Os gates pagos observados em QA estão em docs/agents/S28B_TRANSIENT_RECOVERY_AND_PAID_READINESS.md.
