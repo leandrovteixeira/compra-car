@@ -576,7 +576,7 @@ async function execute(job: JobRow) {
       run_mode:'CANONICAL_FIPE_MAPPING',schema_version:'FIPE-1',
       started_at:fipeStarted,completed_at:new Date().toISOString(),
       input:{jobId:job.id,mmvId:job.input.mmvId??null},
-      summary:{requests:fipe.requests,candidatesObserved:fipe.candidateCount,
+      summary:{requests:fipe.requests,requestRetries:fipe.requestRetries,candidatesObserved:fipe.candidateCount,
         valuationsObserved:fipe.valuationCount,targets:fipe.targets,
         aiCalls:0,estimatedCostUsd:0},
     });

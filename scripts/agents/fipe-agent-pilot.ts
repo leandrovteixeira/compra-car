@@ -2,7 +2,7 @@ import { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
 
 type FipeItem={code:string;name:string};
 type Mmv={id:string;brand:string;model:string;official_version_label:string|null;powertrain_label:string|null};
-type CallBudget={count:number;max:number};
+type CallBudget={count:number;max:number;retried?:boolean};
 const BASE='https://fipe.parallelum.com.br/api/v2';
 const normalize=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -102,14 +102,65 @@ export function fipeVersionEvidence(version:string,label:string):{
  return {strong:engineMatches&&trimMatches&&target.every(x=>source.includes(x)),
   partial:engineMatches&&trimMatches};
 }
-async function getJson(path:string,budget:CallBudget):Promise<unknown>{
- if(budget.count>=budget.max)throw new Error('FIPE_REQUEST_BUDGET_EXHAUSTED');
- budget.count++;
- const response=await fetch(BASE+path,{headers:{Accept:'application/json'},
-   signal:AbortSignal.timeout(15000)});
- if(response.status===429)throw new Error('FIPE_RATE_LIMITED');
- if(!response.ok)throw new Error('FIPE_HTTP_'+response.status);
- return response.json();
+class FipeReadError extends Error {
+  constructor(code: string, readonly retryable = false) {
+    super(code);
+  }
+}
+
+const transientHttp = new Set([502, 503, 504]);
+const transientNetwork = new Set(['ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT']);
+
+async function readOnce(path: string, transport: typeof fetch) {
+  const signal = AbortSignal.timeout(15000);
+  let response: Response;
+  try {
+    response = await transport(BASE + path, { headers: { Accept: 'application/json' }, signal });
+  } catch (error) {
+    if (signal.aborted || (error instanceof Error && error.name === 'TimeoutError'))
+      throw new FipeReadError('FIPE_REQUEST_TIMEOUT', true);
+    const cause = error instanceof Error ? (error.cause as { code?: string } | undefined) : undefined;
+    if (cause?.code && transientNetwork.has(cause.code))
+      throw new FipeReadError('FIPE_NETWORK_TRANSIENT', true);
+    throw new FipeReadError('FIPE_NETWORK_ERROR');
+  }
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
+    throw new FipeReadError(
+      response.status === 429 ? 'FIPE_RATE_LIMITED' : 'FIPE_HTTP_' + response.status,
+      transientHttp.has(response.status),
+    );
+  }
+  try {
+    return await response.json() as unknown;
+  } catch (error) {
+    if (signal.aborted) throw new FipeReadError('FIPE_REQUEST_TIMEOUT', true);
+    if (error instanceof SyntaxError) throw new FipeReadError('FIPE_RESPONSE_INVALID_JSON');
+    throw new FipeReadError('FIPE_RESPONSE_READ_FAILED');
+  }
+}
+
+export async function readFipeJson(
+  path: string, budget: CallBudget, transport: typeof fetch = fetch,
+  wait: (ms: number) => Promise<unknown> = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  log: (message: string) => void = () => {},
+): Promise<unknown> {
+  const stage = path.endsWith('/brands') ? 'brands' : path.endsWith('/models') ? 'models'
+    : path.endsWith('/years') ? 'years' : 'valuation';
+  for (;;) {
+    if (budget.count >= budget.max) throw new FipeReadError('FIPE_REQUEST_BUDGET_EXHAUSTED');
+    budget.count++;
+    try {
+      return await readOnce(path, transport);
+    } catch (error) {
+      if (!(error instanceof FipeReadError)) throw error;
+      const retry = error.retryable && !budget.retried && budget.count < budget.max;
+      log(`FIPE transport: stage=${stage} code=${error.message} requests=${budget.count} retry=${retry}`);
+      if (!retry) throw error;
+      budget.retried = true;
+      await wait(750);
+    }
+  }
 }
 function items(x:unknown):FipeItem[]{
  if(!Array.isArray(x))throw new Error('FIPE_RESPONSE_UNEXPECTED');
@@ -137,7 +188,8 @@ export async function runFipePilot(
  if(!env.SUPABASE_SERVER_KEY)throw new Error('FIPE_SUPABASE_KEY_REQUIRED');
  const db=createLegacySupabaseClient({url:env.SUPABASE_URL,serverKey:env.SUPABASE_SERVER_KEY});
  const max=Math.min(40,Math.max(1,Number(env.FIPE_PILOT_MAX_REQUESTS||'25')));
- const budget={count:0,max};
+ const budget:CallBudget={count:0,max};
+ const getJson=(path:string)=>readFipeJson(path,budget,fetch,undefined,log);
  const {data:mmvs,error:mmvError}=await db.from('agent_fipe_unmapped_mmvs')
    .select('mmv_id,brand,model,official_version_label').order('brand').limit(100);
  if(mmvError)throw new Error('FIPE_UNMAPPED_MMVS_UNAVAILABLE');
@@ -158,11 +210,11 @@ export async function runFipePilot(
  if(!targets.length){
    log(JSON.stringify({requests:0,requestLimit:max,targets:0,
      candidatesObserved:0,valuationsObserved:0}));
-   return {requests:0,candidateCount:0,valuationCount:0,targets:0};
+   return {requests:0,requestRetries:0,candidateCount:0,valuationCount:0,targets:0};
  }
  const requestedBrand=normalize(scope.brand??targets[0]!.brand);
  if(targets.some(t=>normalize(t.brand)!==requestedBrand))throw new Error('FIPE_BRAND_SCOPE_REQUIRED');
- const brands=items(await getJson('/cars/brands',budget));
+ const brands=items(await getJson('/cars/brands'));
  const matches=brands.filter(x=>{
    const provider=normalize(x.name),request=requestedBrand;
    return provider===request ||
@@ -175,7 +227,7 @@ export async function runFipePilot(
  if(yearsError)throw new Error('FIPE_MMV_YEARS_UNAVAILABLE');
  const manufacturer=matches[0]!;
  const brandPath='/cars/brands/'+encodeURIComponent(manufacturer.code);
- const models=items(await getJson(brandPath+'/models',budget));
+ const models=items(await getJson(brandPath+'/models'));
  let candidateCount=0,valuationCount=0;
  const rankedModels=[...models].sort((a,b)=>
    Math.max(...targets.map(t=>fipeModelPriority({model:t.model,version:t.official_version_label},b.name)))-
@@ -184,7 +236,7 @@ export async function runFipePilot(
    const relevant=targets.filter(t=>matchingModel(t,model.name));
    if(!relevant.length)continue;
    if(budget.count>=budget.max-2)break;
-   const years=items(await getJson('/cars/brands/'+manufacturer.code+'/models/'+encodeURIComponent(model.code)+'/years',budget));
+   const years=items(await getJson('/cars/brands/'+manufacturer.code+'/models/'+encodeURIComponent(model.code)+'/years'));
    // Newest FIPE model years first; avoid spending the complete daily cap
    // on historical data from 1998-2001 before reaching current MYs.
    // FIPE yearCode 32000 means zero-km, not model year 32000.
@@ -199,7 +251,7 @@ export async function runFipePilot(
    for(const year of years){
      if(budget.count>=budget.max)break;
      // Preserve the provider's distinct year/fuel identifier exactly.
-     const detail=await getJson('/cars/brands/'+manufacturer.code+'/models/'+encodeURIComponent(model.code)+'/years/'+encodeURIComponent(year.code),budget) as Record<string,unknown>;
+     const detail=await getJson('/cars/brands/'+manufacturer.code+'/models/'+encodeURIComponent(model.code)+'/years/'+encodeURIComponent(year.code)) as Record<string,unknown>;
      const fipeCode=typeof detail.codeFipe==='string'?detail.codeFipe:'';
      const label=typeof detail.model==='string'?detail.model:model.name;
      if(!/^\d{6}-\d$/.test(fipeCode))continue;
@@ -258,7 +310,7 @@ export async function runFipePilot(
  }
  log(JSON.stringify({requests:budget.count,requestLimit:budget.max,targets:targets.length,
    candidatesObserved:candidateCount,valuationsObserved:valuationCount}));
- return {requests:budget.count,candidateCount,valuationCount,targets:targets.length};
+ return {requests:budget.count,requestRetries:budget.retried?1:0,candidateCount,valuationCount,targets:targets.length};
 }
 if(process.argv[1]?.endsWith('fipe-agent-pilot.ts')){
  runFipePilot().catch(e=>{console.error(e instanceof Error?e.message:'FIPE_UNKNOWN_ERROR');process.exitCode=1;});
