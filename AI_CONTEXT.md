@@ -2489,3 +2489,7 @@ A rota atual tem seis áreas e exibe a política, o gate, o catálogo e a elegib
 A [homologação local de UX](docs/agents/S28C_FLIGHT_CONTROL_UX_VALIDATION.md) documenta a origem dos indicadores, os filtros do catálogo e a matriz para configurar políticas. A edição e o lançamento ficam desabilitados no Flight Control somente leitura.
 
 A integração Railway parte do SHA ativo da Web QA e exige startup somente leitura, com validação da identidade QA e da política pausada. A resolução de credenciais e o fluxo de Revisões permanecem os da aplicação.
+
+A revisão UX v2 mantém a mesma rota e documenta matriz de MMV, ledger, governança e exceções. Consulte [as decisões e limites](docs/agents/S28C_FLIGHT_CONTROL_UX_V2.md).
+
+A publicação da v2 no Railway usa branch própria, SHA fixado e a mesma verificação de startup somente leitura da 28C.

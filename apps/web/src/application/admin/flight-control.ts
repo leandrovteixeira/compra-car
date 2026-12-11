@@ -30,17 +30,24 @@ export async function readFlightGateEvidence() {
   return createFlightControlAdapter(createPrivilegedAdminClient()).readGateEvidence();
 }
 
+export async function readFlightPolicyHistory() {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readPolicyHistory();
+}
+
 export async function readFlightCatalog(
   page: number,
   policy: FlightPolicy | null,
   filters: ReturnType<typeof flightCatalogFilters>,
+  size = 10,
 ) {
   await requireFeatureIdentity23C('agents', 'write');
   if (!qaFlightProject(process.env)) return null;
   const client = createPrivilegedAdminClient();
   const adapter = createFlightControlAdapter(client);
   const planner = createBrandPlannerSupabaseAdapter(client);
-  const catalog = await adapter.readCatalog(page, filters);
+  const catalog = await adapter.readCatalog(page, filters, size);
   const settings = plannerProfile(policy);
   const items = await Promise.all(
     catalog.items.map(async (row) => {

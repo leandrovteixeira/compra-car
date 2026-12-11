@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { agentLabel, plannerReasonLabel } from '@/application/admin/flight-agent-labels';
 import type { FlightPolicy } from '@compra-car/adapter-supabase';
 import type { AgentJobListItem } from '@/application/admin/agent-runner';
 import type { FlightCatalog } from '@/application/admin/flight-control';
@@ -303,6 +304,7 @@ export function FlightCatalogView({
   area,
   gate,
   filters = { brand: '', model: '', version: '', my: '' },
+  agent,
   jobs = [],
 }: {
   data: FlightCatalog | null;
@@ -310,6 +312,7 @@ export function FlightCatalogView({
   area: 'catalog' | 'orchestration';
   gate: string;
   filters?: CatalogFilters;
+  agent?: string;
   jobs?: readonly AgentJobListItem[];
 }) {
   if (!data) return <FlightStatus>Leitura do catálogo e das propostas indisponível.</FlightStatus>;
@@ -322,6 +325,7 @@ export function FlightCatalogView({
     '?' +
     new URLSearchParams({
       area,
+      ...(agent ? { agent } : {}),
       ...Object.fromEntries(Object.entries(filters).filter(([, filter]) => filter !== '')),
       page: String(value),
     });
@@ -450,7 +454,7 @@ export function FlightCatalogView({
                           });
                         return (
                           <li key={receipt.agent}>
-                            <strong>{receipt.agent}</strong>
+                            <strong>{agentLabel(receipt.agent)}</strong>
                             {' · '}
                             {job
                               ? job.status === 'QUEUED'
@@ -470,13 +474,19 @@ export function FlightCatalogView({
                                       receipt.paid,
                                       gate,
                                     ),
-                                    receipt.reason,
+                                    plannerReasonLabel(receipt.reason),
                                   ]
                                     .filter(Boolean)
                                     .join(' · ')
                                 : receipt.state === 'missing'
                                   ? 'Sem evidência de elegibilidade'
                                   : 'Falha ao consultar elegibilidade'}
+                            {receipt.state === 'available' && (
+                              <details className="text-xs">
+                                <summary>Código técnico</summary>
+                                <code>{receipt.reason}</code>
+                              </details>
+                            )}
                             {job && job.runId && (
                               <Link
                                 className="ml-2 underline"

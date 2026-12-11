@@ -15,6 +15,7 @@ interface AdminProductComboboxProps {
   readonly label: string;
   readonly hideLabel?: boolean;
   readonly onChange: (productId: string) => void;
+  readonly onQueryChange?: (query: string) => void;
   readonly options: readonly ManualPriceBatchProductOptionDto[];
   readonly value: string;
 }
@@ -35,6 +36,7 @@ export function AdminProductCombobox({
   label,
   hideLabel = false,
   onChange,
+  onQueryChange,
   options,
   value,
 }: AdminProductComboboxProps) {
@@ -47,8 +49,9 @@ export function AdminProductCombobox({
   const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
 
   useEffect(() => {
+    if (onQueryChange && !selected) return;
     setQuery(selected ? optionLabel(selected) : '');
-  }, [selected]);
+  }, [selected, onQueryChange]);
 
   const filtered = useMemo(() => {
     if (!normalizeVehicleSearch(query) || (selected && query === optionLabel(selected)))
@@ -79,6 +82,7 @@ export function AdminProductCombobox({
 
   function choose(option: ManualPriceBatchProductOptionDto) {
     onChange(option.id);
+    onQueryChange?.(optionLabel(option));
     setQuery(optionLabel(option));
     setOpen(false);
   }
@@ -88,7 +92,13 @@ export function AdminProductCombobox({
       <label className={hideLabel ? 'sr-only' : labelClassName} htmlFor={`${listboxId}-input`}>
         {label}
       </label>
-      <div className={hideLabel ? 'relative' : 'relative mt-1'}><img src="/carboot/search.svg" alt="" aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain" />
+      <div className={hideLabel ? 'relative' : 'relative mt-1'}>
+        <img
+          src="/carboot/search.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain"
+        />
         <input
           autoComplete="off"
           autoCapitalize="off"
@@ -110,6 +120,7 @@ export function AdminProductCombobox({
           onBlur={() => setTimeout(() => setOpen(false), 100)}
           onChange={(event) => {
             setQuery(event.target.value);
+            onQueryChange?.(event.target.value);
             if (value) onChange('');
             setActiveIndex(0);
             setOpen(true);
@@ -129,6 +140,7 @@ export function AdminProductCombobox({
             } else if (event.key === 'Escape') {
               setOpen(false);
               setQuery(selected ? optionLabel(selected) : '');
+              onQueryChange?.(selected ? optionLabel(selected) : '');
             }
           }}
           placeholder="Buscar marca, modelo ou versão"
@@ -144,11 +156,17 @@ export function AdminProductCombobox({
             onClick={() => {
               onChange('');
               setQuery('');
+              onQueryChange?.('');
               setOpen(true);
             }}
             type="button"
           >
-            <img src="/carboot/close.svg" alt="" aria-hidden="true" className="mx-auto size-4 object-contain" />
+            <img
+              src="/carboot/close.svg"
+              alt=""
+              aria-hidden="true"
+              className="mx-auto size-4 object-contain"
+            />
           </button>
         ) : null}
       </div>

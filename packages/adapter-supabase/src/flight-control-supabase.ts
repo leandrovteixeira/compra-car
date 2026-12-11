@@ -144,6 +144,96 @@ export type FlightPolicy = {
 
 export function createFlightControlAdapter(client: LegacySupabaseClient) {
   return {
+    async readOperationalEvidence() {
+      const [runs, jobs, schedules, watcherJobs, handoffs] = await Promise.all([
+        readPages((from, to) =>
+          client
+            .from('agent_runs')
+            .select('id,agent_type,created_at,status')
+            .order('id')
+            .range(from, to),
+        ),
+        readPages((from, to) =>
+          client
+            .from('agent_jobs')
+            .select('id,job_type,status,error')
+            .in('status', ['QUEUED', 'RUNNING', 'FAILED'])
+            .order('id')
+            .range(from, to),
+        ),
+        client
+          .from('watcher_schedule_jobs')
+          .select('status,created_at,completed_at')
+          .order('created_at', { ascending: false })
+          .limit(1),
+        readPages((from, to) =>
+          client
+            .from('watcher_ai_revision_jobs')
+            .select('state,claimed_at,finished_at')
+            .order('claimed_at')
+            .range(from, to),
+        ),
+        readPages((from, to) =>
+          client
+            .from('agent_handoff_tasks')
+            .select('id,target_agent,status')
+            .in('status', ['QUEUED', 'CLAIMED', 'BLOCKED', 'EXHAUSTED'])
+            .order('id')
+            .range(from, to),
+        ),
+      ]);
+      return { runs, jobs, schedule: checked(schedules)?.[0] ?? null, watcherJobs, handoffs };
+    },
+    async readPolicyHistory() {
+      return (
+        checked(
+          await client
+            .from('qa_execution_policy_revisions')
+            .select('version,mode,paused,actor_id,reason,created_at')
+            .order('version', { ascending: false })
+            .limit(20),
+        ) ?? []
+      );
+    },
+    async readLedgerRuns(ids: string[]) {
+      const statuses = new Map<string, string>();
+      for (let offset = 0; offset < ids.length; offset += 100) {
+        const rows =
+          checked(
+            await client
+              .from('agent_runs')
+              .select('id,status')
+              .in('id', ids.slice(offset, offset + 100)),
+          ) ?? [];
+        for (const row of rows) statuses.set(String(row.id), String(row.status));
+      }
+      return statuses;
+    },
+    async readLedgerJobs(ids: string[]) {
+      const jobs = [];
+      for (let offset = 0; offset < ids.length; offset += 100) {
+        jobs.push(
+          ...(checked(
+            await client
+              .from('agent_jobs')
+              .select('id,brand,job_type,status,input')
+              .in('id', ids.slice(offset, offset + 100)),
+          ) ?? []),
+        );
+      }
+      return jobs.map((job) => ({
+        id: String(job.id),
+        brand: String(job.brand),
+        agent: String(job.job_type),
+        status: String(job.status),
+        mmvId:
+          typeof job.input?.s28Planner?.target?.mmvId === 'string'
+            ? job.input.s28Planner.target.mmvId
+            : typeof job.input?.mmvId === 'string'
+              ? job.input.mmvId
+              : null,
+      }));
+    },
     async readUnreviewedFindingCounts() {
       const [findings, runs, reviews] = await Promise.all([
         readPages((from, to) =>
@@ -196,8 +286,8 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
     async readCatalog(
       page: number,
       filters: { brand: string; model: string; version: string; my: string },
+      size = 10,
     ) {
-      const size = 10;
       const start = (page - 1) * size;
       let query = client
         .from('catalog_mmvs')

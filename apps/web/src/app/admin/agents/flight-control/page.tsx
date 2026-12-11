@@ -1,40 +1,43 @@
 import Link from 'next/link';
-import { canonicalVehicleBrand } from '@compra-car/core/agents';
+import { AGENT_TYPES } from '@compra-car/core/agent-platform';
 import { loadAgentRuns } from '@/application/admin/agent-platform';
 import { loadAgentJobs } from '@/application/admin/agent-runner';
-import { loadBrandTargets } from '@/application/admin/brand-connectors';
-import { loadAgentControlCenterSummary } from '@/application/admin/agent-control-center';
+import { loadQaAgentFinance } from '@/application/admin/agent-finance';
 import { loadAgentHandoffSummary } from '@/application/admin/agent-handoff-summary';
 import {
   readFlightCatalog,
   readFlightGateEvidence,
   readFlightPolicy,
+  readFlightPolicyHistory,
 } from '@/application/admin/flight-control';
+import { readFlightOverview } from '@/application/admin/flight-control-overview';
+import { flightAgents, statusLabel } from '@/application/admin/flight-agent-labels';
 import {
   flightArea,
   flightCatalogFilters,
-  flightLaunchEnabled,
   gateFromPolicy,
-  qaFlightProject,
 } from '@/application/admin/flight-control-model';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { AgentHandoffPanel } from '@/components/admin/agent-handoff-panel';
 import { AgentRunHistory } from '@/components/admin/agent-platform-views';
-import { AgentControlCenterOverview } from '@/components/admin/agent-control-center-overview';
-import { AgentRunLauncher } from '@/components/admin/agent-run-launcher';
 import { AgentJobQueue } from '@/components/admin/agent-job-queue';
 import { PageHeader } from '@/components/admin/page-header';
-import { AgentFinancePanel } from '@/components/admin/agent-finance-panel';
+import { FlightCatalogMatrix } from '@/components/admin/flight-catalog-matrix';
+import {
+  FlightBudgetV2,
+  FlightExceptionsV2,
+  FlightOverviewV2,
+  FlightPoliciesV2,
+} from '@/components/admin/flight-control-v2';
 import {
   FlightCatalogView,
   FlightNav,
-  FlightPolicies,
   FlightStatus,
   GateSummary,
   reviewsPath,
 } from '@/components/admin/flight-control-views';
 
-const queryFailure = () => null;
+const unavailable = () => null;
 type Search = Record<string, string | string[] | undefined>;
 
 export default async function FlightControlPage({
@@ -42,47 +45,56 @@ export default async function FlightControlPage({
 }: {
   searchParams: Promise<Search>;
 }) {
-  const { profile } = await requireFeatureIdentity23C('agents', 'write');
+  await requireFeatureIdentity23C('agents', 'write');
   const params = await searchParams;
   const area = flightArea(params.area);
+  const agent = flightAgents.find((item) => item.key === params.agent);
+  const runType = AGENT_TYPES.find((type) => type === agent?.key);
+  const matchAgent = (type: string) =>
+    !agent || agent.types.some((candidate) => candidate === type);
   const filters = flightCatalogFilters(params);
   const requestedPage = Number(params.page);
   const page =
     Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= 10000
       ? requestedPage
       : 1;
-  const qa = process.env.APP_ENV === 'qa';
-  const canLaunch = flightLaunchEnabled(process.env);
-  const policy = await readFlightPolicy().catch(queryFailure);
-  const canWrite =
-    qaFlightProject(process.env) &&
-    process.env.QA_FLIGHT_POLICY_WRITES === 'true' &&
-    ['admin', 'master'].includes(String(profile.role).toLowerCase());
-  const [summary, evidence, handoffs, catalog, jobs, runs, brandTargets] = await Promise.all([
-    area === 'overview' ? loadAgentControlCenterSummary().catch(queryFailure) : null,
-    area === 'overview' || area === 'exceptions'
-      ? readFlightGateEvidence().catch(queryFailure)
-      : null,
-    area === 'overview' || area === 'exceptions'
-      ? loadAgentHandoffSummary().catch(queryFailure)
+  const policy = await readFlightPolicy().catch(unavailable);
+  const [summary, evidence, handoffs, catalog, jobs, runs, budgets, history] = await Promise.all([
+    area === 'overview' ? readFlightOverview().catch(unavailable) : null,
+    area === 'exceptions' ? readFlightGateEvidence().catch(unavailable) : null,
+    area === 'orchestration' || area === 'exceptions'
+      ? loadAgentHandoffSummary().catch(unavailable)
       : null,
     area === 'catalog' || area === 'orchestration'
-      ? readFlightCatalog(page, policy, filters).catch(queryFailure)
+      ? readFlightCatalog(page, policy, filters, area === 'catalog' ? 50 : 10).catch(unavailable)
       : null,
-    qa && (area === 'orchestration' || area === 'exceptions')
-      ? loadAgentJobs(20).catch(queryFailure)
+    process.env.APP_ENV === 'qa' && (area === 'orchestration' || area === 'exceptions')
+      ? loadAgentJobs(20, area === 'orchestration' && agent ? agent.types : undefined).catch(
+          unavailable,
+        )
       : null,
-    area === 'orchestration' ? loadAgentRuns({ limit: 20, offset: 0 }).catch(queryFailure) : null,
-    canLaunch && area === 'policies' ? loadBrandTargets().catch(queryFailure) : null,
+    area === 'orchestration'
+      ? loadAgentRuns({ limit: 20, offset: 0, agentType: runType }).catch(unavailable)
+      : null,
+    area === 'budget' || area === 'exceptions' ? loadQaAgentFinance().catch(unavailable) : null,
+    area === 'policies' ? readFlightPolicyHistory().catch(unavailable) : null,
   ]);
-  const launcherBrands = [
-    ...new Set(
-      brandTargets
-        ?.filter(({ target }) => target.enabled)
-        .map(({ target }) => canonicalVehicleBrand(target.brand)),
-    ),
-  ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
+  const filteredHandoffs =
+    agent && handoffs
+      ? handoffs.items.filter(
+          (item) => matchAgent(item.sourceAgent) || matchAgent(item.targetAgent),
+        )
+      : handoffs?.items;
+  const orchestrationCatalog =
+    agent && catalog
+      ? {
+          ...catalog,
+          items: catalog.items.map((row) => ({
+            ...row,
+            receipts: row.receipts?.filter((receipt) => matchAgent(receipt.agent)) ?? null,
+          })),
+        }
+      : catalog;
   return (
     <>
       <PageHeader
@@ -95,130 +107,99 @@ export default async function FlightControlPage({
         {area === 'overview' && (
           <>
             <GateSummary policy={policy} />
-            {summary ? (
-              <AgentControlCenterOverview summary={summary} />
-            ) : (
-              <FlightStatus>Indicadores operacionais indisponíveis.</FlightStatus>
-            )}
-            {handoffs ? (
-              <AgentHandoffPanel summary={handoffs} />
-            ) : (
-              <FlightStatus>Handoffs indisponíveis.</FlightStatus>
-            )}
+            <FlightOverviewV2 data={summary} policy={policy} />
           </>
         )}
-        {(area === 'overview' || area === 'exceptions') && qa && (
-          <section className="ui-form-section space-y-2">
-            <h2 className="font-semibold">Decisões recentes do Global AI Gate</h2>
-            {evidence === null ? (
-              <FlightStatus>Registro do gate indisponível.</FlightStatus>
-            ) : evidence.length ? (
-              <ul className="space-y-1 text-sm">
-                {evidence.map((decision, index) => (
-                  <li key={index}>
-                    {decision.agent} · {decision.result} · revisão {decision.policy_version ?? '—'}{' '}
-                    · {decision.created_at}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm">Nenhuma decisão registrada.</p>
-            )}
-          </section>
-        )}
-        {(area === 'catalog' || area === 'orchestration') && (
-          <FlightCatalogView
-            data={catalog}
-            page={page}
-            area={area}
-            gate={gateFromPolicy(policy)}
-            filters={filters}
-            jobs={jobs ?? []}
-          />
-        )}
+        {area === 'catalog' && <FlightCatalogMatrix data={catalog} page={page} />}
         {area === 'orchestration' && (
-          <section className="space-y-3">
-            {qa &&
-              (jobs ? (
-                <AgentJobQueue items={jobs} />
-              ) : (
-                <FlightStatus>Fila de jobs indisponível.</FlightStatus>
-              ))}
+          <>
+            <form method="get" className="flex flex-wrap items-end gap-2">
+              <input type="hidden" name="area" value="orchestration" />
+              <label className="ui-label">
+                Agente
+                <select className="ui-field" name="agent" defaultValue={agent?.key ?? ''}>
+                  <option value="">Todos</option>
+                  {flightAgents.map((item) => (
+                    <option key={item.key} value={item.key}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button className="ui-button ui-button--secondary ui-button--action">Filtrar</button>
+            </form>
+            <FlightCatalogView
+              data={orchestrationCatalog}
+              page={page}
+              area="orchestration"
+              gate={gateFromPolicy(policy)}
+              filters={filters}
+              jobs={jobs ?? []}
+              agent={agent?.key}
+            />
+            {jobs ? (
+              <AgentJobQueue items={jobs} />
+            ) : (
+              <FlightStatus>Fila de jobs indisponível.</FlightStatus>
+            )}
             {runs ? (
-              <AgentRunHistory items={runs.items} />
+              <AgentRunHistory
+                items={runs.items.filter((item) => matchAgent(item.run.agentType))}
+              />
             ) : (
               <FlightStatus>Histórico de execuções indisponível.</FlightStatus>
             )}
-            <Link href="?area=orchestration" className="text-sm underline">
-              Atualizar execuções
-            </Link>
-          </section>
-        )}
-        {area === 'budget' && (
-          <>
-            {policy && (
-              <p className="ui-surface p-4 text-sm">
-                Política r{policy.version} · US$ {policy.month_usd}/mês · US$ {policy.day_usd}/dia ·
-                US$ {policy.agent_day_usd}/dia por agente
-              </p>
-            )}
-            {qa ? (
-              <AgentFinancePanel />
+            {handoffs && filteredHandoffs ? (
+              <AgentHandoffPanel
+                summary={
+                  agent
+                    ? {
+                        total: filteredHandoffs.length,
+                        queued: filteredHandoffs.filter((item) => item.status === 'QUEUED').length,
+                        blocked: filteredHandoffs.filter((item) =>
+                          ['BLOCKED', 'EXHAUSTED'].includes(item.status),
+                        ).length,
+                        completed: filteredHandoffs.filter((item) => item.status === 'COMPLETED')
+                          .length,
+                        items: filteredHandoffs,
+                      }
+                    : handoffs
+                }
+              />
             ) : (
-              <FlightStatus>Orçamento QA indisponível neste ambiente.</FlightStatus>
+              <FlightStatus>Delegações indisponíveis.</FlightStatus>
             )}
           </>
         )}
-        {area === 'policies' && (
-          <>
-            <FlightPolicies policy={policy} canWrite={canWrite} result={params.result} />
-            <section className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">Controles e fontes</h2>
-                <Link
-                  href="/admin/agents/brands"
-                  className="ui-button ui-button--secondary ui-button--action"
-                >
-                  Administrar marcas
-                </Link>
-              </div>
-              {canLaunch && brandTargets ? (
-                <AgentRunLauncher brands={launcherBrands} />
-              ) : (
-                <FlightStatus>
-                  {canLaunch
-                    ? 'Lançador de execuções indisponível.'
-                    : 'Lançamento de jobs desabilitado nesta visualização somente leitura.'}
-                </FlightStatus>
-              )}
-            </section>
-          </>
-        )}
+        {area === 'budget' && <FlightBudgetV2 policy={policy} budgets={budgets} />}
+        {area === 'policies' && <FlightPoliciesV2 policy={policy} history={history} />}
         {area === 'exceptions' && (
           <>
             <Link href={reviewsPath} className="text-sm underline">
               Abrir Revisões pendentes
             </Link>
-            {qa &&
-              (jobs ? (
-                <AgentJobQueue
-                  items={jobs.filter(
-                    (job) => job.status === 'FAILED' || job.status === 'CANCELLED',
-                  )}
-                />
+            <FlightExceptionsV2 jobs={jobs} handoffs={handoffs} budgets={budgets} />
+            <details className="ui-surface p-4 text-sm">
+              <summary className="cursor-pointer font-medium">
+                Decisões recentes do Global AI Gate
+              </summary>
+              {evidence ? (
+                evidence.length ? (
+                  <ul className="mt-2 space-y-1">
+                    {evidence.map((decision, index) => (
+                      <li key={index}>
+                        {decision.agent} · {statusLabel(decision.result)} ({decision.result}) ·
+                        revisão {decision.policy_version ?? '—'} · {decision.created_at}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>Nenhuma decisão registrada.</p>
+                )
               ) : (
-                <FlightStatus>Falhas recentes indisponíveis.</FlightStatus>
-              ))}
-            {handoffs ? (
-              <AgentHandoffPanel summary={handoffs} />
-            ) : (
-              <FlightStatus>Handoffs indisponíveis.</FlightStatus>
-            )}
-            {qa && (
-              <Link href="?area=budget" className="block text-sm underline">
-                Consultar reservas e conciliações
-              </Link>
-            )}
+                <p>Registro do gate indisponível.</p>
+              )}
+            </details>
           </>
         )}
       </div>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — Sprint 28C UX Review v2
+
+- Compacta Visão Geral em oito agentes e concentra delegações em Orquestração.
+- Acrescenta matriz de MMVs, controles financeiros em leitura e detalhes de catálogo e exceções.
+- Organiza Políticas em quatro grupos, com histórico de revisões e sem ações de alteração.
+- Prepara a v2 para publicação autorizada exclusivamente na Web QA, com startup somente leitura e verificação do SHA.
+
 ## 2026-12-09 — Sprint 28C
 
 - Organiza o Flight Control em seis áreas e mantém Revisões na rota existente.

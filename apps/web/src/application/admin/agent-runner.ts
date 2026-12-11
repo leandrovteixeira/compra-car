@@ -106,14 +106,19 @@ export async function launchForceMmv(data: FormData): Promise<AgentLaunchState> 
   }
 }
 
-export async function loadAgentJobs(limit = 20): Promise<readonly AgentJobListItem[]> {
+export async function loadAgentJobs(
+  limit = 20,
+  agentTypes?: readonly string[],
+): Promise<readonly AgentJobListItem[]> {
   await requireFeatureIdentity23C('agents', 'write');
   const client = createPrivilegedAdminClient();
-  const { data, error } = await client
+  let query = client
     .from('agent_jobs')
     .select('id,job_type,status,brand,input,run_id,error,created_at,claimed_at,completed_at')
     .order('created_at', { ascending: false })
     .limit(Math.max(1, Math.min(limit, 100)));
+  if (agentTypes?.length) query = query.in('job_type', [...agentTypes]);
+  const { data, error } = await query;
   if (error || !data) throw new Error('AGENT_JOBS_READ_UNAVAILABLE');
 
   return data.map((row) => ({

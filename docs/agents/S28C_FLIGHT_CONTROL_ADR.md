@@ -1,5 +1,7 @@
 # ADR — Flight Control e integração operacional 28C
 
+A [revisão UX v2](S28C_FLIGHT_CONTROL_UX_V2.md) detalha as fontes, a semântica dos handoffs e as limitações dos contratos somente leitura.
+
 ## Auditoria
 
 A análise local partiu do SHA da Web QA `6c3bbd817f2e13421ecf70590642550052bbe575`. A rota dedicada delegava à aba Flight Control de `/admin/agents`, que reunia indicadores, handoffs, orçamento, Agent Jobs, histórico e lançador. A tela e os formulários de Revisões usam a rota existente com seus filtros e paginação. O servidor verifica o usuário autenticado, perfil ativo e permissões de Agents. O acesso às operações de política requer papel Admin/Master e a RPC reconfirma a autorização.
@@ -36,3 +38,5 @@ A [validação de UX](S28C_FLIGHT_CONTROL_UX_VALIDATION.md) registra os dados us
 3. Validar a disponibilidade do perfil e dos RPCs 28B em ambiente autorizado. Comparar propostas por escopo, decisões de revisão, estados de jobs e pendências financeiras; verificar precisão da cobertura de catálogo.
 4. Testar concorrência de edição e revisão desatualizada em banco descartável, com dois operadores e registro de auditoria. Manter a edição QA desabilitada até autorização específica e evidência de consumo.
 5. Manter NO-GO para ativação ou dispatch supervisionado até que as lacunas de contratos, dados e homologação estejam resolvidas.
+
+A publicação autorizada da v2 parte da Web QA em 22887eafd934fd09eed4d4c82fb52ce1443c1cc6, usa branch própria e preserva as verificações de startup e as flags desabilitadas.
