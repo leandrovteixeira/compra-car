@@ -2498,3 +2498,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Prepara o cálculo por chave pela janela operacional da 28A e bloqueia admissões QA pelos RPCs legados sem a política vigente após o corte.
 
 - Prepara a autorização de lote Price, valida os hashes de contagem e geração e encerra o escopo com pausa automática.
+
+
+- Publica em QA o Worker e o RPC do lote Price. Registra fechamento automático por envio incerto no EX e preserva a reserva para conciliação.

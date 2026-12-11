@@ -61,3 +61,12 @@ O candidato local do Worker limita o catálogo Price ao produto, MMV e ano-model
 O perfil de lote na revisão existente reutiliza o lock do Budget Control, Agent Jobs, a tabela de permissões Price e o loop de claim usado pelo FIPE. O Worker reconfirma o recibo do planner e a política. O gate verifica separadamente o hash da contagem e o hash da geração. O fechamento automático mantém os limites e switches e desliga o latch. Um envio autorizado seguido de falha fecha o lote e preserva a reserva para conciliação.
 
 A página oficial Kia contém o valor sugerido riscado e o promocional ao lado. A validação determinística por versão e MY extraiu R$ 194.990,00 para EX e R$ 219.990,00 para SX Prestige. Os valores promocionais permanecem candidatos separados. A aprovação congela o corpo e o hash junto ao recibo de evidência do planner.
+
+
+## Resultado operacional do primeiro lote Price
+
+O Supabase QA registrou qa_s28b_price_batch como 20261211211612, SHA-256 41297583e5ad271bbed404b11b979edfbe0a9804b42ee99159183eba69b3cb93. O Worker d16721a71f121479b0bc5f08b09e849d168e3e93 entrou em SUCCESS no deployment e1969d87-62af-4517-8a06-58b87f377929. Seu startup confirmou OFF com zero tentativas. O deploy anterior foi removido antes de abrir o lote.
+
+A distribuição começou na revisão 37 com a aprovação de lote 68ecac79-a680-4320-894e-d897f9b80e63. O produto 1234 foi executado como Agent Job 51b05c0b-4fa3-47d5-9940-563def84dc56. O gate gravou COUNT_ALLOWED e uma geração ALLOWED para o hash congelado do EX. A reserva de US$ 0,003041 ficou UNKNOWN depois de PRICE_AGENT_FAILED. O log da versão entregue não registra o status do provedor. Não há recibo atribuível de uso, run persistido ou finding para o lote. O produto 1233 ficou sem job com SEND_OUTCOME_UNCERTAIN. O Worker fechou o lote na revisão 38, DISABLED e pausada, com latch OFF e sem retry.
+
+Saldo diário global US$ 0,996959, mensal global US$ 9,996959, diário Price US$ 0,496959 e chave Kia Price US$ 1,996959. O postflight confirmou zero jobs abertos ou reservas PENDING e preservou as 12 UNKNOWN pré-corte de US$ 18,440742. Os valores oficiais encontrados na leitura da Kia não alteraram preços canônicos.

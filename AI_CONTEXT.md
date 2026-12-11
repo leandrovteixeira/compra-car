@@ -2764,3 +2764,6 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 O preflight identificou oito chaves QA totalmente bloqueadas por reservas pré-corte. O candidato usa a janela da 28A nos pontos compartilhados e preserva o ledger. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md.
 
 O Price 28B usa a revisão de política, Agent Jobs e permissões compactas existentes. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md para a decisão de escopo e recuperação.
+
+
+O primeiro lote Price QA abriu na revisão 37 e fechou na 38. EX falhou após autorização de envio e reteve US$ 0,003041 como UNKNOWN. SX Prestige ficou bloqueado. Gate OFF e pausa confirmados. O registro técnico contém os IDs de deploy, lote e job.
