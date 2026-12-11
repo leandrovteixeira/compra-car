@@ -42,6 +42,7 @@ type JobRow = {
   input: {
     provider?: string;
     supervisedPrice?: boolean;
+    s28Planner?: Readonly<{ origin?: string }>;
     expectedRequestHash?: string;
     persistFindings?: boolean;
     marketReconcile?: boolean;
@@ -558,6 +559,12 @@ async function execute(job: JobRow) {
       repositoryRoot,
     );
   } else if (job.job_type === 'FIPE_DISCOVERY') {
+    if (job.input.s28Planner?.origin === 'S28B_BRAND_PLANNER') {
+      const { data: allowed, error } = await client.rpc('qa_s28b_can_start_fipe', {
+        p_job: job.id,
+      });
+      if (error || allowed !== true) throw new Error('PLANNER_FIPE_NOT_CURRENT');
+    }
     const fipeStarted=new Date().toISOString();
     const fipeRunId=randomUUID();
     const fipe=await runFipePilot(env,log,{
