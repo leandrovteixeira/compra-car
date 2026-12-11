@@ -58,7 +58,8 @@ begin
         'inputUsdPerMillion',1,'outputUsdPerMillion',2.4,'marginBasisPoints',2000,'maximumUsd',.022640),
       'priceBatch',jsonb_build_object('status','OPEN','approval',p_approval,'actorId',p_actor,
         'entries',p_entries,'expiresAt',clock_timestamp()+interval '15 minutes',
-        'previousPriceCompact',p.profiles->'priceCompact')),
+        'previousPriceCompact',p.profiles->'priceCompact',
+        'previousPilotBrand',(select pilot_brand from public.qa_budget_policy where singleton))),
     p_actor,btrim(p_reason)) returning version into version_open;
   update public.qa_budget_policy set enabled=true,pilot_brand='KIA' where singleton;
   return version_open;
@@ -156,7 +157,7 @@ begin
     'status','CLOSED','reason',coalesce(closure,'TERMINAL'),'outcomes',outcomes,'closedAt',clock_timestamp()));
   if batch->'previousPriceCompact'='null'::jsonb then profiles_closed:=profiles_closed-'priceCompact';
   else profiles_closed:=jsonb_set(profiles_closed,'{priceCompact}',batch->'previousPriceCompact'); end if;
-  update public.qa_budget_policy set enabled=false where singleton;
+  update public.qa_budget_policy set enabled=false,pilot_brand=batch->>'previousPilotBrand' where singleton;
   insert into public.qa_execution_policy_revisions(
     mode,paused,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,profiles,actor_id,reason
   ) values ('DISABLED',true,p.month_usd,p.day_usd,p.agent_day_usd,p.global_slots,p.brand_slots,
@@ -286,6 +287,10 @@ begin
     when p_count and p.profiles#>>'{priceBatch,status}'='OPEN' and exists(
       select from public.qa_openai_send_decisions where job_id=p_job and result='COUNT_ALLOWED'
     ) then 'ALREADY_ATTEMPTED'
+    when not p_count and p.profiles#>>'{priceBatch,status}'='OPEN' and not exists(
+      select from public.qa_openai_send_decisions where job_id=p_job and result='COUNT_ALLOWED'
+        and policy_version=p.version
+    ) then 'AUTHORIZATION_REQUIRED'
     when p_count then case when exists (
       select 1 from public.qa_supervised_price_permits permit
       join public.agent_jobs j on j.id=permit.job_id and j.status='RUNNING'
