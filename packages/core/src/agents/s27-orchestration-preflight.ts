@@ -35,7 +35,7 @@ const paid=new Set<S27OrchestrationStage>([
  'BRAND_CONNECTOR','MMV_DISCOVERY','PRODUCT_YEAR','PRICE_INTELLIGENCE','SPEC_INTELLIGENCE'
 ]);
 export function gateS27OrchestrationStage(input:S27OrchestrationPreflight,
- stage:S27OrchestrationStage):S27GateDecision{
+ stage:S27OrchestrationStage, mode:'SUPERVISED'|'SHADOW'='SUPERVISED'):S27GateDecision{
  const result=(outcome:S27GateDecision['outcome'],reason:string):S27GateDecision=>({
   stage,outcome,reason,requiresPaidReservation:paid.has(stage)
  });
@@ -75,6 +75,7 @@ export function gateS27OrchestrationStage(input:S27OrchestrationPreflight,
   if(input.specCanonicalApproved)
    return result('BLOCKED','SPEC_ALREADY_APPROVED');
  }
+ if(mode==='SHADOW')return result('ELIGIBLE','SHADOW_PLAN_ONLY');
  if(paid.has(stage)){
   const budget=input.paidBudgets[stage];
   if(!budget||![budget.capUsd,budget.reservedUsd].every(Number.isFinite)||

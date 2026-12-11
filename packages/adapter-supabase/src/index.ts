@@ -16,6 +16,7 @@ export * from './import-processing-supabase-adapter';
 export * from './segmented-artifact-supabase-adapter';
 
 export * from './agent-platform-supabase-adapter';
+export * from './brand-planner-supabase-adapter';
 
 export * from './canonical-mmv-supabase-adapter';
 

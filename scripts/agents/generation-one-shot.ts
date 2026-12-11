@@ -77,6 +77,7 @@ export async function runGenerationPilot(
   client=createLegacySupabaseClient({
     url:env.SUPABASE_URL,serverKey:env.SUPABASE_SERVER_KEY,
   });
+  await requireGenerationControl(client);
   const {error:insertErr}=await client.from('agent_runs').insert({
     id:runId,agent_type:'MMV_DISCOVERY',status:'RUNNING',market:'BR',brand:manifest.brand,
     provider:'openai',run_mode:'generation-pilot-qa',
@@ -147,6 +148,15 @@ export async function runGenerationPilot(
       outputTokens:usageRef.current.outputTokens,estimatedCostUsd:usageRef.current.estimatedCostUsd,
     }:null,reviewOnly:true,canonicalWrites:false}));
  return 0;
+}
+
+async function requireGenerationControl(client: ReturnType<typeof createLegacySupabaseClient>) {
+  const { data, error } = await client.rpc('qa_s28_read_agent_control', {
+    p_agent: 'GENERATION_CLASSIFIER',
+  });
+  if (error || data !== true) throw new Error('GENERATION_AGENT_ADMISSION_DISABLED');
+  // This legacy vision pilot has no 28A authorization bound to an Agent Job.
+  throw new Error('GENERATION_PAID_ADMISSION_NOT_AVAILABLE');
 }
 if(process.argv[1]?.endsWith('generation-one-shot.ts')){
   void runGenerationPilot(process.argv.slice(2)).then(

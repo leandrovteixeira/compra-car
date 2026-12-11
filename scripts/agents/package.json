@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dry-run": "tsx cli.ts",
+    "plan:shadow": "tsx run-brand-work-plan.ts",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
