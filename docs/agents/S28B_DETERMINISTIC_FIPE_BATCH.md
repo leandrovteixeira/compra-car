@@ -33,3 +33,5 @@ A revisão 27 preparou DISABLED pausado. A revisão 28 autorizou os 11 recibos p
 Os nove recibos de conclusão registraram 203 requisições FIPE, 120 observações de avaliação e 24 observações de códigos candidatos, deduplicadas para nove registros novos e nove findings em cinco MMVs. Os quatro resultados sem correspondência expuseram apenas a dependência de autorização para eventual MY pago. Os dois jobs falhos não liberaram próxima etapa. Não houve fallback, novas reservas, permissões Price, consumo OpenAI ou aprovação canônica.
 
 O lote fechou com zero jobs ativos, os oito switches preservados e os limites de US$ 10/mês, US$ 1/dia, US$ 0,50/dia por agente e um slot global e por marca. Marco zero, ledger, catálogo canônico e as 12 reservas UNKNOWN de US$ 18,440742 permaneceram iguais. A regressão PostgreSQL cobriu claim concorrente, limites, replanejamento, pausa, switch desligado, scoped staging, falha, fechamento e zero gasto.
+
+O Blackhawk concluiu posteriormente por recuperação do mesmo ID de job. O contrato e o postflight estão em [Recuperação FIPE e prontidão multiagente](S28B_TRANSIENT_RECOVERY_AND_PAID_READINESS.md).
