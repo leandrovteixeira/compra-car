@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { BrandConnector } from './brand-connector-types';
-import { reconcileSourceFirstPrices } from './source-first-price-reconciliation';
+import { reconcileSourceFirstPrices, type SourceFirstPriceCandidate } from './source-first-price-reconciliation';
 import {
   priceContexts,
   priceSourceAppliesToModel,
@@ -361,6 +361,11 @@ export class DeterministicFirstPriceResearch implements PriceResearchProvider {
       };
       reconciliation?: PriceReconciliationProvider;
       compactMatcher?: PriceCompactMatchProvider;
+      selectFrozenCompactCandidate?: (
+        candidates: readonly SourceFirstPriceCandidate[],
+        targets: readonly PriceTarget[],
+        connector: BrandConnector,
+      ) => number;
       hardCostCapUsd?: number;
     },
   ) {}
@@ -461,13 +466,18 @@ export class DeterministicFirstPriceResearch implements PriceResearchProvider {
     const sourceFirst = reconcileSourceFirstPrices([...this.snapshots.values()], targets);
     observations.push(...sourceFirst.observations);
     let compactMatchDecisions: PriceResearchResult['compactMatchDecisions'] = [];
-    if (this.ports.compactMatcher && sourceFirst.candidates.length) {
-      const indices = sourceFirst.candidates.flatMap((candidate, index) =>
+    if (this.ports.compactMatcher && (sourceFirst.candidates.length || this.ports.selectFrozenCompactCandidate)) {
+      const indices = this.ports.selectFrozenCompactCandidate
+        ? [this.ports.selectFrozenCompactCandidate(sourceFirst.candidates, targets, connector)]
+        : sourceFirst.candidates.flatMap((candidate, index) =>
         candidate.kind !== 'PROMOTIONAL_PRICE' &&
         candidate.candidateProductIds.length > 0 &&
         candidate.status !== 'MATCHED'
           ? [index] : [],
       );
+      if (indices.some(index => !sourceFirst.candidates[index])) {
+        throw Error('COST_FROZEN_PRICE_SOURCE_CHANGED');
+      }
       if (indices.length) {
         const compactResult = await this.ports.compactMatcher.match(
           indices.map(index => sourceFirst.candidates[index]!),

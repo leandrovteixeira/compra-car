@@ -27,6 +27,14 @@ export function extractRawCommercialPrices(html: string): readonly RawCommercial
   const pattern = /(?:preço\s+(?:único|público\s+sugerido|sugerido|de\s+tabela)|p\s*r?\s*eço\s+ú\s*n?\s*ico|valor\s+à\s+vista|por)[\s:*]{0,12}R\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{5,7}(?:,\d{2})?)/giu;
   const found: RawCommercialPrice[] = [];
   const seen = new Set<string>();
+  // A trim card may display an explicit suggested price as the crossed-out
+  // amount beside a promotion. Keep the card's trim and MY as its only context.
+  const suggestedWithBonus = /<h2\b[^>]*>([^<]{1,100})<\/h2>\s*<h3\b[^>]*>\s*Ano\s+20\d{2},\s*Modelo\s+(20\d{2})\s*<\/h3>\s*<p\b[^>]*>\s*Preço Público Sugerido\s*<\/p>\s*<h3\b[^>]*>\s*Bônus[^<]{1,120}<\/h3>\s*<h3\b[^>]*>\s*De\s*<del>\s*R\$\s*([\d.,]+)\s*<\/del>\s*<\/h3>\s*<h3\b[^>]*>\s*Por\s*R\$\s*[\d.,]+\s*<\/h3>/giu;
+  for (const match of html.matchAll(suggestedWithBonus)) {
+    const amount = parseBrl(match[3]!);
+    if (amount) found.push({ amount, label: 'MSRP', context: normalizeHtml(match[1]!),
+      versionHint: null, modelYearHint: Number(match[2]) });
+  }
   for (const match of text.matchAll(pattern)) {
     const amount = parseBrl(match[1]!);
     if (!amount) continue;

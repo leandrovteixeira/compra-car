@@ -199,6 +199,9 @@ async function operationalResearch(
   return new DeterministicFirstPriceResearch({
     reconciliation,
     compactMatcher,
+    selectFrozenCompactCandidate: compactExecution?.frozen && compactMatcher
+      ? compactMatcher.selectFrozenCandidate.bind(compactMatcher)
+      : undefined,
     hardCostCapUsd: priceBudget(env.PRICE_AGENT_HARD_COST_CAP_USD),
     fetch: async (target, connector) => {
       const out = [];
@@ -330,6 +333,8 @@ export async function runPriceCli(
         serverKey: env.SUPABASE_SERVER_KEY,
       });
       const connectors = new BrandConnectorSupabaseAdapter(client);
+      const catalog = new PriceAgentSupabaseCatalogReader(client);
+      const frozen = dependencies.compactExecution?.frozen;
       const platform = new AgentPlatformSupabaseAdapter(client);
       persistence ??= platform;
       telemetry = new PriceAgentSupabaseTelemetry(client);
@@ -357,7 +362,16 @@ export async function runPriceCli(
         // The QA Product Year registry now uses UUID MMV identities. The legacy
         // Price selection reader uses text identities and would silently drop
         // valid targets; use the active catalog until a registry-backed reader lands.
-        catalog: new PriceAgentSupabaseCatalogReader(client),
+        catalog: frozen ? {
+          async readPriceTargets(brand, market) {
+            const targets = await catalog.readPriceTargets(brand, market);
+            const scoped = targets.filter(target => target.productId === frozen.productId &&
+              target.modelYear === frozen.modelYear && target.model === frozen.model &&
+              target.version === frozen.version);
+            if (scoped.length !== 1) throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
+            return scoped.map(target => ({ ...target, mmvIdentity: frozen.mmvId }));
+          },
+        } : catalog,
         connector: shadowSources ? {
           async getActiveConnector(targetBrand: string, market: string) {
             const active = await connectors.getActiveConnector(targetBrand, market);

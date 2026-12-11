@@ -44,6 +44,17 @@ type JobRow = {
     supervisedPrice?: boolean;
     s28Planner?: Readonly<{ origin?: string }>;
     expectedRequestHash?: string;
+    priceBatchApproval?: string;
+    frozenPrice?: Readonly<{
+      wire: string;
+      productId: string;
+      mmvId: string;
+      modelYear: number;
+      policyRevision: number;
+      model: string;
+      version: string;
+      evidenceVersion: string;
+    }>;
     persistFindings?: boolean;
     marketReconcile?: boolean;
     marketModel?: string | null;
@@ -534,9 +545,11 @@ async function execute(job: JobRow) {
   // A non-reserved paid job never reaches any OpenAI CLI. The entire USD 2
   // reservation is held until independent reconciliation of real provider usage.
   const paid=needsAgentBudget(job,env);
-  const boundedCompact=env.QA_S28_BUDGET_CONTROL==='1'&&job.job_type==='PRICE_INTELLIGENCE'&&
-    job.input.provider==='compact-match';
-  if(job.input.supervisedPrice===true&&!boundedCompact)throw Error('COST_POLICY_NOT_ACTIVE');
+  const boundedCompact=job.job_type==='PRICE_INTELLIGENCE'&&job.input.provider==='compact-match'&&
+    (env.QA_S28_BUDGET_CONTROL==='1' ||
+      (job.input.priceBatchApproval !== undefined && job.input.frozenPrice !== undefined));
+  if ((job.input.supervisedPrice === true || job.input.frozenPrice !== undefined) &&
+    !boundedCompact) throw Error('COST_POLICY_NOT_ACTIVE');
   let reservation=paid&&!boundedCompact
     ?await reserveAgentPilotBudget(client as unknown as AgentBudgetClient,job)
     :null;
@@ -651,6 +664,25 @@ async function execute(job: JobRow) {
       const {data,error}=await client.from('qa_execution_policy_revisions')
         .select('version,mode,paused,profiles').order('version',{ascending:false}).limit(1).single();
       if(error||!data||data.paused||data.mode!=='SUPERVISED')throw Error('COST_POLICY_NOT_ACTIVE');
+      const frozen = job.input.frozenPrice;
+      if (frozen !== undefined && (!frozen || typeof frozen.wire !== 'string' ||
+        typeof frozen.productId !== 'string' || typeof frozen.mmvId !== 'string' ||
+        typeof frozen.model !== 'string' || typeof frozen.version !== 'string' ||
+        !Number.isSafeInteger(frozen.modelYear) || frozen.policyRevision !== Number(data.version))) {
+        throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
+      }
+      if (frozen) {
+        const { data: receipt, error: receiptError } = await client.rpc('qa_s28b_stage_proposal', {
+          p_agent: 'PRICE_INTELLIGENCE', p_brand: job.brand, p_handoff: null,
+          p_target: { productId: frozen.productId, mmvId: frozen.mmvId, modelYear: frozen.modelYear,
+            model: frozen.model, version: frozen.version },
+        });
+        if (receiptError || receipt?.eligibility !== true ||
+          receipt.reason !== 'PRICE_COMPACT_PERMIT_REQUIRED' ||
+          receipt.evidenceVersion !== frozen.evidenceVersion) {
+          throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
+        }
+      }
       const profile=data.profiles?.priceCompact;
       if(!profile||profile.model!=='gpt-5.6-luna'||profile.inputUsdPerMillion<1||
          profile.outputUsdPerMillion<2.4||profile.marginBasisPoints!==2000||
@@ -658,6 +690,7 @@ async function execute(job: JobRow) {
         throw Error('COST_EXECUTION_POLICY_INVALID');
       compactExecution={
         expectedRequestHash:job.input.expectedRequestHash,
+        frozen,
         scope:{jobId:job.id,agent:job.job_type,target:job.market+':'+job.brand},
         policy:{...profile,version:Number(data.version)},
         authorize:async evidence=>{

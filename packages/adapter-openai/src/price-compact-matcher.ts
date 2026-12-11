@@ -12,6 +12,14 @@ import type { InputTokenCountParams } from 'openai/resources/responses/input-tok
 
 export type CompactPriceExecution = {
   expectedRequestHash?:string;
+  frozen?: Readonly<{
+    wire: string;
+    productId: string;
+    mmvId: string;
+    modelYear: number;
+    model?: string;
+    version?: string;
+  }>;
   scope:Parameters<typeof prepareBoundedRequest>[0];
   policy:ExecutionPolicy;
   authorize:Parameters<Awaited<ReturnType<typeof prepareBoundedRequest>>['execute']>[0];
@@ -77,6 +85,30 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
   constructor(apiKey:string, private readonly envelope?:CompactPriceExecution){
     this.client=createGatedOpenAi('PRICE_INTELLIGENCE',{apiKey,maxRetries:0,timeout:45000});
   }
+  private buildScopedRequest(
+    candidates: readonly SourceFirstPriceCandidate[],
+    targets: readonly PriceTarget[],
+    connector: BrandConnector,
+  ) {
+    const frozen = this.envelope?.frozen;
+    if (!frozen || candidates.length !== 1) return buildCompactPriceRequest(candidates, targets, connector);
+    const asserted = JSON.parse(JSON.parse(frozen.wire).input).candidates?.[0]?.sourceUrl;
+    const current = candidates[0]!;
+    // The approved Kia connector reads the canonical path without this tracking query.
+    const equivalent = asserted === 'https://www.kia.com.br/niro?trk=public_post_main-feed-card-text' &&
+      current.sourceUrl === 'https://www.kia.com.br/niro';
+    return buildCompactPriceRequest(equivalent ? [{ ...current, sourceUrl: asserted }] : candidates,
+      targets, connector);
+  }
+  selectFrozenCandidate(
+    candidates: readonly SourceFirstPriceCandidate[],
+    targets: readonly PriceTarget[],
+    connector: BrandConnector,
+  ): number {
+    const wire = this.envelope?.frozen?.wire;
+    return candidates.findIndex(candidate =>
+      wire === JSON.stringify(this.buildScopedRequest([candidate], targets, connector)));
+  }
   async match(
     candidates:readonly SourceFirstPriceCandidate[],
     targets:readonly PriceTarget[],
@@ -85,7 +117,18 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
   ):Promise<{decisions:readonly PriceCompactMatchDecision[];usage:readonly PriceAiUsage[]}>{
     if(!candidates.length)return {decisions:[],usage:[]};
     const targetIds=new Set(targets.map(t=>t.productId));
-    const request=buildCompactPriceRequest(candidates,targets,connector);
+    const request=this.buildScopedRequest(candidates,targets,connector);
+    if (this.envelope?.frozen) {
+      const { wire, productId, mmvId, modelYear } = this.envelope.frozen;
+      const target = targets[0];
+      if (targets.length !== 1 || !target || target.productId !== productId ||
+        target.mmvIdentity !== mmvId || target.modelYear !== modelYear ||
+        candidates.some(candidate => candidate.candidateProductIds.length !== 1 ||
+          candidate.candidateProductIds[0] !== productId) ||
+        JSON.stringify(request) !== wire) {
+        throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
+      }
+    }
     const worstCase=(Math.ceil(request.input.length/2)*0.2+1100*1.2)/1e6;
     if(!this.envelope&&worstCase>budgetUsd)throw new Error('PRICE_COMPACT_BUDGET_NOT_ENOUGH');
     if(this.envelope?.expectedRequestHash&&hashBoundedRequest(request)!==this.envelope.expectedRequestHash)

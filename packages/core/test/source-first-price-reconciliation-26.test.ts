@@ -12,6 +12,19 @@ const snapshot=(url:string,body:string):PriceSourceSnapshot=>({
   contentHash:'hash',fetchedAt:'2026-11-02T00:00:00Z',
 });
 describe('source-first official price reconciliation',()=>{
+ it('pairs a suggested price beside a bonus with its explicit trim and MY',()=>{
+   const card = (trim: string, suggested: string, promoted: string) =>
+     '<h2>Niro HEV '+trim+'</h2><h3>Ano 2026, Modelo 2027</h3>'+
+     '<p>Preço Público Sugerido</p><h3>Bônus de R$20.000,00</h3>'+
+     '<h3>De <del>R$ '+suggested+'</del></h3><h3>Por R$ '+promoted+'</h3>';
+   const source = snapshot('https://www.kia.com.br/niro',
+     card('EX','194.990,00','174.990,00')+card('SX Prestige','219.990,00','199.990,00'));
+   const result = reconcileSourceFirstPrices([source],[target('1234','Niro','EX'),target('1233','Niro','SX Prestige')]);
+   expect(result.observations.map(observation => [observation.target.productId, observation.msrpAmount]))
+     .toEqual([['1234','194990.00'],['1233','219990.00']]);
+   expect(result.candidates.filter(candidate => candidate.kind === 'PROMOTIONAL_PRICE'))
+     .toHaveLength(2);
+ });
  it('preserves Ora5 and Wey07 values as candidates when MY is absent',()=>{
    const sources=[
      snapshot('https://www.gwmmotors.com.br/pt/modelos/ora5','<p>P eço ú ico:*<b>R$ 165.990</b></p>'),

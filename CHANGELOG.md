@@ -2492,3 +2492,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 # Unreleased
 
 - Adiciona o núcleo determinístico e somente leitura do dry-run da matriz de veículos/specs, com transpose por código, parsing conservador, matching normalizado, relatório e testes.
+
+## 2026-12-11 · Reconciliação global do Budget Control
+
+- Prepara o cálculo por chave pela janela operacional da 28A e bloqueia admissões QA pelos RPCs legados sem a política vigente após o corte.
+
+- Prepara a autorização de lote Price, valida os hashes de contagem e geração e encerra o escopo com pausa automática.

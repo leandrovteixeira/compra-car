@@ -2758,3 +2758,9 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 - Sprint 28A.6: homologação e dependências registradas em docs/agents/S28A6_QA_HOMOLOGATION.md. Sem ativação.
 - Sprint 28A instalada em QA em 2026-12-08. Revisão 1 DISABLED/pausada, opt-in ausente. Corte pendente. Evidências no ADR S28A_CLOSURE.md.
 - Sprint 28A: Global AI Gate local, sem deploy. Inventário e dependências em docs/agents/S28_GLOBAL_AI_GATE_ADR.md.
+
+## 2026-12-11 · Sprint 28B Budget Control
+
+O preflight identificou oito chaves QA totalmente bloqueadas por reservas pré-corte. O candidato usa a janela da 28A nos pontos compartilhados e preserva o ledger. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md.
+
+O Price 28B usa a revisão de política, Agent Jobs e permissões compactas existentes. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md para a decisão de escopo e recuperação.

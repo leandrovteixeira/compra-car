@@ -26,7 +26,7 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
     const countOnly = url.pathname === '/v1/responses/input_tokens';
     const body = typeof init?.body === 'string' ? init.body
       : input instanceof Request && !init?.body ? await input.clone().text() : null;
-    const hash = url.pathname === '/v1/responses' && body
+    const hash = (url.pathname === '/v1/responses' || countOnly) && body
       ? createHash('sha256').update(body).digest('hex') : null;
     let decision: unknown;
     try {
