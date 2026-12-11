@@ -20,6 +20,8 @@ import { gateFromPolicy, plannerProfile } from '@/application/admin/flight-contr
 import { FlightStatus, GateSummary } from './flight-control-views';
 import { FlightReadDrawer } from './flight-read-drawer';
 import { FlightBudgetScale } from './flight-budget-scale';
+import { PolicyConfirmation } from './flight-policy-controls';
+import { changeOperationalPolicy } from '@/application/admin/flight-operational-actions';
 
 const money = (value: number | null | undefined) =>
   value == null
@@ -121,9 +123,13 @@ export function FlightOverviewV2({
 export async function FlightBudgetV2({
   policy,
   budgets,
+  editable = false,
+  eligiblePaidStages = null,
 }: {
   policy: FlightPolicy | null;
   budgets: Budget[] | null;
+  editable?: boolean;
+  eligiblePaidStages?: number | null;
 }) {
   const [jobs, runs] = budgets
     ? await Promise.all([
@@ -141,34 +147,58 @@ export async function FlightBudgetV2({
   ];
   const attributed = ledger.filter(({ row }) => row.settledUsd !== null && row.settlementSource);
   const unknown = ledger.filter(({ row }) => row.status === 'UNKNOWN');
+  const controls = (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <FlightBudgetScale
+        label="Teto mensal global"
+        value={policy?.month_usd ?? null}
+        initialScale={1000}
+        unit="US$"
+        name="monthUsd"
+        editable={editable}
+      />
+      <FlightBudgetScale
+        label="Teto diário global"
+        value={policy?.day_usd ?? null}
+        initialScale={30}
+        unit="US$"
+        name="dayUsd"
+        editable={editable}
+      />
+      <FlightBudgetScale
+        label="Teto diário por tipo de agente"
+        value={policy?.agent_day_usd ?? null}
+        initialScale={10}
+        unit="US$"
+        name="agentDayUsd"
+        editable={editable}
+      />
+      <FlightBudgetScale
+        label="Concorrência global"
+        value={policy?.global_slots ?? null}
+        initialScale={eligiblePaidStages}
+        unit="jobs"
+        name="globalSlots"
+        editable={editable}
+      />
+    </div>
+  );
   return (
     <section className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <FlightBudgetScale
-          label="Teto mensal global"
-          value={policy?.month_usd ?? null}
-          initialScale={1000}
-          unit="US$"
-        />
-        <FlightBudgetScale
-          label="Teto diário global"
-          value={policy?.day_usd ?? null}
-          initialScale={30}
-          unit="US$"
-        />
-        <FlightBudgetScale
-          label="Teto diário por tipo de agente"
-          value={policy?.agent_day_usd ?? null}
-          initialScale={10}
-          unit="US$"
-        />
-        <FlightBudgetScale
-          label="Concorrência global"
-          value={policy?.global_slots ?? null}
-          initialScale={null}
-          unit="jobs"
-        />
-      </div>
+      {editable && policy ? (
+        <form
+          action={changeOperationalPolicy}
+          aria-label="Editar limites financeiros"
+          className="space-y-3"
+        >
+          <input type="hidden" name="operation" value="budget" />
+          <input type="hidden" name="revision" value={policy.version} />
+          {controls}
+          <PolicyConfirmation label="Salvar limites financeiros" />
+        </form>
+      ) : (
+        controls
+      )}
       <h2 className="font-semibold">Ledger de reservas</h2>
       {!budgets ? (
         <FlightStatus>Orçamento QA indisponível.</FlightStatus>
@@ -373,7 +403,7 @@ export function FlightPoliciesV2({
           );
         })}
       </section>
-      <section className="ui-surface space-y-2 p-4 text-sm">
+      <section id="policy-governance" className="ui-surface space-y-2 p-4 text-sm">
         <h2 className="font-semibold">Governança</h2>
         <p>
           Acesso Admin/Master · Revisões auditadas · Rollback depende de operação autorizada no

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Sprint 28C edição operacional
+
+- Implementa localmente edição auditada do gate, pausa e limites financeiros, mantendo os modos pagos protegidos.
+
 ## 2026-12-10 — Sprint 28C UX Review v2
 
 - Compacta Visão Geral em oito agentes e concentra delegações em Orquestração.
@@ -2241,3 +2245,5 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 # Unreleased
 
 - Adiciona o núcleo determinístico e somente leitura do dry-run da matriz de veículos/specs, com transpose por código, parsing conservador, matching normalizado, relatório e testes.
+
+Preparação da edição do Flight Control em QA com startup por revisão efetiva, escrita isolada da flag legada e procedimento de recuperação somente leitura.

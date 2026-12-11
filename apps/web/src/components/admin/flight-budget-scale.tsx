@@ -1,20 +1,35 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
 export function FlightBudgetScale({
   label,
   value,
   initialScale,
   unit,
+  name,
+  editable = false,
 }: {
   label: string;
   value: number | null;
   initialScale: number | null;
   unit: string;
+  name?: string;
+  editable?: boolean;
 }) {
   const id = useId();
-  const maximum = value === null ? null : Math.max(1, value, initialScale ?? value);
+  const [draft, setDraft] = useState(value === null ? '' : String(value));
+  const numeric = Number(draft);
+  const shown = editable ? draft : (value ?? '');
+  const maximum =
+    value === null
+      ? null
+      : Math.max(
+          1,
+          value,
+          initialScale ?? value,
+          editable && Number.isFinite(numeric) ? numeric : 0,
+        );
   return (
     <div className="ui-surface space-y-3 p-4">
       <label className="ui-label" htmlFor={id}>
@@ -26,7 +41,18 @@ export function FlightBudgetScale({
         <>
           <div className="flex items-center gap-2">
             <span>{unit}</span>
-            <input id={id} type="number" readOnly value={value} className="ui-field" />
+            <input
+              id={id}
+              name={name}
+              type="number"
+              readOnly={!editable}
+              required={editable}
+              min={unit === 'jobs' ? 1 : 0.000001}
+              step={unit === 'jobs' ? 1 : 0.000001}
+              value={shown}
+              onChange={(event) => setDraft(event.target.value)}
+              className="ui-field"
+            />
           </div>
           {maximum === null ? (
             <p className="text-xs text-text-secondary">
@@ -35,13 +61,14 @@ export function FlightBudgetScale({
           ) : (
             <>
               <input
-                aria-label={label + ' — escala somente leitura'}
+                aria-label={label + ' — escala'}
                 type="range"
                 min={0}
                 max={maximum}
-                step="any"
-                value={value}
-                disabled
+                step={unit === 'jobs' ? 1 : 0.000001}
+                value={editable ? numeric || 0 : value}
+                disabled={!editable}
+                onChange={(event) => setDraft(event.target.value)}
                 className="w-full"
               />
               <p className="text-xs text-text-secondary">

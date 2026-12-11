@@ -16,8 +16,14 @@ import {
   flightArea,
   flightCatalogFilters,
   gateFromPolicy,
+  plannerProfile,
 } from '@/application/admin/flight-control-model';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
+import { canEditFlightOperations } from '@/application/admin/flight-operational-policy';
+import {
+  FlightGlobalControl,
+  OperationalPolicyFeedback,
+} from '@/components/admin/flight-policy-controls';
 import { AgentHandoffPanel } from '@/components/admin/agent-handoff-panel';
 import { AgentRunHistory } from '@/components/admin/agent-platform-views';
 import { AgentJobQueue } from '@/components/admin/agent-job-queue';
@@ -33,7 +39,6 @@ import {
   FlightCatalogView,
   FlightNav,
   FlightStatus,
-  GateSummary,
   reviewsPath,
 } from '@/components/admin/flight-control-views';
 
@@ -45,7 +50,7 @@ export default async function FlightControlPage({
 }: {
   searchParams: Promise<Search>;
 }) {
-  await requireFeatureIdentity23C('agents', 'write');
+  const { profile } = await requireFeatureIdentity23C('agents', 'write');
   const params = await searchParams;
   const area = flightArea(params.area);
   const agent = flightAgents.find((item) => item.key === params.agent);
@@ -59,13 +64,18 @@ export default async function FlightControlPage({
       ? requestedPage
       : 1;
   const policy = await readFlightPolicy().catch(unavailable);
+  const editable =
+    policy !== null &&
+    ['DISABLED', 'SHADOW'].includes(policy.mode) &&
+    ['admin', 'master'].includes(String(profile.role).toLowerCase()) &&
+    canEditFlightOperations(process.env);
   const [summary, evidence, handoffs, catalog, jobs, runs, budgets, history] = await Promise.all([
     area === 'overview' ? readFlightOverview().catch(unavailable) : null,
     area === 'exceptions' ? readFlightGateEvidence().catch(unavailable) : null,
     area === 'orchestration' || area === 'exceptions'
       ? loadAgentHandoffSummary().catch(unavailable)
       : null,
-    area === 'catalog' || area === 'orchestration'
+    area === 'catalog' || area === 'orchestration' || (area === 'budget' && plannerProfile(policy))
       ? readFlightCatalog(page, policy, filters, area === 'catalog' ? 50 : 10).catch(unavailable)
       : null,
     process.env.APP_ENV === 'qa' && (area === 'orchestration' || area === 'exceptions')
@@ -79,6 +89,19 @@ export default async function FlightControlPage({
     area === 'budget' || area === 'exceptions' ? loadQaAgentFinance().catch(unavailable) : null,
     area === 'policies' ? readFlightPolicyHistory().catch(unavailable) : null,
   ]);
+  const eligiblePaidStages =
+    new Set(
+      (catalog?.items ?? []).flatMap((row) =>
+        (row.receipts ?? []).flatMap((receipt) =>
+          receipt.state === 'available' &&
+          receipt.paid &&
+          receipt.eligible &&
+          !receipt.reviewBlocked
+            ? [receipt.agent]
+            : [],
+        ),
+      ),
+    ).size || null;
   const filteredHandoffs =
     agent && handoffs
       ? handoffs.items.filter(
@@ -104,9 +127,14 @@ export default async function FlightControlPage({
       />
       <div className="mt-4 space-y-4" data-agent-workspace>
         <FlightNav area={area} />
+        <FlightGlobalControl
+          key={policy?.version ?? 'unavailable'}
+          policy={policy}
+          editable={editable}
+        />
+        <OperationalPolicyFeedback result={params.policyResult} />
         {area === 'overview' && (
           <>
-            <GateSummary policy={policy} />
             <FlightOverviewV2 data={summary} policy={policy} />
           </>
         )}
@@ -171,7 +199,15 @@ export default async function FlightControlPage({
             )}
           </>
         )}
-        {area === 'budget' && <FlightBudgetV2 policy={policy} budgets={budgets} />}
+        {area === 'budget' && (
+          <FlightBudgetV2
+            key={policy?.version ?? 'unavailable'}
+            policy={policy}
+            budgets={budgets}
+            editable={editable}
+            eligiblePaidStages={eligiblePaidStages}
+          />
+        )}
         {area === 'policies' && <FlightPoliciesV2 policy={policy} history={history} />}
         {area === 'exceptions' && (
           <>

@@ -2493,3 +2493,7 @@ A integração Railway parte do SHA ativo da Web QA e exige startup somente leit
 A revisão UX v2 mantém a mesma rota e documenta matriz de MMV, ledger, governança e exceções. Consulte [as decisões e limites](docs/agents/S28C_FLIGHT_CONTROL_UX_V2.md).
 
 A publicação da v2 no Railway usa branch própria, SHA fixado e a mesma verificação de startup somente leitura da 28C.
+
+O contrato local de edição operacional do Flight Control reutiliza revisões 28A e restringe a escrita a DISABLED/SHADOW. Consulte docs/agents/S28C_FLIGHT_OPERATIONAL_POLICY.md.
+
+A ativação 28C foi preparada com startup por revisão efetiva e flag própria. A edição segue inativa em QA, aguardando autorização operacional e homologação autenticada.

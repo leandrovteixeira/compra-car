@@ -1,0 +1,102 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseOperationalPolicy } from './flight-operational-policy';
+
+const deps = vi.hoisted(() => ({
+  identity: vi.fn(),
+  editPolicy: vi.fn(),
+  refresh: vi.fn(),
+}));
+vi.mock('@/auth/account-tier-server', () => ({ requireFeatureIdentity23C: deps.identity }));
+vi.mock('@/auth/admin-client', () => ({ createPrivilegedAdminClient: vi.fn() }));
+vi.mock('@compra-car/adapter-supabase', () => ({
+  createFlightControlAdapter: () => ({ editPolicy: deps.editPolicy }),
+}));
+vi.mock('next/cache', () => ({ revalidatePath: deps.refresh }));
+vi.mock('next/navigation', () => ({
+  redirect: (url: string) => {
+    throw new Error(url);
+  },
+}));
+import { changeOperationalPolicy } from './flight-operational-actions';
+
+function budget(overrides: Record<string, string> = {}) {
+  const data = new FormData();
+  for (const [key, value] of Object.entries({
+    operation: 'budget',
+    revision: '1',
+    reason: 'Ajuste local autorizado',
+    confirmed: 'yes',
+    monthUsd: '80',
+    dayUsd: '2',
+    agentDayUsd: '0.5',
+    globalSlots: '2',
+    ...overrides,
+  }))
+    data.set(key, value);
+  return data;
+}
+
+function configure(role = 'admin') {
+  vi.stubEnv('APP_ENV', 'qa');
+  vi.stubEnv('SUPABASE_URL', 'https://shfsjyjxmgwnlexmdkcs.supabase.co');
+  vi.stubEnv('QA_FLIGHT_OPERATIONAL_POLICY_WRITES', 'true');
+  vi.stubEnv('QA_FLIGHT_RUN_LAUNCHER', 'false');
+  deps.identity.mockResolvedValue({ user: { id: 'session-actor' }, profile: { role } });
+}
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.resetAllMocks();
+});
+
+describe('Flight Control operational policy', () => {
+  it('requires explicit confirmation and rejects fractional concurrency', () => {
+    expect(parseOperationalPolicy(budget({ confirmed: '' }))).toBeNull();
+    expect(parseOperationalPolicy(budget({ globalSlots: '1.5' }))).toBeNull();
+    expect(parseOperationalPolicy(budget({ monthUsd: '1500' }))?.changes).toMatchObject({
+      monthUsd: 1500,
+    });
+  });
+
+  it('validates modes independently of the frontend', () => {
+    for (const mode of ['SUPERVISED', 'AUTONOMOUS']) {
+      expect(
+        parseOperationalPolicy(budget({ operation: 'gate', mode, paused: 'false' })),
+      ).toBeNull();
+    }
+  });
+
+  it('writes through the audited RPC using the server identity and refreshes', async () => {
+    configure('master');
+    deps.editPolicy.mockResolvedValue(2);
+    await expect(changeOperationalPolicy(budget({ actorId: 'forged-id' }))).rejects.toThrow(
+      'policyResult=saved',
+    );
+    expect(deps.editPolicy).toHaveBeenCalledWith({
+      actorId: 'session-actor',
+      expected: 1,
+      reason: 'Ajuste local autorizado',
+      changes: { monthUsd: 80, dayUsd: 2, agentDayUsd: 0.5, globalSlots: 2 },
+    });
+    expect(deps.refresh).toHaveBeenCalledWith('/admin/agents/flight-control');
+  });
+
+  it('rejects unauthorized profiles and keeps edits disabled when launch is enabled', async () => {
+    configure('corporate');
+    await expect(changeOperationalPolicy(budget())).rejects.toThrow('policyResult=denied');
+    configure();
+    vi.stubEnv('QA_FLIGHT_RUN_LAUNCHER', 'true');
+    await expect(changeOperationalPolicy(budget())).rejects.toThrow('policyResult=disabled');
+    expect(deps.editPolicy).not.toHaveBeenCalled();
+  });
+
+  it('reports a concurrent revision or bounds rejection', async () => {
+    configure();
+    deps.editPolicy.mockRejectedValueOnce({ message: 'COST_POLICY_STALE' });
+    await expect(changeOperationalPolicy(budget())).rejects.toThrow('policyResult=stale');
+    deps.editPolicy.mockRejectedValueOnce({ message: 'COST_POLICY_EDIT_INVALID' });
+    await expect(changeOperationalPolicy(budget({ dayUsd: '30' }))).rejects.toThrow(
+      'policyResult=invalid',
+    );
+  });
+});

@@ -144,6 +144,21 @@ export type FlightPolicy = {
 
 export function createFlightControlAdapter(client: LegacySupabaseClient) {
   return {
+    async editPolicy(input: {
+      expected: number;
+      actorId: string;
+      reason: string;
+      changes: Record<string, string | number | boolean>;
+    }): Promise<number | null> {
+      return checked(
+        await client.rpc('qa_s28_edit_flight_policy', {
+          p_expected: input.expected,
+          p_actor: input.actorId,
+          p_reason: input.reason,
+          p_changes: input.changes,
+        }),
+      );
+    },
     async readOperationalEvidence() {
       const [runs, jobs, schedules, watcherJobs, handoffs] = await Promise.all([
         readPages((from, to) =>

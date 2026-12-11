@@ -1,5 +1,7 @@
 # ADR — Flight Control e integração operacional 28C
 
+O [contrato de edição operacional](S28C_FLIGHT_OPERATIONAL_POLICY.md) registra a semântica do gate, a revisão imutável e os pré-requisitos para habilitar escrita em QA.
+
 A [revisão UX v2](S28C_FLIGHT_CONTROL_UX_V2.md) detalha as fontes, a semântica dos handoffs e as limitações dos contratos somente leitura.
 
 ## Auditoria
@@ -40,3 +42,5 @@ A [validação de UX](S28C_FLIGHT_CONTROL_UX_VALIDATION.md) registra os dados us
 5. Manter NO-GO para ativação ou dispatch supervisionado até que as lacunas de contratos, dados e homologação estejam resolvidas.
 
 A publicação autorizada da v2 parte da Web QA em 22887eafd934fd09eed4d4c82fb52ce1443c1cc6, usa branch própria e preserva as verificações de startup e as flags desabilitadas.
+
+A edição operacional usa QA_FLIGHT_OPERATIONAL_POLICY_WRITES. Manter a flag legada QA_FLIGHT_POLICY_WRITES e o lançador fechados. O startup confirma identidade de QA, SHA, revisão efetiva, envelope financeiro e trava de admissão antes de iniciar a Web.
