@@ -1,0 +1,11 @@
+# Fila FIPE determinística de escopo aprovado
+
+O lote estende a autorização FIPE já versionada em `profiles.fipePilot`. Uma referência única vincula até 11 pares MMV/evidência das marcas Ford e Jeep. A autorização exige Admin/Master, revisão vigente, justificativa, pausa prévia, fila vazia, FIPE habilitado, admissão paga fechada e um slot global e por marca. A revisão do lote usa DISABLED com pausa desligada. O Global AI Gate permanece OFF. SHADOW continua somente planejamento.
+
+O próprio `claim_next_agent_job` avança o lote. Sob o lock de admissão existente, reavalia os pares autorizados e materializa no máximo um FIPE pelo materializador 28B. Claim, materializador e preflight do Worker conferem escopo, evidência vigente, revisão obrigatória, switch e pausa. O Worker existente consome Agent Jobs e registra a execução. O staging de findings fica restrito ao MMV do job em execução. O perfil e os switches dos demais agentes são preservados.
+
+O identificador do lote e a chave determinística do MMV/evidência ligam os jobs e seus recibos. O ciclo conserva jobs em execução durante pausa, impede novos claims e reavalia os itens restantes depois da conclusão. Um job falho é terminal para esta autorização. Uma reinicialização reconhece os jobs criados e não repete execução cujo estado esteja incerto. Um RUNNING sem conclusão por falha de infraestrutura requer conciliação operacional antes de continuar. Ao terminar o escopo, a rotina grava resultados na revisão auditada e restaura a pausa. Não materializa MY ou Price.
+
+O pacote modifica apenas o contrato do banco. A Web e o Worker já implantados usam os mesmos RPCs e a mesma fila. Antes da autorização, validar a migration com os testes transacionais locais, conferir identidade de QA, revisão, snapshots, switch, gate, slots e o conjunto de 11 recibos originalmente observados em SHADOW. Confirmar a identidade Admin por operação normal no Flight Control, mantendo a pausa. Registrar uma única autorização com o ator dessa revisão.
+
+Em incidente, fechar a pausa pelo Flight Control e preservar os recibos do lote. Após verificar o trabalho em andamento, a retomada pode usar a mesma autorização imutável. A análise de custos, a aprovação dos candidatos e as etapas pagas continuam sujeitas aos contratos anteriores.

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$BackendWorktree)
+param([Parameter(Mandatory=$true)][string]$BackendWorktree,[switch]$BatchCheck)
 $ErrorActionPreference='Stop'
 $backend=(Resolve-Path -LiteralPath $BackendWorktree).Path
 $callback={
@@ -27,5 +27,28 @@ create table public.watcher_source_state(source_id text,lease_token uuid,lease_o
   Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'scripts/agents/test/s28-agent-controls.sql') |
     docker exec -i $container psql -U postgres -XqAt -v ON_ERROR_STOP=1
   if($LASTEXITCODE -ne 0){throw 'Agent controls transaction failed'}
+  if($BatchCheck){
+    LoadSql (Join-Path $root 'supabase/migrations/20261211195000_qa_s28b_deterministic_fipe_batch.sql')
+    Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'scripts/agents/test/s28-fipe-batch.sql') |
+      docker exec -i $container psql -U postgres -XqAt -v ON_ERROR_STOP=1
+    if($LASTEXITCODE -ne 0){throw 'Autonomous batch transaction failed'}
+    $claims=1..2 | ForEach-Object {
+      Start-Job -ArgumentList $container -ScriptBlock {
+        param($box)
+        "select id from public.claim_next_agent_job();" |
+          docker exec -i $box psql -U postgres -XqAt -v ON_ERROR_STOP=1
+        if($LASTEXITCODE -ne 0){throw 'Concurrent FIPE claim failed'}
+      }
+    }
+    try {
+      $claimed=@($claims | Receive-Job -Wait)
+      if($claimed.Count -ne 1 -or $claimed[0] -notmatch '^[a-f0-9-]{36}$'){
+        throw "Concurrent FIPE claims produced unexpected output: $claimed"
+      }
+      'Two connections contending for the autonomous batch produced a single claim.'
+    } finally {
+      $claims | Remove-Job -Force
+    }
+  }
 }.GetNewClosure()
 & (Join-Path $PSScriptRoot 's28c-flight-policy.ps1') -BackendWorktree $backend -BrowserCheck $callback

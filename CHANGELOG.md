@@ -2251,3 +2251,5 @@ Preparação da edição do Flight Control em QA com startup por revisão efetiv
 Flight Control 28C passa a aceitar revisões financeiras configuráveis dentro do envelope administrativo e preserva os valores ao gravar um perfil na 28A.
 
 Controles individuais auditados para oito agentes e autorização FIPE determinística de escopo único, com revalidação pela fila, Worker e materializador existentes.
+
+O claim existente agora pode avançar um lote FIPE determinístico autorizado de Ford e Jeep, com pausa, revalidação, unicidade, fechamento auditado e sem admissão OpenAI.

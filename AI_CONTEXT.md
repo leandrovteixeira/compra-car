@@ -2501,3 +2501,5 @@ A ativação 28C foi preparada com startup por revisão efetiva e flag própria.
 A correção do envelope administrativo 28C separa a revisão vigente dos tetos de segurança e da escala visual. O baseline QA permanece US$ 100 / 3 / 1 e três slots.
 
 Controles individuais e autorização FIPE única implementados localmente. QA permanece na revisão 10 com Soft Launch em SHADOW pausado. O roteiro de rollout e o aceite do Ranger estão em docs/agents/S28_INDIVIDUAL_CONTROLS_FIPE.md.
+
+A fila FIPE em lote utiliza o mesmo claim, materializador e política versionada. O ADR e a operação estão em docs/agents/S28B_DETERMINISTIC_FIPE_BATCH.md.
