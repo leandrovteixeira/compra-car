@@ -2247,3 +2247,5 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Adiciona o núcleo determinístico e somente leitura do dry-run da matriz de veículos/specs, com transpose por código, parsing conservador, matching normalizado, relatório e testes.
 
 Preparação da edição do Flight Control em QA com startup por revisão efetiva, escrita isolada da flag legada e procedimento de recuperação somente leitura.
+
+Flight Control 28C passa a aceitar revisões financeiras configuráveis dentro do envelope administrativo e preserva os valores ao gravar um perfil na 28A.

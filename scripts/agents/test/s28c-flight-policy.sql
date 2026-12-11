@@ -22,6 +22,8 @@ declare
  budget jsonb := '{"monthUsd":0.8,"dayUsd":0.7,"agentDayUsd":0.5,"globalSlots":1}';
  result jsonb;
  bad jsonb;
+ roundtrip bigint;
+ fixture_day integer;
 begin
   if has_function_privilege('authenticated','public.qa_s28_edit_flight_policy(bigint,uuid,text,jsonb)','EXECUTE')
     or has_function_privilege('anon','public.qa_s28_edit_flight_policy(bigint,uuid,text,jsonb)','EXECUTE')
@@ -49,8 +51,8 @@ begin
   end loop;
 
   foreach bad in array array[
-    budget || '{"monthUsd":101}', budget || '{"dayUsd":4}', budget || '{"agentDayUsd":1.5}',
-    budget || '{"globalSlots":4}', budget || '{"monthUsd":0.4}', budget || '{"dayUsd":0.6,"agentDayUsd":0.61}',
+    budget || '{"monthUsd":2001}', budget || '{"monthUsd":200,"dayUsd":61}', budget || '{"monthUsd":200,"dayUsd":30,"agentDayUsd":21}',
+    budget || '{"globalSlots":7}', budget || '{"monthUsd":0.4}', budget || '{"dayUsd":0.6,"agentDayUsd":0.61}',
     budget || '{"globalSlots":1.5}', budget || '{"dayUsd":0.0000001}', budget || '{"enabled":true}'
   ] loop
     begin
@@ -61,7 +63,42 @@ begin
     end;
   end loop;
 
-  saved := qa_s28_edit_flight_policy(1,actor,'Reviewed financial limits',budget);
+  -- The only changes in the administrative roundtrip are day and audit fields.
+  roundtrip := 1;
+  foreach fixture_day in array array[2,3] loop
+    roundtrip := qa_s28_edit_flight_policy(roundtrip,actor,'Daily limit roundtrip fixture',
+      jsonb_build_object('monthUsd',100,'dayUsd',fixture_day,'agentDayUsd',1,'globalSlots',3));
+    if not exists(select 1 from qa_execution_policy_revisions where version=roundtrip and
+      day_usd=fixture_day and month_usd=100 and agent_day_usd=1 and global_slots=3 and
+      brand_slots=1 and mode='DISABLED' and paused and actor_id=actor)
+    then raise exception 'daily edit did not preserve other settings'; end if;
+    -- Exercise the real reservation path with synthetic activation and roll back everything it writes.
+    begin
+      insert into qa_execution_policy_revisions(mode,paused,month_usd,day_usd,agent_day_usd,
+        global_slots,brand_slots,profiles,reason)
+        select 'SUPERVISED',false,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,
+          profiles,'Synthetic daily limit fixture'
+        from qa_execution_policy_revisions where version=roundtrip;
+      update qa_budget_policy set enabled=true,pilot_brand='EditFix' where singleton;
+      insert into agent_spend_reservations(budget_key,model,amount_usd,status,actual_cost_usd)
+        values(other_key,'SPEC_INTELLIGENCE',1.95,'COMPLETED',1.95);
+      result := qa_s28_admit_job(target,target_key,'PRICE_INTELLIGENCE',.03);
+      if (fixture_day=2 and result->>'blocked' is distinct from 'COST_BUDGET_EXHAUSTED')
+        or (fixture_day=3 and (result->>'reservedUsd')::numeric is distinct from .03)
+      then raise exception 'reservation did not use effective daily limit %: %',fixture_day,result; end if;
+      raise sqlstate 'ZX001';
+    exception when sqlstate 'ZX001' then null;
+    end;
+  end loop;
+  roundtrip := qa_s28_edit_flight_policy(roundtrip,actor,'Expanded envelope test fixture',
+    '{"monthUsd":1500,"dayUsd":35,"agentDayUsd":12,"globalSlots":5}');
+  roundtrip := qa_s28_record_policy(roundtrip,'{}',actor,'Profile-only change fixture');
+  if not exists(select 1 from qa_execution_policy_revisions where version=roundtrip and
+    day_usd=35 and month_usd=1500 and agent_day_usd=12 and global_slots=5 and brand_slots=1)
+  then raise exception 'profile edit reset enlarged financial envelope'; end if;
+  roundtrip := qa_s28_edit_flight_policy(roundtrip,actor,'Return to disabled fixture',
+    '{"mode":"DISABLED","paused":true}');
+  saved := qa_s28_edit_flight_policy(roundtrip,actor,'Reviewed financial limits',budget);
   if not exists(select 1 from qa_execution_policy_revisions where version=saved and mode='DISABLED'
       and paused and month_usd=.8 and day_usd=.7 and agent_day_usd=.5 and global_slots=1
       and brand_slots=1 and actor_id=actor and reason='Reviewed financial limits')

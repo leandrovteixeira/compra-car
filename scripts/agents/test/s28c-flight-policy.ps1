@@ -33,7 +33,9 @@ try {
     'supabase/migrations/20261208184500_qa_s28_financial_baseline.sql',
     'supabase/migrations/20261208190000_qa_s28_global_ai_gate.sql'
   )){Invoke-Fixture (Join-Path $backend $file)}
-  Invoke-Fixture (Join-Path $root 'supabase/migrations/20261211160000_qa_s28c_flight_policy_edit.sql')
+  Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'supabase/migrations/20261211160000_qa_s28c_flight_policy_edit.sql') |
+    docker exec -i $container psql -U postgres -X -qAt -v ON_ERROR_STOP=1 --single-transaction -f -
+  if($LASTEXITCODE -ne 0){throw 'Flight policy migration failed'}
   if($BrowserCheck){
     Invoke-LocalSql 'alter role service_role bypassrls;'
     Invoke-LocalSql "insert into profiles values('10000000-0000-4000-8000-000000000001','active','admin');"

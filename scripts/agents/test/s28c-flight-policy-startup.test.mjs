@@ -49,6 +49,11 @@ test('restart accepts effective audited revisions and the rollback read-only mod
   );
 });
 
+test('startup accepts expanded financial revisions stored by the database', async () => {
+  const expanded = { ...policy, month_usd: 1500, day_usd: 35, agent_day_usd: 12, global_slots: 5 };
+  assert.equal((await verifyFlightPolicyStartup(env, sha, simulate(expanded))).version, 2);
+});
+
 test('startup refuses wrong identity, SHA, legacy writes and launch flags before database access', async () => {
   for (const patch of [
     { APP_ENV: 'production' },
@@ -76,7 +81,7 @@ test('startup fails closed for bad data, missing rows and unavailable reads', as
     /QA_GATE_STATE/u,
   );
   await assert.rejects(
-    verifyFlightPolicyStartup(env, sha, simulate({ ...policy, day_usd: 30 })),
+    verifyFlightPolicyStartup(env, sha, simulate({ ...policy, day_usd: 81 })),
     /QA_LIMITS/u,
   );
   await assert.rejects(verifyFlightPolicyStartup(env, sha, simulate(null)), /QA_ROW_MISSING/u);

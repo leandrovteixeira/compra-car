@@ -2497,3 +2497,5 @@ A publicação da v2 no Railway usa branch própria, SHA fixado e a mesma verifi
 O contrato local de edição operacional do Flight Control reutiliza revisões 28A e restringe a escrita a DISABLED/SHADOW. Consulte docs/agents/S28C_FLIGHT_OPERATIONAL_POLICY.md.
 
 A ativação 28C foi preparada com startup por revisão efetiva e flag própria. A edição segue inativa em QA, aguardando autorização operacional e homologação autenticada.
+
+A correção do envelope administrativo 28C separa a revisão vigente dos tetos de segurança e da escala visual. O baseline QA permanece US$ 100 / 3 / 1 e três slots.

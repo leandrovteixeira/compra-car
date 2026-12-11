@@ -57,16 +57,16 @@ export async function verifyFlightPolicyStartup(env, expectedSha, request = fetc
     'QA_GATE_STATE',
   );
   const { month_usd: month, day_usd: day, agent_day_usd: agent } = policy;
-  const within = (value, max) => typeof value === 'number' && value >= 0.000001 && value <= max;
+  // The database constraint supplies the administrative ceilings for persisted rows.
+  const positiveMoney = (value) => Number.isFinite(value) && value >= 0.000001;
   requireCheck(
-    within(month, 100) &&
-      within(day, 3) &&
-      within(agent, 1) &&
+    positiveMoney(month) &&
+      positiveMoney(day) &&
+      positiveMoney(agent) &&
       agent <= day &&
       day <= month &&
-      Number.isInteger(policy.global_slots) &&
+      Number.isSafeInteger(policy.global_slots) &&
       policy.global_slots >= 1 &&
-      policy.global_slots <= 3 &&
       policy.brand_slots === 1,
     'QA_LIMITS',
   );
