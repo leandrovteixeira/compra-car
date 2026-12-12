@@ -9,6 +9,7 @@ import { priceAiCost } from './price-reconciliation-provider';
 import { hashBoundedRequest, prepareBoundedRequest, type ExecutionPolicy } from './bounded-execution';
 import type { ResponseCreateParamsNonStreaming } from 'openai/resources/responses/responses';
 import type { InputTokenCountParams } from 'openai/resources/responses/input-tokens';
+import { currentPriceDiagnostics } from './price-execution-diagnostics';
 
 export type CompactPriceExecution = {
   expectedRequestHash?:string;
@@ -23,6 +24,7 @@ export type CompactPriceExecution = {
   scope:Parameters<typeof prepareBoundedRequest>[0];
   policy:ExecutionPolicy;
   authorize:Parameters<Awaited<ReturnType<typeof prepareBoundedRequest>>['execute']>[0];
+  recordReceipt?: () => Promise<void>;
 };
 
 const MODEL = 'gpt-5.6-luna';
@@ -116,6 +118,8 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
     budgetUsd:number,
   ):Promise<{decisions:readonly PriceCompactMatchDecision[];usage:readonly PriceAiUsage[]}>{
     if(!candidates.length)return {decisions:[],usage:[]};
+    const diagnostics = currentPriceDiagnostics();
+    diagnostics?.stage('REQUEST_VALIDATION');
     const targetIds=new Set(targets.map(t=>t.productId));
     const request=this.buildScopedRequest(candidates,targets,connector);
     if (this.envelope?.frozen) {
@@ -133,11 +137,27 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
     if(!this.envelope&&worstCase>budgetUsd)throw new Error('PRICE_COMPACT_BUDGET_NOT_ENOUGH');
     if(this.envelope?.expectedRequestHash&&hashBoundedRequest(request)!==this.envelope.expectedRequestHash)
       throw Error('COST_PREVIEW_HASH_MISMATCH');
+    diagnostics?.request(request.model,hashBoundedRequest(request));
+    diagnostics?.stage('TOKEN_COUNT');
     const response=this.envelope
       ? await (await prepareBoundedRequest(this.envelope.scope,request,this.envelope.policy,
-          async input=>(await this.client.responses.inputTokens.count(input as InputTokenCountParams)).input_tokens))
-          .execute(this.envelope.authorize, approved=>this.client.responses.create(approved as ResponseCreateParamsNonStreaming))
+          async input=>{
+            const count = (await this.client.responses.inputTokens.count(input as InputTokenCountParams)).input_tokens;
+            diagnostics?.counted(count);
+            return count;
+          }))
+          .execute(async evidence=>{
+            diagnostics?.stage('AUTHORIZATION');
+            await this.envelope!.authorize(evidence);
+          }, approved=>{
+            diagnostics?.stage('SDK_RESPONSES');
+            return this.client.responses.create(approved as ResponseCreateParamsNonStreaming);
+          })
       : await this.client.responses.create(request);
+    diagnostics?.response(response);
+    diagnostics?.stage('PERSIST_RECEIPT');
+    await this.envelope?.recordReceipt?.();
+    diagnostics?.stage('RESPONSE_USAGE');
     if(!response.usage)throw new Error('PRICE_COMPACT_USAGE_MISSING');
     const measured={
       inputTokens:response.usage.input_tokens,
@@ -146,9 +166,14 @@ export class OpenAICompactPriceMatcher implements PriceCompactMatchProvider {
       reasoningTokens:response.usage.output_tokens_details.reasoning_tokens??0,
       webSearchCount:0,
     };
+    diagnostics?.usage(measured.inputTokens, measured.outputTokens);
     const estimatedCostUsd=priceAiCost(MODEL,measured);
     const usage:PriceAiUsage={model:MODEL,...measured,estimatedCostUsd,reason:'PRICE_COMPACT_IDENTITY_ONLY'};
     if(estimatedCostUsd>budgetUsd)throw new Error('PRICE_COMPACT_ACTUAL_BUDGET_EXCEEDED');
+    diagnostics?.stage('RESPONSE_PARSING');
+    if(response.status === 'incomplete') throw new Error('PRICE_COMPACT_RESPONSE_INCOMPLETE');
+    if(response.status === 'failed' || response.status === 'cancelled')
+      throw new Error('PRICE_COMPACT_RESPONSE_FAILED');
     let parsed:unknown;
     try{parsed=JSON.parse(response.output_text);}catch{
       throw new Error('PRICE_COMPACT_BAD_OUTPUT');

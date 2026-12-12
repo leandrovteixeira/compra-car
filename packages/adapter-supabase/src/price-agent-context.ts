@@ -175,6 +175,19 @@ function priceAliasKey(value: string): string {
 export class PriceAgentSupabaseTelemetry {
   constructor(private readonly client: SupabaseClient) {}
 
+  /** Existing job JSON holds safe receipts and a frozen, redacted bundle for local-only recovery. */
+  async persistJobExecution(jobId: string, claimedAt: string, input: Record<string, unknown>) {
+    const {data,error} = await this.client.from('agent_jobs').update({input})
+      .eq('id',jobId).eq('status','RUNNING').eq('claimed_at',claimedAt).select('id');
+    if (error || data?.length !== 1) throw new Error('PRICE_EXECUTION_RECEIPT_WRITE_FAILED');
+  }
+  async persistCurrentJobDiagnostic(jobId: string, diagnostic: Record<string, unknown>) {
+    const {data,error} = await this.client.from('agent_jobs').select('input,claimed_at')
+      .eq('id',jobId).eq('status','RUNNING').single();
+    if (error || !data?.claimed_at) throw new Error('PRICE_EXECUTION_RECEIPT_WRITE_FAILED');
+    await this.persistJobExecution(jobId,data.claimed_at,{...data.input,executionDiagnostic:diagnostic});
+  }
+
   async persistMappings(
     market: string,
     brand: string,

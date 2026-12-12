@@ -9,7 +9,9 @@ import { runLaunchMyJob } from './run-launch-my';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
-import { withOpenAiScope } from '@compra-car/adapter-openai';
+import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
+import type { CompactPriceExecution } from '@compra-car/adapter-openai';
+import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
 import { runOra5PriceProbe } from './price-ora5-direct-probe';
 import { runSupervisedFordSpecJob, type SupervisedSpecSourceSnapshot } from './spec-supervised-worker';
 import {runSupervisedFordPdfJob,type SupervisedFordPdfJob} from './ford-supervised-pdf-job';
@@ -125,6 +127,12 @@ async function claim(): Promise<JobRow | null> {
 }
 
 async function complete(jobId: string, runId: string) {
+  const diagnostic = currentPriceDiagnostics();
+  if (diagnostic) {
+    diagnostic.stage('COMPLETE_JOB');
+    diagnostic.result(runId,'PERSISTED');
+    await new PriceAgentSupabaseTelemetry(client).persistCurrentJobDiagnostic(jobId,diagnostic.snapshot());
+  }
   const { error } = await client.rpc('complete_agent_job', {
     p_job_id: jobId,
     p_run_id: runId,
@@ -142,13 +150,24 @@ async function completeWithoutRun(jobId: string) {
 async function fail(jobId: string, code: string) {
   const { error } = await client.rpc('fail_agent_job', {
     p_job_id: jobId,
-    p_error: { code },
+    p_error: currentPriceDiagnostics()
+      ? { code: currentPriceDiagnostics()!.snapshot().code ?? code,
+          diagnostic: currentPriceDiagnostics()!.snapshot() }
+      : { code },
   });
   if (error) throw new Error('AGENT_JOB_FAIL_FAILED');
 }
 
 async function execute(job: JobRow) {
   const startedAtMs=Date.now();
+  const preserveExecution = async (bundle?: unknown) => {
+    const diagnostic = currentPriceDiagnostics()?.snapshot();
+    if (!diagnostic || !job.claimed_at) return;
+    const input = {...job.input, executionDiagnostic: diagnostic,
+      ...(bundle ? {priceRecoveryBundle: bundle} : {})};
+    await new PriceAgentSupabaseTelemetry(client).persistJobExecution(job.id,job.claimed_at,input);
+    job.input = input;
+  };
   const journal=async(status:'SUCCESS'|'FAILED',runId:string,code?:string)=>{
     try {await journalWorkerJob(client,{runId,jobType:job.job_type,brand:job.brand,startedAtMs,status,failureCode:code});}
     catch {console.error('[engineering] QA central logging failed',job.id);}
@@ -655,7 +674,7 @@ async function execute(job: JobRow) {
             PRICE_AGENT_LLM_ENABLED: '1', PRICE_AGENT_HARD_COST_CAP_USD: '2' }
         : { ...env, PRICE_AGENT_COMPACT_MATCH_ENABLED: '0',
             PRICE_AGENT_LLM_ENABLED: '0', PRICE_AGENT_HARD_COST_CAP_USD: '2' };
-    let compactExecution: import('@compra-car/adapter-openai').CompactPriceExecution|undefined;
+    let compactExecution: CompactPriceExecution|undefined;
     if(boundedCompact){
       if(!/^[a-f0-9]{64}$/u.test(job.input.expectedRequestHash??''))
         throw Error('COST_PREVIEW_HASH_REQUIRED');
@@ -688,6 +707,7 @@ async function execute(job: JobRow) {
          profile.outputUsdPerMillion<2.4||profile.marginBasisPoints!==2000||
          profile.inputTokens!==20000||profile.outputTokens!==1100||profile.maximumUsd>.03)
         throw Error('COST_EXECUTION_POLICY_INVALID');
+      currentPriceDiagnostics()?.request(profile.model,job.input.expectedRequestHash!);
       compactExecution={
         expectedRequestHash:job.input.expectedRequestHash,
         frozen,
@@ -701,11 +721,12 @@ async function execute(job: JobRow) {
           if(admitError||!ticket?.id)throw Error(ticket?.blocked??'COST_ADMISSION_FAILED');
           reservation={id:ticket.id,budgetKey:'',reservedUsd:Number(ticket.reservedUsd),jobId:job.id};
         },
+        recordReceipt: () => preserveExecution(),
       };
     }
     code = await runPriceCli(['--brand',job.brand,
       job.input.priceAuditOnly === true ? '--audit-only' : '--persist-findings',
-      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution});
+      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution,preserveBundle:preserveExecution});
   } else if (job.job_type === 'SOURCE_MONITOR') {
     const result = await monitorBrandSources(client, job.brand, job.market);
     console.log('[source-monitor]', job.id, JSON.stringify(result));
@@ -754,6 +775,8 @@ async function execute(job: JobRow) {
           line.startsWith('Model Year run failed:') ||
           line.startsWith('PRICE_AGENT_FAILED'),
       ) ?? 'AGENT_JOB_EXECUTION_FAILED';
+    if (currentPriceDiagnostics() && !currentPriceDiagnostics()!.snapshot().code)
+      currentPriceDiagnostics()!.failure(Error(code));
     await fail(
       job.id,
       logs.find(
@@ -767,6 +790,7 @@ async function execute(job: JobRow) {
     await journal('FAILED',job.id,code);
     return;
   }
+  currentPriceDiagnostics()?.stage('COMPLETE_JOB');
   await complete(job.id, runId);
   await journal('SUCCESS',runId);
 
@@ -805,9 +829,15 @@ for (;;) {
       continue;
     }
     console.log('[agent-worker] claimed', job.id, job.brand);
+    const priceDiagnostics = ['PRICE_INTELLIGENCE','MMV_DISCOVERY','BRAND_CONNECTOR',
+      'PRODUCT_YEAR','SPEC_INTELLIGENCE','GENERATION_CLASSIFIER'].includes(job.job_type)
+      ? new PriceExecutionDiagnostics(job.id, randomUUID(),job.job_type) : null;
     try {
-      await withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
+      const work = () => withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
+      await (priceDiagnostics ? withPriceDiagnostics(priceDiagnostics, work) : work());
     } catch (error) {
+      const priceFailure = priceDiagnostics?.failure(error);
+      if (priceFailure) console.error('[agent-worker] PRICE_DIAGNOSTIC', JSON.stringify(priceFailure));
       const budgetError = error instanceof Error &&
         ['COST_BUDGET_NOT_CONFIGURED','COST_BUDGET_EXHAUSTED',
           'COST_INVALID_SCOPE','COST_INVALID_RESERVATION',
@@ -869,7 +899,9 @@ for (;;) {
       const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??'AGENT_JOB_EXECUTION_FAILED';
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
-        await fail(job.id,failureCode);
+        if (priceDiagnostics) {
+          await withPriceDiagnostics(priceDiagnostics, () => fail(job.id, priceFailure!.code ?? failureCode));
+        } else await fail(job.id,failureCode);
         try {await journalWorkerJob(client,{runId:job.id,jobType:job.job_type,brand:job.brand,
           startedAtMs:Date.now(),status:'FAILED',failureCode});}
         catch {console.error('[engineering] QA central failure logging unavailable',job.id);}

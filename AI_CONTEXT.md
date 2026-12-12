@@ -1,5 +1,26 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: publicação e segundo lote
+
+Autorizados deploy QA e um lote pago exclusivo SX 1233, sem replay EX.
+Worker reconciliado com d16721a7; diagnóstico compartilhado e bundle de
+recuperação usam Agent Jobs/repositório existentes. Migração unitária SX
+testada em rollback. Web tem patch de leitura segura baseado em 48402b81.
+Ver docs/agents/S28B_SECOND_PAID_RUN.md para validação e postflight.
+
+## 2026-12-12 — Sprint 28B: primeiro Price pago
+
+Investigação read-only da tentativa Kia EX `51b05c0b…` no deployment QA
+`e1969d87…`, base d16721a7. Última etapa demonstrada: autorização ALLOWED
+no fetch do SDK; envio/resposta/cobrança originais continuam incertos.
+Reserva US$ 0,003041 UNKNOWN preservada. Diagnósticos estruturados por etapa
+implementados localmente em fix/s28b-price-recovery, sem deploy ou geração
+paga. Teste PostgreSQL sintético em rollback passou. SX permanece NO-GO;
+exige validação em QA e autorização nova, sem reutilizar o lote encerrado.
+Postflight: política 38 DISABLED/paused, budget OFF, lote CLOSED, zero jobs
+ativos. Ver docs/agents/S28B_PRICE_FIRST_PAID_RECOVERY.md para evidências,
+testes, limitações e condições de recuperação sem duplicar cobrança.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence (local only)
 
 Owner approved the additive transactional architecture and disposable PostgreSQL

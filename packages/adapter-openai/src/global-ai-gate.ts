@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
 import OpenAI from 'openai';
+import { currentAgentDiagnostics } from './price-execution-diagnostics';
 
 type Scope = Readonly<{ agent: string; jobId?: string; target?: string }>;
 const scopes = new AsyncLocalStorage<Scope>();
@@ -24,10 +25,18 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
     // Counting cannot generate a response. It still requires a permitted
     // compact job in QA, ahead of financial admission.
     const countOnly = url.pathname === '/v1/responses/input_tokens';
+    const diagnostics = !countOnly ? currentAgentDiagnostics() : undefined;
+    diagnostics?.stage('GLOBAL_AI_GATE');
     const body = typeof init?.body === 'string' ? init.body
       : input instanceof Request && !init?.body ? await input.clone().text() : null;
     const hash = (url.pathname === '/v1/responses' || countOnly) && body
       ? createHash('sha256').update(body).digest('hex') : null;
+    if (diagnostics && body) {
+      try {
+        const model = (JSON.parse(body) as { model?: unknown }).model;
+        if (typeof model === 'string') diagnostics.request(model,createHash('sha256').update(body).digest('hex'));
+      } catch { /* A malformed body is left to the SDK; never log it. */ }
+    }
     let decision: unknown;
     try {
       const response = await send(project+'/rest/v1/rpc/qa_s28_gate_openai_send',{
@@ -42,7 +51,23 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
       throw Error('GLOBAL_AI_GATE_UNAVAILABLE');
     }
     if (decision!=='ALLOWED') throw Error('GLOBAL_AI_GATE_DENIED');
-    return send(input,init);
+    diagnostics?.sending();
+    try {
+      const response = await send(input,init);
+      diagnostics?.received(response.status,response.headers.get('x-request-id'));
+      if (diagnostics && response.ok && response.headers.get('content-type')?.includes('application/json')) {
+        try {
+          const receipt = await response.clone().json() as {id?: unknown; usage?: {input_tokens?: number; output_tokens?: number}};
+          diagnostics.response({id:receipt.id});
+          if (receipt.usage) diagnostics.usage(receipt.usage.input_tokens ?? -1,receipt.usage.output_tokens ?? -1);
+        } catch { /* Metadata remains available even when SDK decoding fails. */ }
+      }
+      if (response.ok) diagnostics?.stage('RESPONSE_PARSING');
+      return response;
+    } catch (error) {
+      diagnostics?.failure(error);
+      throw error;
+    }
   };
 }
 

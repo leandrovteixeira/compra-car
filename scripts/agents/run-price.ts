@@ -24,18 +24,8 @@ import { agentOpenAiApiKey,agentOpenAiSecrets,requireAgentOpenAiApiKey } from '.
 import { officialGwmPricePageForTarget, isCompetingGwmProductPage, resolveGwmPageCandidates, officialGwmProductPriceCoverage } from './gwm-price-sources';
 import { recordEngineeringRunEvent } from './engineering-run-log';
 import { engineeringFailureReason } from './engineering-failure-reason';
-
-function safePriceFailure(error: unknown): string {
-  if (!(error instanceof Error)) return 'PRICE_AGENT_FAILED';
-  const message = error.message.replace(/[\r\n\t]/gu, ' ').slice(0, 1200);
-  if (
-    /^(?:CONNECTOR_READ_FAILED|SUPABASE_AGENT_CONFIG_REQUIRED|BRAND_CONNECTOR_REQUIRED|PRICE_[A-Z_]+|INVALID_AGENT_ARGUMENTS)(?::|$)/u.test(
-      message,
-    )
-  )
-    return 'PRICE_AGENT_FAILED: ' + message;
-  return 'PRICE_AGENT_FAILED';
-}
+import { currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
+import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 
 function parse(args: readonly string[]) {
   const values = args[0] === '--' ? args.slice(1) : [...args];
@@ -172,8 +162,6 @@ async function supplementalMappingSnapshots(
   return out;
 }
 
-type CompactPriceExecution = import('@compra-car/adapter-openai').CompactPriceExecution;
-
 async function operationalResearch(
   env: Readonly<Record<string, string | undefined>>,
   diagnostic: (line: string) => void = () => {},
@@ -307,10 +295,16 @@ export async function runPriceCli(
     agent?: PriceAgent;
     persistence?: Pick<AgentPlatformRepository, 'persistRunBundle'>;
     compactExecution?: CompactPriceExecution;
+    preserveBundle?: (bundle: Awaited<ReturnType<PriceAgent['run']>>['bundle']) => Promise<void>;
   } = {},
 ): Promise<number> {
+  if (!currentPriceDiagnostics()) {
+    return withPriceDiagnostics(new PriceExecutionDiagnostics(null, randomUUID()),
+      () => runPriceCli(args, env, log, root, dependencies));
+  }
+  const diagnostics = currentPriceDiagnostics()!;
   const started = performance.now();
-  const attemptId = randomUUID();
+  const attemptId = diagnostics.snapshot().attemptId;
   let attemptedBrand = 'unknown';
   try {
     const { brand, persistFindings, auditOnly, shadowConnectorRunId } = parse(args);
@@ -402,6 +396,7 @@ export async function runPriceCli(
       });
     }
 
+    diagnostics.stage('SOURCE_RESEARCH');
     const result = await agent.run(
       brand,
       'BR',
@@ -430,6 +425,7 @@ export async function runPriceCli(
     log('PRICE_SOURCE_FIRST_AUDIT ' + JSON.stringify(shadow));
 
     if (telemetry) {
+      diagnostics.stage('PERSIST_MAPPINGS');
       const fingerprintSnapshots = await supplementalMappingSnapshots(result);
       await telemetry.persistMappings(
         'BR',
@@ -438,6 +434,7 @@ export async function runPriceCli(
         result.research.mappings ?? [],
         fingerprintSnapshots,
       );
+      diagnostics.stage('PERSIST_USAGE');
       await telemetry.persistUsage({
         runId: result.bundle.run.id,
         market: 'BR',
@@ -503,6 +500,7 @@ export async function runPriceCli(
       },
     };
 
+    diagnostics.stage('PERSIST_REPORT');
     const directory = resolve(root, '.local-reports/agents/price');
     await mkdir(directory, { recursive: true });
     await writeFile(
@@ -511,11 +509,20 @@ export async function runPriceCli(
     );
 
     if (auditOnly) {
+      diagnostics.stage('PERSIST_RESULT');
+      diagnostics.result(audited.bundle.run.id, 'PERSISTING');
       // QA operational audit: durable run metadata, zero review findings.
-      await persistence!.persistRunBundle({ ...audited.bundle, findings: [] });
+      const bundle = { ...audited.bundle, findings: [] };
+      await dependencies.preserveBundle?.(bundle);
+      await persistence!.persistRunBundle(bundle);
+      diagnostics.result(audited.bundle.run.id, 'PERSISTED');
     }
     if (persistFindings) {
+      diagnostics.stage('PERSIST_RESULT');
+      diagnostics.result(audited.bundle.run.id, 'PERSISTING');
+      await dependencies.preserveBundle?.(audited.bundle);
       await persistence!.persistRunBundle(audited.bundle);
+      diagnostics.result(audited.bundle.run.id, 'PERSISTED');
       // Nonblocking price verification journal: a journal outage must not
       // invalidate a completed discovery or re-apply catalog changes.
       if (telemetry) {
@@ -542,6 +549,7 @@ export async function runPriceCli(
       });
     } catch { /* Engineering telemetry never changes the canonical run outcome. */ }
 
+    log('PRICE_DIAGNOSTIC ' + JSON.stringify(diagnostics.snapshot()));
     log(
       [
         'Run: ' + clean.bundle.run.id,
@@ -592,6 +600,7 @@ export async function runPriceCli(
     );
     return 0;
   } catch (error) {
+    const failure = diagnostics.failure(error);
     try { await recordEngineeringRunEvent(resolve(root,'.local-reports/agents/engineering/run-events.jsonl'),{
       schemaVersion:'engineering-run-event-v1',runId:attemptId,agent:'price',environment:'qa',
       timestamp:new Date().toISOString(),status:'FAILED',durationMs:Math.max(0,performance.now()-started),
@@ -599,7 +608,8 @@ export async function runPriceCli(
       failures:[{targetId:attemptId,brand:attemptedBrand,model:'unknown',sourceType:'agent',
         reason:engineeringFailureReason(error,'price'),sourceStructure:'unknown'}],
     }); } catch { /* preserve original failure */ }
-    log(safePriceFailure(error));
+    log('PRICE_DIAGNOSTIC ' + JSON.stringify(failure));
+    log('PRICE_AGENT_FAILED: ' + failure.code);
     return 1;
   }
 }

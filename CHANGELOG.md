@@ -1,5 +1,16 @@
 # Changelog
 
+- Sprint 28B: diagnóstico no transporte compartilhado, recibo seguro e bundle
+  de recuperação no job existente; autorizador de lote aceita um único SX,
+  preservando budgets, hashes, exclusividade e pausa automática. Leitura de
+  diagnósticos no Flight Control acompanha o Web QA em branch própria.
+
+- Sprint 28B: diagnóstico do primeiro Price pago; metadados seguros de etapa,
+  HTTP, IDs, envio e persistência nos logs e no erro do job. Diferencia falhas
+  do contador, transporte, parsing e gravação, preservando UNKNOWN e bloqueios
+  de repetição. Correção local, testes com SDK simulado no transporte e teste
+  PostgreSQL QA em rollback; sem deploy, nova geração paga ou mudança em Produção.
+
 - Sprint 28A: transporte OpenAI QA condicionado à política persistida
   e ao registro de autorização por envio, em implementação local.
 
