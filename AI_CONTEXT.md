@@ -10,6 +10,12 @@ existente autorizado. Atualiza cobertura parcial e envia mapeamentos a Revisões
 SourceKind OEM_HTML_SPECIFIC e limite MY2027; nenhuma herança entre versões.
 Price pendente é independente de Spec. Ver S28B_AUTOMATIC_SPEC_ENRICHMENT.md.
 
+Worker QA d55081a6/commit4766ff22 ativo; Web43f95314/commit4583b0c7 ativo.
+Loteaa52096d, política88 OPEN/DISABLED/paused=false, aguarda fontes; Gate e
+BudgetOFF. Nenhum jobSpec ou findingSpec novo enquanto fontesPENDING. O lote
+fecha em pausa nos desfechos terminais.39 testes focados +2UX passaram;
+typecheck/build globais passaram; lint/test/format globais têm dívida anterior.
+
 ## 2026-12-12 — Price downstream executado em QA
 
 Preflight oficial dos produtos1240/1241 resolve preços R$278.990/R$233.990 semIA.

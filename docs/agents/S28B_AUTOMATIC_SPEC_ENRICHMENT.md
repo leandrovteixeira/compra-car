@@ -90,3 +90,37 @@ necessárias; nenhuma pesquisa MY/Brand repetida sobre evidência inalterada.
 Produção e Legacy intocados. Tetos US$10/mês, US$1/dia global, US$0,50/dia por
 agente, uma vaga global e uma por marca. Gate permanece OFF; nenhum caminho
 pago ou outro agente é liberado pelo lote Spec determinístico.
+
+## Implantação e lote efetivos
+
+- Worker QA: d55081a6-0997-4ca0-a338-7948d709782f, SUCCESS,
+  commit4766ff22f0bd5c5be97e6b614e3a473e81f182a1. Startup comprovou
+  GLOBAL_AI_GATE_DENIED/NOT_STARTED e providerAttempts=0.
+- Web QA:43f95314-ce4a-4d9f-b522-4b77fef94c05, SUCCESS,
+  commit4583b0c7ab5ee94723e2411c239a4ad573d7511b, página existente publicada.
+- Lote aa52096d-252a-461b-a1bd-40b7b1b4fc9d, política88: OPEN, modeDISABLED,
+  paused=false somente para o escopo determinístico dos dois produtos. Budget
+  OFF e Global AI Gate OFF. Não habilita AUTONOMOUS nem outros agentes pagos.
+  Aguarda as fontes; encerra em pausa após os dois desfechos terminais.
+- Hash congelado1240:d6297b7f130ff8b76fa628280d1995899501e02ec270abe28bd8c7183fac1cb1.
+- Hash congelado1241:032a022762a3b3a4be6944ed3e4d2361792e88d0626154bc88b16e2ceb4c11b1.
+
+Postflight real: os dois envelopes são válidos como pendentes e inválidos para
+execução enquanto não aprovados. Zero decisões de fonte, jobs ou findings de
+extração; Specs válidos1240:0→0 e1241:0→0. Isso é um bloqueio humano legítimo,
+não um resultado de extração concluída. Os quatro campos por versão descritos
+acima são capacidade comprovada em preflight/fixtures, ainda não findings reais.
+
+39 testes focados do Worker e dois do adapter da UX passaram. Typecheck global
+e build passaram; lint global mantém oito erros anteriores de core; testes
+globais,10 falhas/1579 passagens em core; format:check,436 arquivos anteriores.
+Lint dos arquivos alterados passou. Integrações read-only/rollback passaram:
+fonte pendente, hash, pausa, isolamento de Price e papel real service_role. As
+RPCs novas de leitura/execução não são executáveis por anon/authenticated.
+Os advisors mantêm alertas anteriores do projeto; nenhuma tabela/política RLS
+ou exposição pública foi acrescentada.
+
+Saldo conservador oficial:US$0,990869 global/dia,US$9,990869/mês eUS$0,50 por
+agente Spec/dia. Nenhuma reserva foi liberada para chegar a esses valores.
+Próximo evento necessário: decisão real nos dois casos de fonte, já preparada
+na UX. Não é necessária autorização individual de job.
