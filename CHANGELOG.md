@@ -1,5 +1,11 @@
 # Changelog
 
+- Sprint28B: Price concluiu os dois Compass MY2027 em QA, gerando NEW_PRICE
+  R$278.990/R$233.990 sem provedor ou novas reservas; recuperação preserva jobs
+  e falhas SETUP, replanejamento e autopausa comprovados. Recuperadas fontes
+  técnicas oficiais; corrigidos aliases FIPE de chassi/transmissão com testes.
+  Spec/Ford preservam revisões obrigatórias. Reservas Kia UNKNOWN intocadas.
+
 - Sprint 28B: Price source-first integra o lote determinístico e a fila existentes,
   com alvo/hash/preço congelados e envelope zero provedor. Divergências são
   recusadas antes da gravação; bundle e reavaliação preservados no job.

@@ -597,9 +597,7 @@ export async function runPriceCli(
                   ' | ' +
                   item.target +
                   ' | ' +
-                  item.sourceUrl +
-                  ' | ' +
-                  item.sample.replace(/[\r\n]+/gu, ' ').slice(0, 900),
+                  item.sourceUrl,
               ),
             ]
           : []),

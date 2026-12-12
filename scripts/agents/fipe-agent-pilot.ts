@@ -7,6 +7,11 @@ const BASE='https://fipe.parallelum.com.br/api/v2';
 const normalize=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const modelTokens=(s:string)=>normalize(s).split(' ').filter(Boolean);
+// Published FIPE Ranger descriptions use Chassi/Mec./Aut. for CH/MT/AT.
+// Preserve transmission as a required discriminator, including partial candidates.
+const fipeVersionTokens=(s:string)=>modelTokens(s).map(token=>
+  token==='ch'?'chassi':['mec','manual'].includes(token)?'mt':
+  ['aut','automatico','automatica'].includes(token)?'at':token);
 
 function splitCommercialModelYear(version: string) {
   const match = /\s+(19\d{2}|20\d{2}|2100)$/u.exec(version.trim());
@@ -27,8 +32,8 @@ export function fipeDatedVersionMatches(input: {
     return false;
   }
 
-  const required = modelTokens(commercial.version);
-  const source = modelTokens(input.label);
+  const required = fipeVersionTokens(commercial.version);
+  const source = fipeVersionTokens(input.label+' '+input.fuel);
   const fuel = modelTokens(input.fuel);
   if (
     ['flex', 'diesel', 'gasolina'].some(
@@ -43,7 +48,7 @@ export function fipeDatedVersionMatches(input: {
   // terms still distinguish versions such as Longitude and Longitude Night Eagle.
   const descriptiveLabel = input.label.replace(/\b\d[.,]\d{1,2}\b/gu, '');
   const known = new Set([...modelTokens(input.model), ...required]);
-  return modelTokens(descriptiveLabel).every(
+  return fipeVersionTokens(descriptiveLabel).every(
     (token) =>
       known.has(token) ||
       /^(?:t\d{2,4}|[24]x[24]|\d{1,2}v|v[468]|tb|turbo|aut|at|mt|cvt|flex|diesel|gasolina)$/u.test(token),
@@ -90,17 +95,21 @@ export function fipeRangeExtenderDescriptorMatch(input:{
  return /^\d+\s+\d+\s+\d+v$/u.test(label.slice(target.length).trim());
 }
 /** Exact FIPE descriptor checks are separate from commercial labels. */
-export function fipeVersionEvidence(version:string,label:string):{
+export function fipeVersionEvidence(version:string,label:string,fuel=''):{
   strong:boolean;partial:boolean
 }{
- const target=modelTokens(version),source=modelTokens(label);
+ const target=fipeVersionTokens(splitCommercialModelYear(version).version),source=fipeVersionTokens(label+' '+fuel);
+ const transmissionMatches=['mt','at'].every(t=>!target.includes(t)||
+   (source.includes(t)&&!source.includes(t==='mt'?'at':'mt')));
+ const descriptorMatches=['chassi','diesel','flex','gasolina'].every(t=>
+   !target.includes(t)||source.includes(t));
  const trim=target.filter(x=>/^[a-z]{2,5}$/u.test(x)&&
    !['diesel','flex','turbo','at','mt'].includes(x));
  const engine=target.filter(x=>/^\d+$/u.test(x)||/^v\d+$/u.test(x));
  const engineMatches=engine.every(x=>source.includes(x));
  const trimMatches=trim.every(x=>source.includes(x));
- return {strong:engineMatches&&trimMatches&&target.every(x=>source.includes(x)),
-  partial:engineMatches&&trimMatches};
+ return {strong:descriptorMatches&&transmissionMatches&&engineMatches&&trimMatches&&target.every(x=>source.includes(x)),
+  partial:descriptorMatches&&transmissionMatches&&engineMatches&&trimMatches};
 }
 class FipeReadError extends Error {
   constructor(code: string, readonly retryable = false) {
@@ -265,7 +274,7 @@ export async function runFipePilot(
        const labelNorm=normalize(label), versionNorm=normalize(target.official_version_label||'');
        const h6Phev19=normalize(target.model)==='haval h6' &&
          versionNorm==='phev19' && /\\bh6 19\\b/.test(labelNorm);
-       const evidence=fipeVersionEvidence(target.official_version_label||'',label);
+       const evidence=fipeVersionEvidence(target.official_version_label||'',label,String(detail.fuel??''));
        const commercial = splitCommercialModelYear(target.official_version_label ?? '');
        const datedMatch = fipeDatedVersionMatches({
          model: target.model,

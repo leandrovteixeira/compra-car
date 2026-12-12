@@ -1,13 +1,19 @@
 # Contexto para agentes de IA
 
-## 2026-12-12 — Price downstream source-first em validação QA
+## 2026-12-12 — Price downstream executado em QA
 
 Preflight oficial dos produtos1240/1241 resolve preços R$278.990/R$233.990 semIA.
 Lote determinístico existente estendido a Price com envelope0USD/0providerCalls,
 corpo operacional/hash congelados, alvo único e verificação de conteúdo/preço
 antes da persistência. Não há motivo para chamar modelo pago nesse caso.
 IntegraçãoSQLrollback passou para dois jobs, GateOFF, zero reservas e autopausa.
-Ver docs/agents/S28B_AUTOMATIC_DOWNSTREAM.md para hashes e postflight pendente.
+Dois jobs originais concluídos após corrigir guarda de permit pago; falhas SETUP
+preservadas em priorFailures. Findings NEW_PRICE0ac0f7e5/5db72bae aguardam revisão.
+Política83 DISABLED/paused, Gate/BudgetOFF. Sem IA ou novas reservas. Fichas
+técnicas oficiais específicas recuperadas/renderizadas; Spec ainda requer
+intake/validade revisada. Aliases FIPE CH/Chassi e MT/Mec./AT/Aut corrigidos com
+separação de transmissão; Ford segue bloqueado pelas revisões existentes.
+Ver docs/agents/S28B_AUTOMATIC_DOWNSTREAM.md para IDs, hashes, custos e postflight.
 
 ## 2026-12-12 — revisão humana aplicada e replanejamento observado
 

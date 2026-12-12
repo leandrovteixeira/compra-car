@@ -56,3 +56,21 @@ Uma recuperação usa os mesmos jobs, com a falha anterior copiada para
 priorFailures. Só falhas de contexto antes do envio, sem bundle, run, reserva
 ou ALLOWED podem usar a segunda tentativa configurada no limite já existente.
 Jobs concluídos e falhas após envio não entram nessa recuperação.
+
+Price determinístico passa pelo mesmo lote FIPE/MY existente quando a fonte
+oficial resolve identidade/MY/preço. Congela pacote PRICE_SOURCE_FIRST, alvo,
+URL/hash e preço, com maximumUsd=0/maximumProviderCalls=0; contador de tokens
+é não aplicável. Worker valida pacote e resultado antes da persistência.
+Isso evita pagar por identidade já comprovada e mantém Gate/Budget OFF.
+O permit pago continua obrigatório para compact-match/openai. A guarda distingue
+explicitamente esses modos; falhas SETUP sem run/bundle/reserva/ALLOWED admitem
+somente a recuperação pelo limite maxAttempts já existente, no mesmo job e com
+priorFailures. Conclusão reavalia dependências, revisão de preço impede repetição,
+e o lote fecha em pausa. Não muda a autorização financeira de agentes pagos.
+
+Fontes técnicas descobertas não se tornam VERIFIED automaticamente. Os dois
+PDFs Jeep MY2027 são escopados por versão, mas ainda exigem intake/revisão
+existentes; fontes Sport/Longitude não são herdadas por Blackhawk/Série S.
+Aliases semânticos FIPE só produzem candidatos de revisão e preservam a
+distinção de transmissão, combustível, motor e MY. Evidência Raptor2026 não
+libera2027; nenhuma revisão humana é substituída por pesquisa técnica.
