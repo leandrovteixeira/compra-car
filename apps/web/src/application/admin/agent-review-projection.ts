@@ -256,6 +256,12 @@ export function buildReviewProjection(
           discovery='Identidade MMV pendente · MY identificado';
           recommendation='Resolver identidade no MMV antes de vincular o ano-modelo';
         }
+        if(f.finding_type==='PRODUCT_YEAR_UNCERTAIN'){
+          kind='MODEL_YEAR_NEW';
+          businessKey=JSON.stringify(['MODEL_YEAR_UNCERTAIN',baseKey,key(v),f.subject.mmvId??'']);
+          discovery='Ano-modelo não comprovado';
+          recommendation='Complementar evidências antes de propor um ano-modelo';
+        }
         if(f.finding_type==='NEW_PRODUCT_YEAR'||f.finding_type==='NEW_MODEL_YEAR'){
           if(reason==='CONFIRMED_MODEL_YEAR')continue;
           kind='MODEL_YEAR_NEW';

@@ -1,5 +1,9 @@
 # Changelog
 
+- Sprint 28B: Revisões exibe PRODUCT_YEAR_UNCERTAIN com evidências e histórico,
+  sem oferecer aplicação de ano-modelo ausente. Validada a projeção dos cinco
+  findings reais do lote MY QA: duas propostas MY2027 e três incertezas.
+
 - Sprint 28B: Flight Control mostra etapa, HTTP, IDs e estado de envio/resultado
   nas exceções persistidas, com campos permitidos e sem renderizar bodies,
   prompts ou propriedades desconhecidas. Sem novos controles administrativos.

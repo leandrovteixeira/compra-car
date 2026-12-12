@@ -31,6 +31,16 @@ const runs=new Map<string,LegacyRun>([
 ]);
 
 describe('Sprint 26 human review inbox projection',()=>{
+  it('keeps unresolved MY evidence visible without inventing an applicable year proposal',()=>{
+    const uncertain=finding({id:'uncertain-my',run_id:'r3',finding_type:'PRODUCT_YEAR_UNCERTAIN',
+      subject:{brand:'Ford',model:'Ranger',officialVersionLabel:'XL CH MT',mmvId:'canonical',modelYear:null},
+      proposal:null,payload:{reasonCode:'INSUFFICIENT_YEAR_EVIDENCE'}});
+    const {cases}=buildReviewProjection([uncertain],runs,new Map());
+    expect(cases).toHaveLength(1);
+    expect(cases[0]).toMatchObject({kind:'MODEL_YEAR_NEW',discovery:'Ano-modelo não comprovado',
+      finding:{finding_type:'PRODUCT_YEAR_UNCERTAIN',proposal:null}});
+    expect(cases[0]?.recommendation).toContain('evidências');
+  });
   it('splits each version into one case and prioritizes complete source snapshots',()=>{
     const old=finding({id:'old',run_id:'r1',created_at:'2026-10-08T10:00:00Z'});
     const rich=finding({id:'rich',run_id:'r2',

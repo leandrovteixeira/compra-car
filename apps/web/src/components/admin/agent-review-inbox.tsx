@@ -649,7 +649,14 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                 <p className="w-full text-xs text-[#526670]">Sem evidência para classificar. Permanecerá pendente.</p>:null}
             </form>
           ):null}
-          {row.caseKind==='MODEL_YEAR_NEW'?(
+          {row.findingType==='PRODUCT_YEAR_UNCERTAIN'?(
+            <div className="mt-3 space-y-2 text-sm text-text-secondary">
+              <p>O ano-modelo permanece desconhecido. Complemente as evidências antes de aplicar um MY.</p>
+              <a className="text-[#A9541B] underline" onClick={event=>event.stopPropagation()}
+                href={'/admin/agents/findings/'+encodeURIComponent(detail.findingId)}>Revisar evidências e histórico</a>
+            </div>
+          ):null}
+          {row.caseKind==='MODEL_YEAR_NEW'&&row.findingType!=='PRODUCT_YEAR_UNCERTAIN'?(
             <form action={yearAction} className="mt-3 flex flex-wrap gap-2"
               onClick={event=>event.stopPropagation()}>
               <input type="hidden" name="findingId" value={detail.findingId}/>

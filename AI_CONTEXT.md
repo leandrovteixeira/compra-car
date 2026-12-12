@@ -1,5 +1,13 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: incertezas MY em Revisões QA
+
+Projeção existente agora inclui PRODUCT_YEAR_UNCERTAIN; drawer não oferece
+aplicação de MY ausente. Sem novo tipo de controle, fila ou mutação de catálogo.
+Conferência com os cinco findings reais do lote 45eabcfb… passou: duas propostas
+MY2027 e três incertezas. Teste novo passou; suíte do módulo mantém três falhas
+da base em outros cenários. Typecheck/build e lint dos arquivos alterados passaram.
+
 ## 2026-12-12 — Sprint 28B: Web QA publicado
 
 Deployment d62ba988-8ceb-4883-879d-c1ab20977152, código dd0aa757, SUCCESS,
