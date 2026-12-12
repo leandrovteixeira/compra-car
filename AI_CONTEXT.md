@@ -2,6 +2,9 @@
 
 ## 2026-12-12 — Sprint 28B: SX recuperado e integração MY
 
+Worker final 6271b2ff-2473-4c25-9daf-918e653bb4fc SUCCESS, commit 8c798857.
+Startup pós-publicação: Gate OFF, providerAttempts=0; loop iniciado normalmente.
+
 Nova autorização SX 69c3e0e6-dfd1-4f60-ae6b-74655cf4fe79 abriu revisão 47;
 job 11006ef3-f421-49e8-ae24-192c52616110 COMPLETED no Worker 69cf349b/8b737397.
 HTTP200, hash 11c78e0d84a57fc2780322fc6d734d81b45d9ca0c10a3527c03494d9f44a434e,

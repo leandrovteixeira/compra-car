@@ -1,5 +1,13 @@
 # Sprint 28B — recuperação operacional em QA
 
+Worker final: deployment `6271b2ff-2473-4c25-9daf-918e653bb4fc`, SUCCESS,
+commit `8c7988571b1c0ef9e7877ebb1685add0bfc770e1`, branch
+`fix/s28b-price-recovery`. Build Linux passou com 33 testes OpenAI, dois
+recibos Supabase, 23 testes Worker e quatro typechecks de pacotes.
+Startup às 15:19:27 confirmou `QA_GATE_POSTFLIGHT WORKER OFF providerAttempts=0`;
+loop iniciou normalmente. O SX abaixo executou no deployment anterior com
+a mesma correção de cache; o deployment final acrescenta o encaminhamento MY.
+
 Em 12/12/2026 às 15:07 (Brasília), o SX Prestige 2027, produto 1233,
 concluiu no Worker QA `69cf349b-0445-4d97-830e-554de6abccca`, commit
 `8b737397f31fe059b1a5eeb6f53df3cc42cb65c3`. Produção e Legacy preservados.
@@ -85,8 +93,8 @@ integrar esses contratos e resolver revisões/fontes, sem mecanismo paralelo.
 - Typecheck global: nove tarefas passaram. Build global passou.
 - pnpm lint executado: oito erros preexistentes em core.
 - pnpm test executado: 1573 passaram, dez falharam em core, mesmos testes da base.
-- pnpm format:check executado: 437 arquivos inicialmente apontados, incluindo
-  um novo arquivo depois formatado; não se reformata o legado da branch.
+- pnpm format:check executado: 436 arquivos da base continuam apontados após
+  formatação dos arquivos novos; não se reformata o legado da branch.
 - Rollback de lote sintético agora rejeita PRICE_BATCH_STALE_SCOPE, pois o
   novo finding real exige revisão. Não se removeu o bloqueio para repetir teste.
 - Integração read-only `scripts/agents/test/s28b-price-operational-postflight.sql`
