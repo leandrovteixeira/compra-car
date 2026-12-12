@@ -16,6 +16,36 @@ const qa = {
 const url = 'https://api.openai.com/v1/responses';
 
 describe('QA OpenAI transport gate', () => {
+  it('records safe shared transport failures for services outside the Worker context', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    try {
+      const send: typeof fetch = async (input) =>
+        String(input).includes('/rpc/')
+          ? Response.json('ALLOWED')
+          : Response.json(
+              { error: { message: 'secret-provider-body' } },
+              { status: 500, headers: { 'x-request-id': 'req_external' } },
+            );
+      await guardedOpenAiFetch(
+        'WATCHER_AI',
+        send,
+        qa,
+      )(url, { method: 'POST', body: JSON.stringify({ model: 'gpt-5.6-luna' }) });
+      const record = log.mock.calls
+        .map(([line]) => String(line))
+        .find((line) => line.startsWith('AGENT_DIAGNOSTIC '))!;
+      expect(JSON.parse(record.slice(17))).toMatchObject({
+        agent: 'WATCHER_AI',
+        code: 'AGENT_HTTP_500',
+        stage: 'PROVIDER_TRANSPORT',
+        sendState: 'RESPONSE_RECEIVED',
+        providerRequestId: 'req_external',
+      });
+      expect(record).not.toContain('secret-provider-body');
+    } finally {
+      log.mockRestore();
+    }
+  });
   it('shares safe transport diagnostics across paid agent scopes', async () => {
     for (const agent of ['MMV_DISCOVERY', 'BRAND_CONNECTOR', 'SPEC_INTELLIGENCE', 'PRODUCT_YEAR']) {
       const diagnostic = new AgentExecutionDiagnostics('job', 'attempt', agent);

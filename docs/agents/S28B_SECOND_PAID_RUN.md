@@ -35,7 +35,7 @@ Pré-lote: política 38 DISABLED/paused, budget OFF, zero jobs ativos;
 SX elegível com evidenceVersion 726f9a9cddd53b1125bf552b3a3f5e1f e sem job anterior.
 ## Resultado efetivo
 
-Worker: deployment bc0585fb-f67e-419c-8396-5871ceacab9c, commit cca08722.
+Worker que executou o SX: deployment bc0585fb-f67e-419c-8396-5871ceacab9c, commit cca08722.
 Web: deployment d62ba988-8ceb-4883-879d-c1ab20977152, commit dd0aa757.
 Ambos SUCCESS; startup confirmou Gate OFF e SHA esperado antes do lote.
 
@@ -85,7 +85,7 @@ Próximos especialistas para o SX: FIPE/MY não elegíveis porque já há MY can
 Spec não elegível (SPEC_SOURCE_NOT_APPLICABLE), requer fonte aplicável/revisada.
 Essas consultas foram read-only; nenhum outro agente pago foi ativado.
 
-Validação final: 32 testes OpenAI, 22 testes Worker, 28 Web,
+Validação final: 33 testes OpenAI, 22 testes Worker, 28 Web,
 2 testes de recibo Supabase e 2 testes idempotentes aprovados; builds e typechecks
 locais e hospedados passaram. Verificações globais permanecem com 8 erros de
 lint no core, 10 falhas funcionais + 3 timeouts no core e 436 arquivos apontados
@@ -101,3 +101,11 @@ deployment Web efetivo foi confirmado; o diagnóstico real foi consultado no DB.
 
 Arquivo da migração alinhado à versão efetivamente registrada pelo MCP no
 histórico QA (20261212163412), sem reaplicar SQL ou editar o histórico remoto.
+
+Correção de compatibilidade publicada no Worker 2919cf08-2b27-46f1-97be-3927979d101b,
+commit 7d6168e1, SUCCESS, sem nova geração. O transporte compartilhado também
+registra metadados seguros no runtime quando um serviço chama o SDK fora do
+contexto do Worker; dentro de jobs o diagnóstico continua anexado ao erro/job.
+Não se cria registro financeiro ou fila para chamadas sem job. Outros agentes
+pagos não foram executados; seus serviços separados exigem incorporar a biblioteca
+atualizada quando forem publicados.

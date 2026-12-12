@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import OpenAI from 'openai';
-import { currentAgentDiagnostics } from './price-execution-diagnostics';
+import { currentAgentDiagnostics, AgentExecutionDiagnostics } from './price-execution-diagnostics';
 
 type Scope = Readonly<{ agent: string; jobId?: string; target?: string }>;
 const scopes = new AsyncLocalStorage<Scope>();
@@ -25,7 +25,13 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
     // Counting cannot generate a response. It still requires a permitted
     // compact job in QA, ahead of financial admission.
     const countOnly = url.pathname === '/v1/responses/input_tokens';
-    const diagnostics = !countOnly ? currentAgentDiagnostics() : undefined;
+    const parentDiagnostics = currentAgentDiagnostics();
+    const diagnostics = !countOnly ? parentDiagnostics ??
+      new AgentExecutionDiagnostics(scope?.jobId ?? null,randomUUID(),scope?.agent ?? agent) : undefined;
+    const recordFailure = (error: unknown) => {
+      const snapshot = diagnostics?.failure(error);
+      if (snapshot && !parentDiagnostics) console.error('AGENT_DIAGNOSTIC ' + JSON.stringify(snapshot));
+    };
     diagnostics?.stage('GLOBAL_AI_GATE');
     const body = typeof init?.body === 'string' ? init.body
       : input instanceof Request && !init?.body ? await input.clone().text() : null;
@@ -48,13 +54,20 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
       if (!response.ok) throw Error('POLICY_READ_FAILED');
       decision=await response.json();
     } catch {
-      throw Error('GLOBAL_AI_GATE_UNAVAILABLE');
+      const error = Error('GLOBAL_AI_GATE_UNAVAILABLE');
+      recordFailure(error);
+      throw error;
     }
-    if (decision!=='ALLOWED') throw Error('GLOBAL_AI_GATE_DENIED');
+    if (decision!=='ALLOWED') {
+      const error = Error('GLOBAL_AI_GATE_DENIED');
+      recordFailure(error);
+      throw error;
+    }
     diagnostics?.sending();
     try {
       const response = await send(input,init);
       diagnostics?.received(response.status,response.headers.get('x-request-id'));
+      if (!response.ok) recordFailure({status:response.status,request_id:response.headers.get('x-request-id')});
       if (diagnostics && response.ok && response.headers.get('content-type')?.includes('application/json')) {
         try {
           const receipt = await response.clone().json() as {id?: unknown; usage?: {input_tokens?: number; output_tokens?: number}};
@@ -63,9 +76,11 @@ export function guardedOpenAiFetch(agent: string, send: typeof fetch = fetch,
         } catch { /* Metadata remains available even when SDK decoding fails. */ }
       }
       if (response.ok) diagnostics?.stage('RESPONSE_PARSING');
+      if (response.ok && diagnostics && !parentDiagnostics)
+        console.info('AGENT_DIAGNOSTIC ' + JSON.stringify(diagnostics.snapshot()));
       return response;
     } catch (error) {
-      diagnostics?.failure(error);
+      recordFailure(error);
       throw error;
     }
   };
