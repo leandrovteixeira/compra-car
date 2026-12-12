@@ -53,6 +53,10 @@ function run(sources = [source], target = mmv) {
   });
 }
 describe('MY evidence reuse', () => {
+  it('deduplicates shared evidence across resolved variants before persistence', () => {
+    const missingYear = { ...source, candidate: { ...source.candidate, modelYear: null } };
+    expect(run([missingYear, missingYear]).findings[0]?.evidence).toHaveLength(1);
+  });
   it('proposes MY with canonical identity and provenance, always for human review', () => {
     const bundle = run();
     expect(bundle.findings[0]?.finding).toMatchObject({

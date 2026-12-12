@@ -14,6 +14,16 @@ export type ModelYearReuseSource = Readonly<{
   candidate: Readonly<Record<string, unknown>>;
   evidence: readonly ProductEvidence[];
 }>;
+function distinctEvidence(evidence: readonly ProductEvidence[]): readonly ProductEvidence[] {
+  return [
+    ...new Map(
+      evidence.map((item) => [
+        JSON.stringify([item.url, item.title, item.excerpt, item.evidenceType, item.sourceKind]),
+        item,
+      ]),
+    ).values(),
+  ];
+}
 const key = (value: string) =>
   value
     .normalize('NFKD')
@@ -75,7 +85,7 @@ export function reuseModelYearEvidence(
         productionYear: null,
         modelYear: year,
         confidence: typeof c.confidence === 'number' ? Math.min(1, Math.max(0, c.confidence)) : 0.8,
-        evidence: proven,
+        evidence: distinctEvidence(proven),
       },
     ];
   });
@@ -97,7 +107,7 @@ export function reuseModelYearEvidence(
     productionYear: null,
     modelYear: null,
     confidence: 0.5,
-    evidence: input.sources.flatMap((s) => s.evidence),
+    evidence: distinctEvidence(input.sources.flatMap((s) => s.evidence)),
   };
   const discovery: CurrentMmvDiscoverySnapshot = {
     schemaVersion: '20C.1',

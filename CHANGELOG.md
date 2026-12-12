@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint 28B: cinco jobs MY concluídos em QA sem provedor: duas propostas MY2027
+  e três incertezas. Recuperada falha real de permissão de contexto preservando
+  os mesmos jobs e sua auditoria; lote encerrado e pausa restaurada. Spec/Price
+  reavaliados e bloqueados pela revisão MY. Price e reservas UNKNOWN intactos.
+
 - Sprint 28B: lote FIPE existente admite MY por evidências MMV, usando a mesma
   fila e os oito switches. Propostas e incertezas seguem para Revisões, sem
   pesquisa paga ou aplicação automática; resultados e reavaliação de Spec/Price

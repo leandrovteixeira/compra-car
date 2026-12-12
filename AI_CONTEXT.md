@@ -1,5 +1,17 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: cinco MY concluídos em QA
+
+Worker abfc548e/d4d2e873 executou cinco MY pela fila existente após corrigir
+permissão service_role (SQLSTATE 42501). Mesmo job recuperado, falha original
+preservada, sem SDK/envio/reserva. Lote 45eabcfb… CLOSED, política final 71
+DISABLED/paused, Budget OFF, maxAttempts normal 1 e oito switches preservados.
+Dois NEW_PRODUCT_YEAR MY2027 (Jeep Blackhawk/Serie S) e três PRODUCT_YEAR_UNCERTAIN
+(Ford XL CH AT/MT e Raptor). Todos aguardam revisão; nenhum MY aplicado.
+Spec/Price reavaliados: CANONICAL_MY_REVIEW_REQUIRED nos cinco. Cobertura canônica
+6/20, propostas MY 8/20; EX e SX/UNKNOWN US$0,009131 preservados.
+Ver docs/agents/S28B_MULTI_AGENT_OPERATIONAL_RESULT.md e ADR da integração.
+
 ## 2026-12-12 — Sprint 28B: MY na orquestração existente
 
 Reutilização determinística MY implementada para MMVs ativos, com prova

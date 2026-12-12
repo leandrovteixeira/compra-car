@@ -39,3 +39,13 @@ Rollback operacional: manter política DISABLED/paused; nenhuma geração paga
 é necessária para recuperar um bundle já persistido. A migração altera
 funções existentes e acrescenta apenas leitura de evidências e reavaliação de
 dependências; não modifica Produção, Legacy ou decisões humanas.
+
+O primeiro lote MY expôs uma permissão ausente na chamada aninhada de
+qa_s28_price_batch_job_allowed pela role service_role. Os cinco jobs falharam
+em SOURCE_RESEARCH, NOT_STARTED/NOT_PERSISTED, sem reserva ou run. A permissão
+de EXECUTE foi concedida apenas à role de servidor, sem SECURITY DEFINER na
+leitura e sem acesso público adicional. A reprodução passou a usar a role real.
+Uma recuperação usa os mesmos jobs, com a falha anterior copiada para
+priorFailures. Só falhas de contexto antes do envio, sem bundle, run, reserva
+ou ALLOWED podem usar a segunda tentativa configurada no limite já existente.
+Jobs concluídos e falhas após envio não entram nessa recuperação.

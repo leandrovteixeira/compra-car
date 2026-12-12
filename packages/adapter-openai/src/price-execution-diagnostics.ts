@@ -41,6 +41,10 @@ const storage = new AsyncLocalStorage<PriceExecutionDiagnostics>();
 const id = (value: unknown) =>
   typeof value === 'string' && /^[a-zA-Z0-9_-]{1,160}$/u.test(value) ? value : null;
 const knownCodes = new Set([
+  'MODEL_YEAR_CONTEXT_PERMISSION_DENIED',
+  'MODEL_YEAR_CONTEXT_READ_FAILED',
+  'MODEL_YEAR_REUSE_NOT_CURRENT',
+  'MODEL_YEAR_CANONICAL_MMV_REQUIRED',
   'COST_FROZEN_PRICE_SCOPE_MISMATCH',
   'COST_PREVIEW_HASH_MISMATCH',
   'COST_REQUEST_ALREADY_ATTEMPTED',

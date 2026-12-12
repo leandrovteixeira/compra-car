@@ -7,8 +7,13 @@ export class ModelYearReuseSupabaseAdapter {
   constructor(private readonly client: LegacySupabaseClient) {}
   async read(jobId: string) {
     const { data, error } = await this.client.rpc('qa_s28b_read_my_job', { p_job: jobId });
+    if (error)
+      throw new Error(
+        error.code === '42501'
+          ? 'MODEL_YEAR_CONTEXT_PERMISSION_DENIED'
+          : 'MODEL_YEAR_CONTEXT_READ_FAILED',
+      );
     if (
-      error ||
       !data ||
       typeof data.mmvId !== 'string' ||
       typeof data.evidenceVersion !== 'string' ||
