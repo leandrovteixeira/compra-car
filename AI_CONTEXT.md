@@ -2,6 +2,10 @@
 
 ## 2026-12-12 — Sprint 28B: incertezas MY em Revisões QA
 
+Web final 153bc73e-3e4e-46b0-9222-db2def95de54 SUCCESS, código 6c64ee3d,
+health HTTP200. Startup SHA alinhado ao commit publicado; build direto Next
+exige .next/BUILD_ID. Política QA final 71 DISABLED/paused e Budget OFF.
+
 Projeção existente agora inclui PRODUCT_YEAR_UNCERTAIN; drawer não oferece
 aplicação de MY ausente. Sem novo tipo de controle, fila ou mutação de catálogo.
 Conferência com os cinco findings reais do lote 45eabcfb… passou: duas propostas
