@@ -124,3 +124,9 @@ Saldo conservador oficial:US$0,990869 global/dia,US$9,990869/mês eUS$0,50 por
 agente Spec/dia. Nenhuma reserva foi liberada para chegar a esses valores.
 Próximo evento necessário: decisão real nos dois casos de fonte, já preparada
 na UX. Não é necessária autorização individual de job.
+
+Na branch da UX, typecheck/build e os dois testes do adapter também passaram.
+Os checks globais dessa branch anterior de QA continuam não verdes: nove
+falhas de teste em sete arquivos de core e247 arquivos fora de formato; o lint
+global também falhou. Nenhum arquivo protegido ou não relacionado foi corrigido
+para ocultar essa dívida. Ambas as worktrees foram revisadas e publicadas.
