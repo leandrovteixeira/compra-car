@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint28B: fontes oficiais Compass1240/1241 vinculadas por MMV/MY na revisão
+  existente. Spec determinístico integrado ao lote/dispatcher, com hashes,
+  dependência de aprovação real, findings, bundle e Catalog Completion parcial.
+  Revisões Price/Spec isoladas; nenhuma chamada paga ou aprovação pelo agente.
+
 - Sprint28B: Price concluiu os dois Compass MY2027 em QA, gerando NEW_PRICE
   R$278.990/R$233.990 sem provedor ou novas reservas; recuperação preserva jobs
   e falhas SETUP, replanejamento e autopausa comprovados. Recuperadas fontes

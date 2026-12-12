@@ -74,3 +74,17 @@ existentes; fontes Sport/Longitude não são herdadas por Blackhawk/Série S.
 Aliases semânticos FIPE só produzem candidatos de revisão e preservam a
 distinção de transmissão, combustível, motor e MY. Evidência Raptor2026 não
 libera2027; nenhuma revisão humana é substituída por pesquisa técnica.
+
+No marco Spec, a revisão de validade S27F existente aceita o vínculo Jeep por
+documento/versão/MY e mantém o piloto Ford. OEM_HTML_SPECIFIC já era um escopo
+do contrato; não se cria novo controle. Pacotes source-first de custo zero usam
+o lote existente, podem aguardar a decisão de fonte e só materializam após a
+aprovação real. O trigger existente replaneja e o claim compartilhado despacha
+sequencialmente. Identidade, hash técnico, hash do PDF e escopo são revalidados
+no start. A chave técnica independe de preço e evita repetir documentos válidos.
+
+PDF raster não justifica cobrar por dados já disponíveis na versão oficial.
+A primeira extração é parcial e determinística; OCR completo não está incluído.
+Aliases/valores novos continuam nas regras canônicas de revisão. Cobertura
+pendente é registrada no Catalog Completion existente e não conta como valor
+válido. Os bloqueios de revisão de uma etapa não contaminam a outra.

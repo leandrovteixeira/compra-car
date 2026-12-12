@@ -1,5 +1,15 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Spec Jeep preparado para decisão real
+
+Fontes1240/1241 vinculadas em agent_spec_documents/source_validities e na UX
+existente. Casos01362f9e/9c1dbcb5 ainda aguardam operador; não aprovar por ele.
+Novo handler source-first usa quatro campos oficiais explícitos por versão,
+sem OpenAI/OCR completo, condicionado a fonte VERIFIED/revisão APPROVED e lote
+existente autorizado. Atualiza cobertura parcial e envia mapeamentos a Revisões.
+SourceKind OEM_HTML_SPECIFIC e limite MY2027; nenhuma herança entre versões.
+Price pendente é independente de Spec. Ver S28B_AUTOMATIC_SPEC_ENRICHMENT.md.
+
 ## 2026-12-12 — Price downstream executado em QA
 
 Preflight oficial dos produtos1240/1241 resolve preços R$278.990/R$233.990 semIA.

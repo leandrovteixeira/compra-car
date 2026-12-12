@@ -12,6 +12,7 @@ import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
 import { validatePriceExecutionMode } from './price-source-first-envelope';
+import {runJeepSpecSourceJob} from './jeep-spec-source-job';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
@@ -93,6 +94,9 @@ type JobRow = {
     specInboxConfiguratorReview?: SpecConfiguratorReviewInput;
     specDocumentSemanticReplayRunId?: string;
     specCarryoverProductId?: number;
+    specSourceFirst?: boolean;
+    specSourceValidityId?: string;
+    frozenSpec?: {wire:string};
     xlsAliasReusePreviewOnly?: boolean;
     xlsAliasReuseFusionRunId?: string;
     xlsReviewPreviewOnly?: boolean;
@@ -240,6 +244,16 @@ async function execute(job: JobRow) {
   // extracted, verified and bound to the actual Ford MY and product.
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
+    if(job.input.specSourceFirst===true){
+      if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||job.brand!=='Jeep')
+        throw Error('SPEC_SOURCE_SCOPE_INVALID');
+      const result=await runJeepSpecSourceJob({db:client,jobId:job.id,createdAt:job.created_at,
+        preserve:bundle=>preserveExecution(bundle,'agentRecoveryBundle')});
+      currentPriceDiagnostics()?.stage('COMPLETE_JOB');
+      await complete(job.id,result.runId);await journal('SUCCESS',result.runId);
+      log('Jeep Spec source-first: '+JSON.stringify(result));
+      return;
+    }
     if(job.input.leapmotorConfiguratorSpec){
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||
         job.brand!=='Leapmotor')
