@@ -64,6 +64,12 @@ política83, DISABLED/paused, Budget OFF e oito switches preservados.
 O replanejamento após cada conclusão ficou no job: Spec sem fonte revisada;
 Price bloqueado pela nova revisão pendente, sem duplicação.
 
+Implantação final de consolidação/aliases FIPE: deployment
+9e9f4bbb-55ee-4d6c-95d0-83c3c957c0fa, SUCCESS, commit
+1b6e01eb0be33b7d0ee007aa6109e7bb16adab03. Os logs operacionais deixam de imprimir
+amostras de HTML de diagnósticos de pesquisa; preservam motivo/alvo/fonte.
+Nenhum job adicional foi aberto para validar essa publicação.
+
 Custo máximo, estimado e de provedor deste lote: US$0; nenhuma reserva nova.
 As três reservas Kia UNKNOWN permanecem US$0,009131, actual_cost_usd null.
 Não se atribui cobrança individual ou custo zero às tentativas Kia. A função
@@ -128,7 +134,8 @@ complementar está documentada para revisão, sem um loop de pesquisas.
 - Postflight SQL read-only passou: runs, findings, bundle, auditoria, limites,
   ausência de envio autorizado, reservas Kia e autopausa comprovados.
 - Typecheck global e build passaram. Lint global encontrou oito erros existentes
-  em core; testes globais, 12 falhas em11 arquivos de core (1577 passaram);
+  em core; última execução global,13 falhas em11 arquivos de core (1576 passaram,
+  incluindo três timeouts de mapeamento comercial; primeira execução:12 falhas);
   format:check,436 arquivos anteriores fora de formato. Lint dos componentes
   alterados passou; a baseline global permanece PENDENTE, sem limpeza fora do escopo.
 - Desenvolvimento local Node24 emite warning de engine22; gates de build do
