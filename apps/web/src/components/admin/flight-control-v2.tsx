@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AgentExecutionDiagnostic } from './agent-execution-diagnostic';
 import type { ReactNode } from 'react';
 import type { FlightPolicy } from '@compra-car/adapter-supabase';
 import {
@@ -505,6 +506,7 @@ export function FlightExceptionsV2({
           code,
           date: job.completedAt ?? job.createdAt,
           reference: job.runId,
+          diagnostic: job.error?.diagnostic ?? job.input.executionDiagnostic,
         };
       }),
     ...(handoffs?.items ?? [])
@@ -520,6 +522,7 @@ export function FlightExceptionsV2({
         code: item.taskType + ' / ' + item.status,
         date: item.updatedAt,
         reference: null,
+        diagnostic: null,
       })),
     ...[
       ...new Map(
@@ -540,6 +543,7 @@ export function FlightExceptionsV2({
       code: 'UNKNOWN · Reserva ' + money(row.reservedUsd),
       date: null,
       reference: row.runId,
+      diagnostic: null,
     })),
   ];
   if (!jobs || !handoffs || !budgets) {
@@ -569,6 +573,7 @@ export function FlightExceptionsV2({
                       <FlightReadDrawer label="Detalhes" title={row.problem}>
                         <p>Referência {row.key}</p>
                         <p>Código técnico {row.code}</p>
+                        <AgentExecutionDiagnostic value={row.diagnostic} />
                         <p>Registrado {row.date ? timestamp(row.date) : 'data indisponível'}</p>
                         {row.reference && (
                           <Link className="underline" href={'/admin/agents/runs/' + row.reference}>
