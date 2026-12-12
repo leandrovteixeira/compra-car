@@ -11,7 +11,7 @@ import { ModelYearReuseSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
-import { readSourceFirstPriceEnvelope } from './price-source-first-envelope';
+import { validatePriceExecutionMode } from './price-source-first-envelope';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
@@ -570,8 +570,7 @@ async function execute(job: JobRow) {
   const boundedCompact=job.job_type==='PRICE_INTELLIGENCE'&&job.input.provider==='compact-match'&&
     (env.QA_S28_BUDGET_CONTROL==='1' ||
       (job.input.priceBatchApproval !== undefined && job.input.frozenPrice !== undefined));
-  if ((job.input.supervisedPrice === true || job.input.frozenPrice !== undefined) &&
-    !boundedCompact) throw Error('COST_POLICY_NOT_ACTIVE');
+  const sourceFirstEnvelope = validatePriceExecutionMode(job.input, boundedCompact);
   let reservation=paid&&!boundedCompact
     ?await reserveAgentPilotBudget(client as unknown as AgentBudgetClient,job)
     :null;
@@ -684,8 +683,6 @@ async function execute(job: JobRow) {
         : { ...env, PRICE_AGENT_COMPACT_MATCH_ENABLED: '0',
             PRICE_AGENT_LLM_ENABLED: '0', PRICE_AGENT_HARD_COST_CAP_USD: '2' };
     let compactExecution: CompactPriceExecution|undefined;
-    const sourceFirstEnvelope = job.input.provider==='source-first'
-      ? readSourceFirstPriceEnvelope(job.input.frozenPrice?.wire??'',job.input.expectedRequestHash??'') : undefined;
     if(boundedCompact){
       if(!/^[a-f0-9]{64}$/u.test(job.input.expectedRequestHash??''))
         throw Error('COST_PREVIEW_HASH_REQUIRED');

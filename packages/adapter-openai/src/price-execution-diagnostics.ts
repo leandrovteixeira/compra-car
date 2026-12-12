@@ -41,6 +41,7 @@ const storage = new AsyncLocalStorage<PriceExecutionDiagnostics>();
 const id = (value: unknown) =>
   typeof value === 'string' && /^[a-zA-Z0-9_-]{1,160}$/u.test(value) ? value : null;
 const knownCodes = new Set([
+  'COST_POLICY_NOT_ACTIVE',
   'MODEL_YEAR_CONTEXT_PERMISSION_DENIED',
   'MODEL_YEAR_CONTEXT_READ_FAILED',
   'MODEL_YEAR_REUSE_NOT_CURRENT',

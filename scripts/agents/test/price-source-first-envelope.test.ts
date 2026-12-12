@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assertSourceFirstPriceResult,
   readSourceFirstPriceEnvelope,
+  validatePriceExecutionMode,
   type SourceFirstPriceEnvelope,
 } from '../price-source-first-envelope';
 import type { PriceAgent } from '@compra-car/core/agents';
@@ -49,6 +50,24 @@ function result() {
   };
 }
 describe('source-first Price zero-provider envelope', () => {
+  it('admits frozen source-first work without a paid permit and keeps paid work closed', () => {
+    const wire = JSON.stringify(frozen);
+    expect(
+      validatePriceExecutionMode(
+        { provider: 'source-first', frozenPrice: { wire }, expectedRequestHash: hash(wire) },
+        false,
+      ),
+    ).toEqual(frozen);
+    expect(() =>
+      validatePriceExecutionMode({ provider: 'compact-match', frozenPrice: { wire } }, false),
+    ).toThrow('COST_POLICY_NOT_ACTIVE');
+    expect(() =>
+      validatePriceExecutionMode(
+        { provider: 'source-first', frozenPrice: { wire }, expectedRequestHash: '0'.repeat(64) },
+        false,
+      ),
+    ).toThrow('COST_PREVIEW_HASH_MISMATCH');
+  });
   it('accepts only frozen zero-cost zero-call identity envelopes', () => {
     const wire = JSON.stringify(frozen);
     expect(readSourceFirstPriceEnvelope(wire, hash(wire))).toEqual(frozen);

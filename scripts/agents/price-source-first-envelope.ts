@@ -40,6 +40,26 @@ export function readSourceFirstPriceEnvelope(wire: string, hash: string): Source
     throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
   return value;
 }
+/** A frozen operational packet must never be mistaken for a paid permit. */
+export function validatePriceExecutionMode(
+  input: {
+    provider?: string;
+    frozenPrice?: { wire?: string };
+    expectedRequestHash?: string;
+    supervisedPrice?: boolean;
+  },
+  boundedCompact: boolean,
+): SourceFirstPriceEnvelope | undefined {
+  if (input.provider === 'source-first') {
+    return readSourceFirstPriceEnvelope(
+      input.frozenPrice?.wire ?? '',
+      input.expectedRequestHash ?? '',
+    );
+  }
+  if ((input.supervisedPrice === true || input.frozenPrice !== undefined) && !boundedCompact)
+    throw Error('COST_POLICY_NOT_ACTIVE');
+  return undefined;
+}
 export function assertSourceFirstPriceResult(
   result: Awaited<ReturnType<PriceAgent['run']>>,
   frozen: SourceFirstPriceEnvelope,
