@@ -1,5 +1,20 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: SX recuperado e integração MY
+
+Nova autorização SX 69c3e0e6-dfd1-4f60-ae6b-74655cf4fe79 abriu revisão 47;
+job 11006ef3-f421-49e8-ae24-192c52616110 COMPLETED no Worker 69cf349b/8b737397.
+HTTP200, hash 11c78e0d84a57fc2780322fc6d734d81b45d9ca0c10a3527c03494d9f44a434e,
+337/121 tokens, run b66c8b43-42a7-4bce-85e7-7b720151d670, NEW_PRICE
+R$219.990,00 needs_review. Resultado e bundle de recuperação persistidos.
+Fechamento automático revisão 48 DISABLED/paused, budget OFF, zero jobs ativos.
+EX preservado sem reenvio; EX, SX400 e SX200 UNKNOWN somam US$0,009131.
+Uso/custo agregado importado do provedor continua ausente; estimativa não liquida reserva.
+Corrigido encaminhamento MY parentRunId para fluxo de reutilização sem IA e
+filtro mmvId; Brand/MMV/MY pago/Spec continuam sujeitos à admissão existente,
+fontes e revisões. Não houve execução adicional destes agentes neste lote.
+Detalhes, testes e pendências: docs/agents/S28B_OPERATIONAL_RECOVERY.md.
+
 ## 2026-12-12 — Sprint 28B: fechamento verificado
 
 Worker final 69cf349b…/8b737397 e Web d62ba988…/dd0aa757 SUCCESS.

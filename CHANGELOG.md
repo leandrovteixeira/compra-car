@@ -1,5 +1,13 @@
 # Changelog
 
+- Sprint 28B: SX executado em QA com HTTP 200 após remoção de
+  `prompt_cache_retention`; run, recibo e finding NEW_PRICE de R$ 219.990,00
+  persistidos para revisão. Lote encerrado automaticamente, Gate OFF e pausa
+  restaurada. Três reservas UNKNOWN preservadas (US$ 0,009131).
+- Sprint 28B: Worker encaminha MY com parentRunId para reutilização MMV sem
+  IA, sem fallback pago; filtro de MMV canônico preservado no processamento.
+  Nenhuma liberação adicional de agentes pagos ou nova fila.
+
 - Sprint 28B: chamadas pelo transporte compartilhado fora de um contexto de
   Worker também emitem diagnóstico seguro de runtime, sem prompts ou bodies.
 

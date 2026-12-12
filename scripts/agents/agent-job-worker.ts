@@ -5,7 +5,7 @@ import { runNewProductCheckCli } from './run-new-product-check';
 import { runBrandConnectorCli } from './run-brand-connector';
 import { replayBrandProductSourceExpansion } from './brand-source-expansion-replay';
 import { refreshGwmBrandPriceSources } from './gwm-brand-price-source-refresh';
-import { runLaunchMyJob } from './run-launch-my';
+import { runModelYearJob } from './model-year-job';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
@@ -643,7 +643,7 @@ async function execute(job: JobRow) {
     await completeWithoutRun(job.id);
     return;
   } else if (job.job_type === 'PRODUCT_YEAR') {
-    const runId=await runLaunchMyJob({jobId:job.id,brand:job.brand,mmvId:job.input.mmvId},env,log);
+    const runId=await runModelYearJob(job,env,log);
     if(!runId){await completeWithoutRun(job.id);return;}
     await complete(job.id,runId);
     await journal('SUCCESS',runId);

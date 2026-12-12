@@ -53,7 +53,8 @@ export function parseModelYearArguments(args: readonly string[]) {
   if (
     !brand ||
     (provider !== 'fixture' && provider !== 'openai') ||
-    (parentRunId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(parentRunId))
+    (parentRunId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(parentRunId)) ||
+    (mmvId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(mmvId))
   )
     throw new Error('INVALID_AGENT_ARGUMENTS');
   return {
@@ -399,7 +400,9 @@ export async function runModelYearCli(
               brand: scope.brand,
               status: 'ACTIVE',
             });
-            const mmvs = provider==='openai'&&!parentRunId ? allMmvs.filter(m=>canonicalYearTargets.some(t=>t.id===m.id)) : allMmvs;
+            const mmvs = mmvId ? allMmvs.filter(m => m.id === mmvId)
+              : provider==='openai'&&!parentRunId ? allMmvs.filter(m=>canonicalYearTargets.some(t=>t.id===m.id)) : allMmvs;
+            if (mmvId && mmvs.length !== 1) throw new Error('MODEL_YEAR_CANONICAL_MMV_REQUIRED');
             const years = (
               await Promise.all(mmvs.map((mmv) => yearRepository.listModelYears({ mmvId: mmv.id })))
             ).flat();

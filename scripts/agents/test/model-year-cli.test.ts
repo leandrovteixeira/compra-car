@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { parseModelYearArguments, runModelYearCli } from '../run-model-year';
 
 describe('Model Year CLI', () => {
+  it('rejects an invalid canonical MMV identifier before any execution', () => {
+    expect(() => parseModelYearArguments([
+      '--brand', 'Jeep', '--provider', 'openai', '--mmv-id', 'not-canonical',
+    ])).toThrow('INVALID_AGENT_ARGUMENTS');
+  });
   it('parses a fixture dry-run', () => {
     expect(parseModelYearArguments(['--brand', 'Jeep', '--provider', 'fixture'])).toMatchObject({
       provider: 'fixture',
