@@ -1,5 +1,13 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: Web QA publicado
+
+Deployment d62ba988-8ceb-4883-879d-c1ab20977152, código dd0aa757, SUCCESS,
+health HTTP200. Leitor seguro de diagnósticos publicado nas exceções do Flight
+Control; 28 testes Web e build passaram. Job SX d9e1a43a… tem diagnóstico HTTP400
+persistido no banco. Inspeção visual autenticada pendente: host de navegador
+indisponível. Gate final OFF, política 46 pausada; Worker final 69cf349b…/8b737397.
+
 ## 2026-12-12 — Sprint 28B: diagnósticos no Flight Control
 
 Patch de leitura segura baseado no Web QA 48402b81, branch
