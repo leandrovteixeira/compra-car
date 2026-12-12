@@ -3,6 +3,12 @@
 Status: validado operacionalmente até MY em QA, 12/12/2026. Spec/Price aguardam
 revisão humana das dependências.
 
+Atualização posterior: o operador aprovou dois MY e o Worker replanejou as
+dependências por recibo humano no claim existente. A aplicação canônica chama
+a mesma reavaliação; duplicidade é idempotente e bloqueios de MY são isolados
+por ano. Não há nova fila, modo ou autorização financeira. Detalhes e limites
+da demonstração em [replanejamento por revisão](S28B_REVIEW_DRIVEN_ORCHESTRATION.md).
+
 O ciclo usa Agent Jobs, brandPlanner, oito switches, lotes FIPE existentes,
 Global AI Gate, Budget Control e Revisões. Não cria fila ou controle financeiro.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint 28B: decisões MY reais do operador aplicaram dois MY2027/produtos;
+  o Worker detecta recibos humanos no claim existente e replaneja dependências.
+  Duplicidade não reaplica catálogo; rejeição não aplica; bloqueios de MY ficam
+  restritos ao ano afetado. Sem novas filas/controles e sem liberação financeira.
+
 - Sprint 28B: cinco jobs MY concluídos em QA sem provedor: duas propostas MY2027
   e três incertezas. Recuperada falha real de permissão de contexto preservando
   os mesmos jobs e sua auditoria; lote encerrado e pausa restaurada. Spec/Price

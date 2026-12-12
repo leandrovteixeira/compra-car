@@ -1,5 +1,16 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — revisão humana aplicada e replanejamento observado
+
+Operador aprovou Blackhawk/Série S às 17:14:20/27 BRT. MY2027 aplicados
+atomicamente, produtos 1240/1241; agente não enviou decisões reais. Worker
+detectou recibos e replanejou os dois jobs: Price requer permit/admissão;
+Spec sem fonte aplicável. Zero jobs downstream/IA/reservas novos. Política71
+DISABLED/paused preservada. Cobertura canônica 8/20 e produtos ativos196.
+Gancho na aplicação + catch-up no claim existentes, duplicidade idempotente e
+isolamento por MY instalados em QA. E2E até execução independente permanece
+pendente dos gates. Ver docs/agents/S28B_REVIEW_DRIVEN_ORCHESTRATION.md.
+
 ## 2026-12-12 — Sprint 28B: cinco MY concluídos em QA
 
 Worker final 05570790…/8187c8dc SUCCESS: 73 testes no build Linux,
