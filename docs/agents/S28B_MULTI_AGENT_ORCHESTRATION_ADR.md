@@ -1,6 +1,7 @@
 # ADR — encadeamento FIPE e MY por evidência existente
 
-Status: implementado em QA, 12/12/2026. Integração operacional em validação.
+Status: validado operacionalmente até MY em QA, 12/12/2026. Spec/Price aguardam
+revisão humana das dependências.
 
 O ciclo usa Agent Jobs, brandPlanner, oito switches, lotes FIPE existentes,
 Global AI Gate, Budget Control e Revisões. Não cria fila ou controle financeiro.

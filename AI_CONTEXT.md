@@ -2,6 +2,11 @@
 
 ## 2026-12-12 — Sprint 28B: cinco MY concluídos em QA
 
+Worker final 05570790…/8187c8dc SUCCESS: 73 testes no build Linux,
+startup Gate OFF/providerAttempts=0 e loop iniciado normalmente.
+Web final 153bc73e…/6c64ee3d SUCCESS e health HTTP200; incertezas MY visíveis
+na projeção de Revisões, sem aplicar MY ausente. Novo lote não foi aberto.
+
 Worker abfc548e/d4d2e873 executou cinco MY pela fila existente após corrigir
 permissão service_role (SQLSTATE 42501). Mesmo job recuperado, falha original
 preservada, sem SDK/envio/reserva. Lote 45eabcfb… CLOSED, política final 71

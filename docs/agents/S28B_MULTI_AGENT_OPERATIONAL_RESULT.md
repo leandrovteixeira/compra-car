@@ -4,6 +4,18 @@ Em 12/12/2026 foram concluídos cinco jobs PRODUCT_YEAR no Worker compartilhado,
 usando FIPE já concluído e evidências dos findings MMV canônicos. Não houve
 chamada OpenAI, reserva nova ou alteração automática de catálogo.
 
+Worker final: `05570790-351a-4e5c-9712-9e252a958baa`, commit `8187c8dc`, SUCCESS.
+Build Linux passou com 10 testes MY, 33 OpenAI, quatro recibos/contexto e 26
+Worker (73 testes), além dos typechecks. Startup confirmou Gate OFF,
+providerAttempts=0 e início normal do loop.
+
+Web final: `153bc73e-3e4e-46b0-9222-db2def95de54`, commit `6c64ee3d`, SUCCESS,
+health HTTP200. O startup mantém a conferência do SHA e da política QA. Uma
+primeira publicação recusou o SHA antigo do comando de startup; após alinhamento,
+o deployment seguinte identificou ausência do artefato Next. O build foi alterado
+para execução direta de Next com verificação de `.next/BUILD_ID`; o deployment
+final passou no healthcheck sem alterar Gate, permissões de usuário ou orçamento.
+
 ## Resultado por identidade
 
 | MMV | Resultado | Finding |
@@ -51,6 +63,11 @@ fila compartilhada. Pesquisa paga MY, Brand/MMV e Spec pago continuam pendentes
 de envelope e admissão demonstrados, além das fontes/revisões aplicáveis.
 Spec nos produtos já existentes segue bloqueado por revisão ou fonte não aplicável.
 NG e Watcher AI continuam sem liberação financeira. Não se abriu outro caminho pago.
+
+O próximo Compass Longitude Night Eagle tem FIPE_FIRST_NOT_RESOLVED. O job FIPE
+anterior `4076a1a0-8d71-42e6-8cdf-fac652cad2da` falhou com código genérico,
+sem run, e a evidência atual mantém a mesma chave. Esse erro não é uma falha
+transitória enumerada admitida pela recuperação FIPE existente; não foi repetido.
 
 ## Falha real e recuperação
 
@@ -101,6 +118,8 @@ uma vaga global e uma por marca. UNKNOWN Price não bloqueou o lote independente
   As dez demais são da base. Formatação global: 436 arquivos da base apontados.
 - Projeção Web completa: três falhas anteriores em outros cenários; teste novo
   de incerteza passou. Não foram alteradas expectativas desses cenários.
+- Projeção com os cinco findings reais passou: cinco casos visíveis, sendo três
+  incertezas sem proposta aplicável. Inspeção visual autenticada não realizada.
 - Advisors de segurança: sem diferença antes/depois das alterações SQL; nenhum
   alerta referente aos helpers novos. Acesso novo restrito a service_role.
 
