@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint 28B: lote FIPE existente admite MY por evidências MMV, usando a mesma
+  fila e os oito switches. Propostas e incertezas seguem para Revisões, sem
+  pesquisa paga ou aplicação automática; resultados e reavaliação de Spec/Price
+  ficam auditáveis no job. Reservas UNKNOWN do Price permanecem preservadas.
+
 - Sprint 28B: SX executado em QA com HTTP 200 após remoção de
   `prompt_cache_retention`; run, recibo e finding NEW_PRICE de R$ 219.990,00
   persistidos para revisão. Lote encerrado automaticamente, Gate OFF e pausa

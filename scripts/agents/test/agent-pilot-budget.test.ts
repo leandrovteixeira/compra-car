@@ -18,6 +18,7 @@ describe('Sprint 26 GWM capped pilot',()=>{
     expect(needsAgentBudget(job('PRICE_INTELLIGENCE'),{})).toBe(false);
     expect(needsAgentBudget(job('PRICE_INTELLIGENCE'),{PRICE_AGENT_LLM_ENABLED:'1'})).toBe(true);
     expect(needsAgentBudget(job('PRODUCT_YEAR',{parentRunId:'prior-mmv-id'}),{})).toBe(false);
+    expect(needsAgentBudget(job('PRODUCT_YEAR',{provider:'reused-evidence'}),{})).toBe(false);
     expect(needsAgentBudget(job('PRODUCT_YEAR'),{})).toBe(true);
     expect(needsAgentBudget(job('SOURCE_MONITOR'),{})).toBe(false);
     expect(needsAgentBudget(job('MMV_DISCOVERY'),{})).toBe(true);

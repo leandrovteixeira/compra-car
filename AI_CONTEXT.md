@@ -1,5 +1,17 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: MY na orquestração existente
+
+Reutilização determinística MY implementada para MMVs ativos, com prova
+estruturada e trecho correspondente. Sem SDK, inferência pelo nome da versão
+ou aplicação automática. Lote FIPE existente estendido para PRODUCT_YEAR;
+mesma fila, chave de idempotência, oito switches e pausa automática.
+Migrações QA 20261212190237 e 20261212190916 aplicadas com Gate OFF.
+Teste em rollback admitiu cinco escopos MY, uma vaga, nenhum custo/reserva novo.
+Bundle de recuperação e diagnósticos são preservados antes de gravar findings.
+Operação real dos cinco MMVs será registrada após o deployment do Worker.
+ADR: docs/agents/S28B_MULTI_AGENT_ORCHESTRATION_ADR.md.
+
 ## 2026-12-12 — Sprint 28B: SX recuperado e integração MY
 
 Worker final 6271b2ff-2473-4c25-9daf-918e653bb4fc SUCCESS, commit 8c798857.

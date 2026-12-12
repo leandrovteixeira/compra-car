@@ -6,6 +6,8 @@ import { runBrandConnectorCli } from './run-brand-connector';
 import { replayBrandProductSourceExpansion } from './brand-source-expansion-replay';
 import { refreshGwmBrandPriceSources } from './gwm-brand-price-source-refresh';
 import { runModelYearJob } from './model-year-job';
+import { runModelYearReuseJob } from './run-model-year-reuse-job';
+import { ModelYearReuseSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
@@ -160,11 +162,11 @@ async function fail(jobId: string, code: string) {
 
 async function execute(job: JobRow) {
   const startedAtMs=Date.now();
-  const preserveExecution = async (bundle?: unknown) => {
+  const preserveExecution = async (bundle?: unknown, field: 'priceRecoveryBundle'|'agentRecoveryBundle' = 'priceRecoveryBundle') => {
     const diagnostic = currentPriceDiagnostics()?.snapshot();
     if (!diagnostic || !job.claimed_at) return;
     const input = {...job.input, executionDiagnostic: diagnostic,
-      ...(bundle ? {priceRecoveryBundle: bundle} : {})};
+      ...(bundle ? {[field]: bundle} : {})};
     await new PriceAgentSupabaseTelemetry(client).persistJobExecution(job.id,job.claimed_at,input);
     job.input = input;
   };
@@ -643,10 +645,16 @@ async function execute(job: JobRow) {
     await completeWithoutRun(job.id);
     return;
   } else if (job.job_type === 'PRODUCT_YEAR') {
-    const runId=await runModelYearJob(job,env,log);
+    const runId=job.input.provider==='reused-evidence'
+      ? await runModelYearReuseJob(job.id,env,bundle=>preserveExecution(bundle,'agentRecoveryBundle'))
+      : await runModelYearJob(job,env,log);
     if(!runId){await completeWithoutRun(job.id);return;}
     await complete(job.id,runId);
     await journal('SUCCESS',runId);
+    if(job.input.provider==='reused-evidence') {
+      const next = await new ModelYearReuseSupabaseAdapter(client).reassess(job.id);
+      log('Dependency reassessment: '+JSON.stringify(next));
+    }
     return;
   } else if (job.job_type === 'PRICE_INTELLIGENCE') {
     if (job.input.priceDirectProbe === true) {

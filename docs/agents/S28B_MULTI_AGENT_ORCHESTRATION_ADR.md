@@ -1,0 +1,41 @@
+# ADR — encadeamento FIPE e MY por evidência existente
+
+Status: implementado em QA, 12/12/2026. Integração operacional em validação.
+
+O ciclo usa Agent Jobs, brandPlanner, oito switches, lotes FIPE existentes,
+Global AI Gate, Budget Control e Revisões. Não cria fila ou controle financeiro.
+
+O lote determinístico existente passa a admitir entradas PRODUCT_YEAR, além
+de FIPE_DISCOVERY. Mantém escopo congelado, evidência revalidada, uma vaga,
+fechamento automático e modo DISABLED para chamadas de IA. Reservas UNKNOWN
+Price não são bloqueio global: permanecem no saldo conservador, mas não
+impedem trabalho independente sem custo de provedor.
+
+MY reutiliza apenas evidências dos findings que originaram ou confirmaram o
+MMV canônico ativo. Exige correspondência de marca, modelo e versão, ano
+estruturado e trecho que corrobore identidade/ano. Não extrai MY do nome da
+versão. Ausência de prova gera PRODUCT_YEAR_UNCERTAIN; prova gera proposta
+NEW_PRODUCT_YEAR. Ambos passam pelas Revisões existentes. Não aplica catálogo.
+
+O Worker salva o bundle no job antes da persistência canônica e usa os mesmos
+diagnósticos seguros do transporte compartilhado. Trabalho determinístico
+registra envio NOT_STARTED e custo de provedor zero. Após conclusão, reavalia
+Spec/Price e grava os motivos no job. Nenhuma dependência é liberada antes da
+aprovação/aplicação humana obrigatória do MY.
+
+Brand/MMV continuam preparados no mesmo contrato de propostas do planner e
+nos handlers compartilhados; uma proposta não equivale a autorização paga.
+MY com pesquisa, Brand, MMV, Spec pago, NG e Watcher AI permanecem bloqueados
+sem envelope/admissão correspondente. Isso não é uma exceção financeira do
+Price e não depende de liquidar suas reservas UNKNOWN.
+
+O modo AUTONOMOUS não é habilitado implicitamente. Exaustão de limites ou
+pausa impede novos despachos; retomada só ocorre no modo e escopo autorizados.
+Lotes determinísticos encerram em DISABLED/paused; switches individuais não
+são ligados pelo Worker. Repetição da mesma evidência é recusada pela chave
+do planner e jobs concluídos não são reexecutados.
+
+Rollback operacional: manter política DISABLED/paused; nenhuma geração paga
+é necessária para recuperar um bundle já persistido. A migração altera
+funções existentes e acrescenta apenas leitura de evidências e reavaliação de
+dependências; não modifica Produção, Legacy ou decisões humanas.
