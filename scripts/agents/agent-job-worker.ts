@@ -11,6 +11,7 @@ import { ModelYearReuseSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
+import { readSourceFirstPriceEnvelope } from './price-source-first-envelope';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
@@ -683,6 +684,8 @@ async function execute(job: JobRow) {
         : { ...env, PRICE_AGENT_COMPACT_MATCH_ENABLED: '0',
             PRICE_AGENT_LLM_ENABLED: '0', PRICE_AGENT_HARD_COST_CAP_USD: '2' };
     let compactExecution: CompactPriceExecution|undefined;
+    const sourceFirstEnvelope = job.input.provider==='source-first'
+      ? readSourceFirstPriceEnvelope(job.input.frozenPrice?.wire??'',job.input.expectedRequestHash??'') : undefined;
     if(boundedCompact){
       if(!/^[a-f0-9]{64}$/u.test(job.input.expectedRequestHash??''))
         throw Error('COST_PREVIEW_HASH_REQUIRED');
@@ -734,7 +737,7 @@ async function execute(job: JobRow) {
     }
     code = await runPriceCli(['--brand',job.brand,
       job.input.priceAuditOnly === true ? '--audit-only' : '--persist-findings',
-      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution,preserveBundle:preserveExecution});
+      ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution,sourceFirstEnvelope,preserveBundle:preserveExecution});
   } else if (job.job_type === 'SOURCE_MONITOR') {
     const result = await monitorBrandSources(client, job.brand, job.market);
     console.log('[source-monitor]', job.id, JSON.stringify(result));
@@ -801,6 +804,10 @@ async function execute(job: JobRow) {
   currentPriceDiagnostics()?.stage('COMPLETE_JOB');
   await complete(job.id, runId);
   await journal('SUCCESS',runId);
+  if(job.job_type==='PRICE_INTELLIGENCE'&&job.input.provider==='source-first') {
+    try { log('Dependency reassessment: '+JSON.stringify(await new ModelYearReuseSupabaseAdapter(client).reassess(job.id))); }
+    catch { console.error('[agent-worker] completed Price dependency reassessment failed',job.id); }
+  }
 
   if (job.job_type === 'MMV_DISCOVERY' && !job.input.shadowConnectorRunId) {
     // A completed brand-wide discovery only makes *approved canonical* MMVs

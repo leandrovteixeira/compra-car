@@ -1,5 +1,14 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Price downstream source-first em validação QA
+
+Preflight oficial dos produtos1240/1241 resolve preços R$278.990/R$233.990 semIA.
+Lote determinístico existente estendido a Price com envelope0USD/0providerCalls,
+corpo operacional/hash congelados, alvo único e verificação de conteúdo/preço
+antes da persistência. Não há motivo para chamar modelo pago nesse caso.
+IntegraçãoSQLrollback passou para dois jobs, GateOFF, zero reservas e autopausa.
+Ver docs/agents/S28B_AUTOMATIC_DOWNSTREAM.md para hashes e postflight pendente.
+
 ## 2026-12-12 — revisão humana aplicada e replanejamento observado
 
 Operador aprovou Blackhawk/Série S às 17:14:20/27 BRT. MY2027 aplicados

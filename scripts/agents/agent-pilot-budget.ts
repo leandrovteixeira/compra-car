@@ -28,7 +28,7 @@ export function needsAgentBudget(job:AgentBudgetJob,env:Readonly<Record<string,s
     case 'MMV_DISCOVERY':return true;
     case 'PRODUCT_YEAR':return !job.input?.parentRunId && job.input?.provider!=='reused-evidence';
     case 'SPEC_INTELLIGENCE':return true;
-    case 'PRICE_INTELLIGENCE':return job.input?.provider==='openai' || job.input?.provider==='compact-match' || env.PRICE_AGENT_LLM_ENABLED==='1';
+    case 'PRICE_INTELLIGENCE':return job.input?.provider==='source-first' ? false : job.input?.provider==='openai' || job.input?.provider==='compact-match' || env.PRICE_AGENT_LLM_ENABLED==='1';
     default:return false;
   }
 }

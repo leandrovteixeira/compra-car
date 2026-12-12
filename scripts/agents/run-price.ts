@@ -26,6 +26,7 @@ import { recordEngineeringRunEvent } from './engineering-run-log';
 import { engineeringFailureReason } from './engineering-failure-reason';
 import { currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
+import { assertSourceFirstPriceResult, type SourceFirstPriceEnvelope } from './price-source-first-envelope';
 
 function parse(args: readonly string[]) {
   const values = args[0] === '--' ? args.slice(1) : [...args];
@@ -162,7 +163,7 @@ async function supplementalMappingSnapshots(
   return out;
 }
 
-async function operationalResearch(
+export async function operationalResearch(
   env: Readonly<Record<string, string | undefined>>,
   diagnostic: (line: string) => void = () => {},
   connectorOnly = false,
@@ -295,6 +296,7 @@ export async function runPriceCli(
     agent?: PriceAgent;
     persistence?: Pick<AgentPlatformRepository, 'persistRunBundle'>;
     compactExecution?: CompactPriceExecution;
+    sourceFirstEnvelope?: SourceFirstPriceEnvelope;
     preserveBundle?: (bundle: Awaited<ReturnType<PriceAgent['run']>>['bundle']) => Promise<void>;
   } = {},
 ): Promise<number> {
@@ -310,6 +312,8 @@ export async function runPriceCli(
     const { brand, persistFindings, auditOnly, shadowConnectorRunId } = parse(args);
     attemptedBrand = brand;
     env = await loadAgentEnvironment(root, env);
+    if(dependencies.sourceFirstEnvelope && (env.PRICE_AGENT_LLM_ENABLED==='1' ||
+      env.PRICE_AGENT_COMPACT_MATCH_ENABLED==='1')) throw Error('COST_FROZEN_PRICE_SCOPE_MISMATCH');
     if (env.PRICE_AGENT_LLM_ENABLED === '1' ||
         env.PRICE_AGENT_COMPACT_MATCH_ENABLED === '1')
       requireAgentOpenAiApiKey(env,'PRICE_INTELLIGENCE');
@@ -328,7 +332,7 @@ export async function runPriceCli(
       });
       const connectors = new BrandConnectorSupabaseAdapter(client);
       const catalog = new PriceAgentSupabaseCatalogReader(client);
-      const frozen = dependencies.compactExecution?.frozen;
+      const frozen = dependencies.compactExecution?.frozen ?? dependencies.sourceFirstEnvelope?.target;
       const platform = new AgentPlatformSupabaseAdapter(client);
       persistence ??= platform;
       telemetry = new PriceAgentSupabaseTelemetry(client);
@@ -407,6 +411,12 @@ export async function runPriceCli(
     );
 
     // The core research pipeline now owns source-first extraction.
+    if(dependencies.sourceFirstEnvelope) {
+      assertSourceFirstPriceResult(result,dependencies.sourceFirstEnvelope);
+      diagnostics.result(result.bundle.run.id,'NOT_PERSISTED');
+      diagnostics.stage('PERSIST_RECEIPT');
+      await dependencies.preserveBundle?.(result.bundle);
+    }
     // Keep QA audit details in the persisted run summary for every candidate,
     // including unresolved model/MY, without creating financial findings.
     const sourceCandidates = resolveGwmPageCandidates(result.targets,

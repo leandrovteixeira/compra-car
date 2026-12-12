@@ -16,6 +16,7 @@ describe('Sprint 26 GWM capped pilot',()=>{
   });
   it('charges no reservation for deterministic Price or reused MY run',()=>{
     expect(needsAgentBudget(job('PRICE_INTELLIGENCE'),{})).toBe(false);
+    expect(needsAgentBudget(job('PRICE_INTELLIGENCE',{provider:'source-first'}),{PRICE_AGENT_LLM_ENABLED:'1'})).toBe(false);
     expect(needsAgentBudget(job('PRICE_INTELLIGENCE'),{PRICE_AGENT_LLM_ENABLED:'1'})).toBe(true);
     expect(needsAgentBudget(job('PRODUCT_YEAR',{parentRunId:'prior-mmv-id'}),{})).toBe(false);
     expect(needsAgentBudget(job('PRODUCT_YEAR',{provider:'reused-evidence'}),{})).toBe(false);

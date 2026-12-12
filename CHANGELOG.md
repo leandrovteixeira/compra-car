@@ -1,5 +1,9 @@
 # Changelog
 
+- Sprint 28B: Price source-first integra o lote determinístico e a fila existentes,
+  com alvo/hash/preço congelados e envelope zero provedor. Divergências são
+  recusadas antes da gravação; bundle e reavaliação preservados no job.
+
 - Sprint 28B: decisões MY reais do operador aplicaram dois MY2027/produtos;
   o Worker detecta recibos humanos no claim existente e replaneja dependências.
   Duplicidade não reaplica catálogo; rejeição não aplica; bloqueios de MY ficam
