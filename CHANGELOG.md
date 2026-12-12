@@ -1,5 +1,9 @@
 # Changelog
 
+- Sprint28B: a revisão existente de aplicabilidade de fontes inclui Jeep Compass
+  por versão/MY, com PDF oficial e hash. A decisão usa a sessão real do operador;
+  acesso de dados e RPC isolados no adapter. Nenhuma aprovação automática.
+
 - Sprint 28B: Revisões exibe PRODUCT_YEAR_UNCERTAIN com evidências e histórico,
   sem oferecer aplicação de ano-modelo ausente. Validada a projeção dos cinco
   findings reais do lote MY QA: duas propostas MY2027 e três incertezas.

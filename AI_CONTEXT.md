@@ -1,5 +1,13 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Revisão de fontes Spec Jeep
+
+Página existente /admin/agents/spec-source-validity inclui Ford e Jeep, sem
+herdar o escopo de um MMV para outro. Fontes Compass1240/1241 aguardam decisão
+real via s27f_decide_source_validity. Só o backend replaneja/materializa conforme
+modo e lote autorizados. Extração inicial cobre campos oficiais explícitos;
+o PDF raster completo e valores sem mapeamento seguro continuam em revisão.
+
 ## 2026-12-12 — Sprint 28B: incertezas MY em Revisões QA
 
 Web final 153bc73e-3e4e-46b0-9222-db2def95de54 SUCCESS, código 6c64ee3d,
