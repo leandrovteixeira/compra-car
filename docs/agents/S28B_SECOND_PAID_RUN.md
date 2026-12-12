@@ -109,3 +109,22 @@ contexto do Worker; dentro de jobs o diagnóstico continua anexado ao erro/job.
 Não se cria registro financeiro ou fila para chamadas sem job. Outros agentes
 pagos não foram executados; seus serviços separados exigem incorporar a biblioteca
 atualizada quando forem publicados.
+
+## Deployment e estado finais verificados
+
+- Worker efetivo: **69cf349b-0445-4d97-830e-554de6abccca**, commit
+  **8b737397f31fe059b1a5eeb6f53df3cc42cb65c3**, SUCCESS.
+- Inicialização às 16:50:52 UTC: Gate OFF, providerAttempts=0 e SHA esperado.
+  O teste de proteção gerou diagnóstico GLOBAL_AI_GATE_DENIED/NOT_STARTED
+  no runtime, sem tocar o provedor.
+- Web efetivo: **d62ba988-8ceb-4883-879d-c1ab20977152**, commit
+  **dd0aa75751a6ab1cb87e96eab422201c78773b9e**, SUCCESS, health HTTP 200.
+- Postflight após ambos: revisão 46 DISABLED/paused, lote CLOSED, budget OFF,
+  zero jobs ativos. Exatamente um ALLOWED para o SX; EX conserva seus dois
+  eventos históricos. UNKNOWN total US$0,006086, sem custo realizado atribuído.
+- Git revisado nos dois worktrees; sem alteração em Legacy ou Produção.
+  Branches publicadas sem merge. Commits posteriores de relatório não mudam
+  os SHAs de código fixados nos serviços.
+- Não foi realizada terceira geração. Uma futura execução Price requer novo
+  congelamento/hash, nova autorização e admissão financeira conservadora,
+  mantendo as reservas históricas até haver prova inequívoca para reconciliação.

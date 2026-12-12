@@ -1,5 +1,16 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: fechamento verificado
+
+Worker final 69cf349b…/8b737397 e Web d62ba988…/dd0aa757 SUCCESS.
+Startup final confirmou Gate OFF e providerAttempts=0; health Web HTTP200.
+Lote SX CLOSED; política 46 DISABLED/paused, budget OFF, zero jobs ativos.
+SX executou somente uma tentativa (HTTP400 prompt_cache_retention); EX não
+foi reenviado. UNKNOWN EX+SX US$0,006086, sem custo realizado atribuído.
+Correção de cache e diagnósticos compartilhados publicada sem terceira geração.
+87 testes focados passaram; falhas globais da base e inspeção visual autenticada
+pendente estão registradas em docs/agents/S28B_SECOND_PAID_RUN.md.
+
 ## 2026-12-12 — Sprint 28B: resultado do SX
 
 Worker cca08722 e Web dd0aa757 publicados em QA. Lote exclusivo SX executou
