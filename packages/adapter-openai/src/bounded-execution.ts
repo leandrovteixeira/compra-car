@@ -17,7 +17,7 @@ export type TextRequest = Readonly<{
   instructions: string;
   max_output_tokens: number;
   service_tier: 'default';
-  prompt_cache_retention: 'in_memory';
+  prompt_cache_retention?: 'in_memory';
   store: false;
   reasoning?: Readonly<{effort:'low'}>;
   text: unknown;
@@ -43,7 +43,8 @@ export async function prepareBoundedRequest(
   if (Object.keys(request).some(key => !accepted.has(key)) ||
       request.model !== policy.model || typeof request.input !== 'string' ||
       typeof request.instructions !== 'string' || !request.text || request.store !== false ||
-      request.service_tier !== 'default' || request.prompt_cache_retention !== 'in_memory' ||
+      request.service_tier !== 'default' ||
+      (request.prompt_cache_retention !== undefined && request.prompt_cache_retention !== 'in_memory') ||
       !Number.isSafeInteger(request.max_output_tokens) || request.max_output_tokens < 1 ||
       request.max_output_tokens > policy.outputTokens)
     throw new Error('COST_REQUEST_OUTSIDE_ENVELOPE');

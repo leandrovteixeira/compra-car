@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint 28B: execução única SX retornou HTTP 400 no parâmetro de retenção de
+  cache; diagnóstico persistido, lote fechado e Gate OFF. Novos requests Price
+  omitem o campo legado incompatível. Nenhum replay ou terceira geração;
+  reservas EX/SX UNKNOWN preservadas.
+
 - Sprint 28B: diagnóstico no transporte compartilhado, recibo seguro e bundle
   de recuperação no job existente; autorizador de lote aceita um único SX,
   preservando budgets, hashes, exclusividade e pausa automática. Leitura de

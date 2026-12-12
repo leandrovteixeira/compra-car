@@ -66,7 +66,9 @@ export function buildCompactPriceRequest(
     });
     if(body.length>18000)throw new Error('PRICE_COMPACT_PROMPT_TOO_LARGE');
     return {
-      model:MODEL,store:false,service_tier:'default',prompt_cache_retention:'in_memory',
+      // Do not send legacy in_memory retention: this model rejects that setting.
+      // Provider defaults apply; changing this body requires a fresh frozen hash.
+      model:MODEL,store:false,service_tier:'default',
       reasoning:{effort:'low'},
       instructions:[
         'Only match the supplied official-price observations to the supplied canonical vehicle identity IDs.',

@@ -7,7 +7,7 @@ e preservação do bundle redigido antes da persistência canônica.
 O repositório existente suporta repetir a persistência do mesmo bundle/IDs
 sem chamar OpenAI; não se autoriza replay de uma geração incerta.
 
-A migração 20261212161948 estende somente o autorizador existente para aceitar
+A migração 20261212163412 estende somente o autorizador existente para aceitar
 um lote unitário do SX 1233, mantendo suporte ao lote de dois itens e rejeitando
 um lote unitário EX. Gate, budgets, claim exclusivo, hash congelado, contador,
 admissão, fechamento e pausa permanecem os existentes. Limites: US$10/mês,
@@ -33,4 +33,71 @@ novos agregados; ausência desses dados não demonstra custo zero.
 
 Pré-lote: política 38 DISABLED/paused, budget OFF, zero jobs ativos;
 SX elegível com evidenceVersion 726f9a9cddd53b1125bf552b3a3f5e1f e sem job anterior.
-Resultados efetivos de deployment e execução são registrados após o postflight.
+## Resultado efetivo
+
+Worker: deployment bc0585fb-f67e-419c-8396-5871ceacab9c, commit cca08722.
+Web: deployment d62ba988-8ceb-4883-879d-c1ab20977152, commit dd0aa757.
+Ambos SUCCESS; startup confirmou Gate OFF e SHA esperado antes do lote.
+
+Lote 225af2ea-13ac-47b3-8c21-3dfcffc51698, revisão 45, somente SX.
+Job d9e1a43a-5454-4f8f-8038-708e4ad192e8: FAILED às 16:38:16 UTC.
+Contador oficial: 337 tokens; com margem 405; teto admitido US$0,003045.
+Hash congelado 7cdc8e5d1e74265ca138fe8ccf7b75fdd3266705b4a4343e1f7bff4864b92dba;
+COUNT_ALLOWED e ALLOWED registrados uma vez cada. Nenhum retry.
+
+Resposta HTTP 400, parâmetro prompt_cache_retention;
+request ID req_74bd7592d5534cab9c1e03f40729fe1d, sem response ID/uso gerado.
+Etapa PROVIDER_TRANSPORT, sendState RESPONSE_RECEIVED, resultState NOT_PERSISTED.
+Diagnóstico persistido em agent_jobs.error.diagnostic e disponível no painel de
+exceções do Flight Control para administradores. Sem bundle/resultado a recuperar.
+O campo model ficou nulo no diagnóstico por validação que rejeitava pontos;
+o modelo gpt-5.6-luna está comprovado pelo wire congelado. O validador foi corrigido.
+
+Preço capturado deterministicamente: R$219.990,00, fonte oficial Kia Niro.
+Não é finding validado: a chamada de identidade foi recusada. Zero findings,
+run_id nulo e nenhum preço canônico aprovado ou alterado.
+Reserva 631dbf2c-25bb-49e6-b25a-fb075a35db70 permanece UNKNOWN US$0,003045,
+actual_cost_usd nulo. Não inferir custo zero a partir de HTTP 400.
+Exposição reservada original + SX: US$0,006086, sem atribuição de custo realizado.
+
+O lote encerrou automaticamente às 16:38:17.350222 UTC como
+SEND_OUTCOME_UNCERTAIN. Revisão 46 DISABLED/paused, budget OFF,
+zero jobs QUEUED/RUNNING. EX original inalterado, sem reenvio.
+
+## Correção da incompatibilidade, sem terceira geração
+
+O Price deixa de enviar prompt_cache_retention=in_memory ao criar novas
+requisições. O envelope aceita a ausência desse campo opcional e mantém os
+demais limites, autorização única, hash exato, store=false e zero retries.
+Requisições antigas não são reescritas. Qualquer tentativa futura precisa de
+novo congelamento/hash e lote autorizado, preservando as duas reservas UNKNOWN.
+Documentação consultada: https://developers.openai.com/api/docs/guides/prompt-caching
+e https://developers.openai.com/api/reference/resources/responses/methods/create.
+Para modelos atuais o controle legado não aceita in_memory; omitir deixa
+aplicáveis os defaults de retenção do provedor/organização, sem solicitar
+política de cache adicional. Nenhuma nova geração foi feita para testar a correção.
+
+O SX demonstra uma incompatibilidade que também está presente no wire do EX.
+É uma hipótese forte para a falha anterior, não prova retroativa do HTTP/desfecho
+ou custo do EX. Sem recibo anterior, EX continua bloqueado.
+
+Próximos especialistas para o SX: FIPE/MY não elegíveis porque já há MY canônico;
+Spec não elegível (SPEC_SOURCE_NOT_APPLICABLE), requer fonte aplicável/revisada.
+Essas consultas foram read-only; nenhum outro agente pago foi ativado.
+
+Validação final: 32 testes OpenAI, 22 testes Worker, 28 Web,
+2 testes de recibo Supabase e 2 testes idempotentes aprovados; builds e typechecks
+locais e hospedados passaram. Verificações globais permanecem com 8 erros de
+lint no core, 10 falhas funcionais + 3 timeouts no core e 436 arquivos apontados
+pelo format:check. Arquivos do core dessas falhas não foram alterados.
+
+A revisão automática recusou um job sintético adicional em QA; não foi criado.
+A consulta inicial de próximos agentes foi recusada por aparentar staging;
+confirmou-se a função como STABLE e a leitura foi feita em transação READ ONLY.
+
+Inspeção visual autenticada: PENDENTE. O host de acesso ao navegador estava
+indisponível. A renderização segura do painel foi validada por testes e o
+deployment Web efetivo foi confirmado; o diagnóstico real foi consultado no DB.
+
+Arquivo da migração alinhado à versão efetivamente registrada pelo MCP no
+histórico QA (20261212163412), sem reaplicar SQL ou editar o histórico remoto.

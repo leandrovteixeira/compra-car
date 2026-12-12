@@ -94,7 +94,7 @@ export class PriceExecutionDiagnostics {
     this.state.stage = stage;
   }
   request(model: string, hash: string) {
-    this.state.model = id(model);
+    this.state.model = /^gpt-[a-z0-9.-]{1,60}$/u.test(model) ? model : null;
     this.state.requestHash = /^[a-f0-9]{64}$/u.test(hash) ? hash : null;
   }
   counted(tokens: number) {

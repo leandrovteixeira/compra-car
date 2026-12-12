@@ -126,6 +126,12 @@ function setup(provider: () => Promise<Response>, gate = 'ALLOWED', counterStatu
 }
 describe('Price failure metadata using the real SDK and fake transport', () => {
   beforeEach(() => vi.resetAllMocks());
+  it('omits incompatible legacy cache retention before freezing a new request', () => {
+    expect(request).not.toHaveProperty('prompt_cache_retention');
+    const d = new PriceExecutionDiagnostics('job', 'attempt');
+    d.request(request.model, hashBoundedRequest(request));
+    expect(d.snapshot().model).toBe('gpt-5.6-luna');
+  });
   it('records only allowlisted provider error codes and parameter names', async () => {
     const s = setup(async () =>
       Response.json(

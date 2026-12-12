@@ -1,5 +1,14 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Sprint 28B: resultado do SX
+
+Worker cca08722 e Web dd0aa757 publicados em QA. Lote exclusivo SX executou
+um job d9e1a43a…: HTTP 400 em prompt_cache_retention, contador 337, reserva
+UNKNOWN US$0,003045; sem uso, run ou findings. Revisão final 46 DISABLED/paused,
+budget OFF e zero jobs ativos. EX preservado UNKNOWN US$0,003041. Incompatibilidade
+de in_memory corrigida para futuros requests; sem terceira chamada paga.
+Ver docs/agents/S28B_SECOND_PAID_RUN.md para IDs e evidências.
+
 ## 2026-12-12 — Sprint 28B: publicação e segundo lote
 
 Autorizados deploy QA e um lote pago exclusivo SX 1233, sem replay EX.
