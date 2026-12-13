@@ -47,6 +47,8 @@ type JobRow = {
   claimed_at?: string | null;
   input: {
     provider?: string;
+    sourceMonitorUrls?: string[];
+    sourceMonitorReceipt?: unknown;
     supervisedPrice?: boolean;
     s28Planner?: Readonly<{ origin?: string }>;
     expectedRequestHash?: string;
@@ -750,16 +752,34 @@ async function execute(job: JobRow) {
       job.input.priceAuditOnly === true ? '--audit-only' : '--persist-findings',
       ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution,sourceFirstEnvelope,preserveBundle:preserveExecution});
   } else if (job.job_type === 'SOURCE_MONITOR') {
-    const result = await monitorBrandSources(client, job.brand, job.market);
+    if (!job.claimed_at) throw Error('SOURCE_MONITOR_CLAIM_REQUIRED');
+    const observed: unknown[] = [];
+    const persistMonitor = async (result: unknown) => {
+      const input = { ...job.input, sourceMonitorReceipt: result };
+      await new PriceAgentSupabaseTelemetry(client).persistJobExecution(job.id, job.claimed_at!, input);
+      job.input = input;
+    };
+    const result = await monitorBrandSources(client, job.brand, job.market, {
+      sourceUrls: job.input.sourceMonitorUrls,
+      onObservation: async receipt => {
+        observed.push(receipt);
+        await persistMonitor({ status: 'OBSERVING', receipts: observed });
+      },
+    });
+    await persistMonitor({ status: 'PERSISTED', ...result,
+      downstream: result.changed > 0 ? 'CHANGE_EVENTS_PENDING_HANDOFF' : result.baselined > 0 ? 'BASELINE_ONLY_NO_MMV_EXTRACTION' : 'NO_CONFIRMED_CHANGE', providerCalls: 0 });
     console.log('[source-monitor]', job.id, JSON.stringify(result));
     if (result.changed > 0) {
-      const { error } = await client.rpc('enqueue_ai_jobs_for_source_changes', {
+      const { data: enqueued, error } = await client.rpc('enqueue_ai_jobs_for_source_changes', {
         p_monitor_job_id: job.id,
         p_brand: job.brand,
         p_created_by: job.created_by,
         p_change_count: result.changed,
       });
       if (error) throw new Error('SOURCE_MONITOR_TRIGGER_FAILED');
+      await persistMonitor({ status: 'PERSISTED', ...result, providerCalls: 0,
+        downstream: Number(enqueued) > 0 ? 'DOWNSTREAM_MATERIALIZED' : 'EVENTS_PRESERVED_NO_ELIGIBLE_DISPATCH',
+        downstreamJobs: Number(enqueued ?? 0) });
     }
     await completeWithoutRun(job.id);
     return;

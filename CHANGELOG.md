@@ -1,5 +1,12 @@
 # Changelog
 
+- Sprint28D: corrige RegExp Unicode que fazia todas as fontes HTML falharem
+  como 599; persiste recibos de transporte/snapshot no job compartilhado.
+  Corrige admissao do replay Brand deterministico existente, validando parent
+  concluido no mesmo escopo, sem habilitar inferencia ou ampliar limites.
+  Admissao NULL agora falha fechada.
+
+
 - Sprint28B: recuperação canônica reutiliza o mesmo job/run raster persistido,
   sem novo fetch, extração ou provedor. Corrige lock financeiro redundante que
   falhava com SQLSTATE42501 sob service_role; preserva os privilégios financeiros

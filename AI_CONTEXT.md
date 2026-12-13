@@ -1,5 +1,17 @@
 # Contexto para agentes de IA
 
+## 2026-12-13 - 28D: diagnostico real Ford
+
+HTML falhava em normalizeHtml por escape invalido de apostrofo em RegExp Unicode;
+catch descartava a causa e gravava 599. Corrigido literal e recibos individuais
+no input do job, incluindo HTTP recebido, etapa, codigo, hash e persistencia.
+Replay Brand deterministico existente agora tem admissao sem Gate pago quando
+parent Brand COMPLETED da mesma marca/mercado e provider deterministic-expansion.
+NULL em job_start_allowed passa a false, evitando admissao ambigua.
+Nao substituir o Web QA: esta branch parte do Worker 43034738.
+Ver docs/agents/S28D_SOURCE_CHAIN_DIAGNOSIS.md. Publicacao/resultados pendentes.
+
+
 ## 2026-12-12 — Spec Reconciliation & Full Extraction
 
 Novo caminho JEEP_RASTER_V1 no Spec Agent, restrito aos PDFs oficiais exatos

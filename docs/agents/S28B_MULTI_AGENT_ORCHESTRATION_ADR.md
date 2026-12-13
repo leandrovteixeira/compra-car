@@ -138,3 +138,15 @@ A primeira extração é parcial e determinística; OCR completo não está incl
 Aliases/valores novos continuam nas regras canônicas de revisão. Cobertura
 pendente é registrada no Catalog Completion existente e não conta como valor
 válido. Os bloqueios de revisão de uma etapa não contaminam a outra.
+
+
+## 2026-12-13 - 28D: monitoramento nao equivale a descoberta
+
+SOURCE_MONITOR e o transporte deterministico de observacao Brand. Baselines
+ficam em eventos; nao equivalem a findings MMV ou vinculos tecnicos aprovados.
+O replay Brand ja existente pode reutilizar pesquisa anterior sem nova IA;
+a admissao valida provider e parent COMPLETED da mesma marca/mercado.
+Codigos/etapas por fonte ficam no JSON do job e snapshots existentes, sem
+nova fila ou tabela. Correcao de RegExp e teste de HTML eliminam falso 599.
+Gate OFF e pausa continuam autoridades; evidencias e resultados em
+S28D_SOURCE_CHAIN_DIAGNOSIS.md.

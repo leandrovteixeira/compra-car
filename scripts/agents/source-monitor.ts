@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
+import { fetchSourceObservation, type SourceTransportReceipt } from './source-monitor-transport';
 import type { LegacySupabaseClient } from '@compra-car/adapter-supabase';
-import {
-  BrandConnectorSupabaseAdapter,
-} from '@compra-car/adapter-supabase/brand-connectors';
+import { BrandConnectorSupabaseAdapter } from '@compra-car/adapter-supabase/brand-connectors';
 
 type SnapshotRow = {
   id: string;
@@ -25,6 +24,11 @@ export interface SourceMonitorResult {
   readonly baselined: number;
   readonly changed: number;
   readonly unavailable: number;
+  readonly receipts: readonly (SourceTransportReceipt & {
+    snapshotId: string | null;
+    previousSnapshotId: string | null;
+    evidenceState: string;
+  })[];
 }
 
 function sha256(value: string | Uint8Array): string {
@@ -39,10 +43,7 @@ function normalizeHtml(input: string): string {
     .replace(new RegExp('<svg\\b[^>]*>[\\s\\S]*?<\\/svg>', 'giu'), ' ')
     .replace(new RegExp('<noscript\\b[^>]*>[\\s\\S]*?<\\/noscript>', 'giu'), ' ')
     .replace(
-      new RegExp(
-        '\\s(?:nonce|integrity|crossorigin|data-reactroot|data-reactid)=("[^"]*"|\\\'[^\\\']*\\\'|[^\\s>]+)',
-        'giu',
-      ),
+      /\s(?:nonce|integrity|crossorigin|data-reactroot|data-reactid)=("[^"]*"|'[^']*'|[^\s>]+)/giu,
       ' ',
     )
     .replace(/<[^>]+>/gu, ' ')
@@ -94,10 +95,10 @@ async function pendingChange(client: LegacySupabaseClient, market: string, url: 
 function isComparable(snapshot: SnapshotRow | null): boolean {
   return Boolean(
     snapshot &&
-      snapshot.http_status !== null &&
-      snapshot.http_status >= 200 &&
-      snapshot.http_status < 400 &&
-      snapshot.normalized_sha256,
+    snapshot.http_status !== null &&
+    snapshot.http_status >= 200 &&
+    snapshot.http_status < 400 &&
+    snapshot.normalized_sha256,
   );
 }
 
@@ -116,8 +117,7 @@ function classifyChange(previous: SnapshotRow | null, current: SnapshotRow) {
   if (!previous) return isComparable(current) ? ('FIRST_OBSERVATION' as const) : null;
   if (!isComparable(previous)) return isComparable(current) ? ('FIRST_OBSERVATION' as const) : null;
   if (!isComparable(current)) return 'SOURCE_UNAVAILABLE' as const;
-  if (previous.normalized_sha256 !== current.normalized_sha256)
-    return 'CONTENT_CHANGED' as const;
+  if (previous.normalized_sha256 !== current.normalized_sha256) return 'CONTENT_CHANGED' as const;
   return null;
 }
 
@@ -125,6 +125,10 @@ export async function monitorBrandSources(
   client: LegacySupabaseClient,
   brand: string,
   market = 'BR',
+  options: {
+    sourceUrls?: readonly string[];
+    onObservation?: (receipt: SourceMonitorResult['receipts'][number]) => Promise<void>;
+  } = {},
 ): Promise<SourceMonitorResult> {
   const repository = new BrandConnectorSupabaseAdapter(client);
   const identity = await repository.resolveBrandIdentity(brand, market);
@@ -132,16 +136,28 @@ export async function monitorBrandSources(
   const connector =
     (await repository.getActiveConnector(canonicalBrand, market)) ??
     (identity
-      ? (
+      ? ((
           await Promise.all(
             identity.aliases.map((alias) => repository.getActiveConnector(alias, market)),
           )
-        ).find(Boolean) ?? null
+        ).find(Boolean) ?? null)
       : null);
 
   if (!connector) throw new Error('BRAND_CONNECTOR_REQUIRED');
 
-  const entries = [...new Map(connector.sourceEntries.map((entry) => [entry.url, entry])).values()];
+  const allEntries = [
+    ...new Map(connector.sourceEntries.map((entry) => [entry.url, entry])).values(),
+  ];
+  if (
+    options.sourceUrls &&
+    (!options.sourceUrls.length ||
+      options.sourceUrls.some((url) => !allEntries.some((entry) => entry.url === url)))
+  )
+    throw new Error('SOURCE_MONITOR_SCOPE_INVALID');
+  const entries = options.sourceUrls
+    ? allEntries.filter((entry) => options.sourceUrls!.includes(entry.url))
+    : allEntries;
+  const receipts: SourceMonitorResult['receipts'][number][] = [];
   let baselined = 0;
   let changed = 0;
   let unavailable = 0;
@@ -152,7 +168,8 @@ export async function monitorBrandSources(
       'user-agent': 'CompraCarSourceMonitor/1.0',
       accept: 'text/html,application/json,text/plain,application/pdf;q=0.5,*/*;q=0.1',
     });
-    if (previous && isComparable(previous) && previous.etag) headers.set('if-none-match', previous.etag);
+    if (previous && isComparable(previous) && previous.etag)
+      headers.set('if-none-match', previous.etag);
     if (previous && isComparable(previous) && previous.last_modified)
       headers.set('if-modified-since', previous.last_modified);
 
@@ -163,47 +180,28 @@ export async function monitorBrandSources(
     let rawHash: string | null = null;
     let normalizedHash: string | null = null;
 
-    try {
-      const response = await fetch(entry.url, {
-        method: 'GET',
-        headers,
-        redirect: 'follow',
-        signal: AbortSignal.timeout(15_000),
-      });
-      status = response.status;
+    const observation = await fetchSourceObservation(entry.url, headers);
+    const { response, bytes, receipt } = observation;
+    status = receipt.httpStatus ?? 599;
+    if (response) {
       etag = response.headers.get('etag');
       lastModified = response.headers.get('last-modified');
       const length = response.headers.get('content-length');
       contentLength = length && /^\d+$/u.test(length) ? Number(length) : null;
-
-      if (status === 304 && previous && isComparable(previous)) {
-        // 304 means the representation did not change. Persist the effective
-        // application status/hash, never the transport cache-validation status.
-        status = effectiveStatusForNotModified(previous);
-        rawHash = previous.content_sha256;
-        normalizedHash = previous.normalized_sha256;
-        etag = etag ?? previous.etag;
-        lastModified = lastModified ?? previous.last_modified;
-        contentLength = null;
-      } else {
-        const contentType = response.headers.get('content-type') ?? '';
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        rawHash = sha256(bytes);
-        if (/text|html|json|xml|javascript/iu.test(contentType)) {
-          const text = new TextDecoder().decode(bytes);
-          normalizedHash = sha256(normalizeHtml(text));
-        } else {
-          normalizedHash = rawHash;
-        }
-      }
-    } catch {
-      unavailable++;
-      status = 599;
-      etag = null;
-      lastModified = null;
+    }
+    if (receipt.code) unavailable++;
+    if (status === 304 && previous && isComparable(previous) && !receipt.code) {
+      status = effectiveStatusForNotModified(previous);
+      rawHash = previous.content_sha256;
+      normalizedHash = previous.normalized_sha256;
+      etag = etag ?? previous.etag;
+      lastModified = lastModified ?? previous.last_modified;
       contentLength = null;
-      rawHash = null;
-      normalizedHash = null;
+    } else if (bytes) {
+      rawHash = receipt.contentSha256;
+      normalizedHash = /text|html|json|xml|javascript/iu.test(receipt.contentType ?? '')
+        ? sha256(normalizeHtml(new TextDecoder().decode(bytes)))
+        : rawHash;
     }
 
     const { data: inserted, error: insertError } = await client
@@ -223,9 +221,27 @@ export async function monitorBrandSources(
       })
       .select('id,http_status,etag,last_modified,content_sha256,normalized_sha256')
       .single();
-    if (insertError || !inserted) throw new Error('SOURCE_MONITOR_SNAPSHOT_WRITE_FAILED');
+    if (insertError || !inserted) {
+      await options.onObservation?.({
+        ...receipt,
+        snapshotId: null,
+        previousSnapshotId: previous?.id ?? null,
+        evidenceState: 'SNAPSHOT_WRITE_FAILED',
+      });
+      throw new Error('SOURCE_MONITOR_SNAPSHOT_WRITE_FAILED');
+    }
 
     const current = inserted as SnapshotRow;
+    const safeReceipt = {
+      ...receipt,
+      snapshotId: current.id,
+      previousSnapshotId: previous?.id ?? null,
+      evidenceState:
+        classifyChange(previous, current) ??
+        (isComparable(current) ? 'KNOWN_EVIDENCE' : 'UNUSABLE_EVIDENCE'),
+    };
+    receipts.push(safeReceipt);
+    await options.onObservation?.(safeReceipt);
     const pending = await pendingChange(client, market, entry.url);
 
     if (pending) {
@@ -308,5 +324,5 @@ export async function monitorBrandSources(
     if (firstObservation) baselined++;
   }
 
-  return { checked: entries.length, baselined, changed, unavailable };
+  return { checked: entries.length, baselined, changed, unavailable, receipts };
 }
