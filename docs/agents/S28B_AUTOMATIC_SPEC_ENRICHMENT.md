@@ -1,5 +1,81 @@
 # Sprint 28B — MY → Spec com fontes Jeep existentes
 
+## Spec Reconciliation & Full Extraction — resultado real
+
+Worker QA `0da539fb-d633-4b97-80a8-a7e8d0e3bf17`, SUCCESS, commit
+`43034738344619e6b9f8f181b91f6d1be704854c`. Startup confirmou Gate OFF e
+providerAttempts=0. Nenhuma alteração/republicação da Web neste marco.
+
+| Produto | Finding original | Destino existente | Resultado |
+| --- | --- | --- | --- |
+| 1240 | Potência272cv /534f4302… | PW_0011 /24 | AUTO_APPLIED |
+| 1240 | 9marchas /f5f522b0… | PW_0020 /33 | AUTO_APPLIED |
+| 1240 | Teto panorâmico /e00f71a5… | EX_0037 /110; elétrico panorâmico comprovado no PDF | AUTO_APPLIED; sem Spec duplicado |
+| 1240 | Tração4x4 /ec15c922… | Não equiparar4x4 a AWD automaticamente | REVIEW_REQUIRED |
+| 1241 | Potência176cv /9c93cb4d… | PW_0011 /24 | AUTO_APPLIED |
+| 1241 | Rodas19pol. /355bfe3a… | EX_0002 /66 | AUTO_APPLIED |
+| 1241 | MHEV /9a4466d2… | PW_0001 /860 | AUTO_APPLIED |
+| 1241 | NívelII /6fdd2c73… | Rótulo agregado não equivale a equipamento canônico único | REVIEW_REQUIRED |
+
+Seis resolvidos e aplicados automaticamente; dois permanecem em Revisões.
+Findings congelados preservados, sem voto humano fabricado. Recibos no run
+referenciam os IDs originais; casos automáticos APPROVED mostram a aplicação
+na fila existente. Nenhum novo Spec global ou alias foi criado.
+
+| Produto | Job/run preservado | Observações anteriores→documento | Novas | Specs válidos antes→depois | Pendências finais |
+| --- | --- | --- | --- | --- | --- |
+| 1240 | 0e1c582a-9721-4823-ac20-4b75e84d24a8 | 4→70 | 66 | 0→42 | 28 |
+| 1241 | c2aacddc-fdfb-4256-bc5c-6d95a634bf82 | 4→68 | 64 | 0→43 | 25 |
+
+Total85 associações produto/Spec confirmadas, usando45 Specs existentes.
+Dicionário ativo320→320. Catalog Completion atualizado para
+PENDING_REVIEW/VERIFIED_RASTER_ALL_PAGE_REGIONS. Leitura1/1páginas por PDF;
+não se declara catálogo completo sem inventário aplicável de todos os Specs.
+
+A limitação anterior vinha de apenas quatro campos de versions-data. Os dois
+PDFs são raster, sem camada de texto. Renderizados a3x, foram conferidos por
+região: tabela técnica, faixa de powertrain, legendas e três colunas de série.
+Compostos foram separados; cores e formulários de preço não são Specs técnicos.
+JEEP_RASTER_V1 reutiliza esses trechos por hash exato no pipeline de evidência
+da Sprint27. É replay dos dois documentos conferidos, não OCR genérico para
+bytes inéditos. Documento novo exige nova leitura. A regra aprendida de altura
+5948e48b… foi consultada e reproduziu1640/1625mm.
+
+Aplicações reais incluem comprimento4404mm, largura1819mm, entre-eixos2636mm,
+porta-malas476/1180L, tanque55L, torque400/270Nm,9/6marchas, altura1640/1625mm
+e solo204,4/192mm. HDC e motor2,0L somente no Blackhawk; MHEV e Park Assist
+somente na fonte Série S. Não se inferiu cilindrada da Série S, eixo do4x2,
+posições dos7airbags, tipo de carregador ou abertura programável do porta-malas.
+As53 pendências incluem os dois originais e51 observações novas que exigem
+equivalência mais precisa ou criação canônica pelo fluxo autorizado.
+
+### Falha real e recuperação
+
+A primeira execução persistiu70/68observações (130findings novos e8referências
+existentes), mas falhou na etapa canônica com42501: lock `FOR UPDATE` em
+qa_budget_policy sob service_role. A admissão já tinha sido feita pelo
+dispatcher. Removido o lock redundante, sem grant financeiro ou SECURITY DEFINER.
+Os testes passaram a executar também sob o papel real do Worker.
+
+Recuperação pelos mesmos dois jobs/runs, sem fetch ou extração repetidos.
+Cada job preserva a falha em s28Planner.priorFailures e registra
+canonicalRecovery=true. Não houve terceiro job/run raster. Os resultados e
+findings recebidos foram preservados antes da aplicação canônica.
+
+Lote inicial32356391… encerrou após as falhas. Lote renovado de recuperação
+`9fbf0d31-5a2f-478d-b438-a1ef9a1ad092` concluiu sequencialmente e fechou na
+política98 DISABLED/paused=true. Budget/Global AI GateOFF; tetos10/mês,1/dia,
+0,50/agente/dia, uma vaga global e por marca preservados. US$0, zero reservas
+e usage events novos. Três UNKNOWN Kia preservadas: US$0,009131, sem atribuição
+de custo individual. Produção/Legacy intocados.
+
+Validação:17 testes focados, typecheck/build globais, lint/formato dos TS
+alterados passaram. Checks globais executados mantêm dívida anterior de
+lint/test/formato (8erros de lint;10falhas/1579passagens em core). Rollback SQL
+passou nos dois produtos, com hash inválido, idempotência, conflito de valor,
+permissões e papel real. Postflight real confirmou85seleções, dois jobs
+recuperados, sem reextração ou reclassificação de fonte, lote fechado e pausa.
+
 ## Ajuste de produto e resultado real — 12/12/2026
 
 Este marco substitui a exigência de aprovação humana da fonte descrita no

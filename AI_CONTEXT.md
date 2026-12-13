@@ -2,6 +2,19 @@
 
 ## 2026-12-12 — Spec Reconciliation & Full Extraction
 
+Resultado final: Worker0da539fb…/commit43034738 SUCCESS. Jobs0e1c582a…(1240)
+e c2aacddc…(1241) COMPLETED:70/68observações (66/64novas),42/43valores
+confirmados. Originais:6AUTO_APPLIED,2REVIEW_REQUIRED (4x4 e nívelII).
+Dicionário320→320;85associações/45Specs existentes;53pendências finais.
+Cobertura0→42 e0→43; regiões completas do PDF, não catálogo completo.
+
+Falha42501 após persistência: lock financeiro redundante no writer invoker.
+Corrigida sem grant/SECURITYDEFINER; recuperação pelo Worker reutilizou os
+mesmos runs sem fetch/extração. Erro em priorFailures; testes com service_role.
+Política final98 CLOSED/DISABLED/paused=true; Budget/GateOFF. US$0, nenhuma
+reserva/usoOpenAI; UNKNOWN Kia3/US$0,009131 intactas.17testes focados, rollback
+SQL/postflight e typecheck/build passaram. Relatório contém IDs e limitações.
+
 Novo caminho JEEP_RASTER_V1 no Spec Agent, restrito aos PDFs oficiais exatos
 1240/1241 MY2027. Lê evidência raster conferida por regiões da página inteira,
 não somente quatro campos HTML. Não é OCR genérico para bytes inéditos: hash
@@ -13,12 +26,12 @@ posições de airbags ou capacidades não impressas. Regra aprendida de altura
 5948e48b… reproduziu1640/1625mm. Destinos, tipo, unidade e opção são revalidados
 em transação nos ledgers S27, sem criação global/alias ou voto humano.
 
-Migrations QA20261213015312/20261213015528 implantadas; lote ainda fechado e
-pausado durante preparação. Guards preservam envelopezero, switches e escopo.
+Migrations QA20261213015312/20261213015528 e correções de recuperação
+20261213020526/20261213020650 implantadas. Guards preservam envelopezero, switches e escopo.
 SQL rollback passou nos dois produtos e com conflito sintético;16 testes do
 handler/extrator passaram. Typecheck/build passaram; checks globais mantêm
-dívida de lint/test/formato. Execução operacional e deployment serão registrados
-no relatório `docs/agents/S28B_AUTOMATIC_SPEC_ENRICHMENT.md` após postflight.
+dívida de lint/test/formato. Execução operacional e deployment registrados
+no relatório `docs/agents/S28B_AUTOMATIC_SPEC_ENRICHMENT.md`.
 
 ## 2026-12-12 — Aplicabilidade automática Spec e extração real
 

@@ -2,6 +2,14 @@
 
 ## Extração raster e reconciliação — 12/12/2026
 
+Postflight real:85valores confirmados, sem criar Specs globais. O primeiro lote
+exibiu uma falha42501 no papel real, após persistir a extração. Removido o lock
+financeiro redundante do writer invoker; a serialização da admissão permanece
+no dispatcher. Recuperação canônica reusa o mesmo job/run e requer novo lote
+válido para os mesmos hashes, preservando a falha histórica. Não refaz fetch,
+extração ou provedor. Resultado RECOVER_PERSISTED_RESULT ocupa a mesma vaga
+única; lote termina pausado. Não foram ampliados grants ou mecanismos financeiros.
+
 A extração anterior usava quatro campos de versions-data; não invocava o
 pipeline documental. Para os dois PDFs raster existentes, o Worker reutiliza
 trechos conferidos por região/página/hash e os contratos de extração e
