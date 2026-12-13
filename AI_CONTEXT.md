@@ -1,5 +1,27 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Aplicabilidade automática Spec e extração real
+
+O PO removeu a aprovação humana obrigatória de PDFs. Conteúdo e hashes das
+fontes Compass1240/1241 foram confrontados com Brand Connector ativo, MVS,
+powertrain/MMV e MY2027. Duas classificações APPLICABLE/VERIFIED auditadas em
+agent_runs e applicability_evidence; zero decisões humanas. Apenas ambiguidades
+reais permanecem em Revisões. Hash novo sem conteúdo validado não é aprovado
+pelo nome do arquivo. O stage classifica atomicamente e preserva decisões.
+
+Corrigida a guarda do materializador existente para o envelope Spec já autorizado,
+zero USD/provedores. Jobs6c0630d0…/2933545d… COMPLETED sequencialmente: quatro
+campos por produto, oito UNMATCHED_SPEC (6 ambiguidades de mapeamento,2 novos).
+Specs válidos0→0 por produto; cobertura parcial atualizada. Ver relatório
+`docs/agents/S28B_AUTOMATIC_SPEC_ENRICHMENT.md` para IDs, conteúdo e limites.
+
+RPCs QA implantadas nas migrations20261213010838/20261213011015; Worker
+d55081a6/commit4766ff22 preservado. Política89 DISABLED/paused=true, lote CLOSED,
+Budget/Global AI GateOFF. US$0, zero novas reservas e OpenAI; três UNKNOWN Kia
+inalteradas. Oito testes focados, SQL rollback/postflight, typecheck/build
+passaram. Checks globais mantêm dívida anterior de lint/test/formatação.
+Os marcos abaixo que exigiam voto humano de fonte estão superados por este ajuste.
+
 ## 2026-12-12 — Spec Jeep preparado para decisão real
 
 Fontes1240/1241 vinculadas em agent_spec_documents/source_validities e na UX

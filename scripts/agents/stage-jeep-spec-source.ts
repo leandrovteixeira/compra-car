@@ -48,7 +48,7 @@ export async function stageJeepSpecSource(
         aiCalls: 0,
         estimatedCostUsd: 0,
         sourceBindingOnly: true,
-        requiresHumanSourceReview: true,
+        sourceClassificationPolicy: 'CONTENT_CANONICAL_MMV_MY_OR_REAL_AMBIGUITY',
       },
       configSnapshot: { qaOnly: true, maximumUsd: 0, maximumProviderCalls: 0 },
       error: null,

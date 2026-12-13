@@ -1,5 +1,11 @@
 # Changelog
 
+- Sprint28B — ajuste do PO: agentes classificam aplicabilidade de fonte com
+  conteúdo/hash, origem qualificada, MMV/MVS/powertrain e MY; apenas incertezas
+  exigem Revisões. Duas fontes Compass vinculadas automaticamente, com auditoria
+  sem voto humano. Corrigida a guarda do materializador Spec; dois jobs reais
+  concluídos, oito findings de extração, custo US$0 e autopausa comprovada.
+
 - Sprint28B: fontes oficiais Compass1240/1241 vinculadas por MMV/MY na revisão
   existente. Spec determinístico integrado ao lote/dispatcher, com hashes,
   dependência de aprovação real, findings, bundle e Catalog Completion parcial.

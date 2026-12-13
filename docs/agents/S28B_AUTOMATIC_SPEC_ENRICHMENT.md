@@ -1,5 +1,75 @@
 # Sprint 28B — MY → Spec com fontes Jeep existentes
 
+## Ajuste de produto e resultado real — 12/12/2026
+
+Este marco substitui a exigência de aprovação humana da fonte descrita no
+histórico abaixo. A aplicabilidade pertence aos agentes; Revisões recebe apenas
+incerteza real. Não há aprovação humana simulada nem alteração de preço.
+
+O Brand Connector Jeep ACTIVE v2 (`c1196893-77b2-4983-8b3c-ca4f5f28dc5f`)
+qualifica `jeep.com.br` e a MODEL_PAGE `/compass.html`. Spec confronta o conteúdo
+da página 1 de cada PDF, o hash exato, o vínculo oficial versions-data→PDF,
+MVS, versão, powertrain, escopo de geração e MY canônicos. O catálogo não tem
+um ID separado de geração nesses MMVs: o vínculo é restrito ao MVS/powertrain
+e MY2027 comprovados, sem afirmar carryover entre gerações/anos.
+
+Os manifests de conteúdo reutilizam os PDFs raster conferidos visualmente,
+com trechos e página presos ao SHA256; não usam nome do arquivo ou confiança
+numérica como prova. O fetch real repetido confirmou os mesmos hashes PDF e
+técnico. Novos bytes sem conteúdo validado permanecem ambíguos; conflito
+comprovado revoga a fonte somente no respectivo escopo.
+
+| Produto | Conteúdo identificador na página 1 | Classificação | Run de auditoria |
+| --- | --- | --- | --- |
+| 1240 | BLACKHAWK 2.0T FLEX HURRICANE; DADOS TÉCNICOS MODELO 2027; 272 cv; 9 marchas; 4x4 | APPLICABLE / VERIFIED | e02d2b8f-6ae0-1623-9f81-94cf8d69b2d0 |
+| 1241 | SÉRIE S MHEV; DADOS TÉCNICOS MODELO 2027; 176 cv; 6 marchas; 4x2 | APPLICABLE / VERIFIED | 07e6907d-11f6-b9ea-5cab-bf559d789a40 |
+
+A classificação está em `applicability_evidence.automaticClassification` e no
+run determinístico existente. Os casos históricos foram encerrados como
+APPROVED pelo agente, com revisão incrementada; o ledger de decisões humanas
+permanece vazio. Nova classificação de bytes/identidade inalterados retorna
+REUSED_CLASSIFICATION sem novo run/job. Decisões humanas anteriores são
+preservadas. O stage existente passa a classificar na mesma transação.
+
+Foi corrigida também a guarda inicial de `qa_s28b_materialize_work`: faltava
+SPEC_INTELLIGENCE entre as exceções do lote determinístico. A aceitação exige
+o alvo congelado exato e `qa_s28b_spec_source_entry_valid(...,true)`, sem ampliar
+modo, switches, envelope financeiro ou acesso a provedores.
+
+| Produto | Job/run real COMPLETED | Campos extraídos | Resultado da reconciliação |
+| --- | --- | --- | --- |
+| 1240 | 6c0630d0-4686-4cb8-aee4-32ab9e906e01 | potência 272 cv; 9 marchas; teto solar panorâmico; tração 4x4 | 3 SPEC_AMBIGUOUS + 1 SPEC_NEW |
+| 1241 | 2933545d-9cd7-4b27-b268-e87249d4a6f3 | potência 176 cv; rodas 19 polegadas; MHEV; nível II | 3 SPEC_AMBIGUOUS + 1 SPEC_NEW |
+
+Os oito findings são UNMATCHED_SPEC, com rótulo/valor/unidade, candidatos de
+catálogo e evidência por versão. Não há alias confirmado aplicável; potência,
+marchas e rodas têm candidato mas não mapeamento aprovado. Propulsão tem
+múltiplos candidatos; tração não tem correspondência segura. Teto panorâmico
+e nível II são propostas novas de catálogo. Essas pendências de reconciliação
+não são dúvidas de aplicabilidade do PDF.
+
+Extração parcial pelo JSON oficial, não OCR integral. Specs canônicos válidos
+1240: 0→0 e1241: 0→0; quatro propostas pendentes em cada produto. Catalog
+Completion atualizado para PENDING_REVIEW/PARTIAL_OFFICIAL_VERSION_FEATURES.
+
+Worker efetivo d55081a6-0997-4ca0-a338-7948d709782f / commit4766ff22, sem
+necessidade de redeploy: as correções foram implantadas nas RPCs de QA. Jobs
+executados sequencialmente entre 22:11:58 e22:12:14 de12/12/2026 (São Paulo).
+Política final89 DISABLED/paused=true, loteaa52096d CLOSED, Budget e GateOFF.
+US$0, zero chamadas OpenAI e zero reservas novas. As três reservas Kia UNKNOWN
+somam US$0,009131 e permanecem sem custo atribuível. Preços Jeep continuam em
+Revisões. Produção/Legacy intocados.
+
+Validação: oito testes focados do handler/fetch, typecheck e build passaram;
+lint dos TS alterados passou. Teste SQL rollback antes da aplicação cobriu
+conteúdo conhecido/desconhecido, conflito de geração, auditoria idempotente,
+fila sequencial, ausência de voto humano/reserva e permissões. Postflight real
+passou, inclusive reutilização sem reenvio. Checks globais executados: lint
+mantém oito erros anteriores; core tem10 falhas/1579 passagens; format:check
+mantém436 arquivos anteriores. Nenhuma dependência ou UX nova foi criada.
+
+## Histórico anterior ao ajuste de produto
+
 Escopo exclusivo QA. Reutiliza Agent Jobs, claim/dispatcher, lote determinístico,
 switches, Revisões, Budget Control e Global AI Gate. Nenhuma fila, tabela,
 camada financeira ou aprovação por job foi criada.

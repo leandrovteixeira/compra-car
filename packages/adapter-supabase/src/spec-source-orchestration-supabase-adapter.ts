@@ -7,6 +7,13 @@ import type {
 
 export class SpecSourceOrchestrationSupabaseAdapter {
   constructor(private readonly client: LegacySupabaseClient) {}
+  async classify(sourceValidityId: string) {
+    const { data, error } = await this.client.rpc('qa_s28b_classify_spec_source', {
+      p_source: sourceValidityId,
+    });
+    if (error) throw Error('SPEC_SOURCE_CLASSIFICATION_FAILED');
+    return data;
+  }
   async stage(productId: number, runId: string) {
     const { data, error } = await this.client.rpc('s27f_stage_ford_source_validity', {
       p_product_id: productId,

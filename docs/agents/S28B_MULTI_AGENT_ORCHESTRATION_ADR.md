@@ -1,5 +1,25 @@
 # ADR — encadeamento FIPE e MY por evidência existente
 
+## Ajuste do PO — aplicabilidade Spec, 12/12/2026
+
+A fonte não exige voto humano por padrão. Brand Connector qualifica origem;
+Spec confronta conteúdo e hash do documento com identidade, MVS/powertrain,
+escopo de geração e MY. Correspondência comprovada vincula, incompatibilidade
+revoga por escopo e incerteza segue para Revisões. Conteúdo raster já verificado
+é reutilizado por hash exato com página/trechos e justificativa, nunca por
+filename/confiança. Ausência de prova não é classificação positiva.
+
+A decisão automática usa agent_runs e applicability_evidence existentes; não
+insere voto de operador no ledger humano. Casos históricos são preservados e
+encerrados, sem criar outra UX/fila. Stage e atualização são transacionais;
+locks e reutilização evitam decisões concorrentes e trabalho repetido.
+
+O trigger e o lote existentes liberaram os dois Spec sequencialmente após a
+classificação. Corrigida a guarda inicial do materializador para incluir apenas
+o Spec do alvo/envelope congelado já validado. Não se ampliam modos financeiros
+ou tetos. Taxonomia, aliases e aplicação de valores mantêm suas regras canônicas.
+Resultado real e limitações em [Spec Jeep](S28B_AUTOMATIC_SPEC_ENRICHMENT.md).
+
 Status: validado operacionalmente até MY em QA, 12/12/2026. Spec/Price aguardam
 revisão humana das dependências.
 
