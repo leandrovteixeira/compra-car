@@ -1,5 +1,26 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Reconciliation UX Integration Fix
+
+A fila única `/admin/agents` inclui os casos SPEC_SOURCE_VALIDITY e seus PDFs
+oficiais, hashes, MYs e ações autenticadas. A rota anterior de fontes apenas
+redireciona. NEW_PRICE resolve a identidade pelo produto e MMV, sem alterar o
+finding congelado. Jeep1240/1241 projetam R$278.990/R$233.990 e MY2027.
+
+`s28_decide_price_finding` compõe o ledger existente de revisões com
+`publish_product_public_price`, em transação autenticada, com locks, vigência
+explícita e verificação otimista. Nenhum preço é publicado por mero ACCEPT
+genérico. A validade Spec continua usando `s27f_decide_source_validity` e seu
+replanejamento existente; não há nova fila ou aprovação por job.
+
+Os quatro casos reais foram conferidos pelos adapters em QA. Permanecem sem
+decisão humana durante a correção. Não executar aprovações de teste nesses casos.
+O Global AI Gate permanece OFF e não houve chamada OpenAI. Reservas UNKNOWN,
+Produção e Legacy preservados. Validação focada: 24 testes; typecheck passou.
+Limitações globais: lint falha em mmv-generation-integration.test.ts; testes
+core têm seis falhas fora desta mudança; projeção antiga tem três falhas
+preexistentes; format:check inclui dívida anterior de formatação.
+
 ## 2026-12-12 — Revisão de fontes Spec Jeep
 
 Página existente /admin/agents/spec-source-validity inclui Ford e Jeep, sem

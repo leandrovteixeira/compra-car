@@ -69,6 +69,8 @@ export async function reviewAgentFinding(
     const repository = deps.repository();
     const detail = await repository.getFinding(id);
     if (!detail) throw new AgentPlatformError('NOT_FOUND');
+    if(['NEW_PRICE','PRICE_CHANGE'].includes(detail.finding.findingType))
+      return {status:'error',message:'Revise o preço na fila de Revisões, com identidade canônica e vigência. A revisão genérica não publica preços.'};
     runId = detail.run.id;
     await repository.addReview({
       findingId: id,

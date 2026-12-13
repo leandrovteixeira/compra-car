@@ -13,11 +13,15 @@ import {decideOperatorSpec,linkOperatorExistingMmv} from '@/app/admin/agents/ope
 import {SpecValueReviewControls} from './spec-value-review-controls';
 import { allowsOperatorSpecLearning } from '@/application/admin/spec-operator-learning';
 import { formatReviewVehicle } from '@/application/admin/format-review-vehicle';
+import {PriceReviewControls,SourceValidityReviewDetail} from './reconciliation-review-details';
+import type {PriceReviewContext} from '@compra-car/core/agent-platform';
+import {formatPriceReviewAmount} from '@/application/admin/reconciliation-review-projection';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { ReviewStatus } from '@compra-car/core/agent-platform';
 import type { ReviewInboxRow, ReviewSort, ReviewDirection } from '@/application/admin/agent-review-inbox';
 
 type FindingDetail = {
+  priceReview?:PriceReviewContext|null;
   findingId: string;
   title: string;
   canonicalOptions?: readonly {id:number;code:string;label:string;group:string;type:string}[];
@@ -306,6 +310,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
   const previousGenerationMY=get('previousModelYear');
   const isQaGenerationFixture=detail.technicalPayload.qaFixture===true;
   const isSpecCase=row.caseKind==='SPEC_NEW'||row.caseKind==='SPEC_AMBIGUOUS';
+  const isPriceCase=row.caseKind==='PRICE_NEW'||row.caseKind==='PRICE_CHANGE';
+  const priceReview=detail.priceReview??row.priceReview;
   const isSpecValueReview=row.findingType==='SPEC_VALUE_REVIEW';
   const specName=typeof detail.proposal?.sourceLabel==='string'?
     detail.proposal.sourceLabel:detail.title.split(' · ').slice(-1)[0]??detail.title;
@@ -374,6 +380,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'1. Dado encontrado':'Observado'}</h3>
           <p className="text-[13px] font-semibold">{observed || detail.title}</p>
+          {isPriceCase?<p className="mt-3 text-lg font-bold text-[#293D47]">{formatPriceReviewAmount(priceReview)??'Valor não comprovado'}</p>:null}
           {isSpecCase?(
             <div className="mt-2 space-y-2 rounded-md border border-[#F2C0A0] bg-[#FFF3EA] p-3 text-sm">
               {!userDocumentSpec?<p className="text-[11px] font-semibold uppercase tracking-wide text-[#A9541B]">Especificação identificada na fonte</p>:null}
@@ -416,6 +423,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'2. Escolher destino':'Proposta e decisão'}</h3>
           {!userDocumentSpec?<p className="text-[13px] font-semibold">{row.recommendation}</p>:null}
+          {isPriceCase&&priceReview?<PriceReviewControls context={priceReview} findingId={detail.findingId} fingerprint={row.snapshotFingerprint} open={row.status==='WAITING'||row.status==='POSTPONED'}/>:null}
           {row.possibleAppearanceVariant?
             <p className="mt-2 text-xs leading-5 text-[#526670]">
               Possível variação de cor/acabamento: MERGE vincula a versão-base, sem apagar
@@ -740,7 +748,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
               {reviewState.message?<p className="w-full text-xs" role={reviewState.status==='error'?'alert':'status'}>{reviewState.message}</p>:null}
 
             </form>
-          ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||row.caseKind==='MMV_AMBIGUOUS'||isSpecCase)?null:(
+          ):(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE'||row.caseKind==='MODEL_YEAR_NEW'||row.caseKind==='MMV_GENERATION'||row.caseKind==='MMV_AMBIGUOUS'||isSpecCase||isPriceCase)?null:(
             <div className="mt-2">
               <p className="text-xs text-[#526670]">Ações por identidade indisponíveis neste caso; o finding de origem pode conter múltiplas versões.</p>
               <a className="mt-2 inline-block text-xs text-[#A9541B] underline"
@@ -894,10 +902,11 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
   const selectedRow=items.find(row=>row.caseId===expanded);
   const selectedFindingId=selectedRow?.findingId??null;
   const selectedIsFipe=Boolean(selectedRow?.fipeCandidate);
+  const selectedIsSource=Boolean(selectedRow?.sourceValidity);
   useEffect(()=>{
     if(!expanded){setDetail(null);setError(null);setLoading(false);return;}
     if(!selectedFindingId){setExpanded(null);return;}
-    if(selectedIsFipe){setDetail(null);setError(null);setLoading(false);return;}
+    if(selectedIsFipe||selectedIsSource){setDetail(null);setError(null);setLoading(false);return;}
     const controller=new AbortController();
     setLoading(true);setError(null);setDetail(null);
     fetch('/admin/agents/review-detail/'+encodeURIComponent(selectedFindingId),{
@@ -907,7 +916,7 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
       .catch(()=>{if(!controller.signal.aborted)setError('Não foi possível carregar o detalhe. Tente novamente.');})
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
-  },[expanded,selectedFindingId,selectedIsFipe]);
+  },[expanded,selectedFindingId,selectedIsFipe,selectedIsSource]);
   const toggle=(id:string)=>setExpanded(prev=>prev===id?null:id);
   const onKey=(event:React.KeyboardEvent,caseId:string)=>{
     if(event.key==='Enter'||event.key===' '){
@@ -916,6 +925,7 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
     }
   };
   const body=(row:ReviewInboxRow)=>(
+    row.sourceValidity?<SourceValidityReviewDetail source={row.sourceValidity}/>:
     row.fipeCandidate?<FipeReviewDetail row={row}/>:
     loading?<div className="p-4 text-sm text-[#526670]" role="status">Carregando detalhes…</div>:
     error?<p role="alert" className="p-4 text-sm text-[#A33737]">{error}</p>:
@@ -962,6 +972,7 @@ export function AgentReviewInbox({items,sort,direction}:{readonly items:readonly
                   </td>
                   <td className="px-2.5 py-3" title={row.version}>
                     <p className="truncate font-medium">{row.version||'—'}</p>
+                    {row.priceReview?.identity||row.sourceValidity?<p className="text-[11px] text-[#526670]">MY {row.priceReview?.identity?.modelYear??row.sourceValidity?.modelYear}</p>:null}
                   </td>
                   <td className="min-w-0 px-2.5 py-3" title={row.title}>
                     <p className="break-words font-medium">{row.title}</p>

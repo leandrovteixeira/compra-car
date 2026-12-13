@@ -1,5 +1,27 @@
 # ADR — Flight Control e integração operacional 28C
 
+## 2026-12-12 — Integração das decisões na fila de Revisões
+
+SPEC_SOURCE_VALIDITY é projetado a partir dos casos, validades, documentos e
+decisões existentes, na mesma fila e drawer de `/admin/agents`. A antiga rota
+dedicada redireciona para o filtro de Specs. PDFs oficiais abrem em nova aba;
+não existe visualizador PDF reutilizável na UX atual. Cada vínculo verifica
+produto, MMV, MY, origem, captura, documento, hash e revisão antes de habilitar
+decisão. A decisão continua na RPC autenticada existente, que audita e
+replaneja o escopo afetado.
+
+Findings Price preservam sua identidade congelada. O adapter resolve nomes e
+ano-modelo canônicos e a projeção exibe o valor proposto em BRL. Para impedir
+aprovação sem publicação, uma função transacional compõe os mecanismos de
+revisão e publicação já existentes. Ela usa a sessão real, verifica fingerprint,
+última revisão, produto/MMV/MY e preço corrente, exige vigência explícita e
+serializa publicação pelo lock canônico. Rejeitar/adiar não publica preços.
+Não se adicionam fila, orquestrador, controles financeiros ou aprovações por job.
+
+Testes de decisão usam RPCs simuladas e não aprovam casos reais em nome do
+operador. A confirmação de aplicação e extração real após aprovação depende
+da decisão legítima do operador; inspeção visual não equivale a essa decisão.
+
 O [contrato de edição operacional](S28C_FLIGHT_OPERATIONAL_POLICY.md) registra a semântica do gate, a revisão imutável e os pré-requisitos para habilitar escrita em QA.
 
 A [revisão UX v2](S28C_FLIGHT_CONTROL_UX_V2.md) detalha as fontes, a semântica dos handoffs e as limitações dos contratos somente leitura.

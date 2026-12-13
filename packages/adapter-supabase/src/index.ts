@@ -24,3 +24,4 @@ export * from './canonical-model-year-supabase-adapter';
 export * from './brand-planner-supabase-adapter';
 export * from './flight-control-supabase';
 export * from './spec-source-validity-review-supabase';
+export * from './price-finding-review-supabase';

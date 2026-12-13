@@ -1,5 +1,13 @@
 # Changelog
 
+- Sprint 28 — Reconciliation UX: NEW_PRICE resolve produto/MMV/MY canônicos e
+  apresenta valor BRL na lista e no drawer. A decisão autenticada compõe revisão
+  e publicação canônica atomicamente, exige vigência explícita e bloqueia vínculo
+  ambíguo ou revisão concorrente. SPEC_SOURCE_VALIDITY integra a mesma fila,
+  com PDF oficial em nova aba, hash e evidência de aplicabilidade. A antiga rota
+  de fontes redireciona para a fila existente. Nenhuma decisão automática ou
+  chamada OpenAI nesta correção.
+
 - Sprint28B: a revisão existente de aplicabilidade de fontes inclui Jeep Compass
   por versão/MY, com PDF oficial e hash. A decisão usa a sessão real do operador;
   acesso de dados e RPC isolados no adapter. Nenhuma aprovação automática.

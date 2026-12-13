@@ -3,6 +3,7 @@ import { safeAgentSourceUrl } from '@compra-car/core/agent-platform';
 import {suggestVocabularyMatches27} from '@compra-car/core/agents';
 import { loadAgentFinding } from '@/application/admin/agent-platform';
 import {createPrivilegedAdminClient} from '@/auth/admin-client';
+import {PriceFindingReviewSupabaseAdapter} from '@compra-car/adapter-supabase';
 
 /** On-demand detail only; no mutations and no service-role credential in browser. */
 export async function GET(
@@ -15,6 +16,8 @@ export async function GET(
   // loadAgentFinding enforces admin authorization and executes on the server.
   const detail = await loadAgentFinding(id);
   if (!detail) return NextResponse.json({ error: 'NAO_ENCONTRADO' }, { status: 404 });
+  const priceReview=detail.run.agentType==='PRICE_INTELLIGENCE'&&['NEW_PRICE','PRICE_CHANGE'].includes(detail.finding.findingType)
+    ?(await new PriceFindingReviewSupabaseAdapter(createPrivilegedAdminClient()).resolve([detail.finding])).get(id)??null:null;
   let canonicalOptions: {id:number;code:string;label:string;type:string;group:string;unit:string|null}[]=[];
   let specReviewHints: {code:string;label:string;score:number;reasons:readonly string[]}[]=[];
   let semanticSuggestions:{version:string;action:string;codes:string[]} | null=null;
@@ -111,6 +114,7 @@ export async function GET(
     :{error:true};
   return NextResponse.json({
     findingId: detail.finding.id,
+    priceReview,
     canonicalOptions,
     specReviewHints,
     semanticSuggestions,
@@ -128,7 +132,7 @@ export async function GET(
     sourceAgent: detail.run.agentType,
     sourceRunMode: detail.run.runMode,
     verifiedConfiguratorAliasSpecId,
-    subject: detail.finding.subject,
+    subject: priceReview?.identity?{...detail.finding.subject,brand:priceReview.identity.brand,model:priceReview.identity.model,officialVersionLabel:priceReview.identity.version,modelYear:priceReview.identity.modelYear}:detail.finding.subject,
     proposal: detail.finding.proposal,
     reasonCode: typeof detail.finding.payload.reasonCode === 'string'
       ? detail.finding.payload.reasonCode : null,

@@ -17,6 +17,7 @@ export const REVIEW_CASE_KINDS = [
   'SPEC_NEW',
   'SPEC_AMBIGUOUS',
   'SPEC_MATCHED',
+  'SPEC_SOURCE_VALIDITY',
   'WATCHER_SIGNAL',
 ] as const;
 export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
@@ -86,6 +87,7 @@ export const REVIEW_CASE_POLICIES: Readonly<Record<ReviewCaseKind, ReviewCasePol
   SPEC_NEW: mergeable('SPEC', 'CREATE_SPEC', 'SPEC_FIELD', true),
   SPEC_AMBIGUOUS: mergeable('SPEC', 'CREATE_SPEC', 'SPEC_FIELD', true),
   SPEC_MATCHED: info('SPEC'),
+  SPEC_SOURCE_VALIDITY: base('SOURCE','NONE'),
   WATCHER_SIGNAL: base('NEWS', 'CONFIRM_SIGNAL'),
 };
 

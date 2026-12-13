@@ -4,7 +4,9 @@ import {formatReviewSpecValue} from './review-spec-value-format';
 
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
-import type { ReviewStatus, ReviewQueueItem } from '@compra-car/core/agent-platform';
+import type { ReviewStatus, ReviewQueueItem,PriceReviewContext,SourceValidityReviewContext } from '@compra-car/core/agent-platform';
+import {PriceFindingReviewSupabaseAdapter,SpecSourceValidityReviewSupabaseAdapter} from '@compra-car/adapter-supabase';
+import {enrichPriceReviewFindings,formatPriceReviewAmount,sourceValidityInboxRow} from './reconciliation-review-projection';
 import {
   buildReviewProjection, reviewState, isResolvedMmvCase,
   type LegacyDiscovery, type LegacyRun, type LegacyReview, type CurrentCanonicalMmv,
@@ -14,6 +16,8 @@ import {
 /** Read-only UX projection: no reviews or catalog data are written here. */
 export type ReviewInboxRow = ReviewQueueItem & Readonly<{
   findingId: string;
+  priceReview?:PriceReviewContext|null;
+  sourceValidity?:SourceValidityReviewContext|null;
   runId: string;
   fipeCandidate: { id:string; code:string; label:string; url:string; dependencyState:string } | null;
   identityDecision: 'ACCEPT'|'REJECT'|'DEFER'|null;
@@ -113,7 +117,11 @@ export async function loadReviewInbox(options:Readonly<{
   for(const review of reviewsResult.data as LegacyReview[])
     if(!reviews.has(review.finding_id))reviews.set(review.finding_id,review);
 
-  const projected=buildReviewProjection(findings,runs,reviews);
+  const [priceContexts,sourceContexts]=await Promise.all([
+    new PriceFindingReviewSupabaseAdapter(client).resolve(findings.filter(f=>runs.get(f.run_id)?.agent_type==='PRICE_INTELLIGENCE'&&['NEW_PRICE','PRICE_CHANGE'].includes(f.finding_type))),
+    new SpecSourceValidityReviewSupabaseAdapter(client).listForInbox(),
+  ]);
+  const projected=buildReviewProjection(enrichPriceReviewFindings(findings,priceContexts),runs,reviews);
   const existingCanonical=canonicalResult.data as CurrentCanonicalMmv[];
   // Historical ACCEPT is not an apply receipt; verify real canonical identities.
   const activeConnectorSources=new Set(connectorResult.data.map(item=>item.source_finding_id));
@@ -123,6 +131,7 @@ export async function loadReviewInbox(options:Readonly<{
   );
   const specCasesByFinding=new Map(specCaseResult.data.map(c=>[c.source_ref,c]));
   const all:ReviewInboxRow[]=activeCases.map(g=>{
+    const price=priceContexts.get(g.finding.id);
     const confidence=g.finding.confidence==null?null:Number(g.finding.confidence);
     const specCase=g.finding.finding_type==='SPEC_VALUE_REVIEW'
       ?specCasesByFinding.get(g.finding.id):undefined;
@@ -134,7 +143,8 @@ export async function loadReviewInbox(options:Readonly<{
       fipeCandidate:null,
       identityDecision:null,
       findingType:g.finding.finding_type,
-      specDisplayValue:formatReviewSpecValue(g.finding.proposal),
+      priceReview:priceContexts.get(g.finding.id)??null,
+      specDisplayValue:formatPriceReviewAmount(priceContexts.get(g.finding.id))??formatReviewSpecValue(g.finding.proposal),
       sourceSheetLabel:g.run.agent_type==='SPEC_INTELLIGENCE'
         ?(typeof g.finding.payload?.sourceUrl==='string'&&
           g.finding.payload.sourceUrl.includes('/update-images/pdf/fbr-nova-ford-ranger-ficha-tecnica.pdf')
@@ -163,7 +173,7 @@ export async function loadReviewInbox(options:Readonly<{
       evidencePreview:null,
       primaryEvidenceUrl:null,
       observedAt:g.finding.created_at,
-      status:specCase?.status as ReviewStatus??(
+      status:price?.publishedPriceId?'APPROVED':specCase?.status as ReviewStatus??(
         g.kind==='MMV_GENERATION' && g.reviewedSameFingerprint==='ACCEPT'
           ?'APPROVED':reviewState(g.reviewedSameFingerprint)),
       snapshotFingerprint:specCase?.source_snapshot_fingerprint??g.finding.fingerprint,
@@ -172,6 +182,7 @@ export async function loadReviewInbox(options:Readonly<{
       priorRuns:g.priorRuns,
     };
   });
+  all.push(...sourceContexts.map(sourceValidityInboxRow));
   for(const item of fipeItems){
     all.push({
       caseId:'FIPE:'+item.id,caseKind:'MMV_AMBIGUOUS',
@@ -321,10 +332,10 @@ export async function loadReviewInbox(options:Readonly<{
   const limit=Number.isSafeInteger(options.limit)?Math.min(50,Math.max(1,options.limit!)):25;
   const visible=filtered.slice((page-1)*limit,page*limit);
 
-  if(visible.some(row=>!row.fipeCandidate)){
+  if(visible.some(row=>!row.fipeCandidate&&!row.sourceValidity)){
     const {data:evidence,error}=await client.from('agent_evidence')
       .select('finding_id,source_url,excerpt,title')
-      .in('finding_id',visible.filter(row=>!row.fipeCandidate).map(row=>row.findingId))
+      .in('finding_id',visible.filter(row=>!row.fipeCandidate&&!row.sourceValidity).map(row=>row.findingId))
       .order('created_at',{ascending:false}).limit(1000);
     if(error||!evidence)throw new Error('REVIEW_INBOX_EVIDENCE_UNAVAILABLE');
     const first=new Map<string,{source_url:string;excerpt:string|null;title:string|null}>();
@@ -335,7 +346,7 @@ export async function loadReviewInbox(options:Readonly<{
     }
     for(let i=0;i<visible.length;i++){
       const row=visible[i]!;
-      if(row.fipeCandidate)continue;
+      if(row.fipeCandidate||row.sourceValidity)continue;
       const matched=first.get(row.findingId);
       visible[i]={
         ...row,evidenceCount:counts.get(row.findingId)??0,
