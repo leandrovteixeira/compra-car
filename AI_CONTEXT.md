@@ -2,6 +2,17 @@
 
 ## 2026-12-12 — Reconciliation UX Integration Fix
 
+Web QA publicada: deployment `8594b7d3-3f04-484b-b414-300783af3b0b`, código
+`c4e942bdedd48f83a56bd775eeb9ddf309c99dca`, SUCCESS, health HTTP200. Build
+remoto confirmou os 24 testes focados e Next build. Startup revision88,
+mode DISABLED, paused=false preserva o lote gratuito source-first existente.
+Validação visual Admin **PENDENTE**: Windows bloqueado (captura da tela de
+bloqueio), falha ao ativar Chrome e host de navegador indisponível. Não houve
+decisão real de aprovação/rejeição: pós-deploy, os dois preços têm zero revisões
+e as duas fontes permanecem PENDING/WAITING, revision1 e zero decisões.
+Permissões da nova RPC conferidas: anon sem EXECUTE; authenticated com EXECUTE,
+com autorização real Admin/Master reconfirmada dentro da função.
+
 A fila única `/admin/agents` inclui os casos SPEC_SOURCE_VALIDITY e seus PDFs
 oficiais, hashes, MYs e ações autenticadas. A rota anterior de fontes apenas
 redireciona. NEW_PRICE resolve a identidade pelo produto e MMV, sem alterar o
