@@ -8,6 +8,7 @@ import {
 import type { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
 import { currentPriceDiagnostics } from '@compra-car/adapter-openai';
 import { fetchJeepSpecSource } from './jeep-spec-source';
+import { runJeepRasterDocumentJob } from './jeep-raster-document-job';
 
 export async function runJeepSpecSourceJob(input: {
   db: ReturnType<typeof createLegacySupabaseClient>;
@@ -18,10 +19,12 @@ export async function runJeepSpecSourceJob(input: {
   const adapter = new SpecSourceOrchestrationSupabaseAdapter(input.db);
   const diagnostic = currentPriceDiagnostics();
   diagnostic?.stage('SOURCE_RESEARCH');
-  const { snapshot } = await adapter.readJob(input.jobId);
+  const context = await adapter.readJob(input.jobId);
+  const { snapshot } = context;
   const live = await fetchJeepSpecSource(snapshot.productId);
   if (live.technicalSha256 !== snapshot.technicalSha256 || live.pdfSha256 !== snapshot.pdfSha256)
     throw Error('SPEC_SOURCE_DOCUMENT_CHANGED');
+  if (context.extractionRevision) return runJeepRasterDocumentJob({ ...input, live, context });
   const claims = extractJeepVersionClaims(live);
   const { catalog, aliases } = await adapter.catalog();
   const classified = classifySupervisedSpecClaims27({

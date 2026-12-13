@@ -1,5 +1,25 @@
 # Contexto para agentes de IA
 
+## 2026-12-12 — Spec Reconciliation & Full Extraction
+
+Novo caminho JEEP_RASTER_V1 no Spec Agent, restrito aos PDFs oficiais exatos
+1240/1241 MY2027. Lê evidência raster conferida por regiões da página inteira,
+não somente quatro campos HTML. Não é OCR genérico para bytes inéditos: hash
+novo fica bloqueado. Nenhuma chamada OpenAI é necessária neste lote.
+
+Pré-validação:70/68 observações e42/43 destinos canônicos existentes exatos;
+originais reutilizados por referência. Não inferir 4x4 como AWD, eixo do4x2,
+posições de airbags ou capacidades não impressas. Regra aprendida de altura
+5948e48b… reproduziu1640/1625mm. Destinos, tipo, unidade e opção são revalidados
+em transação nos ledgers S27, sem criação global/alias ou voto humano.
+
+Migrations QA20261213015312/20261213015528 implantadas; lote ainda fechado e
+pausado durante preparação. Guards preservam envelopezero, switches e escopo.
+SQL rollback passou nos dois produtos e com conflito sintético;16 testes do
+handler/extrator passaram. Typecheck/build passaram; checks globais mantêm
+dívida de lint/test/formato. Execução operacional e deployment serão registrados
+no relatório `docs/agents/S28B_AUTOMATIC_SPEC_ENRICHMENT.md` após postflight.
+
 ## 2026-12-12 — Aplicabilidade automática Spec e extração real
 
 O PO removeu a aprovação humana obrigatória de PDFs. Conteúdo e hashes das

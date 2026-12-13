@@ -1,5 +1,11 @@
 # Changelog
 
+- Sprint28B — extração raster Jeep: leitura conferida por regiões dos dois PDFs
+  exatos e replay do contrato de trechos da Sprint27. Novo trabalho distingue
+  revisão de extração de aplicabilidade, reutiliza os oito findings e reconcilia
+  somente destinos existentes com tipo/unidade/opção comprovados. Nenhum Spec
+  global ou alias é criado automaticamente; conflitos continuam em Revisões.
+
 - Sprint28B — ajuste do PO: agentes classificam aplicabilidade de fonte com
   conteúdo/hash, origem qualificada, MMV/MVS/powertrain e MY; apenas incertezas
   exigem Revisões. Duas fontes Compass vinculadas automaticamente, com auditoria

@@ -1,5 +1,35 @@
 # ADR — encadeamento FIPE e MY por evidência existente
 
+## Extração raster e reconciliação — 12/12/2026
+
+A extração anterior usava quatro campos de versions-data; não invocava o
+pipeline documental. Para os dois PDFs raster existentes, o Worker reutiliza
+trechos conferidos por região/página/hash e os contratos de extração e
+reconciliação da Sprint27. A leitura cobre tabela técnica, faixa de powertrain,
+legendas e três colunas de série, mantendo compostos separados e evidência
+literal. O replay é específico dos bytes conhecidos; documento novo exige nova
+leitura, sem adivinhar valores ou declarar OCR genérico homologado.
+
+JEEP_RASTER_V1 e seu hash de observações integram o envelope existente de lote.
+O scopeKey distingue a nova extração da etapa HTML concluída, sem repetir a
+classificação da fonte. Uma revisão de valor/alias não é bloqueio de identidade
+ou fonte; a exceção está restrita aos dois produtos. Oito switches, fila e
+orçamento continuam determinando admissão e execução.
+
+A transação valida run/job RUNNING autorizado, alvo exato, fonte VERIFIED,
+hash/manifest imutáveis, catálogo ativo, tipo, unidade, opção e conflitos.
+Somente equipamentos existentes são escritos em product_specs, observações e
+seleções existentes. Findings resolvidos têm caso histórico APPROVED por
+recibo automático; não há voto de operador. Decisões humanas e valores
+conflitantes não são sobrescritos. Limite explícito43 aplicações/run e apenas
+produtos1240/1241. Não há tabela, UX, fila ou camada financeira nova.
+
+Uma migração integrada foi inicialmente rejeitada pelo auto-review; a versão
+aceita explicita esses limites e usa patches de trechos exatos das funções
+existentes, falhando se a base implantada tiver mudado. Preflight SQL confirmou
+todos os destinos e rollback testou ambos os produtos, duplicidade, hash,
+permissões e conflito de valor antes do lote real.
+
 ## Ajuste do PO — aplicabilidade Spec, 12/12/2026
 
 A fonte não exige voto humano por padrão. Brand Connector qualifica origem;

@@ -3,6 +3,7 @@ import type {
   JeepSpecSnapshot,
   SupervisedSpecCatalog27,
   SupervisedSpecAlias27,
+  SpecExtractionRule27,
 } from '@compra-car/core/agents';
 
 export class SpecSourceOrchestrationSupabaseAdapter {
@@ -22,11 +23,33 @@ export class SpecSourceOrchestrationSupabaseAdapter {
     if (error) throw Error('SPEC_SOURCE_BINDING_STAGE_FAILED');
     return data;
   }
-  async readJob(jobId: string): Promise<{ snapshot: JeepSpecSnapshot; evidenceVersion: string }> {
+  async readJob(jobId: string): Promise<{
+    snapshot: JeepSpecSnapshot;
+    evidenceVersion: string;
+    extractionRevision?: string;
+    originalFindings?: { id: string; label: string; rawValue: string }[];
+  }> {
     const { data, error } = await this.client.rpc('qa_s28b_read_spec_source_job', { p_job: jobId });
     if (error || !data?.snapshot || typeof data.evidenceVersion !== 'string')
       throw Error('SPEC_SOURCE_CONTEXT_NOT_CURRENT');
     return data;
+  }
+  async reconcileRaster(runId: string) {
+    const { data, error } = await this.client.rpc('qa_s28b_reconcile_spec_document', {
+      p_run: runId,
+    });
+    if (error) throw Error('SPEC_RASTER_RECONCILIATION_FAILED');
+    return data;
+  }
+  async extractionRules() {
+    const { data, error } = await this.client
+      .from('spec_extraction_rules')
+      .select('id,rule,revision')
+      .eq('brand', 'Jeep')
+      .eq('method', 'PDF_VERIFIED_TEXT')
+      .order('revision', { ascending: false });
+    if (error) throw Error('SPEC_EXTRACTION_RULES_UNAVAILABLE');
+    return (data ?? []).map((row) => ({ ...row.rule, decisionId: row.id }) as SpecExtractionRule27);
   }
   async catalog() {
     const [specs, aliases] = await Promise.all([
