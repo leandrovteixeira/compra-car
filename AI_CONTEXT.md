@@ -9,8 +9,10 @@ Replay Brand deterministico existente agora tem admissao sem Gate pago quando
 parent Brand COMPLETED da mesma marca/mercado e provider deterministic-expansion.
 NULL em job_start_allowed passa a false, evitando admissao ambigua.
 Nao substituir o Web QA: esta branch parte do Worker 43034738.
-Ver docs/agents/S28D_SOURCE_CHAIN_DIAGNOSIS.md. Publicacao/resultados pendentes.
-
+Ver docs/agents/S28D_SOURCE_CHAIN_DIAGNOSIS.md. Worker QA85e88fb7-2081-45e2-b426-d0f74fb0a624,codigo0b59a995.
+3 jobs novos concluidos,5 HTML recuperados,13 paginas verificadas,2 findings,
+nenhuma inferencia/reserva nova ou escrita canonica. Final revision164
+DISABLED/pausada,GateOFF,FordOFF,0 jobs abertos. Reservas intactas.
 
 ## 2026-12-12 — Spec Reconciliation & Full Extraction
 

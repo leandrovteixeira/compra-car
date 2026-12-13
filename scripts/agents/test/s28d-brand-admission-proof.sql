@@ -1,4 +1,11 @@
 -- Synthetic PostgreSQL fixture only; never provider/canonical writes.
+-- All stubs are transactional and require an explicit isolated-fixture marker.
+begin;
+do $$ begin
+ if current_setting('bootsy.synthetic_fixture',true) is distinct from 's28d' then
+   raise exception 'ISOLATED_POSTGRES_FIXTURE_REQUIRED';
+ end if;
+end $$;
 create or replace function public.qa_s28_fipe_batch_open(p public.qa_execution_policy_revisions) returns boolean language sql as 'select false';
 create or replace function public.qa_s28_fipe_pilot_current(p public.qa_execution_policy_revisions) returns boolean language sql as 'select false';
 create or replace function public.qa_s28_price_batch_job_allowed(p public.qa_execution_policy_revisions,j public.agent_jobs) returns boolean language sql as 'select false';
@@ -6,7 +13,6 @@ create or replace function public.qa_s28_fipe_batch_ready(p public.qa_execution_
 create or replace function public.qa_s28_fipe_batch_contains(p public.qa_execution_policy_revisions,m text,e text) returns boolean language sql as 'select false';
 create or replace function public.qa_s28b_stage_proposal(p_agent text,p_brand text,p_target jsonb,p_handoff uuid default null) returns jsonb language plpgsql as 'begin return null; end';
 create or replace function public.qa_s28b_spec_source_entry_valid(e jsonb,a boolean) returns boolean language sql as 'select false';
-begin;
 insert into public.qa_budget_policy(singleton,enabled) values(true,false);
 insert into public.agent_runs(id,agent_type,status,market,brand) values('20000000-0000-4000-8000-000000000002','BRAND_CONNECTOR','COMPLETED','BR','Ford');
 insert into public.qa_execution_policy_revisions(mode,paused,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,profiles,reason)

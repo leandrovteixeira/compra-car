@@ -4,8 +4,10 @@
   como 599; persiste recibos de transporte/snapshot no job compartilhado.
   Corrige admissao do replay Brand deterministico existente, validando parent
   concluido no mesmo escopo, sem habilitar inferencia ou ampliar limites.
-  Admissao NULL agora falha fechada.
-
+  Admissao NULL agora falha fechada. Corrige rotas Ford migradas e3 redirects;
+  QA85e88fb7-2081-45e2-b426-d0f74fb0a624.3 jobs reais,5 HTML recuperados,
+  13 paginas verificadas e2 findings,sem inferencia/reserva/canonico novo.
+  Final revisao164 DISABLED/pausada,GateOFF.
 
 - Sprint28B: recuperação canônica reutiliza o mesmo job/run raster persistido,
   sem novo fetch, extração ou provedor. Corrige lock financeiro redundante que

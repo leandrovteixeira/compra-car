@@ -139,7 +139,6 @@ Aliases/valores novos continuam nas regras canônicas de revisão. Cobertura
 pendente é registrada no Catalog Completion existente e não conta como valor
 válido. Os bloqueios de revisão de uma etapa não contaminam a outra.
 
-
 ## 2026-12-13 - 28D: monitoramento nao equivale a descoberta
 
 SOURCE_MONITOR e o transporte deterministico de observacao Brand. Baselines
@@ -150,3 +149,8 @@ Codigos/etapas por fonte ficam no JSON do job e snapshots existentes, sem
 nova fila ou tabela. Correcao de RegExp e teste de HTML eliminam falso 599.
 Gate OFF e pausa continuam autoridades; evidencias e resultados em
 S28D_SOURCE_CHAIN_DIAGNOSIS.md.
+
+A recuperacao publicada em0b59a995 confirmou13 folhas oficiais migradas,
+respeitando dominio/HTTPS e ate4 redirects. Proposta nao e ativacao canonica;
+MMV existente nao e redescoberto e MY sem evidencia nao e inferido.
+Fim da operacao:revision164 DISABLED/pausada,GateOFF,3 jobs novos,2 findings.
