@@ -4,7 +4,6 @@ import { expandBrandProductSources } from '../brand-product-source-expansion';
 
 const root = 'https://www.ford.com.br';
 const source: BrandConnectorResearch = {
-  brand: 'Ford',
   observedBrandLabel: 'Ford',
   canonicalBrand: 'Ford',
   aliases: [],
