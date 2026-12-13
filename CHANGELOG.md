@@ -1,5 +1,9 @@
 # Changelog
 
+- Sprint28D: mantém conflitos reais de conteúdo oficial na fila de Revisões,
+  sem ocultá-los pela presença de versões conhecidas do mesmo modelo.
+  Preserva deduplicação genérica e decisões humanas; nenhuma página nova.
+
 - Sprint 28D — Políticas com ON/OFF direto de oito agentes e marcas, persistência
   imediata, revisão otimista, feedback e reversão. Reuso da política auditada;
   sem campos de justificativa, confirmação ou matriz na UX principal. Correções

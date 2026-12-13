@@ -231,15 +231,25 @@ export function buildReviewProjection(
             recommendation='Confirmar identidade comercial';
           }else{
             const known=latestVersionsByModel.get(baseKey);
-            if(!v&&known?.size){
+            // Known versions do not resolve contradictory official source content.
+            const sourceConflict=reason==='AMBIGUOUS_IDENTITY'&&[
+              'VISIBLE_AND_STRUCTURED_MODEL_CONFLICT','VARIANT_LABEL_CONFLICT',
+            ].includes(value(f.payload?.sourceDiagnosticCode));
+            if(!sourceConflict&&!v&&known?.size){
               diagnostics.redundantAmbiguities++;continue;
             }
-            if(v&&known?.has(key(v))){
+            if(!sourceConflict&&v&&known?.has(key(v))){
               diagnostics.redundantAmbiguities++;continue;
             }
             kind='MMV_AMBIGUOUS';businessKey=JSON.stringify(['AMBIGUOUS_MMV',baseKey,key(v)]);
             discovery='Identidade comercial ambígua';
             recommendation='Criar ou vincular MMV';
+            if(sourceConflict){
+              businessKey=JSON.stringify(['AMBIGUOUS_MMV',baseKey,
+                value(f.payload?.sourceDiagnosticCode),value(f.subject.sourceUrl)]);
+              discovery='Conteúdo oficial com identidade divergente';
+              recommendation='Conferir as evidências conflitantes antes de vincular o MMV';
+            }
           }
         }
       }else if(r.agent_type==='MODEL_YEAR'||r.agent_type==='PRODUCT_YEAR'){

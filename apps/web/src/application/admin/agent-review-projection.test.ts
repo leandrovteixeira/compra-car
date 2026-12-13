@@ -31,6 +31,26 @@ const runs=new Map<string,LegacyRun>([
 ]);
 
 describe('Sprint 26 human review inbox projection',()=>{
+  it('keeps official source conflicts visible beside known versions without reviving generic duplicates',()=>{
+    const known=finding({id:'known-minibus',run_id:'r1',
+      subject:{brand:'Ford',model:'Transit Minibus'},
+      proposal:{action:'STAGE_MMV_IDENTITIES',identities:[{
+        brand:'Ford',model:'Transit Minibus',officialVersionLabel:'Minibus 14+1 MT',
+      }]}});
+    const generic=finding({id:'generic-minibus',run_id:'r2',finding_type:'AMBIGUOUS_MMV',
+      subject:{brand:'Ford',model:'Transit Minibus'},proposal:null,
+      payload:{reasonCode:'AMBIGUOUS_IDENTITY'}});
+    const conflict=finding({...generic,id:'source-minibus',
+      subject:{...generic.subject,sourceUrl:'https://www.ford.com.br/ford-pro/transit-minibus/'},
+      payload:{reasonCode:'AMBIGUOUS_IDENTITY',sourceDiagnosticCode:'VARIANT_LABEL_CONFLICT'}});
+    const modelConflict=finding({...conflict,id:'source-furgao',
+      payload:{reasonCode:'AMBIGUOUS_IDENTITY',sourceDiagnosticCode:'VISIBLE_AND_STRUCTURED_MODEL_CONFLICT'}});
+    const result=buildReviewProjection([known,generic,conflict,modelConflict],runs,new Map());
+    expect(result.cases.map(c=>c.finding.id).sort()).toEqual(['known-minibus','source-furgao','source-minibus']);
+    expect(result.diagnostics.redundantAmbiguities).toBe(1);
+    expect(result.cases.filter(c=>c.finding.id.startsWith('source-')).every(c=>
+      c.kind==='MMV_AMBIGUOUS'&&c.selectedIdentity===null&&c.recommendation.includes('conflitantes'))).toBe(true);
+  });
   it('keeps unresolved MY evidence visible without inventing an applicable year proposal',()=>{
     const uncertain=finding({id:'uncertain-my',run_id:'r3',finding_type:'PRODUCT_YEAR_UNCERTAIN',
       subject:{brand:'Ford',model:'Ranger',officialVersionLabel:'XL CH MT',mmvId:'canonical',modelYear:null},

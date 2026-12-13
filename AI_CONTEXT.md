@@ -1,5 +1,14 @@
 # Contexto para agentes de IA
 
+## 2026-12-13 — 28D: conflitos de identidade oficial em Revisões
+
+Base Web QA97f7c80a preservada. A projeção mantém AMBIGUOUS_MMV com conflito
+explícito de conteúdo visível/estruturado ou rótulo de versão, mesmo quando
+existem propostas históricas de versões para o modelo. Deduplicação genérica
+permanece. Três findings reais Ford conferidos na projeção; nenhuma aprovação,
+escrita canônica ou inferência. Ver docs/agents/S28D_SOURCE_CONFLICT_REVIEW.md.
+O Worker possui branch própria fix/s28d-brand-mmv-handoff; não mesclar bases.
+
 ## 2026-12-13 — Sprint 28D
 
 Políticas simplificada em duas listas com switches imediatos, feedback/reversão,
