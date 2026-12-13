@@ -105,7 +105,26 @@ export function FlightExecutionList({
                     </td>
                     <td>{j.identity || 'Escopo da marca'}</td>
                     <td>{j.trigger}</td>
-                    <td>{statusLabel(j.status)}</td>
+                    <td>
+                      {statusLabel(j.status)}
+                      {j.blockReason && (
+                        <p className="mt-1 text-xs text-[#8B5E29]">
+                          Bloqueado:{' '}
+                          {(
+                            {
+                              GLOBAL_PAUSED: 'pausa global',
+                              GLOBAL_DISABLED: 'modo global OFF',
+                              SHADOW_PLAN_ONLY: 'modo de simulação',
+                              AGENT_DISABLED: 'agente OFF',
+                              BRAND_DISABLED: 'marca OFF',
+                              BRAND_AGENT_DISABLED: 'escopo da marca',
+                              AI_GATE_OFF: 'Global AI Gate OFF',
+                              DEPENDENCY_OR_ADMISSION_REQUIRED: 'dependência ou admissão pendente',
+                            } as Record<string, string>
+                          )[j.blockReason] ?? 'dependência pendente'}
+                        </p>
+                      )}
+                    </td>
                     <td>
                       {j.startedAt && j.completedAt
                         ? `${Math.max(0, Math.round((Date.parse(j.completedAt) - Date.parse(j.startedAt)) / 1000))} s`

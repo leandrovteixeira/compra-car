@@ -1,5 +1,20 @@
 # ADR — Flight Control e integração operacional 28C
 
+## 2026-12-13 — Sprint 28D: switches operacionais diretos
+
+O estado permanece nas revisões de política existentes. A UX principal expõe
+somente agentes e marcas; saves são imediatos, autenticados e auditados. Não há
+aprovação por switch. Configuração granular explícita continua no backend e no
+estado resumido, mas defaults antigos de modo/matriz não tornam um novo ON inócuo.
+`agentControls` substitui a lista concorrente de admissão `enabledStages`.
+
+O claim considera somente trabalho efetivamente elegível para decidir se pode
+planejar outro objeto. Revisões downstream não bloqueiam a identidade FIPE.
+Brand determinístico reutiliza SOURCE_MONITOR com hash/freshness, preservando
+eventos e impedindo pesquisa paga implícita. Orçamento, fila e Worker existentes
+permanecem; não foi criado motor paralelo. Evidências e limitações em
+`S28D_POLICY_ORCHESTRATION.md`.
+
 ## 2026-12-13 — Política por marca e retomada no dispatcher existente
 
 Decisão: reutilizar `qa_execution_policy_revisions.profiles` para a configuração

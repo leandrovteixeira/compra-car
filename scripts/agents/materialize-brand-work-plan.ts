@@ -26,7 +26,10 @@ export async function dispatchBrandWorkPlan(
   // Run one bounded batch per pass. The caller refreshes observations after completion.
   const candidates = plan.brands
     .flatMap(({ jobs }) => jobs)
-    .filter((job) => job.state === 'READY')
+    .filter(
+      (job) =>
+        job.state === 'READY' && (!job.requiresPaidReservation || job.capacityPreview === 'FITS'),
+    )
     .sort(compareWorkPlans)
     .slice(0, maxBatchSize);
   if (candidates.length) {

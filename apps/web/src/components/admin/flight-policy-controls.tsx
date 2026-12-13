@@ -209,7 +209,7 @@ export function FlightGlobalControl({
       </label>
       <div className="text-sm">
         <p>Revisão da Política</p>
-        <Link href="?area=policies#policy-governance" className="font-semibold underline">
+        <Link href="?area=overview#policy-history" className="font-semibold underline">
           Revisão {policy.version} · Histórico
         </Link>
       </div>

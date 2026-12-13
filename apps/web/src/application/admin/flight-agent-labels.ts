@@ -1,6 +1,11 @@
 export const flightAgents = [
   { key: 'WATCHER', label: 'Watcher', types: ['WATCHER'], paid: null },
-  { key: 'BRAND_CONNECTOR', label: 'Brand Connector', types: ['BRAND_CONNECTOR'], paid: true },
+  {
+    key: 'BRAND_CONNECTOR',
+    label: 'Brand Connector',
+    types: ['BRAND_CONNECTOR', 'SOURCE_MONITOR'],
+    paid: true,
+  },
   { key: 'MMV_DISCOVERY', label: 'MMV Discovery', types: ['MMV_DISCOVERY'], paid: true },
   {
     key: 'GENERATION_CLASSIFIER',

@@ -1,0 +1,77 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, it, expect, vi } from 'vitest';
+import { FlightSimplePolicies } from './flight-simple-policies';
+import type { FlightPolicy } from '@compra-car/adapter-supabase';
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('@/application/admin/flight-switch-actions', () => ({ setFlightSwitch: vi.fn() }));
+const policy: FlightPolicy = {
+  version: 98,
+  mode: 'DISABLED',
+  paused: true,
+  admission_enabled: false,
+  month_usd: 10,
+  day_usd: 1,
+  agent_day_usd: 0.5,
+  global_slots: 1,
+  brand_slots: 1,
+  profiles: {},
+};
+const brands = [
+  {
+    key: 'JEEP',
+    name: 'Jeep',
+    lastDiscovery: null,
+    lastExecution: null,
+    pending: 0,
+    completed: 0,
+    reviews: 0,
+  },
+];
+describe('S28D simple policies', () => {
+  it('shows exactly eight agent switches and one switch for each brand, directly in two lists', () => {
+    const html = renderToStaticMarkup(
+      <FlightSimplePolicies policy={policy} brands={brands} editable />,
+    );
+    expect(html.match(/role="switch"/gu)).toHaveLength(9);
+    expect(html).toContain('Agentes');
+    expect(html).toContain('Marcas');
+    expect(html).toContain('Buscar marca');
+    for (const forbidden of [
+      '<details',
+      '<dialog',
+      '<form',
+      '<a ',
+      'Justificativa',
+      'Confirmar',
+      'Salvar',
+      'Governança',
+      'Perfil',
+    ])
+      expect(html).not.toContain(forbidden);
+  });
+  it('keeps unauthorized and unavailable controls read-only', () => {
+    const html = renderToStaticMarkup(
+      <FlightSimplePolicies policy={policy} brands={brands} editable={false} />,
+    );
+    expect(html.match(/disabled=""/gu)).toHaveLength(9);
+  });
+  it('makes preexisting granular restrictions visible in the status without adding controls', () => {
+    const html = renderToStaticMarkup(
+      <FlightSimplePolicies
+        policy={{
+          ...policy,
+          profiles: {
+            brandControls: {
+              JEEP: { enabled: true, mode: 'WATCH', agents: { FIPE_DISCOVERY: true } },
+            },
+          },
+        }}
+        brands={brands}
+        editable
+      />,
+    );
+    expect(html).toContain('determinístico');
+    expect(html).toContain('ON');
+    expect(html.match(/role="switch"/gu)).toHaveLength(9);
+  });
+});

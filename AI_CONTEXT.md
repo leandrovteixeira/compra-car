@@ -1,5 +1,19 @@
 # Contexto para agentes de IA
 
+## 2026-12-13 — Sprint 28D
+
+Políticas simplificada em duas listas com switches imediatos, feedback/reversão,
+sem confirmação por switch. Governança permanece na Visão Geral. Admissão dos
+agentes não depende mais da lista redundante enabledStages. Corrigidos bloqueio
+global por QUEUED ineligível e revisão downstream bloqueando FIPE. Brand reutiliza
+SOURCE_MONITOR determinístico por conector/fingerprint/freshness, sem disparar
+pesquisa paga. Guardas financeiros e idempotência preservados.
+
+Ver `docs/agents/S28D_POLICY_ORCHESTRATION.md` para provas, piloto e deployment.
+PENDENTE: validação visual (helper Computer Use não inicia, os error 3).
+Publicação e piloto real Ford serão registrados ao concluir. Não simular aprovação
+humana nem atribuir MY2027 à Raptor sem evidência correspondente.
+
 ## 2026-12-13 — Sprint 28C: Flight Control e autonomia incremental
 
 Branch isolada `feat/s28c-flight-control-autonomy`, baseada na Web QA. Não mesclar

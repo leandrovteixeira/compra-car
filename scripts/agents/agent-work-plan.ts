@@ -292,7 +292,9 @@ function policyLimits(policy: PlannerPolicy) {
     !cfg ||
     !bounded(cfg.agePromotionMs, Number.MAX_SAFE_INTEGER) ||
     !cfg.enabledStages.every((stage) => S27_ORCHESTRATION_STAGES.includes(stage)) ||
-    !S27_ORCHESTRATION_STAGES.every((stage) => priorities.includes(cfg.priorityByStage[stage]))
+    !S27_ORCHESTRATION_STAGES.every((stage) =>
+      priorities.includes(cfg.priorityByStage[stage] ?? 'P2'),
+    )
   )
     throw new Error('PLANNER_INVALID_POLICY');
   for (const limit of Object.values(cfg.limitsByStage)) {
@@ -418,7 +420,7 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
           throw new Error('PLANNER_INVALID_GAP');
         const stage = gap.stage;
         const firstSeen = timestamp(gap.firstSeenAt);
-        const priority = gap.integrityBlocker ? 'P0' : cfg.priorityByStage[stage];
+        const priority = gap.integrityBlocker ? 'P0' : (cfg.priorityByStage[stage] ?? 'P2');
         const promotion = Math.floor(Math.max(0, now - firstSeen) / cfg.agePromotionMs);
         const key = createHash('sha256')
           .update(
@@ -450,7 +452,9 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
             brand,
             productId: scope.target?.productId ?? null,
             activeJobs: [],
-            enabledStages: cfg.enabledStages,
+            enabledStages: S27_ORCHESTRATION_STAGES.filter(
+              (s) => snapshot.policy.profiles.agentControls?.[s] !== false,
+            ),
             paidBudgets: brandSnapshot.budgets,
           },
           stage,

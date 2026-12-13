@@ -41,12 +41,20 @@ export async function readFlightOverview() {
     const blocked = entries.handoffs.filter(
       (item) => item.status === 'EXHAUSTED' && matches(item.target_agent),
     ).length;
-    const last =
+    const lastRun =
       agent.key === 'WATCHER'
         ? (watcherRuns[0] ?? null)
         : execution
           ? { status: String(execution.status), date: String(execution.created_at) }
           : null;
+    const latestJob = entries.jobs
+      .filter((j) => matches(j.job_type) && j.completed_at)
+      .sort((a, b) => Date.parse(String(b.completed_at)) - Date.parse(String(a.completed_at)))[0];
+    const last =
+      latestJob &&
+      (!lastRun || Date.parse(String(latestJob.completed_at)) > Date.parse(lastRun.date))
+        ? { status: String(latestJob.status), date: String(latestJob.completed_at) }
+        : lastRun;
     return {
       ...agent,
       queue,

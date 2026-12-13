@@ -145,6 +145,23 @@ export type FlightPolicy = {
 
 export function createFlightControlAdapter(client: LegacySupabaseClient) {
   return {
+    async setSwitch(input: {
+      expected: number;
+      actorId: string;
+      kind: 'agent' | 'brand';
+      key: string;
+      enabled: boolean;
+    }): Promise<number | null> {
+      return checked(
+        await client.rpc('qa_s28_toggle_flight_control', {
+          p_expected: input.expected,
+          p_actor: input.actorId,
+          p_kind: input.kind,
+          p_key: input.key,
+          p_enabled: input.enabled,
+        }),
+      );
+    },
     async readReplanIncidents() {
       const rows =
         checked(
@@ -195,13 +212,20 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
         })
         .order('created_at', { ascending: filters.ascending === true })
         .order('id');
-      if (filters.agent) query = query.eq('job_type', filters.agent);
+      if (filters.agent === 'BRAND_CONNECTOR')
+        query = query.in('job_type', ['BRAND_CONNECTOR', 'SOURCE_MONITOR']);
+      else if (filters.agent) query = query.eq('job_type', filters.agent);
       if (filters.brand) query = query.ilike('brand', filters.brand.replace(/[%_*\\]/gu, ''));
       if (filters.status) query = query.eq('status', filters.status);
       if (filters.since) query = query.gte('created_at', filters.since);
       if (filters.until) query = query.lt('created_at', filters.until);
       const result = await query.range((filters.page - 1) * 25, filters.page * 25 - 1);
       const jobs = checked(result) ?? [];
+      const blocks: Record<string, string | null> = jobs.length
+        ? (checked(
+            await client.rpc('qa_s28_flight_job_blocks', { p_jobs: jobs.map((j) => j.id) }),
+          ) ?? {})
+        : {};
       const runIds = jobs.flatMap((j) => (j.run_id ? [j.run_id] : []));
       const runs = runIds.length
         ? (checked(
@@ -220,6 +244,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
           const cost = run?.summary?.actualCostUsd;
           return {
             id: String(job.id),
+            blockReason: blocks[job.id] ?? null,
             agent: String(job.job_type),
             status: String(job.status),
             brand: String(job.brand),
@@ -297,8 +322,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
         readPages((from, to) =>
           client
             .from('agent_jobs')
-            .select('id,job_type,status,error')
-            .in('status', ['QUEUED', 'RUNNING', 'FAILED'])
+            .select('id,job_type,status,error,created_at,completed_at')
             .order('id')
             .range(from, to),
         ),

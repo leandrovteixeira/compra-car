@@ -1,0 +1,171 @@
+'use client';
+
+import { useEffect, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import type { FlightPolicy, createFlightControlAdapter } from '@compra-car/adapter-supabase';
+import { flightAgents } from '@/application/admin/flight-agent-labels';
+import { flightAgentEnabled } from '@/application/admin/flight-control-model';
+import { setFlightSwitch } from '@/application/admin/flight-switch-actions';
+
+type Brand = Awaited<
+  ReturnType<ReturnType<typeof createFlightControlAdapter>['readBrands']>
+>[number];
+type BrandSetting = { enabled?: boolean; mode?: string; agents?: Record<string, boolean> };
+export function FlightSimplePolicies({
+  policy,
+  brands,
+  editable,
+}: {
+  policy: FlightPolicy | null;
+  brands: Brand[] | null;
+  editable: boolean;
+}) {
+  const router = useRouter();
+  const [query, setQuery] = useState('');
+  const [revision, setRevision] = useState(policy?.version ?? 0);
+  const [agents, setAgents] = useState(() =>
+    Object.fromEntries(flightAgents.map((a) => [a.key, flightAgentEnabled(policy, a.key)])),
+  );
+  const settings = (policy?.profiles.brandControls ?? {}) as Record<string, BrandSetting>;
+  const [brandValues, setBrands] = useState(() =>
+    Object.fromEntries((brands ?? []).map((b) => [b.key, settings[b.key]?.enabled === true])),
+  );
+  const [pending, startTransition] = useTransition();
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    if (pending || !policy || policy.version < revision) return;
+    setRevision(policy.version);
+    setAgents(
+      Object.fromEntries(flightAgents.map((a) => [a.key, flightAgentEnabled(policy, a.key)])),
+    );
+    const saved = (policy.profiles.brandControls ?? {}) as Record<string, BrandSetting>;
+    setBrands(
+      Object.fromEntries((brands ?? []).map((b) => [b.key, saved[b.key]?.enabled === true])),
+    );
+  }, [policy, brands, pending, revision]);
+  const save = (kind: 'agent' | 'brand', key: string, enabled: boolean) => {
+    const values = kind === 'agent' ? agents : brandValues;
+    const before = values[key] === true;
+    const update = kind === 'agent' ? setAgents : setBrands;
+    update((current) => ({ ...current, [key]: enabled }));
+    setMessage('Salvando…');
+    startTransition(async () => {
+      try {
+        const result = await setFlightSwitch({ kind, key, enabled, expected: revision });
+        if (result.ok) {
+          setRevision(result.revision);
+          setMessage('Alteração salva.');
+        } else {
+          update((current) => ({ ...current, [key]: before }));
+          setMessage(
+            result.code === 'stale'
+              ? 'A configuração mudou. Estado atualizado; tente novamente.'
+              : 'Não foi possível salvar. Alteração desfeita.',
+          );
+        }
+      } catch {
+        update((current) => ({ ...current, [key]: before }));
+        setMessage('Não foi possível confirmar a gravação. Confira o estado atualizado.');
+      }
+      router.refresh();
+    });
+  };
+  const status = (enabled: boolean) =>
+    !enabled
+      ? 'OFF'
+      : policy?.paused
+        ? 'ON · pausado'
+        : policy?.mode === 'DISABLED'
+          ? 'ON · global OFF'
+          : policy?.mode === 'SHADOW'
+            ? 'ON · simulação'
+            : 'ON';
+  const toggle = (kind: 'agent' | 'brand', key: string, label: string, on: boolean) => (
+    <input
+      type="checkbox"
+      role="switch"
+      aria-label={label}
+      checked={on}
+      disabled={!editable || pending || !policy}
+      onChange={(e) => save(kind, key, e.target.checked)}
+      className="h-5 w-9 cursor-pointer accent-[#31867D] disabled:cursor-default"
+    />
+  );
+  return (
+    <div className="space-y-5">
+      <p role="status" aria-live="polite" className="min-h-5 text-sm text-text-secondary">
+        {message}
+      </p>
+      <section className="ui-surface overflow-hidden" aria-labelledby="flight-agents-title">
+        <h2 id="flight-agents-title" className="border-b border-border p-4 font-semibold">
+          Agentes
+        </h2>
+        <ul className="divide-y divide-border">
+          {flightAgents.map((a) => (
+            <li
+              key={a.key}
+              className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 px-4 py-3 text-sm"
+            >
+              <span className="font-medium">{a.label}</span>
+              <span className="text-text-secondary">{status(agents[a.key] === true)}</span>
+              {toggle('agent', a.key, a.label, agents[a.key] === true)}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="ui-surface overflow-hidden" aria-labelledby="flight-brands-title">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
+          <h2 id="flight-brands-title" className="font-semibold">
+            Marcas
+          </h2>
+          <label className="sr-only" htmlFor="flight-brand-search">
+            Buscar marca
+          </label>
+          <input
+            id="flight-brand-search"
+            className="ui-field max-w-xs"
+            placeholder="Buscar marca"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        {!brands ? (
+          <p className="p-4 text-sm" role="status">
+            Marcas indisponíveis.
+          </p>
+        ) : (
+          <ul className="divide-y divide-border">
+            {brands
+              .filter((b) =>
+                b.name.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
+              )
+              .map((b) => {
+                const cfg = settings[b.key];
+                const enabled = brandValues[b.key] === true;
+                const allowed = flightAgents.filter((a) => cfg?.agents?.[a.key] === true);
+                const restriction =
+                  enabled && cfg?.mode === 'WATCH'
+                    ? ' · determinístico'
+                    : enabled && allowed.length > 0 && allowed.length < 8
+                      ? ' · ' + allowed.map((a) => a.label).join(', ')
+                      : '';
+                return (
+                  <li
+                    key={b.key}
+                    className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 px-4 py-3 text-sm"
+                  >
+                    <span className="font-medium">{b.name}</span>
+                    <span className="max-w-sm text-right text-xs text-text-secondary">
+                      {status(enabled)}
+                      {restriction}
+                    </span>
+                    {toggle('brand', b.key, b.name, enabled)}
+                  </li>
+                );
+              })}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

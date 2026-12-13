@@ -1,5 +1,12 @@
 # Changelog
 
+- Sprint 28D — Políticas com ON/OFF direto de oito agentes e marcas, persistência
+  imediata, revisão otimista, feedback e reversão. Reuso da política auditada;
+  sem campos de justificativa, confirmação ou matriz na UX principal. Correções
+  de isolamento de bloqueios, precedência dos switches, prioridade e admissão;
+  Brand determinístico no transporte existente de monitoramento, com fingerprint
+  e freshness. Gate/mode/pausa permanecem na Visão Geral. Ver relatório 28D.
+
 - Sprint 28C — Flight Control: comando global exclusivo da Visão Geral; modal de
   confirmação com auditoria automática; Gate separado do modo; oito switches e
   matriz por marca na política versionada existente, sem ativação automática.

@@ -28,14 +28,14 @@ import {
   OperationalPolicyFeedback,
 } from '@/components/admin/flight-policy-controls';
 import { FlightExecutionList } from '@/components/admin/flight-executions';
-import { FlightBrandControls } from '@/components/admin/flight-brand-controls';
+import { FlightSimplePolicies } from '@/components/admin/flight-simple-policies';
 import { PageHeader } from '@/components/admin/page-header';
 import { FlightCatalogMatrix } from '@/components/admin/flight-catalog-matrix';
 import {
   FlightBudgetV2,
   FlightExceptionsV2,
   FlightOverviewV2,
-  FlightPoliciesV2,
+  FlightPolicyHistory,
 } from '@/components/admin/flight-control-v2';
 import { FlightNav, reviewsPath } from '@/components/admin/flight-control-views';
 
@@ -68,8 +68,8 @@ export default async function FlightControlPage({
     policy !== null &&
     ['admin', 'master'].includes(String(profile.role).toLowerCase()) &&
     canEditFlightOperations(process.env);
-  const [summary, evidence, handoffs, catalog, jobs, runs, budgets, history] = await Promise.all([
-    area === 'overview' || area === 'policies' ? readFlightOverview().catch(unavailable) : null,
+  const [summary, evidence, handoffs, catalog, jobs, runs, budgets] = await Promise.all([
+    area === 'overview' ? readFlightOverview().catch(unavailable) : null,
     area === 'exceptions' ? readFlightGateEvidence().catch(unavailable) : null,
     area === 'orchestration' || area === 'exceptions'
       ? loadAgentHandoffSummary().catch(unavailable)
@@ -86,12 +86,12 @@ export default async function FlightControlPage({
       ? readFlightExecutions(executionFilters, page).catch(unavailable)
       : null,
     area === 'budget' || area === 'exceptions' ? loadQaAgentFinance().catch(unavailable) : null,
-    area === 'policies' ? readFlightPolicyHistory().catch(unavailable) : null,
   ]);
   const brands =
     area === 'policies' || area === 'orchestration'
       ? await readFlightBrands().catch(unavailable)
       : null;
+  const history = area === 'overview' ? await readFlightPolicyHistory().catch(unavailable) : null;
   const replanIncidents =
     area === 'orchestration' || area === 'exceptions'
       ? await readFlightReplanIncidents().catch(unavailable)
@@ -129,6 +129,7 @@ export default async function FlightControlPage({
         {area === 'overview' && (
           <>
             <FlightOverviewV2 data={summary} policy={policy} />
+            <FlightPolicyHistory history={history} />
           </>
         )}
         {area === 'catalog' && <FlightCatalogMatrix data={catalog} page={page} />}
@@ -245,18 +246,11 @@ export default async function FlightControlPage({
           />
         )}
         {area === 'policies' && (
-          <FlightPoliciesV2
+          <FlightSimplePolicies
             policy={policy}
-            history={history}
-            overview={summary}
-            agentControlsEditable={editable && canEditAgentControls(process.env)}
-          >
-            <FlightBrandControls
-              brands={brands}
-              policy={policy}
-              editable={editable && canEditAgentControls(process.env)}
-            />
-          </FlightPoliciesV2>
+            brands={brands}
+            editable={editable && canEditAgentControls(process.env)}
+          />
         )}
         {area === 'exceptions' && (
           <>

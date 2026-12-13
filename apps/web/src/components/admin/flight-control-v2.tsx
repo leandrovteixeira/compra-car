@@ -138,6 +138,33 @@ export function FlightOverviewV2({
   );
 }
 
+export function FlightPolicyHistory({
+  history,
+}: {
+  history: Awaited<ReturnType<typeof readFlightPolicyHistory>>;
+}) {
+  return (
+    <details id="policy-history" className="ui-surface p-4 text-sm">
+      <summary className="cursor-pointer font-semibold">Histórico de alterações</summary>
+      {history ? (
+        <Table headings={['Revisão', 'Modo', 'Operador', 'Alteração', 'Data']}>
+          {history.map((row) => (
+            <tr key={row.version}>
+              <td>{row.version}</td>
+              <td>{row.mode}</td>
+              <td className="break-all">{row.actor_id ?? 'Não registrado'}</td>
+              <td>{row.reason}</td>
+              <td>{row.created_at ? timestamp(row.created_at) : 'Não registrada'}</td>
+            </tr>
+          ))}
+        </Table>
+      ) : (
+        <p>Histórico indisponível.</p>
+      )}
+    </details>
+  );
+}
+
 export async function FlightBudgetV2({
   policy,
   budgets,
