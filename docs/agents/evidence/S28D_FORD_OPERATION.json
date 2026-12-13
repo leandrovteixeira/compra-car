@@ -1,0 +1,1306 @@
+{
+  "environment": "QA",
+  "project": "shfsjyjxmgwnlexmdkcs",
+  "workerDeployment": "b19f8878-cfea-49b8-a6ef-d3b79d4ab5eb",
+  "webDeployment": "4610f2b4-9899-4fc0-b5ed-21c3a8bda81d",
+  "webCommit": "6c0bc79be27134eee0e12cfddb133814c9afab60",
+  "workerCommit": "e0b8d52ddceca40dce9fcca04a0be413e3c75c7f",
+  "policyStart": 178,
+  "policyClosed": 184,
+  "finalMode": "DISABLED",
+  "paused": true,
+  "gate": "OFF",
+  "fordEnabled": false,
+  "providerCalls": 0,
+  "newReservations": 0,
+  "costUsd": 0,
+  "reservationCount": 63,
+  "reservationHash": "5ab2ac3e6b8337ebaac61dbe006121b5",
+  "priceUnknownUsd": 0.009131,
+  "canonicalBefore": {
+    "globalMmvs": 20,
+    "fordMmvs": 9,
+    "products": 363,
+    "myLinks": 8,
+    "findings": 1367,
+    "humanReviews": 36,
+    "usageEvents": 100
+  },
+  "canonicalAfter": {
+    "globalMmvs": 30,
+    "fordMmvs": 19,
+    "products": 363,
+    "myLinks": 8,
+    "findings": 1384,
+    "humanReviews": 36,
+    "usageEvents": 100
+  },
+  "oldThreeMyRepeatedJobs": 0,
+  "maxSimultaneous": 1,
+  "otherBrandsJobs": 0,
+  "eligibleUnmaterializedAtClosure": 0,
+  "jobs": [
+    {
+      "id": "e37cf81e-c88b-4bce-9f17-b8e32f745808",
+      "mmv": null,
+      "run": "f06a85d8-146c-46cb-821c-1ccba350ac85",
+      "agent": "BRAND_CONNECTOR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:10:32.572998+00:00",
+      "started": "2026-12-13T22:10:32.572998+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 0,
+        "ambiguousSources": 2,
+        "estimatedCostUsd": 0,
+        "verifiedVariants": 17,
+        "noIdentitySources": 12,
+        "sourcesClassified": 24,
+        "unavailableSources": 0
+      },
+      "provider": "classified-sources",
+      "completed": "2026-12-13T22:10:55.898203+00:00",
+      "fingerprint": null
+    },
+    {
+      "id": "0bd9239d-70d3-46b8-beca-928d44a763fc",
+      "mmv": null,
+      "run": "ffabf3f4-5b58-4746-8458-527002fbdb2b",
+      "agent": "MMV_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:10:56.407734+00:00",
+      "started": "2026-12-13T22:10:56.407734+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "newIdentities": 10,
+        "totalFindings": 3,
+        "humanApprovals": 0,
+        "reviewRequired": 3,
+        "canonicalReused": 6,
+        "literalVariants": 17,
+        "canonicalApplied": true,
+        "canonicalCreated": 10,
+        "estimatedCostUsd": 0,
+        "reusedIdentities": 6,
+        "classifiedSources": 24,
+        "reusedAmbiguities": 0
+      },
+      "provider": "classified-sources",
+      "completed": "2026-12-13T22:11:04.349835+00:00",
+      "fingerprint": "9e68a73adaecb111f6ba2bb8feacf20502733b5d66d1c63d08446ed2aeb68cb3"
+    },
+    {
+      "id": "37c9b440-fe55-4086-bfc3-43b122980452",
+      "mmv": "00462186-659f-4ea9-90f3-ce887d814dee",
+      "run": "1a38236d-d8d8-4328-a7ca-8f7fa9a80dbe",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:04.826107+00:00",
+      "started": "2026-12-13T22:11:04.826107+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 2,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:11:06.890735+00:00",
+      "fingerprint": "286dc4550dd28c73e8104116d97ee856"
+    },
+    {
+      "id": "92278c82-a76c-42d3-b3f4-751011201972",
+      "mmv": "00462186-659f-4ea9-90f3-ce887d814dee",
+      "run": "bb7e1595-bef1-44e0-ae40-6383379924ef",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:07.066678+00:00",
+      "started": "2026-12-13T22:11:07.066678+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2027],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:11:11.646331+00:00",
+      "fingerprint": "f8007e0ec59bf7e63d928bf248f8e467"
+    },
+    {
+      "id": "3f8d4f5e-159f-4887-8dfb-d9d4ffd9edf6",
+      "mmv": "52e3e631-d15d-424e-af80-9625a6db5093",
+      "run": "b3d98422-4052-46fc-b5bc-5bfed53dae63",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:11.977536+00:00",
+      "started": "2026-12-13T22:11:11.977536+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 16
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:11:29.490777+00:00",
+      "fingerprint": "21ef10597069066254439a782058bb8f"
+    },
+    {
+      "id": "466443da-caca-4cea-93fa-475a871b957c",
+      "mmv": "52e3e631-d15d-424e-af80-9625a6db5093",
+      "run": "485e7912-0e6a-404d-84fc-1fd2b700aa6a",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:29.639897+00:00",
+      "started": "2026-12-13T22:11:29.639897+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:11:33.664877+00:00",
+      "fingerprint": "8c491ef4230ea445319f5f700c09ca14"
+    },
+    {
+      "id": "b1de80a7-3613-4dcb-83a9-feb6967b74ff",
+      "mmv": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+      "run": "935ade92-6155-467d-b6be-d90e8424de36",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:33.955494+00:00",
+      "started": "2026-12-13T22:11:33.955494+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 16
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:11:41.517949+00:00",
+      "fingerprint": "c6cf9ad7453cb70ca5011bda51f27e45"
+    },
+    {
+      "id": "5768d3ad-ce59-475f-9b8b-2c5846dfa8ca",
+      "mmv": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+      "run": "dbd8fe5c-72e7-4605-9a02-4d97f35d2cbb",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:41.65563+00:00",
+      "started": "2026-12-13T22:11:41.65563+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:11:45.801658+00:00",
+      "fingerprint": "0851cd76dbe48522e4895b94ae7721e2"
+    },
+    {
+      "id": "b5167f78-f322-44c4-83b9-cbe1b063ee93",
+      "mmv": "afebc4da-4e46-45ee-95bd-f17136532368",
+      "run": "3e2aa02c-4894-4dad-b559-e73c51e99b7f",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:46.119475+00:00",
+      "started": "2026-12-13T22:11:46.119475+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 7,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 3,
+        "valuationsObserved": 3
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:11:53.255662+00:00",
+      "fingerprint": "57849e6364f3f38ef5284b759307b4ce"
+    },
+    {
+      "id": "421f712b-3d59-40b0-a653-2ecfa666b23b",
+      "mmv": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+      "run": "5a2bedde-e4ea-4344-a17f-d8eaa65567b5",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:11:53.405144+00:00",
+      "started": "2026-12-13T22:11:53.405144+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 20,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 12
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:12.257144+00:00",
+      "fingerprint": "fa008603b0e1057e25d09b9aabbc940d"
+    },
+    {
+      "id": "79dcfffb-c61c-4812-a18b-607176ad186c",
+      "mmv": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+      "run": "bc0c3591-0b52-4587-a99a-2180417e0656",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:12.452593+00:00",
+      "started": "2026-12-13T22:12:12.452593+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:12:16.299773+00:00",
+      "fingerprint": "acf4992f992d674ddd1e09f84f317ce3"
+    },
+    {
+      "id": "403b6026-7eb0-4668-bd6c-78f24a69d177",
+      "mmv": "e16cfeff-672e-4940-aab0-f604c41ef541",
+      "run": "502205a1-76b8-4b72-9014-ca10b18d2e14",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:16.588744+00:00",
+      "started": "2026-12-13T22:12:16.588744+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 20,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 12
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:20.582482+00:00",
+      "fingerprint": "47cc07b44d130157c8968eaf4f292344"
+    },
+    {
+      "id": "920d2446-5b51-472d-9721-76fb5d6a3336",
+      "mmv": "e16cfeff-672e-4940-aab0-f604c41ef541",
+      "run": "5f137f11-dfc5-4269-8009-b2ec6ff8baff",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:20.747584+00:00",
+      "started": "2026-12-13T22:12:20.747584+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:12:24.60492+00:00",
+      "fingerprint": "62529343614c716eb4b0d20ee7b3aa68"
+    },
+    {
+      "id": "e23a7362-b2a8-4445-8422-7df0780211cd",
+      "mmv": "e1b26213-18ff-43be-bac7-3a541218a86e",
+      "run": "b9a3ba81-f2dd-42da-a7ce-e33b6bf4687a",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:24.891476+00:00",
+      "started": "2026-12-13T22:12:24.891476+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 2,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:26.38136+00:00",
+      "fingerprint": "854de280a66992fbcaf87e40c2f00dcd"
+    },
+    {
+      "id": "b7da91e8-c4b8-4f7d-bc3c-31642f9f06b3",
+      "mmv": "e1b26213-18ff-43be-bac7-3a541218a86e",
+      "run": "4b37b382-c7ae-4850-9c3a-d4c0241ecfe3",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:26.533227+00:00",
+      "started": "2026-12-13T22:12:26.533227+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2027],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:12:30.348561+00:00",
+      "fingerprint": "3006e10ec27a133b30f19b3c059faa29"
+    },
+    {
+      "id": "3deb9f35-8133-4c42-b1c5-40fdd8f2a347",
+      "mmv": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+      "run": "9875c53e-e61b-422a-a732-464378edd440",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:30.666385+00:00",
+      "started": "2026-12-13T22:12:30.666385+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 16
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:38.583945+00:00",
+      "fingerprint": "71f1172aa07bf4a9dbe50ec9c76deb31"
+    },
+    {
+      "id": "61bfdf0c-cbbf-4fbb-b58b-96b16f967fc6",
+      "mmv": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+      "run": "54d64917-4704-4943-89c7-3ea3dc21a790",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:38.744199+00:00",
+      "started": "2026-12-13T22:12:38.744199+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:12:43.236212+00:00",
+      "fingerprint": "1f179984781e9acec277162ef7330406"
+    },
+    {
+      "id": "52fe5f97-fc9b-4a43-b68a-481376d6fca4",
+      "mmv": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+      "run": "3029883d-46c6-45d4-b2c3-fbbea1f4a585",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:43.51186+00:00",
+      "started": "2026-12-13T22:12:43.51186+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 2,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:45.104872+00:00",
+      "fingerprint": "4e3caf5cbfd4533c567d744f02a0e57f"
+    },
+    {
+      "id": "9e4bf27c-6966-492c-bbc2-f5fd74010f54",
+      "mmv": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+      "run": "515fdc3f-dfdf-4068-9aad-8cc4bef617e5",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:45.269748+00:00",
+      "started": "2026-12-13T22:12:45.269748+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2027],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:12:49.391299+00:00",
+      "fingerprint": "d9f6799523d907017915c7bc0db7cec3"
+    },
+    {
+      "id": "b9a176dc-7aaa-4562-8494-43bb0b87bfb9",
+      "mmv": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+      "run": "48d1a940-ea88-4364-95df-5282fb6ea0f6",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:49.672467+00:00",
+      "started": "2026-12-13T22:12:49.672467+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 16
+      },
+      "provider": null,
+      "completed": "2026-12-13T22:12:57.384217+00:00",
+      "fingerprint": "67680e562f108039aa1a436ba47f3e1c"
+    },
+    {
+      "id": "86464fbc-d6e2-4112-9870-232209538655",
+      "mmv": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+      "run": "bdc54d7f-ed11-4956-8cf4-75b00291b03b",
+      "agent": "PRODUCT_YEAR",
+      "error": null,
+      "status": "COMPLETED",
+      "created": "2026-12-13T22:12:57.538831+00:00",
+      "started": "2026-12-13T22:12:57.538831+00:00",
+      "summary": {
+        "aiCalls": 0,
+        "findings": 1,
+        "observations": 1,
+        "reviewRequired": 1,
+        "newProductYears": 1,
+        "estimatedCostUsd": 0,
+        "uncertainTargets": 0,
+        "resolvedModelYears": [2026],
+        "identityEscalations": 0
+      },
+      "provider": "reused-evidence",
+      "completed": "2026-12-13T22:13:01.495123+00:00",
+      "fingerprint": "acc21cf952d52fc842be021fe5cee4be"
+    }
+  ],
+  "findings": [
+    {
+      "id": "0834a379-864c-4662-aefe-d6e6f8c88334",
+      "run": "ffabf3f4-5b58-4746-8458-527002fbdb2b",
+      "type": "AMBIGUOUS_MMV",
+      "title": "Ford Ranger: identidade a reconciliar",
+      "subject": {
+        "brand": "Ford",
+        "model": "Ranger",
+        "sourceUrl": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xls-2-0-diesel-4x4-at/",
+        "officialVersionLabel": "XLS 2.0 Diesel 4x4 AT"
+      },
+      "proposal": null,
+      "reasonCode": "DESCRIPTOR_ONLY_VARIATION",
+      "fingerprint": "dc8685b3e2262f28c0fe8401d0f371848177ca4ed887b5bd1348cdd7c1b461e6"
+    },
+    {
+      "id": "1d0242e5-a0ea-4dbd-bf90-9e6a891f2dba",
+      "run": "ffabf3f4-5b58-4746-8458-527002fbdb2b",
+      "type": "AMBIGUOUS_MMV",
+      "title": "Ford Transit Minibus: identidade a reconciliar",
+      "subject": {
+        "brand": "Ford",
+        "model": "Transit Minibus",
+        "sourceUrl": "https://www.ford.com.br/ford-pro/transit-minibus/",
+        "officialVersionLabel": null
+      },
+      "proposal": null,
+      "reasonCode": "AMBIGUOUS_IDENTITY",
+      "fingerprint": "d2716ba3307ff057d7cc00faf0f244999efd7bdfb1f4b4f41e172d455f9747a1"
+    },
+    {
+      "id": "08a56567-380d-406d-966d-142470bf3292",
+      "run": "ffabf3f4-5b58-4746-8458-527002fbdb2b",
+      "type": "AMBIGUOUS_MMV",
+      "title": "Ford Transit Furgão: identidade a reconciliar",
+      "subject": {
+        "brand": "Ford",
+        "model": "Transit Furgão",
+        "sourceUrl": "https://www.ford.com.br/ford-pro/transit-furgao/",
+        "officialVersionLabel": null
+      },
+      "proposal": null,
+      "reasonCode": "AMBIGUOUS_IDENTITY",
+      "fingerprint": "19ce1fddfbf6805bd0ac954d11245fd2b0f455c1d14a8af6251bdb7c4f2fa6ca"
+    },
+    {
+      "id": "81b1eeb3-10d4-4145-b682-3d492c2abd95",
+      "run": "d9dbed08-0647-4c35-8ef8-3589bd59c8ae",
+      "type": "FIPE_MODEL_YEAR_CANDIDATE",
+      "title": "Ford Ranger — FIPE MY2027",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "model": "Ranger",
+        "modelYear": 2027,
+        "candidateId": "dc14ada2-bc92-4ccb-8e84-171b1424fb55"
+      },
+      "proposal": {
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "action": "REVIEW_FIPE_MY",
+        "fipeCode": "003500-9",
+        "modelYear": 2027,
+        "candidateId": "dc14ada2-bc92-4ccb-8e84-171b1424fb55"
+      },
+      "reasonCode": null,
+      "fingerprint": "f5fa42dd8378ccc26c8d5533a8cfb541"
+    },
+    {
+      "id": "da2912fb-123b-4b56-9a3b-378cffe83680",
+      "run": "d9dbed08-0647-4c35-8ef8-3589bd59c8ae",
+      "type": "FIPE_MODEL_YEAR_CANDIDATE",
+      "title": "Ford Ranger — FIPE MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "model": "Ranger",
+        "modelYear": 2026,
+        "candidateId": "67b45dee-54e4-45fb-b392-200792647467"
+      },
+      "proposal": {
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "action": "REVIEW_FIPE_MY",
+        "fipeCode": "003500-9",
+        "modelYear": 2026,
+        "candidateId": "67b45dee-54e4-45fb-b392-200792647467"
+      },
+      "reasonCode": null,
+      "fingerprint": "4a6f56990b2297023911c25efb3343df"
+    },
+    {
+      "id": "6b4c0bb4-de57-43e3-b52c-eab8bb36ad4a",
+      "run": "d9dbed08-0647-4c35-8ef8-3589bd59c8ae",
+      "type": "FIPE_MODEL_YEAR_CANDIDATE",
+      "title": "Ford Ranger — FIPE MY2024",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "model": "Ranger",
+        "modelYear": 2024,
+        "candidateId": "5f2061a6-cabe-4b4b-8b87-0012e246bf11"
+      },
+      "proposal": {
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "action": "REVIEW_FIPE_MY",
+        "fipeCode": "003500-9",
+        "modelYear": 2024,
+        "candidateId": "5f2061a6-cabe-4b4b-8b87-0012e246bf11"
+      },
+      "reasonCode": null,
+      "fingerprint": "03c354ea35a7848e7863914c276486a8"
+    },
+    {
+      "id": "a913d599-21ca-4f40-88d7-89d8b047ed34",
+      "run": "d9dbed08-0647-4c35-8ef8-3589bd59c8ae",
+      "type": "FIPE_MODEL_YEAR_CANDIDATE",
+      "title": "Ford Ranger — FIPE MY2025",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "model": "Ranger",
+        "modelYear": 2025,
+        "candidateId": "4193ef44-edef-472a-b0e1-6f6acbda0f26"
+      },
+      "proposal": {
+        "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+        "action": "REVIEW_FIPE_MY",
+        "fipeCode": "003500-9",
+        "modelYear": 2025,
+        "candidateId": "4193ef44-edef-472a-b0e1-6f6acbda0f26"
+      },
+      "reasonCode": null,
+      "fingerprint": "0c50594d466475cf867da83e50863632"
+    },
+    {
+      "id": "5b032dae-3b78-4686-bce2-9795481f09ec",
+      "run": "bb7e1595-bef1-44e0-ae40-6383379924ef",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit City Furgão L2H2 — MY2027",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "00462186-659f-4ea9-90f3-ce887d814dee",
+        "model": "Transit City",
+        "modelYear": 2027,
+        "productionYear": null,
+        "officialVersionLabel": "Furgão L2H2"
+      },
+      "proposal": {
+        "mmvId": "00462186-659f-4ea9-90f3-ce887d814dee",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2027,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "a18366feccdd5c5b5c602146859a5489543224a56e93e19522240ade848a52c7"
+    },
+    {
+      "id": "5cff7946-9f6d-4b82-951b-7738089ec9b2",
+      "run": "485e7912-0e6a-404d-84fc-1fd2b700aa6a",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Minibus 460E 17+1 AT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "52e3e631-d15d-424e-af80-9625a6db5093",
+        "model": "Transit Minibus",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "460E 17+1 AT"
+      },
+      "proposal": {
+        "mmvId": "52e3e631-d15d-424e-af80-9625a6db5093",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "c1600016bde09437366426a4c550879ed62b75fa7303bd1b09e4e064064e0f6e"
+    },
+    {
+      "id": "db6c5d36-d726-46f0-905d-a585261b9611",
+      "run": "dbd8fe5c-72e7-4605-9a02-4d97f35d2cbb",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Minibus 460E 17+1 MT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+        "model": "Transit Minibus",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "460E 17+1 MT"
+      },
+      "proposal": {
+        "mmvId": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "1faa30f5568068b192a00bbdaabecde43eee61f70e6fe452a3bf08869ed5529b"
+    },
+    {
+      "id": "ef3a5450-a31e-43d3-8f8e-8291da6800ba",
+      "run": "6ce78cc5-87a9-48c9-8ac2-99d628d7ddcd",
+      "type": "FIPE_MAPPING_CANDIDATE",
+      "title": "Ford E-Transit Furgão — FIPE 003514-9",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "afebc4da-4e46-45ee-95bd-f17136532368",
+        "model": "E-Transit Furgão",
+        "version": "L3H3 350L",
+        "candidateId": "c719fc2d-4a44-4391-b623-312231207dce"
+      },
+      "proposal": {
+        "mmvId": "afebc4da-4e46-45ee-95bd-f17136532368",
+        "action": "REVIEW_FIPE_MAPPING",
+        "fipeCode": "003514-9",
+        "candidateId": "c719fc2d-4a44-4391-b623-312231207dce"
+      },
+      "reasonCode": null,
+      "fingerprint": "6ef3a42eb2e1482608be5eb1b72bee83"
+    },
+    {
+      "id": "9e2784bf-b187-49af-83f8-890da719caa8",
+      "run": "bc0c3591-0b52-4587-a99a-2180417e0656",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Chassi 350E MT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+        "model": "Transit Chassi",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "350E MT"
+      },
+      "proposal": {
+        "mmvId": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "9a27a4abfc9c652768be68bf212e94c379de1c4244a3974f72d42916637b29f4"
+    },
+    {
+      "id": "aa7638a0-42b5-4771-a2f2-562612303f6e",
+      "run": "5f137f11-dfc5-4269-8009-b2ec6ff8baff",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Chassi 470E MT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "e16cfeff-672e-4940-aab0-f604c41ef541",
+        "model": "Transit Chassi",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "470E MT"
+      },
+      "proposal": {
+        "mmvId": "e16cfeff-672e-4940-aab0-f604c41ef541",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "e659708716ef46e139917b6a834d80da5cf43c736c5d9e874d53571fa1c323fe"
+    },
+    {
+      "id": "04dac333-4e7a-40b3-a9cc-0553fecd63a5",
+      "run": "4b37b382-c7ae-4850-9c3a-d4c0241ecfe3",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit City Furgão L1H1 — MY2027",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "e1b26213-18ff-43be-bac7-3a541218a86e",
+        "model": "Transit City",
+        "modelYear": 2027,
+        "productionYear": null,
+        "officialVersionLabel": "Furgão L1H1"
+      },
+      "proposal": {
+        "mmvId": "e1b26213-18ff-43be-bac7-3a541218a86e",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2027,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "a491e005d46d369b29ec5fc8913b07587f92395263220df9b81efa161316b5e3"
+    },
+    {
+      "id": "f2e748c9-22f8-4b71-aaa6-f8cbd742d1f0",
+      "run": "54d64917-4704-4943-89c7-3ea3dc21a790",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Minibus 410L 14+1 MT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+        "model": "Transit Minibus",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "410L 14+1 MT"
+      },
+      "proposal": {
+        "mmvId": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "9ae571f0ca9c477cf9c2a55cf5d125c0363aa3b933aca8539e40bf52614b0dcd"
+    },
+    {
+      "id": "897dc407-b9b2-4ab0-a05e-2d5f85394726",
+      "run": "515fdc3f-dfdf-4068-9aad-8cc4bef617e5",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit City Chassi L2H1 — MY2027",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+        "model": "Transit City",
+        "modelYear": 2027,
+        "productionYear": null,
+        "officialVersionLabel": "Chassi L2H1"
+      },
+      "proposal": {
+        "mmvId": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2027,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "632bf25923c0e5248840f82a67588eb548fb72f7ebc70aa1cdfaab997dd08693"
+    },
+    {
+      "id": "8b3ca826-36ed-4f6f-8aa9-6c44f3c17aa2",
+      "run": "bdc54d7f-ed11-4956-8cf4-75b00291b03b",
+      "type": "NEW_PRODUCT_YEAR",
+      "title": "Ford Transit Minibus 410L 14+1 AT — MY2026",
+      "subject": {
+        "brand": "Ford",
+        "mmvId": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+        "model": "Transit Minibus",
+        "modelYear": 2026,
+        "productionYear": null,
+        "officialVersionLabel": "410L 14+1 AT"
+      },
+      "proposal": {
+        "mmvId": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+        "action": "STAGE_PRODUCT_YEAR",
+        "status": "ACTIVE",
+        "modelYear": 2026,
+        "productionYear": null
+      },
+      "reasonCode": "NEW_MODEL_YEAR",
+      "fingerprint": "bc609b2386b383984f5d5a623d38f628cfee219d638d0b7b4276e8b3b08eab0f"
+    }
+  ],
+  "canonical": [
+    {
+      "id": "afebc4da-4e46-45ee-95bd-f17136532368",
+      "model": "E-Transit Furgão",
+      "version": "L3H3 350L",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"e-transit furgão\",\"l3h3 350l\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+      "model": "Transit Chassi",
+      "version": "350E MT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit chassi\",\"350e mt\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "e16cfeff-672e-4940-aab0-f604c41ef541",
+      "model": "Transit Chassi",
+      "version": "470E MT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit chassi\",\"470e mt\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+      "model": "Transit City",
+      "version": "Chassi L2H1",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit city\",\"chassi l2h1\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "e1b26213-18ff-43be-bac7-3a541218a86e",
+      "model": "Transit City",
+      "version": "Furgão L1H1",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit city\",\"furgão l1h1\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "00462186-659f-4ea9-90f3-ce887d814dee",
+      "model": "Transit City",
+      "version": "Furgão L2H2",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit city\",\"furgão l2h2\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+      "model": "Transit Minibus",
+      "version": "410L 14+1 AT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit minibus\",\"410l 14+1 at\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+      "model": "Transit Minibus",
+      "version": "410L 14+1 MT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit minibus\",\"410l 14+1 mt\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "52e3e631-d15d-424e-af80-9625a6db5093",
+      "model": "Transit Minibus",
+      "version": "460E 17+1 AT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit minibus\",\"460e 17+1 at\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    },
+    {
+      "id": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+      "model": "Transit Minibus",
+      "version": "460E 17+1 MT",
+      "identityKey": "[\"mmv-current:v2\",\"ford\",\"transit minibus\",\"460e 17+1 mt\",null]",
+      "sourceFinding": "17a1925e-1764-452a-8c06-885ba53ade97"
+    }
+  ],
+  "newValuationTables": [
+    "agent_fipe_mapping_candidates",
+    "agent_fipe_valuation_history",
+    "agent_fipe_unmapped_mmvs",
+    "agent_fipe_valuation_monthly",
+    "agent_fipe_model_year_candidates"
+  ],
+  "downstream": [
+    {
+      "id": "afebc4da-4e46-45ee-95bd-f17136532368",
+      "my": {
+        "brand": "FORD",
+        "reason": "DEPENDENCY_OR_REVIEW_BLOCKED",
+        "target": {
+          "mmvId": "afebc4da-4e46-45ee-95bd-f17136532368",
+          "model": "E-Transit Furgão",
+          "version": "L3H3 350L",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": false,
+        "evidenceVersion": "f7fbd3fcc36bab2016cfc97f8c6d39d9"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "afebc4da-4e46-45ee-95bd-f17136532368",
+          "model": "E-Transit Furgão",
+          "version": "L3H3 350L",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "FIPE_MAPPING_PENDING",
+        "reviewBlocked": true,
+        "evidenceVersion": "ad0e83ccd713dfc08f2f98daff36434d"
+      },
+      "spec": null,
+      "model": "E-Transit Furgão",
+      "price": null,
+      "version": "L3H3 350L"
+    },
+    {
+      "id": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+          "model": "Transit Chassi",
+          "version": "350E MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "acf4992f992d674ddd1e09f84f317ce3"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+          "model": "Transit Chassi",
+          "version": "350E MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "fa008603b0e1057e25d09b9aabbc940d"
+      },
+      "spec": null,
+      "model": "Transit Chassi",
+      "price": null,
+      "version": "350E MT"
+    },
+    {
+      "id": "e16cfeff-672e-4940-aab0-f604c41ef541",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "e16cfeff-672e-4940-aab0-f604c41ef541",
+          "model": "Transit Chassi",
+          "version": "470E MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "62529343614c716eb4b0d20ee7b3aa68"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "e16cfeff-672e-4940-aab0-f604c41ef541",
+          "model": "Transit Chassi",
+          "version": "470E MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "47cc07b44d130157c8968eaf4f292344"
+      },
+      "spec": null,
+      "model": "Transit Chassi",
+      "price": null,
+      "version": "470E MT"
+    },
+    {
+      "id": "e1b26213-18ff-43be-bac7-3a541218a86e",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "e1b26213-18ff-43be-bac7-3a541218a86e",
+          "model": "Transit City",
+          "version": "Furgão L1H1",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "3006e10ec27a133b30f19b3c059faa29"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "e1b26213-18ff-43be-bac7-3a541218a86e",
+          "model": "Transit City",
+          "version": "Furgão L1H1",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "854de280a66992fbcaf87e40c2f00dcd"
+      },
+      "spec": null,
+      "model": "Transit City",
+      "price": null,
+      "version": "Furgão L1H1"
+    },
+    {
+      "id": "00462186-659f-4ea9-90f3-ce887d814dee",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "00462186-659f-4ea9-90f3-ce887d814dee",
+          "model": "Transit City",
+          "version": "Furgão L2H2",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "f8007e0ec59bf7e63d928bf248f8e467"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "00462186-659f-4ea9-90f3-ce887d814dee",
+          "model": "Transit City",
+          "version": "Furgão L2H2",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "286dc4550dd28c73e8104116d97ee856"
+      },
+      "spec": null,
+      "model": "Transit City",
+      "price": null,
+      "version": "Furgão L2H2"
+    },
+    {
+      "id": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+          "model": "Transit City",
+          "version": "Chassi L2H1",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "d9f6799523d907017915c7bc0db7cec3"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+          "model": "Transit City",
+          "version": "Chassi L2H1",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "4e3caf5cbfd4533c567d744f02a0e57f"
+      },
+      "spec": null,
+      "model": "Transit City",
+      "price": null,
+      "version": "Chassi L2H1"
+    },
+    {
+      "id": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+          "model": "Transit Minibus",
+          "version": "410L 14+1 MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "1f179984781e9acec277162ef7330406"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+          "model": "Transit Minibus",
+          "version": "410L 14+1 MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "71f1172aa07bf4a9dbe50ec9c76deb31"
+      },
+      "spec": null,
+      "model": "Transit Minibus",
+      "price": null,
+      "version": "410L 14+1 MT"
+    },
+    {
+      "id": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+          "model": "Transit Minibus",
+          "version": "460E 17+1 MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "0851cd76dbe48522e4895b94ae7721e2"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+          "model": "Transit Minibus",
+          "version": "460E 17+1 MT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "c6cf9ad7453cb70ca5011bda51f27e45"
+      },
+      "spec": null,
+      "model": "Transit Minibus",
+      "price": null,
+      "version": "460E 17+1 MT"
+    },
+    {
+      "id": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+          "model": "Transit Minibus",
+          "version": "410L 14+1 AT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "acc21cf952d52fc842be021fe5cee4be"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+          "model": "Transit Minibus",
+          "version": "410L 14+1 AT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "67680e562f108039aa1a436ba47f3e1c"
+      },
+      "spec": null,
+      "model": "Transit Minibus",
+      "price": null,
+      "version": "410L 14+1 AT"
+    },
+    {
+      "id": "52e3e631-d15d-424e-af80-9625a6db5093",
+      "my": {
+        "brand": "FORD",
+        "reason": "MY_FALLBACK_AUTHORIZATION_REQUIRED",
+        "target": {
+          "mmvId": "52e3e631-d15d-424e-af80-9625a6db5093",
+          "model": "Transit Minibus",
+          "version": "460E 17+1 AT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": true,
+        "evidenceVersion": "8c491ef4230ea445319f5f700c09ca14"
+      },
+      "fipe": {
+        "brand": "Ford",
+        "target": {
+          "mmvId": "52e3e631-d15d-424e-af80-9625a6db5093",
+          "model": "Transit Minibus",
+          "version": "460E 17+1 AT",
+          "modelYear": null,
+          "productId": null
+        },
+        "eligibility": "ELIGIBLE",
+        "reviewBlocked": false,
+        "evidenceVersion": "21ef10597069066254439a782058bb8f"
+      },
+      "spec": null,
+      "model": "Transit Minibus",
+      "price": null,
+      "version": "460E 17+1 AT"
+    }
+  ],
+  "fipeHistoryRowsFetchedInWindow": 31
+}

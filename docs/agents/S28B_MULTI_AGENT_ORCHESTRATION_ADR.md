@@ -10,6 +10,11 @@ inequívocas, sem alteração destrutiva de atributos. O caminho manual é prese
 Auditoria em agent_runs/job.input e referência real do finding Brand; não há novo
 ledger, fila ou tabela. Evidência MY conflitante não é aplicada por extrapolação.
 Detalhes e resultado: S28D_BRAND_MMV_CANONICAL_HANDOFF.md.
+Prova operacional QA:21 jobs pela fila compartilhada,10 identidades aplicadas,
+6 reutilizadas,9 propostas MY,0 inferência/reserva nova. DISABLED/pausa/GateOFF
+restaurados. Conflito de conteúdo oficial não pode ser suprimido apenas por
+existir uma versão histórica proposta no mesmo modelo; correção de projeção
+isolada na base Web, sem mudar decisões ou criar UX paralela.
 
 ## Extração raster e reconciliação — 12/12/2026
 

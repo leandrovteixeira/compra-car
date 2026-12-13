@@ -8,8 +8,16 @@ novas inequívocas usam apply_catalog_mmvs com prova de job/run/snapshot e recib
 atômico. Sem ACCEPT humano ou aprovação de CONNECTOR_DRIFT. Ambiguidades ficam
 em Revisões. Novos MMVs privados, sem produtos/MY/preços publicados.
 Migração QA20261213214652 aplicada com pausa; três MY antigos mantêm fingerprints.
-Ver docs/agents/S28D_BRAND_MMV_CANONICAL_HANDOFF.md. Operação ainda pendente.
-Esta branch é do Worker; não substituir a Web QA0759f64b por ela.
+Operação QA concluída:21 jobs (Brand1,MMV1,FIPE10,MY9),10 MMVs novos e6
+reutilizados,17 findings; Ford9→19 MMVs.9 propostas MY aguardam aplicação
+canônica. Três MY antigos não repetidos. CustoUS$0,63 reservas intactas.
+Final revisão184 DISABLED/pausada/FordOFF/GateOFF;0 jobs abertos.
+Worker b19f8878-cfea-49b8-a6ef-d3b79d4ab5eb, códigoe0b8d52d.
+Ver docs/agents/S28D_BRAND_MMV_CANONICAL_HANDOFF.md e recibos JSON associados.
+Esta branch é do Worker; a correção de projeção Web foi isolada na base97f7c80a,
+branch fix/s28d-source-conflict-review. Não mesclar integralmente as bases.
+Web QA4610f2b4-9899-4fc0-b5ed-21c3a8bda81d, código6c0bc79b,80 testes remotos,
+build e saúdeHTTP200. Três ambiguidades atuais preservadas na projeção existente.
 
 ## 2026-12-13 - 28D: diagnostico real Ford
 

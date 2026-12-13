@@ -1,0 +1,450 @@
+{
+  "qaProject": "shfsjyjxmgwnlexmdkcs",
+  "brandJobId": "e37cf81e-c88b-4bce-9f17-b8e32f745808",
+  "brandRunId": "f06a85d8-146c-46cb-821c-1ccba350ac85",
+  "mmvJobId": "0bd9239d-70d3-46b8-beca-928d44a763fc",
+  "mmvRunId": "ffabf3f4-5b58-4746-8458-527002fbdb2b",
+  "classificationFingerprint": "9e68a73adaecb111f6ba2bb8feacf20502733b5d66d1c63d08446ed2aeb68cb3",
+  "sources": [
+    {
+      "url": "https://www.ford.com.br/content/dam/Ford/website-assets/latam/br/nameplate/2024/maverick/pdf/fbr-maverick-ficha-tecnica.pdf",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "a3dd14a9723af18449e05091b38ddfc2d6113f535f5ddc88a9086189e5ade46e",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "7e2b923e-1ca8-4525-ac4f-a21a2931fee6",
+      "sourceType": "TECHNICAL_SHEET",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/content/dam/Ford/website-assets/latam/br/nameplate/2025/nova-geracao-ranger/update-images/pdf/fbr-nova-ford-ranger-ficha-tecnica.pdf",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "f02513bb927f0cd6633aa05175aea45bf785d6360acc761b51aa834924cd1c0d",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "5b439812-f36d-4191-b1ec-ab98bb8d8ab2",
+      "sourceType": "TECHNICAL_SHEET",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/content/dam/Ford/website-assets/latam/br/nameplate/2024/nova-territory/pdf/fbr-territory-2025-ficha-tecnica.pdf",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "7f2496daaf7a73c963bf4f31002684dc2e51bd89832f45038a0eaeac725f980d",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "d80745ef-ebde-43a5-b4c8-e308bd2a79ae",
+      "sourceType": "TECHNICAL_SHEET",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/compre-o-seu/acessorios/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": null,
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": null,
+      "sourceType": "CONFIGURATOR",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/compre-o-seu/ford-sempre/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": null,
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": null,
+      "sourceType": "CONFIGURATOR",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/compre-o-seu/servicos-financeiros/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": null,
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": null,
+      "sourceType": "CONFIGURATOR",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/compre-o-seu/servicos-financeiros/menu-ford-credit/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": null,
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": null,
+      "sourceType": "CONFIGURATOR",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/compre-o-seu/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "daec6b78f93044ccceaa66f960f433343a1aaf6ecbfeb36549501fd755a994f6",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "6c39a50a-9346-49af-b55d-9e749b2dce48",
+      "sourceType": "CONFIGURATOR",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/ford-pro/e-transit/",
+      "brand": "Ford",
+      "model": "E-Transit Furgão",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "93476b748d97bd3c3b21519f048277e211670bd6f1a71ab98cfcb2f4e57fb904",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "E-Transit Furgão",
+          "locator": "FMC.context.vehicle.trims[0] + visible headline/modelName",
+          "version": "L3H3 350L",
+          "evidence": "E-Transit Furgão | E-Transit Furgão L3H3 350L; displayName=E-Transit Furgão L3H3 350L; modelYear=(absent)",
+          "modelYear": null,
+          "yearObservations": []
+        }
+      ],
+      "snapshotId": "3bab2c85-93c8-412d-9ee2-3b0fc38e6e26",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/ford-pro/nova-transit-city/",
+      "brand": "Ford",
+      "model": "Transit City",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "9463c83ea2ce75d53f62cac223500fd11de5132c8406e3634f5f634a8ff1d17d",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Transit City",
+          "locator": "FMC.context.vehicle.trims[0] + visible headline/modelName",
+          "version": "Furgão L1H1",
+          "evidence": "Transit City | Furgão L1H1; displayName=Ford Transit City L1H1 Van; modelYear=2027",
+          "modelYear": 2027,
+          "yearObservations": [2027]
+        },
+        {
+          "model": "Transit City",
+          "locator": "FMC.context.vehicle.trims[1] + visible headline/modelName",
+          "version": "Furgão L2H2",
+          "evidence": "Transit City | Furgão L2H2; displayName=Ford Transit City L2H2 Van; modelYear=2027",
+          "modelYear": 2027,
+          "yearObservations": [2027]
+        },
+        {
+          "model": "Transit City",
+          "locator": "FMC.context.vehicle.trims[2] + visible headline/modelName",
+          "version": "Chassi L2H1",
+          "evidence": "Transit City | Chassi L2H1; displayName=Ford Transit City Chassi Cabine; modelYear=2027",
+          "modelYear": 2027,
+          "yearObservations": [2027]
+        }
+      ],
+      "snapshotId": "017f4f9b-4912-4bf9-8a74-e6bac8800419",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/ford-pro/transit-chassi/",
+      "brand": "Ford",
+      "model": "Transit Chassi",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "9cb1b0f01d9d208404df9bc2c467620a33b2462cd0f189598a06ced7ff9fe26b",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Transit Chassi",
+          "locator": "FMC.context.vehicle.trims[0] + visible headline/modelName",
+          "version": "350E MT",
+          "evidence": "Transit Chassi | Transit Chassi 350E MT; displayName=Transit Chassi 350E MT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        },
+        {
+          "model": "Transit Chassi",
+          "locator": "FMC.context.vehicle.trims[1] + visible headline/modelName",
+          "version": "470E MT",
+          "evidence": "Transit Chassi | Transit Chassi 470E MT; displayName=TRANSIT CHASSI 470E MT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        }
+      ],
+      "snapshotId": "3be26fad-f768-42be-b9a3-4d75e8153f84",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/ford-pro/transit-furgao/",
+      "brand": "Ford",
+      "model": "Transit Furgão",
+      "reason": "VISIBLE_AND_STRUCTURED_MODEL_CONFLICT",
+      "sha256": "1f8863f90660b6eeda4ab4adc7a1bc9fa907d314b619a1fe5bcf6eacce9c61f7",
+      "status": "AMBIGUOUS",
+      "variants": [],
+      "snapshotId": "72d3c464-e40f-4a51-a801-f20008911b55",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": ["Visible model: Transit Furgão; structured model: E-Transit Furgão"]
+    },
+    {
+      "url": "https://www.ford.com.br/ford-pro/transit-minibus/",
+      "brand": "Ford",
+      "model": "Transit Minibus",
+      "reason": "VARIANT_LABEL_CONFLICT",
+      "sha256": "56a347ecf0e12fa27f63c767c9ffa6a434298529a7ea52c335e5ec4cbabdb809",
+      "status": "AMBIGUOUS",
+      "variants": [
+        {
+          "model": "Transit Minibus",
+          "locator": "FMC.context.vehicle.trims[0] + visible headline/modelName",
+          "version": "410L 14+1 MT",
+          "evidence": "Transit Minibus | Transit Minibus 410L 14+1 MT; displayName=Transit Minibus 410L 14+1 MT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        },
+        {
+          "model": "Transit Minibus",
+          "locator": "FMC.context.vehicle.trims[1] + visible headline/modelName",
+          "version": "460E 17+1 MT",
+          "evidence": "Transit Minibus | Transit Minibus 460E 17+1 MT; displayName=Transit Minibus 460E 17+1 MT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        },
+        {
+          "model": "Transit Minibus",
+          "locator": "FMC.context.vehicle.trims[4] + visible headline/modelName",
+          "version": "410L 14+1 AT",
+          "evidence": "Transit Minibus | Transit Minibus 410L 14+1 AT; displayName=Transit Minibus 410L 14+1 AT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        },
+        {
+          "model": "Transit Minibus",
+          "locator": "FMC.context.vehicle.trims[5] + visible headline/modelName",
+          "version": "460E 17+1 AT",
+          "evidence": "Transit Minibus | Transit Minibus 460E 17+1 AT; displayName=Transit Minibus 460E 17+1 AT; modelYear=2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        }
+      ],
+      "snapshotId": "5f6d1f6a-2693-41cc-a924-0d3aee058aa6",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": [
+        "trims[2]: trimName=Transit Vidrada 410L L3H2 MT; displayName=Transit Minibus vidrada 410L L3H2 MT",
+        "trims[3]: trimName=Transit Vidrada 440E L4H3 MT; displayName=Transit Minibus vidrada 440E L4H3 MT",
+        "trims[6]: trimName=Transit Vidrada 410L L3H2 AT; displayName=Transit Minibus vidrada 410L L3H2 AT",
+        "trims[7]: trimName=Transit Vidrada 440E L4H3 AT; displayName=Transit Minibus vidrada 440E L4H3 AT"
+      ]
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-cd-4x4-at/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "6bd2b24282f90ec370cd5b9c641678b341c169ff2ec3f96bf2c0e2543fff634e",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CD Diesel 4x4 AT",
+          "evidence": "Ranger | XL 2.0 CD Diesel 4x4 AT 2027; document title: XL 2.0 CD Diesel 4x4 AT 2026",
+          "modelYear": null,
+          "yearObservations": [2026, 2027]
+        }
+      ],
+      "snapshotId": "771e3727-912e-432c-9f6e-c4db7a029c61",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-cd-4x4-mt/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "48be0f26e4b36081793abb002984f79ff18f708c0018e76ec787968ccb8fdda3",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CD Diesel 4x4 MT",
+          "evidence": "Ranger | XL 2.0 CD Diesel 4x4 MT 2026; document title: XL 2.0 CD Diesel 4x4 MT 2026",
+          "modelYear": 2026,
+          "yearObservations": [2026]
+        }
+      ],
+      "snapshotId": "9d4a5352-7564-48b0-9b7c-58c4f518b369",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-ch-4x4-at/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "7dccb3ba372dc33938e3ed55ca5fb0a4e55a95e91d22af8c519de61b8c570c6f",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CH Diesel 4x4 AT",
+          "evidence": "Ranger | XL 2.0 CH Diesel 4x4 AT 2027; document title: XL 2.0 CH Diesel 4x4 AT 2026",
+          "modelYear": null,
+          "yearObservations": [2026, 2027]
+        }
+      ],
+      "snapshotId": "3d0c55dc-cce1-4e1d-ae6a-8f44dd7cb80a",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-ch-4x4-mt/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "be92f7d0a645f7f95f5358f5c78aad4b472de13bc16707d9a13f3b22ac966e8f",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CH Diesel 4x4 MT",
+          "evidence": "Ranger | XL 2.0 CH Diesel 4x4 MT 2027; document title: XL 2.0 CH Diesel 4x4 MT 2026",
+          "modelYear": null,
+          "yearObservations": [2026, 2027]
+        }
+      ],
+      "snapshotId": "79cdbfac-d48c-4a10-a9b2-3a60f35805f6",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-cs-4x4-at/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "c599723e6f075f9c0d5d2e841dc0eb85d594367248d6012066d103895b452ae8",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CS Diesel 4x4 AT",
+          "evidence": "Ranger | XL 2.0 CS Diesel 4x4 AT 2027; document title: XL 2.0 CS Diesel 4x4 AT 2026",
+          "modelYear": null,
+          "yearObservations": [2026, 2027]
+        }
+      ],
+      "snapshotId": "2d1ccbc3-5e97-46d0-8690-92e03d853462",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xl-20-cs-4x4-mt/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "61ea4bf18174f9a4df4815ca1df6f81553fa209a4498b24cbf5126c01560df27",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XL 2.0 CS Diesel 4x4 MT",
+          "evidence": "Ranger | XL 2.0 CS Diesel 4x4 MT 2027; document title: XL 2.0 CS Diesel 4x4 MT 2026",
+          "modelYear": null,
+          "yearObservations": [2026, 2027]
+        }
+      ],
+      "snapshotId": "9590eda6-f4aa-4070-9933-e7d8e565191a",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xls-2-0-diesel-4x4-at/",
+      "brand": "Ford",
+      "model": "Ranger",
+      "reason": "LITERAL_MODEL_AND_VERSION",
+      "sha256": "bc0addc34dcf76bb3fd0abac3e7565b6a0b0cae636a90dfaf0950b6cc804632c",
+      "status": "VERIFIED",
+      "variants": [
+        {
+          "model": "Ranger",
+          "locator": "fds-billboard__content--title/body",
+          "version": "XLS 2.0 Diesel 4x4 AT",
+          "evidence": "Ranger | XLS 2.0 Diesel 4x4 AT 2027; document title: XLS 2.0 Diesel 4x4 AT 2027",
+          "modelYear": 2027,
+          "yearObservations": [2027]
+        }
+      ],
+      "snapshotId": "3215aaa7-6c37-4ff6-b8ed-c247ba9af258",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/programa-de-rotulagem-veicular-de-seguranca/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "108281d765ebc6687ee1630d8173e235fbfc97b6f489a207dd90a51d815754a3",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "72f70ecf-c334-4fbe-a651-e128556302a4",
+      "sourceType": "OTHER_OFFICIAL",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/picapes/ranger/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NO_DEDICATED_IDENTITY_PAYLOAD",
+      "sha256": "ce5dbb0af9caab42b18817cb78b14893e45d57998733430454c010ada6a4d979",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "c008e27b-ae71-4978-8746-b9590276fdbd",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/todos-os-veiculos/comerciais/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NO_DEDICATED_IDENTITY_PAYLOAD",
+      "sha256": "4cfa387785cc8c071b56320a98a1e4182098871c5ecad1f5bee0579f0b2c0c53",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "ab8120de-6901-4a04-b13d-84e2c4efdcce",
+      "sourceType": "MODEL_PAGE",
+      "ambiguities": []
+    },
+    {
+      "url": "https://www.ford.com.br/todos-os-veiculos/",
+      "brand": "Ford",
+      "model": null,
+      "reason": "NON_IDENTITY_SOURCE_TYPE",
+      "sha256": "09769d8b4fcd5c23aec59c5295bc3231d4675d3318c467df587885302c2e5dd7",
+      "status": "NO_IDENTITY",
+      "variants": [],
+      "snapshotId": "923107f0-fb5f-47c3-968a-0a03e2567b81",
+      "sourceType": "MODEL_INDEX",
+      "ambiguities": []
+    }
+  ]
+}

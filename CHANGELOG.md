@@ -5,6 +5,11 @@
   humana fabricada ou confirmação por URL. Ambiguidades e mudanças sensíveis
   continuam em Revisões. Dispatcher/fila existentes, zero inferência paga.
   Adaptador isolado em subpath de servidor para preservar o middleware Edge.
+  QA:21 jobs concluídos (Brand1/MMV1/FIPE10/MY9),10 identidades novas,6
+  reutilizadas,17 findings e9 propostas MY. Sem inferência, voto humano ou
+  reserva nova; final revisão184 DISABLED/pausada/FordOFF/GateOFF.
+  Corrigida separadamente a projeção Web que ocultava conflitos oficiais
+  diante de propostas históricas. Evidências e limitações no relatório28D.
 
 - Sprint28D: corrige RegExp Unicode que fazia todas as fontes HTML falharem
   como 599; persiste recibos de transporte/snapshot no job compartilhado.
