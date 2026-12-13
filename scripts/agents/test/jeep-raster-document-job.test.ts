@@ -18,7 +18,10 @@ vi.mock('@compra-car/adapter-supabase', () => ({
     persistRunBundle = mocks.persist;
   },
 }));
-import { runJeepRasterDocumentJob } from '../jeep-raster-document-job';
+import {
+  runJeepRasterDocumentJob,
+  recoverJeepRasterDocumentJob,
+} from '../jeep-raster-document-job';
 describe('raster shared Worker result and reconciliation', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -88,5 +91,18 @@ describe('raster shared Worker result and reconciliation', () => {
     i.context.extractionRevision = 'OTHER';
     await expect(runJeepRasterDocumentJob(i)).rejects.toThrow('SPEC_RASTER_REVISION_UNSUPPORTED');
     expect(mocks.persist).not.toHaveBeenCalled();
+  });
+  it('recovers a persisted run without extraction, a new bundle, or catalog research', async () => {
+    const r = await recoverJeepRasterDocumentJob({
+      db: {} as never,
+      jobId: 'same',
+      runId: 'same',
+      snapshot: jeepSpecFixture().snapshot,
+    });
+    expect(r).toMatchObject({ runId: 'same', recoveredPersistedResult: true, aiCalls: 0 });
+    expect(mocks.persist).not.toHaveBeenCalled();
+    expect(mocks.catalog).not.toHaveBeenCalled();
+    expect(mocks.rules).not.toHaveBeenCalled();
+    expect(mocks.reconcile).toHaveBeenCalledWith('same');
   });
 });

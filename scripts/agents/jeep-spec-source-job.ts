@@ -8,7 +8,7 @@ import {
 import type { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
 import { currentPriceDiagnostics } from '@compra-car/adapter-openai';
 import { fetchJeepSpecSource } from './jeep-spec-source';
-import { runJeepRasterDocumentJob } from './jeep-raster-document-job';
+import { runJeepRasterDocumentJob, recoverJeepRasterDocumentJob } from './jeep-raster-document-job';
 
 export async function runJeepSpecSourceJob(input: {
   db: ReturnType<typeof createLegacySupabaseClient>;
@@ -21,6 +21,13 @@ export async function runJeepSpecSourceJob(input: {
   diagnostic?.stage('SOURCE_RESEARCH');
   const context = await adapter.readJob(input.jobId);
   const { snapshot } = context;
+  if (context.persistedRasterRunId)
+    return recoverJeepRasterDocumentJob({
+      db: input.db,
+      jobId: input.jobId,
+      snapshot,
+      runId: context.persistedRasterRunId,
+    });
   const live = await fetchJeepSpecSource(snapshot.productId);
   if (live.technicalSha256 !== snapshot.technicalSha256 || live.pdfSha256 !== snapshot.pdfSha256)
     throw Error('SPEC_SOURCE_DOCUMENT_CHANGED');

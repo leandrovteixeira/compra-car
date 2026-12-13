@@ -25,6 +25,28 @@ export function originalRasterLabel(code: string | null, label: string): string 
     )[code ?? ''] ?? label
   );
 }
+export async function recoverJeepRasterDocumentJob(input: {
+  db: ReturnType<typeof createLegacySupabaseClient>;
+  jobId: string;
+  runId: string;
+  snapshot: JeepSpecSnapshot;
+}) {
+  if (input.runId !== input.jobId) throw Error('SPEC_RASTER_RECOVERY_SCOPE_INVALID');
+  const adapter = new SpecSourceOrchestrationSupabaseAdapter(input.db),
+    d = currentPriceDiagnostics();
+  d?.result(input.runId, 'PERSISTED');
+  d?.stage('PERSIST_RESULT');
+  const reconciliation = await adapter.reconcileRaster(input.runId);
+  const coverage = await adapter.refreshCoverage(input.snapshot.productId, input.runId);
+  return {
+    runId: input.runId,
+    recoveredPersistedResult: true,
+    reconciliation,
+    coverage,
+    aiCalls: 0,
+    estimatedCostUsd: 0,
+  };
+}
 export async function runJeepRasterDocumentJob(input: {
   db: ReturnType<typeof createLegacySupabaseClient>;
   jobId: string;

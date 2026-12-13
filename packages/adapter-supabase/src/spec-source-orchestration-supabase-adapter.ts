@@ -27,6 +27,7 @@ export class SpecSourceOrchestrationSupabaseAdapter {
     snapshot: JeepSpecSnapshot;
     evidenceVersion: string;
     extractionRevision?: string;
+    persistedRasterRunId?: string;
     originalFindings?: { id: string; label: string; rawValue: string }[];
   }> {
     const { data, error } = await this.client.rpc('qa_s28b_read_spec_source_job', { p_job: jobId });

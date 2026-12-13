@@ -1,5 +1,10 @@
 # Changelog
 
+- Sprint28B: recuperação canônica reutiliza o mesmo job/run raster persistido,
+  sem novo fetch, extração ou provedor. Corrige lock financeiro redundante que
+  falhava com SQLSTATE42501 sob service_role; preserva os privilégios financeiros
+  e o erro histórico. Testes de transação agora incluem o papel real do Worker.
+
 - Sprint28B — extração raster Jeep: leitura conferida por regiões dos dois PDFs
   exatos e replay do contrato de trechos da Sprint27. Novo trabalho distingue
   revisão de extração de aplicabilidade, reutiliza os oito findings e reconcilia
