@@ -28,8 +28,14 @@ por esta correção. Typecheck dos9 pacotes e build passaram.
 Gates globais executados: lint falha em dívida anterior; test interrompe no core
 com6 falhas/1116 passes; format:check aponta248 arquivos. Não são gates verdes.
 Gates focados da implantação preservam a regressão homologada da Web QA.
+Primeira imagem14c2d9ab não iniciou: artefato.next ausente; logs mostraram que
+o comando remoto encerrou após o filtro com aspas, sem executar os comandos
+seguintes. Teste isolado em arquivo próprio, sem filtro; nova imagem exige
+toda a cadeia original de testes/build e BUILD_ID não vazio.
 Nenhuma validação visual por navegador é afirmada; foi validada a projeção real
-e o build. Deployment final será registrado no relatório operacional do Worker.
+e o build. Deployment QA4610f2b4-9899-4fc0-b5ed-21c3a8bda81d SUCCESS,
+código6c0bc79b.80 testes remotos passaram, build/BUILD_ID e saúdeHTTP200.
+Inicialização confirmou revisão184 DISABLED/pausada; nenhum job novo.
 
 Política fechada antes da publicação: revisão184 DISABLED/pausada/FordOFF/GateOFF,
 zero jobs abertos. O relatório operacional completo está na branch do Worker:

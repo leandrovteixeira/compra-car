@@ -8,6 +8,8 @@ existem propostas históricas de versões para o modelo. Deduplicação genéric
 permanece. Três findings reais Ford conferidos na projeção; nenhuma aprovação,
 escrita canônica ou inferência. Ver docs/agents/S28D_SOURCE_CONFLICT_REVIEW.md.
 O Worker possui branch própria fix/s28d-brand-mmv-handoff; não mesclar bases.
+Web QA4610f2b4-9899-4fc0-b5ed-21c3a8bda81d SUCCESS,código6c0bc79b.
+80 testes remotos/build/HTTP200; revisão184 DISABLED/pausada/FordOFF/GateOFF.
 
 ## 2026-12-13 — Sprint 28D
 
