@@ -33,7 +33,7 @@ describe('raster shared Worker result and reconciliation', () => {
     jobId: 'fixture',
     createdAt: '2026-12-12T00:00:00Z',
     live: jeepSpecFixture().snapshot,
-    preserve: vi.fn(async (_bundle?: unknown) => {}),
+    preserve: vi.fn<(bundle?: unknown) => Promise<void>>(async () => {}),
     context: {
       extractionRevision: 'JEEP_RASTER_V1',
       originalFindings: [
