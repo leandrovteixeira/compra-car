@@ -10,6 +10,8 @@
   descoberta, fingerprints estáveis e preservação das reservas e extrações 28B.
   Provas SQL com rollback e fixtures Volkswagen explicitamente simuladas.
   Homologação visual autenticada permanece pendente; detalhes no relatório 28C.
+  Web QA publicada no deployment `b857e47e-31d7-4215-bd37-e63075f62277`, código
+  `a52556ce`, healthcheck OK; revisão 98 DISABLED/pausada, Gate OFF, reservas intactas.
 
 - Sprint 28 — Reconciliation UX: NEW_PRICE resolve produto/MMV/MY canônicos e
   apresenta valor BRL na lista e no drawer. A decisão autenticada compõe revisão

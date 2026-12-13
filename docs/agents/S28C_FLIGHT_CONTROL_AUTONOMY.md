@@ -76,15 +76,19 @@ Watcher AI, NG e caminhos pagos Brand/MMV continuam dependentes dos respectivos 
 - `pnpm typecheck` dos nove pacotes e `pnpm build` finais passaram. O lint dos arquivos alterados passou. Typecheck e build foram executados sequencialmente para evitar disputa pelos tipos gerados em `.next`.
 - `pnpm lint`: bloqueado por erro já existente em `packages/core/test/mmv-generation-integration.test.ts` (`consistent-type-imports`).
 - `pnpm test`: core com 7 falhas/1115 sucessos; a base também apresenta falhas nos mesmos componentes (8 falhas/1114 sucessos na execução completa de comparação). A suíte raiz interrompe os pacotes dependentes ao falhar o core; a regressão focada é executada separadamente.
-- `pnpm format:check`: dívida global de formatação, inicialmente 258 arquivos; os arquivos alterados recebem verificação própria.
+- `pnpm format:check`: dívida global de formatação em 248 arquivos; os arquivos alterados passaram na verificação própria.
 
 ## Deploy e homologação
 
 Somente projeto Railway QA `ebeddc5e-bb68-4fce-96b3-a43bb9e4d387` e Supabase `shfsjyjxmgwnlexmdkcs`. Produção e Legacy permanecem fora das alterações. O ambiente Railway tem nome interno `production` dentro do projeto QA; não confundir com o projeto de Produção.
 
-Migrações efetivas: `20261213132852_qa_s28c_brand_operational_policy.sql`, `20261213133301_qa_s28c_brand_backlog_projection.sql` e `20261213134428_qa_s28c_replan_diagnostics.sql`. Elas não inserem uma revisão operacional ou abrem o Gate. A última preserva falhas resolvidas em histórico e separa o incidente ativo na projeção do Flight Control. Deployment final Web: **PENDENTE de publicação ao redigir este registro**, atualizar após healthcheck.
+Migrações efetivas: `20261213132852_qa_s28c_brand_operational_policy.sql`, `20261213133301_qa_s28c_brand_backlog_projection.sql` e `20261213134428_qa_s28c_replan_diagnostics.sql`. Elas não inserem uma revisão operacional ou abrem o Gate. A última preserva falhas resolvidas em histórico e separa o incidente ativo na projeção do Flight Control.
+
+Deployment Web efetivo: **`b857e47e-31d7-4215-bd37-e63075f62277` SUCCESS**, código fixado em **`a52556cea78f502e3cc773a594a0fd5a7b8f29d0`**, concluído em 13/12/2026 às 10:53 BRT. Os 72 testes também passaram no build remoto. Startup: `QA_FLIGHT_START revision=98 mode=DISABLED paused=true`; `/api/health` respondeu `status: ok`. URL: <https://compra-carqa.up.railway.app/admin/agents/flight-control>. O Worker permanece no deployment/SHA homologado citado na auditoria, consumindo os RPCs atualizados. Commits posteriores somente de documentação não alteram o código fixado no deployment.
 
 Snapshot pós-migrações: revisão 98, DISABLED, pausa, Gate OFF, zero marcas habilitadas e zero jobs abertos; hash de reservas idêntico ao anterior. As três reservas Price somam US$ 0,009131, todas UNKNOWN e sem custo atribuído. Os produtos 1240/1241 conservam 42/43 Specs. Foram executados zero jobs de agentes nesta entrega; as 36 decisões humanas e a cobertura canônica foram preservadas. O probe real dos adapters confirmou 29 marcas, filtros de execução e zero incidentes ativos de replanejamento, sem writes ou chamadas de provedor.
+
+A comparação foi repetida depois do deploy, com o mesmo resultado. `git diff --check` passou; não há alterações em Legacy. Os advisors críticos do Supabase retornaram cobertura completa e nenhum issue crítico. **GO técnico para inspeção da UX em QA; homologação visual e ativação do piloto pelo PO continuam PENDENTE.** Não afirmar homologação integral das seis abas nem autonomia operacional real a partir desta publicação.
 
 Homologação curta pela UX, sem inferência paga nesta entrega:
 

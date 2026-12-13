@@ -8,6 +8,13 @@ SHA `43034738`, preservando Price e Spec rasterizados. A integração usa os RPC
 existentes de claim/materialização/replanejamento; ver
 `docs/agents/S28C_FLIGHT_CONTROL_AUTONOMY.md` para auditoria, testes e deploy.
 
+Web QA efetiva: deployment `b857e47e-31d7-4215-bd37-e63075f62277` SUCCESS,
+código fixado em `a52556cea78f502e3cc773a594a0fd5a7b8f29d0`; healthcheck OK e
+startup revision=98 mode=DISABLED paused=true. 72 testes focados/regressão passaram
+também no build remoto. Typecheck/build e lint dos arquivos alterados passaram;
+lint/test/format globais mantêm dívida preexistente documentada. GO para inspeção
+em QA, sem ativar piloto. Documentação posterior não muda o SHA fixado.
+
 Controles globais somente em Visão Geral, confirmação sem justificativa obrigatória,
 execuções paginadas, catálogo com indicadores não editáveis, políticas por marca e
 oito agentes em `profiles.brandControls`, novos escopos desabilitados por padrão.
