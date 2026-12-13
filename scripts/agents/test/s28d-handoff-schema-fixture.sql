@@ -332,4 +332,3 @@ AS $function$
       'FIPE_DISCOVERY','PRODUCT_YEAR','SPEC_INTELLIGENCE','PRICE_INTELLIGENCE') then p_type
   end
 $function$;
-

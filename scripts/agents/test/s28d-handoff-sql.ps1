@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference='Stop'
+$ErrorActionPreference='Stop'
 $root=(Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $box='bootsy-s28d-handoff-'+[guid]::NewGuid().ToString('N')
 docker run --pull never --rm --detach --name $box --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17 | Out-Null
@@ -18,4 +18,3 @@ try {
   }
   Write-Output 'PASS isolated PostgreSQL: canonical transaction, idempotence, receipts, MY handoff, stale/actor/pause rejection, no financial or human-review writes.'
 } finally {docker stop $box | Out-Null}
-
