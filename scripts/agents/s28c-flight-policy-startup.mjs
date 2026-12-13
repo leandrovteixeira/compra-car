@@ -51,9 +51,9 @@ export async function verifyFlightPolicyStartup(env, expectedSha, request = fetc
   requireCheck(
     Number.isSafeInteger(policy?.version) &&
       policy.version > 0 &&
-      ['DISABLED', 'SHADOW'].includes(policy.mode) &&
+      ['DISABLED', 'SHADOW', 'SUPERVISED', 'AUTONOMOUS'].includes(policy.mode) &&
       typeof policy.paused === 'boolean' &&
-      admission?.enabled === false,
+      typeof admission?.enabled === 'boolean',
     'QA_GATE_STATE',
   );
   const { month_usd: month, day_usd: day, agent_day_usd: agent } = policy;
@@ -65,8 +65,11 @@ export async function verifyFlightPolicyStartup(env, expectedSha, request = fetc
       positiveMoney(agent) &&
       agent <= day &&
       day <= month &&
+      month <= 10 &&
+      day <= 1 &&
+      agent <= 0.5 &&
       Number.isSafeInteger(policy.global_slots) &&
-      policy.global_slots >= 1 &&
+      policy.global_slots === 1 &&
       policy.brand_slots === 1,
     'QA_LIMITS',
   );

@@ -14,13 +14,21 @@ import {
 const path = '/admin/agents/flight-control';
 
 export async function changeOperationalPolicy(form: FormData) {
-  const area = form.get('operation') === 'budget' ? 'budget' : 'policies';
+  const area =
+    form.get('operation') === 'budget'
+      ? 'budget'
+      : form.get('operation') === 'gate'
+        ? 'overview'
+        : 'policies';
   const target = path + '?area=' + area + '&policyResult=';
   const { user, profile } = await requireFeatureIdentity23C('agents', 'write');
   if (!['admin', 'master'].includes(String(profile.role).toLowerCase()))
     redirect(target + 'denied');
   if (!canEditFlightOperations(process.env)) redirect(target + 'disabled');
-  if (form.get('operation') === 'agent' && !canEditAgentControls(process.env))
+  if (
+    ['agent', 'brand'].includes(String(form.get('operation'))) &&
+    !canEditAgentControls(process.env)
+  )
     redirect(target + 'disabled');
   const input = parseOperationalPolicy(form);
   if (!input) redirect(target + 'invalid');
@@ -36,7 +44,8 @@ export async function changeOperationalPolicy(form: FormData) {
       result = 'saved';
       savedRevision = revision;
     }
-    if (form.get('operation') === 'agent' && revision === input.expected) result = 'unchanged';
+    if (['agent', 'brand'].includes(String(form.get('operation'))) && revision === input.expected)
+      result = 'unchanged';
   } catch (error) {
     const message = (error as { message?: string } | null)?.message;
     if (message?.includes('COST_POLICY_STALE')) result = 'stale';

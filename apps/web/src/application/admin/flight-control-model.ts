@@ -56,10 +56,11 @@ export function flightCatalogFilters(params: Record<string, unknown>) {
 
 export function gateFromPolicy(policy: FlightPolicy | null) {
   if (!policy) return 'Indisponível';
+  if (policy.admission_enabled === false) return 'OFF';
   if (policy.paused || policy.mode === 'DISABLED') return 'OFF';
   if (policy.mode === 'SHADOW') return 'SHADOW';
   if (policy.mode === 'SUPERVISED') return 'Sujeito a autorização por envio';
-  return 'Dispatcher indisponível';
+  return 'ON';
 }
 
 export type PlannerProfile = Record<string, unknown> & {

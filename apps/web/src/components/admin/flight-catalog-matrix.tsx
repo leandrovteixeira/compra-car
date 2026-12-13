@@ -58,7 +58,7 @@ function matrixStages(rows: Row[]): Stage[] {
 export function FlightCatalogMatrix({ data, page }: { data: FlightCatalog | null; page: number }) {
   const [query, setQuery] = useState('');
   const [selection, setSelection] = useState('');
-  const [sort, setSort] = useState('done');
+  const [sort, setSort] = useState('difficult');
   const groups = useMemo(() => {
     const map = new Map<string, Row[]>();
     for (const row of data?.items ?? []) {
@@ -227,13 +227,24 @@ export function FlightCatalogMatrix({ data, page }: { data: FlightCatalog | null
                   {steps.slice(2).map((step, index) => (
                     <td key={index} className="p-3">
                       <span
+                        role="img"
+                        aria-label={labels[step]}
+                        title={`${labels[step]} · ${['FIPE confirmada', 'Ano-modelo canônico', 'Cobertura técnica com denominador verificado', 'Preço canônico vigente'][index]}. Consulte as evidências no drawer do MMV.`}
                         className={
                           step === 'blocked'
                             ? 'font-semibold text-[#8B3816]'
                             : 'text-text-secondary'
                         }
                       >
-                        {labels[step]}
+                        <input
+                          type="checkbox"
+                          checked={step === 'done'}
+                          disabled
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          className="pointer-events-none size-4 accent-[#31867D]"
+                        />
+                        {step === 'blocked' && <span className="ml-1 text-xs">Bloqueado</span>}
                       </span>
                     </td>
                   ))}

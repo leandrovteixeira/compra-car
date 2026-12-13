@@ -22,7 +22,7 @@ import {
   gateFromPolicy,
   plannerProfile,
 } from '@/application/admin/flight-control-model';
-import { FlightStatus, GateSummary } from './flight-control-views';
+import { FlightStatus } from './flight-control-views';
 import { FlightReadDrawer } from './flight-read-drawer';
 import { FlightBudgetScale } from './flight-budget-scale';
 import { FlightAgentControl, PolicyConfirmation } from './flight-policy-controls';
@@ -79,7 +79,10 @@ export function FlightOverviewV2({
       )}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {data.map((agent) => (
-          <article className="ui-surface space-y-2 p-4 text-sm" key={agent.key}>
+          <article
+            className={`ui-surface flex flex-col gap-3 border-t-4 p-4 text-sm ${agent.health === 'Atenção' ? 'border-t-[#B57638]' : agent.health === 'Saudável' ? 'border-t-[#31867D]' : 'border-t-border'}`}
+            key={agent.key}
+          >
             <h2 className="font-semibold">
               <Link
                 className="underline underline-offset-2"
@@ -96,23 +99,33 @@ export function FlightOverviewV2({
               <div>
                 <dt className="text-xs text-text-muted">Operação</dt>
                 <dd>
-                  {agent.running
-                    ? 'Em execução'
-                    : agent.paid && gate === 'OFF'
-                      ? 'Inferência desabilitada'
-                      : 'Sem execução ativa'}
+                  {!flightAgentEnabled(policy, agent.key)
+                    ? 'Desabilitado'
+                    : agent.running
+                      ? 'Em execução'
+                      : policy?.paused
+                        ? 'Pausado'
+                        : policy?.mode === 'DISABLED'
+                          ? 'Modo global desabilitado'
+                          : agent.paid && gate === 'OFF'
+                            ? 'Somente caminhos determinísticos'
+                            : 'Sem execução ativa'}
                 </dd>
               </div>
               <div>
+                <dt className="text-xs text-text-muted">Jobs ativos</dt>
+                <dd className="text-xl font-semibold tabular-nums">{agent.active}</dd>
+              </div>
+              <div>
                 <dt className="text-xs text-text-muted">Na fila</dt>
-                <dd>{agent.queue}</dd>
+                <dd className="text-xl font-semibold tabular-nums">{agent.queue}</dd>
               </div>
               <div>
                 <dt className="text-xs text-text-muted">Bloqueios críticos</dt>
                 <dd>{agent.blocked}</dd>
               </div>
             </dl>
-            <p className="text-xs text-text-secondary">
+            <p className="mt-auto border-t border-border pt-3 text-xs text-text-secondary">
               Última execução{' '}
               {agent.last
                 ? timestamp(agent.last.date) + ' · ' + statusLabel(agent.last.status)
@@ -199,7 +212,15 @@ export async function FlightBudgetV2({
           <input type="hidden" name="operation" value="budget" />
           <input type="hidden" name="revision" value={policy.version} />
           {controls}
-          <PolicyConfirmation label="Salvar limites financeiros" />
+          <PolicyConfirmation
+            label="Salvar limites financeiros"
+            before={{
+              monthUsd: policy.month_usd,
+              dayUsd: policy.day_usd,
+              agentDayUsd: policy.agent_day_usd,
+              globalSlots: policy.global_slots,
+            }}
+          />
         </form>
       ) : (
         controls
@@ -318,10 +339,14 @@ export function FlightPoliciesV2({
   policy,
   history,
   agentControlsEditable = false,
+  overview,
+  children,
 }: {
   policy: FlightPolicy | null;
   history: Awaited<ReturnType<typeof readFlightPolicyHistory>>;
   agentControlsEditable?: boolean;
+  overview?: FlightOverview | null;
+  children?: ReactNode;
 }) {
   const settings = plannerProfile(policy);
   const stageLimits = settings?.limitsByStage as
@@ -329,9 +354,8 @@ export function FlightPoliciesV2({
   const price = policy?.profiles.priceCompact as Record<string, unknown> | undefined;
   return (
     <div className="space-y-4">
-      <section className="space-y-3">
-        <h2 className="font-semibold">Execução global</h2>
-        <GateSummary policy={policy} />
+      <details className="ui-surface p-4">
+        <summary className="cursor-pointer font-semibold">Semântica dos modos</summary>
         <dl className="ui-surface grid gap-3 p-4 text-sm sm:grid-cols-2">
           <div>
             <dt>DISABLED</dt>
@@ -347,12 +371,15 @@ export function FlightPoliciesV2({
           </div>
           <div>
             <dt>AUTONOMOUS</dt>
-            <dd>Ativação fora do escopo desta entrega.</dd>
+            <dd>
+              Executa etapas elegíveis no escopo habilitado, mantendo dependências, admissão
+              financeira e revisões obrigatórias.
+            </dd>
           </div>
         </dl>
-      </section>
-      <section className="ui-surface space-y-2 p-4 text-sm">
-        <h2 className="font-semibold">Planejamento</h2>
+      </details>
+      <details className="ui-surface space-y-2 p-4 text-sm">
+        <summary className="cursor-pointer font-semibold">Parâmetros de planejamento</summary>
         <p>
           Estratégia por marca e MMV/MY · Concorrência {policy?.global_slots ?? 'indisponível'}{' '}
           global e {policy?.brand_slots ?? 'indisponível'} por marca.
@@ -371,62 +398,111 @@ export function FlightPoliciesV2({
         ) : (
           <p>Prioridades P0–P3 indisponíveis na revisão vigente.</p>
         )}
-      </section>
+      </details>
       <section className="space-y-2">
         <h2 className="font-semibold">Configuração individual dos agentes</h2>
         <p className="text-sm text-text-secondary">
           Desligar bloqueia novas admissões e mantém os jobs na fila. Jobs determinísticos já
           iniciados podem concluir. Os envios pagos seguem sujeitos ao gate e ao orçamento.
         </p>
-        {flightAgents.map((agent) => {
-          const limits = stageLimits?.[agent.key];
-          const config =
-            agent.key === 'PRICE_INTELLIGENCE' && price
-              ? {
-                  ...limits,
-                  ...price,
-                  maxInputTokens: price.inputTokens,
-                  maxOutputTokens: price.outputTokens,
-                  maximumExposureUsd: price.maximumUsd,
-                }
-              : limits;
-          const fields =
-            agent.paid === false
-              ? parameters.filter(([key]) =>
-                  ['maxAttempts', 'timeoutMs', 'retryDelayMs'].includes(key!),
-                )
-              : parameters;
-          return (
-            <section className="ui-surface space-y-3 p-4 text-sm" key={agent.key}>
-              <h3 className="font-medium">{agent.label}</h3>
-              <FlightAgentControl
-                key={policy?.version}
-                agent={agent.key}
-                label={agent.label}
-                revision={policy?.version}
-                enabled={flightAgentEnabled(policy, agent.key)}
-                editable={agentControlsEditable}
-              />
-              <details>
-                <summary className="cursor-pointer font-medium">Limites e dependências</summary>
-                <dl className="mt-3 grid gap-3 sm:grid-cols-3">
-                  {fields.map(([key, label]) => (
-                    <div key={key}>
-                      <dt>{label}</dt>
-                      <dd className="text-text-secondary">
-                        {value(key ? config?.[key] : undefined)}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2">Dependências · {dependencies[agent.key]}</p>
-              </details>
-            </section>
-          );
-        })}
+        <Table
+          headings={[
+            'Agente',
+            'Controle individual',
+            'Modo efetivo',
+            'Marcas habilitadas',
+            'Última execução',
+            'Restrições',
+          ]}
+        >
+          {flightAgents.map((agent) => {
+            const limits = stageLimits?.[agent.key];
+            const config =
+              agent.key === 'PRICE_INTELLIGENCE' && price
+                ? {
+                    ...limits,
+                    ...price,
+                    maxInputTokens: price.inputTokens,
+                    maxOutputTokens: price.outputTokens,
+                    maximumExposureUsd: price.maximumUsd,
+                  }
+                : limits;
+            const fields =
+              agent.paid === false
+                ? parameters.filter(([key]) =>
+                    ['maxAttempts', 'timeoutMs', 'retryDelayMs'].includes(key!),
+                  )
+                : parameters;
+            return (
+              <tr key={agent.key}>
+                <td className="font-medium">{agent.label}</td>
+                <td>
+                  <FlightAgentControl
+                    key={policy?.version}
+                    agent={agent.key}
+                    label={agent.label}
+                    revision={policy?.version}
+                    enabled={flightAgentEnabled(policy, agent.key)}
+                    editable={agentControlsEditable}
+                  />
+                </td>
+                <td>
+                  {!flightAgentEnabled(policy, agent.key)
+                    ? 'Desabilitado'
+                    : policy?.paused
+                      ? 'Pausado'
+                      : (policy?.mode ?? 'Indisponível')}
+                </td>
+                <td>
+                  {
+                    Object.values(
+                      (policy?.profiles.brandControls ?? {}) as Record<
+                        string,
+                        { enabled?: boolean; agents?: Record<string, boolean> }
+                      >,
+                    ).filter((b) => b.enabled && b.agents?.[agent.key]).length
+                  }
+                </td>
+                <td>
+                  {overview?.find((a) => a.key === agent.key)?.last
+                    ? timestamp(overview.find((a) => a.key === agent.key)!.last!.date)
+                    : 'Não registrada'}
+                </td>
+                <td>
+                  {[
+                    'WATCHER',
+                    'BRAND_CONNECTOR',
+                    'MMV_DISCOVERY',
+                    'GENERATION_CLASSIFIER',
+                  ].includes(agent.key) && (
+                    <p>
+                      Execução condicionada ao transporte e contrato financeiro do agente. O switch
+                      não concede autorização paga.
+                    </p>
+                  )}
+                  <details>
+                    <summary className="cursor-pointer font-medium">Limites e dependências</summary>
+                    <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+                      {fields.map(([key, label]) => (
+                        <div key={key}>
+                          <dt>{label}</dt>
+                          <dd className="text-text-secondary">
+                            {value(key ? config?.[key] : undefined)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-2">Dependências · {dependencies[agent.key]}</p>
+                  </details>
+                </td>
+              </tr>
+            );
+          })}
+        </Table>
       </section>
-      <section id="policy-governance" className="ui-surface space-y-2 p-4 text-sm">
-        <h2 className="font-semibold">Governança</h2>
+      {children}
+      <details id="policy-governance" className="ui-surface space-y-2 p-4 text-sm">
+        <summary className="cursor-pointer font-semibold">Governança e histórico</summary>
         <p>
           Acesso Admin/Master · Revisões auditadas · Rollback depende de operação autorizada no
           backend.
@@ -467,7 +543,7 @@ export function FlightPoliciesV2({
         ) : (
           <p>Nenhuma revisão registrada.</p>
         )}
-      </section>
+      </details>
     </div>
   );
 }
@@ -483,7 +559,12 @@ export function FlightExceptionsV2({
 }) {
   const rows = [
     ...(jobs ?? [])
-      .filter((job) => job.status === 'FAILED')
+      .filter(
+        (job) =>
+          job.status === 'FAILED' &&
+          (job.error?.unrecoverable === true ||
+            /DEAD_LETTER|ORPHAN|INCONSISTENT|EXHAUSTED/u.test(String(job.error?.code ?? ''))),
+      )
       .map((job) => {
         const code = typeof job.error?.code === 'string' ? job.error.code : 'UNKNOWN_ERROR';
         const kind = exceptionKind(code);
@@ -510,7 +591,7 @@ export function FlightExceptionsV2({
         };
       }),
     ...(handoffs?.items ?? [])
-      .filter((item) => ['BLOCKED', 'EXHAUSTED'].includes(item.status))
+      .filter((item) => item.status === 'EXHAUSTED')
       .map((item) => ({
         key: item.id,
         kind: 'Bloqueio operacional',

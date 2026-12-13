@@ -131,6 +131,7 @@ async function readValidSpecIds(client: LegacySupabaseClient, ids: number[]) {
 }
 
 export type FlightPolicy = {
+  admission_enabled?: boolean;
   version: number;
   mode: string;
   paused: boolean;
@@ -144,12 +145,126 @@ export type FlightPolicy = {
 
 export function createFlightControlAdapter(client: LegacySupabaseClient) {
   return {
+    async readReplanIncidents() {
+      const rows =
+        checked(
+          await client
+            .from('agent_jobs')
+            .select('id,job_type,brand,input,updated_at')
+            .not('input->s28Planner->reviewReplanError', 'is', null)
+            .order('updated_at', { ascending: false })
+            .limit(100),
+        ) ?? [];
+      return rows.map((row) => ({
+        id: String(row.id),
+        agent: String(row.job_type),
+        brand: String(row.brand),
+        code: /^[0-9A-Z]{5}$/u.test(String(row.input?.s28Planner?.reviewReplanError?.code))
+          ? `SQLSTATE_${row.input.s28Planner.reviewReplanError.code}`
+          : 'EVENT_REPLAN_FAILED',
+        stage: 'EVENT_REPLAN',
+        updatedAt: String(row.updated_at),
+      }));
+    },
+    async readBrands(): Promise<
+      Array<{
+        key: string;
+        name: string;
+        lastDiscovery: string | null;
+        lastExecution: string | null;
+        pending: number;
+        completed: number;
+        reviews: number;
+      }>
+    > {
+      return checked(await client.rpc('qa_s28_flight_brands')) ?? [];
+    },
+    async readExecutions(filters: {
+      agent?: string;
+      brand?: string;
+      status?: string;
+      since?: string;
+      until?: string;
+      page: number;
+      ascending?: boolean;
+    }) {
+      let query = client
+        .from('agent_jobs')
+        .select('id,job_type,status,brand,run_id,created_at,claimed_at,completed_at,input,error', {
+          count: 'exact',
+        })
+        .order('created_at', { ascending: filters.ascending === true })
+        .order('id');
+      if (filters.agent) query = query.eq('job_type', filters.agent);
+      if (filters.brand) query = query.ilike('brand', filters.brand.replace(/[%_*\\]/gu, ''));
+      if (filters.status) query = query.eq('status', filters.status);
+      if (filters.since) query = query.gte('created_at', filters.since);
+      if (filters.until) query = query.lt('created_at', filters.until);
+      const result = await query.range((filters.page - 1) * 25, filters.page * 25 - 1);
+      const jobs = checked(result) ?? [];
+      const runIds = jobs.flatMap((j) => (j.run_id ? [j.run_id] : []));
+      const runs = runIds.length
+        ? (checked(
+            await client
+              .from('agent_runs')
+              .select('id,started_at,completed_at,status,summary')
+              .in('id', runIds),
+          ) ?? [])
+        : [];
+      return {
+        total: result.count ?? 0,
+        items: jobs.map((job) => {
+          const run = runs.find((r) => r.id === job.run_id);
+          const planner = job.input?.s28Planner;
+          const target = planner?.target ?? job.input?.frozenPrice ?? {};
+          const cost = run?.summary?.actualCostUsd;
+          return {
+            id: String(job.id),
+            agent: String(job.job_type),
+            status: String(job.status),
+            brand: String(job.brand),
+            runId: job.run_id ? String(job.run_id) : null,
+            createdAt: String(job.created_at),
+            startedAt: run?.started_at ?? job.claimed_at ?? null,
+            completedAt: run?.completed_at ?? job.completed_at ?? null,
+            identity: [target.model, target.version, target.modelYear]
+              .filter((v) => typeof v === 'string' || typeof v === 'number')
+              .join(' '),
+            trigger: planner?.reviewReceipt
+              ? 'Revisão'
+              : planner?.origin === 'S28B_BRAND_PLANNER'
+                ? 'Automático'
+                : 'Não registrado',
+            attempts: Number.isSafeInteger(planner?.attempts) ? Number(planner.attempts) : null,
+            evidenceVersion:
+              typeof planner?.evidenceVersion === 'string' ? planner.evidenceVersion : null,
+            code: typeof job.error?.code === 'string' ? job.error.code : null,
+            diagnostic: job.error?.diagnostic ?? job.input?.executionDiagnostic ?? null,
+            actualCostUsd: typeof cost === 'number' && Number.isFinite(cost) ? cost : null,
+          };
+        }),
+      };
+    },
     async editPolicy(input: {
       expected: number;
       actorId: string;
       reason: string;
       changes: Record<string, string | number | boolean>;
     }): Promise<number | null> {
+      if (typeof input.changes.brand === 'string') {
+        return checked(
+          await client.rpc('qa_s28_edit_brand_control', {
+            p_expected: input.expected,
+            p_actor: input.actorId,
+            p_brand: input.changes.brand,
+            p_enabled: input.changes.enabled,
+            p_mode: input.changes.mode,
+            p_agents: String(input.changes.agents ?? '')
+              .split(',')
+              .filter(Boolean),
+          }),
+        );
+      }
       if (typeof input.changes.agent === 'string' && typeof input.changes.enabled === 'boolean') {
         return checked(
           await client.rpc('qa_s28_edit_agent_control', {
@@ -287,7 +402,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
       return counts;
     },
     async readPolicy(): Promise<FlightPolicy | null> {
-      return checked(
+      const policy = checked<FlightPolicy>(
         await client
           .from('qa_execution_policy_revisions')
           .select(
@@ -297,6 +412,11 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
           .limit(1)
           .maybeSingle(),
       );
+      if (!policy) return null;
+      const admission = checked<{ enabled: boolean }>(
+        await client.from('qa_budget_policy').select('enabled').eq('singleton', true).single(),
+      );
+      return { ...policy, admission_enabled: admission?.enabled === true };
     },
     async readGateEvidence() {
       return (

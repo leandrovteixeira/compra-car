@@ -3,6 +3,7 @@ export function AgentExecutionDiagnostic({ value }: { value: unknown }) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const d = value as Record<string, unknown>;
   const stages = new Set([
+    'EVENT_REPLAN',
     'SETUP',
     'SOURCE_RESEARCH',
     'REQUEST_VALIDATION',

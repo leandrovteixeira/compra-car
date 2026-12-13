@@ -1,5 +1,28 @@
 # ADR — Flight Control e integração operacional 28C
 
+## 2026-12-13 — Política por marca e retomada no dispatcher existente
+
+Decisão: reutilizar `qa_execution_policy_revisions.profiles` para a configuração
+marca × agente e o latch `qa_budget_policy.enabled` para o Global AI Gate. Não
+criar estado administrativo concorrente, tabela de fila ou segundo orquestrador.
+Novas marcas são descobertas por projeção das fontes/catálogo e entram desabilitadas.
+Watch é perfil de execução determinística, distinto de SHADOW. A precedência é
+global/pausa → marca → agente → marca × agente → dependências → admissão financeira.
+Os tetos do Soft Launch são revalidados na UI, aplicação, RPC e startup.
+
+A retomada compara checkpoints dos parents no poll existente do Worker. Decisões,
+evidências e configurações relevantes reavaliam apenas os MMVs afetados. O mesmo
+materializador mantém deduplicação, locks, orçamento e limites de transporte. A
+extração Spec não espera revisões independentes de preço ou mapeamentos técnicos;
+aplicabilidade inequívoca continua sendo responsabilidade dos agentes, conforme
+o esclarecimento de produto posterior às notas históricas abaixo.
+
+Consequências: a migração integra o Worker implantado sem substituir seus transportes;
+contratos pagos ausentes continuam bloqueantes. Não se demonstra autonomia real
+com fixtures simuladas. Capturas autenticadas permanecem PENDENTE por indisponibilidade
+e interrupção do Computer Use. Auditoria e evidências completas em
+`S28C_FLIGHT_CONTROL_AUTONOMY.md`.
+
 ## 2026-12-12 — Integração das decisões na fila de Revisões
 
 SPEC_SOURCE_VALIDITY é projetado a partir dos casos, validades, documentos e

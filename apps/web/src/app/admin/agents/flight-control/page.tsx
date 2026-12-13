@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { AGENT_TYPES } from '@compra-car/core/agent-platform';
-import { loadAgentRuns } from '@/application/admin/agent-platform';
 import { loadAgentJobs } from '@/application/admin/agent-runner';
 import { loadQaAgentFinance } from '@/application/admin/agent-finance';
 import { loadAgentHandoffSummary } from '@/application/admin/agent-handoff-summary';
 import {
   readFlightCatalog,
+  readFlightBrands,
+  readFlightReplanIncidents,
+  readFlightExecutions,
   readFlightGateEvidence,
   readFlightPolicy,
   readFlightPolicyHistory,
@@ -15,7 +16,6 @@ import { flightAgents, statusLabel } from '@/application/admin/flight-agent-labe
 import {
   flightArea,
   flightCatalogFilters,
-  gateFromPolicy,
   plannerProfile,
 } from '@/application/admin/flight-control-model';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
@@ -27,9 +27,8 @@ import {
   FlightGlobalControl,
   OperationalPolicyFeedback,
 } from '@/components/admin/flight-policy-controls';
-import { AgentHandoffPanel } from '@/components/admin/agent-handoff-panel';
-import { AgentRunHistory } from '@/components/admin/agent-platform-views';
-import { AgentJobQueue } from '@/components/admin/agent-job-queue';
+import { FlightExecutionList } from '@/components/admin/flight-executions';
+import { FlightBrandControls } from '@/components/admin/flight-brand-controls';
 import { PageHeader } from '@/components/admin/page-header';
 import { FlightCatalogMatrix } from '@/components/admin/flight-catalog-matrix';
 import {
@@ -38,12 +37,7 @@ import {
   FlightOverviewV2,
   FlightPoliciesV2,
 } from '@/components/admin/flight-control-v2';
-import {
-  FlightCatalogView,
-  FlightNav,
-  FlightStatus,
-  reviewsPath,
-} from '@/components/admin/flight-control-views';
+import { FlightNav, reviewsPath } from '@/components/admin/flight-control-views';
 
 const unavailable = () => null;
 type Search = Record<string, string | string[] | undefined>;
@@ -57,23 +51,25 @@ export default async function FlightControlPage({
   const params = await searchParams;
   const area = flightArea(params.area);
   const agent = flightAgents.find((item) => item.key === params.agent);
-  const runType = AGENT_TYPES.find((type) => type === agent?.key);
-  const matchAgent = (type: string) =>
-    !agent || agent.types.some((candidate) => candidate === type);
   const filters = flightCatalogFilters(params);
   const requestedPage = Number(params.page);
   const page =
     Number.isSafeInteger(requestedPage) && requestedPage > 0 && requestedPage <= 10000
       ? requestedPage
       : 1;
+  const executionFilters = Object.fromEntries(
+    ['agent', 'brand', 'status', 'since', 'until', 'order'].map((key) => [
+      key,
+      typeof params[key] === 'string' ? (params[key] as string) : '',
+    ]),
+  );
   const policy = await readFlightPolicy().catch(unavailable);
   const editable =
     policy !== null &&
-    ['DISABLED', 'SHADOW'].includes(policy.mode) &&
     ['admin', 'master'].includes(String(profile.role).toLowerCase()) &&
     canEditFlightOperations(process.env);
   const [summary, evidence, handoffs, catalog, jobs, runs, budgets, history] = await Promise.all([
-    area === 'overview' ? readFlightOverview().catch(unavailable) : null,
+    area === 'overview' || area === 'policies' ? readFlightOverview().catch(unavailable) : null,
     area === 'exceptions' ? readFlightGateEvidence().catch(unavailable) : null,
     area === 'orchestration' || area === 'exceptions'
       ? loadAgentHandoffSummary().catch(unavailable)
@@ -87,11 +83,19 @@ export default async function FlightControlPage({
         )
       : null,
     area === 'orchestration'
-      ? loadAgentRuns({ limit: 20, offset: 0, agentType: runType }).catch(unavailable)
+      ? readFlightExecutions(executionFilters, page).catch(unavailable)
       : null,
     area === 'budget' || area === 'exceptions' ? loadQaAgentFinance().catch(unavailable) : null,
     area === 'policies' ? readFlightPolicyHistory().catch(unavailable) : null,
   ]);
+  const brands =
+    area === 'policies' || area === 'orchestration'
+      ? await readFlightBrands().catch(unavailable)
+      : null;
+  const replanIncidents =
+    area === 'orchestration' || area === 'exceptions'
+      ? await readFlightReplanIncidents().catch(unavailable)
+      : null;
   const eligiblePaidStages =
     new Set(
       (catalog?.items ?? []).flatMap((row) =>
@@ -105,22 +109,6 @@ export default async function FlightControlPage({
         ),
       ),
     ).size || null;
-  const filteredHandoffs =
-    agent && handoffs
-      ? handoffs.items.filter(
-          (item) => matchAgent(item.sourceAgent) || matchAgent(item.targetAgent),
-        )
-      : handoffs?.items;
-  const orchestrationCatalog =
-    agent && catalog
-      ? {
-          ...catalog,
-          items: catalog.items.map((row) => ({
-            ...row,
-            receipts: row.receipts?.filter((receipt) => matchAgent(receipt.agent)) ?? null,
-          })),
-        }
-      : catalog;
   return (
     <>
       <PageHeader
@@ -130,11 +118,13 @@ export default async function FlightControlPage({
       />
       <div className="mt-4 space-y-4" data-agent-workspace>
         <FlightNav area={area} />
-        <FlightGlobalControl
-          key={policy?.version ?? 'unavailable'}
-          policy={policy}
-          editable={editable}
-        />
+        {area === 'overview' && (
+          <FlightGlobalControl
+            key={policy?.version ?? 'unavailable'}
+            policy={policy}
+            editable={editable}
+          />
+        )}
         <OperationalPolicyFeedback result={params.policyResult} />
         {area === 'overview' && (
           <>
@@ -144,62 +134,105 @@ export default async function FlightControlPage({
         {area === 'catalog' && <FlightCatalogMatrix data={catalog} page={page} />}
         {area === 'orchestration' && (
           <>
-            <form method="get" className="flex flex-wrap items-end gap-2">
-              <input type="hidden" name="area" value="orchestration" />
-              <label className="ui-label">
-                Agente
-                <select className="ui-field" name="agent" defaultValue={agent?.key ?? ''}>
-                  <option value="">Todos</option>
-                  {flightAgents.map((item) => (
-                    <option key={item.key} value={item.key}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button className="ui-button ui-button--secondary ui-button--action">Filtrar</button>
-            </form>
-            <FlightCatalogView
-              data={orchestrationCatalog}
-              page={page}
-              area="orchestration"
-              gate={gateFromPolicy(policy)}
-              filters={filters}
-              jobs={jobs ?? []}
-              agent={agent?.key}
-            />
-            {jobs ? (
-              <AgentJobQueue items={jobs} />
-            ) : (
-              <FlightStatus>Fila de jobs indisponível.</FlightStatus>
-            )}
-            {runs ? (
-              <AgentRunHistory
-                items={runs.items.filter((item) => matchAgent(item.run.agentType))}
-              />
-            ) : (
-              <FlightStatus>Histórico de execuções indisponível.</FlightStatus>
-            )}
-            {handoffs && filteredHandoffs ? (
-              <AgentHandoffPanel
-                summary={
-                  agent
-                    ? {
-                        total: filteredHandoffs.length,
-                        queued: filteredHandoffs.filter((item) => item.status === 'QUEUED').length,
-                        blocked: filteredHandoffs.filter((item) =>
-                          ['BLOCKED', 'EXHAUSTED'].includes(item.status),
-                        ).length,
-                        completed: filteredHandoffs.filter((item) => item.status === 'COMPLETED')
-                          .length,
-                        items: filteredHandoffs,
-                      }
-                    : handoffs
-                }
-              />
-            ) : (
-              <FlightStatus>Delegações indisponíveis.</FlightStatus>
-            )}
+            <FlightExecutionList data={runs} filters={executionFilters} page={page} />
+            <section className="ui-surface space-y-2 p-4 text-sm">
+              <h2 className="font-semibold">Dependências e pipeline por marca</h2>
+              <p>
+                Watcher → Brand → MMV. FIPE → MY; Spec e Price usam identidade e evidências
+                próprias. Generation Classifier participa quando há mudança de geração.
+              </p>
+              <p>
+                Revisão humana, fonte ausente e orçamento são esperas legítimas. Falhas e tentativas
+                est?o nos detalhes de cada execu??o.
+              </p>
+              <Link className="underline" href={reviewsPath}>
+                Abrir fila de Revisões
+              </Link>
+              {brands && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left [&_td]:p-2 [&_th]:p-2">
+                    <thead>
+                      <tr>
+                        <th scope="col">Marca</th>
+                        <th scope="col">Último ciclo registrado</th>
+                        <th scope="col">Concluídos</th>
+                        <th scope="col">Na fila / ativos</th>
+                        <th scope="col">Revisões</th>
+                        <th scope="col">Pipeline</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {brands
+                        .filter(
+                          (b) =>
+                            !filters.brand ||
+                            b.name.toLowerCase().includes(filters.brand.toLowerCase()),
+                        )
+                        .map((b) => (
+                          <tr key={b.key}>
+                            <td>{b.name}</td>
+                            <td>
+                              {b.lastExecution
+                                ? new Date(b.lastExecution).toLocaleString('pt-BR', {
+                                    timeZone: 'America/Sao_Paulo',
+                                  })
+                                : 'Não registrado'}
+                            </td>
+                            <td>{b.completed}</td>
+                            <td>{b.pending}</td>
+                            <td>
+                              <Link
+                                className="underline"
+                                href={reviewsPath + '&q=' + encodeURIComponent(b.name)}
+                              >
+                                {b.reviews}
+                              </Link>
+                            </td>
+                            <td>
+                              {b.pending
+                                ? 'Trabalho em andamento'
+                                : b.reviews
+                                  ? 'Dependências locais em revisão'
+                                  : 'Sem jobs ativos'}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+            <section
+              className="ui-surface space-y-2 p-4 text-sm"
+              aria-label="Problemas de orquestração"
+            >
+              <h2 className="font-semibold">Problemas de orquestração</h2>
+              {replanIncidents?.map((i) => (
+                <p key={i.id}>
+                  {i.brand} · {i.agent} · {i.stage} · {i.code}. Replanejamento interrompido;
+                  conferir a dependência e o recibo do job {i.id}.
+                </p>
+              ))}
+              {(jobs ?? [])
+                .filter(
+                  (j) =>
+                    j.status === 'FAILED' &&
+                    !/COST_|BUDGET_|REVIEW|SOURCE_NOT_APPLICABLE/u.test(
+                      String(j.error?.code ?? ''),
+                    ),
+                )
+                .map((j) => (
+                  <p key={j.id}>
+                    {j.brand} · {j.jobType} · {String(j.error?.code ?? 'Falha sem código')} ·
+                    Consultar transporte e tentativas nos detalhes da execução.
+                  </p>
+                ))}
+              <p>
+                {handoffs?.items.filter((h) => h.status === 'EXHAUSTED').length ?? 0} delegações com
+                tentativas esgotadas. Esperas por revisão, evidência ou orçamento permanecem
+                separadas.
+              </p>
+            </section>
           </>
         )}
         {area === 'budget' && (
@@ -215,8 +248,15 @@ export default async function FlightControlPage({
           <FlightPoliciesV2
             policy={policy}
             history={history}
+            overview={summary}
             agentControlsEditable={editable && canEditAgentControls(process.env)}
-          />
+          >
+            <FlightBrandControls
+              brands={brands}
+              policy={policy}
+              editable={editable && canEditAgentControls(process.env)}
+            />
+          </FlightPoliciesV2>
         )}
         {area === 'exceptions' && (
           <>
@@ -224,6 +264,16 @@ export default async function FlightControlPage({
               Abrir Revisões pendentes
             </Link>
             <FlightExceptionsV2 jobs={jobs} handoffs={handoffs} budgets={budgets} />
+            {!!replanIncidents?.length && (
+              <section className="ui-surface p-4 text-sm">
+                <h2 className="font-semibold">Incidentes ativos de replanejamento</h2>
+                {replanIncidents.map((i) => (
+                  <p key={i.id}>
+                    {i.brand} · {i.agent} · {i.code} · {i.id}
+                  </p>
+                ))}
+              </section>
+            )}
             <details className="ui-surface p-4 text-sm">
               <summary className="cursor-pointer font-medium">
                 Decisões recentes do Global AI Gate

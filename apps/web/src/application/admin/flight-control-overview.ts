@@ -50,6 +50,11 @@ export async function readFlightOverview() {
     return {
       ...agent,
       queue,
+      active:
+        entries.jobs.filter((job) => job.status === 'RUNNING' && matches(job.job_type)).length +
+        (agent.key === 'WATCHER'
+          ? entries.watcherJobs.filter((job) => ['CLAIMED', 'RUNNING'].includes(job.state)).length
+          : 0),
       blocked,
       last,
       health:

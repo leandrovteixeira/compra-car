@@ -17,18 +17,46 @@ export function parseOperationalPolicy(form: FormData): {
 } | null {
   const expectedText = form.get('revision');
   const expected = Number(expectedText);
-  const reason = form.get('reason');
+  const suppliedReason = form.get('reason');
+  const reason =
+    typeof suppliedReason === 'string' && suppliedReason.trim()
+      ? suppliedReason.trim()
+      : `Flight Control: ${String(form.get('operation') ?? 'alteração')} confirmado na UX`;
   if (
     typeof expectedText !== 'string' ||
     !/^[1-9][0-9]*$/u.test(expectedText) ||
     !Number.isSafeInteger(expected) ||
-    typeof reason !== 'string' ||
     reason.trim().length < 8 ||
     reason.trim().length > 500 ||
     form.get('confirmed') !== 'yes'
   )
     return null;
   const operation = form.get('operation');
+  if (operation === 'brand') {
+    const brand = form.get('brand');
+    const enabled = form.get('enabled');
+    const mode = form.get('mode');
+    const agents = form.getAll('agents');
+    if (
+      typeof brand !== 'string' ||
+      !brand.trim() ||
+      brand.length > 100 ||
+      !['true', 'false'].includes(String(enabled)) ||
+      !['DISABLED', 'SHADOW', 'SUPERVISED', 'AUTONOMOUS', 'WATCH'].includes(String(mode)) ||
+      agents.some((agent) => !flightAgents.some((a) => a.key === agent))
+    )
+      return null;
+    return {
+      expected,
+      reason,
+      changes: {
+        brand: brand.trim().toUpperCase(),
+        enabled: enabled === 'true',
+        mode: String(mode),
+        agents: [...new Set(agents)].join(','),
+      },
+    };
+  }
   if (operation === 'agent') {
     const agent = form.get('agent');
     const enabled = form.get('enabled');
@@ -46,9 +74,22 @@ export function parseOperationalPolicy(form: FormData): {
   if (operation === 'gate') {
     const mode = form.get('mode');
     const paused = form.get('paused');
-    if ((mode !== 'DISABLED' && mode !== 'SHADOW') || (paused !== 'true' && paused !== 'false'))
+    const aiGate = form.get('aiGate');
+    if (aiGate !== null && aiGate !== 'true' && aiGate !== 'false') return null;
+    if (
+      !['DISABLED', 'SHADOW', 'SUPERVISED', 'AUTONOMOUS'].includes(String(mode)) ||
+      (paused !== 'true' && paused !== 'false')
+    )
       return null;
-    return { expected, reason: reason.trim(), changes: { mode, paused: paused === 'true' } };
+    return {
+      expected,
+      reason: reason.trim(),
+      changes: {
+        mode: String(mode),
+        paused: paused === 'true',
+        ...(aiGate !== null ? { aiGate: aiGate === 'true' } : {}),
+      },
+    };
   }
   if (operation !== 'budget') return null;
   const keys = ['monthUsd', 'dayUsd', 'agentDayUsd', 'globalSlots'] as const;
@@ -58,7 +99,13 @@ export function parseOperationalPolicy(form: FormData): {
   });
   if (
     values.some((value) => !Number.isFinite(value) || value <= 0) ||
-    !Number.isSafeInteger(values[3])
+    !Number.isSafeInteger(values[3]) ||
+    values[0]! > 10 ||
+    values[1]! > 1 ||
+    values[2]! > 0.5 ||
+    values[3] !== 1 ||
+    values[2]! > values[1]! ||
+    values[1]! > values[0]!
   )
     return null;
   return {

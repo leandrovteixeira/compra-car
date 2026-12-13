@@ -27,10 +27,10 @@ function budget(overrides: Record<string, string> = {}) {
     revision: '1',
     reason: 'Ajuste local autorizado',
     confirmed: 'yes',
-    monthUsd: '80',
-    dayUsd: '2',
+    monthUsd: '10',
+    dayUsd: '1',
     agentDayUsd: '0.5',
-    globalSlots: '2',
+    globalSlots: '1',
     ...overrides,
   }))
     data.set(key, value);
@@ -90,16 +90,14 @@ describe('Flight Control operational policy', () => {
   it('requires explicit confirmation and rejects fractional concurrency', () => {
     expect(parseOperationalPolicy(budget({ confirmed: '' }))).toBeNull();
     expect(parseOperationalPolicy(budget({ globalSlots: '1.5' }))).toBeNull();
-    expect(parseOperationalPolicy(budget({ monthUsd: '1500' }))?.changes).toMatchObject({
-      monthUsd: 1500,
-    });
+    expect(parseOperationalPolicy(budget({ monthUsd: '1500' }))).toBeNull();
   });
 
   it('validates modes independently of the frontend', () => {
     for (const mode of ['SUPERVISED', 'AUTONOMOUS']) {
       expect(
-        parseOperationalPolicy(budget({ operation: 'gate', mode, paused: 'false' })),
-      ).toBeNull();
+        parseOperationalPolicy(budget({ operation: 'gate', mode, paused: 'false' }))?.changes,
+      ).toMatchObject({ mode });
     }
   });
 
@@ -113,7 +111,7 @@ describe('Flight Control operational policy', () => {
       actorId: 'session-actor',
       expected: 1,
       reason: 'Ajuste local autorizado',
-      changes: { monthUsd: 80, dayUsd: 2, agentDayUsd: 0.5, globalSlots: 2 },
+      changes: { monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, globalSlots: 1 },
     });
     expect(deps.refresh).toHaveBeenCalledWith('/admin/agents/flight-control');
   });
@@ -132,8 +130,6 @@ describe('Flight Control operational policy', () => {
     deps.editPolicy.mockRejectedValueOnce({ message: 'COST_POLICY_STALE' });
     await expect(changeOperationalPolicy(budget())).rejects.toThrow('policyResult=stale');
     deps.editPolicy.mockRejectedValueOnce({ message: 'COST_POLICY_EDIT_INVALID' });
-    await expect(changeOperationalPolicy(budget({ dayUsd: '30' }))).rejects.toThrow(
-      'policyResult=invalid',
-    );
+    await expect(changeOperationalPolicy(budget())).rejects.toThrow('policyResult=invalid');
   });
 });

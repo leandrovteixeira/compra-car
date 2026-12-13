@@ -29,6 +29,37 @@ export async function readFlightPolicy() {
   return createFlightControlAdapter(createPrivilegedAdminClient()).readPolicy();
 }
 
+export async function readFlightBrands() {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readBrands();
+}
+
+export async function readFlightReplanIncidents() {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readReplanIncidents();
+}
+
+export async function readFlightExecutions(filters: Record<string, string>, page: number) {
+  await requireFeatureIdentity23C('agents', 'write');
+  if (!qaFlightProject(process.env)) return null;
+  const date = (v: string | undefined) =>
+    v && /^\d{4}-\d{2}-\d{2}$/u.test(v) && Number.isFinite(Date.parse(v)) ? v : undefined;
+  const end = date(filters.until);
+  return createFlightControlAdapter(createPrivilegedAdminClient()).readExecutions({
+    agent: filters.agent || undefined,
+    brand: filters.brand || undefined,
+    status: ['QUEUED', 'RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED'].includes(filters.status ?? '')
+      ? filters.status
+      : undefined,
+    since: date(filters.since),
+    until: end ? new Date(Date.parse(end) + 86400000).toISOString() : undefined,
+    ascending: filters.order === 'asc',
+    page,
+  });
+}
+
 export async function readFlightGateEvidence() {
   await requireFeatureIdentity23C('agents', 'write');
   if (!qaFlightProject(process.env)) return null;

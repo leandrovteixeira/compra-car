@@ -1,5 +1,16 @@
 # Changelog
 
+- Sprint 28C — Flight Control: comando global exclusivo da Visão Geral; modal de
+  confirmação com auditoria automática; Gate separado do modo; oito switches e
+  matriz por marca na política versionada existente, sem ativação automática.
+  Orquestração com filtros, paginação e correlação job/run; catálogo com indicadores
+  não editáveis; orçamento limitado ao Soft Launch; exceções separadas de waits.
+  Claim existente consome checkpoints de evidência/revisão/política e materializa
+  FIPE/MY determinísticos elegíveis sem fila adicional. Backpressure local de nova
+  descoberta, fingerprints estáveis e preservação das reservas e extrações 28B.
+  Provas SQL com rollback e fixtures Volkswagen explicitamente simuladas.
+  Homologação visual autenticada permanece pendente; detalhes no relatório 28C.
+
 - Sprint 28 — Reconciliation UX: NEW_PRICE resolve produto/MMV/MY canônicos e
   apresenta valor BRL na lista e no drawer. A decisão autenticada compõe revisão
   e publicação canônica atomicamente, exige vigência explícita e bloqueia vínculo

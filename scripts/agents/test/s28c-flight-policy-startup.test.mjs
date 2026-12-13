@@ -16,10 +16,10 @@ const policy = {
   version: 2,
   mode: 'SHADOW',
   paused: false,
-  month_usd: 80,
-  day_usd: 2,
+  month_usd: 10,
+  day_usd: 1,
   agent_day_usd: 0.5,
-  global_slots: 2,
+  global_slots: 1,
   brand_slots: 1,
 };
 
@@ -49,9 +49,9 @@ test('restart accepts effective audited revisions and the rollback read-only mod
   );
 });
 
-test('startup accepts expanded financial revisions stored by the database', async () => {
+test('startup rejects expanded financial revisions', async () => {
   const expanded = { ...policy, month_usd: 1500, day_usd: 35, agent_day_usd: 12, global_slots: 5 };
-  assert.equal((await verifyFlightPolicyStartup(env, sha, simulate(expanded))).version, 2);
+  await assert.rejects(verifyFlightPolicyStartup(env, sha, simulate(expanded)), /QA_LIMITS/u);
 });
 
 test('startup refuses wrong identity, SHA, legacy writes and launch flags before database access', async () => {
@@ -71,15 +71,12 @@ test('startup refuses wrong identity, SHA, legacy writes and launch flags before
 
 test('startup fails closed for bad data, missing rows and unavailable reads', async () => {
   for (const mode of ['SUPERVISED', 'AUTONOMOUS']) {
-    await assert.rejects(
-      verifyFlightPolicyStartup(env, sha, simulate({ ...policy, mode })),
-      /QA_GATE_STATE/u,
+    assert.equal(
+      (await verifyFlightPolicyStartup(env, sha, simulate({ ...policy, mode }))).mode,
+      mode,
     );
   }
-  await assert.rejects(
-    verifyFlightPolicyStartup(env, sha, simulate(policy, true)),
-    /QA_GATE_STATE/u,
-  );
+  assert.equal((await verifyFlightPolicyStartup(env, sha, simulate(policy, true))).version, 2);
   await assert.rejects(
     verifyFlightPolicyStartup(env, sha, simulate({ ...policy, day_usd: 81 })),
     /QA_LIMITS/u,

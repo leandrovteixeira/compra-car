@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { FlightPolicy } from '@compra-car/adapter-supabase';
 import { changeOperationalPolicy } from '@/application/admin/flight-operational-actions';
 import { gateFromPolicy } from '@/application/admin/flight-control-model';
@@ -12,7 +12,7 @@ const results: Record<string, string> = {
   stale: 'A política mudou. Confira a revisão atual e revise suas alterações.',
   denied: 'Perfil sem permissão para editar políticas.',
   disabled: 'Edição bloqueada neste ambiente ou modo.',
-  invalid: 'Configuração rejeitada. Confira os tetos homologados, a confirmação e a justificativa.',
+  invalid: 'Configuração rejeitada. Confira os tetos homologados e a confirmação.',
   unavailable: 'O backend não confirmou a alteração. Confira a revisão vigente.',
 };
 
@@ -54,7 +54,12 @@ export function FlightAgentControl({
       <input type="hidden" name="agent" value={agent} />
       <input type="hidden" name="enabled" value={String(next)} />
       {control}
-      {next !== enabled && <PolicyConfirmation label="Salvar controle do agente" />}
+      {next !== enabled && (
+        <PolicyConfirmation
+          label="Salvar controle do agente"
+          summary={`${label}: ${enabled ? 'habilitado' : 'desabilitado'} → ${next ? 'habilitado' : 'desabilitado'}`}
+        />
+      )}
     </form>
   );
 }
@@ -67,20 +72,77 @@ export function OperationalPolicyFeedback({ result }: { result: unknown }) {
   ) : null;
 }
 
-export function PolicyConfirmation({ label }: { label: string }) {
+export function PolicyConfirmation({
+  label,
+  summary = 'Publicar os valores selecionados em uma nova revisão auditada?',
+  before,
+}: {
+  label: string;
+  summary?: string;
+  before?: Record<string, string | number>;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useId();
+  const [comparison, setComparison] = useState<string[]>([]);
   return (
     <div className="space-y-2 border-t border-border pt-3">
-      <label className="ui-label">
-        Justificativa
-        <input className="ui-field" name="reason" required minLength={8} maxLength={500} />
-      </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="confirmed" value="yes" required /> Confirmo a publicação de uma
-        nova revisão.
-      </label>
-      <button type="submit" className="ui-button ui-button--primary ui-button--action">
+      <button
+        type="button"
+        onClick={(event) => {
+          const form = event.currentTarget.form;
+          if (form && !form.reportValidity()) return;
+          if (form && before) {
+            const current = new FormData(form);
+            setComparison(
+              Object.entries(before).map(
+                ([name, previous]) =>
+                  `${({ monthUsd: 'Teto mensal (US$)', dayUsd: 'Teto diário (US$)', agentDayUsd: 'Teto por agente/dia (US$)', globalSlots: 'Jobs simultâneos' } as Record<string, string>)[name] ?? name}: ${previous} → ${String(current.get(name) ?? '—')}`,
+              ),
+            );
+          }
+          dialog.current?.showModal();
+        }}
+        className="ui-button ui-button--primary ui-button--action"
+      >
         {label}
       </button>
+      <dialog
+        ref={dialog}
+        aria-labelledby={title}
+        className="m-auto w-[min(92vw,32rem)] rounded-xl border border-border bg-surface p-6 text-text-primary backdrop:bg-black/50"
+      >
+        <h2 id={title} className="text-lg font-semibold">
+          Confirmar alteração
+        </h2>
+        <p className="my-4 text-sm">{summary}</p>
+        {comparison.length > 0 && (
+          <ul className="mb-4 space-y-1 text-sm">
+            {comparison.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        )}
+        <p className="mb-4 text-xs text-text-secondary">
+          Operador, data e revisão serão registrados automaticamente.
+        </p>
+        <div className="flex justify-end gap-2">
+          <button
+            type="button"
+            className="ui-button ui-button--secondary"
+            onClick={() => dialog.current?.close()}
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            name="confirmed"
+            value="yes"
+            className="ui-button ui-button--primary"
+          >
+            Confirmar
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }
@@ -94,13 +156,13 @@ export function FlightGlobalControl({
 }) {
   const [mode, setMode] = useState(policy?.mode ?? 'DISABLED');
   const [paused, setPaused] = useState(policy?.paused ?? true);
+  const [aiGate, setAiGate] = useState(policy?.admission_enabled === true);
   if (!policy)
     return (
       <p role="status" className="ui-surface p-4 text-sm">
         Política indisponível.
       </p>
     );
-  const enabled = mode !== 'DISABLED';
   const fields = (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <label className="ui-label">
@@ -109,11 +171,12 @@ export function FlightGlobalControl({
           <input
             role="switch"
             type="checkbox"
-            checked={enabled}
+            checked={aiGate}
             disabled={!editable}
-            onChange={(event) => setMode(event.target.checked ? 'SHADOW' : 'DISABLED')}
+            onChange={(event) => setAiGate(event.target.checked)}
           />
-          {gateFromPolicy(policy)} <span className="sr-only">vigente</span>
+          {aiGate ? 'ON' : 'OFF'}{' '}
+          <span className="text-xs text-text-secondary">Efetivo: {gateFromPolicy(policy)}</span>
         </span>
       </label>
       <label className="ui-label">
@@ -127,12 +190,8 @@ export function FlightGlobalControl({
         >
           <option value="DISABLED">DISABLED</option>
           <option value="SHADOW">SHADOW</option>
-          <option value="SUPERVISED" disabled>
-            SUPERVISED
-          </option>
-          <option value="AUTONOMOUS" disabled>
-            AUTONOMOUS
-          </option>
+          <option value="SUPERVISED">SUPERVISED</option>
+          <option value="AUTONOMOUS">AUTONOMOUS</option>
         </select>
       </label>
       <label className="ui-label">
@@ -171,12 +230,16 @@ export function FlightGlobalControl({
       <input type="hidden" name="operation" value="gate" />
       <input type="hidden" name="revision" value={policy.version} />
       <input type="hidden" name="paused" value={String(paused)} />
+      <input type="hidden" name="aiGate" value={String(aiGate)} />
       {fields}
       <p className="text-xs text-text-secondary">
-        O toggle alterna entre DISABLED e SHADOW. SHADOW simula sem envios pagos. Pausa mantém
-        precedência no gate.
+        SHADOW apenas planeja. Execução paga exige Gate ON, modo autorizado, dependências e admissão
+        financeira. A pausa prevalece sobre o despacho.
       </p>
-      <PolicyConfirmation label="Salvar controle global" />
+      <PolicyConfirmation
+        label="Salvar controle global"
+        summary={`Global AI Gate: ${policy.admission_enabled ? 'ON' : 'OFF'} → ${aiGate ? 'ON' : 'OFF'}. Modo: ${policy.mode} → ${mode}. Pausa: ${policy.paused ? 'Pausado' : 'Operando'} → ${paused ? 'Pausado' : 'Operando'}. Revisão vigente: ${policy.version}.`}
+      />
     </form>
   );
 }

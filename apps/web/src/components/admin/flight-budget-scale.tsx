@@ -21,14 +21,22 @@ export function FlightBudgetScale({
   const [draft, setDraft] = useState(value === null ? '' : String(value));
   const numeric = Number(draft);
   const shown = editable ? draft : (value ?? '');
+  const hardMaximum = name
+    ? ({ monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, globalSlots: 1 } as Record<string, number>)[
+        name
+      ]
+    : undefined;
   const maximum =
     value === null
       ? null
-      : Math.max(
-          1,
-          value,
-          initialScale ?? value,
-          editable && Number.isFinite(numeric) ? numeric : 0,
+      : Math.min(
+          hardMaximum ?? Infinity,
+          Math.max(
+            1,
+            value,
+            initialScale ?? value,
+            editable && Number.isFinite(numeric) ? numeric : 0,
+          ),
         );
   return (
     <div className="ui-surface space-y-3 p-4">
@@ -48,6 +56,7 @@ export function FlightBudgetScale({
               readOnly={!editable}
               required={editable}
               min={unit === 'jobs' ? 1 : 0.000001}
+              max={hardMaximum}
               step={unit === 'jobs' ? 1 : 0.000001}
               value={shown}
               onChange={(event) => setDraft(event.target.value)}

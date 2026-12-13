@@ -1,5 +1,31 @@
 # Contexto para agentes de IA
 
+## 2026-12-13 — Sprint 28C: Flight Control e autonomia incremental
+
+Branch isolada `feat/s28c-flight-control-autonomy`, baseada na Web QA. Não mesclar
+cegamente com a branch Worker: os transportes divergiram. Worker QA continua no
+SHA `43034738`, preservando Price e Spec rasterizados. A integração usa os RPCs
+existentes de claim/materialização/replanejamento; ver
+`docs/agents/S28C_FLIGHT_CONTROL_AUTONOMY.md` para auditoria, testes e deploy.
+
+Controles globais somente em Visão Geral, confirmação sem justificativa obrigatória,
+execuções paginadas, catálogo com indicadores não editáveis, políticas por marca e
+oito agentes em `profiles.brandControls`, novos escopos desabilitados por padrão.
+Watch é perfil determinístico; SHADOW só planeja. Nenhum switch supre contrato
+financeiro ausente. Não ativar marcas ou inferência paga no deploy.
+
+Migrações QA efetivas `20261213132852`, `20261213133301` e `20261213134428`. Baseline preservada:
+revisão 98 DISABLED/pausada, Budget/Gate OFF, zero jobs abertos. Reservas auditadas
+pelo hash `5ab2ac3e6b8337ebaac61dbe006121b5`; EX não deve ser reenviado. Spec
+1240/1241 já extraídos, sem reclassificação de PDF; preços Jeep aguardam decisão.
+Aplicabilidade inequívoca de PDF é responsabilidade dos agentes; somente ambiguidades
+reais vão a Revisões. Não reintroduzir aprovação humana obrigatória de fontes.
+
+Validação visual autenticada PENDENTE: falhas da ferramenta/revisão automática e
+interrupção física do Computer Use pelo operador. Não há screenshots válidos deste
+marco. Fixtures Volkswagen são simulações, sem oito fontes reais consultadas ou
+sete MMVs realmente enriquecidos. Produção e Legacy permanecem intocados.
+
 ## 2026-12-12 — Reconciliation UX Integration Fix
 
 Web QA publicada: deployment `8594b7d3-3f04-484b-b414-300783af3b0b`, código
