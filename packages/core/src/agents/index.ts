@@ -124,3 +124,4 @@ export * from './spec-approved-alias-reuse';
 export * from './spec-validity-carryover-policy';
 export * from './model-year-evidence-reuse';
 export * from './jeep-spec-source';
+export * from './brand-mmv-handoff';

@@ -1,5 +1,11 @@
 # Changelog
 
+- Sprint28D — Brand→MMV por conteúdo oficial: recibos classificados, reutilização
+  canônica e aplicação automática vinculada a job/run/snapshot, sem aprovação
+  humana fabricada ou confirmação por URL. Ambiguidades e mudanças sensíveis
+  continuam em Revisões. Dispatcher/fila existentes, zero inferência paga.
+  Adaptador isolado em subpath de servidor para preservar o middleware Edge.
+
 - Sprint28D: corrige RegExp Unicode que fazia todas as fontes HTML falharem
   como 599; persiste recibos de transporte/snapshot no job compartilhado.
   Corrige admissao do replay Brand deterministico existente, validando parent

@@ -1,5 +1,16 @@
 # ADR — encadeamento FIPE e MY por evidência existente
 
+## 13/12/2026 — Brand → MMV por prova literal
+
+Estender o dispatcher e a transação canônica existentes para recibos classificados
+de fontes na origem oficial já qualificada. Não exigir aceite por URL nem aprovar
+CONNECTOR_DRIFT em nome do operador. Aplicação automática exige ator autorizado,
+job/run/fingerprint/snapshot e correspondência literal; fica restrita a identidades
+inequívocas, sem alteração destrutiva de atributos. O caminho manual é preservado.
+Auditoria em agent_runs/job.input e referência real do finding Brand; não há novo
+ledger, fila ou tabela. Evidência MY conflitante não é aplicada por extrapolação.
+Detalhes e resultado: S28D_BRAND_MMV_CANONICAL_HANDOFF.md.
+
 ## Extração raster e reconciliação — 12/12/2026
 
 A extração anterior usava quatro campos de versions-data; não invocava o

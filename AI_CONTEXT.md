@@ -1,5 +1,16 @@
 # Contexto para agentes de IA
 
+## 2026-12-13 — 28D: handoff Brand → MMV
+
+Classificação literal Ford entrega evidências ao MMV pela fila existente,
+provider classified-sources sem inferência. Identidades exatas são reutilizadas;
+novas inequívocas usam apply_catalog_mmvs com prova de job/run/snapshot e recibo
+atômico. Sem ACCEPT humano ou aprovação de CONNECTOR_DRIFT. Ambiguidades ficam
+em Revisões. Novos MMVs privados, sem produtos/MY/preços publicados.
+Migração QA20261213214652 aplicada com pausa; três MY antigos mantêm fingerprints.
+Ver docs/agents/S28D_BRAND_MMV_CANONICAL_HANDOFF.md. Operação ainda pendente.
+Esta branch é do Worker; não substituir a Web QA0759f64b por ela.
+
 ## 2026-12-13 - 28D: diagnostico real Ford
 
 HTML falhava em normalizeHtml por escape invalido de apostrofo em RegExp Unicode;

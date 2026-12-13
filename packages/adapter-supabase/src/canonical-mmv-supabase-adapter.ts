@@ -1,12 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import {
-  type AgentObject,
-  assertAgentUuid,
-} from '@compra-car/core/agent-platform';
-import type {
-  CanonicalMmv,
-  CanonicalMmvRepository,
-} from '@compra-car/core/agents';
+import { type AgentObject, assertAgentUuid } from '@compra-car/core/agent-platform';
+import type { CanonicalMmv, CanonicalMmvRepository } from '@compra-car/core/agents';
 import { assertLegacyServerRuntime } from './client';
 
 type Row = Record<string, unknown>;
@@ -69,12 +63,35 @@ export class CanonicalMmvSupabaseAdapter implements CanonicalMmvRepository {
     assertLegacyServerRuntime();
   }
 
-  async listCanonicalMmvs(filters: {
-    readonly market?: string;
-    readonly brand?: string;
-    readonly status?: CanonicalMmv['status'];
-    readonly visibility?: CanonicalMmv['visibility'];
-  } = {}): Promise<readonly CanonicalMmv[]> {
+  /** Job-bound automatic identity receipt; never creates a human ACCEPT event. */
+  async applyClassifiedProposal(input: {
+    jobId: string;
+    actor: string;
+    proposal: AgentObject;
+    evidenceVersion: string;
+  }) {
+    assertAgentUuid(input.jobId);
+    assertAgentUuid(input.actor);
+    if (input.proposal.sourceJobId !== input.jobId)
+      throw Error('MMV_HANDOFF_PROPOSAL_SCOPE_INVALID');
+    const { data, error } = await this.client.rpc('apply_catalog_mmvs', {
+      p_finding_id: null,
+      p_actor: input.actor,
+      p_proposal: input.proposal,
+      p_expected_fingerprint: input.evidenceVersion,
+    });
+    if (error || !Array.isArray(data)) throw Error('MMV_HANDOFF_CANONICAL_APPLY_FAILED');
+    return (data as Row[]).map(canonicalMmv);
+  }
+
+  async listCanonicalMmvs(
+    filters: {
+      readonly market?: string;
+      readonly brand?: string;
+      readonly status?: CanonicalMmv['status'];
+      readonly visibility?: CanonicalMmv['visibility'];
+    } = {},
+  ): Promise<readonly CanonicalMmv[]> {
     const rows: Row[] = [];
     for (;;) {
       let query = this.client

@@ -32,6 +32,7 @@ import {runSpecInboxConfiguratorReview,type SpecConfiguratorReviewInput} from '.
 import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
+import { runBrandIdentityClassification, runClassifiedMmvHandoff } from './brand-mmv-handoff-job';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
 import { needsAgentBudget, reserveAgentPilotBudget, finishAgentPilotBudget, type AgentBudgetClient } from './agent-pilot-budget';
@@ -47,6 +48,8 @@ type JobRow = {
   claimed_at?: string | null;
   input: {
     provider?: string;
+    brandIdentitySourceRunId?: string;
+    classifiedBrandRunId?: string;
     sourceMonitorUrls?: string[];
     sourceMonitorReceipt?: unknown;
     supervisedPrice?: boolean;
@@ -214,6 +217,16 @@ async function execute(job: JobRow) {
 
   // Reuse an existing Brand research result and crawl its official model
   // index. Deterministic only: no OpenAI key, no paid reservation.
+  if (job.input.provider === 'classified-sources' &&
+      ((job.job_type === 'BRAND_CONNECTOR' && job.input.brandIdentitySourceRunId) ||
+       (job.job_type === 'MMV_DISCOVERY' && job.input.classifiedBrandRunId))) {
+    const runId = job.job_type === 'BRAND_CONNECTOR'
+      ? await runBrandIdentityClassification(client, job.id) : await runClassifiedMmvHandoff(client, job.id);
+    await complete(job.id, runId);
+    await journal('SUCCESS', runId);
+    log('Classified Brand/MMV handoff completed; providerCalls=0; Run: ' + runId);
+    return;
+  }
   if (job.job_type === 'BRAND_CONNECTOR' && job.input.brandSourceExpandRunId) {
     if (job.market !== 'BR') throw new Error('BRAND_REPLAY_MARKET_UNSUPPORTED');
     const replay = await replayBrandProductSourceExpansion(

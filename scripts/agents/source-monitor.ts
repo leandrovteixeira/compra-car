@@ -35,7 +35,7 @@ function sha256(value: string | Uint8Array): string {
   return createHash('sha256').update(value).digest('hex');
 }
 
-function normalizeHtml(input: string): string {
+export function normalizeSourceHtml(input: string): string {
   return input
     .replace(new RegExp('<!--[\\s\\S]*?-->', 'gu'), ' ')
     .replace(new RegExp('<script\\b[^>]*>[\\s\\S]*?<\\/script>', 'giu'), ' ')
@@ -200,7 +200,7 @@ export async function monitorBrandSources(
     } else if (bytes) {
       rawHash = receipt.contentSha256;
       normalizedHash = /text|html|json|xml|javascript/iu.test(receipt.contentType ?? '')
-        ? sha256(normalizeHtml(new TextDecoder().decode(bytes)))
+        ? sha256(normalizeSourceHtml(new TextDecoder().decode(bytes)))
         : rawHash;
     }
 
