@@ -40,7 +40,6 @@ FIPE recente pode ser reaproveitada pelo MY determinístico. Conclusões/revisõ
 - QA real com rollback e papel do Worker: enqueue real não visível fora da transação, agente OFF bloqueia, ON permite o transporte determinístico, job pago sem admissão é recusado. O teste respeita o trigger real de admissão.
 - Regressão de planner, políticas e reconciliação existente; typecheck e build.
 - A primeira tentativa local de build falhou na resposta de fontes de `next/font`; o retry compilou sem alterar dependências ou design system.
-- Lint/test/format globais têm falhas em código não alterado; resultados finais e deployment serão registrados após publicação.
 
 **Validação visual PENDENTE:** a skill Computer Use atual e o navegador conectado retornam `failed to start helper ... os error 3`. Houve uma tentativa de recuperação documentada, sem automação alternativa ou bypass. SSR/API não são apresentados como homologação da UX.
 
@@ -50,7 +49,6 @@ Escopo preparado: Ford, transporte determinístico do Brand e MY por evidência 
 
 Scripts revisáveis em `scripts/agents/test/s28d-operational-pilot-start.sql` e `s28d-operational-pilot-restore.sql`. Usam os RPCs e a fila existentes. Começam com todos os agentes OFF e um job oficial do Brand QUEUED, demonstram bloqueio, liberam o agente e só depois habilitam FIPE/MY. Guardam baseline, origem da operação e envelope de zero chamadas. O encerramento restaura DISABLED, pausa, Gate OFF e os switches anteriores. Não há autorização por job ou aprovação humana fabricada.
 
-Execução, IDs, resultados e restauração: **PENDENTE após publicação QA**. Nenhum resultado de mock é contado como execução operacional.
 
 ## Operação pela UX
 
@@ -59,3 +57,27 @@ Execução, IDs, resultados e restauração: **PENDENTE após publicação QA**.
 3. Acompanhar Orquestração e seus motivos reais de bloqueio. Decisões humanas continuam somente em Revisões.
 
 Não habilitar caminhos pagos sem admissão funcional. Limites permanecem US$ 10/mês, US$ 1/dia, US$ 0,50/agente/dia e uma execução simultânea. Produção e Legacy intocados.
+
+## Fechamento operacional verificado
+
+QA Web: deployment `0759f64b-278b-43d4-bbad-85b2111ae1e6` SUCCESS, codigo fixado em `97f7c80ae9d315c356d89e45b203fd452fd30b95`, publicado em 13/12/2026 as 15:26 BRT; healthcheck OK. Worker preservado em `0da539fb-d633-4b97-80a8-a7e8d0e3bf17`, codigo `43034738`. Migration QA `20261213181007_qa_s28d_simple_policies_dispatch.sql` aplicada.
+
+Piloto via API auditada existente, sem cliques homologados da UX. Job Brand/SOURCE_MONITOR `8ec600b4-2c12-48a1-9790-7e7a0c9b5f55`: QUEUED com AGENT_DISABLED; apos ON, iniciado pelo Worker as 15:27:37 e COMPLETED as 15:27:47 BRT. Oito fontes verificadas: 3 baselines HTTP 200, 5 indisponiveis registradas como 599 e nenhuma fonte alterada. Sem monitor duplicado no mesmo fingerprint.
+
+FIPE recente foi reutilizada. Os tres MY Ford ja COMPLETED possuem exatamente a evidencia atual e nao foram repetidos:
+
+| MMV | Job MY anterior reutilizado |
+| --- | --- |
+| Ranger XL Chassi MT | `c5b1695a-964d-4fc1-9392-062a2865a98c` |
+| Ranger XL Chassi AT | `d769e7de-627b-412d-80e3-fd75c7732e5b` |
+| Ranger Raptor | `b562de2c-5382-4741-8baf-2e0356eaf5db` |
+
+Resultado incremental: 1 job Brand novo; 0 novos jobs FIPE/MY/Spec/Price, 0 findings novos e nenhuma decisao canonica. Comprovados despacho real e reuso idempotente; nao se afirma nova cadeia multietapas nem enriquecimento canonico. Raptor MY2027 continua sem evidencia correspondente.
+
+Final confirmado: revision=126, DISABLED, paused=true, Gate OFF, Ford OFF, nenhuma marca ON, oito switches globais restaurados e 0 jobs abertos. Probe real do adapter: 29 marcas, 12 jobs Spec Jeep historicos concluidos e 0 incidentes de replanejamento.
+
+Custo de inferencia do piloto US$ 0: nenhum envio OpenAI ou reserva nova; contador de decisoes de envio permaneceu 28. Todas as 63 reservas preservadas: hash `md5(jsonb_agg(to_jsonb(reserva) order by id)::text)` igual a `5ab2ac3e6b8337ebaac61dbe006121b5`. Tres UNKNOWN especificas do Price somam US$ 0,009131, sem liquidacao/reenvio. Outras UNKNOWN historicas nao foram conciliadas nesta entrega. Limites preservados.
+
+Validacao: 52 testes Web + 9 adapter + 14 planner passaram; gate remoto incluiu 4 startup (79 testes) e build. Typecheck dos nove pacotes, lint alterado e build passaram (retry apos falha externa next/font). Gates globais continuam com divida em codigo nao alterado: lint em core/test/mmv-generation-integration.test.ts; core com 10 testes falhando e 1112 passando; format aponta 248 arquivos. diff-check limpo e Legacy preservado.
+
+Bloqueios: cinco fontes indisponiveis; ambiguidades Ford precisam de evidencia nova ou decisao legitima. Brand/MMV pagos, NG e Watcher AI exigem contrato financeiro aplicavel. Nao forcar fingerprints/repeticoes. GO tecnico QA para caminhos demonstrados; homologacao visual PENDENTE porque Computer Use nao inicia (os error 3). API/SSR nao substituem validacao visual.

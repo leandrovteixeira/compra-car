@@ -13,7 +13,10 @@ planejar outro objeto. Revisões downstream não bloqueiam a identidade FIPE.
 Brand determinístico reutiliza SOURCE_MONITOR com hash/freshness, preservando
 eventos e impedindo pesquisa paga implícita. Orçamento, fila e Worker existentes
 permanecem; não foi criado motor paralelo. Evidências e limitações em
-`S28D_POLICY_ORCHESTRATION.md`.
+`S28D_POLICY_ORCHESTRATION.md`. Implantado em QA no c?digo `97f7c80a`;
+piloto real confirmou OFF bloqueando e ON despachando um SOURCE_MONITOR,
+com reaproveitamento dos tr?s MY existentes. Encerrado na revis?o 126,
+DISABLED/pausada e Gate OFF. A prova via API n?o substitui homologa??o visual.
 
 ## 2026-12-13 — Política por marca e retomada no dispatcher existente
 

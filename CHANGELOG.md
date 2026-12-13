@@ -1,5 +1,10 @@
 # Changelog
 
+- Fechamento 28D: QA `0759f64b-278b-43d4-bbad-85b2111ae1e6` (`97f7c80a`).
+  Piloto real com 1 Brand concluido e 3 MY reaproveitados; 8 fontes verificadas
+  (3 HTTP 200, 5 indisponiveis). Sem chamada paga/reserva nova. Revisao126
+  DISABLED/pausada e Gate OFF. Visual pendente por helper ausente.
+
 - Sprint 28D — Políticas com ON/OFF direto de oito agentes e marcas, persistência
   imediata, revisão otimista, feedback e reversão. Reuso da política auditada;
   sem campos de justificativa, confirmação ou matriz na UX principal. Correções

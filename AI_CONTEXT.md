@@ -1,5 +1,11 @@
 # Contexto para agentes de IA
 
+QA 28D: Web `0759f64b-278b-43d4-bbad-85b2111ae1e6`, codigo `97f7c80a`.
+Piloto real: 1 Brand concluido, 8 fontes (3 HTTP 200, 5 indisponiveis),
+3 MY reutilizados sem repetir; nenhum finding novo/chamada paga/reserva nova.
+Final revision126 DISABLED/pausada, Gate OFF, Ford OFF, 0 jobs abertos.
+Reservas intactas; Price UNKNOWN US$ 0,009131 preservado. Visual PENDENTE.
+
 ## 2026-12-13 — Sprint 28D
 
 Políticas simplificada em duas listas com switches imediatos, feedback/reversão,
@@ -11,7 +17,6 @@ pesquisa paga. Guardas financeiros e idempotência preservados.
 
 Ver `docs/agents/S28D_POLICY_ORCHESTRATION.md` para provas, piloto e deployment.
 PENDENTE: validação visual (helper Computer Use não inicia, os error 3).
-Publicação e piloto real Ford serão registrados ao concluir. Não simular aprovação
 humana nem atribuir MY2027 à Raptor sem evidência correspondente.
 
 ## 2026-12-13 — Sprint 28C: Flight Control e autonomia incremental
