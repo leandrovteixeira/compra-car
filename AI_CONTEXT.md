@@ -17,7 +17,7 @@ pesquisa paga. Guardas financeiros e idempotência preservados.
 
 Ver `docs/agents/S28D_POLICY_ORCHESTRATION.md` para provas, piloto e deployment.
 PENDENTE: validação visual (helper Computer Use não inicia, os error 3).
-humana nem atribuir MY2027 à Raptor sem evidência correspondente.
+Nao simular aprovacao humana nem atribuir MY2027 a Raptor sem evidencia correspondente.
 
 ## 2026-12-13 — Sprint 28C: Flight Control e autonomia incremental
 
