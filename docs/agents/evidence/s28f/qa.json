@@ -1,0 +1,1049 @@
+{
+  "before": [
+    {
+      "recorded": "2026-12-14 18:07:44.033341+00",
+      "products": 41,
+      "active": 16,
+      "linked": 0,
+      "product_hash": "40074aad546c09e9d7eebb320fbba55d",
+      "specs": 1916,
+      "filled": 1916,
+      "specs_hash": "5f20de52d3015b3d155674af7b4c8191",
+      "prices": 115,
+      "price_hash": "80aae667484ba09e4881eeda21db0884",
+      "findings": 185,
+      "finding_hash": "666ace8ad6729de99ed04ce4637952e4",
+      "mmvs": 0,
+      "flight": [
+        {
+          "key": "VOLKSWAGEN",
+          "name": "Volkswagen",
+          "pending": 0,
+          "reviews": 26,
+          "completed": 4,
+          "lastDiscovery": "2026-10-05T20:22:04.278363+00:00",
+          "lastExecution": "2026-10-06T14:51:55.97494+00:00"
+        },
+        {
+          "key": "VW",
+          "name": "VW",
+          "pending": 0,
+          "reviews": 112,
+          "completed": 1,
+          "lastDiscovery": "2026-10-05T20:22:04.278363+00:00",
+          "lastExecution": "2026-10-05T18:48:51.540225+00:00"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "OTHER_OFFICIAL",
+      "https://www.vw.com.br/pt/volkswagen/informacoes-legais/politica-de-privacidade.html"
+    ],
+    [
+      "CONFIGURATOR",
+      "https://www.vw.com.br/pt/configurador.html"
+    ],
+    [
+      "MODEL_INDEX",
+      "https://www.vw.com.br/pt/carros.html"
+    ],
+    [
+      "OTHER_OFFICIAL",
+      "https://www.vw.com.br/pt/servicos-e-acessorios/servicos-e-produtos/manuais-e-garantia/manuais.html"
+    ],
+    [
+      "MEDIA_CENTER",
+      "https://www.vwnews.com.br/"
+    ],
+    [
+      "MODEL_PAGE",
+      "https://www.vw.com.br/pt/carros/tera.html"
+    ],
+    [
+      "OTHER_OFFICIAL",
+      "https://www.vw.com.br/idhub/content/dam/onehub_pkw/importers/br/literatura-de-bordo/manual-tera/Manual_de_instrucoes_Tera_26A.5B1.TER.66.pdf"
+    ]
+  ],
+  "prior": [
+    {
+      "version": 449,
+      "mode": "DISABLED",
+      "paused": true,
+      "month_usd": "10.000000",
+      "day_usd": "1.000000",
+      "agent_day_usd": "0.500000",
+      "global_slots": 1,
+      "restored": true,
+      "active": 0,
+      "gate": false,
+      "reserves": 63,
+      "hash": "85f623c5f9a169b1c4c68c1c96da8651",
+      "usage": 100
+    }
+  ],
+  "during": [
+    {
+      "now": "2026-12-14 18:14:22.66851+00",
+      "policy": {
+        "day": 1,
+        "mode": "SUPERVISED",
+        "month": 10,
+        "slots": 1,
+        "paused": false,
+        "enabled": false,
+        "version": 539,
+        "agentDay": 0.5,
+        "brandSlots": 1
+      },
+      "agents": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": true,
+        "MMV_DISCOVERY": true,
+        "FIPE_DISCOVERY": true,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": true,
+        "PRICE_INTELLIGENCE": true,
+        "GENERATION_CLASSIFIER": false
+      },
+      "schedules": {
+        "PRODUCT_YEAR": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "MMV_DISCOVERY": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "FIPE_DISCOVERY": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "BRAND_CONNECTOR": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "SPEC_INTELLIGENCE": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "PRICE_INTELLIGENCE": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        }
+      },
+      "vw": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": false,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": false
+        },
+        "enabled": true
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "6b186a6b-7059-462b-b3d2-19818a5e8710",
+      "job_type": "BRAND_CONNECTOR",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:14:23.40583+00",
+      "completed_at": "2026-12-14 18:14:23.757204+00",
+      "run_id": "3a04d1a7-046b-456f-a716-017aa85b7727",
+      "error": null,
+      "mmv": null,
+      "summary": {
+        "aiCalls": 0,
+        "products": [],
+        "officialSources": 33,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "bfe4decb-0212-4a34-bb15-2a0ae5f40f25",
+      "job_type": "MMV_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:14:24.321066+00",
+      "completed_at": "2026-12-14 18:14:24.623726+00",
+      "run_id": "2cf75e2b-f1c0-4952-8678-f204086923fc",
+      "error": null,
+      "mmv": null,
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b285dee5-244a-491f-a330-95eb67f0ced7",
+            "productId": 1075
+          },
+          {
+            "mmvId": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+            "productId": 1076
+          },
+          {
+            "mmvId": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+            "productId": 1082
+          },
+          {
+            "mmvId": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+            "productId": 1083
+          },
+          {
+            "mmvId": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+            "productId": 1143
+          },
+          {
+            "mmvId": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+            "productId": 1220
+          },
+          {
+            "mmvId": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+            "productId": 1221
+          },
+          {
+            "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+            "productId": 1222
+          },
+          {
+            "mmvId": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+            "productId": 1223
+          }
+        ],
+        "officialSources": null,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "ae6eca35-775b-473d-83b1-21f98536115c",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:14:24.974544+00",
+      "completed_at": "2026-12-14 18:14:34.939753+00",
+      "run_id": "7b70bf7a-291a-49f3-8b89-be36f4053f56",
+      "error": null,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 20,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 13,
+        "valuationsObserved": 13
+      }
+    },
+    {
+      "id": "2b0354a8-58c9-49cd-9448-1e23ad330037",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:14:35.077077+00",
+      "completed_at": "2026-12-14 18:14:45.670505+00",
+      "run_id": "fe2eeb0f-f803-4991-86ad-7eb3c9b30370",
+      "error": null,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 20,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 13,
+        "valuationsObserved": 13
+      }
+    },
+    {
+      "id": "1c05abb4-dd2b-4c78-a92d-2e56307c48fb",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:14:45.807392+00",
+      "completed_at": "2026-12-14 18:15:00.464124+00",
+      "run_id": "5008d1d4-71c4-4a49-bcfa-648b593e2bc9",
+      "error": null,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 6,
+        "valuationsObserved": 16
+      }
+    },
+    {
+      "id": "1ff44840-53ee-43d4-a45b-c0a5bd5d914e",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:15:00.590358+00",
+      "completed_at": "2026-12-14 18:15:35.56384+00",
+      "run_id": "e67c1537-8784-49ef-901a-58fc9ad70ac2",
+      "error": null,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 23,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 16,
+        "valuationsObserved": 16
+      }
+    },
+    {
+      "id": "535c66a7-0fb6-4a73-93a5-ed99251d005f",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:15:35.712292+00",
+      "completed_at": "2026-12-14 18:15:56.404364+00",
+      "run_id": "dbd9a52d-b9b6-40f1-b306-064b3f761979",
+      "error": null,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 24,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 10,
+        "valuationsObserved": 10
+      }
+    },
+    {
+      "id": "67aa848a-8817-4134-b713-aa9de7c2bf94",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:15:56.545265+00",
+      "completed_at": "2026-12-14 18:16:00.837639+00",
+      "run_id": "061fb52f-1729-4c8e-8864-345605173ab2",
+      "error": null,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 24,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 3,
+        "valuationsObserved": 10
+      }
+    },
+    {
+      "id": "c17c5aa5-ed96-4f8c-bb8f-629401900027",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:16:01.084452+00",
+      "completed_at": "2026-12-14 18:16:16.454051+00",
+      "run_id": "c2cf65e6-4812-4e2b-87cd-d3ed0f57e33e",
+      "error": null,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 3,
+        "valuationsObserved": 17
+      }
+    },
+    {
+      "id": "e8d23721-e464-4224-b7c2-08dd933a3946",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:16:16.596093+00",
+      "completed_at": "2026-12-14 18:16:49.01946+00",
+      "run_id": "88fb91cc-c35d-432f-85fb-13a22a81a097",
+      "error": null,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 24,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 2,
+        "valuationsObserved": 16
+      }
+    },
+    {
+      "id": "64192df9-a914-4762-9813-60e7e440a3d7",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:16:49.158134+00",
+      "completed_at": "2026-12-14 18:17:12.112424+00",
+      "run_id": "0af28456-b77c-4075-8771-185748fc8d7d",
+      "error": null,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 23,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 16,
+        "valuationsObserved": 16
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": 1073,
+      "model": "Tera",
+      "version": "1.0 MPI MT",
+      "model_year": 2026,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 93
+    },
+    {
+      "id": 1074,
+      "model": "Tera",
+      "version": "1.0 TGDI MT",
+      "model_year": 2026,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 98
+    },
+    {
+      "id": 1075,
+      "model": "Tera",
+      "version": "Comfort 1.0 TGDI AT",
+      "model_year": 2026,
+      "label": "Tera Comfort",
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 6,
+      "specs": 104
+    },
+    {
+      "id": 1076,
+      "model": "Tera",
+      "version": "High 1.0 TGDI AT",
+      "model_year": 2026,
+      "label": "Tera High",
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 2,
+      "specs": 115
+    },
+    {
+      "id": 1082,
+      "model": "Taos",
+      "version": "Comfortline 1.4 TGDI AT",
+      "model_year": 2026,
+      "label": "Comfortline 250 TSI",
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 3,
+      "specs": 132
+    },
+    {
+      "id": 1083,
+      "model": "Taos",
+      "version": "Highline 1.4 TGDI AT",
+      "model_year": 2026,
+      "label": "Highline 250 TSI",
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 3,
+      "specs": 137
+    },
+    {
+      "id": 1143,
+      "model": "Tiguan",
+      "version": "R-Line 2.0 TGDI AT",
+      "model_year": 2026,
+      "label": "R-Line 350 TSI",
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 2,
+      "specs": 166
+    },
+    {
+      "id": 1208,
+      "model": "T-Cross",
+      "version": "Sense 1.0 TGDI AT",
+      "model_year": 2027,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 103
+    },
+    {
+      "id": 1209,
+      "model": "T-Cross",
+      "version": "1.0 TGDI AT",
+      "model_year": 2027,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 113
+    },
+    {
+      "id": 1210,
+      "model": "T-Cross",
+      "version": "Comfortline 1.0 TGDI AT",
+      "model_year": 2027,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 126
+    },
+    {
+      "id": 1211,
+      "model": "T-Cross",
+      "version": "Highline 1.4 TGDI AT",
+      "model_year": 2027,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 127
+    },
+    {
+      "id": 1212,
+      "model": "T-Cross",
+      "version": "Extreme 1.4 TGDI AT",
+      "model_year": 2027,
+      "label": null,
+      "mmv": null,
+      "state": null,
+      "blocked": null,
+      "years": 0,
+      "candidates": 0,
+      "specs": 127
+    },
+    {
+      "id": 1220,
+      "model": "Nivus",
+      "version": "Sense 1.0 TGDI AT",
+      "model_year": 2027,
+      "label": "Sense 200 TSI",
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 1,
+      "specs": 105
+    },
+    {
+      "id": 1221,
+      "model": "Nivus",
+      "version": "Comfortline 1.0 TGDI AT",
+      "model_year": 2027,
+      "label": "Comfortline 200 TSI",
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 3,
+      "specs": 116
+    },
+    {
+      "id": 1222,
+      "model": "Nivus",
+      "version": "Highline 1.0 TGDI AT",
+      "model_year": 2027,
+      "label": "Highline 200 TSI",
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 3,
+      "specs": 123
+    },
+    {
+      "id": 1223,
+      "model": "Nivus",
+      "version": "GTS 1.4 TGDI AT",
+      "model_year": 2027,
+      "label": "GTS 250 TSI",
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "state": "FIPE_MAPPING_PENDING",
+      "blocked": "true",
+      "years": 0,
+      "candidates": 1,
+      "specs": 131
+    }
+  ],
+  "prices": [
+    {
+      "product_id": 1073,
+      "amount": "105626.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1074,
+      "amount": "121390.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1075,
+      "amount": "131390.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1076,
+      "amount": "144390.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1082,
+      "amount": "199990.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1083,
+      "amount": "214490.00",
+      "currency": "BRL"
+    },
+    {
+      "product_id": 1143,
+      "amount": "299990.00",
+      "currency": "BRL"
+    }
+  ],
+  "candidates": [
+    {
+      "id": 1075,
+      "code": "005554-9",
+      "label": "Tera 1.0 170 TSI Flex 12V 5p Mec.",
+      "decision": "REJECT",
+      "finding": "24c7887c-1e60-481b-aeb0-558529ff8ff5"
+    },
+    {
+      "id": 1075,
+      "code": "005555-7",
+      "label": "Tera Comfort 1.0 170 TSI Flex 12V 5p Aut",
+      "decision": "PENDING",
+      "finding": "156c0780-5501-41e5-880e-81c7e7f57559"
+    },
+    {
+      "id": 1075,
+      "code": "005556-5",
+      "label": "Tera High 1.0 170 TSI Flex 12V 5p Aut",
+      "decision": "REJECT",
+      "finding": "05f6c0f9-a339-4746-9332-f44dbf1e314b"
+    },
+    {
+      "id": 1075,
+      "code": "005557-3",
+      "label": "Tera 1.0 MPI Flex 12V 5p Mec.",
+      "decision": "REJECT",
+      "finding": "790057b3-c729-4546-b63a-7200090dd937"
+    },
+    {
+      "id": 1075,
+      "code": "005563-8",
+      "label": "Tera Comfort 1.0 200 TSI 12V 5p Aut",
+      "decision": "REJECT",
+      "finding": "ab846591-66b6-4540-9b76-20fce91b421f"
+    },
+    {
+      "id": 1075,
+      "code": "005564-6",
+      "label": "Tera High 1.0 200 TSI 12V 5p Aut",
+      "decision": "REJECT",
+      "finding": "284c37d8-c447-4474-abb9-5b7dacb8affe"
+    },
+    {
+      "id": 1076,
+      "code": "005556-5",
+      "label": "Tera High 1.0 170 TSI Flex 12V 5p Aut",
+      "decision": "PENDING",
+      "finding": "b0e1e05b-f9ec-4db4-a445-b53ebcac49dc"
+    },
+    {
+      "id": 1076,
+      "code": "005564-6",
+      "label": "Tera High 1.0 200 TSI 12V 5p Aut",
+      "decision": "REJECT",
+      "finding": "c846a0cc-a660-41c8-85dc-8597d4756cb4"
+    },
+    {
+      "id": 1082,
+      "code": "005527-1",
+      "label": "TAOS Comfortline 1.4 250 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "7949fced-8a95-41dc-8c48-cde61d7c7c35"
+    },
+    {
+      "id": 1082,
+      "code": "005528-0",
+      "label": "TAOS Highline 1.4 250 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "5bf052a8-1dd7-4ecf-a74e-dfa9f97e1e89"
+    },
+    {
+      "id": 1082,
+      "code": "005529-8",
+      "label": "TAOS Launching Ed. 1.4 250 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "8f3dbdbe-0d89-4965-be84-b11fa2c58523"
+    },
+    {
+      "id": 1083,
+      "code": "005527-1",
+      "label": "TAOS Comfortline 1.4 250 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "108c659e-7161-45c5-bacc-6f89e52fdb92"
+    },
+    {
+      "id": 1083,
+      "code": "005528-0",
+      "label": "TAOS Highline 1.4 250 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "1405f876-8318-4a37-8d29-eaf6ae288643"
+    },
+    {
+      "id": 1083,
+      "code": "005529-8",
+      "label": "TAOS Launching Ed. 1.4 250 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "8d2a092a-2cc8-4046-a5c4-28bc9b4b06b5"
+    },
+    {
+      "id": 1143,
+      "code": "005489-5",
+      "label": "TIGUAN Allspac R-Line 350 TSI 2.0 4x4",
+      "decision": "REJECT",
+      "finding": "fb44e891-8047-4e40-b2c5-aba1202e9d7a"
+    },
+    {
+      "id": 1143,
+      "code": "005558-1",
+      "label": "TIGUAN R-Line 2.0 350 TSI 4Motion Aut.",
+      "decision": "PENDING",
+      "finding": "735a67c6-fdbd-4c02-813f-d6237bc7f9a7"
+    },
+    {
+      "id": 1220,
+      "code": "005548-4",
+      "label": "Nivus Sense 1.0 200 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "eba8cea6-62a1-4fae-9cf3-eaa4d5bcebe8"
+    },
+    {
+      "id": 1221,
+      "code": "005524-7",
+      "label": "Nivus Launching Ed. 1.0 200 TSI Flex Aut",
+      "decision": "REJECT",
+      "finding": "e7468667-59dd-4f0d-bfab-e9e1feb83379"
+    },
+    {
+      "id": 1221,
+      "code": "005525-5",
+      "label": "Nivus Comfortline 1.0 200 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "44155969-8383-4fbc-afe9-7024865ccf22"
+    },
+    {
+      "id": 1221,
+      "code": "005526-3",
+      "label": "Nivus Highline 1.0 200 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "e10088fe-bc22-4152-8c93-1df96c9eb25d"
+    },
+    {
+      "id": 1222,
+      "code": "005524-7",
+      "label": "Nivus Launching Ed. 1.0 200 TSI Flex Aut",
+      "decision": "REJECT",
+      "finding": "b9fe1f7f-5d17-473d-ae78-1a9af9f8cc89"
+    },
+    {
+      "id": 1222,
+      "code": "005525-5",
+      "label": "Nivus Comfortline 1.0 200 TSI Flex Aut.",
+      "decision": "REJECT",
+      "finding": "3ea58668-c335-4c1c-a028-ea22bdeff9af"
+    },
+    {
+      "id": 1222,
+      "code": "005526-3",
+      "label": "Nivus Highline 1.0 200 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "71c96a03-f2a4-4749-b903-888707ca092f"
+    },
+    {
+      "id": 1223,
+      "code": "005553-0",
+      "label": "Nivus GTS 1.4 250 TSI Flex Aut.",
+      "decision": "PENDING",
+      "finding": "7c9460db-5f8a-47b5-89b7-1c6412a4f45e"
+    }
+  ],
+  "metrics": [
+    {
+      "jobs": 11,
+      "runs": 11,
+      "fipe_targets": 9,
+      "overlap": 0,
+      "reused_specs": 1129,
+      "unique_specs": 1916,
+      "current_prices": 5,
+      "allowed": 0,
+      "pending": 0,
+      "reserves": 0,
+      "new_fingerprints": 24,
+      "rejected": 15
+    }
+  ],
+  "after": [
+    {
+      "recorded": "2026-12-14 18:20:18.590638+00",
+      "products": 41,
+      "active": 16,
+      "linked": 9,
+      "product_hash": "40074aad546c09e9d7eebb320fbba55d",
+      "specs": 1916,
+      "filled": 1916,
+      "specs_hash": "5f20de52d3015b3d155674af7b4c8191",
+      "prices": 115,
+      "price_hash": "80aae667484ba09e4881eeda21db0884",
+      "findings": 209,
+      "finding_hash": "666ace8ad6729de99ed04ce4637952e4",
+      "mmvs": 9,
+      "flight": [
+        {
+          "key": "VOLKSWAGEN",
+          "name": "Volkswagen",
+          "pending": 0,
+          "reviews": 147,
+          "completed": 16,
+          "lastDiscovery": "2026-10-05T20:22:04.278363+00:00",
+          "lastExecution": "2026-12-14T18:17:12.112424+00:00"
+        }
+      ]
+    }
+  ],
+  "restored": [
+    {
+      "version": 540,
+      "mode": "DISABLED",
+      "paused": true,
+      "month_usd": "10.000000",
+      "day_usd": "1.000000",
+      "agent_day_usd": "0.500000",
+      "global_slots": 1,
+      "restored": true,
+      "active": 0,
+      "gate": false,
+      "reserves": 63,
+      "hash": "85f623c5f9a169b1c4c68c1c96da8651",
+      "usage": 100
+    }
+  ],
+  "logs": [
+    [
+      "2026-12-14T18:12:22.349018936Z",
+      "Starting Container"
+    ],
+    [
+      "2026-12-14T18:12:23.774196356Z",
+      "QA_GATE_POSTFLIGHT WORKER OFF providerAttempts=0 mode=DISABLED gate=false 0d4fbb588362803cc643ee1dcd1c3b24e950af5a"
+    ],
+    [
+      "2026-12-14T18:12:24.312960887Z",
+      "[agent-worker] started"
+    ],
+    [
+      "2026-12-14T18:12:24.763507104Z",
+      "[agent-worker] recovery IDLE  "
+    ],
+    [
+      "2026-12-14T18:14:24.717815643Z",
+      "[agent-worker] claimed 6b186a6b-7059-462b-b3d2-19818a5e8710 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:14:24.717819070Z",
+      "[agent-job] 6b186a6b-7059-462b-b3d2-19818a5e8710 VW catalog evidence committed BRAND_CONNECTOR 3a04d1a7-046b-456f-a716-017aa85b7727"
+    ],
+    [
+      "2026-12-14T18:14:24.717822720Z",
+      "[agent-worker] claimed bfe4decb-0212-4a34-bb15-2a0ae5f40f25 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:14:24.868613370Z",
+      "[agent-job] bfe4decb-0212-4a34-bb15-2a0ae5f40f25 VW catalog evidence committed MMV_DISCOVERY 2cf75e2b-f1c0-4952-8678-f204086923fc"
+    ],
+    [
+      "2026-12-14T18:14:25.201734127Z",
+      "[agent-worker] claimed ae6eca35-775b-473d-83b1-21f98536115c Volkswagen"
+    ],
+    [
+      "2026-12-14T18:14:34.797066293Z",
+      "[agent-job] ae6eca35-775b-473d-83b1-21f98536115c {\"requests\":20,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":13,\"valuationsObserved\":13}"
+    ],
+    [
+      "2026-12-14T18:14:34.983764552Z",
+      "[agent-job] ae6eca35-775b-473d-83b1-21f98536115c FIPE: {\"runId\":\"7b70bf7a-291a-49f3-8b89-be36f4053f56\",\"reviewRun\":\"a477edbe-1cc2-45a8-8772-a7908d0888a7\",\"requests\":20,\"requestRetries\":0,\"candidateCount\":13,\"valuationCount\":13,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:14:35.329264273Z",
+      "[agent-worker] claimed 2b0354a8-58c9-49cd-9448-1e23ad330037 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:14:45.259125964Z",
+      "[agent-job] 2b0354a8-58c9-49cd-9448-1e23ad330037 {\"requests\":20,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":13,\"valuationsObserved\":13}"
+    ],
+    [
+      "2026-12-14T18:14:45.864580844Z",
+      "[agent-job] 2b0354a8-58c9-49cd-9448-1e23ad330037 FIPE: {\"runId\":\"fe2eeb0f-f803-4991-86ad-7eb3c9b30370\",\"reviewRun\":\"59c529f6-58b1-4c17-aabb-670c6277d696\",\"requests\":20,\"requestRetries\":0,\"candidateCount\":13,\"valuationCount\":13,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:14:46.057513302Z",
+      "[agent-worker] claimed 1c05abb4-dd2b-4c78-a92d-2e56307c48fb Volkswagen"
+    ],
+    [
+      "2026-12-14T18:15:06.061157314Z",
+      "[agent-job] 1c05abb4-dd2b-4c78-a92d-2e56307c48fb {\"requests\":25,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":6,\"valuationsObserved\":16}"
+    ],
+    [
+      "2026-12-14T18:15:06.061160401Z",
+      "[agent-job] 1c05abb4-dd2b-4c78-a92d-2e56307c48fb FIPE: {\"runId\":\"5008d1d4-71c4-4a49-bcfa-648b593e2bc9\",\"reviewRun\":\"1d56a44f-cda7-44b0-a196-4e61aecb9312\",\"requests\":25,\"requestRetries\":0,\"candidateCount\":6,\"valuationCount\":16,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:15:06.061163645Z",
+      "[agent-worker] claimed 1ff44840-53ee-43d4-a45b-c0a5bd5d914e Volkswagen"
+    ],
+    [
+      "2026-12-14T18:15:35.845164341Z",
+      "[agent-job] 1ff44840-53ee-43d4-a45b-c0a5bd5d914e {\"requests\":23,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":16,\"valuationsObserved\":16}"
+    ],
+    [
+      "2026-12-14T18:15:35.845170201Z",
+      "[agent-job] 1ff44840-53ee-43d4-a45b-c0a5bd5d914e FIPE: {\"runId\":\"e67c1537-8784-49ef-901a-58fc9ad70ac2\",\"reviewRun\":\"0530b5b8-a501-4ca6-9e1d-1d2bbac12d97\",\"requests\":23,\"requestRetries\":0,\"candidateCount\":16,\"valuationCount\":16,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:15:36.222701876Z",
+      "[agent-worker] claimed 535c66a7-0fb6-4a73-93a5-ed99251d005f Volkswagen"
+    ],
+    [
+      "2026-12-14T18:15:56.024198558Z",
+      "[agent-job] 535c66a7-0fb6-4a73-93a5-ed99251d005f {\"requests\":24,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":10,\"valuationsObserved\":10}"
+    ],
+    [
+      "2026-12-14T18:15:56.434102045Z",
+      "[agent-job] 535c66a7-0fb6-4a73-93a5-ed99251d005f FIPE: {\"runId\":\"dbd9a52d-b9b6-40f1-b306-064b3f761979\",\"reviewRun\":\"9e322e63-7728-4132-bdbe-dddfa0bfb7f5\",\"requests\":24,\"requestRetries\":0,\"candidateCount\":10,\"valuationCount\":10,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:15:56.827688672Z",
+      "[agent-worker] claimed 67aa848a-8817-4134-b713-aa9de7c2bf94 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:16:00.455664379Z",
+      "[agent-job] 67aa848a-8817-4134-b713-aa9de7c2bf94 {\"requests\":24,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":3,\"valuationsObserved\":10}"
+    ],
+    [
+      "2026-12-14T18:16:00.867956914Z",
+      "[agent-job] 67aa848a-8817-4134-b713-aa9de7c2bf94 FIPE: {\"runId\":\"061fb52f-1729-4c8e-8864-345605173ab2\",\"reviewRun\":\"a4c1efec-9fe4-483a-95ad-924d051cecae\",\"requests\":24,\"requestRetries\":0,\"candidateCount\":3,\"valuationCount\":10,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:16:01.396906354Z",
+      "[agent-worker] claimed c17c5aa5-ed96-4f8c-bb8f-629401900027 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:16:21.160704373Z",
+      "[agent-job] c17c5aa5-ed96-4f8c-bb8f-629401900027 {\"requests\":25,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":3,\"valuationsObserved\":17}"
+    ],
+    [
+      "2026-12-14T18:16:21.160709452Z",
+      "[agent-job] c17c5aa5-ed96-4f8c-bb8f-629401900027 FIPE: {\"runId\":\"c2cf65e6-4812-4e2b-87cd-d3ed0f57e33e\",\"reviewRun\":\"32f03d2a-598d-4491-a4ec-affcea26700a\",\"requests\":25,\"requestRetries\":0,\"candidateCount\":3,\"valuationCount\":17,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:16:21.160712832Z",
+      "[agent-worker] claimed e8d23721-e464-4224-b7c2-08dd933a3946 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:16:51.184852175Z",
+      "[agent-job] e8d23721-e464-4224-b7c2-08dd933a3946 {\"requests\":24,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":2,\"valuationsObserved\":16}"
+    ],
+    [
+      "2026-12-14T18:16:51.184859291Z",
+      "[agent-job] e8d23721-e464-4224-b7c2-08dd933a3946 FIPE: {\"runId\":\"88fb91cc-c35d-432f-85fb-13a22a81a097\",\"reviewRun\":\"19f12efd-3a2c-4e9a-b5a8-d28a254966aa\",\"requests\":24,\"requestRetries\":0,\"candidateCount\":2,\"valuationCount\":16,\"targets\":1}"
+    ],
+    [
+      "2026-12-14T18:16:51.184863736Z",
+      "[agent-worker] claimed 64192df9-a914-4762-9813-60e7e440a3d7 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:17:21.180607055Z",
+      "[agent-job] 64192df9-a914-4762-9813-60e7e440a3d7 {\"requests\":23,\"requestLimit\":25,\"targets\":1,\"candidatesObserved\":16,\"valuationsObserved\":16}"
+    ],
+    [
+      "2026-12-14T18:17:21.180610859Z",
+      "[agent-job] 64192df9-a914-4762-9813-60e7e440a3d7 FIPE: {\"runId\":\"0af28456-b77c-4075-8771-185748fc8d7d\",\"reviewRun\":\"3e785605-3d3c-4797-a98a-6eed70b85901\",\"requests\":23,\"requestRetries\":0,\"candidateCount\":16,\"valuationCount\":16,\"targets\":1}"
+    ]
+  ],
+  "boot": [
+    [
+      "2026-12-14T18:20:40.749700770Z",
+      "Starting Container"
+    ],
+    [
+      "2026-12-14T18:20:42.402615584Z",
+      "QA_GATE_POSTFLIGHT WORKER OFF providerAttempts=0 mode=DISABLED gate=false d66455ea89faeba9c546802779e0ddb61959fc02"
+    ],
+    [
+      "2026-12-14T18:20:43.524911251Z",
+      "[agent-worker] started"
+    ],
+    [
+      "2026-12-14T18:20:43.762965888Z",
+      "[agent-worker] recovery IDLE  "
+    ]
+  ]
+}
