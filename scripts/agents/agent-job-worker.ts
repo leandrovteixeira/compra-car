@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { createLegacySupabaseClient, recoverQaBrand } from '@compra-car/adapter-supabase';
+import { createLegacySupabaseClient, recoverQaBrand, reconcileVolkswagenJob } from '@compra-car/adapter-supabase';
 import { runNewProductCheckCli } from './run-new-product-check';
 import { runBrandConnectorCli } from './run-brand-connector';
 import { replayBrandProductSourceExpansion } from './brand-source-expansion-replay';
@@ -191,6 +191,16 @@ async function execute(job: JobRow) {
     logs.push(line);
     console.log('[agent-job]', job.id, line);
   };
+
+  if (job.input.provider === 'vw-catalog-evidence') {
+    if (!job.claimed_at || job.brand !== 'Volkswagen' || job.market !== 'BR') {
+      throw Error('VW_JOB_SCOPE_INVALID');
+    }
+    const runId = await reconcileVolkswagenJob(client, job.id, job.claimed_at);
+    await journal('SUCCESS', runId);
+    log('VW catalog evidence committed ' + job.job_type + ' ' + runId);
+    return;
+  }
 
   // Reject redundant paid launch research before reserving a budget.
   if(job.job_type==='PRODUCT_YEAR'&&!job.input.parentRunId&&!job.input.benchmarkModel){

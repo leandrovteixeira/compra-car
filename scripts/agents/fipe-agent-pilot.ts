@@ -1,4 +1,5 @@
-import { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
+import { matchesFipeBrand } from './s28f-brand';
+import { createLegacySupabaseClient, readUnmappedFipeTargets } from '@compra-car/adapter-supabase';
 
 type FipeItem={code:string;name:string};
 type Mmv={id:string;brand:string;model:string;official_version_label:string|null;powertrain_label:string|null};
@@ -199,8 +200,7 @@ export async function runFipePilot(
  const max=Math.min(40,Math.max(1,Number(env.FIPE_PILOT_MAX_REQUESTS||'25')));
  const budget:CallBudget={count:0,max};
  const getJson=(path:string)=>readFipeJson(path,budget,fetch,undefined,log);
- const {data:mmvs,error:mmvError}=await db.from('agent_fipe_unmapped_mmvs')
-   .select('mmv_id,brand,model,official_version_label').order('brand').limit(100);
+ const {data:mmvs,error:mmvError}=await readUnmappedFipeTargets(db,scope.mmvId);
  if(mmvError)throw new Error('FIPE_UNMAPPED_MMVS_UNAVAILABLE');
  const scopedIds=(mmvs||[]).filter(x=>
    (!scope.brand||normalize(x.brand)===normalize(scope.brand))&&
@@ -226,8 +226,7 @@ export async function runFipePilot(
  const brands=items(await getJson('/cars/brands'));
  const matches=brands.filter(x=>{
    const provider=normalize(x.name),request=requestedBrand;
-   return provider===request ||
-     provider.startsWith(request+' ') ||request.startsWith(provider+' ');
+   return matchesFipeBrand(request,provider);
  });
  if(matches.length!==1)throw new Error('FIPE_MANUFACTURER_NOT_UNIQUELY_RESOLVED');
  const {data:approvedYears,error:yearsError}=await db.from('catalog_mmv_model_years')
