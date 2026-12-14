@@ -28,11 +28,16 @@ const brands = [
   },
 ];
 describe('S28D simple policies', () => {
-  it('shows exactly eight agent switches and one switch for each brand, directly in two lists', () => {
+  it('shows exactly eight agent switches and one switch for each brand, in the matrix and brand list', () => {
     const html = renderToStaticMarkup(
       <FlightSimplePolicies policy={policy} brands={brands} editable />,
     );
     expect(html.match(/role="switch"/gu)).toHaveLength(9);
+    expect(html.match(/scope="col"/gu)).toHaveLength(5);
+    expect(html.match(/scope="row"/gu)).toHaveLength(8);
+    for (const name of ['Agente', 'ON/OFF', 'Frequência', 'Primeiro run', 'Auto run'])
+      expect(html.split('>' + name + '</th>')).toHaveLength(2);
+    expect(html).not.toContain('Primeira execução<!--');
     expect(html).toContain('Agentes');
     expect(html).toContain('Marcas');
     expect(html).toContain('Buscar marca');

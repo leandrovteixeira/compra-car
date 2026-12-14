@@ -98,12 +98,11 @@ export function FlightSimplePolicies({
       });
     };
     return (
-      <div className="col-span-full flex flex-wrap items-center gap-4 lg:col-span-1">
-        <label>
-          Frequência{' '}
+      <>
+        <td className="px-2 py-3">
           <select
             aria-label={'Frequência de ' + label}
-            className="rounded border border-border p-2"
+            className="w-full rounded border border-border bg-surface p-2"
             disabled={disabled}
             value={current.frequency}
             onChange={(e) => update({ frequency: Number(e.target.value) })}
@@ -114,12 +113,11 @@ export function FlightSimplePolicies({
               </option>
             ))}
           </select>
-        </label>
-        <label>
-          Primeira execução{' '}
+        </td>
+        <td className="px-2 py-3">
           <select
             aria-label={'Primeira execução de ' + label}
-            className="rounded border border-border p-2"
+            className="w-full rounded border border-border bg-surface p-2"
             disabled={disabled}
             value={current.hour}
             onChange={(e) => update({ hour: Number(e.target.value) })}
@@ -130,18 +128,18 @@ export function FlightSimplePolicies({
               </option>
             ))}
           </select>
-        </label>
-        <label>
+        </td>
+        <td className="px-2 py-3 text-center">
           <input
             type="checkbox"
             aria-label={'Auto run de ' + label}
             disabled={disabled}
             checked={current.autoRun}
             onChange={(e) => update({ autoRun: e.target.checked })}
-          />{' '}
-          Auto run
-        </label>
-      </div>
+            className="h-4 w-4 accent-[#31867D]"
+          />
+        </td>
+      </>
     );
   };
   const status = (enabled: boolean) =>
@@ -177,19 +175,53 @@ export function FlightSimplePolicies({
             Horário de São Paulo · Auto run libera jobs por evento
           </span>
         </h2>
-        <ul className="divide-y divide-border">
-          {flightAgents.map((a) => (
-            <li
-              key={a.key}
-              className="grid grid-cols-[minmax(0,1fr)_auto_auto] lg:grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-4 px-4 py-3 text-sm"
-            >
-              <span className="font-medium">{a.label}</span>
-              <span className="text-text-secondary">{status(agents[a.key] === true)}</span>
-              {toggle('agent', a.key, a.label, agents[a.key] === true)}
-              {scheduleControls(a.key, a.label)}{' '}
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table
+            className="w-full min-w-[38rem] table-fixed text-left text-sm"
+            aria-labelledby="flight-agents-title"
+          >
+            <colgroup>
+              <col className="w-[32%]" />
+              <col className="w-[13%]" />
+              <col className="w-[21%]" />
+              <col className="w-[20%]" />
+              <col className="w-[14%]" />
+            </colgroup>
+            <thead className="border-b border-border text-xs text-text-secondary">
+              <tr>
+                <th scope="col" className="px-4 py-3">
+                  Agente
+                </th>
+                <th scope="col" className="px-2 py-3 text-center">
+                  ON/OFF
+                </th>
+                <th scope="col" className="px-2 py-3">
+                  Frequência
+                </th>
+                <th scope="col" className="px-2 py-3">
+                  Primeiro run
+                </th>
+                <th scope="col" className="px-2 py-3 text-center">
+                  Auto run
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {flightAgents.map((a) => (
+                <tr key={a.key}>
+                  <th scope="row" className="px-4 py-3 font-medium">
+                    {a.label}
+                  </th>
+                  <td className="px-2 py-3 text-center" title={status(agents[a.key] === true)}>
+                    {toggle('agent', a.key, a.label, agents[a.key] === true)}
+                    <span className="sr-only">{status(agents[a.key] === true)}</span>
+                  </td>
+                  {scheduleControls(a.key, a.label)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <section className="ui-surface overflow-hidden" aria-labelledby="flight-brands-title">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
