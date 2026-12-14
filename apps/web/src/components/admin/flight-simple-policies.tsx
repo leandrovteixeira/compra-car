@@ -99,10 +99,10 @@ export function FlightSimplePolicies({
     };
     return (
       <>
-        <td className="px-2 py-3">
+        <td className="px-0.5 py-3 sm:px-2">
           <select
             aria-label={'Frequência de ' + label}
-            className="w-full rounded border border-border bg-surface p-2"
+            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2"
             disabled={disabled}
             value={current.frequency}
             onChange={(e) => update({ frequency: Number(e.target.value) })}
@@ -114,10 +114,10 @@ export function FlightSimplePolicies({
             ))}
           </select>
         </td>
-        <td className="px-2 py-3">
+        <td className="px-0.5 py-3 sm:px-2">
           <select
             aria-label={'Primeira execução de ' + label}
-            className="w-full rounded border border-border bg-surface p-2"
+            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2"
             disabled={disabled}
             value={current.hour}
             onChange={(e) => update({ hour: Number(e.target.value) })}
@@ -129,7 +129,7 @@ export function FlightSimplePolicies({
             ))}
           </select>
         </td>
-        <td className="px-2 py-3 text-center">
+        <td className="px-0.5 py-3 sm:px-2 text-center">
           <input
             type="checkbox"
             aria-label={'Auto run de ' + label}
@@ -168,7 +168,10 @@ export function FlightSimplePolicies({
       <p role="status" aria-live="polite" className="min-h-5 text-sm text-text-secondary">
         {message}
       </p>
-      <section className="ui-surface overflow-hidden" aria-labelledby="flight-agents-title">
+      <section
+        className="ui-surface overflow-hidden max-sm:-mx-4"
+        aria-labelledby="flight-agents-title"
+      >
         <h2 id="flight-agents-title" className="border-b border-border p-4 font-semibold">
           Agentes{' '}
           <span className="text-xs font-normal">
@@ -177,31 +180,31 @@ export function FlightSimplePolicies({
         </h2>
         <div className="overflow-x-auto">
           <table
-            className="w-full min-w-[38rem] table-fixed text-left text-sm"
+            className="w-full min-w-[21.5rem] table-fixed text-left text-xs sm:text-sm"
             aria-labelledby="flight-agents-title"
           >
             <colgroup>
-              <col className="w-[32%]" />
-              <col className="w-[13%]" />
-              <col className="w-[21%]" />
-              <col className="w-[20%]" />
-              <col className="w-[14%]" />
+              <col className="w-[27%] sm:w-[32%]" />
+              <col className="w-[14%] sm:w-[13%]" />
+              <col className="w-[25%] sm:w-[21%]" />
+              <col className="w-[21%] sm:w-[20%]" />
+              <col className="w-[13%] sm:w-[14%]" />
             </colgroup>
-            <thead className="border-b border-border text-xs text-text-secondary">
+            <thead className="border-b border-border text-[11px] text-text-secondary sm:text-xs">
               <tr>
-                <th scope="col" className="px-4 py-3">
+                <th scope="col" className="pl-2 pr-1 py-3 sm:px-4">
                   Agente
                 </th>
-                <th scope="col" className="px-2 py-3 text-center">
+                <th scope="col" className="px-0.5 py-3 sm:px-2 text-center">
                   ON/OFF
                 </th>
-                <th scope="col" className="px-2 py-3">
+                <th scope="col" className="px-0.5 py-3 sm:px-2">
                   Frequência
                 </th>
-                <th scope="col" className="px-2 py-3">
+                <th scope="col" className="px-0.5 py-3 sm:px-2">
                   Primeiro run
                 </th>
-                <th scope="col" className="px-2 py-3 text-center">
+                <th scope="col" className="px-0.5 py-3 sm:px-2 text-center">
                   Auto run
                 </th>
               </tr>
@@ -209,10 +212,13 @@ export function FlightSimplePolicies({
             <tbody className="divide-y divide-border">
               {flightAgents.map((a) => (
                 <tr key={a.key}>
-                  <th scope="row" className="px-4 py-3 font-medium">
+                  <th scope="row" className="pl-2 pr-1 py-3 sm:px-4 font-medium">
                     {a.label}
                   </th>
-                  <td className="px-2 py-3 text-center" title={status(agents[a.key] === true)}>
+                  <td
+                    className="px-0.5 py-3 sm:px-2 text-center"
+                    title={status(agents[a.key] === true)}
+                  >
                     {toggle('agent', a.key, a.label, agents[a.key] === true)}
                     <span className="sr-only">{status(agents[a.key] === true)}</span>
                   </td>
