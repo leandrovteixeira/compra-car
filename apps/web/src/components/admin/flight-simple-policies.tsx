@@ -1,5 +1,6 @@
 'use client';
 
+import { flightFrequencies, flightFrequencyLabel } from '@/application/admin/flight-frequencies';
 import { useEffect, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import type { FlightPolicy, createFlightControlAdapter } from '@compra-car/adapter-supabase';
@@ -102,14 +103,14 @@ export function FlightSimplePolicies({
         <td className="px-0.5 py-3 sm:px-2">
           <select
             aria-label={'Frequência de ' + label}
-            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2"
+            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2 max-sm:text-xs!"
             disabled={disabled}
             value={current.frequency}
             onChange={(e) => update({ frequency: Number(e.target.value) })}
           >
-            {['Manual', '1x/dia', '2x/dia', '3x/dia', '4x/dia'].map((name, i) => (
-              <option key={name} value={i}>
-                {name}
+            {flightFrequencies.map((n) => (
+              <option key={n} value={n}>
+                {flightFrequencyLabel(n)}
               </option>
             ))}
           </select>

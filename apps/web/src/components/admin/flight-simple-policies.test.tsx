@@ -83,3 +83,32 @@ describe('S28D simple policies', () => {
     expect(html.match(/role="switch"/gu)).toHaveLength(9);
   });
 });
+
+it('restores hourly from the saved value and lists each frequency once per agent', () => {
+  const html = renderToStaticMarkup(
+    <FlightSimplePolicies
+      policy={{
+        ...policy,
+        profiles: {
+          agentSchedules: { BRAND_CONNECTOR: { frequency: 24, hour: 23, autoRun: true } },
+        },
+      }}
+      brands={brands}
+      editable
+    />,
+  );
+  for (const label of [
+    'Manual',
+    '1x/dia',
+    '2x/dia',
+    '3x/dia',
+    '4x/dia',
+    '6x/dia',
+    '8x/dia',
+    '12x/dia',
+    'A cada hora',
+  ])
+    expect(html.split('>' + label + '</option>')).toHaveLength(9);
+  expect(html).toMatch(/value="24" selected="">A cada hora/u);
+  expect(html).toMatch(/value="23" selected="">23:00/u);
+});

@@ -1,5 +1,6 @@
 'use server';
 
+import { flightFrequencies } from './flight-frequencies';
 import { revalidatePath } from 'next/cache';
 import { createFlightControlAdapter } from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
@@ -72,7 +73,7 @@ export async function setFlightSchedule(input: {
     !input ||
     !Number.isSafeInteger(input.expected) ||
     !flightAgents.some((a) => a.key === input.key) ||
-    ![0, 1, 2, 3, 4].includes(input.frequency) ||
+    !flightFrequencies.some((n) => n === input.frequency) ||
     !Number.isInteger(input.hour) ||
     input.hour < 0 ||
     input.hour > 23 ||
