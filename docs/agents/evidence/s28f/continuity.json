@@ -1,0 +1,2398 @@
+{
+  "before": [
+    {
+      "recorded": "2026-12-14 18:51:55.499363+00",
+      "products": 41,
+      "active": 16,
+      "linked": 9,
+      "product_hash": "40074aad546c09e9d7eebb320fbba55d",
+      "specs": 1916,
+      "filled": 1916,
+      "specs_hash": "5f20de52d3015b3d155674af7b4c8191",
+      "prices": 115,
+      "price_hash": "80aae667484ba09e4881eeda21db0884",
+      "findings": 209,
+      "finding_hash": "4db1940121a011bb3ac1650af8a8aa74",
+      "mmvs": 9,
+      "flight": [
+        {
+          "key": "VOLKSWAGEN",
+          "name": "Volkswagen",
+          "pending": 0,
+          "reviews": 147,
+          "completed": 16,
+          "lastDiscovery": "2026-10-05T20:22:04.278363+00:00",
+          "lastExecution": "2026-12-14T18:17:12.112424+00:00"
+        }
+      ]
+    }
+  ],
+  "originalPolicy": [
+    {
+      "version": 540,
+      "mode": "DISABLED",
+      "paused": true,
+      "month_usd": "10.000000",
+      "day_usd": "1.000000",
+      "agent_day_usd": "0.500000",
+      "global_slots": 1,
+      "restored": true,
+      "active": 0,
+      "gate": false,
+      "reserves": 63,
+      "hash": "85f623c5f9a169b1c4c68c1c96da8651",
+      "usage": 100
+    }
+  ],
+  "consultations": [
+    {
+      "product": 1075,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "model": "Tera",
+      "version": "Comfort 1.0 TGDI AT",
+      "trim": "Tera Comfort",
+      "year": 2026,
+      "production": 2026,
+      "engine": "170 TSI",
+      "cv": 116,
+      "gears": 6,
+      "litres": 1,
+      "fuel": "Flex",
+      "amountBRL": 113726,
+      "finding": "156c0780-5501-41e5-880e-81c7e7f57559",
+      "candidate": "9ec299bb-72e4-4b51-aaa5-15d80e36464b",
+      "fingerprint": "2004de97914ad2dc8231c60fac338d16",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005555-7",
+      "brand": "VW - VolksWagen",
+      "label": "Tera Comfort 1.0 170 TSI Flex 12V 5p Aut",
+      "my": "2026 Flex",
+      "amount": "R$ 113.726,00",
+      "captured": "2026-12-14T18:49:30.869Z",
+      "sha256": "4153ca6e36bdc9bcdc1faba7cce8ba4924b2e6bd31fa813e7def7e73f6f9ccaa"
+    },
+    {
+      "product": 1076,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "model": "Tera",
+      "version": "High 1.0 TGDI AT",
+      "trim": "Tera High",
+      "year": 2026,
+      "production": 2026,
+      "engine": "170 TSI",
+      "cv": 116,
+      "gears": 6,
+      "litres": 1,
+      "fuel": "Flex",
+      "amountBRL": 124644,
+      "finding": "b0e1e05b-f9ec-4db4-a445-b53ebcac49dc",
+      "candidate": "f86947cb-74db-490e-9a39-93e5e6017456",
+      "fingerprint": "bbab2b2b74d8edf66dc4142a45baf857",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005556-5",
+      "brand": "VW - VolksWagen",
+      "label": "Tera High 1.0 170 TSI Flex 12V 5p Aut",
+      "my": "2026 Flex",
+      "amount": "R$ 124.644,00",
+      "captured": "2026-12-14T18:49:35.809Z",
+      "sha256": "ecab9eee6c6d1b9df0c683b4309dafa0de8534f945b34113f51682fbe4688b9d"
+    },
+    {
+      "product": 1082,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "model": "Taos",
+      "version": "Comfortline 1.4 TGDI AT",
+      "trim": "Comfortline 250 TSI",
+      "year": 2026,
+      "production": 2026,
+      "engine": "250 TSI",
+      "cv": 150,
+      "gears": 8,
+      "litres": 1.4,
+      "fuel": "Flex",
+      "amountBRL": 168395,
+      "finding": "7949fced-8a95-41dc-8c48-cde61d7c7c35",
+      "candidate": "538199b3-a913-46d2-aa76-d5334fb48f68",
+      "fingerprint": "fc4a95e54b77ecc37e6dc05dcd72e537",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005527-1",
+      "brand": "VW - VolksWagen",
+      "label": "TAOS Comfortline 1.4 250 TSI Flex Aut.",
+      "my": "2026 Flex",
+      "amount": "R$ 168.395,00",
+      "captured": "2026-12-14T18:49:40.734Z",
+      "sha256": "3431928767208594477328cc4ad194c729a141541298e92d5f721d6a40e09727"
+    },
+    {
+      "product": 1083,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "model": "Taos",
+      "version": "Highline 1.4 TGDI AT",
+      "trim": "Highline 250 TSI",
+      "year": 2026,
+      "production": 2026,
+      "engine": "250 TSI",
+      "cv": 150,
+      "gears": 8,
+      "litres": 1.4,
+      "fuel": "Flex",
+      "amountBRL": 180216,
+      "finding": "1405f876-8318-4a37-8d29-eaf6ae288643",
+      "candidate": "d94f3fbf-c183-473e-a681-982bb3f79d1a",
+      "fingerprint": "e25268345f147a5b2b667eb1b962fac7",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005528-0",
+      "brand": "VW - VolksWagen",
+      "label": "TAOS Highline 1.4 250 TSI Flex Aut.",
+      "my": "2026 Flex",
+      "amount": "R$ 180.216,00",
+      "captured": "2026-12-14T18:49:45.629Z",
+      "sha256": "7dfae9172a93452da074141e590bea3cf870a2b9a39534ec6f01741a77a8a297"
+    },
+    {
+      "product": 1143,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "model": "Tiguan",
+      "version": "R-Line 2.0 TGDI AT",
+      "trim": "R-Line 350 TSI",
+      "year": 2026,
+      "production": 2026,
+      "engine": "350 TSI",
+      "cv": 272,
+      "gears": 8,
+      "litres": 2,
+      "fuel": "Gasolina",
+      "amountBRL": 281525,
+      "finding": "735a67c6-fdbd-4c02-813f-d6237bc7f9a7",
+      "candidate": "1e0f8d91-8cf0-4f3f-adf9-0077491cf25e",
+      "fingerprint": "afa4260dbc9c893d388b0c438df81c18",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005558-1",
+      "brand": "VW - VolksWagen",
+      "label": "TIGUAN R-Line 2.0 350 TSI 4Motion Aut.",
+      "my": "2026 Gasolina",
+      "amount": "R$ 281.525,00",
+      "captured": "2026-12-14T18:49:50.566Z",
+      "sha256": "817ca727ddec17d7d5007bf12b085101f532fd9da139f3bbeaa49436ee7e60e3"
+    },
+    {
+      "product": 1220,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "model": "Nivus",
+      "version": "Sense 1.0 TGDI AT",
+      "trim": "Sense 200 TSI",
+      "year": 2027,
+      "production": 2026,
+      "engine": "200 TSI",
+      "cv": 128,
+      "gears": 6,
+      "litres": 1,
+      "fuel": "Flex",
+      "amountBRL": 107274,
+      "finding": "eba8cea6-62a1-4fae-9cf3-eaa4d5bcebe8",
+      "candidate": "8e5adbfb-014b-4632-9162-469882e18217",
+      "fingerprint": "765f91a9ba9345e5c40ad479fa9738d4",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005548-4",
+      "brand": "VW - VolksWagen",
+      "label": "Nivus Sense 1.0 200 TSI Flex Aut.",
+      "my": "2027 Flex",
+      "amount": "R$ 107.274,00",
+      "captured": "2026-12-14T18:49:55.562Z",
+      "sha256": "6afc74cc54620c2219422cd43ec48f58a65e0d311939870e8de5f730ec7d4478"
+    },
+    {
+      "product": 1221,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "model": "Nivus",
+      "version": "Comfortline 1.0 TGDI AT",
+      "trim": "Comfortline 200 TSI",
+      "year": 2027,
+      "production": 2026,
+      "engine": "200 TSI",
+      "cv": 128,
+      "gears": 6,
+      "litres": 1,
+      "fuel": "Flex",
+      "amountBRL": 137113,
+      "finding": "44155969-8383-4fbc-afe9-7024865ccf22",
+      "candidate": "29a037db-af25-48a4-84ba-f16a2a23aa59",
+      "fingerprint": "a97fb7053f8b30535aaa44b7ece98fe8",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005525-5",
+      "brand": "VW - VolksWagen",
+      "label": "Nivus Comfortline 1.0 200 TSI Flex Aut.",
+      "my": "2027 Flex",
+      "amount": "R$ 137.113,00",
+      "captured": "2026-12-14T18:50:00.487Z",
+      "sha256": "211d5f3d24e6ab2aa025851d07118dac3fd8f916f3dfaec4c4084f1c8fff0c1e"
+    },
+    {
+      "product": 1222,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "model": "Nivus",
+      "version": "Highline 1.0 TGDI AT",
+      "trim": "Highline 200 TSI",
+      "year": 2027,
+      "production": 2026,
+      "engine": "200 TSI",
+      "cv": 128,
+      "gears": 6,
+      "litres": 1,
+      "fuel": "Flex",
+      "amountBRL": 138881,
+      "finding": "71c96a03-f2a4-4749-b903-888707ca092f",
+      "candidate": "c074e20d-2faa-4901-a8dd-8ae371d08c73",
+      "fingerprint": "597f3adb9351cd121eee7fb4e6078cc8",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005526-3",
+      "brand": "VW - VolksWagen",
+      "label": "Nivus Highline 1.0 200 TSI Flex Aut.",
+      "my": "2027 Flex",
+      "amount": "R$ 138.881,00",
+      "captured": "2026-12-14T18:50:05.396Z",
+      "sha256": "f8c961ad01ee6ded06910a770543f9921a00a5231bbbe585c5853e467be1675e"
+    },
+    {
+      "product": 1223,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "model": "Nivus",
+      "version": "GTS 1.4 TGDI AT",
+      "trim": "GTS 250 TSI",
+      "year": 2027,
+      "production": 2026,
+      "engine": "250 TSI",
+      "cv": 150,
+      "gears": 6,
+      "litres": 1.4,
+      "fuel": "Flex",
+      "amountBRL": 159759,
+      "finding": "7c9460db-5f8a-47b5-89b7-1c6412a4f45e",
+      "candidate": "340f2900-8eb0-4a4a-86d3-4435a72b87af",
+      "fingerprint": "c68f97fb55343725c4333324a61c47ac",
+      "source": "https://veiculos.fipe.org.br/",
+      "reference": "dezembro de 2026",
+      "code": "005553-0",
+      "brand": "VW - VolksWagen",
+      "label": "Nivus GTS 1.4 250 TSI Flex Aut.",
+      "my": "2027 Flex",
+      "amount": "R$ 159.759,00",
+      "captured": "2026-12-14T18:50:10.315Z",
+      "sha256": "b5dda35466dafb14508052753b01490cfb600c1e0a191b868d5533c4780f6946"
+    }
+  ],
+  "independentValuations": [
+    {
+      "id": 1075,
+      "model_year": 2026,
+      "fipe_code": "005555-7",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/11468/years/2026-5",
+      "fipe_model_label": "Tera Comfort 1.0 170 TSI Flex 12V 5p Aut",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "113726.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1076,
+      "model_year": 2026,
+      "fipe_code": "005556-5",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/11469/years/2026-5",
+      "fipe_model_label": "Tera High 1.0 170 TSI Flex 12V 5p Aut",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "124644.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1082,
+      "model_year": 2026,
+      "fipe_code": "005527-1",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/9529/years/2026-5",
+      "fipe_model_label": "TAOS Comfortline 1.4 250 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "168395.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1083,
+      "model_year": 2026,
+      "fipe_code": "005528-0",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/9530/years/2026-5",
+      "fipe_model_label": "TAOS Highline 1.4 250 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "180216.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1143,
+      "model_year": 2026,
+      "fipe_code": "005558-1",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/12004/years/2026-1",
+      "fipe_model_label": "TIGUAN R-Line 2.0 350 TSI 4Motion Aut.",
+      "fuel_code": "G",
+      "fuel": "Gasolina",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "281525.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1220,
+      "model_year": 2027,
+      "fipe_code": "005548-4",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/11068/years/2027-5",
+      "fipe_model_label": "Nivus Sense 1.0 200 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "107274.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1221,
+      "model_year": 2027,
+      "fipe_code": "005525-5",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/9150/years/2027-5",
+      "fipe_model_label": "Nivus Comfortline 1.0 200 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "137113.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1222,
+      "model_year": 2027,
+      "fipe_code": "005526-3",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/9151/years/2027-5",
+      "fipe_model_label": "Nivus Highline 1.0 200 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "138881.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    },
+    {
+      "id": 1223,
+      "model_year": 2027,
+      "fipe_code": "005553-0",
+      "source_provider": "parallelum-v2",
+      "source_url": "https://fipe.parallelum.com.br/api/v2/cars/brands/59/models/11462/years/2027-5",
+      "fipe_model_label": "Nivus GTS 1.4 250 TSI Flex Aut.",
+      "fuel_code": "F",
+      "fuel": "Flex",
+      "reference_year": 2026,
+      "reference_month": 12,
+      "valuation_brl": "159759.00",
+      "ac": null,
+      "past": 0,
+      "official": 0
+    }
+  ],
+  "productOrigins": [
+    {
+      "id": 1075,
+      "production_year": 2026,
+      "model_year": 2026,
+      "is_public": true,
+      "created_at": "2026-09-01 18:08:46.52178",
+      "updated_at": "2026-09-01 18:08:46.52178",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1076,
+      "production_year": 2026,
+      "model_year": 2026,
+      "is_public": true,
+      "created_at": "2026-09-01 18:08:46.52178",
+      "updated_at": "2026-09-01 18:08:46.52178",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1082,
+      "production_year": 2026,
+      "model_year": 2026,
+      "is_public": true,
+      "created_at": "2026-09-01 18:08:46.52178",
+      "updated_at": "2026-09-01 18:08:46.52178",
+      "selected": 0,
+      "fuel": [
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1083,
+      "production_year": 2026,
+      "model_year": 2026,
+      "is_public": true,
+      "created_at": "2026-09-01 18:08:46.52178",
+      "updated_at": "2026-09-01 18:08:46.52178",
+      "selected": 0,
+      "fuel": [
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1143,
+      "production_year": 2026,
+      "model_year": 2026,
+      "is_public": true,
+      "created_at": "2026-09-01 18:08:46.52178",
+      "updated_at": "2026-09-01 18:08:46.52178",
+      "selected": 0,
+      "fuel": [
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1220,
+      "production_year": 2026,
+      "model_year": 2027,
+      "is_public": true,
+      "created_at": "2026-09-21 18:04:44.149102",
+      "updated_at": "2026-09-21 18:04:44.149102",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1221,
+      "production_year": 2026,
+      "model_year": 2027,
+      "is_public": true,
+      "created_at": "2026-09-21 18:04:44.149102",
+      "updated_at": "2026-09-21 18:04:44.149102",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1222,
+      "production_year": 2026,
+      "model_year": 2027,
+      "is_public": true,
+      "created_at": "2026-09-21 18:04:44.149102",
+      "updated_at": "2026-09-21 18:04:44.149102",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    },
+    {
+      "id": 1223,
+      "production_year": 2026,
+      "model_year": 2027,
+      "is_public": true,
+      "created_at": "2026-09-21 18:04:44.149102",
+      "updated_at": "2026-09-21 18:04:44.149102",
+      "selected": 0,
+      "fuel": [
+        "CO_0051",
+        "OW_0002",
+        "OW_0003",
+        "OW_0006",
+        "PW_0007"
+      ]
+    }
+  ],
+  "specChecks": [
+    {
+      "id": 1075,
+      "specs": {
+        "PW_0005": "1.0000",
+        "PW_0011": "116.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 104,
+      "filled": 104,
+      "hash": "0a297dd9bb059f3d0499ef9ff719ae02"
+    },
+    {
+      "id": 1076,
+      "specs": {
+        "PW_0005": "1.0000",
+        "PW_0011": "116.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 115,
+      "filled": 115,
+      "hash": "0c9958d95722a3a7bad175246db1d738"
+    },
+    {
+      "id": 1082,
+      "specs": {
+        "PW_0005": "1.4000",
+        "PW_0011": "150.0000",
+        "PW_0020": "8.0000",
+        "PW_1045": "true"
+      },
+      "active": 132,
+      "filled": 132,
+      "hash": "f9d854649d3d4d32d138c79ee3f56994"
+    },
+    {
+      "id": 1083,
+      "specs": {
+        "PW_0005": "1.4000",
+        "PW_0011": "150.0000",
+        "PW_0020": "8.0000",
+        "PW_1045": "true"
+      },
+      "active": 137,
+      "filled": 137,
+      "hash": "40cf45797e87b15ff66bdb7d3b579f2f"
+    },
+    {
+      "id": 1143,
+      "specs": {
+        "PW_0005": "2.0000",
+        "PW_0011": "272.0000",
+        "PW_0020": "8.0000",
+        "PW_0041": "true",
+        "PW_1045": "true"
+      },
+      "active": 166,
+      "filled": 166,
+      "hash": "af358a10f7ad98aa7c22e4fdceb0a2fd"
+    },
+    {
+      "id": 1220,
+      "specs": {
+        "PW_0005": "1.0000",
+        "PW_0011": "128.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 105,
+      "filled": 105,
+      "hash": "969ba5b115b67d5cde12b55cc10e38f3"
+    },
+    {
+      "id": 1221,
+      "specs": {
+        "PW_0005": "1.0000",
+        "PW_0011": "128.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 116,
+      "filled": 116,
+      "hash": "c740a3d55b056b3d4ba0876f2aa908ed"
+    },
+    {
+      "id": 1222,
+      "specs": {
+        "PW_0005": "1.0000",
+        "PW_0011": "128.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 123,
+      "filled": 123,
+      "hash": "7ce831570f5f3018a154af4d94fc30aa"
+    },
+    {
+      "id": 1223,
+      "specs": {
+        "PW_0005": "1.4000",
+        "PW_0011": "150.0000",
+        "PW_0020": "6.0000",
+        "PW_1045": "true"
+      },
+      "active": 131,
+      "filled": 131,
+      "hash": "41abaa2460ab51b79708138c8f25ab83"
+    }
+  ],
+  "sourcesBefore": [
+    {
+      "id": 1075,
+      "model_year": 2026,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1076,
+      "model_year": 2026,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1082,
+      "model_year": 2026,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1083,
+      "model_year": 2026,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1143,
+      "model_year": 2026,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1220,
+      "model_year": 2027,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1221,
+      "model_year": 2027,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1222,
+      "model_year": 2027,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    },
+    {
+      "id": 1223,
+      "model_year": 2027,
+      "offers": null,
+      "observations": 0,
+      "sources": 0
+    }
+  ],
+  "dependenciesBefore": [
+    {
+      "id": 1075,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1076,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1082,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1083,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1143,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1220,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1221,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1222,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    },
+    {
+      "id": 1223,
+      "state": "READY",
+      "reviews": 0,
+      "cases": 0,
+      "prior_accepted": 0,
+      "prior_my": 0,
+      "years": 0
+    }
+  ],
+  "pilot": [
+    {
+      "now": "2026-12-14 18:56:03.945227+00",
+      "policy": {
+        "day": 1,
+        "mode": "SUPERVISED",
+        "month": 10,
+        "slots": 1,
+        "paused": false,
+        "enabled": false,
+        "version": 598,
+        "agentDay": 0.5,
+        "brandSlots": 1
+      },
+      "agents": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": true,
+        "MMV_DISCOVERY": true,
+        "FIPE_DISCOVERY": true,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": true,
+        "PRICE_INTELLIGENCE": true,
+        "GENERATION_CLASSIFIER": false
+      },
+      "schedules": {
+        "PRODUCT_YEAR": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "MMV_DISCOVERY": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "FIPE_DISCOVERY": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "BRAND_CONNECTOR": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "SPEC_INTELLIGENCE": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        },
+        "PRICE_INTELLIGENCE": {
+          "hour": 0,
+          "autoRun": true,
+          "frequency": 0
+        }
+      },
+      "vw": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": false,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": false
+        },
+        "enabled": true
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "55d49b91-37f3-44ca-b4b8-5b6312251136",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1075",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:05.41051+00",
+      "completed_at": "2026-12-14 18:56:06.203589+00",
+      "run_id": "ed92ff8f-3fcf-4195-afda-92e1ebb5773e",
+      "error": null,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b285dee5-244a-491f-a330-95eb67f0ced7",
+            "receipt": null,
+            "modelYear": 2026,
+            "productId": 1075,
+            "canonicalId": "07318859-aeea-4ef0-ac28-a1521b24cb1b"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "66ee5dc6-233d-445d-bf93-90d1e50bb2c5",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1076",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:06.67719+00",
+      "completed_at": "2026-12-14 18:56:07.23902+00",
+      "run_id": "a9e8455f-0fb6-4dbe-acd6-051b4a153cf0",
+      "error": null,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+            "receipt": null,
+            "modelYear": 2026,
+            "productId": 1076,
+            "canonicalId": "110bdfd3-63b3-4ca5-9824-f2242f230216"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "c672b5ee-8e6b-4dcf-9c18-fd1001b37923",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1082",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:07.62621+00",
+      "completed_at": "2026-12-14 18:56:08.192827+00",
+      "run_id": "8b3be47a-5d2b-40b7-9865-23bda770d677",
+      "error": null,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+            "receipt": null,
+            "modelYear": 2026,
+            "productId": 1082,
+            "canonicalId": "4849382a-bfba-4d8e-8a2a-54c955bb0c1a"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "9266d586-c81a-4453-865b-61ffc794964f",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1083",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:08.58568+00",
+      "completed_at": "2026-12-14 18:56:09.183599+00",
+      "run_id": "ed619e2c-81c5-4549-b06b-41b21608340b",
+      "error": null,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+            "receipt": null,
+            "modelYear": 2026,
+            "productId": 1083,
+            "canonicalId": "8069dbfa-a938-46f6-87af-f9ca7209792e"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "1030c7f1-16fd-42a4-aefc-815a5a7bcc45",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1143",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:09.546882+00",
+      "completed_at": "2026-12-14 18:56:10.147602+00",
+      "run_id": "40ec4244-97fa-44cf-a91b-3b4b09c05008",
+      "error": null,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+            "receipt": null,
+            "modelYear": 2026,
+            "productId": 1143,
+            "canonicalId": "50a2664f-bd92-4c16-873e-4e47fdbd4d8f"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "b4a38f65-5829-49e2-b6cf-efbe5095a7b2",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1220",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:10.392073+00",
+      "completed_at": "2026-12-14 18:56:10.993081+00",
+      "run_id": "2b4be253-a010-448a-b0b9-0ac4f503df5b",
+      "error": null,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+            "receipt": null,
+            "modelYear": 2027,
+            "productId": 1220,
+            "canonicalId": "76994652-cd79-4aa0-9674-576f94ed0fe1"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "24b46777-24bd-49a8-b5f4-7e46cf868ad2",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1221",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:11.207999+00",
+      "completed_at": "2026-12-14 18:56:11.803341+00",
+      "run_id": "86c01b14-a6e9-45ff-86aa-b4041c0b48a9",
+      "error": null,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+            "receipt": null,
+            "modelYear": 2027,
+            "productId": 1221,
+            "canonicalId": "74559caf-0596-47cf-a0fd-191df662ab9a"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "ca3191ca-9cef-4cd7-8eb7-9606dc5abdfd",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1222",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:12.004893+00",
+      "completed_at": "2026-12-14 18:56:12.605829+00",
+      "run_id": "1830ebbf-dd27-4b8f-bf92-f0d848e277ed",
+      "error": null,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+            "receipt": null,
+            "modelYear": 2027,
+            "productId": 1222,
+            "canonicalId": "b2bd2602-1293-4941-bec2-a5d7c4064bf1"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "35bca521-e5a1-441d-a114-39ff47870cff",
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "product": "1223",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:12.990581+00",
+      "completed_at": "2026-12-14 18:56:13.626919+00",
+      "run_id": "f572adf4-d7d3-434b-a4aa-705e91496ee7",
+      "error": null,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "run_mode": "OFFICIAL_FIPE_EXACT_MATCH",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+            "receipt": null,
+            "modelYear": 2027,
+            "productId": 1223,
+            "canonicalId": "50710026-03f9-4d72-a758-1514965efbc9"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "f030a480-f628-4fe9-982b-93e0430e4d5e",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1075",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:13.863126+00",
+      "completed_at": "2026-12-14 18:56:14.6713+00",
+      "run_id": "bbe8c06f-0828-47c4-bdc3-6056391030bd",
+      "error": null,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b285dee5-244a-491f-a330-95eb67f0ced7",
+            "receipt": "eeaf0af6-ee36-4be3-bd6c-7abb100b59de",
+            "modelYear": 2026,
+            "productId": 1075,
+            "canonicalId": "041fa909-63ba-42f7-8339-5fbca6f26c59"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "94b8c2a4-24a1-4404-b20b-39ad4c1ac82f",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1076",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:14.944027+00",
+      "completed_at": "2026-12-14 18:56:15.801668+00",
+      "run_id": "f6a3d813-cd0a-4250-970b-afe5a34bb923",
+      "error": null,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+            "receipt": "60503878-bb4a-424a-b596-9f4e9fec3371",
+            "modelYear": 2026,
+            "productId": 1076,
+            "canonicalId": "091f2539-3b18-40f7-9792-d6f1a7dd4ce3"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "d825fd43-ee82-48f3-a58f-d06af861a4fc",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1082",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:16.256856+00",
+      "completed_at": "2026-12-14 18:56:17.182215+00",
+      "run_id": "306820ff-6ed0-42a0-a47b-0f799f1e2517",
+      "error": null,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+            "receipt": "73cdbcd6-e66a-4275-a854-066969c3a676",
+            "modelYear": 2026,
+            "productId": 1082,
+            "canonicalId": "be278b54-0575-4ada-bebd-6ed40eadeac5"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "312b7f80-c981-4d57-a197-ba1e7dfafed2",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1083",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:17.515884+00",
+      "completed_at": "2026-12-14 18:56:18.46791+00",
+      "run_id": "33aa2c8b-8937-411f-8f44-c5c4fee44ed6",
+      "error": null,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+            "receipt": "3ae8d355-7d73-48af-9472-e73ae380338b",
+            "modelYear": 2026,
+            "productId": 1083,
+            "canonicalId": "54975fae-211d-4df4-bd17-90a6dd51841f"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "77c478e0-f6b7-4f4a-9b2c-ad6cfbcca910",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1143",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:18.728895+00",
+      "completed_at": "2026-12-14 18:56:19.576141+00",
+      "run_id": "2a56d2ee-95b5-4ad6-9a87-f7200f0109d4",
+      "error": null,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+            "receipt": "3390b239-36a5-41a3-b88f-b6ee7bc0a604",
+            "modelYear": 2026,
+            "productId": 1143,
+            "canonicalId": "a91e8925-ffa6-44ba-bac4-1abccfb7f5b8"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "a4535b41-c0f0-4064-9728-efab51361632",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1220",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:20.026781+00",
+      "completed_at": "2026-12-14 18:56:20.938462+00",
+      "run_id": "600d38e8-c639-4c93-925a-68d620ded98f",
+      "error": null,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+            "receipt": "e41d9800-71b7-4464-90b4-8455f071a4d3",
+            "modelYear": 2027,
+            "productId": 1220,
+            "canonicalId": "b761d22f-063a-4927-98df-c4468e824826"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "37a6a3d6-7bf2-4e9f-afda-ff9de1f328cd",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1221",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:21.363978+00",
+      "completed_at": "2026-12-14 18:56:22.322125+00",
+      "run_id": "32963d9a-d377-4a59-a9a5-5288f4b67eed",
+      "error": null,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+            "receipt": "6a435e3f-f3cd-4eca-8d60-a185bae4d361",
+            "modelYear": 2027,
+            "productId": 1221,
+            "canonicalId": "4ee4c0fd-1f4d-4efc-83e2-2b12dc20615d"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "f9a18842-af8d-4807-95df-2208e7350de6",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1222",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:22.588659+00",
+      "completed_at": "2026-12-14 18:56:23.501863+00",
+      "run_id": "5af1e82e-6e8f-4642-b3de-190a058e5b3f",
+      "error": null,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+            "receipt": "f05e7d06-34a5-4328-a345-5b305edbf925",
+            "modelYear": 2027,
+            "productId": 1222,
+            "canonicalId": "c5815169-1cc7-42f8-9d59-f6fc85cd5c50"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "9e09f570-d1eb-4c11-a75e-efc275219a68",
+      "job_type": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "product": "1223",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:23.777973+00",
+      "completed_at": "2026-12-14 18:56:24.725276+00",
+      "run_id": "0cc56643-d3d5-4691-9e17-1fa7c29cead8",
+      "error": null,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "run_mode": "OFFICIAL_FIPE_AND_EXISTING_PRODUCT",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+            "receipt": "4775eef8-3fb0-4cfd-ab3b-f113529b7f5d",
+            "modelYear": 2027,
+            "productId": 1223,
+            "canonicalId": "a823d6fe-583b-4c1b-9387-ef0c2b929295"
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "a93c6da6-0f8e-4eab-b33d-558ba0cde29e",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1075",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:25.017369+00",
+      "completed_at": "2026-12-14 18:56:26.092507+00",
+      "run_id": "36377151-a94c-4271-9345-22826f61923a",
+      "error": null,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b285dee5-244a-491f-a330-95eb67f0ced7",
+            "receipt": {
+              "hash": "0a297dd9bb059f3d0499ef9ff719ae02",
+              "count": 104
+            },
+            "modelYear": 2026,
+            "productId": 1075,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "90d49f9f-4de0-48b5-8b12-38c37eabb084",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1076",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:26.37346+00",
+      "completed_at": "2026-12-14 18:56:27.369726+00",
+      "run_id": "f903757b-7e31-42df-a6e4-4edef1df11ed",
+      "error": null,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+            "receipt": {
+              "hash": "0c9958d95722a3a7bad175246db1d738",
+              "count": 115
+            },
+            "modelYear": 2026,
+            "productId": 1076,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "7eab3250-f761-46f7-87ec-b1ed1248a61c",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1082",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:27.859499+00",
+      "completed_at": "2026-12-14 18:56:28.871879+00",
+      "run_id": "53342eda-bba1-45d2-a8b6-d9c87cbaf0ec",
+      "error": null,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+            "receipt": {
+              "hash": "f9d854649d3d4d32d138c79ee3f56994",
+              "count": 132
+            },
+            "modelYear": 2026,
+            "productId": 1082,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "d353c612-9f77-4afa-880a-94fac1d90d7c",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1083",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:29.135525+00",
+      "completed_at": "2026-12-14 18:56:30.275399+00",
+      "run_id": "f487e5d1-df58-4c14-913b-072d88d541b6",
+      "error": null,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+            "receipt": {
+              "hash": "40cf45797e87b15ff66bdb7d3b579f2f",
+              "count": 137
+            },
+            "modelYear": 2026,
+            "productId": 1083,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "39bfa185-8367-46fa-ba32-6987cb7e73b0",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1143",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:30.581521+00",
+      "completed_at": "2026-12-14 18:56:31.764204+00",
+      "run_id": "7baf161a-a0a0-4a1f-b65b-02593501f134",
+      "error": null,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+            "receipt": {
+              "hash": "af358a10f7ad98aa7c22e4fdceb0a2fd",
+              "count": 166
+            },
+            "modelYear": 2026,
+            "productId": 1143,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "64e18f3e-c734-47d0-b18e-9c078997a1d6",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1220",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:32.02397+00",
+      "completed_at": "2026-12-14 18:56:33.213041+00",
+      "run_id": "3f128e7f-1a1c-4191-8919-6718b12842a3",
+      "error": null,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+            "receipt": {
+              "hash": "969ba5b115b67d5cde12b55cc10e38f3",
+              "count": 105
+            },
+            "modelYear": 2027,
+            "productId": 1220,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "58ec48bc-984f-4b60-bbf2-d8566d3a78a1",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1221",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:33.476094+00",
+      "completed_at": "2026-12-14 18:56:34.73484+00",
+      "run_id": "f4e52274-9f74-4b3a-9ea9-9af044874e1f",
+      "error": null,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+            "receipt": {
+              "hash": "c740a3d55b056b3d4ba0876f2aa908ed",
+              "count": 116
+            },
+            "modelYear": 2027,
+            "productId": 1221,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "a8e43fb8-d4f4-4d85-843c-02f85e7b273b",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1222",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:34.990862+00",
+      "completed_at": "2026-12-14 18:56:36.319034+00",
+      "run_id": "3b0f012f-b22e-4fbf-9cef-66b931de4fb0",
+      "error": null,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+            "receipt": {
+              "hash": "7ce831570f5f3018a154af4d94fc30aa",
+              "count": 123
+            },
+            "modelYear": 2027,
+            "productId": 1222,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "f7a9444b-6a3d-4357-a285-611e227591e5",
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1223",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:36.605303+00",
+      "completed_at": "2026-12-14 18:56:38.004243+00",
+      "run_id": "170649a3-918e-4069-b4fe-bdadefc2440f",
+      "error": null,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "run_mode": "REUSED_ACTIVE_PRODUCT_SPECS",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+            "receipt": {
+              "hash": "41abaa2460ab51b79708138c8f25ab83",
+              "count": 131
+            },
+            "modelYear": 2027,
+            "productId": 1223,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "b6c8282a-294f-4487-8325-35e56913de21",
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1075",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:38.274574+00",
+      "completed_at": "2026-12-14 18:56:39.636348+00",
+      "run_id": "c7f183fc-999a-4f46-ba74-eca3af5d2731",
+      "error": null,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "run_mode": "REUSED_PUBLISHED_MSRP",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b285dee5-244a-491f-a330-95eb67f0ced7",
+            "receipt": {
+              "id": 2544,
+              "BRL": 131390,
+              "from": "2026-03-01",
+              "source": "manual"
+            },
+            "modelYear": 2026,
+            "productId": 1075,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "27900501-67c5-49c0-b398-02e4cde3091b",
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1076",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:40.092987+00",
+      "completed_at": "2026-12-14 18:56:41.551531+00",
+      "run_id": "43d3f383-c705-4d6f-9ff4-932ac423831f",
+      "error": null,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "run_mode": "REUSED_PUBLISHED_MSRP",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+            "receipt": {
+              "id": 2546,
+              "BRL": 144390,
+              "from": "2026-03-01",
+              "source": "manual"
+            },
+            "modelYear": 2026,
+            "productId": 1076,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "7fd36fef-dd4e-4f19-ad0a-7f707a4f434c",
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1082",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:41.94711+00",
+      "completed_at": "2026-12-14 18:56:43.422421+00",
+      "run_id": "c1aeb8c1-9f1f-439e-997e-43a94e12360d",
+      "error": null,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "run_mode": "REUSED_PUBLISHED_MSRP",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+            "receipt": {
+              "id": 2571,
+              "BRL": 199990,
+              "from": "2026-07-01",
+              "source": "manual"
+            },
+            "modelYear": 2026,
+            "productId": 1082,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "d2021e88-7660-4631-ad02-82410810a4cd",
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1083",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:43.821464+00",
+      "completed_at": "2026-12-14 18:56:45.47781+00",
+      "run_id": "2995e9a3-6a4d-40d1-ae75-99281799b8e9",
+      "error": null,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "run_mode": "REUSED_PUBLISHED_MSRP",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+            "receipt": {
+              "id": 2574,
+              "BRL": 214490,
+              "from": "2026-07-01",
+              "source": "manual"
+            },
+            "modelYear": 2026,
+            "productId": 1083,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    },
+    {
+      "id": "1bdb7bd0-271c-4ae0-8a01-11e22a01c3f9",
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "Volkswagen",
+      "product": "1143",
+      "status": "COMPLETED",
+      "claimed_at": "2026-12-14 18:56:45.93226+00",
+      "completed_at": "2026-12-14 18:56:47.569457+00",
+      "run_id": "e1d6552a-f56a-4c91-8222-52722918e55c",
+      "error": null,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "run_mode": "REUSED_PUBLISHED_MSRP",
+      "summary": {
+        "aiCalls": 0,
+        "products": [
+          {
+            "mmvId": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+            "receipt": {
+              "id": 2689,
+              "BRL": 299990,
+              "from": "2026-04-01",
+              "source": "manual"
+            },
+            "modelYear": 2026,
+            "productId": 1143,
+            "canonicalId": null
+          }
+        ],
+        "humanDecision": false,
+        "officialSources": 1,
+        "estimatedCostUsd": 0
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "id": 1075,
+      "mmv": "b285dee5-244a-491f-a330-95eb67f0ced7",
+      "model": "Tera",
+      "label": "Tera Comfort",
+      "py": 2026,
+      "my": 2026,
+      "year_id": "041fa909-63ba-42f7-8339-5fbca6f26c59",
+      "my_status": "ACTIVE",
+      "fipe_code": "005555-7",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2026,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 104,
+      "msrp": "131390.00"
+    },
+    {
+      "id": 1076,
+      "mmv": "b5d139dd-a7f7-4441-b957-fcd22eb28d37",
+      "model": "Tera",
+      "label": "Tera High",
+      "py": 2026,
+      "my": 2026,
+      "year_id": "091f2539-3b18-40f7-9792-d6f1a7dd4ce3",
+      "my_status": "ACTIVE",
+      "fipe_code": "005556-5",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2026,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 115,
+      "msrp": "144390.00"
+    },
+    {
+      "id": 1082,
+      "mmv": "4673b3d8-f02c-4619-8d26-86506ff6dd52",
+      "model": "Taos",
+      "label": "Comfortline 250 TSI",
+      "py": 2026,
+      "my": 2026,
+      "year_id": "be278b54-0575-4ada-bebd-6ed40eadeac5",
+      "my_status": "ACTIVE",
+      "fipe_code": "005527-1",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2026,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 132,
+      "msrp": "199990.00"
+    },
+    {
+      "id": 1083,
+      "mmv": "6f9e03c2-fe30-4421-85b1-500c7b710624",
+      "model": "Taos",
+      "label": "Highline 250 TSI",
+      "py": 2026,
+      "my": 2026,
+      "year_id": "54975fae-211d-4df4-bd17-90a6dd51841f",
+      "my_status": "ACTIVE",
+      "fipe_code": "005528-0",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2026,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 137,
+      "msrp": "214490.00"
+    },
+    {
+      "id": 1143,
+      "mmv": "85a70ae9-8a14-438c-aa9e-3d0e39d21f52",
+      "model": "Tiguan",
+      "label": "R-Line 350 TSI",
+      "py": 2026,
+      "my": 2026,
+      "year_id": "a91e8925-ffa6-44ba-bac4-1abccfb7f5b8",
+      "my_status": "ACTIVE",
+      "fipe_code": "005558-1",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2026,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 166,
+      "msrp": "299990.00"
+    },
+    {
+      "id": 1220,
+      "mmv": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "model": "Nivus",
+      "label": "Sense 200 TSI",
+      "py": 2026,
+      "my": 2027,
+      "year_id": "b761d22f-063a-4927-98df-c4468e824826",
+      "my_status": "ACTIVE",
+      "fipe_code": "005548-4",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2027,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 105,
+      "msrp": null
+    },
+    {
+      "id": 1221,
+      "mmv": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "model": "Nivus",
+      "label": "Comfortline 200 TSI",
+      "py": 2026,
+      "my": 2027,
+      "year_id": "4ee4c0fd-1f4d-4efc-83e2-2b12dc20615d",
+      "my_status": "ACTIVE",
+      "fipe_code": "005525-5",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2027,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 116,
+      "msrp": null
+    },
+    {
+      "id": 1222,
+      "mmv": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "model": "Nivus",
+      "label": "Highline 200 TSI",
+      "py": 2026,
+      "my": 2027,
+      "year_id": "c5815169-1cc7-42f8-9d59-f6fc85cd5c50",
+      "my_status": "ACTIVE",
+      "fipe_code": "005526-3",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2027,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 123,
+      "msrp": null
+    },
+    {
+      "id": 1223,
+      "mmv": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "model": "Nivus",
+      "label": "GTS 250 TSI",
+      "py": 2026,
+      "my": 2027,
+      "year_id": "a823d6fe-583b-4c1b-9387-ef0c2b929295",
+      "my_status": "ACTIVE",
+      "fipe_code": "005553-0",
+      "decision": "ACCEPT",
+      "mapping": "CONFIRMED",
+      "source_kind": "FIPE",
+      "model_year_hint": 2027,
+      "my_node": "APPLIED",
+      "fipe_node": "APPLIED",
+      "review_case": "APPROVED",
+      "blocked": "false",
+      "human_reviews": 0,
+      "open_years": 0,
+      "year_count": 1,
+      "specs": 131,
+      "msrp": null
+    }
+  ],
+  "metrics": [
+    {
+      "jobs": 32,
+      "runs": 32,
+      "scopes": 32,
+      "overlap": 0,
+      "complete": 32,
+      "gate_checks": 0,
+      "pending": 0,
+      "reserves": 0,
+      "applications": 18,
+      "active": 0,
+      "errors": 0
+    }
+  ],
+  "after": [
+    {
+      "recorded": "2026-12-14 18:57:26.420405+00",
+      "products": 41,
+      "active": 16,
+      "linked": 9,
+      "product_hash": "40074aad546c09e9d7eebb320fbba55d",
+      "specs": 1916,
+      "filled": 1916,
+      "specs_hash": "5f20de52d3015b3d155674af7b4c8191",
+      "prices": 115,
+      "price_hash": "80aae667484ba09e4881eeda21db0884",
+      "findings": 209,
+      "finding_hash": "4db1940121a011bb3ac1650af8a8aa74",
+      "mmvs": 9,
+      "flight": [
+        {
+          "key": "VOLKSWAGEN",
+          "name": "Volkswagen",
+          "pending": 0,
+          "reviews": 138,
+          "completed": 48,
+          "lastDiscovery": "2026-10-05T20:22:04.278363+00:00",
+          "lastExecution": "2026-12-14T18:56:47.569457+00:00"
+        }
+      ]
+    }
+  ],
+  "restored": [
+    {
+      "version": 599,
+      "mode": "DISABLED",
+      "paused": true,
+      "month_usd": "10.000000",
+      "day_usd": "1.000000",
+      "agent_day_usd": "0.500000",
+      "global_slots": 1,
+      "restored": true,
+      "active": 0,
+      "gate": false,
+      "reserves": 63,
+      "hash": "85f623c5f9a169b1c4c68c1c96da8651",
+      "usage": 100
+    }
+  ],
+  "logsUTC": [
+    [
+      "2026-12-14T18:56:12.373821418Z",
+      "[agent-worker] claimed 55d49b91-37f3-44ca-b4b8-5b6312251136 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373827038Z",
+      "[agent-job] 55d49b91-37f3-44ca-b4b8-5b6312251136 VW catalog evidence committed FIPE_DISCOVERY ed92ff8f-3fcf-4195-afda-92e1ebb5773e"
+    ],
+    [
+      "2026-12-14T18:56:12.373831978Z",
+      "[agent-worker] claimed 66ee5dc6-233d-445d-bf93-90d1e50bb2c5 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373837038Z",
+      "[agent-job] 66ee5dc6-233d-445d-bf93-90d1e50bb2c5 VW catalog evidence committed FIPE_DISCOVERY a9e8455f-0fb6-4dbe-acd6-051b4a153cf0"
+    ],
+    [
+      "2026-12-14T18:56:12.373842368Z",
+      "[agent-worker] claimed c672b5ee-8e6b-4dcf-9c18-fd1001b37923 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373847987Z",
+      "[agent-job] c672b5ee-8e6b-4dcf-9c18-fd1001b37923 VW catalog evidence committed FIPE_DISCOVERY 8b3be47a-5d2b-40b7-9865-23bda770d677"
+    ],
+    [
+      "2026-12-14T18:56:12.373852417Z",
+      "[agent-worker] claimed 9266d586-c81a-4453-865b-61ffc794964f Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373856997Z",
+      "[agent-job] 9266d586-c81a-4453-865b-61ffc794964f VW catalog evidence committed FIPE_DISCOVERY ed619e2c-81c5-4549-b06b-41b21608340b"
+    ],
+    [
+      "2026-12-14T18:56:12.373908347Z",
+      "[agent-worker] claimed 1030c7f1-16fd-42a4-aefc-815a5a7bcc45 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373918237Z",
+      "[agent-job] 1030c7f1-16fd-42a4-aefc-815a5a7bcc45 VW catalog evidence committed FIPE_DISCOVERY 40ec4244-97fa-44cf-a91b-3b4b09c05008"
+    ],
+    [
+      "2026-12-14T18:56:12.373931966Z",
+      "[agent-worker] claimed b4a38f65-5829-49e2-b6cf-efbe5095a7b2 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373939416Z",
+      "[agent-job] b4a38f65-5829-49e2-b6cf-efbe5095a7b2 VW catalog evidence committed FIPE_DISCOVERY 2b4be253-a010-448a-b0b9-0ac4f503df5b"
+    ],
+    [
+      "2026-12-14T18:56:12.373944796Z",
+      "[agent-worker] claimed 24b46777-24bd-49a8-b5f4-7e46cf868ad2 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:12.373950076Z",
+      "[agent-job] 24b46777-24bd-49a8-b5f4-7e46cf868ad2 VW catalog evidence committed FIPE_DISCOVERY 86c01b14-a6e9-45ff-86aa-b4041c0b48a9"
+    ],
+    [
+      "2026-12-14T18:56:12.499898743Z",
+      "[agent-worker] claimed ca3191ca-9cef-4cd7-8eb7-9606dc5abdfd Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:13.391485216Z",
+      "[agent-job] ca3191ca-9cef-4cd7-8eb7-9606dc5abdfd VW catalog evidence committed FIPE_DISCOVERY 1830ebbf-dd27-4b8f-bf92-f0d848e277ed"
+    ],
+    [
+      "2026-12-14T18:56:13.511205955Z",
+      "[agent-worker] claimed 35bca521-e5a1-441d-a114-39ff47870cff Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:14.506830021Z",
+      "[agent-job] 35bca521-e5a1-441d-a114-39ff47870cff VW catalog evidence committed FIPE_DISCOVERY f572adf4-d7d3-434b-a4aa-705e91496ee7"
+    ],
+    [
+      "2026-12-14T18:56:14.564919146Z",
+      "[agent-worker] claimed f030a480-f628-4fe9-982b-93e0430e4d5e Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:15.352718099Z",
+      "[agent-job] f030a480-f628-4fe9-982b-93e0430e4d5e VW catalog evidence committed PRODUCT_YEAR bbe8c06f-0828-47c4-bdc3-6056391030bd"
+    ],
+    [
+      "2026-12-14T18:56:15.680427008Z",
+      "[agent-worker] claimed 94b8c2a4-24a1-4404-b20b-39ad4c1ac82f Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:16.486223923Z",
+      "[agent-job] 94b8c2a4-24a1-4404-b20b-39ad4c1ac82f VW catalog evidence committed PRODUCT_YEAR f6a3d813-cd0a-4250-970b-afe5a34bb923"
+    ],
+    [
+      "2026-12-14T18:56:17.327313758Z",
+      "[agent-worker] claimed d825fd43-ee82-48f3-a58f-d06af861a4fc Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:17.385981290Z",
+      "[agent-job] d825fd43-ee82-48f3-a58f-d06af861a4fc VW catalog evidence committed PRODUCT_YEAR 306820ff-6ed0-42a0-a47b-0f799f1e2517"
+    ],
+    [
+      "2026-12-14T18:56:18.504254119Z",
+      "[agent-worker] claimed 312b7f80-c981-4d57-a197-ba1e7dfafed2 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:18.629433335Z",
+      "[agent-job] 312b7f80-c981-4d57-a197-ba1e7dfafed2 VW catalog evidence committed PRODUCT_YEAR 33aa2c8b-8937-411f-8f44-c5c4fee44ed6"
+    ],
+    [
+      "2026-12-14T18:56:19.494680536Z",
+      "[agent-worker] claimed 77c478e0-f6b7-4f4a-9b2c-ad6cfbcca910 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:20.483081429Z",
+      "[agent-job] 77c478e0-f6b7-4f4a-9b2c-ad6cfbcca910 VW catalog evidence committed PRODUCT_YEAR 2a56d2ee-95b5-4ad6-9a87-f7200f0109d4"
+    ],
+    [
+      "2026-12-14T18:56:21.574720556Z",
+      "[agent-worker] claimed a4535b41-c0f0-4064-9728-efab51361632 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:21.574725196Z",
+      "[agent-job] a4535b41-c0f0-4064-9728-efab51361632 VW catalog evidence committed PRODUCT_YEAR 600d38e8-c639-4c93-925a-68d620ded98f"
+    ],
+    [
+      "2026-12-14T18:56:22.526271143Z",
+      "[agent-worker] claimed 37a6a3d6-7bf2-4e9f-afda-ff9de1f328cd Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:22.526274603Z",
+      "[agent-job] 37a6a3d6-7bf2-4e9f-afda-ff9de1f328cd VW catalog evidence committed PRODUCT_YEAR 32963d9a-d377-4a59-a9a5-5288f4b67eed"
+    ],
+    [
+      "2026-12-14T18:56:23.401570135Z",
+      "[agent-worker] claimed f9a18842-af8d-4807-95df-2208e7350de6 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:23.668599673Z",
+      "[agent-job] f9a18842-af8d-4807-95df-2208e7350de6 VW catalog evidence committed PRODUCT_YEAR 5af1e82e-6e8f-4642-b3de-190a058e5b3f"
+    ],
+    [
+      "2026-12-14T18:56:24.608068742Z",
+      "[agent-worker] claimed 9e09f570-d1eb-4c11-a75e-efc275219a68 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:25.622883048Z",
+      "[agent-job] 9e09f570-d1eb-4c11-a75e-efc275219a68 VW catalog evidence committed PRODUCT_YEAR 0cc56643-d3d5-4691-9e17-1fa7c29cead8"
+    ],
+    [
+      "2026-12-14T18:56:26.635009304Z",
+      "[agent-worker] claimed a93c6da6-0f8e-4eab-b33d-558ba0cde29e Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:26.635014034Z",
+      "[agent-job] a93c6da6-0f8e-4eab-b33d-558ba0cde29e VW catalog evidence committed SPEC_INTELLIGENCE 36377151-a94c-4271-9345-22826f61923a"
+    ],
+    [
+      "2026-12-14T18:56:27.520881847Z",
+      "[agent-worker] claimed 90d49f9f-4de0-48b5-8b12-38c37eabb084 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:27.535174784Z",
+      "[agent-job] 90d49f9f-4de0-48b5-8b12-38c37eabb084 VW catalog evidence committed SPEC_INTELLIGENCE f903757b-7e31-42df-a6e4-4edef1df11ed"
+    ],
+    [
+      "2026-12-14T18:56:28.784859294Z",
+      "[agent-worker] claimed 7eab3250-f761-46f7-87ec-b1ed1248a61c Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:29.535783712Z",
+      "[agent-job] 7eab3250-f761-46f7-87ec-b1ed1248a61c VW catalog evidence committed SPEC_INTELLIGENCE 53342eda-bba1-45d2-a8b6-d9c87cbaf0ec"
+    ],
+    [
+      "2026-12-14T18:56:30.556541352Z",
+      "[agent-worker] claimed d353c612-9f77-4afa-880a-94fac1d90d7c Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:30.556544462Z",
+      "[agent-job] d353c612-9f77-4afa-880a-94fac1d90d7c VW catalog evidence committed SPEC_INTELLIGENCE f487e5d1-df58-4c14-913b-072d88d541b6"
+    ],
+    [
+      "2026-12-14T18:56:31.675343404Z",
+      "[agent-worker] claimed 39bfa185-8367-46fa-ba32-6987cb7e73b0 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:32.533608082Z",
+      "[agent-job] 39bfa185-8367-46fa-ba32-6987cb7e73b0 VW catalog evidence committed SPEC_INTELLIGENCE 7baf161a-a0a0-4a1f-b65b-02593501f134"
+    ],
+    [
+      "2026-12-14T18:56:33.588164227Z",
+      "[agent-worker] claimed 64e18f3e-c734-47d0-b18e-9c078997a1d6 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:33.588167457Z",
+      "[agent-job] 64e18f3e-c734-47d0-b18e-9c078997a1d6 VW catalog evidence committed SPEC_INTELLIGENCE 3f128e7f-1a1c-4191-8919-6718b12842a3"
+    ],
+    [
+      "2026-12-14T18:56:34.624442968Z",
+      "[agent-worker] claimed 58ec48bc-984f-4b60-bbf2-d8566d3a78a1 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:36.008658513Z",
+      "[agent-job] 58ec48bc-984f-4b60-bbf2-d8566d3a78a1 VW catalog evidence committed SPEC_INTELLIGENCE f4e52274-9f74-4b3a-9ea9-9af044874e1f"
+    ],
+    [
+      "2026-12-14T18:56:37.013406737Z",
+      "[agent-worker] claimed a8e43fb8-d4f4-4d85-843c-02f85e7b273b Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:37.013411656Z",
+      "[agent-job] a8e43fb8-d4f4-4d85-843c-02f85e7b273b VW catalog evidence committed SPEC_INTELLIGENCE 3b0f012f-b22e-4fbf-9cef-66b931de4fb0"
+    ],
+    [
+      "2026-12-14T18:56:37.877922973Z",
+      "[agent-worker] claimed f7a9444b-6a3d-4357-a285-611e227591e5 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:38.681324392Z",
+      "[agent-job] f7a9444b-6a3d-4357-a285-611e227591e5 VW catalog evidence committed SPEC_INTELLIGENCE 170649a3-918e-4069-b4fe-bdadefc2440f"
+    ],
+    [
+      "2026-12-14T18:56:39.706661740Z",
+      "[agent-worker] claimed b6c8282a-294f-4487-8325-35e56913de21 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:39.946891513Z",
+      "[agent-job] b6c8282a-294f-4487-8325-35e56913de21 VW catalog evidence committed PRICE_INTELLIGENCE c7f183fc-999a-4f46-ba74-eca3af5d2731"
+    ],
+    [
+      "2026-12-14T18:56:41.688471302Z",
+      "[agent-worker] claimed 27900501-67c5-49c0-b398-02e4cde3091b Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:41.851169990Z",
+      "[agent-job] 27900501-67c5-49c0-b398-02e4cde3091b VW catalog evidence committed PRICE_INTELLIGENCE 43d3f383-c705-4d6f-9ff4-932ac423831f"
+    ],
+    [
+      "2026-12-14T18:56:43.750892080Z",
+      "[agent-worker] claimed 7fd36fef-dd4e-4f19-ad0a-7f707a4f434c Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:43.750912010Z",
+      "[agent-job] 7fd36fef-dd4e-4f19-ad0a-7f707a4f434c VW catalog evidence committed PRICE_INTELLIGENCE c1aeb8c1-9f1f-439e-997e-43a94e12360d"
+    ],
+    [
+      "2026-12-14T18:56:45.917670248Z",
+      "[agent-worker] claimed d2021e88-7660-4631-ad02-82410810a4cd Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:45.917674698Z",
+      "[agent-job] d2021e88-7660-4631-ad02-82410810a4cd VW catalog evidence committed PRICE_INTELLIGENCE 2995e9a3-6a4d-40d1-ae75-99281799b8e9"
+    ],
+    [
+      "2026-12-14T18:56:47.832634423Z",
+      "[agent-worker] claimed 1bdb7bd0-271c-4ae0-8a01-11e22a01c3f9 Volkswagen"
+    ],
+    [
+      "2026-12-14T18:56:47.869490229Z",
+      "[agent-job] 1bdb7bd0-271c-4ae0-8a01-11e22a01c3f9 VW catalog evidence committed PRICE_INTELLIGENCE e1d6552a-f56a-4c91-8222-52722918e55c"
+    ]
+  ]
+}
