@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import {
   BRAND_MMV_CLASSIFICATION_REVISION,
   classifyFordIdentitySource,
+  fordBuilder,
   classifiedSourceFingerprint,
   reconcileClassifiedMmvSources,
   type ClassifiedBrandSource,
@@ -79,7 +80,11 @@ export async function runBrandIdentityClassification(
   const previous = Array.isArray(context.job.input.classifiedSources)
     ? (context.job.input.classifiedSources as ClassifiedBrandSource[])
     : [];
-  for (const entry of [...new Map(context.sources.map((s) => [s.url, s])).values()]) {
+  const entries =
+    context.job.input.fordConfigurator === true
+      ? [{ url: fordBuilder, type: 'MODEL_PAGE' }]
+      : context.sources;
+  for (const entry of [...new Map(entries.map((s) => [s.url, s])).values()]) {
     const old = await adapter.latestSnapshot(entry.url);
     const cached = previous.find(
       (s) => s.url === entry.url && s.snapshotId && s.sha256 && s.sha256 === old?.content_sha256,

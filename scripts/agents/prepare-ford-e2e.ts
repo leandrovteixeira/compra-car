@@ -5,6 +5,8 @@ import { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
 import { FordSpecSupabaseAdapter } from '@compra-car/adapter-supabase/ford-spec';
 import {
   fordDocumentManifest,
+  fordBuilder,
+  fordPriceBody,
   verifyFordDocument,
   makePriceSnapshot,
   DeterministicFirstPriceResearch,
@@ -41,69 +43,82 @@ async function main() {
   }
   const entries = [];
   const sources = [];
-  const p = await adapter.priceTarget();
-  const priceUrl =
-    'https://www.ford.com.br/picapes/ranger/compare-as-versoes/xls-3-0-diesel-4wd-at/';
-  const priceTarget = {
-    productId: String(p.id),
-    mmvIdentity: p.mmv_id,
-    brand: 'Ford',
-    model: p.model,
-    version: p.version,
-    modelYear: p.model_year,
-    currentPrice: null,
-  };
-  const priceSnapshot = makePriceSnapshot({
-    target: priceTarget,
-    sourceUrl: priceUrl,
-    sourceKind: 'OFFICIAL_MODEL_PAGE',
-    body: new TextDecoder().decode(await bytes(priceUrl)),
-  });
-  const price = await new DeterministicFirstPriceResearch({
-    fetch: async () => [priceSnapshot],
-  }).researchPrices([priceTarget], {
-    id: 'frozen-ford-source',
-    targetId: 'Ford',
-    version: 1,
-    status: 'ACTIVE',
-    brand: 'Ford',
-    market: 'BR',
-    fingerprint: priceSnapshot.contentHash,
-    sourceFindingId: null,
-    activatedBy: null,
-    activatedAt: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    supersededAt: null,
-    searchHints: [],
-    terminologyHints: [],
-    allowedDomains: ['ford.com.br'],
-    sourceEntries: [{ type: 'MODEL_PAGE', url: priceUrl, priority: 0 }],
-  });
-  if (
-    price.observations.length !== 1 ||
-    price.observations[0]!.ambiguityReasons.length ||
-    (price.usage?.length ?? 0) ||
-    !price.observations[0]!.msrpAmount
-  )
-    throw Error('FORD_PRICE_NOT_UNAMBIGUOUS');
-  const observation = price.observations[0]!;
-  entries.push(
-    await adapter.priceEntry(
-      {
-        productId: String(p.id),
-        mmvId: p.mmv_id,
-        model: p.model,
-        version: p.version,
-        modelYear: p.model_year,
-      },
-      {
-        currencyCode: observation.currencyCode,
-        msrpAmount: observation.msrpAmount,
-        sourceUrl: priceUrl,
-        contentHash: priceSnapshot.contentHash,
-      },
-    ),
-  );
+  for (const p of await adapter.priceTargets()) {
+    const manifest = fordDocumentManifest(p.model, p.version, p.model_year);
+    const priceUrl =
+      p.model === 'Ranger'
+        ? p.version === 'XLS 3.0 4x4 V6' && p.model_year === 2027
+          ? 'https://www.ford.com.br/picapes/ranger/compare-as-versoes/xls-3-0-diesel-4wd-at/'
+          : fordBuilder
+        : manifest?.htmlUrl;
+    if (!priceUrl) continue;
+    const priceTarget = {
+      productId: String(p.id),
+      mmvIdentity: p.mmv_id,
+      brand: 'Ford',
+      model: p.model,
+      version: p.version,
+      modelYear: p.model_year,
+      currentPrice: null,
+    };
+    const html = new TextDecoder().decode(await bytes(priceUrl));
+    const body = priceUrl === fordBuilder ? fordPriceBody(html, priceTarget) : html;
+    if (!body || (manifest && !body.includes(p.version + ' ' + p.model_year))) {
+      console.log('NO_EXACT_PRICE', p.id);
+      continue;
+    }
+    const priceSnapshot = makePriceSnapshot({
+      target: priceTarget,
+      sourceUrl: priceUrl,
+      sourceKind: 'OFFICIAL_MODEL_PAGE',
+      body,
+    });
+    const price = await new DeterministicFirstPriceResearch({
+      fetch: async () => [priceSnapshot],
+    }).researchPrices([priceTarget], {
+      id: 'frozen-ford-source',
+      targetId: 'Ford',
+      version: 1,
+      status: 'ACTIVE',
+      brand: 'Ford',
+      market: 'BR',
+      fingerprint: priceSnapshot.contentHash,
+      sourceFindingId: null,
+      activatedBy: null,
+      activatedAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
+      supersededAt: null,
+      searchHints: [],
+      terminologyHints: [],
+      allowedDomains: ['ford.com.br'],
+      sourceEntries: [{ type: 'MODEL_PAGE', url: priceUrl, priority: 0 }],
+    });
+    if (
+      price.observations.length !== 1 ||
+      price.observations[0]!.ambiguityReasons.length ||
+      (price.usage?.length ?? 0) ||
+      !price.observations[0]!.msrpAmount
+    )
+      continue;
+    const observation = price.observations[0]!;
+    entries.push(
+      await adapter.priceEntry(
+        {
+          productId: String(p.id),
+          mmvId: p.mmv_id,
+          model: p.model,
+          version: p.version,
+          modelYear: p.model_year,
+        },
+        {
+          currencyCode: observation.currencyCode,
+          msrpAmount: observation.msrpAmount,
+          sourceUrl: priceUrl,
+          contentHash: priceSnapshot.contentHash,
+        },
+      ),
+    );
+  }
   for (const p of await adapter.products()) {
     const m = fordDocumentManifest(p.model, p.version, p.model_year)!;
     const html = new TextDecoder().decode(await bytes(m.htmlUrl)),

@@ -11,24 +11,32 @@ import { BrandMmvHandoffSupabaseAdapter } from './brand-mmv-handoff-supabase-ada
 
 export class FordSpecSupabaseAdapter {
   constructor(private readonly db: SupabaseClient) {}
-  async priceTarget() {
+  async priceTargets() {
     const { data, error } = await this.db
       .from('products')
       .select('id,brand,model,version,model_year,mmv_id')
-      .eq('id', 1236)
+      .eq('brand', 'Ford')
       .eq('is_active', true)
-      .single();
-    if (
-      error ||
-      !data ||
-      data.brand !== 'Ford' ||
-      data.model !== 'Ranger' ||
-      data.version !== 'XLS 3.0 4x4 V6' ||
-      data.model_year !== 2027 ||
-      data.mmv_id !== 'c94d3f9e-79eb-41e8-8700-90743fa6ab77'
-    )
-      throw Error('FORD_PRICE_IDENTITY_CHANGED');
-    return data;
+      .not('mmv_id', 'is', null);
+    if (error || !data) throw Error('FORD_PRICE_CATALOG_UNAVAILABLE');
+    const targets = [];
+    for (const p of data) {
+      const { data: scope, error: failure } = await this.db.rpc('qa_s28b_stage_proposal', {
+        p_agent: 'PRICE_INTELLIGENCE',
+        p_brand: 'Ford',
+        p_target: {
+          mmvId: p.mmv_id,
+          productId: String(p.id),
+          model: p.model,
+          version: p.version,
+          modelYear: p.model_year,
+        },
+        p_handoff: null,
+      });
+      if (failure) throw Error('FORD_PRICE_PROPOSAL_UNAVAILABLE');
+      if (scope?.eligibility === true) targets.push(p);
+    }
+    return targets;
   }
   async priceEntry(target: AgentObject, observation: AgentObject) {
     const { data: scope, error } = await this.db.rpc('qa_s28b_stage_proposal', {

@@ -1,3 +1,4 @@
+import { fordBuilder, fordOffers } from './ford-configurator';
 import { createHash } from 'node:crypto';
 import { canonicalAgentJson } from '../agent-platform/rules';
 import type { CanonicalMmv } from './mmv-apply-contract';
@@ -145,6 +146,15 @@ export function classifyFordIdentitySource(input: {
   const html = input.html;
   if (!html || html.length > 3_000_000 || !input.sha256)
     return result('UNAVAILABLE', 'IDENTITY_BODY_NOT_AVAILABLE');
+  if (input.url === fordBuilder) {
+    const offers = fordOffers(html);
+    return result(
+      offers.length ? 'VERIFIED' : 'NO_IDENTITY',
+      'FORD_EXACT_CONFIGURATOR',
+      'Ranger',
+      offers,
+    );
+  }
   // Dedicated product structures only. Navigation, URL slugs and asset filenames never create identities.
   const title = plain(/<title\b[^>]*>([\s\S]*?)<\/title>/iu.exec(html)?.[1] ?? '');
   const legacyModel = label(

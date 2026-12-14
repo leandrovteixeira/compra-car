@@ -1,3 +1,4 @@
+import {fordBuilder,fordPriceBody} from '@compra-car/core/agents';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
@@ -245,7 +246,8 @@ export async function operationalResearch(
         if (seen.has(entry.url)) continue;
         seen.add(entry.url);
         if (isCompetingGwmProductPage(target, entry.url)) continue;
-        if (!entryAppliesToTarget(entry, target.model)) continue;
+        if (entry.url===fordBuilder && !sourceFirstEnvelope)continue;
+        if (entry.url!==fordBuilder && !entryAppliesToTarget(entry, target.model)) continue;
         const sourceKind = connectorEntryPriceKind(entry as Parameters<typeof connectorEntryPriceKind>[0]) ?? kindForEntry(entry.type);
         if (!sourceKind) continue;
         applicableCount++;
@@ -273,12 +275,14 @@ export async function operationalResearch(
 
         const loaded = await pending;
         if (!loaded) { failedFetchCount++; continue; }
+        const body=entry.url===fordBuilder?(loaded.finalUrl===fordBuilder?fordPriceBody(loaded.body,target):null):loaded.body;
+        if(!body)continue;
         out.push(
           makePriceSnapshot({
             target,
             sourceUrl: loaded.finalUrl,
             sourceKind,
-            body: loaded.body,
+            body,
           }),
         );
       }
