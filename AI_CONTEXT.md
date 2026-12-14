@@ -1,3 +1,5 @@
+## 28E · 14/12/2026 · Nove frequências em QA. Restart SUPERVISED com Gate OFF comprovado para a confirmação do run Ford. Revisão 449 pausada. Piloto Volkswagen inativo, com identificação VW e MMVs pendentes. [Relatório](docs/agents/S28E_RESTART.md).
+
 ## Sprint 28E · 14/12/2026 · QA com agenda dos oito agentes, Auto run, retomada FIPE, drawer lateral e vigência automática. Seis jobs Ford concluídos, produtos 1288 e 1289 e dois preços em revisão. Revisão 292 pausada, Gate OFF. Ver [ADR 28E](docs/agents/S28E_ADR.md).
 
 ## Sprint 28D — Ford E2E in progress

@@ -5,6 +5,14 @@ O código da Web está em `feat/s28e` e as migrações e testes SQL em `feat/s28
 O único destino é Compra Car QA. No Railway o ambiente desse projeto se chama
 `production`. O projeto Compra Car Production ficou fora do piloto.
 
+## Atualização de 14/12/2026 · Frequências e confirmação após restart
+
+O dropdown envia o número de execuções por dia. As políticas aceitam 0, 1, 2, 3, 4, 6, 8, 12 e 24. Os valores positivos dividem 24 em intervalos inteiros. Mantemos o mesmo scheduler e a chave de marca e agente em `qa_s28e_windows`.
+
+O preflight exige leituras estáveis de política e orçamento, limites dentro dos tetos de QA, concorrência unitária e a negativa correspondente ao modo. A sonda sem job exige OFF com pausa ou DISABLED, SHADOW em simulação, AUTHORIZATION_REQUIRED em SUPERVISED e DISPATCHER_UNAVAILABLE em AUTONOMOUS. Somente a RPC do Gate recebe a sonda. Uma autorização, redirecionamento, falha de transporte ou resposta desconhecida impede o boot. O despacho real continua sujeito ao Gate e ao Budget Control.
+
+O loop existente tenta confirmar jobs Ford anteriores ao boot após 60 segundos de inatividade. Exige permissão atual, nenhuma reserva, um run determinístico concluído, bundle e resumo idênticos, recibo e snapshot compatíveis. A transação serializa a confirmação e grava o histórico. A execução permanece bloqueada se o resultado não puder ser comprovado. [Ensaio e limites](S28E_RESTART.md).
+
 ## Agenda e despacho
 
 O Flight Control grava frequência, hora inteira e Auto run em
@@ -30,6 +38,10 @@ abaixo em America/Sao_Paulo.
 | 2x | 06h, 18h |
 | 3x | 06h, 14h, 22h |
 | 4x | 06h, 12h, 18h, 00h do dia seguinte |
+| 6x | A cada 4 horas |
+| 8x | A cada 3 horas |
+| 12x | A cada 2 horas |
+| A cada hora | 24 janelas por dia |
 
 O Watcher compartilha a janela e o bloqueio global. A fonte RSS única Motor1
 continua no consumidor já existente, a cada cinco minutos, com uma leitura por
