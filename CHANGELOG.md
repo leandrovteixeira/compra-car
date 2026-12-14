@@ -1,3 +1,5 @@
+- 28F · 14/12/2026 · Nove vínculos Volkswagen confirmados pela FIPE oficial e nove MYs aplicados. 32 jobs concluídos, 1.129 Specs e cinco preços reutilizados. Os quatro Nivus seguem sem preço público comprovado. QA pausado na revisão 599. [Resultados e IDs](docs/agents/S28F_CONTINUIDADE.md).
+
 - 28F · Volkswagen Brasil · 14/12/2026 · Escopo único VW e Volkswagen. Onze jobs concluídos e nove MMVs privados vinculados. Nove códigos FIPE aguardam revisão antes de MY, Spec e Price. QA pausado na revisão 540. [ADR e resultados](docs/agents/S28F_ADR.md).
 
 - 28E · 14/12/2026 · Nove frequências em QA. Restart SUPERVISED com Gate OFF comprovado para a confirmação do run Ford. Revisão 449 pausada. Piloto Volkswagen inativo, com identificação VW e MMVs pendentes. [Relatório](docs/agents/S28E_RESTART.md).

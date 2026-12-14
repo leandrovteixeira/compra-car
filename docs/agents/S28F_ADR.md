@@ -1,5 +1,7 @@
 # ADR 28F · Volkswagen Brasil no Flight Control
 
+Atualização de 14/12/2026 · [Confirmação oficial e continuidade](S28F_CONTINUIDADE.md). As nove pendências FIPE registradas abaixo foram resolvidas na execução seguinte.
+
 14/12/2026 · Compra Car QA · [Evidências do piloto](evidence/s28f/qa.json)
 
 ## Decisão
