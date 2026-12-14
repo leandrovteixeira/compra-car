@@ -1,3 +1,5 @@
+## Sprint 28E · 14/12/2026 · QA com agenda dos oito agentes, Auto run, retomada FIPE, drawer lateral e vigência automática. Seis jobs Ford concluídos, produtos 1288 e 1289 e dois preços em revisão. Revisão 292 pausada, Gate OFF. Ver [ADR 28E](docs/agents/S28E_ADR.md).
+
 ## Sprint 28D — canonical application receipts
 
 Existing Revisões projection now resolves automatic MY/FIPE/Spec application cases against immutable findings, without fabricating operator decisions. Worker and Web remain on separate deployment bases. QA completed: nine MY/products, 9 Spec jobs/127 values and one Ranger XLS NEW_PRICE pending review. Revision258 DISABLED/paused/FordOFF/GateOFF, cost0, reservations unchanged. See docs/agents/S28D_FORD_E2E_RESULTS.md and S28D_FORD_E2E_REVIEW_PROJECTION.md.
