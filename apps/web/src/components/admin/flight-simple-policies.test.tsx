@@ -53,7 +53,10 @@ describe('S28D simple policies', () => {
     const html = renderToStaticMarkup(
       <FlightSimplePolicies policy={policy} brands={brands} editable={false} />,
     );
-    expect(html.match(/disabled=""/gu)).toHaveLength(9);
+    expect(html.match(/disabled=""/gu)).toHaveLength(33);
+    expect(html.match(/<select/gu)).toHaveLength(16);
+    expect(html.match(/23:00/gu)).toHaveLength(8);
+    expect(html.match(/Auto run de/gu)).toHaveLength(8);
   });
   it('makes preexisting granular restrictions visible in the status without adding controls', () => {
     const html = renderToStaticMarkup(

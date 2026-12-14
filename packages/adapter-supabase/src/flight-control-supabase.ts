@@ -145,6 +145,25 @@ export type FlightPolicy = {
 
 export function createFlightControlAdapter(client: LegacySupabaseClient) {
   return {
+    async setSchedule(input: {
+      expected: number;
+      actorId: string;
+      key: string;
+      frequency: number;
+      hour: number;
+      autoRun: boolean;
+    }): Promise<number | null> {
+      return checked(
+        await client.rpc('qa_s28e_schedule', {
+          p_expected: input.expected,
+          p_actor: input.actorId,
+          p_agent: input.key,
+          p_frequency: input.frequency,
+          p_hour: input.hour,
+          p_auto: input.autoRun,
+        }),
+      );
+    },
     async setSwitch(input: {
       expected: number;
       actorId: string;
@@ -244,6 +263,39 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
           const cost = run?.summary?.actualCostUsd;
           return {
             id: String(job.id),
+            nextStep:
+              job.status === 'FAILED'
+                ? 'Conferir diagnóstico'
+                : job.status === 'RUNNING'
+                  ? 'Aguardar conclusão'
+                  : job.status === 'QUEUED'
+                    ? blocks[job.id]
+                      ? 'Aguardar liberação'
+                      : 'Despachar'
+                    : planner?.reviewReplanError
+                      ? 'Conferir replanejamento'
+                      : Array.isArray(planner?.downstream)
+                        ? [
+                            ...new Set(
+                              planner.downstream
+                                .map(
+                                  (step: {
+                                    reason?: string;
+                                    agent?: string;
+                                    eligibility?: boolean;
+                                  }) =>
+                                    step.reason === 'CANONICAL_MY_REVIEW_REQUIRED'
+                                      ? 'Revisar ano-modelo'
+                                      : step.reason === 'DEPENDENCY_OR_REVIEW_BLOCKED'
+                                        ? 'Conferir revisões'
+                                        : step.eligibility === true
+                                          ? step.agent
+                                          : null,
+                                )
+                                .filter(Boolean),
+                            ),
+                          ].join(' · ') || 'Sem etapa elegível'
+                        : '—',
             blockReason: blocks[job.id] ?? null,
             agent: String(job.job_type),
             status: String(job.status),

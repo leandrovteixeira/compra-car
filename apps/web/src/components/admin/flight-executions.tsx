@@ -80,6 +80,7 @@ export function FlightExecutionList({
                     'MMV / MY',
                     'Trigger',
                     'Estado',
+                    'Próxima etapa',
                     'Duração',
                     'Custo medido',
                     'Detalhes',
@@ -115,6 +116,7 @@ export function FlightExecutionList({
                               GLOBAL_PAUSED: 'pausa global',
                               GLOBAL_DISABLED: 'modo global OFF',
                               SHADOW_PLAN_ONLY: 'modo de simulação',
+                              SCHEDULE_WAIT: 'aguarda janela ou Auto run',
                               AGENT_DISABLED: 'agente OFF',
                               BRAND_DISABLED: 'marca OFF',
                               BRAND_AGENT_DISABLED: 'escopo da marca',
@@ -125,6 +127,7 @@ export function FlightExecutionList({
                         </p>
                       )}
                     </td>
+                    <td>{j.nextStep}</td>
                     <td>
                       {j.startedAt && j.completedAt
                         ? `${Math.max(0, Math.round((Date.parse(j.completedAt) - Date.parse(j.startedAt)) / 1000))} s`

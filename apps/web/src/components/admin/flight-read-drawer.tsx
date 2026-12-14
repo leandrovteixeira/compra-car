@@ -25,6 +25,16 @@ export function FlightReadDrawer({
       <dialog
         ref={dialog}
         aria-labelledby={heading}
+        style={{
+          inset: '0 0 0 auto',
+          margin: 0,
+          width: 'min(100vw,36rem)',
+          maxWidth: '100vw',
+          height: '100dvh',
+          maxHeight: '100dvh',
+          whiteSpace: 'normal',
+          textAlign: 'left',
+        }}
         className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-xl overflow-y-auto border-l border-border bg-surface p-5 text-text-primary shadow-xl backdrop:bg-black/40 sm:p-7"
       >
         <header className="flex items-start justify-between gap-4 border-b border-border pb-3">

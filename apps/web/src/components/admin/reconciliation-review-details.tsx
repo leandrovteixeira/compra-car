@@ -1,5 +1,5 @@
 'use client';
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import type {
   PriceReviewContext,
@@ -25,7 +25,6 @@ export function PriceReviewControls({
     status: 'idle' as const,
     message: '',
   });
-  const [startsOn, setStartsOn] = useState(context.startsOn ?? '');
   useEffect(() => {
     if (state.status === 'success') router.refresh();
   }, [state.status, router]);
@@ -49,27 +48,15 @@ export function PriceReviewControls({
           <input type="hidden" name="findingId" value={findingId} />
           <input type="hidden" name="fingerprint" value={fingerprint} />
           <input type="hidden" name="expectedReviewId" value={context.latestReviewId ?? ''} />
-          <label className="block font-medium">
-            Início da vigência
-            <input
-              type="date"
-              name="startsOn"
-              value={startsOn}
-              onChange={(e) => setStartsOn(e.target.value)}
-              disabled={!context.canDecide || pending}
-              className="mt-1 block rounded-md border border-[#BCCAD0] bg-white px-3 py-2 text-sm"
-            />
-          </label>
           <p className="text-[#526670]">
-            A aprovação publica o preço para o produto/MY acima. Informe a vigência após conferir a
-            fonte.
+            A vigência começa na data da identificação do preço em São Paulo.
           </p>
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
               name="decision"
               value="ACCEPT"
-              disabled={!context.canDecide || !startsOn || pending}
+              disabled={!context.canDecide || pending}
               className="ui-button ui-button--primary ui-button--action"
             >
               Aprovar e publicar preço
@@ -82,15 +69,6 @@ export function PriceReviewControls({
               className="ui-button ui-button--destructive ui-button--action"
             >
               Rejeitar preço
-            </button>
-            <button
-              type="submit"
-              name="decision"
-              value="DEFER"
-              disabled={!context.canDecide || pending}
-              className="ui-button ui-button--secondary ui-button--action"
-            >
-              Adiar
             </button>
           </div>
         </form>

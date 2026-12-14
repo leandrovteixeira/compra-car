@@ -18,8 +18,7 @@ export async function reviewPriceFindingAction(
   const findingId = value(data, 'findingId'),
     fingerprint = value(data, 'fingerprint'),
     decision = value(data, 'decision'),
-    expectedReviewId = value(data, 'expectedReviewId') || null,
-    startsOn = value(data, 'startsOn') || null;
+    expectedReviewId = value(data, 'expectedReviewId') || null;
   if (
     !/^[a-f0-9-]{36}$/iu.test(findingId) ||
     !/^[a-f0-9]{64}$/u.test(fingerprint) ||
@@ -27,24 +26,13 @@ export async function reviewPriceFindingAction(
     !['ACCEPT', 'REJECT', 'DEFER'].includes(decision)
   )
     return { status: 'error', message: 'Decisão inválida. Recarregue o detalhe.' };
-  if (
-    decision === 'ACCEPT' &&
-    (!startsOn ||
-      !/^\d{4}-\d{2}-\d{2}$/u.test(startsOn) ||
-      !Number.isFinite(Date.parse(startsOn + 'T00:00:00Z')) ||
-      new Date(startsOn + 'T00:00:00Z').toISOString().slice(0, 10) !== startsOn)
-  )
-    return {
-      status: 'error',
-      message: 'Informe a data de início da vigência para aprovar e publicar.',
-    };
   const client = await createMutableServerClient();
   const { error } = await new PriceFindingReviewSupabaseAdapter(client).decide({
     findingId,
     fingerprint,
     expectedReviewId,
     decision,
-    startsOn,
+    startsOn: null,
   });
   if (error) {
     const code = error.message?.match(/S28_PRICE_[A-Z_]+/u)?.[0];

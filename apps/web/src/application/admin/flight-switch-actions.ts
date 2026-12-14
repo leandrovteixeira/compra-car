@@ -56,3 +56,39 @@ export async function setFlightSwitch(input: {
     };
   }
 }
+
+export async function setFlightSchedule(input: {
+  expected: number;
+  key: string;
+  frequency: number;
+  hour: number;
+  autoRun: boolean;
+}): Promise<FlightSwitchResult> {
+  const { user, profile } = await requireFeatureIdentity23C('agents', 'write');
+  if (!['admin', 'master'].includes(String(profile.role).toLowerCase()))
+    return { ok: false, code: 'denied' };
+  if (!canEditAgentControls(process.env)) return { ok: false, code: 'disabled' };
+  if (
+    !input ||
+    !Number.isSafeInteger(input.expected) ||
+    !flightAgents.some((a) => a.key === input.key) ||
+    ![0, 1, 2, 3, 4].includes(input.frequency) ||
+    !Number.isInteger(input.hour) ||
+    input.hour < 0 ||
+    input.hour > 23 ||
+    typeof input.autoRun !== 'boolean'
+  )
+    return { ok: false, code: 'invalid' };
+  try {
+    const revision = await createFlightControlAdapter(createPrivilegedAdminClient()).setSchedule({
+      ...input,
+      actorId: user.id,
+    });
+    if (typeof revision !== 'number' || revision < input.expected)
+      return { ok: false, code: 'unavailable' };
+    revalidatePath('/admin/agents/flight-control');
+    return { ok: true, revision };
+  } catch {
+    return { ok: false, code: 'unavailable' };
+  }
+}

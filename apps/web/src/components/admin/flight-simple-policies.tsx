@@ -5,11 +5,15 @@ import { useRouter } from 'next/navigation';
 import type { FlightPolicy, createFlightControlAdapter } from '@compra-car/adapter-supabase';
 import { flightAgents } from '@/application/admin/flight-agent-labels';
 import { flightAgentEnabled } from '@/application/admin/flight-control-model';
-import { setFlightSwitch } from '@/application/admin/flight-switch-actions';
+import { setFlightSwitch, setFlightSchedule } from '@/application/admin/flight-switch-actions';
 
 type Brand = Awaited<
   ReturnType<ReturnType<typeof createFlightControlAdapter>['readBrands']>
 >[number];
+type Schedule = { frequency: number; hour: number; autoRun: boolean };
+const defaults: Schedule = { frequency: 0, hour: 0, autoRun: false };
+const schedulesOf = (policy: FlightPolicy | null) =>
+  (policy?.profiles.agentSchedules ?? {}) as Record<string, Schedule>;
 type BrandSetting = { enabled?: boolean; mode?: string; agents?: Record<string, boolean> };
 export function FlightSimplePolicies({
   policy,
@@ -26,6 +30,7 @@ export function FlightSimplePolicies({
   const [agents, setAgents] = useState(() =>
     Object.fromEntries(flightAgents.map((a) => [a.key, flightAgentEnabled(policy, a.key)])),
   );
+  const [schedules, setSchedules] = useState(() => schedulesOf(policy));
   const settings = (policy?.profiles.brandControls ?? {}) as Record<string, BrandSetting>;
   const [brandValues, setBrands] = useState(() =>
     Object.fromEntries((brands ?? []).map((b) => [b.key, settings[b.key]?.enabled === true])),
@@ -35,6 +40,7 @@ export function FlightSimplePolicies({
   useEffect(() => {
     if (pending || !policy || policy.version < revision) return;
     setRevision(policy.version);
+    setSchedules(schedulesOf(policy));
     setAgents(
       Object.fromEntries(flightAgents.map((a) => [a.key, flightAgentEnabled(policy, a.key)])),
     );
@@ -70,6 +76,74 @@ export function FlightSimplePolicies({
       router.refresh();
     });
   };
+
+  const scheduleControls = (key: string, label: string) => {
+    const current = schedules[key] ?? defaults;
+    const disabled = !editable || pending || !policy;
+    const update = (patch: Partial<Schedule>) => {
+      const next = { ...current, ...patch };
+      setSchedules({ ...schedules, [key]: next });
+      setMessage('Salvando…');
+      startTransition(async () => {
+        try {
+          const result = await setFlightSchedule({ ...next, key, expected: revision });
+          if (!result.ok) throw Error();
+          setRevision(result.revision);
+          setMessage('Alteração salva.');
+        } catch {
+          setSchedules(schedules);
+          setMessage('Não foi possível salvar. Alteração desfeita.');
+        }
+        router.refresh();
+      });
+    };
+    return (
+      <div className="col-span-full flex flex-wrap items-center gap-4 lg:col-span-1">
+        <label>
+          Frequência{' '}
+          <select
+            aria-label={'Frequência de ' + label}
+            className="rounded border border-border p-2"
+            disabled={disabled}
+            value={current.frequency}
+            onChange={(e) => update({ frequency: Number(e.target.value) })}
+          >
+            {['Manual', '1x/dia', '2x/dia', '3x/dia', '4x/dia'].map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Primeira execução{' '}
+          <select
+            aria-label={'Primeira execução de ' + label}
+            className="rounded border border-border p-2"
+            disabled={disabled}
+            value={current.hour}
+            onChange={(e) => update({ hour: Number(e.target.value) })}
+          >
+            {Array.from({ length: 24 }, (_, i) => (
+              <option key={i} value={i}>
+                {String(i).padStart(2, '0')}:00
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            aria-label={'Auto run de ' + label}
+            disabled={disabled}
+            checked={current.autoRun}
+            onChange={(e) => update({ autoRun: e.target.checked })}
+          />{' '}
+          Auto run
+        </label>
+      </div>
+    );
+  };
   const status = (enabled: boolean) =>
     !enabled
       ? 'OFF'
@@ -98,17 +172,21 @@ export function FlightSimplePolicies({
       </p>
       <section className="ui-surface overflow-hidden" aria-labelledby="flight-agents-title">
         <h2 id="flight-agents-title" className="border-b border-border p-4 font-semibold">
-          Agentes
+          Agentes{' '}
+          <span className="text-xs font-normal">
+            Horário de São Paulo · Auto run libera jobs por evento
+          </span>
         </h2>
         <ul className="divide-y divide-border">
           {flightAgents.map((a) => (
             <li
               key={a.key}
-              className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 px-4 py-3 text-sm"
+              className="grid grid-cols-[minmax(0,1fr)_auto_auto] lg:grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-4 px-4 py-3 text-sm"
             >
               <span className="font-medium">{a.label}</span>
               <span className="text-text-secondary">{status(agents[a.key] === true)}</span>
               {toggle('agent', a.key, a.label, agents[a.key] === true)}
+              {scheduleControls(a.key, a.label)}{' '}
             </li>
           ))}
         </ul>
