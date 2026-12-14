@@ -1,4 +1,4 @@
-- Sprint 28D: display existing automatic canonical MY/FIPE/Spec case receipts in Revisões; preserve immutable findings and genuine pending decisions.
+- Sprint 28D: display existing automatic canonical MY/FIPE/Spec case receipts in Revisões; preserve immutable findings and genuine pending decisions. QA10 downstream jobs completed, 127 Specs applied; final revision258 paused/GateOFF.
 
 # Changelog
 

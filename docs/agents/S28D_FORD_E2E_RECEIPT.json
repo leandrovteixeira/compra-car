@@ -1,0 +1,498 @@
+{
+  "gate": false,
+  "jobs": [
+    {
+      "id": "818274ef-5f92-4759-b393-02053885fa78",
+      "agent": "PRICE_INTELLIGENCE",
+      "error": null,
+      "runId": "b2caa47f-7e90-4aac-b8c2-7e95976e959a",
+      "status": "COMPLETED",
+      "applied": null,
+      "pending": null,
+      "createdAt": "2026-12-14T00:52:15.599322+00:00",
+      "productId": null,
+      "completedAt": "2026-12-14T00:52:22.453996+00:00",
+      "sourceReceipt": null
+    },
+    {
+      "id": "a77aed1c-bd44-44dd-8bb8-94aa0d670d87",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "a77aed1c-bd44-44dd-8bb8-94aa0d670d87",
+      "status": "COMPLETED",
+      "applied": 17,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:52:22.910423+00:00",
+      "productId": "1283",
+      "completedAt": "2026-12-14T00:52:43.462103+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 2951058,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-chassi/2026/pdf/fbr-transit-chassi-ficha-tecnica.pdf",
+        "durationMs": 569,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "c3d641738f352db7a75fa4f26fe1fac95c107da4ef59113cccfd341a505aa2ea",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "e10bc04d-152b-47d3-9607-cf3a122eb877",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "e10bc04d-152b-47d3-9607-cf3a122eb877",
+      "status": "COMPLETED",
+      "applied": 17,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:52:43.604354+00:00",
+      "productId": "1284",
+      "completedAt": "2026-12-14T00:53:03.971298+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 2951058,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-chassi/2026/pdf/fbr-transit-chassi-ficha-tecnica.pdf",
+        "durationMs": 422,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "c3d641738f352db7a75fa4f26fe1fac95c107da4ef59113cccfd341a505aa2ea",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "41b41cfa-80ca-4262-b164-d3ce32c04513",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "41b41cfa-80ca-4262-b164-d3ce32c04513",
+      "status": "COMPLETED",
+      "applied": 10,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:53:04.110245+00:00",
+      "productId": "1285",
+      "completedAt": "2026-12-14T00:53:17.5047+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 1941973,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-city/2027/pdf/fbr-nova%20transit-city-ficha-tecnica.pdf",
+        "durationMs": 366,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "c4a462037d4cb8f56a49f404ff98c9dac8e5391183f60b561d322cfcfb9e27f0",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "31ef4ff2-8ac3-4f71-978f-35a533c82f40",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "31ef4ff2-8ac3-4f71-978f-35a533c82f40",
+      "status": "COMPLETED",
+      "applied": 16,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:53:17.635915+00:00",
+      "productId": "1286",
+      "completedAt": "2026-12-14T00:53:36.60078+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 3769974,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-minibus/2026/pdf/fbr-transit-minibus-ficha-tecnica.pdf",
+        "durationMs": 1298,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "5e1d1803fe7d4427f444c0ab549dcaa2cd05499aa713453d05010d0073fd743e",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "c83f86bc-f91b-4bcb-b1ca-f947e11e3196",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "c83f86bc-f91b-4bcb-b1ca-f947e11e3196",
+      "status": "COMPLETED",
+      "applied": 9,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:53:36.766024+00:00",
+      "productId": "1287",
+      "completedAt": "2026-12-14T00:53:49.13926+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 1941973,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-city/2027/pdf/fbr-nova%20transit-city-ficha-tecnica.pdf",
+        "durationMs": 356,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "c4a462037d4cb8f56a49f404ff98c9dac8e5391183f60b561d322cfcfb9e27f0",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "786e88ed-b2f1-424a-b65b-c3169e8eba13",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "786e88ed-b2f1-424a-b65b-c3169e8eba13",
+      "status": "COMPLETED",
+      "applied": 16,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:53:49.279715+00:00",
+      "productId": "1279",
+      "completedAt": "2026-12-14T00:54:08.733835+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 3769974,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-minibus/2026/pdf/fbr-transit-minibus-ficha-tecnica.pdf",
+        "durationMs": 849,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "5e1d1803fe7d4427f444c0ab549dcaa2cd05499aa713453d05010d0073fd743e",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "7ac532fb-d98f-4b2a-b4e8-9b88cb6cbcc8",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "7ac532fb-d98f-4b2a-b4e8-9b88cb6cbcc8",
+      "status": "COMPLETED",
+      "applied": 10,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:54:08.912019+00:00",
+      "productId": "1280",
+      "completedAt": "2026-12-14T00:54:21.704515+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 1941973,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-city/2027/pdf/fbr-nova%20transit-city-ficha-tecnica.pdf",
+        "durationMs": 41,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "c4a462037d4cb8f56a49f404ff98c9dac8e5391183f60b561d322cfcfb9e27f0",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "88c11647-66cc-4b3a-a905-e66407ac2dbb",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "88c11647-66cc-4b3a-a905-e66407ac2dbb",
+      "status": "COMPLETED",
+      "applied": 16,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:54:21.850292+00:00",
+      "productId": "1281",
+      "completedAt": "2026-12-14T00:54:39.872454+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 3769974,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-minibus/2026/pdf/fbr-transit-minibus-ficha-tecnica.pdf",
+        "durationMs": 156,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "5e1d1803fe7d4427f444c0ab549dcaa2cd05499aa713453d05010d0073fd743e",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    },
+    {
+      "id": "05e96c9a-39a9-421c-acd8-2ba4254eebdd",
+      "agent": "SPEC_INTELLIGENCE",
+      "error": null,
+      "runId": "05e96c9a-39a9-421c-acd8-2ba4254eebdd",
+      "status": "COMPLETED",
+      "applied": 16,
+      "pending": 0,
+      "createdAt": "2026-12-14T00:54:40.017703+00:00",
+      "productId": "1282",
+      "completedAt": "2026-12-14T00:55:02.213256+00:00",
+      "sourceReceipt": {
+        "code": null,
+        "bytes": 3769974,
+        "stage": "COMPLETE",
+        "sourceUrl": "https://www.ford.com.br/content/dam/na/ford/pt_br/nameplate/transit-minibus/2026/pdf/fbr-transit-minibus-ficha-tecnica.pdf",
+        "durationMs": 133,
+        "httpStatus": 200,
+        "contentType": "application/pdf",
+        "contentSha256": "5e1d1803fe7d4427f444c0ab549dcaa2cd05499aa713453d05010d0073fd743e",
+        "transportCode": null,
+        "responseReceived": true
+      }
+    }
+  ],
+  "price": {
+    "subject": {
+      "modelYear": 2027,
+      "productId": "1236",
+      "mmvIdentity": "c94d3f9e-79eb-41e8-8700-90743fa6ab77"
+    },
+    "evidence": [
+      {
+        "sourceUrl": "https://www.ford.com.br/picapes/ranger/compare-as-versoes/xls-3-0-diesel-4wd-at/"
+      }
+    ],
+    "proposal": {
+      "amount": "309600.00",
+      "startsOn": null,
+      "currencyCode": "BRL",
+      "workflowStatus": "needs_review"
+    },
+    "findingId": "0e4c2bb5-fbf8-49a1-8a17-613eab89a451"
+  },
+  "policy": {
+    "mode": "DISABLED",
+    "dayUsd": 1,
+    "paused": true,
+    "version": 258,
+    "monthUsd": 10,
+    "profiles": {
+      "agentControls": {
+        "WATCHER": true,
+        "PRODUCT_YEAR": true,
+        "MMV_DISCOVERY": true,
+        "FIPE_DISCOVERY": true,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": true,
+        "PRICE_INTELLIGENCE": true,
+        "GENERATION_CLASSIFIER": true
+      },
+      "brandControls": {
+        "FORD": {
+          "mode": "SUPERVISED",
+          "agents": {
+            "WATCHER": true,
+            "PRODUCT_YEAR": true,
+            "MMV_DISCOVERY": true,
+            "FIPE_DISCOVERY": true,
+            "BRAND_CONNECTOR": true,
+            "SPEC_INTELLIGENCE": true,
+            "PRICE_INTELLIGENCE": true,
+            "GENERATION_CLASSIFIER": true
+          },
+          "enabled": false
+        }
+      },
+      "batch": {
+        "status": "CLOSED",
+        "approval": "3cb2c3ff-ebe7-4274-b540-8931d0e0c26b",
+        "closedAt": "2026-12-14T00:55:02.749304+00:00",
+        "outcomes": [
+          {
+            "error": null,
+            "jobId": "818274ef-5f92-4759-b393-02053885fa78",
+            "mmvId": "c94d3f9e-79eb-41e8-8700-90743fa6ab77",
+            "runId": "b2caa47f-7e90-4aac-b8c2-7e95976e959a",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "a77aed1c-bd44-44dd-8bb8-94aa0d670d87",
+            "mmvId": "cd94dc09-ed94-4975-962d-3a95729de4e8",
+            "runId": "a77aed1c-bd44-44dd-8bb8-94aa0d670d87",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "e10bc04d-152b-47d3-9607-cf3a122eb877",
+            "mmvId": "e16cfeff-672e-4940-aab0-f604c41ef541",
+            "runId": "e10bc04d-152b-47d3-9607-cf3a122eb877",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "41b41cfa-80ca-4262-b164-d3ce32c04513",
+            "mmvId": "e1b26213-18ff-43be-bac7-3a541218a86e",
+            "runId": "41b41cfa-80ca-4262-b164-d3ce32c04513",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "31ef4ff2-8ac3-4f71-978f-35a533c82f40",
+            "mmvId": "ffd9adb5-df5c-44d7-80ca-f96a675c2d07",
+            "runId": "31ef4ff2-8ac3-4f71-978f-35a533c82f40",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "c83f86bc-f91b-4bcb-b1ca-f947e11e3196",
+            "mmvId": "fdcf26f8-9342-4570-9a51-4a7a8e54b2c4",
+            "runId": "c83f86bc-f91b-4bcb-b1ca-f947e11e3196",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "786e88ed-b2f1-424a-b65b-c3169e8eba13",
+            "mmvId": "52e3e631-d15d-424e-af80-9625a6db5093",
+            "runId": "786e88ed-b2f1-424a-b65b-c3169e8eba13",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "7ac532fb-d98f-4b2a-b4e8-9b88cb6cbcc8",
+            "mmvId": "00462186-659f-4ea9-90f3-ce887d814dee",
+            "runId": "7ac532fb-d98f-4b2a-b4e8-9b88cb6cbcc8",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "88c11647-66cc-4b3a-a905-e66407ac2dbb",
+            "mmvId": "8dc7a055-4f5d-45b8-9645-b854d1cabe80",
+            "runId": "88c11647-66cc-4b3a-a905-e66407ac2dbb",
+            "outcome": "COMPLETED"
+          },
+          {
+            "error": null,
+            "jobId": "05e96c9a-39a9-421c-acd8-2ba4254eebdd",
+            "mmvId": "f87c28a4-42b1-4856-9fb0-a190e72873fc",
+            "runId": "05e96c9a-39a9-421c-acd8-2ba4254eebdd",
+            "outcome": "COMPLETED"
+          }
+        ]
+      }
+    },
+    "brandSlots": 1,
+    "agentDayUsd": 0.5,
+    "globalSlots": 1
+  },
+  "totals": {
+    "findings": 1512,
+    "openJobs": 0,
+    "products": 372,
+    "canonicalMy": 17,
+    "globalSpecs": 321,
+    "reserveHash": "5ab2ac3e6b8337ebaac61dbe006121b5",
+    "usageEvents": 100,
+    "humanReviews": 36,
+    "reservations": 63
+  },
+  "products": [
+    {
+      "id": 1283,
+      "model": "Transit Chassi",
+      "version": "350E MT",
+      "modelYear": 2026,
+      "specCount": 17
+    },
+    {
+      "id": 1284,
+      "model": "Transit Chassi",
+      "version": "470E MT",
+      "modelYear": 2026,
+      "specCount": 17
+    },
+    {
+      "id": 1285,
+      "model": "Transit City",
+      "version": "Furgão L1H1",
+      "modelYear": 2027,
+      "specCount": 10
+    },
+    {
+      "id": 1286,
+      "model": "Transit Minibus",
+      "version": "410L 14+1 AT",
+      "modelYear": 2026,
+      "specCount": 16
+    },
+    {
+      "id": 1287,
+      "model": "Transit City",
+      "version": "Chassi L2H1",
+      "modelYear": 2027,
+      "specCount": 9
+    },
+    {
+      "id": 1279,
+      "model": "Transit Minibus",
+      "version": "460E 17+1 AT",
+      "modelYear": 2026,
+      "specCount": 16
+    },
+    {
+      "id": 1280,
+      "model": "Transit City",
+      "version": "Furgão L2H2",
+      "modelYear": 2027,
+      "specCount": 10
+    },
+    {
+      "id": 1281,
+      "model": "Transit Minibus",
+      "version": "460E 17+1 MT",
+      "modelYear": 2026,
+      "specCount": 16
+    },
+    {
+      "id": 1282,
+      "model": "Transit Minibus",
+      "version": "410L 14+1 MT",
+      "modelYear": 2026,
+      "specCount": 16
+    },
+    {
+      "id": 1236,
+      "model": "Ranger",
+      "version": "XLS 3.0 4x4 V6",
+      "modelYear": 2027,
+      "specCount": 2
+    }
+  ],
+  "newFindings": [
+    {
+      "count": 1,
+      "finding_type": "NEW_PRICE"
+    },
+    {
+      "count": 127,
+      "finding_type": "UNMATCHED_SPEC"
+    }
+  ],
+  "unknownPrice": [
+    {
+      "id": "e385738b-8334-4856-b33e-4f1c94a206ce",
+      "jobId": "51b05c0b-4fa3-47d5-9940-563def84dc56",
+      "status": "UNKNOWN",
+      "amountUsd": 0.003041
+    },
+    {
+      "id": "631dbf2c-25bb-49e6-b25a-fb075a35db70",
+      "jobId": "d9e1a43a-5454-4f8f-8038-708e4ad192e8",
+      "status": "UNKNOWN",
+      "amountUsd": 0.003045
+    },
+    {
+      "id": "29b60b68-1c0f-4556-bd99-6aa39a281af6",
+      "jobId": "11006ef3-f421-49e8-ae24-192c52616110",
+      "status": "UNKNOWN",
+      "amountUsd": 0.003045
+    }
+  ],
+  "deployments": {
+    "worker": {
+      "id": "59ecda88-5601-4da6-b0ec-e0ca361f905d",
+      "commit": "cb94f8d96fc5c37082d6136925aef6bdd7a86d70"
+    },
+    "web": {
+      "id": "c5834683-31d5-4f16-a250-86b8a13753c8",
+      "commit": "3a283ebafb643acf4271b1d3ed022ef801d87143"
+    }
+  },
+  "financial": {
+    "newProviderCalls": 0,
+    "newReservations": 0,
+    "newCostUsd": 0,
+    "reservationHashUnchanged": true,
+    "unknownPriceTotalUsd": 0.009131
+  }
+}

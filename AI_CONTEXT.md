@@ -1,6 +1,6 @@
 ## Sprint 28D — canonical application receipts
 
-Existing Revisões projection now resolves automatic MY/FIPE/Spec application cases against immutable findings, without fabricating operator decisions. Worker and Web remain on separate deployment bases. See docs/agents/S28D_FORD_E2E_REVIEW_PROJECTION.md.
+Existing Revisões projection now resolves automatic MY/FIPE/Spec application cases against immutable findings, without fabricating operator decisions. Worker and Web remain on separate deployment bases. QA completed: nine MY/products, 9 Spec jobs/127 values and one Ranger XLS NEW_PRICE pending review. Revision258 DISABLED/paused/FordOFF/GateOFF, cost0, reservations unchanged. See docs/agents/S28D_FORD_E2E_RESULTS.md and S28D_FORD_E2E_REVIEW_PROJECTION.md.
 
 # Contexto para agentes de IA
 
