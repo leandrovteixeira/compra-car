@@ -103,7 +103,7 @@ export function FlightSimplePolicies({
         <td className="px-0.5 py-3 sm:px-2">
           <select
             aria-label={'Frequência de ' + label}
-            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2 max-sm:text-xs!"
+            className="w-full rounded border border-border bg-surface px-0 py-2 sm:px-2 max-sm:text-xs! max-sm:tracking-tight"
             disabled={disabled}
             value={current.frequency}
             onChange={(e) => update({ frequency: Number(e.target.value) })}
@@ -185,11 +185,11 @@ export function FlightSimplePolicies({
             aria-labelledby="flight-agents-title"
           >
             <colgroup>
-              <col className="w-[27%] sm:w-[32%]" />
+              <col className="w-[26%] sm:w-[32%]" />
               <col className="w-[14%] sm:w-[13%]" />
-              <col className="w-[25%] sm:w-[21%]" />
+              <col className="w-[27%] sm:w-[21%]" />
               <col className="w-[21%] sm:w-[20%]" />
-              <col className="w-[13%] sm:w-[14%]" />
+              <col className="w-[12%] sm:w-[14%]" />
             </colgroup>
             <thead className="border-b border-border text-[11px] text-text-secondary sm:text-xs">
               <tr>
