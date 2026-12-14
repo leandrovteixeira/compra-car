@@ -27,3 +27,4 @@ export * from './spec-agent-coverage-reader';
 
 export * from './spec-agent-telemetry';
 export * from './spec-source-orchestration-supabase-adapter';
+export * from './qa-worker';

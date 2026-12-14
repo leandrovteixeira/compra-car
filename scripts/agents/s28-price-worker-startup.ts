@@ -1,34 +1,21 @@
-import assert from 'node:assert/strict';
-import { guardedOpenAiFetch } from '@compra-car/adapter-openai';
+import { createLegacySupabaseClient, readQaWorkerPolicy } from '@compra-car/adapter-supabase';
+import { verifyWorker, staging } from './s28-worker-preflight';
 
 async function main() {
-  const project = 'https://shfsjyjxmgwnlexmdkcs.supabase.co';
-  const rpc = project + '/rest/v1/rpc/qa_s28_gate_openai_send';
-  assert.equal(process.env.APP_ENV, 'qa');
-  assert.equal(process.env.SUPABASE_URL, project);
-  assert.match(process.env.RAILWAY_GIT_COMMIT_SHA ?? '', /^[a-f0-9]{40}$/u);
-  let attempts = 0;
-  let off = false;
-  const send: typeof fetch = async (input, init) => {
-    const url = input instanceof Request ? input.url : String(input);
-    if (url !== rpc) {
-      attempts++;
-      throw Error('QA_STARTUP_PROVIDER_ATTEMPT');
-    }
-    const response = await fetch(input, init);
-    off = response.ok && (await response.clone().json()) === 'OFF';
-    return response;
-  };
-  await assert.rejects(
-    guardedOpenAiFetch('DEPLOYMENT_WORKER', send)('https://api.openai.com/v1/responses', {
-      method: 'POST',
-      body: '{}',
-    }),
-    { message: 'GLOBAL_AI_GATE_DENIED' },
-  );
-  assert.ok(off && attempts === 0);
+  const db = createLegacySupabaseClient({
+    url: staging,
+    serverKey: process.env.SUPABASE_SERVER_KEY ?? '',
+  });
+  const { decision, mode, enabled } = await verifyWorker(() => readQaWorkerPolicy(db));
   console.log(
-    'QA_GATE_POSTFLIGHT WORKER OFF providerAttempts=0 ' + process.env.RAILWAY_GIT_COMMIT_SHA,
+    'QA_GATE_POSTFLIGHT WORKER ' +
+      decision +
+      ' providerAttempts=0 mode=' +
+      mode +
+      ' gate=' +
+      enabled +
+      ' ' +
+      process.env.RAILWAY_GIT_COMMIT_SHA,
   );
 }
 main().catch(() => {

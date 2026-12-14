@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { createLegacySupabaseClient } from '@compra-car/adapter-supabase';
+import { createLegacySupabaseClient, recoverQaBrand } from '@compra-car/adapter-supabase';
 import { runNewProductCheckCli } from './run-new-product-check';
 import { runBrandConnectorCli } from './run-brand-connector';
 import { replayBrandProductSourceExpansion } from './brand-source-expansion-replay';
@@ -888,10 +888,21 @@ async function execute(job: JobRow) {
   }
 }
 
+const workerBoot = new Date().toISOString();
+let recoveryPending = true;
 console.log('[agent-worker] started');
 
 for (;;) {
   try {
+    if (recoveryPending) {
+      const result = await recoverQaBrand(client, workerBoot);
+      if (result.status === 'WAITING') {
+        await sleep(2000);
+        continue;
+      }
+      recoveryPending = false;
+      console.log('[agent-worker] recovery', result.status, result.jobId ?? '', result.runId ?? '');
+    }
     const job = await claim();
     if (!job) {
       await sleep(2000);
