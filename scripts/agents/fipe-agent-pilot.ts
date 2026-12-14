@@ -1,4 +1,4 @@
-import { matchesFipeBrand } from './s28f-brand';
+import { isVolkswagenPilotVariant, compatibleVolkswagenLabel, matchesFipeBrand } from './s28f-brand';
 import { createLegacySupabaseClient, readUnmappedFipeTargets } from '@compra-car/adapter-supabase';
 
 type FipeItem={code:string;name:string};
@@ -270,6 +270,9 @@ export async function runFipePilot(
      const amount=typeof detail.price==='string'?price(detail.price):null;
      // Matching is review-only: do not promote a tentative FIPE code to canonical.
      for(const target of relevant) {
+       if (['volkswagen','vw'].includes(normalize(target.brand)) &&
+           isVolkswagenPilotVariant(target.model,target.official_version_label??'') &&
+           !compatibleVolkswagenLabel(target.model,target.official_version_label??'',target.powertrain_label??'',label)) continue;
        const labelNorm=normalize(label), versionNorm=normalize(target.official_version_label||'');
        const h6Phev19=normalize(target.model)==='haval h6' &&
          versionNorm==='phev19' && /\\bh6 19\\b/.test(labelNorm);
