@@ -1,6 +1,6 @@
 ## Sprint 28D — Ford E2E in progress
 
-Automatic MY with literal proof and audit authorized by PO. Existing transaction, immutable findings, source validity and deterministic Spec/Price queue reused. QA migration 20261214000039; transactional rollback validated. No paid inference. See docs/agents/S28D_FORD_E2E_ADR.md. Operational rollout pending.
+Automatic MY with literal proof and audit authorized by PO. Existing transaction, immutable findings, source validity and deterministic Spec/Price queue reused. QA migration 20261214000039; transactional rollback validated. No paid inference. See docs/agents/S28D_FORD_E2E_ADR.md. Operation completed: 9 Spec + 1 Price jobs; 9 canonical MY/products; 127 Specs applied. Batch CLOSED. Revision258 DISABLED/paused/FordOFF/GateOFF. US$0, no new reservations. See docs/agents/S28D_FORD_E2E_RESULTS.md.
 
 # Contexto para agentes de IA
 

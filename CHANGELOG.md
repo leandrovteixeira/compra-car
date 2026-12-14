@@ -1,4 +1,4 @@
-- Sprint 28D: verified automatic Ford MY, official PDF scope binding and deterministic Spec extraction; fix Ford materialization, MY-specific FIPE blocks and frozen Price source isolation. Audit in existing cases/jobs/runs; no human approval fabricated. QA rollout pending.
+- Sprint 28D: verified automatic Ford MY, official PDF scope binding and deterministic Spec extraction; fix Ford materialization, MY-specific FIPE blocks and frozen Price source isolation. Audit in existing cases/jobs/runs; no human approval fabricated. QA completed: 9 Spec + 1 Price, 127 Specs, nine private MY/products, Ranger XLS price R$309600 pending review. Cost0; final DISABLED/paused/FordOFF/GateOFF revision258.
 
 # Changelog
 

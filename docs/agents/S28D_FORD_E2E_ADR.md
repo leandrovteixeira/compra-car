@@ -1,4 +1,4 @@
-﻿# Sprint 28D — Ford canonical MY and deterministic enrichment
+# Sprint 28D — Ford canonical MY and deterministic enrichment
 
 ## Decision
 
@@ -17,3 +17,7 @@ Transport receipt precedes parsing; the received bundle is preserved before pers
 QA migration 20261214000039 applied while paused. Isolated PostgreSQL transaction tests pass. Real QA service_role rollback passed nine MY applications, automatic source classification, dispatch and 17 canonical Specs, with unchanged financial records and no human vote. Root typecheck and build passed before the final preparation additions; final focused gates run before deployment. Full lint/test/format have existing repository debt (12 core test failures, 8 lint errors, 440 formatting files). Operational receipts and deployments will be added after execution.
 
 Production and Legacy are outside this change. Final operation must restore DISABLED, pause, Ford OFF and Global AI Gate OFF.
+
+## Operational outcome
+
+Completed: nine MY/products, nine Spec jobs, 127 canonical values and one deterministic NEW_PRICE. No new provider usage, financial reservation or human vote. Additional migration20261214004950 isolates a rejected FIPE alternative from the confirmed mapping. Final policy258 DISABLED/paused/FordOFF/GateOFF; batch CLOSED. See [results](S28D_FORD_E2E_RESULTS.md) and [receipt](S28D_FORD_E2E_RECEIPT.json).
