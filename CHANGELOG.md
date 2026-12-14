@@ -1,3 +1,5 @@
+- 28F · Volkswagen Brasil · 14/12/2026 · Escopo único VW e Volkswagen. Onze jobs concluídos e nove MMVs privados vinculados. Nove códigos FIPE aguardam revisão antes de MY, Spec e Price. QA pausado na revisão 540. [ADR e resultados](docs/agents/S28F_ADR.md).
+
 - 28E · 14/12/2026 · Nove frequências em QA. Restart SUPERVISED com Gate OFF comprovado para a confirmação do run Ford. Revisão 449 pausada. Piloto Volkswagen inativo, com identificação VW e MMVs pendentes. [Relatório](docs/agents/S28E_RESTART.md).
 
 - 28E · Homologação de 14/12/2026. Matriz com cabeçalho único. Janela Ford das 12h confirmada, job 88c5a00c reconciliado com o run persistido após interrupção. Revisão 382 pausada. PENDENTE restart autônomo em SUPERVISED. Ver [evidências](docs/agents/S28E_HOMOLOGACAO.md).
