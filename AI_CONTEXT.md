@@ -1,3 +1,7 @@
+## Homologação 28E
+
+28E · Homologação de 14/12/2026. Matriz com cabeçalho único. Janela Ford das 12h confirmada, job 88c5a00c reconciliado com o run persistido após interrupção. Revisão 382 pausada. PENDENTE restart autônomo em SUPERVISED. Ver [evidências](docs/agents/S28E_HOMOLOGACAO.md).
+
 ## Sprint 28E · 14/12/2026 · QA com agenda dos oito agentes, Auto run, retomada FIPE, drawer lateral e vigência automática. Seis jobs Ford concluídos, produtos 1288 e 1289 e dois preços em revisão. Revisão 292 pausada, Gate OFF. Ver [ADR 28E](docs/agents/S28E_ADR.md).
 
 ## Sprint 28D — canonical application receipts

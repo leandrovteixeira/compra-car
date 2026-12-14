@@ -1,5 +1,7 @@
 # ADR 28E · Operação contínua em QA
 
+[Homologação posterior com interrupção durante RUNNING e estado final da revisão 382](S28E_HOMOLOGACAO.md)
+
 Decisão de 14/12/2026. Web e Worker permanecem em branches independentes.
 O código da Web está em `feat/s28e` e as migrações e testes SQL em `feat/s28e-worker`.
 O único destino é Compra Car QA. No Railway o ambiente desse projeto se chama
