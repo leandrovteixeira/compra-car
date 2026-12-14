@@ -22,23 +22,23 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 describe('existing authenticated human decision flows (isolated RPC mocks)', () => {
-  it('requires a deliberate validity date to approve a price; does not trust an amount from the form', async () => {
+  it('leaves the validity date and amount to the database', async () => {
     const f = form({
       findingId: id,
       fingerprint: 'a'.repeat(64),
       decision: 'ACCEPT',
       amount: '1.00',
     });
-    expect((await reviewPriceFindingAction(state, f)).status).toBe('error');
-    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect((await reviewPriceFindingAction(state, f)).status).toBe('success');
+    expect(mocks.rpc.mock.calls[0]?.[1]).toMatchObject({ p_starts_on: null });
     f.set('startsOn', '2026-12-12');
     expect((await reviewPriceFindingAction(state, f)).status).toBe('success');
-    expect(mocks.rpc).toHaveBeenCalledWith('s28_decide_price_finding', {
+    expect(mocks.rpc).toHaveBeenLastCalledWith('s28_decide_price_finding', {
       p_finding: id,
       p_fingerprint: 'a'.repeat(64),
       p_expected_review: null,
       p_decision: 'ACCEPT',
-      p_starts_on: '2026-12-12',
+      p_starts_on: null,
     });
   });
   it.each(['REJECT', 'DEFER'])('records %s with no publication date', async (decision) => {
