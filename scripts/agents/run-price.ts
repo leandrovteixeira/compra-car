@@ -168,6 +168,7 @@ export async function operationalResearch(
   diagnostic: (line: string) => void = () => {},
   connectorOnly = false,
   compactExecution?: CompactPriceExecution,
+  sourceFirstEnvelope?: SourceFirstPriceEnvelope,
 ) {
   const requestCache = new Map<string, Promise<{ body: string; finalUrl: string } | null>>();
   const compactEnabled = env.PRICE_AGENT_COMPACT_MATCH_ENABLED === '1';
@@ -200,6 +201,9 @@ export async function operationalResearch(
       const alreadyInConnector = officialProductPage !== null &&
         connector.sourceEntries.some(entry => entry.url === officialProductPage);
       const entries = [
+        ...(sourceFirstEnvelope && target.productId===sourceFirstEnvelope.target.productId ? [{
+          type:'MODEL_PAGE' as const,url:sourceFirstEnvelope.observation.sourceUrl,priority:-1000,
+        }] : []),
         // Dedicated first-party product pages take precedence over old news and
         // previously discovered URLs; do not mix prices across H6 trims.
         ...(officialProductPage && !alreadyInConnector ? [{
@@ -224,6 +228,7 @@ export async function operationalResearch(
       let approvedCount=0, applicableCount=0, failedFetchCount=0;
 
       for (const entry of [...entries].sort((a, b) => a.priority - b.priority)) {
+        if(sourceFirstEnvelope && entry.url!==sourceFirstEnvelope.observation.sourceUrl)continue;
         // Never fetch an AI-suggested address outside the trusted connector hosts.
         let approved = false;
         try {
@@ -396,7 +401,7 @@ export async function runPriceCli(
               ...shadowSources!.sourceEntries.filter(s=>!existing.has(s.url))]};
           },
         } : connectors,
-        research: await operationalResearch(env,log,Boolean(shadowConnectorRunId),dependencies.compactExecution),
+        research: await operationalResearch(env,log,Boolean(shadowConnectorRunId),dependencies.compactExecution,dependencies.sourceFirstEnvelope),
       });
     }
 

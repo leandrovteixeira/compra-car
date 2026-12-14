@@ -1,3 +1,5 @@
+- Sprint 28D: verified automatic Ford MY, official PDF scope binding and deterministic Spec extraction; fix Ford materialization, MY-specific FIPE blocks and frozen Price source isolation. Audit in existing cases/jobs/runs; no human approval fabricated. QA rollout pending.
+
 # Changelog
 
 - Sprint28D — Brand→MMV por conteúdo oficial: recibos classificados, reutilização

@@ -12,6 +12,7 @@ import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
 import { runPriceCli } from './run-price';
 import { validatePriceExecutionMode } from './price-source-first-envelope';
+import { runFordSpecDocumentJob } from './ford-spec-document-job';
 import {runJeepSpecSourceJob} from './jeep-spec-source-job';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
@@ -48,6 +49,7 @@ type JobRow = {
   claimed_at?: string | null;
   input: {
     provider?: string;
+    agentRecoveryBundle?: import('@compra-car/core/agent-platform').AgentRunBundle;
     brandIdentitySourceRunId?: string;
     classifiedBrandRunId?: string;
     sourceMonitorUrls?: string[];
@@ -260,6 +262,14 @@ async function execute(job: JobRow) {
   // Review proposals only; no product_specs or canonical dictionary mutations.
   if(job.job_type==='SPEC_INTELLIGENCE'){
     if(job.input.specSourceFirst===true){
+      if(job.brand==='Ford'){
+        if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR')throw Error('SPEC_SOURCE_SCOPE_INVALID');
+        const result=await runFordSpecDocumentJob({db:client,jobId:job.id,createdAt:job.created_at,
+          preserve:bundle=>preserveExecution(bundle,'agentRecoveryBundle'),recoveryBundle:job.input.agentRecoveryBundle});
+        currentPriceDiagnostics()?.stage('COMPLETE_JOB');
+        await complete(job.id,result.runId);await journal('SUCCESS',result.runId);
+        log('Ford Spec verified document: '+JSON.stringify(result));return;
+      }
       if(env.QA_SUPERVISED_SPEC_ENABLED!=='1'||job.market!=='BR'||job.brand!=='Jeep')
         throw Error('SPEC_SOURCE_SCOPE_INVALID');
       const result=await runJeepSpecSourceJob({db:client,jobId:job.id,createdAt:job.created_at,

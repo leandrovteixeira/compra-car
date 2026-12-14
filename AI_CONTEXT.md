@@ -1,3 +1,7 @@
+## Sprint 28D — Ford E2E in progress
+
+Automatic MY with literal proof and audit authorized by PO. Existing transaction, immutable findings, source validity and deterministic Spec/Price queue reused. QA migration 20261214000039; transactional rollback validated. No paid inference. See docs/agents/S28D_FORD_E2E_ADR.md. Operational rollout pending.
+
 # Contexto para agentes de IA
 
 ## 2026-12-13 — 28D: handoff Brand → MMV
