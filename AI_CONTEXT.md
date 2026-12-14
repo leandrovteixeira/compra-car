@@ -1,3 +1,7 @@
+## Sprint 28D — canonical application receipts
+
+Existing Revisões projection now resolves automatic MY/FIPE/Spec application cases against immutable findings, without fabricating operator decisions. Worker and Web remain on separate deployment bases. See docs/agents/S28D_FORD_E2E_REVIEW_PROJECTION.md.
+
 # Contexto para agentes de IA
 
 ## 2026-12-13 — 28D: conflitos de identidade oficial em Revisões

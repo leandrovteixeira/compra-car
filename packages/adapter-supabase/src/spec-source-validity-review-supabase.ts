@@ -9,6 +9,31 @@ export class SpecSourceValidityReviewSupabaseAdapter {
   constructor(private readonly client: SupabaseClient) {
     assertLegacyServerRuntime();
   }
+  /** Existing canonical receipts, including automatic applications; no operator decision is written. */
+  async listAppliedCanonicalCases() {
+    const rows: {
+      id: string;
+      source_ref: string;
+      source_snapshot_fingerprint: string;
+      status: string;
+      revision: number;
+    }[] = [];
+    for (let offset = 0; offset < 5000; offset += 500) {
+      const { data, error } = await this.client
+        .from('agent_review_cases')
+        .select('id,source_ref,source_snapshot_fingerprint,status,revision')
+        .eq('source_kind', 'AGENT_PLATFORM')
+        .or(
+          'scope_key.like.s27d:spec-value:%,scope_key.like.s28b:raster-value:%,scope_key.like.s28d:my-canonical:%,scope_key.like.s28d:fipe-reconciled:%',
+        )
+        .order('created_at', { ascending: false })
+        .range(offset, offset + 499);
+      if (error || !data) throw Error('CANONICAL_REVIEW_RECEIPTS_UNAVAILABLE');
+      rows.push(...data);
+      if (data.length < 500) return { data: rows, error: null };
+    }
+    throw Error('CANONICAL_REVIEW_RECEIPTS_LIMIT');
+  }
   async list() {
     const { data: policies, error } = await this.client
       .from('agent_spec_source_validities')

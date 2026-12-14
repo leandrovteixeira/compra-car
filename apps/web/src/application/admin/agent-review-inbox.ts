@@ -103,9 +103,7 @@ export async function loadReviewInbox(options:Readonly<{
       .eq('status','ACTIVE'),
     client.from('brand_connectors').select('source_finding_id').eq('status','ACTIVE'),
     loadFipeReviewItems(),
-    client.from('agent_review_cases')
-      .select('id,source_ref,source_snapshot_fingerprint,status,revision')
-      .like('scope_key','s27d:spec-value:%').limit(500),
+    new SpecSourceValidityReviewSupabaseAdapter(client).listAppliedCanonicalCases(),
   ]);
   if(runsResult.error||reviewsResult.error||canonicalResult.error||connectorResult.error||
      specCaseResult.error||!specCaseResult.data||
@@ -133,8 +131,7 @@ export async function loadReviewInbox(options:Readonly<{
   const all:ReviewInboxRow[]=activeCases.map(g=>{
     const price=priceContexts.get(g.finding.id);
     const confidence=g.finding.confidence==null?null:Number(g.finding.confidence);
-    const specCase=g.finding.finding_type==='SPEC_VALUE_REVIEW'
-      ?specCasesByFinding.get(g.finding.id):undefined;
+    const specCase=specCasesByFinding.get(g.finding.id);
     return {
       caseId:specCase?.id??g.businessKey,
       caseKind:g.kind,

@@ -1,3 +1,5 @@
+- Sprint 28D: display existing automatic canonical MY/FIPE/Spec case receipts in Revisões; preserve immutable findings and genuine pending decisions.
+
 # Changelog
 
 - Sprint28D: mantém conflitos reais de conteúdo oficial na fila de Revisões,

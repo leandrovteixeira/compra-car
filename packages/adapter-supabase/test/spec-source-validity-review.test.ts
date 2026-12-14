@@ -2,6 +2,31 @@ import { describe, it, expect, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { SpecSourceValidityReviewSupabaseAdapter } from '../src/spec-source-validity-review-supabase';
 describe('source validity existing review adapter', () => {
+  it('reads automatic MY and Spec receipts through the existing cases without writing a decision', async () => {
+    const q = { select: vi.fn(), eq: vi.fn(), or: vi.fn(), order: vi.fn(), range: vi.fn() };
+    for (const method of ['select', 'eq', 'or', 'order'] as const) q[method].mockReturnValue(q);
+    q.range.mockResolvedValue({
+      data: [
+        {
+          id: 'case',
+          source_ref: 'finding',
+          source_snapshot_fingerprint: 'hash',
+          status: 'APPROVED',
+          revision: 1,
+        },
+      ],
+      error: null,
+    });
+    const rpc = vi.fn();
+    const result = await new SpecSourceValidityReviewSupabaseAdapter({
+      from: () => q,
+      rpc,
+    } as unknown as SupabaseClient).listAppliedCanonicalCases();
+    expect(result.data[0]?.status).toBe('APPROVED');
+    expect(q.eq).toHaveBeenCalledWith('source_kind', 'AGENT_PLATFORM');
+    expect(q.or).toHaveBeenCalledWith(expect.stringContaining('s28d:my-canonical:'));
+    expect(rpc).not.toHaveBeenCalled();
+  });
   it('forwards the real authenticated decision and optimistic revision unchanged', async () => {
     const rpc = vi.fn(async () => ({ data: { status: 'APPROVED' }, error: null }));
     const adapter = new SpecSourceValidityReviewSupabaseAdapter({
