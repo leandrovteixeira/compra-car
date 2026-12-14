@@ -1,3 +1,5 @@
+- Sprint 28E · 14/12/2026 · QA com agenda dos oito agentes, Auto run, retomada FIPE, drawer lateral e vigência automática. Seis jobs Ford concluídos, produtos 1288 e 1289 e dois preços em revisão. Revisão 292 pausada, Gate OFF. Ver [ADR 28E](docs/agents/S28E_ADR.md).
+
 - Sprint 28D: verified automatic Ford MY, official PDF scope binding and deterministic Spec extraction; fix Ford materialization, MY-specific FIPE blocks and frozen Price source isolation. Audit in existing cases/jobs/runs; no human approval fabricated. QA completed: 9 Spec + 1 Price, 127 Specs, nine private MY/products, Ranger XLS price R$309600 pending review. Cost0; final DISABLED/paused/FordOFF/GateOFF revision258.
 
 # Changelog
