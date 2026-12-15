@@ -1,3 +1,5 @@
+## 28 · 15/12/2026 · QA · Flight Control com teto por job, revisão de conflitos MMV e liquidação por recibo. Gate OFF na revisão 634. Piloto pago pendente de ativação pelo PO. [ADR](docs/agents/S28_FINANCE_ADR.md).
+
 ## 28F · 14/12/2026 · Nove vínculos Volkswagen confirmados pela FIPE oficial e nove MYs aplicados. 32 jobs concluídos, 1.129 Specs e cinco preços reutilizados. Os quatro Nivus seguem sem preço público comprovado. QA pausado na revisão 599. [Resultados e IDs](docs/agents/S28F_CONTINUIDADE.md).
 
 ## 28F · Volkswagen Brasil · 14/12/2026 · Escopo único VW e Volkswagen. Onze jobs concluídos e nove MMVs privados vinculados. Nove códigos FIPE aguardam revisão antes de MY, Spec e Price. QA pausado na revisão 540. [ADR e resultados](docs/agents/S28F_ADR.md).

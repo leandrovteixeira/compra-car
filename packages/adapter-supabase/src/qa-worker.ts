@@ -12,3 +12,25 @@ export async function recoverQaBrand(client: WorkerDb, boot: string) {
   if (error || !data?.status) throw Error('WORKER_RECOVERY_UNAVAILABLE');
   return data;
 }
+
+export function flightLedger(db: WorkerDb, job: string, claimed: string) {
+  const args = { p_job: job, p_claimed: claimed };
+  return {
+    async reserve(): Promise<string> {
+      const { data, error } = await db.rpc('qa_s28_flight_reserve', args);
+      if (error || typeof data !== 'string') throw Error('COST_ADMISSION_FAILED');
+      return data;
+    },
+    async finish(receipt: Record<string, unknown> | null): Promise<string | null> {
+      const { data, error } = await db.rpc('qa_s28_flight_finish', { ...args, p_receipt: receipt });
+      if (error) throw Error('FLIGHT_RECEIPT_FAILED');
+      return data;
+    },
+  };
+}
+
+export async function pollFlightWorker(db: WorkerDb) {
+  const { data, error } = await db.rpc('qa_s28_flight_poll');
+  if (error) throw Error('AGENT_JOB_CLAIM_FAILED');
+  return data;
+}

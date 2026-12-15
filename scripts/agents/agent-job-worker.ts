@@ -14,6 +14,8 @@ import { runPriceCli } from './run-price';
 import { validatePriceExecutionMode } from './price-source-first-envelope';
 import { runFordSpecDocumentJob } from './ford-spec-document-job';
 import {runJeepSpecSourceJob} from './jeep-spec-source-job';
+import { flightLedger, pollFlightWorker } from '@compra-car/adapter-supabase';
+import { executeFlightReview } from './s28-flight-paid';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
@@ -134,8 +136,7 @@ const repositoryRoot = resolve(process.cwd(), '../..');
 const sleep = (ms: number) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 
 async function claim(): Promise<JobRow | null> {
-  const { data, error } = await client.rpc('claim_next_agent_job');
-  if (error) throw new Error('AGENT_JOB_CLAIM_FAILED');
+  const data = await pollFlightWorker(client);
   const rows = Array.isArray(data) ? data : data ? [data] : [];
   return (rows[0] as JobRow | undefined) ?? null;
 }
@@ -191,6 +192,13 @@ async function execute(job: JobRow) {
     logs.push(line);
     console.log('[agent-job]', job.id, line);
   };
+
+  if (job.input.provider === 'flight-paid') {
+    if (!job.claimed_at || job.job_type!=='MMV_DISCOVERY') throw Error('COST_INVALID_SCOPE');
+    const runId=await executeFlightReview(flightLedger(client,job.id,job.claimed_at));
+    log('Flight review ' + (runId ?? 'blocked or uncertain'));
+    return;
+  }
 
   if (job.input.provider === 'vw-catalog-evidence') {
     if (!job.claimed_at || job.brand !== 'Volkswagen' || job.market !== 'BR') {
@@ -926,6 +934,10 @@ for (;;) {
       const work = () => withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
       await (priceDiagnostics ? withPriceDiagnostics(priceDiagnostics, work) : work());
     } catch (error) {
+      if (job.input.provider==='flight-paid') {
+        console.error('[agent-worker] financial reconciliation pending',job.id);
+        continue;
+      }
       const priceFailure = priceDiagnostics?.failure(error);
       if (priceFailure) console.error('[agent-worker] PRICE_DIAGNOSTIC', JSON.stringify(priceFailure));
       const budgetError = error instanceof Error &&
