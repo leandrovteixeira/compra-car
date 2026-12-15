@@ -272,14 +272,41 @@ export async function FlightBudgetV2({
             pendentes e {finance.unknown} UNKNOWN.
           </p>
           <p>
-            {finance.candidate ?? 'Sem conflito novo entre configurador e comunicado oficial'} ·{' '}
-            {finance.state}{' '}
+            {finance.candidate ?? 'Nenhuma nova ambiguidade elegível'} · {finance.state}{' '}
             {finance.exposure != null && <>· reserva prevista US$ {finance.exposure}</>}
           </p>
           {finance.lastJob && (
             <p className="break-all">
-              Último job {finance.lastJob} · {finance.lastStatus} · tokens {finance.tokens ?? '—'} ·
-              US$ {finance.cost ?? '—'}
+              Último job {finance.lastJob} · {finance.lastStatus} · reserva{' '}
+              {finance.reservationState ?? '—'}
+              <br />
+              Tokens de entrada {finance.inputTokens ?? '—'} · saída {finance.outputTokens ?? '—'} ·
+              total {finance.tokens ?? '—'} · custo estimado US$ {finance.cost ?? '—'}
+              {finance.technicalCode && (
+                <>
+                  <br />
+                  {finance.technicalCode} {finance.http && <> · HTTP {finance.http}</>}{' '}
+                  {finance.providerCode}
+                </>
+              )}
+              {finance.lastStatus === 'FAILED' && !finance.technicalCode && (
+                <>
+                  <br />
+                  Diagnóstico técnico indisponível para esta tentativa.
+                </>
+              )}
+              {finance.requestId && (
+                <>
+                  <br />
+                  Requisição {finance.requestId}
+                </>
+              )}
+              {finance.responseId && (
+                <>
+                  <br />
+                  Resposta {finance.responseId}
+                </>
+              )}
             </p>
           )}
           {finance.assessment && <p>Recomendação para revisão humana · {finance.assessment}</p>}

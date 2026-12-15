@@ -146,6 +146,14 @@ export type FlightPolicy = {
     assessment: string | null;
     lastJob: string | null;
     lastStatus: string | null;
+    reservationState?: string | null;
+    inputTokens?: number | null;
+    outputTokens?: number | null;
+    technicalCode?: string | null;
+    http?: number | null;
+    providerCode?: string | null;
+    requestId?: string | null;
+    responseId?: string | null;
   } | null;
   admission_enabled?: boolean;
   version: number;
