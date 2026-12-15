@@ -2,74 +2,129 @@ import { describe, it, expect, vi } from 'vitest';
 import { withOpenAiScope } from '@compra-car/adapter-openai';
 import { executeFlightReview } from './s28-flight-paid';
 import { createHash } from 'node:crypto';
+const model = 'gpt-4.1-mini-2025-04-14';
 const env = {
   APP_ENV: 'qa',
   SUPABASE_URL: 'https://shfsjyjxmgwnlexmdkcs.supabase.co',
   SUPABASE_SERVER_KEY: 'test',
-  OPENAI_API_KEY: 'test',
+  OPENAI_API_KEY: 'generic',
+  OPENAI_MMV_DISCOVERY_API_KEY: 'dedicated',
 } as NodeJS.ProcessEnv;
-const model = 'gpt-4.1-mini-2025-04-14';
 const body = JSON.stringify({ model, store: false, max_output_tokens: 800, input: 'test' });
-describe('Flight review', () => {
-  it.each(['ok', 'no funds', 'gate denied', 'unknown', 'invalid usage', 'no key'])(
-    '%s',
-    async (scenario) => {
-      const steps: string[] = [];
-      const finish = vi.fn(async (receipt: Record<string, unknown> | null) => {
-        steps.push('finish');
-        return receipt ? 'run' : null;
-      });
-      const reserve = async () => {
-        steps.push('reserve');
-        if (scenario === 'no funds') throw Error('blocked');
-        return body;
-      };
-      const transport: typeof fetch = async (url, init) => {
-        if (String(url).endsWith('/qa_s28_gate_openai_send')) {
-          steps.push('gate');
-          expect(JSON.parse(String(init?.body))).toMatchObject({
-            p_hash: createHash('sha256').update(body).digest('hex'),
-            p_job: 'job',
-            p_scope: 'BR:TEST',
-          });
-          return Response.json(scenario === 'gate denied' ? 'OFF' : 'ALLOWED');
-        }
-        steps.push('provider');
-        expect(init?.body).toBe(body);
-        if (scenario === 'unknown') throw Error('timeout');
-        return Response.json({
-          id: 'resp_test_only',
-          status: 'completed',
-          model,
-          usage: {
-            input_tokens: 200,
-            output_tokens: 10,
-            total_tokens: scenario === 'invalid usage' ? 0 : 210,
-          },
-          output: [{ type: 'message', content: [{ type: 'output_text', text: 'review' }] }],
-        });
-      };
-      await withOpenAiScope({ agent: 'MMV_DISCOVERY', jobId: 'job', target: 'BR:TEST' }, () =>
-        executeFlightReview(
-          { reserve, finish },
-          scenario === 'no key' ? { ...env, OPENAI_API_KEY: '' } : env,
-          transport,
-        ),
+const valid = {
+  id: 'resp_test_only',
+  model,
+  status: 'completed',
+  usage: {
+    input_tokens: 200,
+    output_tokens: 10,
+    total_tokens: 210,
+    input_tokens_details: { cached_tokens: 50 },
+  },
+  output: [{ type: 'message', content: [{ type: 'output_text', text: 'review' }] }],
+};
+async function run(scenario: string) {
+  const steps: string[] = [];
+  let headers: Headers | undefined, hash: string | undefined;
+  const checkpoint = vi.fn(async () => {
+    steps.push('checkpoint');
+  });
+  const finish = vi.fn(async (outcome: Record<string, unknown> | null) => {
+    steps.push('finish');
+    return outcome?.receipt ? 'run' : null;
+  });
+  if (scenario === 'persist') finish.mockRejectedValueOnce(Error('db'));
+  const reserve = async () => {
+    steps.push('reserve');
+    if (scenario === 'before') throw new DOMException('', 'TimeoutError');
+    if (scenario === 'limit') throw Error('blocked');
+    return body;
+  };
+  const transport: typeof fetch = async (url, init) => {
+    if (String(url).endsWith('/qa_s28_gate_openai_send')) {
+      steps.push('gate');
+      hash = JSON.parse(String(init?.body)).p_hash;
+      return Response.json(scenario === 'off' ? 'OFF' : 'ALLOWED');
+    }
+    steps.push('provider');
+    headers = new Headers(init?.headers);
+    if (scenario === 'after') throw new DOMException('', 'TimeoutError');
+    if (scenario === 'parse') return new Response('bad json');
+    if (Number(scenario))
+      return Response.json(
+        { error: { type: 'invalid_request_error', code: 'invalid_api_key', message: 'sensitive' } },
+        { status: Number(scenario), headers: { 'x-request-id': 'req_test_only' } },
       );
-      expect(steps).toEqual(
-        scenario === 'no key'
-          ? ['finish']
-          : scenario === 'no funds'
-            ? ['reserve', 'finish']
-            : scenario === 'gate denied'
-              ? ['reserve', 'gate', 'finish']
-              : ['reserve', 'gate', 'provider', 'finish'],
-      );
-      expect(finish).toHaveBeenCalledWith(
-        scenario === 'ok'
-          ? expect.objectContaining({ assessment: 'review', input: 200, output: 10 })
-          : null,
-      );
-    },
+    return Response.json({
+      ...valid,
+      ...(scenario === 'missing'
+        ? { usage: null }
+        : scenario === 'invalid'
+          ? { usage: { ...valid.usage, total_tokens: 0 } }
+          : scenario === 'incomplete'
+            ? { status: 'incomplete' }
+            : {}),
+    });
+  };
+  await withOpenAiScope({ agent: 'MMV_DISCOVERY', jobId: 'job', target: 'BR:TEST' }, () =>
+    executeFlightReview(
+      { job: 'job', reserve, checkpoint, finish },
+      scenario === 'no key' ? { ...env, OPENAI_MMV_DISCOVERY_API_KEY: '' } : env,
+      transport,
+    ),
   );
+  const outcome = finish.mock.calls[0]![0]!;
+  expect(checkpoint).toHaveBeenCalledWith(outcome);
+  expect(JSON.stringify(outcome)).not.toMatch(/generic|dedicated|sensitive/);
+  return { steps, headers, hash, finish, outcome };
+}
+describe('MMV Flight', () => {
+  it('uses only the dedicated credential and exact reserved payload', async () => {
+    const { steps, headers, hash, outcome } = await run('ok');
+    expect(steps).toEqual(['reserve', 'gate', 'provider', 'checkpoint', 'finish']);
+    expect(headers?.get('Authorization')).toBe('Bearer dedicated');
+    expect(headers?.get('X-Client-Request-Id')).toBe('job');
+    expect(hash).toBe(createHash('sha256').update(body).digest('hex'));
+    expect(outcome.receipt).toMatchObject({
+      input: 200,
+      output: 10,
+      cached: 50,
+      assessment: 'review',
+    });
+  });
+  it.each([400, 401, 403, 429, 500, 503])('captures HTTP %i without error text', async (http) => {
+    const { outcome } = await run(String(http));
+    expect(outcome.diagnostic).toMatchObject({
+      http,
+      requestId: 'req_test_only',
+      providerCode: 'invalid_api_key',
+      stage: 'HTTP',
+    });
+    expect(outcome.receipt).toBeNull();
+  });
+  it.each([
+    ['before', 'TIMEOUT_BEFORE_SEND', false],
+    ['after', 'TIMEOUT_AFTER_SEND', true],
+    ['no key', 'MMV_CONFIGURATION_FAILED', false],
+    ['limit', 'MMV_RESERVATION_FAILED', false],
+    ['off', 'MMV_GATE_FAILED', false],
+    ['missing', 'MMV_USAGE_FAILED', true],
+    ['invalid', 'MMV_USAGE_FAILED', true],
+    ['parse', 'MMV_PARSE_FAILED', true],
+  ])('%s', async (scenario, code, attempted) => {
+    const { outcome, steps } = await run(String(scenario));
+    expect(steps.includes('provider')).toBe(attempted);
+    expect(outcome.diagnostic).toMatchObject({ code, attempted });
+    expect(outcome.receipt).toBeNull();
+  });
+  it('charges known usage even without a usable assessment', async () =>
+    expect((await run('incomplete')).outcome.receipt).toMatchObject({
+      assessment: '',
+      input: 200,
+    }));
+  it('repeats only settlement after RPC failure', async () => {
+    const { finish, steps } = await run('persist');
+    expect(finish.mock.calls[0]).toEqual(finish.mock.calls[1]);
+    expect(steps.filter((s) => s === 'provider')).toHaveLength(1);
+  });
 });

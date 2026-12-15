@@ -196,7 +196,7 @@ async function execute(job: JobRow) {
   if (job.input.provider === 'flight-paid') {
     if (!job.claimed_at || job.job_type!=='MMV_DISCOVERY') throw Error('COST_INVALID_SCOPE');
     const runId=await executeFlightReview(flightLedger(client,job.id,job.claimed_at));
-    log('Flight review ' + (runId ?? 'blocked or uncertain'));
+    log(runId ? 'Flight review run ' + runId : 'Flight review failed, see MMV_FLIGHT diagnostic');
     return;
   }
 

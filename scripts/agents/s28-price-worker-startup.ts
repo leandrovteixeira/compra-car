@@ -14,8 +14,8 @@ async function main() {
       mode +
       ' gate=' +
       enabled +
-      ' openaiConfigured=' +
-      Boolean(process.env.OPENAI_API_KEY?.trim()) +
+      ' mmvCredentialConfigured=' +
+      Boolean(process.env.OPENAI_MMV_DISCOVERY_API_KEY?.trim()) +
       ' ' +
       process.env.RAILWAY_GIT_COMMIT_SHA,
   );

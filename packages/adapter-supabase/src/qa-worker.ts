@@ -16,6 +16,11 @@ export async function recoverQaBrand(client: WorkerDb, boot: string) {
 export function flightLedger(db: WorkerDb, job: string, claimed: string) {
   const args = { p_job: job, p_claimed: claimed };
   return {
+    job,
+    async checkpoint(outcome: Record<string, unknown>) {
+      const { error } = await db.rpc('qa_s28_flight_checkpoint', { ...args, p_outcome: outcome });
+      if (error) throw Error('MMV_CHECKPOINT_FAILED');
+    },
     async reserve(): Promise<string> {
       const { data, error } = await db.rpc('qa_s28_flight_reserve', args);
       if (error || typeof data !== 'string') throw Error('COST_ADMISSION_FAILED');

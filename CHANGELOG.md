@@ -1,3 +1,5 @@
+- 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).
+
 - 28 · 15/12/2026 · QA · Flight Control com teto por job, revisão de conflitos MMV e liquidação por recibo. Gate OFF na revisão 634. Piloto pago pendente de ativação pelo PO. [ADR](docs/agents/S28_FINANCE_ADR.md).
 
 - 28F · 14/12/2026 · Nove vínculos Volkswagen confirmados pela FIPE oficial e nove MYs aplicados. 32 jobs concluídos, 1.129 Specs e cinco preços reutilizados. Os quatro Nivus seguem sem preço público comprovado. QA pausado na revisão 599. [Resultados e IDs](docs/agents/S28F_CONTINUIDADE.md).
