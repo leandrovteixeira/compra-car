@@ -31,6 +31,7 @@ function budget(overrides: Record<string, string> = {}) {
     dayUsd: '1',
     agentDayUsd: '0.5',
     globalSlots: '1',
+    jobUsd: '0.05',
     ...overrides,
   }))
     data.set(key, value);
@@ -101,6 +102,12 @@ describe('Flight Control operational policy', () => {
     }
   });
 
+  it('validates the full pilot envelope without a note', () => {
+    const pilot = { dayUsd: '0.10', agentDayUsd: '0.10', reason: '' };
+    expect(parseOperationalPolicy(budget(pilot))?.changes.jobUsd).toBe(0.05);
+    for (const jobUsd of ['', '0', '0.100001', '0.0000001', 'NaN'])
+      expect(parseOperationalPolicy(budget({ ...pilot, jobUsd }))).toBeNull();
+  });
   it('writes through the audited RPC using the server identity and refreshes', async () => {
     configure('master');
     deps.editPolicy.mockResolvedValue(2);
@@ -111,7 +118,7 @@ describe('Flight Control operational policy', () => {
       actorId: 'session-actor',
       expected: 1,
       reason: 'Ajuste local autorizado',
-      changes: { monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, globalSlots: 1 },
+      changes: { monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, globalSlots: 1, jobUsd: 0.05 },
     });
     expect(deps.refresh).toHaveBeenCalledWith('/admin/agents/flight-control');
   });

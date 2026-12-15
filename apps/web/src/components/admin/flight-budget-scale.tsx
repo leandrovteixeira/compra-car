@@ -22,9 +22,12 @@ export function FlightBudgetScale({
   const numeric = Number(draft);
   const shown = editable ? draft : (value ?? '');
   const hardMaximum = name
-    ? ({ monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, globalSlots: 1 } as Record<string, number>)[
-        name
-      ]
+    ? (
+        { monthUsd: 10, dayUsd: 1, agentDayUsd: 0.5, jobUsd: 0.5, globalSlots: 1 } as Record<
+          string,
+          number
+        >
+      )[name]
     : undefined;
   const maximum =
     value === null
@@ -72,7 +75,7 @@ export function FlightBudgetScale({
               <input
                 aria-label={label + ' — escala'}
                 type="range"
-                min={0}
+                min={unit === 'jobs' ? 1 : 0}
                 max={maximum}
                 step={unit === 'jobs' ? 1 : 0.000001}
                 value={editable ? numeric || 0 : value}

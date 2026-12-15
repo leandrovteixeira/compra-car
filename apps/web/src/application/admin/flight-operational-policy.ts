@@ -92,7 +92,7 @@ export function parseOperationalPolicy(form: FormData): {
     };
   }
   if (operation !== 'budget') return null;
-  const keys = ['monthUsd', 'dayUsd', 'agentDayUsd', 'globalSlots'] as const;
+  const keys = ['monthUsd', 'dayUsd', 'agentDayUsd', 'globalSlots', 'jobUsd'] as const;
   const values = keys.map((key) => {
     const raw = form.get(key);
     return typeof raw === 'string' && /^\d+(?:\.\d{1,6})?$/u.test(raw) ? Number(raw) : NaN;
@@ -104,6 +104,7 @@ export function parseOperationalPolicy(form: FormData): {
     values[1]! > 1 ||
     values[2]! > 0.5 ||
     values[3] !== 1 ||
+    values[4]! > values[2]! ||
     values[2]! > values[1]! ||
     values[1]! > values[0]!
   )

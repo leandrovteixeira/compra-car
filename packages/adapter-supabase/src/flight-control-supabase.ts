@@ -131,6 +131,22 @@ async function readValidSpecIds(client: LegacySupabaseClient, ids: number[]) {
 }
 
 export type FlightPolicy = {
+  finance?: {
+    version: number;
+    day: number;
+    month: number;
+    agent: number;
+    pending: number;
+    unknown: number;
+    candidate: string | null;
+    state: string;
+    exposure: number | null;
+    tokens: number | null;
+    cost: number | null;
+    assessment: string | null;
+    lastJob: string | null;
+    lastStatus: string | null;
+  } | null;
   admission_enabled?: boolean;
   version: number;
   mode: string;
@@ -354,7 +370,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
         );
       }
       return checked(
-        await client.rpc('qa_s28_edit_flight_policy', {
+        await client.rpc('qa_s28_save_finance_policy', {
           p_expected: input.expected,
           p_actor: input.actorId,
           p_reason: input.reason,
@@ -492,7 +508,12 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
       const admission = checked<{ enabled: boolean }>(
         await client.from('qa_budget_policy').select('enabled').eq('singleton', true).single(),
       );
-      return { ...policy, admission_enabled: admission?.enabled === true };
+      const { data: finance, error } = await client.rpc('qa_s28_finance_status');
+      return {
+        ...policy,
+        finance: !error && finance?.version === policy.version ? finance : null,
+        admission_enabled: admission?.enabled === true,
+      };
     },
     async readGateEvidence() {
       return (

@@ -233,8 +233,8 @@ export function FlightGlobalControl({
       <input type="hidden" name="aiGate" value={String(aiGate)} />
       {fields}
       <p className="text-xs text-text-secondary">
-        SHADOW apenas planeja. Execução paga exige Gate ON, modo autorizado, dependências e admissão
-        financeira. A pausa prevalece sobre o despacho.
+        SHADOW apenas planeja. Execução paga exige Gate ON, SUPERVISED, teto por job salvo no
+        Orçamento, dependências e admissão financeira. A pausa prevalece sobre o despacho.
       </p>
       <PolicyConfirmation
         label="Salvar controle global"

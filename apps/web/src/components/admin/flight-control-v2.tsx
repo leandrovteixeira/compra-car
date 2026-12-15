@@ -25,7 +25,7 @@ import {
 import { FlightStatus } from './flight-control-views';
 import { FlightReadDrawer } from './flight-read-drawer';
 import { FlightBudgetScale } from './flight-budget-scale';
-import { FlightAgentControl, PolicyConfirmation } from './flight-policy-controls';
+import { FlightAgentControl } from './flight-policy-controls';
 import { changeOperationalPolicy } from '@/application/admin/flight-operational-actions';
 
 const money = (value: number | null | undefined) =>
@@ -192,8 +192,9 @@ export async function FlightBudgetV2({
   ];
   const attributed = ledger.filter(({ row }) => row.settledUsd !== null && row.settlementSource);
   const unknown = ledger.filter(({ row }) => row.status === 'UNKNOWN');
+  const finance = policy?.finance;
   const controls = (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
       <FlightBudgetScale
         label="Teto mensal global"
         value={policy?.month_usd ?? null}
@@ -219,9 +220,17 @@ export async function FlightBudgetV2({
         editable={editable}
       />
       <FlightBudgetScale
+        label="Máximo por job pago"
+        value={policy ? Number(policy.profiles.jobUsd ?? 0) : null}
+        initialScale={0.5}
+        unit="US$"
+        name="jobUsd"
+        editable={editable}
+      />
+      <FlightBudgetScale
         label="Concorrência global"
         value={policy?.global_slots ?? null}
-        initialScale={eligiblePaidStages}
+        initialScale={eligiblePaidStages ?? 1}
         unit="jobs"
         name="globalSlots"
         editable={editable}
@@ -232,6 +241,7 @@ export async function FlightBudgetV2({
     <section className="space-y-4">
       {editable && policy ? (
         <form
+          key={policy.version}
           action={changeOperationalPolicy}
           aria-label="Editar limites financeiros"
           className="space-y-3"
@@ -239,18 +249,43 @@ export async function FlightBudgetV2({
           <input type="hidden" name="operation" value="budget" />
           <input type="hidden" name="revision" value={policy.version} />
           {controls}
-          <PolicyConfirmation
-            label="Salvar limites financeiros"
-            before={{
-              monthUsd: policy.month_usd,
-              dayUsd: policy.day_usd,
-              agentDayUsd: policy.agent_day_usd,
-              globalSlots: policy.global_slots,
-            }}
-          />
+          <input type="hidden" name="confirmed" value="yes" />
+          <button type="submit" className="ui-button ui-button--primary ui-button--action">
+            Salvar limites financeiros
+          </button>
         </form>
       ) : (
         controls
+      )}
+      <p className="text-sm">
+        QA opera com um job por vez. O teto por job deve caber no limite do agente, o do agente no
+        diário e o diário no mensal. Zero por job bloqueia a ativação.
+      </p>
+      {finance ? (
+        <div className="ui-surface space-y-2 p-4 text-sm">
+          <h2 className="font-semibold">
+            Admissão OpenAI · MMV Discovery · revisão {finance.version}
+          </h2>
+          <p>
+            Exposição em US$ (UTC) · mês {finance.month} · dia {finance.day} · agente hoje{' '}
+            {finance.agent}. Reservas em aberto desde o marco financeiro · {finance.pending}{' '}
+            pendentes e {finance.unknown} UNKNOWN.
+          </p>
+          <p>
+            {finance.candidate ?? 'Sem conflito novo entre configurador e comunicado oficial'} ·{' '}
+            {finance.state}{' '}
+            {finance.exposure != null && <>· reserva prevista US$ {finance.exposure}</>}
+          </p>
+          {finance.lastJob && (
+            <p className="break-all">
+              Último job {finance.lastJob} · {finance.lastStatus} · tokens {finance.tokens ?? '—'} ·
+              US$ {finance.cost ?? '—'}
+            </p>
+          )}
+          {finance.assessment && <p>Recomendação para revisão humana · {finance.assessment}</p>}
+        </div>
+      ) : (
+        <FlightStatus>Admissão financeira indisponível.</FlightStatus>
       )}
       <h2 className="font-semibold">Ledger de reservas</h2>
       {!budgets ? (
