@@ -1,5 +1,16 @@
 # Contexto para agentes de IA
 
+## 2026-12-20 — Sprint 28G (entrega parcial)
+
+Scheduler QA: `[]` no RPC de admissão é SKIPPED, não recibo inválido. Falhas SQL
+e recibos malformados continuam erros. Base isolada Watcher62d12fd4; não mesclar
+com Worker1aafaa0f. Não habilitar WATCHER. Auditoria dos 24 eventos Jeep e baseline
+Kia/BAIC em `docs/agents/S28G_SOURCE_MONITORING_HANDOFF.md` e JSON associado.
+22 FIRST_OBSERVATION são baseline; dois CONTENT_CHANGED bloqueados por política,
+sem corpos históricos para diagnóstico semântico conclusivo. Handoff genérico
+e critério global de aceite permanecem PENDENTE. A UX ativou KIA na revisão650
+durante a auditoria; Codex não alterou switches, limites ou reservas.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence (local only)
 
 Owner approved the additive transactional architecture and disposable PostgreSQL

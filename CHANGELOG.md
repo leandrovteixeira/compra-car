@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-20 — Sprint 28G: Watcher scheduler admission and QA audit
+
+- Treat empty SQL admission receipts and out-of-window starts as observable no-ops;
+  retain hard failures for malformed receipts and database errors.
+- Cover scheduler policy refusal, duplicate receipts, restart, QA isolation and errors.
+- Record all 24 Jeep events, historical-evidence limitations, Kia/BAIC baseline,
+  operator-owned Kia activation and unchanged financial exposure. Full semantic
+  handoff and end-to-end Sprint28G acceptance remain pending.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
 Added a local additive SQL draft for immutable intelligence units, receipts,
