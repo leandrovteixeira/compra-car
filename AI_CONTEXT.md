@@ -11,6 +11,11 @@ sem corpos históricos para diagnóstico semântico conclusivo. Handoff genéric
 e critério global de aceite permanecem PENDENTE. A UX ativou KIA na revisão650
 durante a auditoria; Codex não alterou switches, limites ou reservas.
 
+Scheduler QA publicado no código6e013db4, deployment229d9caa-a3ae-44b2-bfe8-89e15edaeda8
+SUCCESS. Dois starts reais fora da janela: SKIPPED, writes0, aiCalls0. 18 testes
+novos +31 regressões Worker passaram; typecheck/build globais passaram, lint/test/
+format globais têm falhas fora dos arquivos alterados, detalhadas no relatório.
+
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence (local only)
 
 Owner approved the additive transactional architecture and disposable PostgreSQL

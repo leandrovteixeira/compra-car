@@ -175,8 +175,27 @@ global 1. Nenhuma alteração. Não houve chamada OpenAI nesta implementação.
   watcher-scheduler-window e watcher-schedule-consumer-cli. O fix foi formatado.
 - `pnpm typecheck`: passou, 9 tarefas.
 - Prettier direcionado aos quatro arquivos de código/teste: passou.
-- Build global e deployment: resultados atualizados ao concluir.
-  Host local Node24.18.0; projeto exige Node22.
+- `pnpm build`: passou (Next15.5.20, 48 páginas; avisos existentes de `<img>` e
+  detecção da raiz da worktree). Host local Node24.18.0; projeto exige Node22.
+- Contrato SQL real validado em transação READ ONLY: admissão retornou `[]`,
+  WATCHER=false, 97 jobs históricos. Nenhuma escrita de dados.
+- Deployment Scheduler QA **SUCCESS**: `229d9caa-a3ae-44b2-bfe8-89e15edaeda8`,
+  commit fixado `6e013db44b512987d8befcd81d232ea1a3832823`, branch
+  `fix/s28g-watcher-scheduler`. Build remoto inclui os 18 testes e typecheck agents.
+  Execução manual do cron concluiu com sucesso em 20:35:48 UTC, fora da janela,
+  sem habilitar Watcher. QA passou a 0 serviços com problemas; Web, Agent Worker
+  e Watcher AI Worker continuaram online nos deployments anteriores.
+  Reconsulta: 97 jobs Watcher, política650, WATCHER=false, KIA=true e Gate ON;
+  4 UNKNOWN/US$0,011152 e custo liquidado US$0,001445 preservados.
+- Duas inicializações reais do cron em 20:35 e 20:36 UTC concluíram com sucesso;
+  atributos dos logs: `status=SKIPPED`, `reason=OUTSIDE_WINDOW`, `writes=0`,
+  `aiCalls=0`. Isto prova restart/no-op fora da janela; a admissão negada dentro
+  da janela foi coberta pelo CLI mockado e pelo SQL real READ ONLY, não por uma
+  execução cron no horário 11/23 UTC.
+- Git final: somente os nove arquivos do fix/auditoria foram commitados na branch
+  isolada. A worktree Worker permaneceu limpa e as 51 entradas preexistentes de
+  status da raiz não foram alteradas. Deploy permanece fixado no commit de código;
+  o commit posterior de documentação não inicia novo deployment.
 - PENDENTE histórico: corpos anteriores/posteriores Jeep correspondentes aos hashes.
 - PENDENTE aplicação: persistência semântica/destinos e handoff relevante genérico,
   descarte fundamentado, replanejamento e recuperação idempotente ponta a ponta.

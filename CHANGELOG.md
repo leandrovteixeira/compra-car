@@ -8,6 +8,10 @@
 - Record all 24 Jeep events, historical-evidence limitations, Kia/BAIC baseline,
   operator-owned Kia activation and unchanged financial exposure. Full semantic
   handoff and end-to-end Sprint28G acceptance remain pending.
+- Published scheduler code `6e013db4` to QA, deployment
+  `229d9caa-a3ae-44b2-bfe8-89e15edaeda8` SUCCESS; two real starts completed with
+  SKIPPED/OUTSIDE_WINDOW and zero writes/AI calls. Global typecheck/build passed;
+  unrelated lint/test/format failures remain documented.
 
 ## 2026-10-26 - Sprint 24B.4A atomic intelligence persistence
 
