@@ -1,8 +1,15 @@
-## Sprint 28G ? handoff sem?ntico e Kia (QA)
+## Sprint 28G — handoff semântico e Kia concluídos em QA
 
-Captura sem?ntica/destinos, Brand?MMV determin?stico e FIPE mesmo com MY existente.
-Pol?tica650 preservada: Kia ON; Brand/MMV/FIPE ON; MY/Spec/Price OFF. N?o restaurar
-pol?ticas antigas nem limpar UNKNOWN. Hist?rico Jeep ausente permanece bloqueado.
+Cinco jobs reais COMPLETED: Source Monitor → Brand → MMV → FIPE por dois MMVs.
+Identidades/produtos preservados; três candidatos FIPE aguardam revisão existente.
+Política 650 preservada: Kia ON; Brand/MMV/FIPE ON; MY/Spec/Price OFF. Não restaurar
+políticas antigas nem limpar as quatro UNKNOWN (US$0,011152). Custo novo US$0.
+Eventos Jeep sem corpos históricos continuam BLOCKED_EVIDENCE, hashes intactos.
+97 testes focados e SQL rollback passaram; typecheck/build passaram; suíte global
+tem falhas documentadas em arquivos não alterados. Reinício real sem duplicação.
+Worker 135ed119, deploy QA 88dd7c2f-93b9-4ef7-97b4-43e5a7b86200 SUCCESS;
+migrações QA 20261220212332 a 20261220214034. Não iniciar agentes manualmente:
+o claim retoma dependências/revisões/política por fingerprint e escopo MMV.
 Ver docs/agents/S28G_SEMANTIC_KIA_RESULTS.md e ADR-028G-SEMANTIC-SOURCE-HANDOFF.
 
 ## 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).

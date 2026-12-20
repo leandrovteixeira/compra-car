@@ -1,0 +1,251 @@
+{
+  "at": "2026-12-20T21:37:12.39057+00:00",
+  "jobs": [
+    {
+      "id": "9f875906-2d51-4efb-bde9-e4dfb20b3898",
+      "agent": "SOURCE_MONITOR",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "recovery": null,
+      "claimedAt": "2026-12-20T21:25:15.428261+00:00",
+      "createdAt": "2026-12-20T21:25:15.428261+00:00",
+      "downstream": null,
+      "completedAt": "2026-12-20T21:25:48.875276+00:00",
+      "sourceEventId": null
+    },
+    {
+      "id": "a39d8ec2-8534-45b9-85b7-24d84591260a",
+      "agent": "BRAND_CONNECTOR",
+      "error": null,
+      "mmvId": null,
+      "runId": "a39d8ec2-8534-45b9-85b7-24d84591260a",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "destination": "MMV_HANDOFF_READY",
+        "matchedMmvs": [],
+        "totalFindings": 0,
+        "reusedFindings": 0,
+        "reviewRequired": 0,
+        "literalVariants": 2,
+        "estimatedCostUsd": 0
+      },
+      "recovery": null,
+      "claimedAt": "2026-12-20T21:25:49.026038+00:00",
+      "createdAt": "2026-12-20T21:25:49.026038+00:00",
+      "downstream": null,
+      "completedAt": "2026-12-20T21:25:51.82093+00:00",
+      "sourceEventId": "68425e4b-a26a-46c2-a203-4a58a6de91d6"
+    },
+    {
+      "id": "92fe662a-5883-4bfc-bd08-3994a1fb9244",
+      "agent": "MMV_DISCOVERY",
+      "error": null,
+      "mmvId": null,
+      "runId": "92fe662a-5883-4bfc-bd08-3994a1fb9244",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "destination": "CANONICAL_MMV_REUSED",
+        "matchedMmvs": [
+          "14964f81-910d-4aa6-95af-1e6db5d059f7",
+          "9670764e-ea37-46e0-a24d-9d20da73d9f9"
+        ],
+        "totalFindings": 0,
+        "reusedFindings": 0,
+        "reviewRequired": 0,
+        "literalVariants": 2,
+        "estimatedCostUsd": 0
+      },
+      "recovery": null,
+      "claimedAt": "2026-12-20T21:25:52.115768+00:00",
+      "createdAt": "2026-12-20T21:25:52.115768+00:00",
+      "downstream": null,
+      "completedAt": "2026-12-20T21:25:55.269869+00:00",
+      "sourceEventId": "68425e4b-a26a-46c2-a203-4a58a6de91d6"
+    },
+    {
+      "id": "cc126d2a-0516-4aae-9512-7219e521d0a9",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "runId": "569d8bca-9181-45a8-93a3-3beb7cb67d64",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 18,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 5,
+        "valuationsObserved": 11
+      },
+      "recovery": {
+        "at": "2026-12-20T21:33:58.885999+00:00",
+        "code": "READ_ONLY_GUARD_PERMISSION_42501",
+        "previousError": {
+          "code": "AGENT_JOB_EXECUTION_FAILED"
+        },
+        "providerStarted": false,
+        "previousClaimedAt": "2026-12-20T21:27:56.04765+00:00",
+        "previousCompletedAt": "2026-12-20T21:27:57.546344+00:00"
+      },
+      "claimedAt": "2026-12-20T21:33:58.885999+00:00",
+      "createdAt": "2026-12-20T21:27:56.04765+00:00",
+      "downstream": [
+        {
+          "agent": "SPEC_INTELLIGENCE",
+          "brand": "KIA",
+          "reason": "DEPENDENCY_OR_REVIEW_BLOCKED",
+          "target": {
+            "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+            "model": "Niro",
+            "version": "EX",
+            "modelYear": 2027,
+            "productId": "1234"
+          },
+          "dispatch": {
+            "outcome": "AGENT_DISABLED"
+          },
+          "eligibility": false,
+          "evidenceVersion": "945fa20c02a8528875035f87d3919f66"
+        },
+        {
+          "agent": "PRICE_INTELLIGENCE",
+          "brand": "KIA",
+          "reason": "DEPENDENCY_OR_REVIEW_BLOCKED",
+          "target": {
+            "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+            "model": "Niro",
+            "version": "EX",
+            "modelYear": 2027,
+            "productId": "1234"
+          },
+          "dispatch": {
+            "outcome": "AGENT_DISABLED"
+          },
+          "eligibility": false,
+          "evidenceVersion": "0fe2af6de1d6203578e8894e325039dc"
+        }
+      ],
+      "completedAt": "2026-12-20T21:34:19.780236+00:00",
+      "sourceEventId": null
+    },
+    {
+      "id": "4a41987f-651c-475c-8c03-b048fd3e7756",
+      "agent": "FIPE_DISCOVERY",
+      "error": null,
+      "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "runId": "746fd144-cbaa-44ab-9cfb-61881e7203f0",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 18,
+        "requestRetries": 0,
+        "estimatedCostUsd": 0,
+        "candidatesObserved": 6,
+        "valuationsObserved": 11
+      },
+      "recovery": {
+        "at": "2026-12-20T21:34:19.948224+00:00",
+        "code": "READ_ONLY_GUARD_PERMISSION_42501",
+        "previousError": {
+          "code": "AGENT_JOB_EXECUTION_FAILED"
+        },
+        "providerStarted": false,
+        "previousClaimedAt": "2026-12-20T21:27:57.808785+00:00",
+        "previousCompletedAt": "2026-12-20T21:27:59.603068+00:00"
+      },
+      "claimedAt": "2026-12-20T21:34:19.948224+00:00",
+      "createdAt": "2026-12-20T21:27:57.808785+00:00",
+      "downstream": [
+        {
+          "agent": "SPEC_INTELLIGENCE",
+          "brand": "KIA",
+          "reason": "DEPENDENCY_OR_REVIEW_BLOCKED",
+          "target": {
+            "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+            "model": "Niro",
+            "version": "SX PRESTIGE",
+            "modelYear": 2027,
+            "productId": "1233"
+          },
+          "dispatch": {
+            "outcome": "AGENT_DISABLED"
+          },
+          "eligibility": false,
+          "evidenceVersion": "dae9faf5bce783f9c12174bacdf1715b"
+        },
+        {
+          "agent": "PRICE_INTELLIGENCE",
+          "brand": "KIA",
+          "reason": "DEPENDENCY_OR_REVIEW_BLOCKED",
+          "target": {
+            "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+            "model": "Niro",
+            "version": "SX PRESTIGE",
+            "modelYear": 2027,
+            "productId": "1233"
+          },
+          "dispatch": {
+            "outcome": "AGENT_DISABLED"
+          },
+          "eligibility": false,
+          "evidenceVersion": "0c535c2fc04dfdfe1433fe9d7ccaa7dc"
+        }
+      ],
+      "completedAt": "2026-12-20T21:34:27.16188+00:00",
+      "sourceEventId": null
+    }
+  ],
+  "mmvs": 2,
+  "specs": 0,
+  "prices": 0,
+  "findings": 190,
+  "products": 2,
+  "reserves": [
+    {
+      "id": "e385738b-8334-4856-b33e-4f1c94a206ce",
+      "jobId": "51b05c0b-4fa3-47d5-9940-563def84dc56",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003041
+    },
+    {
+      "id": "631dbf2c-25bb-49e6-b25a-fb075a35db70",
+      "jobId": "d9e1a43a-5454-4f8f-8038-708e4ad192e8",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "29b60b68-1c0f-4556-bd99-6aa39a281af6",
+      "jobId": "11006ef3-f421-49e8-ae24-192c52616110",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "db0e18b1-9815-485a-9de9-f233baf26922",
+      "jobId": "66b67e70-3c1b-4361-8ce0-776c05c533eb",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.002021
+    },
+    {
+      "id": "c4b85bcb-90e2-4bcf-9641-a7f2b270b734",
+      "jobId": "30b6da0b-123b-493f-8850-030da083230e",
+      "actual": 0.001445,
+      "status": "COMPLETED",
+      "reserved": 0.002313
+    }
+  ],
+  "fipeConfirmed": 0,
+  "policyVersion": 650,
+  "selectedSpecs": 0,
+  "fipeCandidates": 3
+}

@@ -6,10 +6,15 @@ select pg_advisory_xact_lock(hashtextextended('qa_s28e_claim',0));
 do $test$
 declare p public.qa_execution_policy_revisions; original public.qa_execution_policy_revisions;
  s uuid:=gen_random_uuid();ev uuid:=gen_random_uuid();noise uuid:=gen_random_uuid();unknown_event uuid:=gen_random_uuid();
- b public.agent_jobs; child public.agent_jobs; doc jsonb; before_reserves jsonb;after_reserves jsonb;outcome jsonb;
+ b public.agent_jobs; child public.agent_jobs; completed_fipe public.agent_jobs;
+ original_fingerprint text; blocked_fingerprint text;
+ doc jsonb; before_reserves jsonb;after_reserves jsonb;outcome jsonb;
 begin
  if exists(select from public.agent_jobs where status='RUNNING') then raise exception 'TEST_REQUIRES_IDLE_WORKER';end if;
  select * into strict original from public.qa_execution_policy_revisions order by version desc limit 1;
+ select * into strict completed_fipe from public.agent_jobs where brand='Kia'
+  and job_type='FIPE_DISCOVERY' and status='COMPLETED' order by completed_at desc limit 1;
+ original_fingerprint:=public.qa_s28b_replan_fingerprint(completed_fipe);
  select jsonb_agg(to_jsonb(r) order by id) into before_reserves from public.agent_spend_reservations r;
  if has_function_privilege('anon','public.qa_s28g_context(uuid,timestamptz)','execute')
   or has_function_privilege('authenticated','public.qa_s28g_context(uuid,timestamptz)','execute')
@@ -34,6 +39,8 @@ begin
  insert into public.qa_execution_policy_revisions(mode,paused,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,profiles,actor_id,reason)
  values(original.mode,original.paused,original.month_usd,original.day_usd,original.agent_day_usd,original.global_slots,original.brand_slots,
   jsonb_set(original.profiles,'{brandControls,KIA,enabled}','false'),original.actor_id,'S28G ROLLBACK FIXTURE BLOCK') returning * into p;
+ blocked_fingerprint:=public.qa_s28b_replan_fingerprint(completed_fipe);
+ if blocked_fingerprint is not distinct from original_fingerprint then raise exception 'TEST_POLICY_CHANGE_DID_NOT_WAKE_REPLAN';end if;
  perform public.qa_s28g_reconcile(p);
  if not exists(select from public.agent_source_change_events where id=ev and handoff_status='BLOCKED_POLICY' and consumed_by_job_id is null and handoff_job_id is null)
  then raise exception 'TEST_BLOCKED_EVENT_CONSUMED';end if;
@@ -44,6 +51,8 @@ begin
  insert into public.qa_execution_policy_revisions(mode,paused,month_usd,day_usd,agent_day_usd,global_slots,brand_slots,profiles,actor_id,reason)
  values(original.mode,original.paused,original.month_usd,original.day_usd,original.agent_day_usd,original.global_slots,original.brand_slots,
   original.profiles,original.actor_id,'S28G ROLLBACK FIXTURE UNBLOCK') returning * into p;
+ if public.qa_s28b_replan_fingerprint(completed_fipe) is distinct from original_fingerprint
+ then raise exception 'TEST_POLICY_RESTORE_CHANGED_EVIDENCE_FINGERPRINT';end if;
  perform public.qa_s28g_reconcile(p);
  select * into strict b from public.agent_jobs where input->>'sourceEventId'=ev::text and job_type='BRAND_CONNECTOR';
  if b.status<>'QUEUED' then raise exception 'TEST_RESUME_NOT_QUEUED';end if;

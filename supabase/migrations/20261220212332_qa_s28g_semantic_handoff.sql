@@ -238,3 +238,5 @@ grant execute on function public.qa_s28g_context(uuid,timestamptz) to service_ro
 grant execute on function public.qa_s28g_job_allowed(public.qa_execution_policy_revisions,public.agent_jobs),
  public.qa_s28g_previous_job_start_allowed(public.qa_execution_policy_revisions,public.agent_jobs),
  public.qa_s28g_has_new_year(uuid) to service_role;
+
+notify pgrst, 'reload schema';
