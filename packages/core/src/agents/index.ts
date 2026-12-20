@@ -128,3 +128,4 @@ export * from './brand-mmv-handoff';
 export * from './ford-spec-document';
 
 export * from './ford-configurator';
+export * from './source-semantics';

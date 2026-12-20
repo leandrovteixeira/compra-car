@@ -5,6 +5,8 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./source-monitor": "./src/source-monitor-supabase-adapter.ts",
+    "./source-semantic-handoff": "./src/source-semantic-handoff.ts",
     ".": "./src/index.ts",
     "./brand-mmv-handoff": "./src/brand-mmv-handoff-supabase-adapter.ts",
     "./ford-spec": "./src/ford-spec-supabase-adapter.ts",

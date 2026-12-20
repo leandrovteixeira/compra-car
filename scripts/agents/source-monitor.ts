@@ -3,21 +3,15 @@ import { fetchSourceObservation, type SourceTransportReceipt } from './source-mo
 import type { LegacySupabaseClient } from '@compra-car/adapter-supabase';
 import { BrandConnectorSupabaseAdapter } from '@compra-car/adapter-supabase/brand-connectors';
 
-type SnapshotRow = {
-  id: string;
-  http_status: number | null;
-  etag: string | null;
-  last_modified: string | null;
-  content_sha256: string | null;
-  normalized_sha256: string | null;
-};
-
-type PendingChangeRow = {
-  id: string;
-  previous_snapshot_id: string | null;
-  candidate_hash: string | null;
-  detected_at: string;
-};
+import {
+  SourceMonitorSupabaseAdapter,
+  type SourceSnapshotRow as SnapshotRow,
+} from '@compra-car/adapter-supabase/source-monitor';
+import {
+  extractSourceDocument,
+  classifySourceChange,
+  type SourceDocument,
+} from '@compra-car/core/agents';
 
 export interface SourceMonitorResult {
   readonly checked: number;
@@ -53,43 +47,6 @@ export function normalizeSourceHtml(input: string): string {
     .replace(/&quot;/giu, '"')
     .replace(/\s+/gu, ' ')
     .trim();
-}
-
-async function latestSnapshot(client: LegacySupabaseClient, market: string, url: string) {
-  const { data, error } = await client
-    .from('agent_source_snapshots')
-    .select('id,http_status,etag,last_modified,content_sha256,normalized_sha256')
-    .eq('market', market)
-    .eq('source_url', url)
-    .order('observed_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) throw new Error('SOURCE_MONITOR_SNAPSHOT_READ_FAILED');
-  return (data as SnapshotRow | null) ?? null;
-}
-
-async function snapshotById(client: LegacySupabaseClient, id: string) {
-  const { data, error } = await client
-    .from('agent_source_snapshots')
-    .select('id,http_status,etag,last_modified,content_sha256,normalized_sha256')
-    .eq('id', id)
-    .maybeSingle();
-  if (error) throw new Error('SOURCE_MONITOR_SNAPSHOT_READ_FAILED');
-  return (data as SnapshotRow | null) ?? null;
-}
-
-async function pendingChange(client: LegacySupabaseClient, market: string, url: string) {
-  const { data, error } = await client
-    .from('agent_source_change_events')
-    .select('id,previous_snapshot_id,candidate_hash,detected_at')
-    .eq('market', market)
-    .eq('source_url', url)
-    .eq('confirmation_status', 'PENDING')
-    .order('detected_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) throw new Error('SOURCE_MONITOR_EVENT_READ_FAILED');
-  return (data as PendingChangeRow | null) ?? null;
 }
 
 function isComparable(snapshot: SnapshotRow | null): boolean {
@@ -145,6 +102,7 @@ export async function monitorBrandSources(
 
   if (!connector) throw new Error('BRAND_CONNECTOR_REQUIRED');
 
+  const persistence = new SourceMonitorSupabaseAdapter(client, canonicalBrand, market);
   const allEntries = [
     ...new Map(connector.sourceEntries.map((entry) => [entry.url, entry])).values(),
   ];
@@ -163,7 +121,7 @@ export async function monitorBrandSources(
   let unavailable = 0;
 
   for (const entry of entries) {
-    const previous = await latestSnapshot(client, market, entry.url);
+    const previous = await persistence.latestSnapshot(entry.url);
     const headers = new Headers({
       'user-agent': 'CompraCarSourceMonitor/1.0',
       accept: 'text/html,application/json,text/plain,application/pdf;q=0.5,*/*;q=0.1',
@@ -179,6 +137,7 @@ export async function monitorBrandSources(
     let contentLength: number | null = null;
     let rawHash: string | null = null;
     let normalizedHash: string | null = null;
+    let semanticDocument: SourceDocument | null = null;
 
     const observation = await fetchSourceObservation(entry.url, headers);
     const { response, bytes, receipt } = observation;
@@ -194,6 +153,7 @@ export async function monitorBrandSources(
       status = effectiveStatusForNotModified(previous);
       rawHash = previous.content_sha256;
       normalizedHash = previous.normalized_sha256;
+      semanticDocument = previous.semantic_document ?? null;
       etag = etag ?? previous.etag;
       lastModified = lastModified ?? previous.last_modified;
       contentLength = null;
@@ -204,9 +164,22 @@ export async function monitorBrandSources(
         : rawHash;
     }
 
-    const { data: inserted, error: insertError } = await client
-      .from('agent_source_snapshots')
-      .insert({
+    if (
+      bytes &&
+      receipt.httpStatus !== 304 &&
+      !receipt.code &&
+      /html|text/iu.test(receipt.contentType ?? '')
+    ) {
+      semanticDocument = extractSourceDocument({
+        html: new TextDecoder().decode(bytes),
+        brand: canonicalBrand,
+        url: entry.url,
+        sourceType: entry.type,
+      });
+    }
+    let inserted: SnapshotRow;
+    try {
+      inserted = await persistence.insertSnapshot({
         market,
         brand_identity_id: identity?.id ?? null,
         brand: canonicalBrand,
@@ -218,10 +191,9 @@ export async function monitorBrandSources(
         content_length: contentLength,
         content_sha256: rawHash,
         normalized_sha256: normalizedHash,
-      })
-      .select('id,http_status,etag,last_modified,content_sha256,normalized_sha256')
-      .single();
-    if (insertError || !inserted) {
+        semantic_document: semanticDocument,
+      });
+    } catch {
       await options.onObservation?.({
         ...receipt,
         snapshotId: null,
@@ -231,7 +203,7 @@ export async function monitorBrandSources(
       throw new Error('SOURCE_MONITOR_SNAPSHOT_WRITE_FAILED');
     }
 
-    const current = inserted as SnapshotRow;
+    const current = inserted;
     const safeReceipt = {
       ...receipt,
       snapshotId: current.id,
@@ -242,51 +214,57 @@ export async function monitorBrandSources(
     };
     receipts.push(safeReceipt);
     await options.onObservation?.(safeReceipt);
-    const pending = await pendingChange(client, market, entry.url);
+    const pending = await persistence.pendingChange(entry.url);
 
     if (pending) {
       const baseline = pending.previous_snapshot_id
-        ? await snapshotById(client, pending.previous_snapshot_id)
+        ? await persistence.snapshotById(pending.previous_snapshot_id)
         : null;
       const currentSignature = snapshotSignature(current);
       const baselineSignature = baseline ? snapshotSignature(baseline) : null;
       const oldEnough = Date.now() - Date.parse(pending.detected_at) >= 5 * 60 * 1000;
 
       if (baselineSignature !== null && currentSignature === baselineSignature) {
-        const { error } = await client
-          .from('agent_source_change_events')
-          .update({ confirmation_status: 'DISMISSED' })
-          .eq('id', pending.id);
-        if (error) throw new Error('SOURCE_MONITOR_EVENT_WRITE_FAILED');
+        await persistence.updateEvent(pending.id, {
+          confirmation_status: 'DISMISSED',
+          semantic_state: 'IRRELEVANT',
+          semantic_reason: 'TRANSIENT_CHANGE_REVERTED',
+          handoff_status: 'DISCARDED',
+        });
         continue;
       }
 
       if (currentSignature === pending.candidate_hash) {
         if (!oldEnough) continue;
-        const { error } = await client
-          .from('agent_source_change_events')
-          .update({
-            confirmation_status: 'CONFIRMED',
-            confirmed_at: new Date().toISOString(),
-            current_snapshot_id: current.id,
-          })
-          .eq('id', pending.id);
-        if (error) throw new Error('SOURCE_MONITOR_EVENT_WRITE_FAILED');
+        const decision = classifySourceChange({
+          changeType: 'CONTENT_CHANGED',
+          sourceType: entry.type,
+          previous: baseline?.semantic_document ?? null,
+          current: current.semantic_document ?? null,
+        });
+        await persistence.updateEvent(pending.id, {
+          confirmation_status: 'CONFIRMED',
+          confirmed_at: new Date().toISOString(),
+          current_snapshot_id: current.id,
+          semantic_state: decision.state,
+          semantic_reason: decision.reason,
+        });
         changed++;
         continue;
       }
 
-      const { error: dismissError } = await client
-        .from('agent_source_change_events')
-        .update({ confirmation_status: 'DISMISSED' })
-        .eq('id', pending.id);
-      if (dismissError) throw new Error('SOURCE_MONITOR_EVENT_WRITE_FAILED');
+      await persistence.updateEvent(pending.id, {
+        confirmation_status: 'DISMISSED',
+        semantic_state: 'IRRELEVANT',
+        semantic_reason: 'SUPERSEDED_TRANSIENT_OBSERVATION',
+        handoff_status: 'DISCARDED',
+      });
 
       const stableBaseline = baseline ?? previous;
       const replacementType = classifyChange(stableBaseline, current);
       if (!replacementType || replacementType === 'FIRST_OBSERVATION') continue;
 
-      const { error: replacementError } = await client.from('agent_source_change_events').insert({
+      await persistence.insertEvent({
         market,
         brand_identity_id: identity?.id ?? null,
         brand: canonicalBrand,
@@ -298,7 +276,6 @@ export async function monitorBrandSources(
         confirmation_status: 'PENDING',
         candidate_hash: currentSignature,
       });
-      if (replacementError) throw new Error('SOURCE_MONITOR_EVENT_WRITE_FAILED');
       continue;
     }
 
@@ -306,7 +283,13 @@ export async function monitorBrandSources(
     if (!changeType) continue;
 
     const firstObservation = changeType === 'FIRST_OBSERVATION';
-    const { error: eventError } = await client.from('agent_source_change_events').insert({
+    const decision = classifySourceChange({
+      changeType,
+      sourceType: entry.type,
+      previous: previous?.semantic_document ?? null,
+      current: current.semantic_document ?? null,
+    });
+    await persistence.insertEvent({
       market,
       brand_identity_id: identity?.id ?? null,
       brand: canonicalBrand,
@@ -318,8 +301,9 @@ export async function monitorBrandSources(
       confirmation_status: firstObservation ? 'CONFIRMED' : 'PENDING',
       candidate_hash: firstObservation ? null : snapshotSignature(current),
       confirmed_at: firstObservation ? new Date().toISOString() : null,
+      semantic_state: decision.state,
+      semantic_reason: decision.reason,
     });
-    if (eventError) throw new Error('SOURCE_MONITOR_EVENT_WRITE_FAILED');
 
     if (firstObservation) baselined++;
   }

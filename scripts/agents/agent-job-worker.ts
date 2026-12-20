@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createLegacySupabaseClient, recoverQaBrand, reconcileVolkswagenJob } from '@compra-car/adapter-supabase';
 import { runNewProductCheckCli } from './run-new-product-check';
+import { runSourceSemanticHandoff } from './source-semantic-handoff-job';
 import { runBrandConnectorCli } from './run-brand-connector';
 import { replayBrandProductSourceExpansion } from './brand-source-expansion-replay';
 import { refreshGwmBrandPriceSources } from './gwm-brand-price-source-refresh';
@@ -197,6 +198,15 @@ async function execute(job: JobRow) {
     if (!job.claimed_at || job.job_type!=='MMV_DISCOVERY') throw Error('COST_INVALID_SCOPE');
     const runId=await executeFlightReview(flightLedger(client,job.id,job.claimed_at));
     log(runId ? 'Flight review run ' + runId : 'Flight review failed, see MMV_FLIGHT diagnostic');
+    return;
+  }
+
+  if (job.input.provider === 'semantic-evidence') {
+    if (!job.claimed_at) throw Error('SEMANTIC_CLAIM_REQUIRED');
+    const runId = await runSourceSemanticHandoff(client, job.id, job.claimed_at);
+    await complete(job.id, runId);
+    await journal('SUCCESS', runId);
+    log('Semantic handoff completed; providerCalls=0; runId=' + runId);
     return;
   }
 
@@ -819,7 +829,7 @@ async function execute(job: JobRow) {
       });
       if (error) throw new Error('SOURCE_MONITOR_TRIGGER_FAILED');
       await persistMonitor({ status: 'PERSISTED', ...result, providerCalls: 0,
-        downstream: Number(enqueued) > 0 ? 'DOWNSTREAM_MATERIALIZED' : 'EVENTS_PRESERVED_NO_ELIGIBLE_DISPATCH',
+        downstream: Number(enqueued) > 0 ? 'DOWNSTREAM_MATERIALIZED' : 'SEMANTIC_EVENTS_AWAITING_ORCHESTRATOR',
         downstreamJobs: Number(enqueued ?? 0) });
     }
     await completeWithoutRun(job.id);

@@ -1,3 +1,10 @@
+## Sprint 28G ? handoff sem?ntico e Kia (QA)
+
+Captura sem?ntica/destinos, Brand?MMV determin?stico e FIPE mesmo com MY existente.
+Pol?tica650 preservada: Kia ON; Brand/MMV/FIPE ON; MY/Spec/Price OFF. N?o restaurar
+pol?ticas antigas nem limpar UNKNOWN. Hist?rico Jeep ausente permanece bloqueado.
+Ver docs/agents/S28G_SEMANTIC_KIA_RESULTS.md e ADR-028G-SEMANTIC-SOURCE-HANDOFF.
+
 ## 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).
 
 ## 28 · 15/12/2026 · QA · Flight Control com teto por job, revisão de conflitos MMV e liquidação por recibo. Gate OFF na revisão 634. Piloto pago pendente de ativação pelo PO. [ADR](docs/agents/S28_FINANCE_ADR.md).

@@ -1,3 +1,8 @@
+- 28G ? 20/12/2026 ? Handoff sem?ntico na fila existente, destinos audit?veis,
+  replanejamento FIPE por MMV mesmo com MY can?nico, evid?ncia MY reutiliz?vel e
+  retomada determin?stica ap?s restart. Pol?tica e reservas preservadas.
+  Provas: docs/agents/S28G_SEMANTIC_KIA_RESULTS.md.
+
 - 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).
 
 - 28 · 15/12/2026 · QA · Flight Control com teto por job, revisão de conflitos MMV e liquidação por recibo. Gate OFF na revisão 634. Piloto pago pendente de ativação pelo PO. [ADR](docs/agents/S28_FINANCE_ADR.md).

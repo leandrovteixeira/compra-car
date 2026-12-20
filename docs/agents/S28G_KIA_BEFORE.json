@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-20T21:11:32.966623+00:00",
+  "specs": 0,
+  "counts": {
+    "mmvs": 2,
+    "mmvIds": [
+      "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "9670764e-ea37-46e0-a24d-9d20da73d9f9"
+    ]
+  },
+  "prices": 0,
+  "findings": 187,
+  "products": {
+    "ids": [
+      1233,
+      1234
+    ],
+    "total": 2,
+    "active": 2
+  },
+  "reserves": [
+    {
+      "id": "e385738b-8334-4856-b33e-4f1c94a206ce",
+      "jobId": "51b05c0b-4fa3-47d5-9940-563def84dc56",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003041
+    },
+    {
+      "id": "631dbf2c-25bb-49e6-b25a-fb075a35db70",
+      "jobId": "d9e1a43a-5454-4f8f-8038-708e4ad192e8",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "29b60b68-1c0f-4556-bd99-6aa39a281af6",
+      "jobId": "11006ef3-f421-49e8-ae24-192c52616110",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "db0e18b1-9815-485a-9de9-f233baf26922",
+      "jobId": "66b67e70-3c1b-4361-8ce0-776c05c533eb",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.002021
+    },
+    {
+      "id": "c4b85bcb-90e2-4bcf-9641-a7f2b270b734",
+      "jobId": "30b6da0b-123b-493f-8850-030da083230e",
+      "actual": 0.001445,
+      "status": "COMPLETED",
+      "reserved": 0.002313
+    }
+  ],
+  "policyVersion": 650,
+  "selectedSpecs": 0,
+  "fipeCandidates": 0,
+  "jobsSinceActivation": null
+}
