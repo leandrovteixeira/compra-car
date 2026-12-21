@@ -1,3 +1,7 @@
+## 28G · 21/12/2026 · QA
+
+RPC de Revisões FIPE corrigida no Staging. Regressão isolada dos dois Niro concluída. Aprovações reais e ciclo do worker pendentes. [Resultados e roteiro](docs/agents/S28G_FIPE_REVIEW.md).
+
 ## Sprint 28G — handoff semântico e Kia concluídos em QA
 
 Cinco jobs reais COMPLETED: Source Monitor → Brand → MMV → FIPE por dois MMVs.

@@ -1,3 +1,5 @@
+- 28G · 21/12/2026 · QA · Revisões promove o vínculo FIPE candidato e separa a Rio Limited da SX Prestige no replanejamento. [Validação](docs/agents/S28G_FIPE_REVIEW.md).
+
 - 28G · 20/12/2026 · QA: handoff semântico e replanejamento incremental na fila
   existente. Cinco jobs reais Kia concluídos até FIPE por dois MMVs, três
   candidatos em revisão; MMVs/produtos preservados. Bootstrap pela ativação
