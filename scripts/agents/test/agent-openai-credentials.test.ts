@@ -13,10 +13,11 @@ describe('isolation of OpenAI credentials by agent',()=>{
     OPENAI_MMV_DISCOVERY_API_KEY:'mmv-only',
     OPENAI_MODEL_YEAR_API_KEY:'my-only',
     OPENAI_PRICE_AGENT_API_KEY:'price-only',
+    OPENAI_SPEC_AGENT_API_KEY:'spec-only',
   };
   it('maps each agent to one explicit secret variable',()=>{
-    expect(Object.values(AGENT_OPENAI_KEY_VARIABLES)).toHaveLength(4);
-    expect(new Set(Object.values(AGENT_OPENAI_KEY_VARIABLES)).size).toBe(4);
+    expect(Object.values(AGENT_OPENAI_KEY_VARIABLES)).toHaveLength(5);
+    expect(new Set(Object.values(AGENT_OPENAI_KEY_VARIABLES)).size).toBe(5);
     expect(agentOpenAiApiKey(env,'BRAND_CONNECTOR')).toBe('brand-only');
     expect(agentOpenAiApiKey(env,'MMV_DISCOVERY')).toBe('mmv-only');
     expect(agentOpenAiApiKey(env,'MODEL_YEAR')).toBe('my-only');

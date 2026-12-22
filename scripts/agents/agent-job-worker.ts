@@ -195,9 +195,11 @@ async function execute(job: JobRow) {
   };
 
   if (job.input.provider === 'flight-paid') {
-    if (!job.claimed_at || job.job_type!=='MMV_DISCOVERY') throw Error('COST_INVALID_SCOPE');
-    const runId=await executeFlightReview(flightLedger(client,job.id,job.claimed_at));
-    log(runId ? 'Flight review run ' + runId : 'Flight review failed, see MMV_FLIGHT diagnostic');
+    const agent = job.job_type;
+    if (!job.claimed_at || (agent !== 'MMV_DISCOVERY' && agent !== 'SPEC_INTELLIGENCE' && agent !== 'PRICE_INTELLIGENCE'))
+      throw Error('COST_INVALID_SCOPE');
+    const runId = await executeFlightReview(flightLedger(client, job.id, job.claimed_at), env, fetch, agent);
+    log(runId ? 'Flight review run ' + runId : 'Flight review failed, see worker diagnostic');
     return;
   }
 

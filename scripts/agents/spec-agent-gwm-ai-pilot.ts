@@ -1,7 +1,7 @@
 import { guardedOpenAiFetch } from '@compra-car/adapter-openai';
 /**
  * One-shot H6 PHEV19 2027 semantic reconciliation.
- * Real provider call is enabled ONLY with OPENAI_API_KEY and --execute.
+ * Real provider call requires OPENAI_SPEC_AGENT_API_KEY and --execute.
  * Output proposals remain PENDING_REVIEW; no DB writes, no alias approvals.
  * Telemetry JSON is written even if provider validation fails.
  */
@@ -99,7 +99,7 @@ const inputFingerprint=createHash('sha256').update(JSON.stringify({claims,catalo
 Object.assign(report,{status:'REQUEST_PREPARED',model:SPEC_AI_MODEL_27,
  inputFingerprint,promptBytes,reservation,claims:claims.length,catalogSpecs:catalog.length});
 persist();
-const key=process.env.SPEC_AGENT_OPENAI_API_KEY||process.env.OPENAI_API_KEY;
+const key=process.env.OPENAI_SPEC_AGENT_API_KEY;
 if(!key){
   report.status='SKIPPED_NO_PROVIDER_CREDENTIAL';persist();
   process.stdout.write('SPEC_AI: skipped - no provider credential; preflight cost ceiling recorded\n');

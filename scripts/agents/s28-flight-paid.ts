@@ -34,6 +34,7 @@ export async function executeFlightReview(
   ledger: ReturnType<typeof flightLedger>,
   env = process.env,
   transport: typeof fetch = fetch,
+  agent: 'MMV_DISCOVERY' | 'SPEC_INTELLIGENCE' | 'PRICE_INTELLIGENCE' = 'MMV_DISCOVERY',
 ) {
   const diagnostic: Record<string, unknown> = {
     clientRequestId: ledger.job,
@@ -45,7 +46,7 @@ export async function executeFlightReview(
   let attempted = false;
   try {
     if (env.APP_ENV !== 'qa') throw Error();
-    const key = requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY');
+    const key = requireAgentOpenAiApiKey(env, agent);
     stage = 'RESERVATION';
     const body = await ledger.reserve();
     stage = 'WIRE';
@@ -73,7 +74,7 @@ export async function executeFlightReview(
       return response;
     };
     const response = await guardedOpenAiFetch(
-      'MMV_DISCOVERY',
+      agent,
       observed,
       env,
     )(endpoint, {
@@ -125,13 +126,13 @@ export async function executeFlightReview(
       ? attempted
         ? 'TIMEOUT_AFTER_SEND'
         : 'TIMEOUT_BEFORE_SEND'
-      : 'MMV_' + stage + '_FAILED';
+      : (agent === 'MMV_DISCOVERY' ? 'MMV' : agent) + '_' + stage + '_FAILED';
     diagnostic.transportCode = safeCode(
       (error as { cause?: { code?: string } } | null)?.cause?.code,
     );
   }
   Object.assign(diagnostic, { attempted, stage });
-  console.info('MMV_FLIGHT', JSON.stringify(diagnostic));
+  console.info(agent + '_FLIGHT', JSON.stringify(diagnostic));
   const outcome = { diagnostic, receipt };
   // Only repeat database writes. A lost RPC response must never trigger a new POST.
   for (let attempt = 0; attempt < 2; attempt++) {

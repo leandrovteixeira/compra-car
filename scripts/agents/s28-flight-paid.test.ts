@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 const model = 'gpt-4.1-mini-2025-04-14';
 const env = {
   APP_ENV: 'qa',
+  OPENAI_SPEC_AGENT_API_KEY: 'spec',
+  OPENAI_PRICE_AGENT_API_KEY: 'price',
   SUPABASE_URL: 'https://shfsjyjxmgwnlexmdkcs.supabase.co',
   SUPABASE_SERVER_KEY: 'test',
   OPENAI_API_KEY: 'generic',
@@ -23,7 +25,10 @@ const valid = {
   },
   output: [{ type: 'message', content: [{ type: 'output_text', text: 'review' }] }],
 };
-async function run(scenario: string) {
+async function run(
+  scenario: string,
+  agent: Parameters<typeof executeFlightReview>[3] = 'MMV_DISCOVERY',
+) {
   const steps: string[] = [];
   let headers: Headers | undefined, hash: string | undefined;
   const checkpoint = vi.fn(async () => {
@@ -66,11 +71,12 @@ async function run(scenario: string) {
             : {}),
     });
   };
-  await withOpenAiScope({ agent: 'MMV_DISCOVERY', jobId: 'job', target: 'BR:TEST' }, () =>
+  await withOpenAiScope({ agent, jobId: 'job', target: 'BR:TEST' }, () =>
     executeFlightReview(
       { job: 'job', reserve, checkpoint, finish },
       scenario === 'no key' ? { ...env, OPENAI_MMV_DISCOVERY_API_KEY: '' } : env,
       transport,
+      agent,
     ),
   );
   const outcome = finish.mock.calls[0]![0]!;
@@ -79,6 +85,18 @@ async function run(scenario: string) {
   return { steps, headers, hash, finish, outcome };
 }
 describe('MMV Flight', () => {
+  for (const [agent, key] of [
+    ['SPEC_INTELLIGENCE', 'spec'],
+    ['PRICE_INTELLIGENCE', 'price'],
+  ] as const) {
+    it(agent + ' respects reservation, credential isolation and settlement retry', async () => {
+      expect((await run('limit', agent)).steps).not.toContain('provider');
+      const result = await run('persist', agent);
+      expect(result.headers?.get('Authorization')).toBe('Bearer ' + key);
+      expect(result.steps).toEqual(['reserve', 'gate', 'provider', 'checkpoint', 'finish']);
+      expect(result.finish).toHaveBeenCalledTimes(2);
+    });
+  }
   it('uses only the dedicated credential and exact reserved payload', async () => {
     const { steps, headers, hash, outcome } = await run('ok');
     expect(steps).toEqual(['reserve', 'gate', 'provider', 'checkpoint', 'finish']);
