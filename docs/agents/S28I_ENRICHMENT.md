@@ -1,6 +1,18 @@
 # Sprint 28I · QA · 22/12/2026
 
-## Decisão e limites
+## Atualização financeira · revisão 665
+
+O Gate já estava ligado no Budget Control. A revisão 645 registrou a autorização. Edições de marca substituíram o objeto de auditoria até a revisão 657. O worker exigia o campo aiGate que faltava nesse objeto. A edição de marca agora lê o Gate sob a mesma trava da admissão e inclui o estado no recibo. A migração anexou uma revisão técnica com a titularidade da política anterior. As revisões históricas foram mantidas.
+
+Em Flight Control, use Orçamento para definir o teto por job, o limite diário por agente e os tetos globais. Salvar atualiza MMV, Spec e Price juntos. A configuração de agentes e marcas continua independente. A autorização do Gate é necessária, e o modo pago permanece SUPERVISED. Cada job recebe uma estimativa por tamanho da requisição e saída máxima conforme o modelo. O limite de entrada é 8192 e o de saída é 800. Os três agentes compartilham o teto de US$ 0,10 por job, US$ 0,10 por agente por dia, US$ 0,10 global por dia, US$ 10 por mês e uma vaga global.
+
+O planejamento pago e a consulta do Orçamento usam a mesma função de pré-admissão para Spec e Price. A revisão precisa do ciclo horário correspondente. WAIT_HOURLY_PASS indica essa espera. A consulta não reserva dinheiro. A cada avaliação os bloqueios temporários são recalculados. O ciclo da 28H, o Gate de envio e o mecanismo de liquidação permanecem os mesmos.
+
+Na varredura direta dos 39 produtos ativos das três marcas ligadas, nenhum candidato satisfez os critérios de inferência. Só os dois Niro tinham painel de versão compatível. O configurador dos Nivus 1220 a 1223 apresentou as versões sem preço e sem ano-modelo. A homologação paga de ambos os agentes segue pendente. Não houve novas reservas, tokens ou custos. A exposição diária anterior de US$ 0,011152 já inclui US$ 0,009131 de Price. O contador da UX considera o período após o marco financeiro. O histórico completo tem 16 UNKNOWN.
+
+A regressão em supabase/tests/s28i_flight_finance.sql testa ON e OFF pelo RPC de política, edições de marca, limites positivos e zerados, vaga, switches e repetição do fechamento de dois jobs históricos do MMV com reserva liquidada e UNKNOWN. A transação é revertida. Os testes da Web passaram em 13 cenários e os do worker em 39. Na árvore Web, typecheck e build passaram. A regressão global teve sete falhas no core, um erro de lint em mmv-generation-integration.test.ts e 854 arquivos apontados pelo formatador.
+
+## Decisão e limites do primeiro piloto
 
 O worker mantém a fila e o ciclo horário existentes. O Source Monitor já armazenava a [ficha oficial](https://www.kia.com.br/niro/especificacoes), mas ela não contém os objetos de versão necessários ao leitor de painéis. A extração cruza o código no painel do produto 2026/2027 com as colunas N.855 e N.861 e os identificadores completos na ficha. A conferência usou também a [matriz oficial, páginas 3 e 4](https://kiasiteblob.kia.com.br/site/Itens%20de%20S%C3%A9rie/itens-de-serie-niro.pdf#page=3). Somente a captura HTML sustenta as gravações. A regra de matriz é específica do Niro. Omissão e traço não viram ausência canônica. Divergências ficam pendentes.
 

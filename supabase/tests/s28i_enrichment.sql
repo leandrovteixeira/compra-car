@@ -14,6 +14,7 @@ begin
  end loop;
  -- In-memory copies only. Never persist test configuration.
  p.profiles:=jsonb_set(p.profiles,'{operationalChange}', '{"after":{"aiGate":true}}');
+ p.profiles:=jsonb_set(p.profiles,'{brandPlanner,limitsByStage,SPEC_INTELLIGENCE,maxInputTokens}','0');
  if public.qa_s28i_finance(p,'KIA',0.001,false,'SPEC_INTELLIGENCE',500)<>'TOKEN_LIMIT' then raise exception 'TOKEN_TEST'; end if;
  if public.qa_s28_finance_reason(p,'KIA',100,false)<>'JOB_LIMIT' then raise exception 'LIMIT_TEST';end if;
  p.profiles:=jsonb_set(p.profiles,'{brandPlanner,limitsByStage,SPEC_INTELLIGENCE}',p.profiles#>'{brandPlanner,limitsByStage,MMV_DISCOVERY}');
