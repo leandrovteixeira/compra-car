@@ -19,6 +19,12 @@ export type PriceReviewFinding = {
 export type PriceReviewContext = {
   identity: ReviewProductIdentity | null;
   amount: string | null;
+  observedAmount?: string | null;
+  priceType?: string | null;
+  endsOn?: string | null;
+  evidenceAt?: string | null;
+  bonus?: string | null;
+  canReject?: boolean;
   currencyCode: string | null;
   startsOn: string | null;
   canDecide: boolean;
@@ -32,17 +38,34 @@ export function reviewProductId(value: unknown): number | null {
   const n = Number(value);
   return Number.isSafeInteger(n) ? n : null;
 }
+function reviewAmount(value: unknown): string | null {
+  if (typeof value !== 'number' && typeof value !== 'string') return null;
+  return canonicalProductPublicPriceAmount(String(value));
+}
+
+export type PriceReviewEvidence = {
+  sourceUrl: string | null;
+  evidenceAt: string;
+  observedAmount: unknown;
+  period: { startsOn: string; endsOn: string; priceType: string } | null;
+  verified: boolean;
+  validNow: boolean;
+  bonus: string | null;
+};
+
 export function resolvePriceReview(
   f: PriceReviewFinding,
   p: ReviewProductIdentity | undefined,
   latestReviewId: string | null = null,
+  evidence?: PriceReviewEvidence,
 ): PriceReviewContext {
   const proposal =
     f.proposal && typeof f.proposal === 'object' && !Array.isArray(f.proposal)
       ? (f.proposal as Record<string, unknown>)
       : {};
-  const amount =
-    typeof proposal.amount === 'string' ? canonicalProductPublicPriceAmount(proposal.amount) : null;
+  const amount = reviewAmount(proposal.amount);
+  const observedAmount = reviewAmount(evidence?.observedAmount ?? f.payload?.observedAmount);
+  const priceType = evidence?.period?.priceType ?? proposal.priceType ?? 'msrp';
   const currencyCode = typeof proposal.currencyCode === 'string' ? proposal.currencyCode : null;
   const pointer = f.subject.mmvIdentity ?? f.subject.mmvId;
   const linked =
@@ -61,19 +84,35 @@ export function resolvePriceReview(
   const consistent =
     amount !== null &&
     currencyCode === 'BRL' &&
-    (observation === undefined || observation === amount) &&
+    priceType === 'msrp' &&
+    (observation === undefined || reviewAmount(observation) === amount) &&
+    (!evidence ||
+      (evidence.verified &&
+        evidence.sourceUrl?.startsWith('https://') === true &&
+        (!evidence.period || observedAmount === amount))) &&
     (!Array.isArray(f.payload?.ambiguityReasons) || f.payload.ambiguityReasons.length === 0);
   return {
     identity: linked ? p! : null,
     amount,
     currencyCode,
-    startsOn: typeof proposal.startsOn === 'string' ? proposal.startsOn : null,
-    canDecide: linked && consistent,
+    observedAmount,
+    priceType: typeof priceType === 'string' ? priceType : null,
+    startsOn:
+      evidence?.period?.startsOn ??
+      (typeof proposal.startsOn === 'string' ? proposal.startsOn : null),
+    endsOn: evidence?.period?.endsOn ?? null,
+    evidenceAt: evidence?.verified ? evidence.evidenceAt : null,
+    bonus: evidence?.verified ? evidence.bonus : null,
+    sourceUrl: evidence?.sourceUrl ?? null,
+    canReject: linked && consistent,
+    canDecide: linked && consistent && (!evidence || evidence.validNow),
     blockedReason: !linked
       ? 'Identidade canônica não comprovada para o produto/MMV/MY.'
       : !consistent
         ? 'Valor ou evidência de preço inconsistente.'
-        : null,
+        : evidence && !evidence.validNow
+          ? 'Preço fora do período de vigência.'
+          : null,
     latestReviewId,
   };
 }

@@ -169,7 +169,8 @@ export async function loadReviewInbox(options:Readonly<{
       evidenceCount:0,
       evidencePreview:null,
       primaryEvidenceUrl:null,
-      observedAt:g.finding.created_at,
+      observedAt:price?.evidenceAt && Date.parse(price.evidenceAt)>Date.parse(g.finding.created_at)
+        ?price.evidenceAt:g.finding.created_at,
       status:price?.publishedPriceId?'APPROVED':specCase?.status as ReviewStatus??(
         g.kind==='MMV_GENERATION' && g.reviewedSameFingerprint==='ACCEPT'
           ?'APPROVED':reviewState(g.reviewedSameFingerprint)),

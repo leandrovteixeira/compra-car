@@ -380,7 +380,7 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">{isSpecCase?'1. Dado encontrado':'Observado'}</h3>
           <p className="text-[13px] font-semibold">{observed || detail.title}</p>
-          {isPriceCase?<p className="mt-3 text-lg font-bold text-[#293D47]">{formatPriceReviewAmount(priceReview)??'Valor não comprovado'}</p>:null}
+          {isPriceCase?<p className="mt-3 text-lg font-bold text-[#293D47]">{formatPriceReviewAmount(priceReview ? {...priceReview, amount:priceReview.observedAmount??priceReview.amount} : null)??'Valor não comprovado'}</p>:null}
           {isSpecCase?(
             <div className="mt-2 space-y-2 rounded-md border border-[#F2C0A0] bg-[#FFF3EA] p-3 text-sm">
               {!userDocumentSpec?<p className="text-[11px] font-semibold uppercase tracking-wide text-[#A9541B]">Especificação identificada na fonte</p>:null}
@@ -771,6 +771,8 @@ function DetailContent({detail,row}:{readonly detail:FindingDetail;readonly row:
                     </a>
                     {(row.caseKind==='CONNECTOR_NEW'||row.caseKind==='CONNECTOR_UPDATE')?
                       <p className="mt-1 max-w-full whitespace-nowrap font-mono text-[11px] text-[#526670]">{e.url}</p>:null}
+                    {isPriceCase&&e.excerpt?
+                      <p className="mt-2 break-words leading-5 text-[#526670]">{e.excerpt}</p>:null}
                     {isSpecCase&&e.excerpt?
                       <p className="mt-1 line-clamp-1 text-[#526670]">{e.excerpt}</p>:null}
                   </div>

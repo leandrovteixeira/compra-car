@@ -8,6 +8,16 @@ import {
   safeAgentSourceUrl,
 } from '@compra-car/core/agent-platform';
 import { assertLegacyServerRuntime } from './client';
+type PriceProofRow = {
+  finding_id: string;
+  source_url: string;
+  evidence_at: string;
+  observed_amount: number | string | null;
+  period: { startsOn: string; endsOn: string; priceType: string } | null;
+  verified: boolean;
+  valid_now: boolean;
+  bonus: string | null;
+};
 export class PriceFindingReviewSupabaseAdapter {
   constructor(private readonly client: SupabaseClient) {
     assertLegacyServerRuntime();
@@ -40,15 +50,7 @@ export class PriceFindingReviewSupabaseAdapter {
           .order('created_at', { ascending: false })
           .order('id', { ascending: false })
           .limit(5000),
-        this.client
-          .from('agent_evidence')
-          .select('finding_id,source_url')
-          .in(
-            'finding_id',
-            batch.map((f) => f.id),
-          )
-          .order('created_at', { ascending: false })
-          .limit(5000),
+        this.client.rpc('qa_s28h_price_review_evidence', { p_ids: batch.map((f) => f.id) }),
         ids.length
           ? this.client
               .from('product_public_prices')
@@ -99,25 +101,31 @@ export class PriceFindingReviewSupabaseAdapter {
         }),
       );
       for (const f of batch) {
+        const proof = (evidence.data as PriceProofRow[] | null)?.find((e) => e.finding_id === f.id);
+        const latest = reviews.data?.find((r) => r.finding_id === f.id);
+        const terminal = latest?.decision === 'ACCEPT' || latest?.decision === 'REJECT';
         const context = resolvePriceReview(
           f,
           canonical.get(String(f.subject.productId)),
-          reviews.data?.find((r) => r.finding_id === f.id)?.id ?? null,
-        );
-        const sourceUrl = safeAgentSourceUrl(
-          evidence.data?.find((e) => e.finding_id === f.id)?.source_url ?? '',
+          latest?.id ?? null,
+          {
+            sourceUrl: safeAgentSourceUrl(proof?.source_url ?? ''),
+            evidenceAt: proof?.evidence_at ?? '',
+            observedAmount: proof?.observed_amount,
+            period: proof?.period ?? null,
+            verified: proof?.verified === true,
+            validNow: proof?.valid_now === true,
+            bonus: proof?.bonus ?? null,
+          },
         );
         const published = prices.data?.find(
           (p) => p.source_snapshot?.operatorReviewedFindingId === f.id,
         );
         result.set(f.id, {
           ...context,
-          sourceUrl,
           publishedPriceId: published ? String(published.id) : null,
-          canDecide: context.canDecide && !!sourceUrl?.startsWith('https://'),
-          blockedReason:
-            context.blockedReason ??
-            (!sourceUrl?.startsWith('https://') ? 'Fonte HTTPS do finding não comprovada.' : null),
+          canDecide: context.canDecide && !terminal && !published,
+          canReject: context.canReject && !terminal && !published,
         });
       }
     }

@@ -37,6 +37,69 @@ const finding = (id = 1240, mmv = product.mmvId, amount = '278990.00'): LegacyDi
   created_at: '2026-12-12T21:16:00Z',
 });
 describe('existing Reviews price/source projections', () => {
+  const evidence = {
+    sourceUrl: 'https://www.kia.com.br/niro',
+    evidenceAt: '2026-12-22T14:00:56Z',
+    observedAmount: '194990.00',
+    period: { startsOn: '2026-12-04', endsOn: '2027-01-04', priceType: 'msrp' },
+    verified: true,
+    validNow: true,
+    bonus: '20.000,00',
+  };
+  const numeric = {
+    ...finding(),
+    confidence: null,
+    payload: { observedAmount: 194990 },
+    proposal: { amount: 194990, currencyCode: 'BRL', priceType: 'msrp' },
+  };
+  it('normalizes numeric MSRP independently of confidence or bonus', () => {
+    const context = resolvePriceReview(numeric, product, null, evidence);
+    expect(context).toMatchObject({
+      amount: '194990.00',
+      observedAmount: '194990.00',
+      canDecide: true,
+      canReject: true,
+      bonus: '20.000,00',
+      ...evidence.period,
+    });
+    expect(formatPriceReviewAmount(context)).toContain('194.990,00');
+  });
+  it('projects fresh corroboration onto the original open finding without mutating it', () => {
+    const f = finding(1240, product.mmvId, '219990.00');
+    const context = resolvePriceReview(f, product, null, { ...evidence, observedAmount: 219990 });
+    expect(context).toMatchObject({
+      amount: '219990.00',
+      canDecide: true,
+      evidenceAt: evidence.evidenceAt,
+      sourceUrl: evidence.sourceUrl,
+      ...evidence.period,
+    });
+    expect(f.proposal).toMatchObject({ startsOn: null });
+    expect(enrichPriceReviewFindings([f], new Map([[f.id, context]]))).toHaveLength(1);
+  });
+  it.each([null, undefined, 0, -5, 1.234, Infinity, NaN, {}, 'R$ 194.990,00'])(
+    'keeps invalid proposal %s blocked even with an observation',
+    (amount) => {
+      const context = resolvePriceReview(
+        { ...numeric, proposal: { ...numeric.proposal, amount } },
+        product,
+        null,
+        evidence,
+      );
+      expect(context.canDecide).toBe(false);
+      expect(context.amount).toBeNull();
+    },
+  );
+  it('rejects conflicting amounts, unverified sources and expired publication', () => {
+    for (const patch of [{ observedAmount: 20000 }, { sourceUrl: null }, { verified: false }]) {
+      expect(resolvePriceReview(numeric, product, null, { ...evidence, ...patch }).canDecide).toBe(
+        false,
+      );
+    }
+    expect(
+      resolvePriceReview(numeric, product, null, { ...evidence, validNow: false }),
+    ).toMatchObject({ canReject: true, canDecide: false, amount: '194990.00' });
+  });
   it('preserves unrelated finding objects and their evidence fingerprints', () => {
     const rows = ['NEW_MODEL', 'UNMATCHED_SPEC', 'NEW_PRODUCT_YEAR', 'NEW_BRAND_CONNECTOR'].map(
       (finding_type, i) => ({ ...finding(), id: 'unrelated-' + i, finding_type }),

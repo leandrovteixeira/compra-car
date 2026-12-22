@@ -38,6 +38,26 @@ export function PriceReviewControls({
           Produto {context.identity.productId} · MY {context.identity.modelYear}
         </p>
       ) : null}
+      {context.priceType === 'msrp' ? <p>Preço público sugerido (MSRP)</p> : null}
+      {context.startsOn && context.endsOn ? (
+        <p>
+          Vigência de {context.startsOn.split('-').reverse().join('/')} a{' '}
+          {context.endsOn.split('-').reverse().join('/')}
+        </p>
+      ) : null}
+      {context.bonus ? (
+        <p>Bônus promocional de R$ {context.bonus} · separado do preço de tabela</p>
+      ) : null}
+      {context.sourceUrl?.startsWith('https://') ? (
+        <a
+          className="block break-all underline"
+          href={context.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {context.sourceUrl}
+        </a>
+      ) : null}
       {context.blockedReason ? (
         <p role="alert" className="text-[#A33737]">
           {context.blockedReason}
@@ -48,9 +68,11 @@ export function PriceReviewControls({
           <input type="hidden" name="findingId" value={findingId} />
           <input type="hidden" name="fingerprint" value={fingerprint} />
           <input type="hidden" name="expectedReviewId" value={context.latestReviewId ?? ''} />
-          <p className="text-[#526670]">
-            A vigência começa na data da identificação do preço em São Paulo.
-          </p>
+          {!context.endsOn ? (
+            <p className="text-[#526670]">
+              A vigência começa na data da identificação do preço em São Paulo.
+            </p>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             <button
               type="submit"
@@ -65,7 +87,7 @@ export function PriceReviewControls({
               type="submit"
               name="decision"
               value="REJECT"
-              disabled={!context.canDecide || pending}
+              disabled={!(context.canReject ?? context.canDecide) || pending}
               className="ui-button ui-button--destructive ui-button--action"
             >
               Rejeitar preço

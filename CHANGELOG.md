@@ -1,3 +1,5 @@
+- 28H · 22/12/2026 · QA · Revisões aceita MSRP numérico e usa a evidência mais recente na lista e na publicação dos Niro. [Validação](docs/agents/S28H_PRICE_REVIEW.md).
+
 - 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).
 
 - 28 · 15/12/2026 · QA · Flight Control com teto por job, revisão de conflitos MMV e liquidação por recibo. Gate OFF na revisão 634. Piloto pago pendente de ativação pelo PO. [ADR](docs/agents/S28_FINANCE_ADR.md).
