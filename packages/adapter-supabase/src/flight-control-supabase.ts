@@ -145,6 +145,13 @@ export type FlightPolicy = {
     cost: number | null;
     assessment: string | null;
     lastJob: string | null;
+    lastAgent?: string;
+    stages?: {
+      agent: string;
+      cap: number;
+      used: number;
+      brands: { brand: string; reason: string; exposure: number | null }[];
+    }[];
     lastStatus: string | null;
     reservationState?: string | null;
     inputTokens?: number | null;

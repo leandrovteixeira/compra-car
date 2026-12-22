@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { flightAdmissionReason } from './flight-admission-reason';
 import { AgentExecutionDiagnostic } from './agent-execution-diagnostic';
 import type { ReactNode } from 'react';
 import type { FlightPolicy } from '@compra-car/adapter-supabase';
@@ -259,25 +260,37 @@ export async function FlightBudgetV2({
       )}
       <p className="text-sm">
         QA opera com um job por vez. O teto por job deve caber no limite do agente, o do agente no
-        diário e o diário no mensal. Zero por job bloqueia a ativação.
+        diário e o diário no mensal. MMV, Spec e Price usam o teto por job e o mesmo limite diário
+        por agente. O adaptador calcula os tokens e reserva o custo antes de cada envio.
       </p>
       {finance ? (
         <div className="ui-surface space-y-2 p-4 text-sm">
-          <h2 className="font-semibold">
-            Admissão OpenAI · MMV Discovery · revisão {finance.version}
-          </h2>
+          <h2 className="font-semibold">Admissão OpenAI · revisão {finance.version}</h2>
           <p>
-            Exposição em US$ (UTC) · mês {finance.month} · dia {finance.day} · agente hoje{' '}
+            Exposição em US$ (UTC) · mês {finance.month} · dia {finance.day} · MMV hoje{' '}
             {finance.agent}. Reservas em aberto desde o marco financeiro · {finance.pending}{' '}
             pendentes e {finance.unknown} UNKNOWN.
           </p>
           <p>
-            {finance.candidate ?? 'Nenhuma nova ambiguidade elegível'} · {finance.state}{' '}
+            MMV · {finance.candidate ?? 'Nenhuma nova ambiguidade elegível'} · {finance.state}{' '}
             {finance.exposure != null && <>· reserva prevista US$ {finance.exposure}</>}
           </p>
+          {finance.stages?.map((stage) => (
+            <div key={stage.agent} className="border-t pt-2">
+              <strong>{stage.agent === 'SPEC_INTELLIGENCE' ? 'Spec' : 'Price'}</strong> · teto por
+              job US$ {stage.cap} · exposição hoje US$ {stage.used}
+              {stage.brands.length === 0 && <p>Nenhuma marca ativa</p>}
+              {stage.brands.map(({ brand, reason, exposure }) => (
+                <p key={brand} className="break-words">
+                  {brand} · {flightAdmissionReason(reason)}
+                  {exposure != null && <> · reserva prevista US$ {exposure}</>}
+                </p>
+              ))}
+            </div>
+          ))}
           {finance.lastJob && (
             <p className="break-all">
-              Último job {finance.lastJob} · {finance.lastStatus} · reserva{' '}
+              Último job {finance.lastAgent} · {finance.lastJob} · {finance.lastStatus} · reserva{' '}
               {finance.reservationState ?? '—'}
               <br />
               Tokens de entrada {finance.inputTokens ?? '—'} · saída {finance.outputTokens ?? '—'} ·
@@ -563,6 +576,8 @@ export function FlightPoliciesV2({
                     'BRAND_CONNECTOR',
                     'MMV_DISCOVERY',
                     'GENERATION_CLASSIFIER',
+                    'SPEC_INTELLIGENCE',
+                    'PRICE_INTELLIGENCE',
                   ].includes(agent.key) && (
                     <p>
                       Execução condicionada ao transporte e contrato financeiro do agente. O switch

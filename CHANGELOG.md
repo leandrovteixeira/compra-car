@@ -1,3 +1,5 @@
+- 28I · 22/12/2026 · QA · A revisão 665 preserva o Gate ao editar marcas. MMV, Spec e Price herdam o teto por job na seção Orçamento. A admissão exibe o motivo por marca para Spec e Price. Homologação paga pendente por falta de ambiguidade elegível.
+
 - 28H · 22/12/2026 · QA · Revisões aceita MSRP numérico e usa a evidência mais recente na lista e na publicação dos Niro. [Validação](docs/agents/S28H_PRICE_REVIEW.md).
 
 - 28 · 15/12/2026 · MMV Discovery usa credencial dedicada e recupera o recibo sem novo envio. Urban em UNKNOWN. Tera manual elegível sob Gate do PO. [ADR e evidências](docs/agents/S28_MMV_RECOVERY_ADR.md).
