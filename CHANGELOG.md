@@ -1,3 +1,5 @@
+- 28J · 22/12/2026 · QA · Brand e MY compartilham o Budget Control na revisão 680. BAIC preparada e desligada. [Resultados, limitações e piloto](docs/agents/S28J_BRAND_MY.md).
+
 - 28I · 22/12/2026 · QA · A revisão 665 preserva o Gate ao editar marcas. MMV, Spec e Price herdam o teto por job na seção Orçamento. A admissão exibe o motivo por marca para Spec e Price. Homologação paga pendente por falta de ambiguidade elegível.
 
 - 28I · 22/12/2026 · QA · O worker aplicou 136 Specs adicionais nos Niro e integrou candidatos de Spec e Price ao Budget Control. Política 657 preservada, sem gasto novo. [Auditoria e jobs](docs/agents/S28I_ENRICHMENT.md).

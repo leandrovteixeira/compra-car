@@ -49,7 +49,7 @@ begin
  if test.profiles#>>'{operationalChange,after,aiGate}' is distinct from 'true' then raise exception 'ON_RECEIPT';end if;
  v:=public.qa_s28_save_finance_policy(v,p.actor_id,'QA regression rollback','{"dayUsd":0.10,"monthUsd":10,"agentDayUsd":0.10,"jobUsd":0.04,"globalSlots":1}');
  select * into strict test from public.qa_execution_policy_revisions where version=v;
- foreach a in array array['MMV_DISCOVERY','SPEC_INTELLIGENCE','PRICE_INTELLIGENCE'] loop
+ foreach a in array array['MMV_DISCOVERY','SPEC_INTELLIGENCE','PRICE_INTELLIGENCE','BRAND_CONNECTOR','PRODUCT_YEAR'] loop
   if (test.profiles#>>array['brandPlanner','limitsByStage',a,'maximumExposureUsd'])::numeric is distinct from 0.04 then raise exception 'CAP';end if;
  end loop;
 end $$;

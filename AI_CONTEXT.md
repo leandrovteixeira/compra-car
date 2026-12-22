@@ -1,3 +1,7 @@
+## 28J · 22/12/2026 · QA
+
+Brand e MY compartilham o Budget Control na revisão 680. BAIC preparada e desligada. [Resultados, limitações e piloto](docs/agents/S28J_BRAND_MY.md).
+
 ## 28I · 22/12/2026 · Flight Control QA
 
 A revisão 665 preserva o Gate ao editar marcas. MMV, Spec e Price herdam o teto por job na seção Orçamento. A admissão exibe o motivo por marca para Spec e Price. Homologação paga pendente por falta de ambiguidade elegível.

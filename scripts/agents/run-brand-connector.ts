@@ -129,7 +129,13 @@ export async function runBrandConnectorCli(
     // traversal then expands concrete product pages before the review proposal.
     const enrichedResearch = options.provider === 'openai'
       ? withProductSourceExpansion(research) : research;
-    const baseBundle = await new BrandConnectorAgent(enrichedResearch).run(
+    let providerCalls = 0;
+    const baseBundle = await new BrandConnectorAgent({
+      researchConnector: async (input) => {
+        providerCalls++;
+        return enrichedResearch.researchConnector(input);
+      },
+    }).run(
       {
         brand: options.brand,
         market: options.market,
@@ -170,6 +176,34 @@ export async function runBrandConnectorCli(
       resolve(directory, bundle.run.id + '.json'),
       JSON.stringify(clean, null, 2) + '\n',
     );
+    // Local CLI diagnostics only. The existing usage ledger remains authoritative.
+    const metrics = {
+      schemaVersion: '22.5B',
+      provider: options.provider,
+      runId: clean.run.id,
+      providerCalls,
+      llmCalls: metered ? 1 : null,
+      inputTokens: metered?.inputTokens ?? null,
+      outputTokens: metered?.outputTokens ?? null,
+      webSearchCount: metered?.webSearchCount ?? null,
+      estimatedCostUsd: clean.run.summary.aiEstimatedCostUsd,
+    };
+    await writeFile(
+      resolve(directory, clean.run.id + '.telemetry.json'),
+      JSON.stringify(metrics, null, 2) + '\n',
+    );
+    if (options.mode === 'health-check') {
+      // A connector definition alone is not a fresh source verification.
+      await writeFile(
+        resolve(directory, clean.run.id + '.engineering-shadow.json'),
+        JSON.stringify({
+          ...metrics,
+          reuseEligible: false,
+          llmCallsAvoided: 0,
+          sourceFreshnessVerified: false,
+        }, null, 2) + '\n',
+      );
+    }
     const cell = (value: unknown) => String(value ?? '').replace(/[<>\[\]|\r\n]/gu, ' ');
     await writeFile(
       resolve(directory, bundle.run.id + '.md'),
