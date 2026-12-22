@@ -196,7 +196,8 @@ async function execute(job: JobRow) {
 
   if (job.input.provider === 'flight-paid') {
     const agent = job.job_type;
-    if (!job.claimed_at || (agent !== 'MMV_DISCOVERY' && agent !== 'SPEC_INTELLIGENCE' && agent !== 'PRICE_INTELLIGENCE'))
+    if (!job.claimed_at || (agent !== 'MMV_DISCOVERY' && agent !== 'SPEC_INTELLIGENCE' &&
+        agent !== 'PRICE_INTELLIGENCE' && agent !== 'BRAND_CONNECTOR' && agent !== 'PRODUCT_YEAR'))
       throw Error('COST_INVALID_SCOPE');
     const runId = await executeFlightReview(flightLedger(client, job.id, job.claimed_at), env, fetch, agent);
     log(runId ? 'Flight review run ' + runId : 'Flight review failed, see worker diagnostic');

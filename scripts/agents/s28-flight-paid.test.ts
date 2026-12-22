@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 const model = 'gpt-4.1-mini-2025-04-14';
 const env = {
   APP_ENV: 'qa',
+  OPENAI_BRAND_CONNECTOR_API_KEY: 'brand-only',
+  OPENAI_MODEL_YEAR_API_KEY: 'my-only',
   OPENAI_SPEC_AGENT_API_KEY: 'spec',
   OPENAI_PRICE_AGENT_API_KEY: 'price',
   SUPABASE_URL: 'https://shfsjyjxmgwnlexmdkcs.supabase.co',
@@ -86,6 +88,8 @@ async function run(
 }
 describe('MMV Flight', () => {
   for (const [agent, key] of [
+    ['BRAND_CONNECTOR', 'brand-only'],
+    ['PRODUCT_YEAR', 'my-only'],
     ['SPEC_INTELLIGENCE', 'spec'],
     ['PRICE_INTELLIGENCE', 'price'],
   ] as const) {
@@ -95,6 +99,9 @@ describe('MMV Flight', () => {
       expect(result.headers?.get('Authorization')).toBe('Bearer ' + key);
       expect(result.steps).toEqual(['reserve', 'gate', 'provider', 'checkpoint', 'finish']);
       expect(result.finish).toHaveBeenCalledTimes(2);
+      expect((await run('off', agent)).steps).not.toContain('provider');
+      expect((await run('after', agent)).outcome.receipt).toBeNull();
+      expect((await run('429', agent)).outcome.receipt).toBeNull();
     });
   }
   it('uses only the dedicated credential and exact reserved payload', async () => {

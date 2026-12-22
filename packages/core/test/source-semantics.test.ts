@@ -21,6 +21,27 @@ const classify = (
   sourceType = 'MODEL_PAGE',
   changeType = 'CONTENT_CHANGED',
 ) => classifySourceChange({ previous, current, sourceType, changeType });
+describe('BAIC official identity', () => {
+  const url = 'https://www.baicauto.com.br/veiculos/arcfox-t1';
+  it('hands off literal versions on first observation without inventing MY', () => {
+    const html = 'ARCFOX T1 T1 PRO R$ 129.900 T1 MAX R$ 139.900 T5 MAX R$219.990';
+    const doc = parse(html, 'MODEL_PAGE', 'BAIC', url)!;
+    expect(doc.vehicles.map((v) => [v.model, v.version, v.modelYear])).toEqual([
+      ['Arcfox T1', 'PRO', null],
+      ['Arcfox T1', 'MAX', null],
+    ]);
+    expect(classify(null, doc, 'MODEL_PAGE', 'FIRST_OBSERVATION').state).toBe('RELEVANT');
+    expect(
+      parse(html, 'MODEL_PAGE', 'BAIC', url.replace('www.baicauto.com.br', 'example.org'))
+        ?.vehicles,
+    ).toEqual([]);
+    expect(
+      parse('BAIC Arcfox T5 Max* R$219.990', 'MODEL_PAGE', 'BAIC', url.replace('t1', 't5'))
+        ?.vehicles[0]?.version,
+    ).toBe('MAX');
+    expect(parse('BAIC Arcfox T1 em breve', 'MODEL_PAGE', 'BAIC', url)?.vehicles).toEqual([]);
+  });
+});
 describe('28G semantic evidence, independent from transport hashes', () => {
   it('extracts real captured Kia tab-bound literal versions and distinct PY/MY', () => {
     const doc = parse(capture)!;

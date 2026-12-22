@@ -34,7 +34,12 @@ export async function executeFlightReview(
   ledger: ReturnType<typeof flightLedger>,
   env = process.env,
   transport: typeof fetch = fetch,
-  agent: 'MMV_DISCOVERY' | 'SPEC_INTELLIGENCE' | 'PRICE_INTELLIGENCE' = 'MMV_DISCOVERY',
+  agent:
+    | 'BRAND_CONNECTOR'
+    | 'PRODUCT_YEAR'
+    | 'MMV_DISCOVERY'
+    | 'SPEC_INTELLIGENCE'
+    | 'PRICE_INTELLIGENCE' = 'MMV_DISCOVERY',
 ) {
   const diagnostic: Record<string, unknown> = {
     clientRequestId: ledger.job,
@@ -46,7 +51,7 @@ export async function executeFlightReview(
   let attempted = false;
   try {
     if (env.APP_ENV !== 'qa') throw Error();
-    const key = requireAgentOpenAiApiKey(env, agent);
+    const key = requireAgentOpenAiApiKey(env, agent === 'PRODUCT_YEAR' ? 'MODEL_YEAR' : agent);
     stage = 'RESERVATION';
     const body = await ledger.reserve();
     stage = 'WIRE';

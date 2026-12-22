@@ -57,6 +57,31 @@ export function extractSourceDocument(input: {
   if (!text || text.length > 300_000) return null;
   const vehicles: SourceVehicle[] = [];
   const url = new URL(input.url);
+  // Only explicit trim/price headings on the manufacturer's own vehicle page.
+  const baic = /^\/veiculos\/arcfox-(t[15])\/?$/iu.exec(url.pathname);
+  if (
+    baic &&
+    key(input.brand) === 'baic' &&
+    url.origin === 'https://www.baicauto.com.br' &&
+    input.sourceType === 'MODEL_PAGE'
+  ) {
+    const series = baic[1]!.toUpperCase();
+    if (new RegExp('arcfox\\s+' + series + '\\b', 'iu').test(text)) {
+      for (const match of text.matchAll(
+        /\b(T[15])\s+(PRO|MAX)\s*\*?\s*R\$\s*\d{2,3}\.\d{3}(?:,\d{2})?(?!\d)/giu,
+      )) {
+        if (match[1]!.toUpperCase() !== series) continue;
+        vehicles.push({
+          model: 'Arcfox ' + series,
+          version: match[2]!.toUpperCase(),
+          modelYear: null,
+          productionYear: null,
+          locator: 'price-heading:' + match.index,
+          excerpt: match[0],
+        });
+      }
+    }
+  }
   if (
     key(input.brand) === 'kia' &&
     /(^|\.)kia\.com\.br$/iu.test(url.hostname) &&
