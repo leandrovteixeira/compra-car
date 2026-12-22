@@ -1,0 +1,198 @@
+{
+  "jobs": [
+    {
+      "id": "9d97ad05-7b00-4408-9e12-13adf828c631",
+      "run": "c2be5ffd-e396-47c7-9b2a-f184244ecd6e",
+      "stage": "SPEC_INTELLIGENCE",
+      "status": "COMPLETED",
+      "product": "1233",
+      "summary": {
+        "job": "9d97ad05-7b00-4408-9e12-13adf828c631",
+        "run": "c2be5ffd-e396-47c7-9b2a-f184244ecd6e",
+        "codes": [
+          "PW_0020",
+          "PW_0039",
+          "EX_0001",
+          "EX_0002",
+          "EX_0003",
+          "EX_0041",
+          "IN_0008",
+          "CO_0001",
+          "CO_0017",
+          "CO_0019",
+          "CO_0023",
+          "CO_0035",
+          "CO_0036",
+          "CO_0039",
+          "CO_0040",
+          "AD_0008",
+          "AD_0019",
+          "CO_0022",
+          "IN_0012",
+          "PW_0002",
+          "PW_0017"
+        ],
+        "state": "PARTIAL",
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "applied": 21,
+        "costUsd": 0,
+        "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+        "conflicts": [],
+        "humanDecision": false,
+        "completeVehicle": false
+      },
+      "finished": "2026-12-22T14:00:56.012196+00:00"
+    },
+    {
+      "id": "bbbfed67-13e4-47c7-bceb-fff0cf26b6d3",
+      "run": "abc5d78a-c674-424d-8dbd-c1fdd397331f",
+      "stage": "PRICE_INTELLIGENCE",
+      "status": "COMPLETED",
+      "product": "1233",
+      "summary": {
+        "job": "bbbfed67-13e4-47c7-bceb-fff0cf26b6d3",
+        "run": "abc5d78a-c674-424d-8dbd-c1fdd397331f",
+        "state": "AWAITING_REVIEW",
+        "amount": 219990,
+        "endsOn": "2027-01-04",
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "finding": "38d9fe12-b9bb-45ef-a897-970ec83cb349",
+        "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+        "startsOn": "2026-12-04",
+        "priceType": "msrp",
+        "published": false,
+        "currencyCode": "BRL",
+        "humanDecision": false
+      },
+      "finished": "2026-12-22T14:00:56.012196+00:00"
+    },
+    {
+      "id": "5cf611e2-b99e-4a01-93a8-9509239b002f",
+      "run": "346810e9-1f27-4768-ac12-cf1742d89f46",
+      "stage": "SPEC_INTELLIGENCE",
+      "status": "COMPLETED",
+      "product": "1234",
+      "summary": {
+        "job": "5cf611e2-b99e-4a01-93a8-9509239b002f",
+        "run": "346810e9-1f27-4768-ac12-cf1742d89f46",
+        "codes": [
+          "PW_0020",
+          "PW_0039",
+          "EX_0001",
+          "EX_0002",
+          "EX_0003",
+          "EX_0015",
+          "IN_0008",
+          "CO_0017",
+          "CO_0019",
+          "CO_0023",
+          "CO_0035",
+          "CO_0036",
+          "CO_0039",
+          "CO_0040",
+          "AD_0004",
+          "AD_0015",
+          "CO_0022",
+          "IN_0012",
+          "PW_0002",
+          "PW_0017",
+          "SF_0034"
+        ],
+        "state": "PARTIAL",
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "applied": 21,
+        "costUsd": 0,
+        "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+        "conflicts": [],
+        "humanDecision": false,
+        "completeVehicle": false
+      },
+      "finished": "2026-12-22T14:00:56.012196+00:00"
+    },
+    {
+      "id": "cf0a7fde-58d9-4291-bcf4-66d2c6b904a4",
+      "run": "71807a55-2f27-4c16-9719-150dd6e6a681",
+      "stage": "PRICE_INTELLIGENCE",
+      "status": "COMPLETED",
+      "product": "1234",
+      "summary": {
+        "job": "cf0a7fde-58d9-4291-bcf4-66d2c6b904a4",
+        "run": "71807a55-2f27-4c16-9719-150dd6e6a681",
+        "state": "AWAITING_REVIEW",
+        "amount": 194990,
+        "endsOn": "2027-01-04",
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "finding": "faac591b-bc55-4367-a435-fd5315cbe705",
+        "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+        "startsOn": "2026-12-04",
+        "priceType": "msrp",
+        "published": false,
+        "currencyCode": "BRL",
+        "humanDecision": false
+      },
+      "finished": "2026-12-22T14:00:56.012196+00:00"
+    }
+  ],
+  "policy": 657,
+  "finance": {
+    "cost": 2.69834,
+    "unknown": 16,
+    "exposure": 18.451894,
+    "reservations": 65,
+    "newReservations": 0
+  },
+  "windows": [
+    {
+      "brand": "KIA",
+      "products": 2,
+      "revision": "657",
+      "evaluated": "2026-12-22T14:00:57.068954+00:00"
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "products": 16,
+      "revision": "657",
+      "evaluated": "2026-12-22T14:00:57.238434+00:00"
+    },
+    {
+      "brand": "JEEP",
+      "products": 21,
+      "revision": "657",
+      "evaluated": "2026-12-22T14:00:56.996845+00:00"
+    }
+  ],
+  "canonical": [
+    {
+      "id": 1233,
+      "mmv": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "fipe": "018100-5",
+      "year": 2027,
+      "specs": 21,
+      "version": "SX PRESTIGE",
+      "confirmed": 21,
+      "currentPrices": 0,
+      "priceObservations": 2
+    },
+    {
+      "id": 1234,
+      "mmv": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "fipe": "018099-8",
+      "year": 2027,
+      "specs": 21,
+      "version": "EX",
+      "confirmed": 21,
+      "currentPrices": 0,
+      "priceObservations": 1
+    }
+  ]
+}

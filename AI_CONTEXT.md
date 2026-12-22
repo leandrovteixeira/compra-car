@@ -1,3 +1,7 @@
+## 28H · 22/12/2026 · QA
+
+O worker avaliou 39 produtos no ciclo horário. Os Niro EX e SX Prestige têm FIPE confirmada e receberam 21 Specs cada. As duas evidências de MSRP estão em revisão. Política 657 preservada. [Decisão e recibos](docs/agents/S28H_HOURLY.md).
+
 ## 28G · 21/12/2026 · QA
 
 RPC de Revisões FIPE corrigida no Staging. Regressão isolada dos dois Niro concluída. Aprovações reais e ciclo do worker pendentes. [Resultados e roteiro](docs/agents/S28G_FIPE_REVIEW.md).

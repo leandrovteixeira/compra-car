@@ -1,3 +1,5 @@
+- 28H · 22/12/2026 · QA · Reavaliação horária do catálogo no worker, aplicação parcial de Specs e registro de MSRP por versão e vigência. [Resultados](docs/agents/S28H_HOURLY.md).
+
 - 28G · 21/12/2026 · QA · Revisões promove o vínculo FIPE candidato e separa a Rio Limited da SX Prestige no replanejamento. [Validação](docs/agents/S28G_FIPE_REVIEW.md).
 
 - 28G · 20/12/2026 · QA: handoff semântico e replanejamento incremental na fila
