@@ -18,6 +18,9 @@ const reasons: Record<string, string> = {
   NO_ELIGIBLE_GAP: 'Sem lacuna elegível após verificar dependências e dados atuais',
   ALREADY_ATTEMPTED: 'Evidência já enviada',
   RETRY_WAIT: 'Aguardando nova tentativa',
+  NO_OFFICIAL_SOURCE: 'Aguardando captura de fonte oficial',
+  NO_UNRESOLVED_IDENTITY: 'Sem ambiguidade de modelo ou versão na fonte',
+  NO_UNRESOLVED_YEAR: 'Sem novo ano-modelo elegível após verificar FIPE, histórico e revisões',
   ELIGIBLE: 'Elegível para reserva',
 };
 

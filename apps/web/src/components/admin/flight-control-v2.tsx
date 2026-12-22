@@ -260,8 +260,9 @@ export async function FlightBudgetV2({
       )}
       <p className="text-sm">
         QA opera com um job por vez. O teto por job deve caber no limite do agente, o do agente no
-        diário e o diário no mensal. MMV, Spec e Price usam o teto por job e o mesmo limite diário
-        por agente. O adaptador calcula os tokens e reserva o custo antes de cada envio.
+        diário e o diário no mensal. Brand, MMV, MY, Spec e Price usam o teto por job e o mesmo
+        limite diário por agente. O adaptador calcula os tokens e reserva o custo antes de cada
+        envio.
       </p>
       {finance ? (
         <div className="ui-surface space-y-2 p-4 text-sm">
@@ -277,8 +278,17 @@ export async function FlightBudgetV2({
           </p>
           {finance.stages?.map((stage) => (
             <div key={stage.agent} className="border-t pt-2">
-              <strong>{stage.agent === 'SPEC_INTELLIGENCE' ? 'Spec' : 'Price'}</strong> · teto por
-              job US$ {stage.cap} · exposição hoje US$ {stage.used}
+              <strong>
+                {(
+                  {
+                    BRAND_CONNECTOR: 'Brand',
+                    PRODUCT_YEAR: 'MY',
+                    SPEC_INTELLIGENCE: 'Spec',
+                    PRICE_INTELLIGENCE: 'Price',
+                  } as Record<string, string>
+                )[stage.agent] ?? stage.agent}
+              </strong>{' '}
+              · teto por job US$ {stage.cap} · exposição hoje US$ {stage.used}
               {stage.brands.length === 0 && <p>Nenhuma marca ativa</p>}
               {stage.brands.map(({ brand, reason, exposure }) => (
                 <p key={brand} className="break-words">
@@ -574,6 +584,7 @@ export function FlightPoliciesV2({
                   {[
                     'WATCHER',
                     'BRAND_CONNECTOR',
+                    'PRODUCT_YEAR',
                     'MMV_DISCOVERY',
                     'GENERATION_CLASSIFIER',
                     'SPEC_INTELLIGENCE',
