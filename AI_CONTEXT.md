@@ -1,3 +1,7 @@
+## 28I · 22/12/2026 · QA
+
+O worker aplicou 136 Specs adicionais nos Niro e integrou candidatos de Spec e Price ao Budget Control. Política 657 preservada, sem gasto novo. [Auditoria e jobs](docs/agents/S28I_ENRICHMENT.md).
+
 ## 28H · 22/12/2026 · QA
 
 O worker avaliou 39 produtos no ciclo horário. Os Niro EX e SX Prestige têm FIPE confirmada e receberam 21 Specs cada. As duas evidências de MSRP estão em revisão. Política 657 preservada. [Decisão e recibos](docs/agents/S28H_HOURLY.md).
