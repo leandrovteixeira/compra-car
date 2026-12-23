@@ -274,7 +274,16 @@ export async function monitorBrandSources(
         continue;
       }
 
-      if (currentSignature === pending.candidate_hash) {
+      // Dynamic page furniture can change between requests. Require a second
+      // identical model document, including every cell and commercial condition.
+      const repeatedColumns =
+        previous &&
+        snapshotSignature(previous) === pending.candidate_hash &&
+        current.http_status === 200 &&
+        previous.http_status === 200 &&
+        current.semantic_document?.vehicles.some((v) => v.rows?.length) &&
+        JSON.stringify(previous.semantic_document) === JSON.stringify(current.semantic_document);
+      if (currentSignature === pending.candidate_hash || repeatedColumns) {
         if (!oldEnough) continue;
         const decision = classifySourceChange({
           changeType: 'CONTENT_CHANGED',
