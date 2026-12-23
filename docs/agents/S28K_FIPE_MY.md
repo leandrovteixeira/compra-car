@@ -1,5 +1,7 @@
 # 28K · FIPE e ano-modelo em QA
 
+[Atualização do piloto com Specs e Price](S28K_MULTI_SOURCE.md)
+
 Em 23/12/2026, a aprovação FIPE já gravava DEPENDENCY_READY e candidatos. O Planner não consumia o evento e a elegibilidade FIPE_MY_PENDING impedia o caminho de reutilização. A migração 20261223143625_qa_s28k_fipe_my integra a leitura ao claim existente antes do checkpoint e da avaliação de produtos.
 
 A cada ciclo livre, o Planner trata até um candidato em transação, sob o lock existente. Confere política, agenda, trabalhos ativos, intervalo após falha, revisão de identidade, código confirmado único, fabricante, rótulo exato de modelo e versão, ano, mês, valor e URL no histórico. Um nó existente requer evento correspondente. Candidatos sem nó podem ser recuperados pelo histórico. Abreviações divergentes, decisões humanas, conflitos de produto e propostas de MY sob revisão ficam fora da aplicação automática. O preço de avaliação FIPE serve apenas para conferir a referência.

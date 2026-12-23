@@ -1,3 +1,5 @@
+- 28K · 23/12/2026 · QA · Os T1 receberam 66 Specs e dois preços para revisão. T5 permanece sem FIPE ou MY comprovado. [Evidência, jobs e limites](docs/agents/S28K_MULTI_SOURCE.md).
+
 - 28K · 23/12/2026 · QA · A FIPE confirmada com referência e versão exatas resolve MY no próximo ciclo livre do Planner. Arcfox T1 PRO e MAX avançaram para MY 2027. T5 MAX aguarda evidência oficial. [Recibos e regressão](docs/agents/S28K_FIPE_MY.md).
 
 - 28J · 22/12/2026 · QA · Brand e MY compartilham o Budget Control na revisão 680. BAIC preparada e desligada. [Resultados, limitações e piloto](docs/agents/S28J_BRAND_MY.md).
