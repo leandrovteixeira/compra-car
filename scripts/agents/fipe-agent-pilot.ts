@@ -1,5 +1,8 @@
 import { isVolkswagenPilotVariant, compatibleVolkswagenLabel, matchesFipeBrand } from './s28f-brand';
-import { createLegacySupabaseClient, readUnmappedFipeTargets } from '@compra-car/adapter-supabase';
+import {
+  createLegacySupabaseClient, readUnmappedFipeTargets, readFipeYearMonitor,
+  recordFipeValuations, type FipeYearMonitor,
+} from '@compra-car/adapter-supabase';
 
 type FipeItem={code:string;name:string};
 type Mmv={id:string;brand:string;model:string;official_version_label:string|null;powertrain_label:string|null};
@@ -188,6 +191,39 @@ function price(text:string):number|null{
  const n=Number(text.replace(/[^\d,.]/g,'').replace(/\./g,'').replace(',','.'));
  return Number.isFinite(n)&&n>0?n:null;
 }
+export async function monitorFipeYears(
+  target: FipeYearMonitor,
+  getJson: (path: string) => Promise<unknown>,
+  budget: CallBudget,
+) {
+  if (!/^\/cars\/brands\/\d+\/models\/\d+\/years$/.test(target.path) ||
+      !Number.isInteger(target.latest) || target.latest < 2001 || target.latest > 2100)
+    throw new Error('FIPE_MONITOR_TARGET_INVALID');
+  const years = items(await getJson(target.path));
+  const codes = new Set(years.map(y => y.code).filter(code =>
+    /^20\d{2}-\d+$/.test(code) && Number(code.slice(0, 4)) > target.latest));
+  const rows = [];
+  for (const code of [...codes].sort().reverse()) {
+    if (budget.count >= budget.max) throw new Error('FIPE_REQUEST_BUDGET_EXHAUSTED');
+    const path = target.path + '/' + code;
+    const detail = await getJson(path) as Record<string, unknown>;
+    const year = Number(code.slice(0, 4));
+    const reference = month(String(detail.referenceMonth ?? ''));
+    const amount = price(String(detail.price ?? ''));
+    const exact = (s: unknown) => String(s ?? '').trim().replace(/\s+/g, ' ').toUpperCase();
+    if (detail.codeFipe !== target.code || exact(detail.model) !== exact(target.label) ||
+        exact(detail.brand) !== exact(target.brand) || Number(detail.modelYear) !== year ||
+        !reference || year > reference.year + 1 || !amount) continue;
+    rows.push({
+      fipe_code: target.code, model_year: year, fuel_code: String(detail.fuelAcronym ?? ''),
+      reference_year: reference.year, reference_month: reference.month, valuation_brl: amount,
+      manufacturer_label: detail.brand, fipe_model_label: detail.model,
+      source_provider: 'parallelum-v2', source_url: BASE + path, raw_payload: detail,
+    });
+  }
+  return rows;
+}
+
 export async function runFipePilot(
  env:NodeJS.ProcessEnv=process.env,
  log:(message:string)=>void=console.log,
@@ -200,6 +236,16 @@ export async function runFipePilot(
  const max=Math.min(40,Math.max(1,Number(env.FIPE_PILOT_MAX_REQUESTS||'25')));
  const budget:CallBudget={count:0,max};
  const getJson=(path:string)=>readFipeJson(path,budget,fetch,undefined,log);
+ if (scope.mmvId && scope.brand) {
+   const monitor = await readFipeYearMonitor(db, scope.mmvId);
+   if (monitor) {
+     if (normalize(scope.brand) !== normalize(monitor.brand)) throw new Error('FIPE_BRAND_SCOPE_REQUIRED');
+     const observations = await monitorFipeYears(monitor, getJson, budget);
+     await recordFipeValuations(db, observations);
+     return { requests: budget.count, requestRetries: budget.retried ? 1 : 0,
+       candidateCount: 0, valuationCount: observations.length, targets: 1 };
+   }
+ }
  const {data:mmvs,error:mmvError}=await readUnmappedFipeTargets(db,scope.mmvId);
  if(mmvError)throw new Error('FIPE_UNMAPPED_MMVS_UNAVAILABLE');
  const scopedIds=(mmvs||[]).filter(x=>
