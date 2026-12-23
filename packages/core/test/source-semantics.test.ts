@@ -22,6 +22,25 @@ const classify = (
   changeType = 'CONTENT_CHANGED',
 ) => classifySourceChange({ previous, current, sourceType, changeType });
 describe('BAIC official identity', () => {
+  it('preserves nested articles and separates labeled cells from campaign dates', () => {
+    const html = `<main>Arcfox T1 T1 PRO R$ 129.900 T1 MAX R$ 139.900
+    <article data-versao-painel="pro">Arcfox T1 PRO R$ <strong data-preco="129900">129.900</strong>* *Válido até 31/12/2026.</article>
+    <button data-col="pro">T1 PRO</button><button data-col="max">T1 MAX</button>
+    <div role="row"><span role="rowheader">AEB</span>
+    <span role="cell" data-col="max" data-rotulo="MAX"><span>Sim</span></span>
+    <span role="cell" data-col="pro" data-rotulo="PRO">Não disponível</span></div></main>`;
+    const doc = parse(html, 'MODEL_PAGE', 'BAIC', url)!;
+    expect(doc.vehicles.map((v) => v.rows)).toEqual([
+      [['AEB', 'Não disponível']],
+      [['AEB', 'Sim']],
+    ]);
+    expect(doc.vehicles[0]?.offer?.amount).toBe(129900);
+    expect(doc.vehicles[1]?.offer).toBeUndefined();
+    expect(doc.vehicles.every((v) => v.modelYear === null)).toBe(true);
+    expect(
+      parse(html.replace('129900', '139900'), 'MODEL_PAGE', 'BAIC', url)?.vehicles[0]?.offer,
+    ).toBeUndefined();
+  });
   const url = 'https://www.baicauto.com.br/veiculos/arcfox-t1';
   it('hands off literal versions on first observation without inventing MY', () => {
     const html = 'ARCFOX T1 T1 PRO R$ 129.900 T1 MAX R$ 139.900 T5 MAX R$219.990';

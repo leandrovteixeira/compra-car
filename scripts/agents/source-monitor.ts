@@ -126,9 +126,12 @@ export async function monitorBrandSources(
       'user-agent': 'CompraCarSourceMonitor/1.0',
       accept: 'text/html,application/json,text/plain,application/pdf;q=0.5,*/*;q=0.1',
     });
-    if (previous && isComparable(previous) && previous.etag)
+    const needsColumns = previous?.semantic_document?.vehicles.some(
+      (v) => v.locator.startsWith('price-heading:') && !v.rows,
+    );
+    if (!needsColumns && previous && isComparable(previous) && previous.etag)
       headers.set('if-none-match', previous.etag);
-    if (previous && isComparable(previous) && previous.last_modified)
+    if (!needsColumns && previous && isComparable(previous) && previous.last_modified)
       headers.set('if-modified-since', previous.last_modified);
 
     let status = 599;
@@ -176,6 +179,43 @@ export async function monitorBrandSources(
         url: entry.url,
         sourceType: entry.type,
       });
+    }
+    if (
+      bytes &&
+      bytes.length <= 8_000_000 &&
+      status === 200 &&
+      !receipt.code &&
+      /application\/pdf/iu.test(receipt.contentType ?? '') &&
+      ['TECHNICAL_SHEET', 'MEDIA_CENTER', 'OTHER_OFFICIAL', 'MODEL_PAGE'].includes(entry.type)
+    ) {
+      try {
+        const { getDocumentProxy } = await import('unpdf');
+        const pdf = await getDocumentProxy(bytes.slice());
+        try {
+          let text = '';
+          if (pdf.numPages <= 100) {
+            for (let page = 1; page <= pdf.numPages && text.length <= 300_000; page++) {
+              const sheet = await pdf.getPage(page);
+              const content = await sheet.getTextContent();
+              text += content.items.map((item) => ('str' in item ? item.str : '')).join(' ') + '\n';
+              sheet.cleanup();
+            }
+            text = text.trim();
+            if (text && text.length <= 300_000)
+              semanticDocument = {
+                revision: '28G.1',
+                text,
+                vehicles: [],
+                fingerprint: sha256(text),
+              };
+          }
+        } finally {
+          await pdf.loadingTask.destroy();
+        }
+      } catch {
+        // Unreadable PDFs retain the transport receipt but supply no MY evidence.
+        semanticDocument = null;
+      }
     }
     let inserted: SnapshotRow;
     try {

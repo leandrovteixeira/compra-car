@@ -8,6 +8,8 @@ export type SourceVehicle = Readonly<{
   productionYear: number | null;
   locator: string;
   excerpt: string;
+  rows?: readonly (readonly [string, string])[];
+  offer?: Readonly<{ amount: number; terms: string }>;
 }>;
 export type SourceDocument = Readonly<{
   revision: typeof SOURCE_SEMANTICS_REVISION;
@@ -43,6 +45,47 @@ const key = (text: string) =>
     .replace(/[\u0300-\u036f]/gu, '')
     .toLowerCase();
 
+/** Bind labeled columns and the advertised price to the same literal version. */
+function versionDetails(html: string, vehicle: SourceVehicle): SourceVehicle {
+  const trim = key(vehicle.version);
+  const model = key(vehicle.model).split(' ').at(-1);
+  const headers = [
+    ...html.matchAll(/<button\b[^>]*data-col="([^"]+)"[^>]*>([\s\S]*?)<\/button>/giu),
+  ];
+  const matching = headers.filter((h) => key(h[1]!) === trim);
+  if (matching.length !== 1 || key(matching[0]![2]!) !== model + ' ' + trim) return vehicle;
+  const rows: [string, string][] = [];
+  for (const row of html.matchAll(/<div\b[^>]*role="row"[^>]*>([\s\S]*?)<\/div>/giu)) {
+    const label = sourceText(/<span role="rowheader">([^<]+)<\/span>/iu.exec(row[1]!)?.[1] ?? '');
+    const cells = [
+      ...row[1]!.matchAll(
+        /<span role="cell" data-col="([^"]+)" data-rotulo="([^"]+)"[^>]*>([\s\S]*?)(?=<span role="cell"|$)/giu,
+      ),
+    ].filter((c) => key(c[1]!) === trim && key(c[2]!) === trim);
+    if (label && cells.length === 1 && rows.length < 350)
+      rows.push([label, sourceText(cells[0]![3]!).slice(0, 160)]);
+  }
+  const sections = [
+    ...html.matchAll(/<article\b[^>]*data-versao-painel="([^"]+)"[^>]*>([\s\S]*?)<\/article>/giu),
+  ].filter((a) => key(a[1]!) === trim);
+  const section = sections.length === 1 ? sections[0]![2]! : '';
+  const literal = sourceText(section);
+  const price = [...section.matchAll(/data-preco="([1-9]\d{4,6})"/gu)];
+  const offer = /R\$ *(\d{2,3}\.\d{3}) *\* *(\*?Válido até \d{2}\/\d{2}\/\d{4}[^.]*\.)/iu.exec(
+    literal,
+  );
+  const evidence =
+    price.length === 1 &&
+    offer &&
+    offer[1]!.replace('.', '') === price[0]![1] &&
+    vehicle.excerpt.endsWith('R$ ' + offer[1]) &&
+    key(literal).startsWith(key(vehicle.model + ' ' + vehicle.version) + ' ') &&
+    !/bônus|a partir de|desconto|financiamento|parcelas/iu.test(literal)
+      ? { amount: Number(price[0]![1]), terms: offer[2]! }
+      : undefined;
+  return { ...vehicle, rows, ...(evidence ? { offer: evidence } : {}) };
+}
+
 /** Literal source data only. No script execution, model calls or inferred model years. */
 export function extractSourceDocument(input: {
   html: string;
@@ -52,7 +95,9 @@ export function extractSourceDocument(input: {
 }): SourceDocument | null {
   if (Buffer.byteLength(input.html) > 3_000_000) return null;
   const region =
-    /<(?:main|article)\b[^>]*>([\s\S]*?)<\/(?:main|article)>/iu.exec(input.html)?.[1] ?? input.html;
+    /<main\b[^>]*>([\s\S]*?)<\/main>/iu.exec(input.html)?.[1] ??
+    /<article\b[^>]*>([\s\S]*?)<\/article>/iu.exec(input.html)?.[1] ??
+    input.html;
   const text = sourceText(region);
   if (!text || text.length > 300_000) return null;
   const vehicles: SourceVehicle[] = [];
@@ -183,7 +228,7 @@ export function extractSourceDocument(input: {
   return {
     revision: SOURCE_SEMANTICS_REVISION,
     text,
-    vehicles: unique,
+    vehicles: unique.map((v) => versionDetails(region, v)),
     fingerprint: digest(
       JSON.stringify([
         SOURCE_SEMANTICS_REVISION,
