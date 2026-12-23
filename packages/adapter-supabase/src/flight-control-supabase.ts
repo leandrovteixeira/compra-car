@@ -1,3 +1,4 @@
+import { msrpColumns, msrpReference } from './msrp-reference';
 import type { LegacySupabaseClient } from './client';
 
 type Result<T> = { data: T | null; error: unknown };
@@ -609,7 +610,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
         ? await Promise.all([
             client
               .from('vw_current_product_public_prices')
-              .select('product_id,amount,currency_code,starts_on')
+              .select(msrpColumns)
               .in('product_id', productIds),
             client
               .from('agent_spec_coverage')
@@ -665,6 +666,7 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
                   product && !priceResult?.error
                     ? (prices.find((entry) => entry.product_id === product.id) ?? null)
                     : null,
+                msrp: msrpReference(prices.find((entry) => entry.product_id === product?.id)),
                 priceVerified: Boolean(product && priceResult && !priceResult.error),
                 validSpecIds:
                   product && validSpecs ? [...(validSpecs.get(product.id)?.ids ?? [])] : null,

@@ -1,4 +1,5 @@
 'use client';
+import { MsrpNote } from '@/components/msrp-note';
 import { useMemo, useState } from 'react';
 import { PriceMobileList, PriceSortButton } from './price-mobile-list';
 import {
@@ -18,7 +19,7 @@ import {
 
 export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPageDto['items'] }) {
   const [query, setQuery] = useState('');
-  const [status, setStatus] = useState('current');
+  const [status, setStatus] = useState('reference');
   const [sort, setSort] = useState<PriceSort | null>(null);
   const onSort = (field: PriceSortField) => setSort((current) => nextPriceSort(current, field));
   const today = operationalDateInSaoPaulo();
@@ -41,7 +42,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
         p.status === 'published' &&
         (!term || normalized.includes(term)) &&
         (status === 'all' ||
-          (status === 'current' && visual === 'Vigente') ||
+          (status === 'reference' && (visual === 'Vigente' || p.msrp?.isLastKnown)) || (status === 'current' && visual === 'Vigente') ||
           (status === 'future' && visual === 'Previsto') ||
           (status === 'expired' && visual === 'Expirado'))
       );
@@ -82,6 +83,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
+            <option value="reference">Referência</option>
             <option value="current">Vigente</option>
             <option value="future">Previsto</option>
             <option value="expired">Expirado</option>
@@ -94,7 +96,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
           className="grid size-10 shrink-0 place-items-center"
           onClick={() => {
             setQuery('');
-            setStatus('current');
+            setStatus('reference');
           }}
         >
           <img src="/carboot/close.svg" alt="" className="size-4" />
@@ -129,7 +131,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
                   {p.product.brand} {p.product.model} {p.product.version} {p.product.modelYear}
                 </td>
                 <td className="p-3 text-center font-semibold">
-                  {formatAdminPrice(p.money.amount, p.money.currencyCode)}
+                  {formatAdminPrice(p.money.amount, p.money.currencyCode)}<MsrpNote value={p.msrp}/>
                 </td>
                 <td className="p-3 text-center">{formatAdminDate(p.startsOn)}</td>
                 <td className="p-3 text-center">{p.endsOn ? formatAdminDate(p.endsOn) : '—'}</td>

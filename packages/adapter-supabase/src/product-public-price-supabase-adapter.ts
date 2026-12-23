@@ -11,6 +11,7 @@ import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js';
 import { assertLegacyServerRuntime, createLegacySupabaseClientFromEnv } from './client';
 import { PricingAdapterQueryError } from './errors';
 import type { ProductPublicPriceRow, ProductPublicPriceStateRow } from './pricing-dtos';
+import { readMsrpReferences, msrpColumns, msrpReference, type MsrpRow } from './msrp-reference';
 import { mapProductPublicPriceRow } from './pricing-mappers';
 
 const PRICE_LIST_COLUMNS =
@@ -46,8 +47,16 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
     assertLegacyServerRuntime();
   }
 
-  private async currentPriceIds(): Promise<readonly number[]> {
-    const { data, error } = await this.client.from('vw_current_product_public_prices').select('id');
+  private async currentPriceIds(includeLastKnown: boolean): Promise<readonly number[]> {
+    if (includeLastKnown) {
+      const { data, error } = await readMsrpReferences(this.client);
+      if (error) throw queryError(error);
+      return data.map((row) => row.id);
+    }
+    const { data, error } = await this.client
+      .from('vw_current_product_public_prices')
+      .select('id')
+      .eq('is_current', true);
     if (error) throw queryError(error);
     return Object.freeze(((data ?? []) as { id: number }[]).map((row) => row.id));
   }
@@ -73,7 +82,7 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
   ): Promise<ProductPublicPricePage> {
     const ascending = query.direction === 'asc';
     const currentIds =
-      query.status === 'current' || query.status === 'expired' ? await this.currentPriceIds() : [];
+      (query.status === 'current' || query.status === 'reference') || query.status === 'expired' ? await this.currentPriceIds(query.status === 'reference') : [];
     const matchingProductIds = query.search?.trim()
       ? await this.matchingProductIds(query.search)
       : undefined;
@@ -81,7 +90,7 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
     if (matchingProductIds && matchingProductIds.length === 0) {
       return Object.freeze({ items: Object.freeze([]), total: 0 });
     }
-    if (query.status === 'current' && currentIds.length === 0) {
+    if ((query.status === 'current' || query.status === 'reference') && currentIds.length === 0) {
       return Object.freeze({ items: Object.freeze([]), total: 0 });
     }
 
@@ -91,7 +100,7 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
 
     if (matchingProductIds) request = request.in('product_id', [...matchingProductIds]);
 
-    if (query.status === 'current') {
+    if ((query.status === 'current' || query.status === 'reference')) {
       request = request.in('id', [...currentIds]);
     } else if (query.status === 'expired') {
       request = request.eq('status', 'published');
@@ -123,9 +132,19 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
     if (error) throw queryError(error);
 
     const rows = (data ?? []) as unknown as ProductPublicPriceRow[];
-    const publishedIds = rows.filter((row) => row.status === 'published').map((row) => Number(row.id));
+    const publishedIds = rows
+      .filter((row) => row.status === 'published')
+      .map((row) => Number(row.id));
     const effectiveEndsOn = new Map<number, string | null>();
+    const references = new Map<number, MsrpRow>();
     if (publishedIds.length) {
+      const referenceRows = await this.client
+        .from('vw_current_product_public_prices')
+        .select(msrpColumns)
+        .in('id', publishedIds);
+      if (referenceRows.error) throw queryError(referenceRows.error);
+      for (const entry of (referenceRows.data ?? []) as MsrpRow[])
+        references.set(Number(entry.id), entry);
       const { data: periods, error: periodsError } = await this.client
         .from('vw_product_public_price_periods')
         .select('id,ends_on')
@@ -138,15 +157,16 @@ export class ProductPublicPriceSupabaseAdapter implements ProductPublicPriceRepo
 
     return Object.freeze({
       items: Object.freeze(
-        rows.map((row) =>
-          mapProductPublicPriceRow({
+        rows.map((row) => ({
+          msrp: msrpReference(references.get(Number(row.id))),
+          ...mapProductPublicPriceRow({
             ...row,
             ends_on:
               row.status === 'published'
                 ? (effectiveEndsOn.get(Number(row.id)) ?? row.ends_on)
                 : row.ends_on,
           }),
-        ),
+        })),
       ),
       total: count ?? 0,
     });

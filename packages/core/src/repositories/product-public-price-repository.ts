@@ -2,6 +2,7 @@ import type { ProductPublicPrice } from '../entities/product-public-price';
 import type { ProductPublicPriceWriteInput } from '../admin/product-public-price';
 
 export type ProductPublicPriceStatusFilter =
+  | 'reference'
   | 'current'
   | 'expired'
   | 'draft'

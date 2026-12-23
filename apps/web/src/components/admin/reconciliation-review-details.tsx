@@ -39,12 +39,17 @@ export function PriceReviewControls({
         </p>
       ) : null}
       {context.priceType === 'msrp' ? <p>Preço público sugerido (MSRP)</p> : null}
-      {context.startsOn && context.endsOn ? (
+      {context.startsOn ? (
+        <p>Início informado em {context.startsOn.split('-').reverse().join('/')}</p>
+      ) : context.effectiveStartsOn ? (
         <p>
-          Vigência de {context.startsOn.split('-').reverse().join('/')} a{' '}
-          {context.endsOn.split('-').reverse().join('/')}
+          Início não informado pela fabricante. A publicação usará{' '}
+          <strong>{context.effectiveStartsOn.split('-').reverse().join('/')}</strong>, data da
+          primeira observação oficial.
         </p>
       ) : null}
+      {context.endsOn ? <p>Vigência até {context.endsOn.split('-').reverse().join('/')}</p> : null}
+      {context.commercialTerms ? <p>{context.commercialTerms}</p> : null}
       {context.bonus ? (
         <p>Bônus promocional de R$ {context.bonus} · separado do preço de tabela</p>
       ) : null}
@@ -68,7 +73,7 @@ export function PriceReviewControls({
           <input type="hidden" name="findingId" value={findingId} />
           <input type="hidden" name="fingerprint" value={fingerprint} />
           <input type="hidden" name="expectedReviewId" value={context.latestReviewId ?? ''} />
-          {!context.endsOn ? (
+          {!context.effectiveStartsOn && !context.startsOn ? (
             <p className="text-[#526670]">
               A vigência começa na data da identificação do preço em São Paulo.
             </p>

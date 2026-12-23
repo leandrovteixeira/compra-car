@@ -1,4 +1,5 @@
 'use client';
+import { MsrpNote } from '@/components/msrp-note';
 
 import type { ProductPublicPriceListPageDto, PricingWorkflowStatus } from '@compra-car/contracts';
 import { isProductPublicPriceEditable } from '@compra-car/core';
@@ -347,7 +348,7 @@ export function AdminPriceList({ page, publishAction, onPublished }: AdminPriceL
                       onChange={(event) => setDraft((d) => ({ ...d, amount: event.target.value }))}
                     />
                   ) : (
-                    <p>{formatAdminPrice(price.money.amount, price.money.currencyCode)}</p>
+                    <p>{formatAdminPrice(price.money.amount, price.money.currencyCode)}<MsrpNote value={price.msrp}/></p>
                   )}
                 </td>
                 <td className="whitespace-nowrap text-center text-text-secondary">

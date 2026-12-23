@@ -1,4 +1,5 @@
 'use client';
+import { MsrpNote } from '@/components/msrp-note';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -121,7 +122,7 @@ export function PriceMobileList({
                     <dd className="mt-1 break-words font-semibold text-text-primary">{value}</dd>
                   </div>
                 ))}
-              </dl>
+              </dl><MsrpNote value={price.msrp}/>
               {renderEditor?.(price)}
               {renderActions && <div className="mt-4">{renderActions(price)}</div>}
             </div>

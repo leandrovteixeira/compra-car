@@ -21,7 +21,21 @@ export interface ProductPublicPriceMoney {
   readonly currencyCode: 'BRL';
 }
 
+export interface MsrpReference {
+  readonly amount: number | null;
+  readonly currency: 'BRL' | null;
+  readonly source: string | null;
+  readonly effectiveStartsOn: string | null;
+  readonly effectiveEndsOn: string | null;
+  readonly lastObservedAt: string | null;
+  readonly commercialTerms: string | null;
+  readonly priceStatus: 'CURRENT' | 'LAST_KNOWN' | 'UNAVAILABLE';
+  readonly isCurrent: boolean;
+  readonly isLastKnown: boolean;
+}
+
 export interface ProductPublicPrice {
+  readonly msrp?: MsrpReference;
   readonly id: string;
   readonly product: ProductPublicPriceProduct;
   readonly money: ProductPublicPriceMoney;

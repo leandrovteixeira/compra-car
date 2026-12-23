@@ -98,7 +98,7 @@ describe('admin ProductPublicPrice read slice', () => {
 
   it('presents published price lifecycle on the São Paulo operational date', () => {
     const today = '2026-08-01';
-    expect(adminPriceVisualStatusLabel('published', '2026-08-02', null, today)).toBe('Publicado');
+    expect(adminPriceVisualStatusLabel('published', '2026-08-02', null, today)).toBe('Previsto');
     expect(adminPriceVisualStatusLabel('published', '2026-07-01', '2026-07-31', today)).toBe('Expirado');
     expect(adminPriceVisualStatusLabel('published', '2026-08-01', null, today)).toBe('Vigente');
     expect(adminPriceVisualStatusLabel('published', '2026-07-01', today, today)).toBe('Vigente');
@@ -180,7 +180,7 @@ describe('admin ProductPublicPrice read slice', () => {
     const list = source('../src/components/admin/admin-price-list.tsx');
     const service = source('../src/server/admin-product-public-price-service.ts');
     const manager = source('../src/components/admin/admin-price-manager.tsx');
-    expect(page).toContain("await requireRole('admin')");
+    expect(page).toContain("await requireFeatureWrite23C('price-administration')");
     expect(page).toContain('<AdminPriceError');
     expect(manager).toContain('<EmptyState');
     expect(manager).toContain('<AdminPriceList');
@@ -193,8 +193,8 @@ describe('admin ProductPublicPrice read slice', () => {
     expect(page).toContain('admin-pricing-workspace');
     expect(manager).toContain('admin-pricing-manager');
     expect(list).toContain('admin-pricing-table-frame');
-    expect(list).toContain('admin-pricing-table-scroll overflow-auto');
-    expect(list).toContain('<thead className="admin-pricing-table-header">');
+    expect(list).toContain('admin-pricing-table-scroll hidden overflow-auto lg:block');
+    expect(list).toContain('<thead className="admin-pricing-table-header bg-[#DCE8ED]">');
     expect(manager).toContain('Salvar rascunho');
     expect(manager).toContain('Publicar agora');
     expect(manager).toContain('formatPtBrMoneyInput');

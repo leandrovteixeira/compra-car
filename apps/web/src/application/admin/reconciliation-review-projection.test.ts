@@ -52,6 +52,22 @@ describe('existing Reviews price/source projections', () => {
     payload: { observedAmount: 194990 },
     proposal: { amount: 194990, currencyCode: 'BRL', priceType: 'msrp' },
   };
+  it('separates the first observation from an unspecified manufacturer start', () => {
+    const period = {
+      startsOn: null,
+      effectiveStartsOn: '2026-12-23',
+      endsOn: '2026-12-31',
+      commercialTerms: 'Até esgotar o lote',
+      priceType: 'msrp',
+    };
+    const proof = { ...evidence, period, bonus: null };
+    expect(resolvePriceReview(numeric, product, null, proof)).toMatchObject({
+      ...period,
+      canDecide: true,
+    });
+    expect(resolvePriceReview(numeric, product, null, { ...proof, verified: false }).canDecide)
+      .toBe(false);
+  });
   it('normalizes numeric MSRP independently of confidence or bonus', () => {
     const context = resolvePriceReview(numeric, product, null, evidence);
     expect(context).toMatchObject({

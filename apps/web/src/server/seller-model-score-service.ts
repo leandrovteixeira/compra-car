@@ -1,4 +1,4 @@
-import { createLegacySupabaseClientFromEnv } from '@compra-car/adapter-supabase';
+import { createLegacySupabaseClientFromEnv, msrpReference, readMsrpReferences } from '@compra-car/adapter-supabase';
 
 import { keepLatestSellerProducts } from '@/application/catalog/seller-product-eligibility';
 
@@ -38,7 +38,7 @@ export interface SellerCategoryScore {
 }
 export interface SellerModelScoreResult {
   readonly options: readonly SellerModelOption[];
-  readonly selected: { readonly id: number; readonly label: string; readonly price: number } | null;
+  readonly selected: { readonly id: number; readonly label: string; readonly price: number; readonly msrp: ReturnType<typeof msrpReference> } | null;
   readonly radius: SellerScoreRadius;
   readonly peerCount: number;
   readonly overallScore: number | null;
@@ -126,7 +126,7 @@ export async function loadSellerModelScore(
   const client = createLegacySupabaseClientFromEnv();
   const [{ data: priceData, error: priceError }, { data: productData, error: productError }] =
     await Promise.all([
-      client.from('vw_current_product_public_prices').select('product_id,amount'),
+      readMsrpReferences(client),
       client
         .from('products')
         .select('id,brand,model,version,production_year,model_year')
@@ -162,7 +162,7 @@ export async function loadSellerModelScore(
   if (peerIds.length === 0)
     return {
       options,
-      selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice },
+      selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice, msrp: msrpReference(priceData.find(p=>p.product_id===selectedProduct.id)) },
       radius,
       peerCount: peerIds.length,
       overallScore: null,
@@ -300,7 +300,7 @@ export async function loadSellerModelScore(
   const overallScore = valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
   return {
     options,
-    selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice },
+    selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice, msrp: msrpReference(priceData.find(p=>p.product_id===selectedProduct.id)) },
     radius,
     peerCount: peerIds.length,
     overallScore,

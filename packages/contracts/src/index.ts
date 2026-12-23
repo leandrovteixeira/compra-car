@@ -1,4 +1,5 @@
 import type {
+  MsrpReference,
   AdministrativeVehicleFieldErrors,
   AdministrativeVehicleStatusPatch,
   AvailableVehicleFilters,
@@ -34,6 +35,7 @@ export type {
 export type {
   AdministrativeVehicle,
   AdministrativeVehicleField,
+  MsrpReference,
   AdministrativeVehicleFieldErrors,
   AdministrativeVehicleFilters,
   AdministrativeVehicleInput,
@@ -182,6 +184,7 @@ export type ImportDocumentsActionStateDto =
     };
 
 export interface ProductPublicPriceListItemDto {
+  readonly msrp?: MsrpReference;
   readonly id: string;
   readonly product: ProductPublicPriceProduct;
   readonly money: ProductPublicPriceMoney;

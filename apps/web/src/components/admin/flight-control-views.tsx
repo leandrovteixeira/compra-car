@@ -1,3 +1,4 @@
+import { MsrpNote } from '@/components/msrp-note';
 import Link from 'next/link';
 import { agentLabel, plannerReasonLabel } from '@/application/admin/flight-agent-labels';
 import type { FlightPolicy } from '@compra-car/adapter-supabase';
@@ -227,6 +228,7 @@ const catalogStatus = (row: FlightCatalog['items'][number]) => {
   )
     return 'Bloqueio de identidade ou revisão';
   if (row.eligibility === 'ELIGIBLE' && row.year === null) return 'Processamento FIPE pendente';
+  if (row.msrp?.isLastKnown) return 'Último MSRP conhecido · atualização pendente';
   if (row.priceVerified && !row.price) return 'Gap real de preço público';
   return 'Consulte as evidências de cada etapa';
 };
@@ -378,10 +380,10 @@ export function FlightCatalogView({
                           </dd>
                         </div>
                         <div>
-                          <dt>Preço público vigente</dt>
+                          <dt>Preço público</dt>
                           <dd>
                             {row.price
-                              ? row.price.currency_code + ' ' + row.price.amount
+                              ? <>{row.price.currency_code + ' ' + row.price.amount}<MsrpNote value={row.msrp} /></>
                               : row.priceVerified
                                 ? 'Ausente'
                                 : 'Indisponível'}

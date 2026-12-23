@@ -1,4 +1,6 @@
 'use client';
+import type { MsrpReference } from '@compra-car/core';
+import { MsrpNote } from '@/components/msrp-note';
 
 import { useState } from 'react';
 import type { SellerCategoryScore } from '@/server/seller-model-score-service';
@@ -7,6 +9,7 @@ export interface RadarVehicle {
   readonly id: number;
   readonly label: string;
   readonly price: number;
+  readonly msrp?: MsrpReference;
   readonly overallScore: number | null;
   readonly categories: readonly SellerCategoryScore[];
 }
@@ -48,6 +51,7 @@ export function MultiModelRadar({vehicles}: {readonly vehicles:readonly RadarVeh
             <span className="size-2.5 shrink-0 rounded-sm" style={{backgroundColor:COLORS[i%COLORS.length]}}/>
             <span className="min-w-0 truncate font-medium">{i+1}. {v.label}</span>
           </button>
+          <div className="text-xs">{v.price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}<MsrpNote value={v.msrp} /></div>
           <button type="button" onClick={()=>setHidden(current=>current.includes(v.id)?current.filter(id=>id!==v.id):[...current,v.id])} aria-label={`${show(v.id)?'Ocultar':'Mostrar'} ${v.label} no radar`} aria-pressed={show(v.id)} title={show(v.id)?'Ocultar no radar':'Mostrar no radar'} className="grid size-7 shrink-0 place-items-center rounded text-[#526670] hover:bg-[#DCE8ED]"><Eye hidden={!show(v.id)}/></button>
         </div>)}
       </div>

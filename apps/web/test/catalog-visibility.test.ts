@@ -96,7 +96,7 @@ vi.mock('@compra-car/adapter-supabase', async (importOriginal) => {
     },
   };
 });
-vi.mock('../src/auth/authorization', () => ({ requireRole: state.authorize }));
+vi.mock('../src/auth/account-tier-server', () => ({ requireFeatureIdentity23C: state.authorize }));
 vi.mock('next/cache', () => ({
   revalidatePath: state.revalidatePath,
   revalidateTag: state.revalidateTag,
@@ -220,6 +220,16 @@ describe('seller publication and generation boundaries', () => {
     expect((await getCachedVehicles('BYD', 'Dolphin')).map((p) => p.id)).toEqual(['1']);
   });
 
+  it('retains an expired MSRP and its source for public comparisons', async () => {
+    state.tables.vw_current_product_public_prices = [
+      { product_id: 1, amount: '129900', price_status: 'LAST_KNOWN', source: 'https://example.org' },
+    ];
+    expect((await loadSellerModelScore(1, 5)).selected).toMatchObject({
+      price: 129900,
+      msrp: { isLastKnown: true, isCurrent: false, source: 'https://example.org' },
+    });
+  });
+
   it('Ver Modelo uses Public for options, selected product and peer scores, keeping current prices', async () => {
     const result = await loadSellerModelScore(2, 5);
     expect(result.options.map((p) => p.id)).toEqual([1, 2]);
@@ -307,7 +317,7 @@ describe('admin status persistence and catalog invalidation', () => {
         ...persisted,
         updated_at: expect.any(String),
       });
-      expect(state.authorize).toHaveBeenCalledExactlyOnceWith('admin');
+      expect(state.authorize).toHaveBeenCalledExactlyOnceWith('vehicle-administration', 'write');
       expect(state.revalidatePath).toHaveBeenCalledExactlyOnceWith('/admin/products');
       expect(state.revalidateTag).toHaveBeenCalledTimes(
         'isPublic' in patch || patch.isActive === false ? 1 : 0,

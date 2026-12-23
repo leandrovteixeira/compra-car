@@ -57,7 +57,7 @@ export default async function CurrentModelSpecsPage({searchParams}:Props){
     <CatalogPageHeading title={`${selected.brand} ${selected.model}`} description="Versões atuais ordenadas por preço público, do menor para o maior." />
     <TechnicalSheetActions />
     <TechnicalSpecCategoryTable
-      versions={selected.versions.map(v => ({ id: v.id, version: v.version, modelYear: v.model_year, price: money(v.price) }))}
+      versions={selected.versions.map(v => ({ id: v.id, version: v.version, modelYear: v.model_year, price: money(v.price), msrp:v.msrp }))}
       categories={categoryOrder.map(category => ({
         name: category,
         rows: categoryRows.get(category)!.map(group => ({

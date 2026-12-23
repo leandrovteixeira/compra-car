@@ -1,5 +1,5 @@
 import type { AgentFindingBundle, AgentReview, AgentRun } from '../agent-platform/types';
-import type { ProductPublicPrice } from '../entities/product-public-price';
+import type { MsrpReference, ProductPublicPrice } from '../entities/product-public-price';
 import type { BrandConnector } from './brand-connector-types';
 
 export type PriceSourceKind =
@@ -10,6 +10,7 @@ export type PriceSourceKind =
   | 'OFFICIAL_STRUCTURED_DATA';
 
 export interface PriceTarget {
+  readonly msrp?: MsrpReference;
   readonly productId: string;
   readonly mmvIdentity: string;
   readonly brand: string;

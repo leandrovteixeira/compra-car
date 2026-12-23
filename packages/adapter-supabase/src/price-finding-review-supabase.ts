@@ -13,7 +13,13 @@ type PriceProofRow = {
   source_url: string;
   evidence_at: string;
   observed_amount: number | string | null;
-  period: { startsOn: string; endsOn: string; priceType: string } | null;
+  period: {
+    startsOn: string | null;
+    endsOn: string | null;
+    priceType: string;
+    effectiveStartsOn?: string;
+    commercialTerms?: string;
+  } | null;
   verified: boolean;
   valid_now: boolean;
   bonus: string | null;

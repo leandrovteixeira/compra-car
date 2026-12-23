@@ -1,3 +1,7 @@
+## 28K · 23/12/2026 · QA · MSRP
+
+Revisões mostra o início efetivo da primeira observação quando a fabricante omite a data. Catálogo, comparações e administração usam o estado da referência de MSRP da view de QA. LAST_KNOWN preserva o valor e identifica fonte e data disponíveis. O filtro Vigente exige CURRENT. Depende da migration qa_s28k_msrp_reference.
+
 ## 28I · 22/12/2026 · Flight Control QA
 
 A revisão 665 preserva o Gate ao editar marcas. MMV, Spec e Price herdam o teto por job na seção Orçamento. A admissão exibe o motivo por marca para Spec e Price. Homologação paga pendente por falta de ambiguidade elegível.

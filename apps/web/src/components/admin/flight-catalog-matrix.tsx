@@ -1,4 +1,5 @@
 'use client';
+import { MsrpNote } from '@/components/msrp-note';
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -47,7 +48,7 @@ function matrixStages(rows: Row[]): Stage[] {
       : rows.some((row) => row.completion !== null)
         ? 'pending'
         : 'unknown';
-  const price = rows.every((row) => row.price !== null)
+  const price = rows.every((row) => row.price !== null && !row.msrp?.isLastKnown)
     ? 'done'
     : rows.some((row) => row.priceVerified)
       ? 'pending'
@@ -200,7 +201,7 @@ export function FlightCatalogMatrix({ data, page }: { data: FlightCatalog | null
                           <p>
                             Preço público{' '}
                             {item.price
-                              ? item.price.currency_code + ' ' + item.price.amount
+                              ? <>{item.price.currency_code + ' ' + item.price.amount}<MsrpNote value={item.msrp} /></>
                               : item.priceVerified
                                 ? 'ausente no recorte QA'
                                 : 'indisponível'}

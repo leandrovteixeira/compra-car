@@ -1,3 +1,4 @@
+import { msrpColumns, msrpReference, type MsrpRow } from './msrp-reference';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   catalogMmvIdentityId,
@@ -75,7 +76,7 @@ export class PriceAgentSupabaseCatalogReader implements PriceCatalogReader {
     const ids = products.map((row) => row.id);
     const { data: pricesData, error: pricesError } = await this.client
       .from('vw_current_product_public_prices')
-      .select('id,product_id,amount,currency_code,starts_on')
+      .select(msrpColumns)
       .in('product_id', ids);
     if (pricesError) throw new Error('PRICE_CURRENT_READ_FAILED');
 
@@ -117,6 +118,7 @@ export class PriceAgentSupabaseCatalogReader implements PriceCatalogReader {
         modelYear: row.model_year,
         knownPriceAliases: aliases.get(row.id) ?? [],
         knownPriceReconciliations: reconciliations.get(row.id) ?? [],
+        msrp: msrpReference(price as MsrpRow | undefined),
         currentPrice:
           price && price.currency_code === 'BRL'
             ? {
@@ -130,7 +132,6 @@ export class PriceAgentSupabaseCatalogReader implements PriceCatalogReader {
     });
   }
 }
-
 
 function comparableSourceUrl(value: string): string | null {
   try {
@@ -168,8 +169,8 @@ export class PriceAgentSupabaseTelemetry {
       const fingerprint =
         sourceKey === null
           ? null
-          : snapshots.find((snapshot) => comparableSourceUrl(snapshot.finalUrl) === sourceKey)
-              ?.contentHash ?? null;
+          : (snapshots.find((snapshot) => comparableSourceUrl(snapshot.finalUrl) === sourceKey)
+              ?.contentHash ?? null);
       const { error } = await this.client.from('price_identity_reconciliation_cache').upsert(
         {
           market,

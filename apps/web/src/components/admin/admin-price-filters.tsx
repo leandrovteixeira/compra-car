@@ -78,6 +78,7 @@ export function AdminPriceFilters({ values }: AdminPriceFiltersProps) {
             onChange={(event) => navigate({ status: event.target.value })}
             value={values.status}
           >
+            <option value="reference">Vigente ou último conhecido</option>
             <option value="current">Vigente</option>
             <option value="expired">Expirado</option>
             <option value="future">Previsto</option>

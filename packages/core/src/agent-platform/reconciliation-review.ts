@@ -22,6 +22,8 @@ export type PriceReviewContext = {
   observedAmount?: string | null;
   priceType?: string | null;
   endsOn?: string | null;
+  effectiveStartsOn?: string | null;
+  commercialTerms?: string | null;
   evidenceAt?: string | null;
   bonus?: string | null;
   canReject?: boolean;
@@ -47,7 +49,13 @@ export type PriceReviewEvidence = {
   sourceUrl: string | null;
   evidenceAt: string;
   observedAmount: unknown;
-  period: { startsOn: string; endsOn: string; priceType: string } | null;
+  period: {
+    startsOn: string | null;
+    endsOn: string | null;
+    priceType: string;
+    effectiveStartsOn?: string;
+    commercialTerms?: string;
+  } | null;
   verified: boolean;
   validNow: boolean;
   bonus: string | null;
@@ -101,6 +109,10 @@ export function resolvePriceReview(
       evidence?.period?.startsOn ??
       (typeof proposal.startsOn === 'string' ? proposal.startsOn : null),
     endsOn: evidence?.period?.endsOn ?? null,
+    effectiveStartsOn: evidence?.verified
+      ? (evidence.period?.effectiveStartsOn ?? evidence.period?.startsOn ?? null)
+      : null,
+    commercialTerms: evidence?.verified ? (evidence.period?.commercialTerms ?? null) : null,
     evidenceAt: evidence?.verified ? evidence.evidenceAt : null,
     bonus: evidence?.verified ? evidence.bonus : null,
     sourceUrl: evidence?.sourceUrl ?? null,

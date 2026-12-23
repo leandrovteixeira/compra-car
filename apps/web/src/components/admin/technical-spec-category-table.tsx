@@ -1,4 +1,6 @@
 'use client';
+import type { MsrpReference } from '@compra-car/core';
+import { MsrpNote } from '@/components/msrp-note';
 
 import { useState } from 'react';
 
@@ -11,6 +13,7 @@ export interface TechnicalVersion {
   readonly version: string;
   readonly modelYear: number;
   readonly price: string;
+  readonly msrp?: MsrpReference;
 }
 export function TechnicalSpecCategoryTable({ categories, versions }: {
   readonly categories: readonly TechnicalCategory[];
@@ -30,7 +33,7 @@ export function TechnicalSpecCategoryTable({ categories, versions }: {
           {versions.map(version => <th key={version.id} className="min-w-44 px-3 py-4 text-center">
             <div className="font-semibold">{version.version}</div>
             <div className="mt-1 text-xs font-normal">{version.modelYear}</div>
-            <div className="mt-2 text-sm">{version.price}</div>
+            <div className="mt-2 text-sm">{version.price}</div><MsrpNote value={version.msrp} />
           </th>)}
         </tr>
       </thead>
