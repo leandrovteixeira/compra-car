@@ -1,3 +1,7 @@
+## 28K · 23/12/2026 · QA · MSRP
+
+A primeira observação oficial verificável define o início efetivo do preço sem data inicial declarada. A referência LAST_KNOWN continua acessível após o vencimento e o Price Agent mantém a busca por atualização. [Validação e limites](docs/agents/S28K_MSRP.md).
+
 ## 28K · 23/12/2026 · Enriquecimento BAIC
 
 Os T1 receberam 66 Specs e dois preços para revisão. T5 permanece sem FIPE ou MY comprovado. [Evidência, jobs e limites](docs/agents/S28K_MULTI_SOURCE.md).
