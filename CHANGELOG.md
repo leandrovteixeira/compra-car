@@ -2,7 +2,7 @@
   fingerprints, limita/retoma reavaliações com cache e preserva erro por item.
   Proposta FIPE materializada, índices da identidade histórica e recuperação
   coalescida de checkpoints. SQLSTATE/etapa e duração do poll em logs seguros.
-  Onze jobs reais recuperados; catálogo, decisões e reservas preservados.
+  Treze jobs reais automáticos observados; catálogo, decisões e reservas preservados.
   Provas e limitações: docs/agents/S28L_HOTFIX_RESULTS.md.
 
 - 28K · 23/12/2026 · QA · MSRP

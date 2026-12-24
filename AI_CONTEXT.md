@@ -3,11 +3,13 @@
 Poll 57014: fingerprint histórico antes do LIMIT, chamadas FIPE repetidas e
 normalização de produtos históricos sem índice. Seleção limitada a um item,
 cache de entrada no metadata existente, retry isolado e índices de identidade.
-Tick recupera só a última janela vencida. Onze jobs recuperados automaticamente:
-5 FIPE, 4 Source Monitors e 2 observações Price BAIC, sem novo MY/Spec/preço.
+Tick recupera só a última janela vencida. Treze jobs automáticos observados:
+5 FIPE, 4 Source Monitors e 4 observações Price BAIC/Kia, sem novo MY/Spec/preço.
 Política 694 preservada; 16 UNKNOWN/US$18,451894 e reservas intactas.
 Não executar SQL manual de enqueue nem limpar UNKNOWN. T5 segue em investigação.
 Ver docs/agents/S28L_HOTFIX_RESULTS.md e ADR-028L-PLANNER-RECOVERY.md.
+Worker QA 7328d807 / deploy 44b916ba-ec8e-4784-9595-9db0ad9cf608 SUCCESS;
+verifier Railway VERIFIED, zero falhas de claim na janela de 120 segundos.
 
 ## 28K · 23/12/2026 · QA · MSRP
 

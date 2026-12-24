@@ -25,7 +25,7 @@ begin
  src||' end $body$';
 end $copy$;
 do $cases$
-declare p public.qa_execution_policy_revisions; j public.agent_jobs; broken uuid; healthy uuid; count_before int;rev text;
+declare p public.qa_execution_policy_revisions; j public.agent_jobs; broken uuid; healthy uuid; count_before int;rev text;i int;
 begin
  select * into strict p from public.qa_execution_policy_revisions order by version desc limit 1;
  select * into strict j from public.agent_jobs where status='COMPLETED' and job_type='FIPE_DISCOVERY' and run_id is not null limit 1;
@@ -61,6 +61,14 @@ begin
   and input#>'{s28Planner,reviewReplanError}' is null and jsonb_array_length(input#>'{s28Planner,replanHistory}')=1)
   or (select count(*) from pg_temp.calls where kind='reassess')<>2
  then raise exception 'Recovery lost audit or failed to resume';end if;
+ select count(*) into count_before from pg_temp.calls where kind='fingerprint';
+ j.brand:='Kia';j.created_at:=now();
+ for i in 1..1000 loop
+  j.id:=gen_random_uuid();insert into pg_temp.agent_jobs select j.*;
+ end loop;
+ perform pg_temp.replan(p);
+ if (select count(*) from pg_temp.calls where kind='fingerprint')<>count_before+1
+ then raise exception 'Backlog exceeded one expensive evaluation';end if;
  if has_function_privilege('anon','public.qa_s28l_replan_revision(public.qa_execution_policy_revisions)','EXECUTE')
  then raise exception 'Private helper exposed';end if;
 end $cases$;

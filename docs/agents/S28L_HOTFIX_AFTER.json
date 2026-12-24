@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T17:49:44.838085+00:00",
+  "at": "2026-12-24T18:03:17.040917+00:00",
   "catalog": [
     {
       "mmv": "0cbefe81-7ff9-4b54-9117-8189ebed364f",
@@ -1010,6 +1010,27 @@
       "completed": "2026-12-24T17:47:19.614832+00:00"
     },
     {
+      "id": "75b82b1e-8ef6-47d7-91cb-00dbe37cf43e",
+      "mmv": null,
+      "agent": "SOURCE_MONITOR",
+      "brand": "Jeep",
+      "error": null,
+      "status": "COMPLETED",
+      "claimed": "2026-12-24T17:47:19.614832+00:00",
+      "created": "2026-12-24T17:47:19.614832+00:00",
+      "monitor": {
+        "status": "PERSISTED",
+        "changed": 0,
+        "checked": 22,
+        "baselined": 0,
+        "downstream": "NO_CONFIRMED_CHANGE",
+        "unavailable": 0,
+        "providerCalls": 0
+      },
+      "summary": null,
+      "completed": "2026-12-24T17:47:51.007191+00:00"
+    },
+    {
       "id": "e0809626-eb6f-4056-b572-7925cfe3e508",
       "mmv": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
       "agent": "PRICE_INTELLIGENCE",
@@ -1034,27 +1055,6 @@
         "observationOnly": true
       },
       "completed": "2026-12-24T17:47:19.614832+00:00"
-    },
-    {
-      "id": "75b82b1e-8ef6-47d7-91cb-00dbe37cf43e",
-      "mmv": null,
-      "agent": "SOURCE_MONITOR",
-      "brand": "Jeep",
-      "error": null,
-      "status": "COMPLETED",
-      "claimed": "2026-12-24T17:47:19.614832+00:00",
-      "created": "2026-12-24T17:47:19.614832+00:00",
-      "monitor": {
-        "status": "PERSISTED",
-        "changed": 0,
-        "checked": 22,
-        "baselined": 0,
-        "downstream": "NO_CONFIRMED_CHANGE",
-        "unavailable": 0,
-        "providerCalls": 0
-      },
-      "summary": null,
-      "completed": "2026-12-24T17:47:51.007191+00:00"
     },
     {
       "id": "a5ab9269-c7d7-443c-8bae-212c881a62f3",
@@ -1097,6 +1097,237 @@
       },
       "summary": null,
       "completed": "2026-12-24T17:49:19.134234+00:00"
+    },
+    {
+      "id": "27f41f93-41e6-4347-a718-66301f51e94c",
+      "mmv": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "status": "COMPLETED",
+      "claimed": "2026-12-24T18:00:04.407755+00:00",
+      "created": "2026-12-24T18:00:04.407755+00:00",
+      "monitor": null,
+      "summary": {
+        "job": "27f41f93-41e6-4347-a718-66301f51e94c",
+        "run": "4a9c7f99-d314-43df-85d2-d127048d6c3d",
+        "state": "RESOLVED",
+        "amount": 194990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "95c04fe2-97e3-42cb-86d9-17d17455ae53",
+        "published": false,
+        "humanDecision": false,
+        "observationOnly": true
+      },
+      "completed": "2026-12-24T18:00:04.407755+00:00"
+    },
+    {
+      "id": "4cd0bd74-06d7-41c5-a3dd-8d471c5357ce",
+      "mmv": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "status": "COMPLETED",
+      "claimed": "2026-12-24T18:00:04.407755+00:00",
+      "created": "2026-12-24T18:00:04.407755+00:00",
+      "monitor": null,
+      "summary": {
+        "job": "4cd0bd74-06d7-41c5-a3dd-8d471c5357ce",
+        "run": "2f9ccff6-4b91-4033-a932-c192a57d5aaf",
+        "state": "RESOLVED",
+        "amount": 219990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "95c04fe2-97e3-42cb-86d9-17d17455ae53",
+        "published": false,
+        "humanDecision": false,
+        "observationOnly": true
+      },
+      "completed": "2026-12-24T18:00:04.407755+00:00"
     }
-  ]
+  ],
+  "state": {
+    "at": "2026-12-24T18:03:43.747731+00:00",
+    "jobs": 13,
+    "newMY": 0,
+    "running": 0,
+    "windows": [
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRODUCT_YEAR",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "MMV_DISCOVERY",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "FIPE_DISCOVERY",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "BRAND_CONNECTOR",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "SPEC_INTELLIGENCE",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "MMV_DISCOVERY",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "MMV_DISCOVERY",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "MMV_DISCOVERY",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "BRAND_CONNECTOR",
+        "brand": "BAIC",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "BRAND_CONNECTOR",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "SPEC_INTELLIGENCE",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "SPEC_INTELLIGENCE",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "FIPE_DISCOVERY",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRODUCT_YEAR",
+        "brand": "VOLKSWAGEN",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "SPEC_INTELLIGENCE",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "FIPE_DISCOVERY",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "FIPE_DISCOVERY",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRODUCT_YEAR",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "PRODUCT_YEAR",
+        "brand": "KIA",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      },
+      {
+        "last": "2026-12-24T15:00:00+00:00",
+        "next": "2026-12-24T21:00:00+00:00",
+        "agent": "BRAND_CONNECTOR",
+        "brand": "JEEP",
+        "scanned": "2026-12-24T17:46:14.237325+00:00"
+      }
+    ],
+    "newFindings": 0,
+    "newProducts": 0,
+    "duplicateScopes": 0
+  }
 }
