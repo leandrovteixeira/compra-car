@@ -1,3 +1,14 @@
+## 28L Hotfix · 24/12/2026 · QA · Planner recuperado
+
+Poll 57014: fingerprint histórico antes do LIMIT, chamadas FIPE repetidas e
+normalização de produtos históricos sem índice. Seleção limitada a um item,
+cache de entrada no metadata existente, retry isolado e índices de identidade.
+Tick recupera só a última janela vencida. Onze jobs recuperados automaticamente:
+5 FIPE, 4 Source Monitors e 2 observações Price BAIC, sem novo MY/Spec/preço.
+Política 694 preservada; 16 UNKNOWN/US$18,451894 e reservas intactas.
+Não executar SQL manual de enqueue nem limpar UNKNOWN. T5 segue em investigação.
+Ver docs/agents/S28L_HOTFIX_RESULTS.md e ADR-028L-PLANNER-RECOVERY.md.
+
 ## 28K · 23/12/2026 · QA · MSRP
 
 A descoberta FIPE compara o MY com o maior ano associado ou registrado em produtos equivalentes, inclusive históricos. A primeira criação usa só o maior MY comprovado. A consulta de vínculos confirmados reutiliza o Planner e o limite de requisições. [Regra e regressão](docs/agents/S28L_FIPE_MY.md).

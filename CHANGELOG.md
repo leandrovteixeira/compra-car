@@ -1,3 +1,10 @@
+- 28L Hotfix · 24/12/2026 · QA: elimina cálculo histórico não limitado de
+  fingerprints, limita/retoma reavaliações com cache e preserva erro por item.
+  Proposta FIPE materializada, índices da identidade histórica e recuperação
+  coalescida de checkpoints. SQLSTATE/etapa e duração do poll em logs seguros.
+  Onze jobs reais recuperados; catálogo, decisões e reservas preservados.
+  Provas e limitações: docs/agents/S28L_HOTFIX_RESULTS.md.
+
 - 28K · 23/12/2026 · QA · MSRP
 
 A descoberta FIPE compara o MY com o maior ano associado ou registrado em produtos equivalentes, inclusive históricos. A primeira criação usa só o maior MY comprovado. A consulta de vínculos confirmados reutiliza o Planner e o limite de requisições. [Regra e regressão](docs/agents/S28L_FIPE_MY.md).

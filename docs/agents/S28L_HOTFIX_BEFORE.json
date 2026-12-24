@@ -1,0 +1,1177 @@
+{
+  "at": "2026-12-24T17:43:43.734165+00:00",
+  "catalog": [
+    {
+      "mmv": "0cbefe81-7ff9-4b54-9117-8189ebed364f",
+      "brand": "BAIC",
+      "model": "Arcfox T5",
+      "years": null,
+      "version": "MAX",
+      "products": null
+    },
+    {
+      "mmv": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "brand": "Kia",
+      "model": "Niro",
+      "years": [
+        {
+          "id": "f6a98ded-1894-42a6-bb77-7e47e0a414bd",
+          "mmv_id": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+          "status": "ACTIVE",
+          "confidence": 0.95,
+          "created_at": "2026-10-06T20:59:05.384548+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-10-06T20:59:05.384548+00:00",
+          "production_year": 2026,
+          "source_finding_id": "21e0f89e-42d1-423a-b104-7bd00ef9df7a",
+          "last_confirmed_finding_id": "21e0f89e-42d1-423a-b104-7bd00ef9df7a"
+        }
+      ],
+      "version": "EX",
+      "products": [
+        {
+          "id": 1234,
+          "row": "9d686f9b7e156e704fcb5db55172f51f",
+          "year": 2027,
+          "specs": 86,
+          "prices": [
+            {
+              "id": 2806,
+              "amount": 194990,
+              "status": "published",
+              "ends_on": "2027-01-04",
+              "starts_on": "2026-12-04",
+              "created_at": "2026-12-22T14:53:17.502073+00:00",
+              "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "price_type": "msrp",
+              "product_id": 1234,
+              "updated_at": "2026-12-22T14:53:17.502073+00:00",
+              "updated_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "reviewed_at": "2026-12-22T14:53:17.502073+00:00",
+              "reviewed_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "source_type": "manual",
+              "lock_version": 2,
+              "published_at": "2026-12-22T14:53:17.502073+00:00",
+              "published_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "currency_code": "BRL",
+              "source_snapshot": {
+                "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+                "panel": {
+                  "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+                  "runId": "71807a55-2f27-4c16-9719-150dd6e6a681",
+                  "amount": 194990,
+                  "endsOn": "2027-01-04",
+                  "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+                  "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+                  "startsOn": "2026-12-04",
+                  "modelYear": 2027,
+                  "priceType": "msrp",
+                  "productId": 1234,
+                  "currencyCode": "BRL"
+                },
+                "modelYear": 2027,
+                "sourceUrl": "https://www.kia.com.br/niro",
+                "findingFingerprint": "1521c93edddc0c9a2dc7433f8205a175e8c0622d93effbe5189199ab2cbd9e80",
+                "operatorReviewedFindingId": "faac591b-bc55-4367-a435-fd5315cbe705"
+              },
+              "legacy_source_id": null,
+              "source_reference": "https://www.kia.com.br/niro",
+              "source_import_row_id": null
+            }
+          ],
+          "specHash": "34a324dad035d65c0ac56333cb6bbf66"
+        }
+      ]
+    },
+    {
+      "mmv": "1c1ab753-6d5e-4268-b34b-2370fa760629",
+      "brand": "Jeep",
+      "model": "Compass",
+      "years": [
+        {
+          "id": "5c6b50e3-9a4b-478f-bc69-51e7d62b50fa",
+          "mmv_id": "1c1ab753-6d5e-4268-b34b-2370fa760629",
+          "status": "ACTIVE",
+          "confidence": 0.95,
+          "created_at": "2026-12-12T20:14:20.517066+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-12-12T20:14:20.517066+00:00",
+          "production_year": null,
+          "source_finding_id": "e3555365-2fa9-4f25-b66c-4e5597ae7976",
+          "last_confirmed_finding_id": "e3555365-2fa9-4f25-b66c-4e5597ae7976"
+        }
+      ],
+      "version": "BLACKHAWK HURRICANE FLEX 2027",
+      "products": [
+        {
+          "id": 1240,
+          "row": "86df99771f3d819703ceafbcf2faf999",
+          "year": 2027,
+          "specs": 42,
+          "prices": null,
+          "specHash": "0a3f8d1226445cb403509bdc41740b10"
+        }
+      ]
+    },
+    {
+      "mmv": "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+      "brand": "Jeep",
+      "model": "Compass",
+      "years": null,
+      "version": "LONGITUDE NIGHT EAGLE MHEV 2027",
+      "products": null
+    },
+    {
+      "mmv": "7137e58e-7ff1-412a-ab83-e6d0bf430ddf",
+      "brand": "Jeep",
+      "model": "Compass",
+      "years": [
+        {
+          "id": "d72e8b62-a1cd-42dd-8669-7d2a8e44bf1a",
+          "mmv_id": "7137e58e-7ff1-412a-ab83-e6d0bf430ddf",
+          "status": "LIKELY_ACTIVE",
+          "confidence": 0.9,
+          "created_at": "2026-12-07T16:37:05.071066+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-12-07T16:37:05.071066+00:00",
+          "production_year": null,
+          "source_finding_id": "9985e1dc-bab7-4f18-a95d-33d2fdaef1f1",
+          "last_confirmed_finding_id": "9985e1dc-bab7-4f18-a95d-33d2fdaef1f1"
+        }
+      ],
+      "version": "SPORT FLEX 2027",
+      "products": [
+        {
+          "id": 1238,
+          "row": "d650a95204099872534e527c4b085390",
+          "year": 2027,
+          "specs": 2,
+          "prices": null,
+          "specHash": "80b1a1318d8e7a382f19f78f75bd9dbb"
+        }
+      ]
+    },
+    {
+      "mmv": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+      "brand": "BAIC",
+      "model": "Arcfox T1",
+      "years": [
+        {
+          "id": "ae42facc-e08d-4c66-8d92-4186aec9384d",
+          "mmv_id": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+          "status": "ACTIVE",
+          "confidence": null,
+          "created_at": "2026-12-23T14:36:30.898945+00:00",
+          "created_by": null,
+          "model_year": 2027,
+          "updated_at": "2026-12-23T14:36:30.898945+00:00",
+          "production_year": null,
+          "source_finding_id": "b02d7f66-055f-4f1d-8a46-f2f9e50d34ea",
+          "last_confirmed_finding_id": "b02d7f66-055f-4f1d-8a46-f2f9e50d34ea"
+        }
+      ],
+      "version": "PRO",
+      "products": [
+        {
+          "id": 1296,
+          "row": "6fb6bb0316e46a9ac4c9c5f44d6ac643",
+          "year": 2027,
+          "specs": 33,
+          "prices": [
+            {
+              "id": 2808,
+              "amount": 129900,
+              "status": "published",
+              "ends_on": "2026-12-31",
+              "starts_on": "2026-12-23",
+              "created_at": "2026-12-23T19:37:30.7472+00:00",
+              "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "price_type": "msrp",
+              "product_id": 1296,
+              "updated_at": "2026-12-23T19:37:30.7472+00:00",
+              "updated_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "reviewed_at": "2026-12-23T19:37:30.7472+00:00",
+              "reviewed_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "source_type": "manual",
+              "lock_version": 2,
+              "published_at": "2026-12-23T19:37:30.7472+00:00",
+              "published_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "currency_code": "BRL",
+              "source_snapshot": {
+                "mmvId": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+                "panel": {
+                  "basis": "ADVERTISED_TRIM_PRICE",
+                  "mmvId": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+                  "runId": "50313558-0022-451e-ae25-61da9de7b3ea",
+                  "amount": 129900,
+                  "endsOn": "2026-12-31",
+                  "locator": "price-heading:1870/column:PRO",
+                  "snapshot": "5675bb5c-e3a9-4b1b-8abd-365c9ecde671",
+                  "startsOn": null,
+                  "modelYear": 2027,
+                  "priceType": "msrp",
+                  "productId": 1296,
+                  "currencyCode": "BRL",
+                  "lastObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                  "commercialTerms": "*Válido até 31/12/2026 ou até esgotar o primeiro lote de 600 unidades, o que ocorrer primeiro.",
+                  "firstObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                  "sourceModelYear": null,
+                  "effectiveStartsOn": "2026-12-23",
+                  "manufacturerStartsOn": null
+                },
+                "modelYear": 2027,
+                "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+                "lastObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                "effectiveStartsOn": "2026-12-23",
+                "findingFingerprint": "68c6749a4761b8a5137395d6b316867aa3336a0b7149915afb2ee5be00da1c2c",
+                "manufacturerStartsOn": null,
+                "operatorReviewedFindingId": "0b69c40e-58dd-4a01-a0ac-d37c52fc999a"
+              },
+              "legacy_source_id": null,
+              "source_reference": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+              "source_import_row_id": null
+            }
+          ],
+          "specHash": "094ae4549582a44f2d64c8390151464d"
+        }
+      ]
+    },
+    {
+      "mmv": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "brand": "Kia",
+      "model": "Niro",
+      "years": [
+        {
+          "id": "eddcd980-2b03-4fe6-b3f6-8ad46474c7b4",
+          "mmv_id": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+          "status": "ACTIVE",
+          "confidence": 0.95,
+          "created_at": "2026-10-06T20:58:26.162568+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-10-06T20:58:26.162568+00:00",
+          "production_year": 2026,
+          "source_finding_id": "b69aa64b-0e67-482a-a4e7-c01c2cb7b4e6",
+          "last_confirmed_finding_id": "b69aa64b-0e67-482a-a4e7-c01c2cb7b4e6"
+        }
+      ],
+      "version": "SX PRESTIGE",
+      "products": [
+        {
+          "id": 1233,
+          "row": "714650b9148bfdd83c3adadacb063273",
+          "year": 2027,
+          "specs": 92,
+          "prices": [
+            {
+              "id": 2807,
+              "amount": 219990,
+              "status": "published",
+              "ends_on": "2027-01-04",
+              "starts_on": "2026-12-04",
+              "created_at": "2026-12-22T14:53:29.810193+00:00",
+              "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "price_type": "msrp",
+              "product_id": 1233,
+              "updated_at": "2026-12-22T14:53:29.810193+00:00",
+              "updated_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "reviewed_at": "2026-12-22T14:53:29.810193+00:00",
+              "reviewed_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "source_type": "manual",
+              "lock_version": 2,
+              "published_at": "2026-12-22T14:53:29.810193+00:00",
+              "published_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "currency_code": "BRL",
+              "source_snapshot": {
+                "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+                "panel": {
+                  "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+                  "runId": "abc5d78a-c674-424d-8dbd-c1fdd397331f",
+                  "amount": 219990,
+                  "endsOn": "2027-01-04",
+                  "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+                  "snapshot": "7f499202-ea10-4d80-bb52-3afa1ca29096",
+                  "startsOn": "2026-12-04",
+                  "modelYear": 2027,
+                  "priceType": "msrp",
+                  "productId": 1233,
+                  "currencyCode": "BRL"
+                },
+                "modelYear": 2027,
+                "sourceUrl": "https://www.kia.com.br/niro",
+                "findingFingerprint": "e8db201ccd29902a7bae220d5b2294d26efcde0a0c8991ba9b1ce5b38a6291b5",
+                "operatorReviewedFindingId": "38d9fe12-b9bb-45ef-a897-970ec83cb349"
+              },
+              "legacy_source_id": null,
+              "source_reference": "https://www.kia.com.br/niro",
+              "source_import_row_id": null
+            }
+          ],
+          "specHash": "de25d6c7a8d917fd88bb367b44a4077a"
+        }
+      ]
+    },
+    {
+      "mmv": "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+      "brand": "Jeep",
+      "model": "Compass",
+      "years": [
+        {
+          "id": "1c36d8e6-f533-4d11-b563-743856f926a7",
+          "mmv_id": "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+          "status": "ACTIVE",
+          "confidence": 0.95,
+          "created_at": "2026-12-12T20:14:27.586105+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-12-12T20:14:27.586105+00:00",
+          "production_year": null,
+          "source_finding_id": "8394ac09-1c57-4726-a1e6-9fb66a724a66",
+          "last_confirmed_finding_id": "8394ac09-1c57-4726-a1e6-9fb66a724a66"
+        }
+      ],
+      "version": "SERIE S MHEV 2027",
+      "products": [
+        {
+          "id": 1241,
+          "row": "0df19e0748e95de5c323ea641cec71e8",
+          "year": 2027,
+          "specs": 43,
+          "prices": null,
+          "specHash": "d90a36f4348676892e6b9534e047e181"
+        }
+      ]
+    },
+    {
+      "mmv": "c8933ace-35ca-4312-94b2-2199e84705c1",
+      "brand": "Jeep",
+      "model": "Compass",
+      "years": [
+        {
+          "id": "b749dd43-56ca-4dc5-b85b-9f9962161e84",
+          "mmv_id": "c8933ace-35ca-4312-94b2-2199e84705c1",
+          "status": "LIKELY_ACTIVE",
+          "confidence": 0.9,
+          "created_at": "2026-12-07T19:16:47.457866+00:00",
+          "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+          "model_year": 2027,
+          "updated_at": "2026-12-07T19:16:47.457866+00:00",
+          "production_year": null,
+          "source_finding_id": "2afc00db-cc4e-4c97-8feb-4f312c6252ef",
+          "last_confirmed_finding_id": "2afc00db-cc4e-4c97-8feb-4f312c6252ef"
+        }
+      ],
+      "version": "LONGITUDE FLEX 2027",
+      "products": [
+        {
+          "id": 1239,
+          "row": "7a058e2582c9b3dcd5b06171f28a0942",
+          "year": 2027,
+          "specs": 3,
+          "prices": null,
+          "specHash": "d39d03df8387122db80ed244ba078c60"
+        }
+      ]
+    },
+    {
+      "mmv": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+      "brand": "BAIC",
+      "model": "Arcfox T1",
+      "years": [
+        {
+          "id": "7aca2adb-179e-4aff-806a-6ec7c3665b0f",
+          "mmv_id": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+          "status": "ACTIVE",
+          "confidence": null,
+          "created_at": "2026-12-23T14:36:37.568374+00:00",
+          "created_by": null,
+          "model_year": 2027,
+          "updated_at": "2026-12-23T14:36:37.568374+00:00",
+          "production_year": null,
+          "source_finding_id": "e0fc836d-08e1-478a-b903-11721bed9595",
+          "last_confirmed_finding_id": "e0fc836d-08e1-478a-b903-11721bed9595"
+        }
+      ],
+      "version": "MAX",
+      "products": [
+        {
+          "id": 1297,
+          "row": "d743ad7c6d01ccb0f79a360badf70b9d",
+          "year": 2027,
+          "specs": 33,
+          "prices": [
+            {
+              "id": 2809,
+              "amount": 139900,
+              "status": "published",
+              "ends_on": "2026-12-31",
+              "starts_on": "2026-12-23",
+              "created_at": "2026-12-23T19:37:41.326578+00:00",
+              "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "price_type": "msrp",
+              "product_id": 1297,
+              "updated_at": "2026-12-23T19:37:41.326578+00:00",
+              "updated_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "reviewed_at": "2026-12-23T19:37:41.326578+00:00",
+              "reviewed_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "source_type": "manual",
+              "lock_version": 2,
+              "published_at": "2026-12-23T19:37:41.326578+00:00",
+              "published_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+              "currency_code": "BRL",
+              "source_snapshot": {
+                "mmvId": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+                "panel": {
+                  "basis": "ADVERTISED_TRIM_PRICE",
+                  "mmvId": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+                  "runId": "d973d956-c405-48a3-a541-11a80cf5eb17",
+                  "amount": 139900,
+                  "endsOn": "2026-12-31",
+                  "locator": "price-heading:1888/column:MAX",
+                  "snapshot": "5675bb5c-e3a9-4b1b-8abd-365c9ecde671",
+                  "startsOn": null,
+                  "modelYear": 2027,
+                  "priceType": "msrp",
+                  "productId": 1297,
+                  "currencyCode": "BRL",
+                  "lastObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                  "commercialTerms": "*Válido até 31/12/2026.",
+                  "firstObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                  "sourceModelYear": null,
+                  "effectiveStartsOn": "2026-12-23",
+                  "manufacturerStartsOn": null
+                },
+                "modelYear": 2027,
+                "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+                "lastObservedAt": "2026-12-23T18:47:30.963835+00:00",
+                "effectiveStartsOn": "2026-12-23",
+                "findingFingerprint": "9cc1678d5397ae0676bc4255fe1511d614017d77e1b0df54625c6f9207860d4d",
+                "manufacturerStartsOn": null,
+                "operatorReviewedFindingId": "63d73c81-03d8-423f-ac50-d3649c432df2"
+              },
+              "legacy_source_id": null,
+              "source_reference": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+              "source_import_row_id": null
+            }
+          ],
+          "specHash": "82877ff8cc9c506ab94668b9376656ba"
+        }
+      ]
+    }
+  ],
+  "reserves": [
+    {
+      "id": "10f2577b-3d85-4327-bd46-94ffaabb109c",
+      "actual": 0.049258,
+      "status": "COMPLETED",
+      "reserved": 1.89
+    },
+    {
+      "id": "11b27e97-e8cf-4324-881b-f59029fa8cd5",
+      "actual": 0.069127,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "16c40ab6-3da9-4066-af63-6c2bc9eeb7b0",
+      "actual": 0.038071,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "1a70f9cc-079c-4a95-9460-376e023584b1",
+      "actual": 0.035887,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "1b4fd472-c9a8-4e99-8dc7-e82de9fdb09c",
+      "actual": 0.011441,
+      "status": "COMPLETED",
+      "reserved": 1.92901
+    },
+    {
+      "id": "2141af3c-aa30-414c-a567-a03fafb0d99c",
+      "actual": 0.137758,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "257093de-49fd-4a33-9a08-44bd2af5eb6d",
+      "actual": 0.004553,
+      "status": "COMPLETED",
+      "reserved": 1.928649
+    },
+    {
+      "id": "29b60b68-1c0f-4556-bd99-6aa39a281af6",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "29b9d191-c4f0-4cd6-b202-3c2a1b5c0a4e",
+      "actual": 0.005813,
+      "status": "COMPLETED",
+      "reserved": 1.990799
+    },
+    {
+      "id": "2a062e0b-fc03-48f9-92ab-2d707cfedc11",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "3917bce1-dd3b-4d56-811f-156ee3121f6a",
+      "actual": 0,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "3e99e761-c02b-4305-97ac-040b6ef3ac00",
+      "actual": 0.1762,
+      "status": "COMPLETED",
+      "reserved": 1.617108
+    },
+    {
+      "id": "3f803ca5-dc7f-424c-bba5-ac223704b748",
+      "actual": 0.042382,
+      "status": "COMPLETED",
+      "reserved": 1.957451
+    },
+    {
+      "id": "4c573410-700a-4a9e-ba17-5718ade7352c",
+      "actual": 0.008487,
+      "status": "COMPLETED",
+      "reserved": 1.917569
+    },
+    {
+      "id": "4f55b9d4-5157-4321-aa5a-3bd4b7217a95",
+      "actual": 0.02653,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "57d22bf3-6b3f-4d2c-8026-40bc17162e39",
+      "actual": 0.016144,
+      "status": "COMPLETED",
+      "reserved": 1.944793
+    },
+    {
+      "id": "5cef3545-93c0-43d6-a588-90a494da66a7",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.2
+    },
+    {
+      "id": "5e4bfa31-ccb0-483e-980e-51ad180de5fa",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.2
+    },
+    {
+      "id": "6113c7ce-adf9-4607-b51b-d1890a749c49",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "621c5387-260d-4efe-b28a-e0c3c7e0fe09",
+      "actual": 0.001452,
+      "status": "COMPLETED",
+      "reserved": 0.03
+    },
+    {
+      "id": "631dbf2c-25bb-49e6-b25a-fb075a35db70",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003045
+    },
+    {
+      "id": "648755bb-bcd7-47d9-9cee-959a7b5eb7c8",
+      "actual": 0.044707,
+      "status": "COMPLETED",
+      "reserved": 1.909082
+    },
+    {
+      "id": "6857917d-4745-4771-843e-5f8348cb0bfc",
+      "actual": 0.009201,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "73864267-130f-407d-ae6b-2c0ca63bfdfa",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "738f564c-ff33-4e3b-ab31-defebf2bb7d9",
+      "actual": 0.01331,
+      "status": "COMPLETED",
+      "reserved": 0.2
+    },
+    {
+      "id": "770e5b8e-9a70-4a7f-b063-c74d98f54bb6",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "78b7d356-9fd4-4ab1-81e6-9bbc202b44ea",
+      "actual": 0.042549,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "7b473f86-6de5-4538-a23c-f792fb0cf626",
+      "actual": 0.021574,
+      "status": "COMPLETED",
+      "reserved": 1.910805
+    },
+    {
+      "id": "7d3a42f6-1e3e-4caa-bb7c-12a97d994ee1",
+      "actual": 0.008048,
+      "status": "COMPLETED",
+      "reserved": 1.918853
+    },
+    {
+      "id": "7de45cdb-6565-413d-b4b6-ded930f74544",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "87b1bc08-6e3c-44c6-8377-fbffad021393",
+      "actual": 0.015332,
+      "status": "COMPLETED",
+      "reserved": 1.973321
+    },
+    {
+      "id": "905de9a5-b44c-488f-8a7d-6ebd52c33869",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.2
+    },
+    {
+      "id": "975ebe34-b3c0-472e-8426-3f9196e344e6",
+      "actual": 0.031574,
+      "status": "COMPLETED",
+      "reserved": 1.976367
+    },
+    {
+      "id": "9827c355-c27d-40ff-9a4d-c50c60b0df37",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "9be18e11-8b46-4dde-ad4b-1f20ab2b8aa9",
+      "actual": 0.382892,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "9f1337b1-7955-4b24-aa1c-07b564a930de",
+      "actual": 0.481768,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "a00ffcbb-e8ea-4f2e-80ba-ce763f135962",
+      "actual": 0.01506,
+      "status": "COMPLETED",
+      "reserved": 1.988381
+    },
+    {
+      "id": "a267df4a-1b4e-491d-bc7f-b8cde156fd69",
+      "actual": 0.01134,
+      "status": "COMPLETED",
+      "reserved": 1.94035
+    },
+    {
+      "id": "a59d6029-7382-4967-beda-bcc41241b938",
+      "actual": 0.012881,
+      "status": "COMPLETED",
+      "reserved": 0.2
+    },
+    {
+      "id": "a91cb425-fc61-4ead-be6d-4a7ba7725a8c",
+      "actual": 0.01,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "ab456745-cc38-4855-9043-2891fc20f231",
+      "actual": 0.063052,
+      "status": "COMPLETED",
+      "reserved": 1.915069
+    },
+    {
+      "id": "b9e43e20-8fb7-467c-965d-7e7b32dda306",
+      "actual": 0.02,
+      "status": "COMPLETED",
+      "reserved": 1.91
+    },
+    {
+      "id": "b9ee9d26-da26-4866-9e13-71a1aaba30a0",
+      "actual": 0.000969,
+      "status": "COMPLETED",
+      "reserved": 0.03
+    },
+    {
+      "id": "c25cfda0-ef90-4584-825d-7c7c2d381748",
+      "actual": 0.013079,
+      "status": "COMPLETED",
+      "reserved": 0.2
+    },
+    {
+      "id": "c4b85bcb-90e2-4bcf-9641-a7f2b270b734",
+      "actual": 0.001445,
+      "status": "COMPLETED",
+      "reserved": 0.002313
+    },
+    {
+      "id": "c804201e-1d02-46e3-b740-d1543595c8a5",
+      "actual": 0.49153,
+      "status": "COMPLETED",
+      "reserved": 1.722025
+    },
+    {
+      "id": "c98d0924-74f8-4673-b296-88354f812557",
+      "actual": 0.001415,
+      "status": "COMPLETED",
+      "reserved": 0.03
+    },
+    {
+      "id": "cf675edf-9bb7-412d-989f-1ade787f2828",
+      "actual": 0.08,
+      "status": "COMPLETED",
+      "reserved": 1.99
+    },
+    {
+      "id": "d0c82f62-7c4c-430a-9de6-0355b439d03c",
+      "actual": 0.005243,
+      "status": "COMPLETED",
+      "reserved": 1.924096
+    },
+    {
+      "id": "d4190603-a8d0-4367-8f23-1043ff148a5d",
+      "actual": 0.011619,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "db0e18b1-9815-485a-9de9-f233baf26922",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.002021
+    },
+    {
+      "id": "dce178f2-860b-40c7-922f-ed8016f2b761",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "e2069fb6-23a3-4fe4-8b36-44cd0688031e",
+      "actual": 0.128297,
+      "status": "COMPLETED",
+      "reserved": 1.930873
+    },
+    {
+      "id": "e385738b-8334-4856-b33e-4f1c94a206ce",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 0.003041
+    },
+    {
+      "id": "e42c11f8-da73-4bb9-b4ab-876c45d7f385",
+      "actual": 0.080551,
+      "status": "COMPLETED",
+      "reserved": 1.802576
+    },
+    {
+      "id": "e4a9a16e-86ce-49e6-a6a6-128111193dfb",
+      "actual": 0.017639,
+      "status": "COMPLETED",
+      "reserved": 1.957989
+    },
+    {
+      "id": "e4bcc57c-a0f9-469b-af3f-b3f1022b0fba",
+      "actual": 0,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "e50a1569-1ac4-4054-8d18-d7a37d412b7f",
+      "actual": 0,
+      "status": "COMPLETED",
+      "reserved": 0.03
+    },
+    {
+      "id": "e8120c05-a080-4ff1-b7aa-faa86558f2cd",
+      "actual": 0.011375,
+      "status": "COMPLETED",
+      "reserved": 1.984986
+    },
+    {
+      "id": "eb106ad2-93cf-4a03-9fc7-90cae245a030",
+      "actual": 0.023633,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "ed37b68e-2965-4b49-bf07-dfc120d845c6",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 1.840742
+    },
+    {
+      "id": "ede3dd00-9477-4fc0-a372-3ec6ce49fd61",
+      "actual": 0.025154,
+      "status": "COMPLETED",
+      "reserved": 0.2
+    },
+    {
+      "id": "f73762c3-ccab-4046-8182-c29aa59498bb",
+      "actual": 0,
+      "status": "COMPLETED",
+      "reserved": 2
+    },
+    {
+      "id": "f8f2d85f-42da-486b-ab71-fdbba9f6fbf9",
+      "actual": null,
+      "status": "UNKNOWN",
+      "reserved": 2
+    },
+    {
+      "id": "fa551e54-5593-4694-aa97-aef8ada100fd",
+      "actual": 0,
+      "status": "COMPLETED",
+      "reserved": 2
+    }
+  ],
+  "reviewsHash": "2347f287e7e46575f00582d6626d2ff3",
+  "policyVersion": 694,
+  "policy": {
+    "version": 694,
+    "mode": "SUPERVISED",
+    "paused": false,
+    "month_usd": 10,
+    "day_usd": 0.1,
+    "agent_day_usd": 0.1,
+    "global_slots": 1,
+    "brand_slots": 1,
+    "agents": {
+      "WATCHER": false,
+      "PRODUCT_YEAR": true,
+      "MMV_DISCOVERY": true,
+      "FIPE_DISCOVERY": true,
+      "BRAND_CONNECTOR": true,
+      "SPEC_INTELLIGENCE": true,
+      "PRICE_INTELLIGENCE": true,
+      "GENERATION_CLASSIFIER": false
+    },
+    "brands": {
+      "KIA": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": true,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": true
+        },
+        "enabled": true
+      },
+      "BAIC": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": false,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": false
+        },
+        "enabled": true
+      },
+      "FORD": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": true,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": true
+        },
+        "enabled": false
+      },
+      "JEEP": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": true,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": true
+        },
+        "enabled": true
+      },
+      "VOLKSWAGEN": {
+        "mode": "SUPERVISED",
+        "agents": {
+          "WATCHER": true,
+          "PRODUCT_YEAR": true,
+          "MMV_DISCOVERY": true,
+          "FIPE_DISCOVERY": true,
+          "BRAND_CONNECTOR": true,
+          "SPEC_INTELLIGENCE": true,
+          "PRICE_INTELLIGENCE": true,
+          "GENERATION_CLASSIFIER": true
+        },
+        "enabled": true
+      }
+    }
+  },
+  "windows": [
+    {
+      "agent": "PRODUCT_YEAR",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "FIPE_DISCOVERY",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "BAIC",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "FIPE_DISCOVERY",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRODUCT_YEAR",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "SPEC_INTELLIGENCE",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRODUCT_YEAR",
+      "brand": "FORD",
+      "last_at": null,
+      "next_at": null,
+      "scanned_at": null,
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "MMV_DISCOVERY",
+      "brand": "FORD",
+      "last_at": null,
+      "next_at": null,
+      "scanned_at": null,
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "brand": "FORD",
+      "last_at": "2026-12-14T15:00:00+00:00",
+      "next_at": null,
+      "scanned_at": null,
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "FORD",
+      "last_at": null,
+      "next_at": null,
+      "scanned_at": null,
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "FIPE_DISCOVERY",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "FIPE_DISCOVERY",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRODUCT_YEAR",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "PRODUCT_YEAR",
+      "brand": "KIA",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "brand": "VOLKSWAGEN",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    },
+    {
+      "agent": "BRAND_CONNECTOR",
+      "brand": "JEEP",
+      "last_at": "2026-12-23T15:00:00+00:00",
+      "next_at": "2026-12-23T21:00:00+00:00",
+      "scanned_at": "2026-12-23T15:00:01.519068+00:00",
+      "planner_checkpoint": "ef2b2e65084aa799cde53aba52388f5a"
+    }
+  ]
+}

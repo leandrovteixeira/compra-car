@@ -137,8 +137,13 @@ const repositoryRoot = resolve(process.cwd(), '../..');
 const sleep = (ms: number) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 
 async function claim(): Promise<JobRow | null> {
+  const pollStartedAt = Date.now();
   const data = await pollFlightWorker(client);
   const rows = Array.isArray(data) ? data : data ? [data] : [];
+  const durationMs = Date.now() - pollStartedAt;
+  if (rows.length > 0 || durationMs >= 1000) {
+    console.info('[agent-worker] PLANNER_POLL', JSON.stringify({ durationMs, claimedJobs: rows.length }));
+  }
   return (rows[0] as JobRow | undefined) ?? null;
 }
 
