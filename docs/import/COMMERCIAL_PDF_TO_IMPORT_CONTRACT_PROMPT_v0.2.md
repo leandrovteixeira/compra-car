@@ -44,18 +44,14 @@ SP como referência canônica do MVP.
 
 ## Regras de identidade de produto
 
-Para cada produto documental, extrair: - brand; - model; - version; -
-production_year; - model_year; - MVS/código quando existir; -
-página/referência.
-
-PY/MY é um par atômico. `MY25/26 e 26/26` representa dois produtos
-documentais: 2025/2026 e 2026/2026.
-
-Se PY/MY não estiver explícito, não inventar nem completar
-silenciosamente com outro canal. Manter o produto documental, deixar o
-par não resolvido e criar `MISSING_YEAR_PAIR` com
-`operator decision required`. O operador poderá atribuir PY/MY antes do
-Apply.
+Para cada produto documental, extrair marca, modelo, versão, MY explícito,
+código quando existir e página/referência. A identidade usa apenas MY.
+Em uma expressão documental 25/26, o MY é 2026; MY2026 também é suficiente.
+25/26 e 26/26 não criam dois produtos canônicos. Preservar composições
+comerciais e evidências distintas sem misturar benefícios de linhas diferentes.
+Não extrair, inferir ou solicitar metadados de fabricação.
+Se MY não estiver explícito, manter o produto documental com MY não resolvido
+e criar MISSING_MODEL_YEAR. Nunca completar silenciosamente a partir de outro canal.
 
 Não fazer fuzzy match silencioso. Não preencher `resolved_product_id`. O
 validator posterior resolve: `MATCHED / NOT_FOUND / AMBIGUOUS`.
@@ -307,7 +303,7 @@ financiamento/IPVA/seguro quando depender de referência externa.
 
 Falhar fechado e registrar Issues se necessário.
 
-Verificar: 1. somente Varejo foi materializado; 2. PY/MY não foram
+Verificar: 1. somente Varejo foi materializado; 2. MY não foram
 misturados; 3. todas as external keys são únicas; 4. toda Policy
 referencia Product existente; 5. toda Offer referencia Product
 existente; 6. todo OfferPolicy referencia Offer e Policy existentes; 7.

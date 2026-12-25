@@ -53,7 +53,7 @@ reais do operador nem criação de produtos canônicos de demonstração.
 Os cinco comandos obrigatórios foram executados. `pnpm test` global não está
 verde: core Web com concorrência limitada registra 1117 aprovados e 6 falhas,
 as mesmas seis reproduzidas no head base cd897737. Core Worker registra 1620
-aprovados e 10 falhas; comparação com seu head base será anexada ao fechamento.
+aprovados e 10 falhas. As mesmas 10 falhas foram reproduzidas em snapshot somente leitura do head base d7be0152 (1619 aprovados); nenhuma falha adicional de domínio com concorrência limitada.
 A execução global sem limitar workers também registrou timeouts de testes maiores.
 
 Web completa antes dos últimos ajustes de fixtures: 775 aprovados, 64 falhas,
@@ -62,7 +62,7 @@ inteira aprovada. Há falhas anteriores de navegação, layout e expectativas es
 
 `pnpm lint` Web chega a 0 erros e 57 warnings, falhando por --max-warnings=0.
 Worker para em 7 erros em arquivos anteriores fora da alteração funcional.
-`pnpm format:check` encontra dívida anterior em centenas de arquivos; os arquivos
+`pnpm format:check` encontra dívida anterior em 229 arquivos na Web e 409 no Worker; os arquivos
 TS/TSX/JSON alterados foram formatados. Não foi aplicada formatação global ao repositório.
 O host local usa Node 24.18.0, enquanto o projeto declara Node 22.x.
 
@@ -70,6 +70,16 @@ Validação visual autenticada PENDENTE: o helper Computer Use não inicia
 (`os error 3`). Renderização estática e inspeção de código não são evidência visual
 de QA. Cadastro de Modelos, edição Arcfox T1, duplicação e novo veículo ainda
 precisam da conferência visual autenticada; nenhuma captura foi fabricada.
+
+## Template e guias de importação
+
+Template XLSX atualizado: somente MY, sem coluna de fabricação. 49 testes de
+parser/compatibilidade aprovados. Headers e renderização foram inspecionados;
+dropdowns passaram de J/M para I/L com a remoção da coluna. Somente o XML da
+aba Products e as configurações de cálculo do workbook mudaram; as demais
+partes ZIP são byte a byte iguais. Checks de fórmulas e ordem XML aprovados.
+O render é do template local e não substitui a validação visual autenticada de QA.
+Guias e prompt de importação vigentes foram alinhados ao contrato MY-only.
 
 ## Publicação
 

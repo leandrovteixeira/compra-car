@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   COMMERCIAL_IMPORT_CONTRACT_VERSION,
+  COMMERCIAL_IMPORT_COLUMNS,
   COMMERCIAL_IMPORT_REQUIRED_SHEETS,
   CommercialImportContractParseError,
   type CommercialImportContractV1,
@@ -35,6 +36,25 @@ function rewritePart(
 }
 
 describe('CommercialImportContract/1 XLSX ingestion boundary', () => {
+  it('requires MY only and ignores obsolete columns in older templates', () => {
+    expect(COMMERCIAL_IMPORT_COLUMNS.Products).not.toContain('production_year');
+    let row = 0;
+    const legacy = rewritePart(
+      fixtureWorkbook(validContract()),
+      'xl/worksheets/sheet1.xml',
+      (xml) =>
+        xml.replace(
+          /<\/row>/gu,
+          () =>
+            `<c r="P${++row}" t="inlineStr"><is><t>${row === 1 ? 'production_year' : 'invalid historical metadata'}</t></is></c></row>`,
+        ),
+    );
+    const parsed = parseCommercialImportContractV1(legacy);
+    expect(parsed.products).toHaveLength(1);
+    expect(parsed.products[0]?.modelYear).toBe(2026);
+    expect(parsed.products[0]).not.toHaveProperty('productionYear');
+    expect(validateCommercialImportContractV1(parsed).ok).toBe(true);
+  });
   describe.each([
     ['Products', 'products'],
     ['Policies', 'policies'],

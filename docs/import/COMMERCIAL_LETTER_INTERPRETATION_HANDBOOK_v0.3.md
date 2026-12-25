@@ -47,16 +47,15 @@ em provenance/Evidence; - quando regra/cálculo depender de estado, usar
 Ex.: `Regiões 1,2,3 e 4 (MG)` → Policy nacional, com origem regional
 preservada.
 
-## 4. Produto e PY/MY
+## 4. Produto e MY
 
-PY/MY diferente = produto diferente = Policies distintas. Par explícito
-é atômico: `25/26 e 26/26` → dois produtos.
-
-Ausência de PY/MY **não invalida a extração**. Se modelo/versão forem
-identificáveis: - extrair produto; - deixar PY/MY não resolvido; - criar
-`MISSING_YEAR_PAIR` / operator decision; - não inventar ano; - não usar
-outro canal para completar silenciosamente Varejo; - operador pode
-atribuir PY/MY antes do Apply.
+Marca, modelo, versão e MY identificam o produto. MY diferente significa
+produto diferente. Em 25/26, o MY é 2026; MY2026 também é suficiente.
+25/26 e 26/26 não criam dois produtos canônicos. Preservar as evidências
+e composições comerciais de cada linha documental sem misturar benefícios.
+Se MY estiver ausente, extrair a identidade disponível e registrar
+MISSING_MODEL_YEAR, sem inferência nem preenchimento com dados de outro canal.
+Não extrair, inferir ou solicitar metadados de fabricação.
 
 ## 5. Policy e Offer
 
@@ -102,7 +101,7 @@ Vazio nunca vira zero automaticamente.
 ## 9. Evidência
 
 Hierarquia: 1. tabela comercial estruturada; 2. nota específica
-vinculada a produto/PY/MY; 3. regra geral; 4. texto promocional.
+vinculada a produto/MY; 3. regra geral; 4. texto promocional.
 
 `Sugestão de Oferta`, `Sugestão de anúncio`, headline e marketing não
 criam Policies quando tabela/regra define outra mecânica.
@@ -230,7 +229,7 @@ Para Policies calculadas: `até R$X` é cap.
 ## 21. Informação geral vs específica
 
 Regra geral vale por default. Regra específica claramente vinculada a
-produto/PY/MY prevalece. Conflito sem escopo claro → Evidence +
+produto/MY prevalece. Conflito sem escopo claro → Evidence +
 review/decision.
 
 ## 22. Inferência matemática e Total
@@ -286,7 +285,7 @@ Produto sem condição → zero Policies/Offers.
 **Decision** = extração potencialmente correta que ainda precisa de
 escolha humana para Apply.
 
-Exemplos: PY/MY ausente, produto ambíguo, pacote não resolvido,
+Exemplos: MY ausente, produto ambíguo, pacote não resolvido,
 benefício novo, conflito entre fontes equivalentes.
 
 Enquanto não houver sheet `Decisions`, representar em `Issues` com
@@ -294,7 +293,7 @@ reason code e `operator decision required`.
 
 ## 27. Operator Review
 
-Operador pode: - atribuir PY/MY; - resolver produto
+Operador pode: - confirmar MY; - resolver produto
 `NOT_FOUND`/`AMBIGUOUS`; - associar pacote/opcional; -
 confirmar/rejeitar baixa confiança; - classificar benefício novo; -
 resolver conflito; - aceitar/rejeitar Offer.
@@ -318,7 +317,7 @@ promoção humana.
 ### Jeep
 
 -   Varejo-only; ignorar VD e sugestão de oferta.
--   PY/MY atômico.
+-   MY explícito, independente de metadados históricos.
 -   Trade-In outras marcas ≠ Loyalty marca→marca.
 -   condições por estoque permanecem Offers.
 -   total impresso não é valuation oficial.
@@ -336,7 +335,7 @@ promoção humana.
 -   EX2: financiamento + voucher/wallbox/recarga conforme composição.
 -   EX5: `Bônus 1ª Parcela R$4.000` → `invoice_discount` pela mecânica
     de quitação/desconto em NF.
--   EX5 EM-i sem PY/MY explícito → operator decision; não completar
+-   EX5 EM-i sem MY explícito → operator decision; não completar
     silenciosamente via VD.
 -   wallbox OU recarga → Offers alternativas quando a carta assim
     definir.
@@ -374,7 +373,7 @@ promoção humana.
 ## 30. Anti-regras
 
 Nunca: - usar VD para completar silenciosamente fatos comerciais de
-Varejo; - inventar PY/MY; - bloquear carta apenas por escopo regional; -
+Varejo; - inventar MY; - bloquear carta apenas por escopo regional; -
 criar Policy de headline quando regra/tabela define outra mecânica; -
 classificar pelo nome de marketing ignorando a mecânica econômica; -
 somar rebate duas vezes; - tratar `-` como ausência quando há rebate; -

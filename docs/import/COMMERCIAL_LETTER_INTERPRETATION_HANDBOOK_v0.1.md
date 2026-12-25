@@ -31,7 +31,7 @@ usar `other` como escape.
 ## 3. Policy e Offer
 
 **Policy** = benefício/condição atômica de um produto exato e
-competência. PY/MY diferente = produto diferente = Policies distintas.
+competência. MY diferente = produto diferente = Policies distintas.
 Policy nunca é compartilhada entre produtos.
 
 **Offer** = combinação válida de uma ou mais Policies do mesmo
@@ -65,7 +65,7 @@ Merged cell aplica-se a todas as linhas/produtos cobertos, salvo exceção
 explícita. O mapper replica a condição em Policies independentes para
 cada produto.
 
-Nota específica de PY/MY pode excluir um produto de uma condição merged.
+Nota específica de MY pode excluir um produto de uma condição merged.
 
 ## 6. `-` e vazio
 
@@ -81,7 +81,7 @@ e contexto.
 ## 7. Hierarquia de evidência
 
 1.  tabela comercial estruturada;
-2.  nota específica inequivocamente vinculada a produto/PY/MY;
+2.  nota específica inequivocamente vinculada a produto/MY;
 3.  regra geral;
 4.  texto promocional.
 
@@ -216,7 +216,7 @@ Policies calculadas pelo motor: `até R$X` funciona como **cap**.
 ## 18. Informação geral vs específica
 
 Regra geral vale por default. Regra específica claramente vinculada a
-produto/PY/MY prevalece naquele escopo. Conflito sem escopo claro →
+produto/MY prevalece naquele escopo. Conflito sem escopo claro →
 preservar evidências e marcar review.
 
 ## 19. Inferência matemática
