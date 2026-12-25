@@ -1,14 +1,11 @@
 import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
-import type { AgentFindingDetail, AgentObject } from '@compra-car/core/agent-platform';
+import type { AgentFindingDetail } from '@compra-car/core/agent-platform';
 
 function text(value: unknown): string {
   return typeof value === 'string' && value.trim() ? value : '—';
 }
 function year(value: unknown): string {
   return typeof value === 'number' && Number.isInteger(value) ? String(value) : '—';
-}
-function operatorMessage(_payload: AgentObject): string {
-  return 'Revise as evidências do ano-modelo antes de decidir.';
 }
 
 export function ModelYearFindingReviewView({ detail }: { readonly detail: AgentFindingDetail }) {
@@ -17,7 +14,9 @@ export function ModelYearFindingReviewView({ detail }: { readonly detail: AgentF
     <section className="ui-surface space-y-4 p-4">
       <div>
         <h2 className="text-lg font-semibold">Leitura para o operador</h2>
-        <p className="text-sm text-text-secondary">{operatorMessage(finding.payload)}</p>
+        <p className="text-sm text-text-secondary">
+          Revise as evidências do ano-modelo antes de decidir.
+        </p>
       </div>
 
       <dl className="grid gap-3 text-sm md:grid-cols-2">
@@ -56,7 +55,7 @@ export function ModelYearFindingReviewView({ detail }: { readonly detail: AgentF
                 proposal: finding.proposal,
                 payload: finding.payload,
               },
-              null,
+              catalogJsonReplacer,
               2,
             )}
           </pre>

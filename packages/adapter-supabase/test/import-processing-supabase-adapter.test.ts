@@ -1,6 +1,6 @@
 import type { ProductMatchInput } from '@compra-car/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { PricingAdapterQueryError } from '../src/errors';
 import {
@@ -70,6 +70,7 @@ const product = (index = 0) => ({
 });
 
 describe('ImportProcessingSupabaseAdapter matching', () => {
+  afterEach(() => vi.unstubAllEnvs());
   it('queries a complete exact business key with normalized strings and numeric years', async () => {
     const target = queryClient(() => ({ data: [product()], error: null }));
     await expect(
@@ -123,6 +124,7 @@ describe('ImportProcessingSupabaseAdapter matching', () => {
   });
 
   it('fails the whole batch and does not start later chunks after one chunk fails', async () => {
+    vi.stubEnv('OPENAI_IMPORT_DIAGNOSTICS', '1');
     const diagnostic = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     let calls = 0;
     const target = queryClient(() => {
