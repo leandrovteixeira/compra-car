@@ -6,7 +6,7 @@ declare p public.qa_execution_policy_revisions; before_count int; x record; repo
 begin
  select * into p from public.qa_execution_policy_revisions order by version desc limit 1;
  select count(*) into before_count from public.products where brand='BAIC' and model='Arcfox T1';
- p.profiles:=jsonb_set(p.profiles,'{brandControls,BAIC,agents,PRODUCT_YEAR}','false');
+ p.profiles:=jsonb_set(p.profiles,'{agentControls,PRODUCT_YEAR}','false');
  perform public.qa_s28k_dependencies(p);
  if before_count<>(select count(*) from public.products where brand='BAIC' and model='Arcfox T1')
  then raise exception 'MY switch ignored';end if;
