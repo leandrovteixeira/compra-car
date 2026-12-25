@@ -36,7 +36,7 @@ const run = (candidates = jeepCapturedMmvCandidates, catalog = jeepCapturedMmvCa
   }).run(scope, 'captured-mmv');
 
 describe('catalog MMV projection', () => {
-  it('groups PY/MY occurrences while preserving ids, original labels and visibility', () => {
+  it('groups MY occurrences while preserving ids, original labels and visibility', () => {
     const rows = jeepCapturedMmvCatalog.filter((p) =>
       ['960', '996', '1064', '1128'].includes(p.id),
     );
@@ -44,7 +44,9 @@ describe('catalog MMV projection', () => {
     const projected = projectCatalogMmvIdentities(rows);
     expect(projected).toHaveLength(1);
     expect(projected[0]?.canonicalVersionLabel).toBe('Longitude 1.3 TGDI AT');
-    expect(projected[0]?.productRows).toEqual(rows);
+    expect(projected[0]?.productRows).toEqual(
+      [...rows].sort((a, b) => a.modelYear - b.modelYear || a.id.localeCompare(b.id)),
+    );
     expect(projected[0]?.parsedLegacyComponents).not.toHaveProperty('product');
     expect(new Set(rows.map(catalogMmvIdentityId)).size).toBe(1);
     expect(projectCatalogMmvIdentities([...rows].reverse())).toEqual(projected);
@@ -70,13 +72,13 @@ describe('catalog MMV projection', () => {
     expect(result[0]?.productRows.some((p) => !p.isActive)).toBe(true);
   });
   it('matches one MMV with all four historical rows even when official years differ', () => {
-    const c = { ...jeepCapturedMmvCandidates[8]!, productionYear: 2030, modelYear: 2031 };
+    const c = { ...jeepCapturedMmvCandidates[8]!, modelYear: 2031 };
     const result = matcher.match(scope, c, jeepCapturedMmvCatalog);
     expect(result).toMatchObject({
       matched: {
         matchMode: 'LEGACY_NAMING',
         matchedProductIds: ['1064', '1128', '960', '996'],
-        candidate: { productionYear: 2030, modelYear: 2031 },
+        candidate: { modelYear: 2031 },
       },
     });
     if (!('matched' in result)) throw new Error('Expected MMV match');
@@ -194,19 +196,15 @@ describe('precision-aware hard components and soft labels', () => {
 });
 
 describe('captured Jeep offline regression', () => {
-  it('preserves individual year observations without inventing a combined PY/MY pair', async () => {
+  it('preserves individual year observations without inventing a combined MY pair', async () => {
     const c = jeepCapturedMmvCandidates[8]!;
     const result = await run([
-      { ...c, productionYear: 2025, modelYear: null },
-      { ...c, productionYear: null, modelYear: 2027 },
+      { ...c, modelYear: null },
+      { ...c, modelYear: 2027 },
     ]);
     expect(result.matchedCandidates[0]?.candidate).toMatchObject({
-      productionYear: 2025,
       modelYear: null,
-      yearObservations: [
-        { productionYear: 2025, modelYear: null },
-        { productionYear: null, modelYear: 2027 },
-      ],
+      yearObservations: [{ modelYear: null }, { modelYear: 2027 }],
     });
   });
 
@@ -250,14 +248,14 @@ describe('captured Jeep offline regression', () => {
   it('does not emit year-change findings or turn repeated year observations into identity conflicts', async () => {
     const c = jeepCapturedMmvCandidates[8]!;
     const result = await run([
-      { ...c, productionYear: 2025, modelYear: 2026 },
-      { ...c, productionYear: 2026, modelYear: 2027 },
+      { ...c, modelYear: 2026 },
+      { ...c, modelYear: 2027 },
     ]);
     expect(result.matchedCandidates).toHaveLength(1);
     expect(result.findings).toHaveLength(0);
     expect(result.matchedCandidates[0]?.candidate.yearObservations).toEqual([
-      { productionYear: 2025, modelYear: 2026 },
-      { productionYear: 2026, modelYear: 2027 },
+      { modelYear: 2026 },
+      { modelYear: 2027 },
     ]);
     expect(result.matchedCandidates[0]?.candidate.extractionWarnings).not.toContain(
       'CONFLICTING_SOURCES',

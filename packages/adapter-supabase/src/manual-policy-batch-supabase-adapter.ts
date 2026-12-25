@@ -23,7 +23,7 @@ import { assertLegacyServerRuntime, createLegacySupabaseClientFromEnv } from './
 import { PricingAdapterMappingError, PricingAdapterQueryError } from './errors';
 import { decimalString, moneyDecimalString } from './pricing-decimal';
 
-const productColumns = 'id,brand,model,version,model_year,production_year,is_active,is_public';
+const productColumns = 'id,brand,model,version,model_year,is_active,is_public';
 const id = (value: unknown) => String(value);
 const string = (value: unknown, field: string) => {
   if (typeof value !== 'string' || !value)
@@ -56,7 +56,6 @@ export class ManualPolicyBatchSupabaseAdapter implements ManualPolicyBatchReposi
       model: string(r.model, 'model'),
       version: string(r.version, 'version'),
       modelYear: id(r.model_year),
-      productionYear: id(r.production_year),
       isActive: r.is_active === true,
       isPublic: r.is_public === true,
     }));

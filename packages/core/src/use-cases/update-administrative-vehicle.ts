@@ -1,4 +1,5 @@
 import {
+  administrativeVehicleIdentity,
   formatAdministrativeVehicleName,
   validateAdministrativeVehicle,
   type AdministrativeVehicleFieldErrors,
@@ -33,7 +34,12 @@ export class UpdateAdministrativeVehicle {
     }
 
     const normalized = validation.data;
-    if (await this.repository.findAdministrativeVehicleDuplicate(normalized, id)) {
+    const existing = await this.repository.getAdministrativeVehicleById(id);
+    // Historical duplicate groups remain editable when their identity is unchanged.
+    const unchanged =
+      existing !== null &&
+      administrativeVehicleIdentity(existing) === administrativeVehicleIdentity(normalized);
+    if (!unchanged && (await this.repository.findAdministrativeVehicleDuplicate(normalized, id))) {
       return this.duplicateResult(normalized);
     }
 

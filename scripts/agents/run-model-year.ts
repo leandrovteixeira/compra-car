@@ -48,7 +48,10 @@ export function parseModelYearArguments(args: readonly string[]) {
   if (
     !brand ||
     (provider !== 'fixture' && provider !== 'openai') ||
-    (parentRunId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(parentRunId))
+    (parentRunId !== null &&
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(
+        parentRunId,
+      ))
   )
     throw new Error('INVALID_AGENT_ARGUMENTS');
   return {
@@ -59,10 +62,14 @@ export function parseModelYearArguments(args: readonly string[]) {
   };
 }
 
-
 function candidateWithEvidence(
   value: unknown,
-  evidence: readonly { sourceUrl: string; title: string | null; excerpt: string | null; sourceType: string }[],
+  evidence: readonly {
+    sourceUrl: string;
+    title: string | null;
+    excerpt: string | null;
+    sourceType: string;
+  }[],
   resolvedMmvId: string | null = null,
 ): OfficialProductCandidate | null {
   if (!value || typeof value !== 'object') return null;
@@ -71,7 +78,8 @@ function candidateWithEvidence(
     typeof candidate.brand !== 'string' ||
     typeof candidate.model !== 'string' ||
     typeof candidate.taxonomy !== 'string'
-  ) return null;
+  )
+    return null;
   return {
     ...(candidate as unknown as OfficialProductCandidate),
     resolvedMmvId,
@@ -144,7 +152,6 @@ async function discoveryFromParentRun(
           candidate.brand,
           candidate.model,
           candidate.officialVersionLabel ?? candidate.trim ?? '',
-          candidate.productionYear ?? '',
           candidate.modelYear ?? '',
         ].join('\u001f'),
         candidate,
@@ -164,7 +171,9 @@ async function discoveryFromParentRun(
     researchedCandidates: deduped.length,
     acceptedCandidates: deduped.length,
     modelsDiscovered: new Set(deduped.map((candidate) => candidate.model)).size,
-    variantsResolved: deduped.filter((candidate) => Boolean(candidate.officialVersionLabel ?? candidate.trim)).length,
+    variantsResolved: deduped.filter((candidate) =>
+      Boolean(candidate.officialVersionLabel ?? candidate.trim),
+    ).length,
     observations: deduped,
     candidates: deduped,
     bodyModelProposals: [],
@@ -186,25 +195,27 @@ function fixtureMmvs(
   return discovery.candidates.flatMap((candidate, index) => {
     const label = candidate.officialVersionLabel ?? candidate.trim;
     if (!label?.trim()) return [];
-    return [{
-      id: 'fixture-mmv-' + String(index + 1),
-      market: discovery.market,
-      identityKey: 'fixture:' + candidate.brand + ':' + candidate.model + ':' + label,
-      brand: candidate.brand,
-      model: candidate.model,
-      officialVersionLabel: label,
-      bodyStyle: candidate.bodyStyle ?? null,
-      powertrainLabel: candidate.powertrainLabel,
-      propulsion: candidate.propulsion,
-      engineDisplacement: candidate.engineDisplacement,
-      status: 'ACTIVE' as const,
-      visibility: 'PRIVATE' as const,
-      sourceFindingId: 'fixture',
-      lastConfirmedFindingId: 'fixture',
-      createdBy: null,
-      createdAt: discovery.startedAt,
-      updatedAt: discovery.completedAt,
-    }];
+    return [
+      {
+        id: 'fixture-mmv-' + String(index + 1),
+        market: discovery.market,
+        identityKey: 'fixture:' + candidate.brand + ':' + candidate.model + ':' + label,
+        brand: candidate.brand,
+        model: candidate.model,
+        officialVersionLabel: label,
+        bodyStyle: candidate.bodyStyle ?? null,
+        powertrainLabel: candidate.powertrainLabel,
+        propulsion: candidate.propulsion,
+        engineDisplacement: candidate.engineDisplacement,
+        status: 'ACTIVE' as const,
+        visibility: 'PRIVATE' as const,
+        sourceFindingId: 'fixture',
+        lastConfirmedFindingId: 'fixture',
+        createdBy: null,
+        createdAt: discovery.startedAt,
+        updatedAt: discovery.completedAt,
+      },
+    ];
   });
 }
 
@@ -217,7 +228,11 @@ export async function runModelYearCli(
   try {
     const { scope, provider, persistFindings, parentRunId } = parseModelYearArguments(args);
     env = await loadAgentEnvironment(repositoryRoot, env);
-    if (provider === 'openai' && !parentRunId && (!env.OPENAI_API_KEY?.trim() || !env.OPENAI_AGENT_MODEL?.trim()))
+    if (
+      provider === 'openai' &&
+      !parentRunId &&
+      (!env.OPENAI_API_KEY?.trim() || !env.OPENAI_AGENT_MODEL?.trim())
+    )
       throw new Error('OPENAI_AGENT_CONFIG_REQUIRED');
     if (
       (provider === 'openai' || persistFindings) &&
@@ -294,7 +309,9 @@ export async function runModelYearCli(
           })();
 
     const result = new ModelYearAgent().run({ discovery, mmvs, knownYears });
-    const bundle = mapModelYearRunToPlatform(discovery, result, { provider: parentRunId ? 'reused-mmv-run' : provider });
+    const bundle = mapModelYearRunToPlatform(discovery, result, {
+      provider: parentRunId ? 'reused-mmv-run' : provider,
+    });
 
     if (persistFindings) {
       const { AgentPlatformSupabaseAdapter, createLegacySupabaseClient } =

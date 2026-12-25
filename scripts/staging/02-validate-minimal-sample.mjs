@@ -20,10 +20,7 @@ assert(
 );
 for (const product of [dolphin, song])
   assert(
-    product.model_year === 2027 &&
-      product.production_year === 2026 &&
-      product.is_active === true &&
-      product.is_public === true,
+    product.model_year === 2027 && product.is_active === true && product.is_public === true,
     `Product ${product.id} eligibility mismatch.`,
   );
 assert(sample.productSpecs.length === 306, 'Expected 306 product_specs.');

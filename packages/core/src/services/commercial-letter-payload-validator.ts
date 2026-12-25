@@ -25,10 +25,16 @@ export function createCommercialLetterPayloadValidator(
   return (payload: unknown) => {
     if (byteLength(payload) > IMPORT_PROCESSING_MAX_PAYLOAD_BYTES)
       throw new CommercialLetterPayloadValidationError(['/: maxPayloadBytes']);
-    if (!validate(payload))
+    // Ignore obsolete documentary metadata without mutating the stored source artifact.
+    const operationalPayload: unknown = JSON.parse(
+      JSON.stringify(payload, (key, value: unknown) =>
+        key === 'productionYear' || key === 'production_year' ? undefined : value,
+      ),
+    );
+    if (!validate(operationalPayload))
       throw new CommercialLetterPayloadValidationError(safeErrors(validate.errors));
     if (!payload || typeof payload !== 'object' || Array.isArray(payload))
       throw new CommercialLetterPayloadValidationError(['/: type']);
-    validateCommercialLetterInvariants(payload as Record<string, unknown>);
+    validateCommercialLetterInvariants(operationalPayload as Record<string, unknown>);
   };
 }

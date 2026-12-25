@@ -39,8 +39,7 @@ export function modelYearApplyEligibility(
   if (
     proposal.action !== 'STAGE_PRODUCT_YEAR' ||
     typeof proposal.mmvId !== 'string' ||
-    typeof proposal.modelYear !== 'number' ||
-    (proposal.productionYear !== null && typeof proposal.productionYear !== 'number')
+    typeof proposal.modelYear !== 'number'
   )
     return { eligible: false, code: 'INVALID_PROPOSAL' };
   if (options.expectedFingerprint && options.expectedFingerprint !== detail.finding.fingerprint)

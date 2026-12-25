@@ -162,12 +162,11 @@ update public.profiles
    set role = 'seller', status = 'active', accepted_at = now()
  where id = 'a1000000-0000-4000-8000-000000000003';
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
-) values
-  (2100000101, 'Scope Brand', 'Scope Model', 'Version A', 2026, 2026, true, false),
-  (2100000102, 'Scope Brand', 'Scope Model', 'Version B', 2026, 2026, true, false),
-  (2100000103, 'Other Brand', 'Other Model', 'Version C', 2026, 2026, true, false);
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
+) values (2100000101, 'Scope Brand', 'Scope Model', 'Version A', 2026, true, false),
+  (2100000102, 'Scope Brand', 'Scope Model', 'Version B', 2026, true, false),
+  (2100000103, 'Other Brand', 'Other Model', 'Version C', 2026, true, false);
 
 insert into public.product_public_prices (
   id, product_id, amount, starts_on, source_type

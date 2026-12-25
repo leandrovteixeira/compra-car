@@ -1,4 +1,8 @@
-import { createLegacySupabaseClientFromEnv, msrpReference, readMsrpReferences } from '@compra-car/adapter-supabase';
+import {
+  createLegacySupabaseClientFromEnv,
+  msrpReference,
+  readMsrpReferences,
+} from '@compra-car/adapter-supabase';
 
 import { keepLatestSellerProducts } from '@/application/catalog/seller-product-eligibility';
 
@@ -38,7 +42,12 @@ export interface SellerCategoryScore {
 }
 export interface SellerModelScoreResult {
   readonly options: readonly SellerModelOption[];
-  readonly selected: { readonly id: number; readonly label: string; readonly price: number; readonly msrp: ReturnType<typeof msrpReference> } | null;
+  readonly selected: {
+    readonly id: number;
+    readonly label: string;
+    readonly price: number;
+    readonly msrp: ReturnType<typeof msrpReference>;
+  } | null;
   readonly radius: SellerScoreRadius;
   readonly peerCount: number;
   readonly overallScore: number | null;
@@ -53,7 +62,6 @@ interface ProductRow {
   readonly brand: string;
   readonly model: string;
   readonly version: string;
-  readonly production_year: number;
   readonly model_year: number;
 }
 interface ValueRow {
@@ -129,7 +137,7 @@ export async function loadSellerModelScore(
       readMsrpReferences(client),
       client
         .from('products')
-        .select('id,brand,model,version,production_year,model_year')
+        .select('id,brand,model,version,model_year')
         .eq('is_public', true)
         .order('brand')
         .order('model')
@@ -162,7 +170,12 @@ export async function loadSellerModelScore(
   if (peerIds.length === 0)
     return {
       options,
-      selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice, msrp: msrpReference(priceData.find(p=>p.product_id===selectedProduct.id)) },
+      selected: {
+        id: selectedProduct.id,
+        label: labelFor(selectedProduct),
+        price: selectedPrice,
+        msrp: msrpReference(priceData.find((p) => p.product_id === selectedProduct.id)),
+      },
       radius,
       peerCount: peerIds.length,
       overallScore: null,
@@ -300,7 +313,12 @@ export async function loadSellerModelScore(
   const overallScore = valid.length ? valid.reduce((a, b) => a + b, 0) / valid.length : null;
   return {
     options,
-    selected: { id: selectedProduct.id, label: labelFor(selectedProduct), price: selectedPrice, msrp: msrpReference(priceData.find(p=>p.product_id===selectedProduct.id)) },
+    selected: {
+      id: selectedProduct.id,
+      label: labelFor(selectedProduct),
+      price: selectedPrice,
+      msrp: msrpReference(priceData.find((p) => p.product_id === selectedProduct.id)),
+    },
     radius,
     peerCount: peerIds.length,
     overallScore,

@@ -79,7 +79,6 @@ export interface SegmentedExtractionUnitYearDiagnosticIdentity {
   readonly brand?: string;
   readonly model?: string;
   readonly version?: string;
-  readonly productionYear: { readonly present: boolean; readonly value?: number };
   readonly modelYear: { readonly present: boolean; readonly value?: number };
   readonly rawYearText: { readonly present: boolean; readonly value?: string };
   readonly evidencePages: readonly number[];
@@ -187,7 +186,7 @@ Sections: ${compact(unit.sectionIds)}. Notes/footnotes: ${compact(unit.noteIds)}
 Inherited header blocks: ${compact(context.inheritedHeaderBlockIds)}. Preserve inherited headers and applicable notes/footnotes in interpretation and evidence.
 Table cell contract: A row cell is keyed by columnId, not by its array position, and rows do not need a cell for every column. Emit a cell only when that column has actual visible non-empty text. For a visually blank cell, omit that cell while keeping every other cell's own columnId. Never replace a blank with whitespace, "-", "N/A", "unknown" or another fabricated placeholder; literal visible text or symbols may be emitted only when the source displays them. The contract has no rowSpan, colSpan or implicit "same as above" state: never copy a merged, repeated or inherited value from a previous row unless the source explicitly displays it in the current cell. If missing cell content makes a row materially unresolved, report a genuine coverage gap/unresolved row instead of inventing content.
 Interpret section and channel before classifying any value. Keep every fact inside its documented channel and never transfer a value between retail, direct-sales, CPF, PCD, fleet, or another section merely because model or amount coincides.
-Keep productionYear distinct from modelYear. productionYear and modelYear form an atomic pair. Emit both only when the document makes both values unambiguous. If only one side is known, omit both structured fields, preserve the documentary year expression in rawYearText, and set confidence.requiresReview=true. Never infer the missing year from automotive convention. An explicit 26/27 means productionYear=2026, modelYear=2027 and rawYearText="26/27"; an explicit 26/26 means both structured years are 2026. MY27 alone emits neither structured year and preserves rawYearText="MY27" with review; likewise, PY26 alone emits neither structured year and preserves rawYearText="PY26" with review. PY/MY may be inherited from a table or section header when the source scope is explicit and applies unambiguously to the rows; cite the governing header/context as provenance. If no year is explicit or unambiguously inherited, omit both structured fields without silent inference.
+Extract only explicit modelYear (MY). A documented manufacturing/model expression such as 26/27 supplies modelYear=2027; MY27 supplies modelYear=2027. Ignore manufacturing years and never infer an unknown modelYear. Preserve rawYearText and provenance for ambiguous model-year evidence.
 public_price/reference/MSRP and promotional_price/customer/offer price are different semantic facts. A documentary "de X por Y" emits both facts: X as public/reference price and Y as promotional price. A value explicitly labeled PREÇO CLIENTE is promotional_price, never public_price. Do not collapse facts merely because their numeric values coincide.
 Preserve AND/OR literally: cumulative wording maps to APPLIES_TOGETHER/CUMULATIVE and alternatives or non-cumulativity map to MUTUALLY_EXCLUSIVE/ALTERNATIVE. Evidence is mandatory for every fact and composition relationship. Never invent an absent fact; UNKNOWN, ambiguity, or a coverage gap is preferable to inference. Preserve uncertainty; never guess.
 Composition contract: Create a composition group only when it has at least two actual member facts and at least one actual scope. Create a composition relationship only when it references at least one actual fact and has actual evidence; APPLIES_TOGETHER and MUTUALLY_EXCLUSIVE relationships need at least two actual fact/group subjects in total. Never emit placeholder composition objects. If no composition applies to this unit, return empty groups and relationships arrays at the collection level.
@@ -321,7 +320,6 @@ export function inspectSegmentedExtractionUnitYears(input: {
       const identity = diagnosticRecord(value);
       const evidence = diagnosticRecord(identity?.evidence);
       const confidence = diagnosticRecord(identity?.confidence);
-      const productionYear = optionalNumber(identity?.productionYear);
       const modelYear = optionalNumber(identity?.modelYear);
       const rawYearText = optionalString(identity?.rawYearText);
       return {
@@ -331,10 +329,6 @@ export function inspectSegmentedExtractionUnitYears(input: {
         ...(optionalString(identity?.version)
           ? { version: optionalString(identity?.version) }
           : {}),
-        productionYear: {
-          present: productionYear !== undefined,
-          ...(productionYear !== undefined ? { value: productionYear } : {}),
-        },
         modelYear: {
           present: modelYear !== undefined,
           ...(modelYear !== undefined ? { value: modelYear } : {}),

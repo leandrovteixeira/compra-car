@@ -22,7 +22,7 @@ export interface VehicleSpecsMatrixLayout {
   readonly modelCode: 'SC_0003';
   readonly versionCode: 'SC_0004';
   readonly yearCode: 'SC_0005';
-  /** When present, SC_0005/SC_0006 are authoritative production/model years. */
+  /** When present, SC_0005/SC_0006 are a dedicated authoritative model-year column. */
   readonly modelYearCode?: 'SC_0006';
 }
 
@@ -51,7 +51,6 @@ export interface ExistingProductIdentity {
   readonly brand: string;
   readonly model: string;
   readonly version: string;
-  readonly productionYear: number;
   readonly modelYear: number;
 }
 
@@ -99,7 +98,6 @@ export interface VehicleCandidate {
   readonly brand: string;
   readonly model: string;
   readonly version: string;
-  readonly productionYear: number | null;
   readonly modelYear: number | null;
   readonly specs: readonly CandidateSpec[];
   readonly matchStatus: VehicleMatchStatus;
@@ -128,7 +126,6 @@ export interface VehicleSpecsDryRunReport {
 export type YearParseResult =
   | {
       readonly ok: true;
-      readonly productionYear: number;
       readonly modelYear: number;
       readonly corrected: boolean;
     }
@@ -143,11 +140,11 @@ function yearsInEvidence(evidence: string): readonly number[] {
 
 export function parseVehicleYears(value: MatrixCell, vehicleEvidence = ''): YearParseResult {
   const raw = text(value);
+  if (/^20\d{2}$/u.test(raw)) return { ok: true, modelYear: Number(raw), corrected: false };
   const pair = /^(\d{2})\s*\/\s*(\d{2})$/u.exec(raw);
   if (pair) {
     return {
       ok: true,
-      productionYear: expandYear(pair[1]!),
       modelYear: expandYear(pair[2]!),
       corrected: false,
     };
@@ -160,7 +157,6 @@ export function parseVehicleYears(value: MatrixCell, vehicleEvidence = ''): Year
       const evidencedYear = distinctEvidenceYears[0]!;
       return {
         ok: true,
-        productionYear: evidencedYear,
         modelYear: evidencedYear,
         corrected: true,
       };
@@ -175,29 +171,11 @@ export function parseVehicleYears(value: MatrixCell, vehicleEvidence = ''): Year
   return { ok: false, needsReview: true, message: `Ano não reconhecido: ${raw || '(vazio)'}.` };
 }
 
-export function parseAuthoritativeVehicleYears(
-  productionValue: MatrixCell,
-  modelValue: MatrixCell,
-): YearParseResult {
-  const productionRaw = text(productionValue);
-  const modelRaw = text(modelValue);
-  if (!/^20\d{2}$/u.test(productionRaw) || !/^20\d{2}$/u.test(modelRaw)) {
-    return {
-      ok: false,
-      needsReview: true,
-      message: `Anos autorais inválidos: produção=${productionRaw || '(vazio)'}, modelo=${modelRaw || '(vazio)'}.`,
-    };
-  }
-  const productionYear = Number(productionRaw);
-  const modelYear = Number(modelRaw);
-  if (modelYear !== productionYear && modelYear !== productionYear + 1) {
-    return {
-      ok: false,
-      needsReview: true,
-      message: `Conflito nos anos autorais: produção=${productionYear}, modelo=${modelYear}.`,
-    };
-  }
-  return { ok: true, productionYear, modelYear, corrected: false };
+export function parseAuthoritativeVehicleYears(modelValue: MatrixCell): YearParseResult {
+  const raw = text(modelValue);
+  if (!/^20\d{2}$/u.test(raw))
+    return { ok: false, needsReview: true, message: 'Ano-modelo inválido.' };
+  return { ok: true, modelYear: Number(raw), corrected: false };
 }
 
 function identityKey(identity: Omit<ExistingProductIdentity, 'id'>): string {
@@ -205,7 +183,6 @@ function identityKey(identity: Omit<ExistingProductIdentity, 'id'>): string {
     vehicleTextComparisonKey(identity.brand),
     vehicleTextComparisonKey(identity.model),
     vehicleTextComparisonKey(identity.version),
-    identity.productionYear,
     identity.modelYear,
   ].join('\u001f');
 }
@@ -558,10 +535,7 @@ export function transposeVehicleSpecsMatrix(
     const model = normalizeVehicleText(text(rowsByCode.get(layout.modelCode)?.[sourceColumn]));
     const version = normalizeVehicleText(text(rowsByCode.get(layout.versionCode)?.[sourceColumn]));
     const year = layout.modelYearCode
-      ? parseAuthoritativeVehicleYears(
-          rowsByCode.get(layout.yearCode)?.[sourceColumn],
-          rowsByCode.get(layout.modelYearCode)?.[sourceColumn],
-        )
+      ? parseAuthoritativeVehicleYears(rowsByCode.get(layout.modelYearCode)?.[sourceColumn])
       : parseVehicleYears(
           rowsByCode.get(layout.yearCode)?.[sourceColumn],
           `${sourceColumn} ${fullName}`,
@@ -627,7 +601,6 @@ export function transposeVehicleSpecsMatrix(
             brand,
             model,
             version,
-            productionYear: year.productionYear,
             modelYear: year.modelYear,
           }),
         ) ?? [];
@@ -652,7 +625,6 @@ export function transposeVehicleSpecsMatrix(
       brand,
       model,
       version,
-      productionYear: year.ok ? year.productionYear : null,
       modelYear: year.ok ? year.modelYear : null,
       specs: candidateSpecs,
       matchStatus,

@@ -18,7 +18,7 @@ Scope: unit=${input.unitId}; primary pages=${input.primaryPages.join(',')}; comp
 Extract only facts attributable to this compact input. Governing notes may interpret primary tables but never originate unrelated facts. Keep channel boundaries strict, provenance on every fact/composition, and uncertainty explicit.
 Provenance: materialize every cited source block with its existing temporary ID and a shortest verbatim excerpt (maximum 1000 Unicode characters). Never invent, summarize, ellipsize, or cite an undefined block.
 Cells: columnId owns meaning; omitted/blank is not zero and must not be filled. Apply explicit merged spans to every covered row without sharing facts across products. Preserve visible AND/OR, option labels, specific exceptions, note scope, and dealer-participation position.
-Years: productionYear/modelYear are atomic. Emit both only from an explicit unambiguous pair or scoped header; 26/27=>2026/2027, 26/26=>2026/2026. MY27 or PY26 alone keeps rawYearText, omits both fields, and requires review. Never infer automotive years.
+Years: extract only explicit modelYear (MY). A documented manufacturing/model pair such as 26/27 supplies MY2027 only; MY27 supplies MY2027. Ignore manufacturing years. Never infer a missing modelYear.
 Prices: public/reference and promotional/customer price are distinct. "de X por Y" emits both; PRECO CLIENTE is promotional. Equal values do not justify deduplication.
 Composition: cumulative=>APPLIES_TOGETHER; alternatives/non-cumulative=>MUTUALLY_EXCLUSIVE. Relationships require evidence and at least one factId; cumulative/alternative relationships require at least two actual fact/group subjects. Groups require >=2 facts and >=1 scope. Otherwise emit empty arrays, never placeholders.
 Coverage: describe only this unit. COMPLETE requires every coverage unit complete, no gaps/incomplete/unresolved references, matching expected vehicle count, and equal expected/extracted family sets. Otherwise use PARTIAL or AMBIGUOUS with explicit gaps. Transport counters are 0 sentinels reconstructed by the server and never justify completeness.
@@ -35,7 +35,6 @@ export interface CommercialTableIRRow {
   readonly rowId: string;
   readonly product?: string;
   readonly version?: string;
-  readonly rawProductionYear?: string;
   readonly rawModelYear?: string;
   readonly cells: readonly CommercialTableIRCell[];
   readonly sourceBlockIds: readonly string[];

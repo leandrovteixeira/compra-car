@@ -66,7 +66,7 @@ describe('commercial letter extraction prompt versions', () => {
     ],
     ['MMV inventory', /MMV\/table inventory[\s\S]*enumere nominalmente todos os MMVs/u],
     ['exhaustive table enumeration', /Não amostre tabelas[\s\S]*Examine cada linha nominal/u],
-    ['PY/MY separation', /productionYear \(PY\) e modelYear \(MY\) são campos separados/u],
+    ['MY only', /Extraia somente o ano-modelo explícito \(MY\)/u],
     [
       'quantitative coverage reconciliation',
       /quantitative coverage reconciliation[\s\S]*MMVs nominais identificados versus[\s\S]*rows finais/u,

@@ -11,7 +11,6 @@ export function toCatalogVehicle(vehicle: VehicleDto): CatalogVehicleDto {
     model: vehicle.model,
     version: vehicle.version,
     modelYear: vehicle.modelYear,
-    productionYear: vehicle.productionYear,
     displayName: String(vehicle.displayName),
   });
 }

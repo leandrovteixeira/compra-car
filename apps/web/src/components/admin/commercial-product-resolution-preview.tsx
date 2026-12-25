@@ -209,7 +209,7 @@ function OperatorResolutionTable({
                 'Marca',
                 'Modelo',
                 'Versão',
-                'PY/MY',
+                'MY',
                 'MVS/código',
                 'Confidence',
                 'Resolução',
@@ -230,9 +230,7 @@ function OperatorResolutionTable({
                     source.brand,
                     source.model,
                     source.version,
-                    source.productionYear === null || source.modelYear === null
-                      ? 'PY/MY pendente'
-                      : `${source.productionYear}/${source.modelYear}`,
+                    source.modelYear === null ? 'MY pendente' : `${source.modelYear}`,
                     source.sourceMvs ?? '—',
                     [source.confidenceStatus, source.confidenceScore]
                       .filter((value) => value !== null)
@@ -297,7 +295,7 @@ function OperatorResolutionTable({
                               . Escolha explícita do operador.
                             </p>
                             <AdminProductCombobox
-                              label={`Associar ${source.model} ${source.version} ${source.productionYear ?? '—'}/${source.modelYear ?? '—'}`}
+                              label={`Associar ${source.model} ${source.version} ${source.modelYear ?? '—'}`}
                               options={options}
                               value=""
                               onChange={choose}

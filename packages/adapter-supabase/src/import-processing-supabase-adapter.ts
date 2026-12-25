@@ -12,7 +12,7 @@ export const IMPORT_MATCH_QUERY_CHUNK_SIZE = 10;
 const COMPLETE_YEAR = /^\d{4}$/u;
 const normalizeMatchText = (value: string): string => value.trim().replace(/\s+/g, ' ');
 const matchKey = (input: ProductMatchInput): string =>
-  [input.brand, input.model, input.version, input.modelYear, input.productionYear]
+  [input.brand, input.model, input.version, input.modelYear]
     .map((value) => normalizeMatchText(value).toLocaleLowerCase('pt-BR'))
     .join('\u001f');
 const chunks = <T>(values: readonly T[], size: number): readonly (readonly T[])[] => {
@@ -107,12 +107,11 @@ export class ImportProcessingSupabaseAdapter implements ImportProcessingReposito
     input: ProductMatchInput,
     diagnosticContext: { readonly mmvCount: number; readonly batchSize: number },
   ): Promise<readonly ProductMatchCandidate[]> {
-    const columns = 'id,brand,model,version,model_year,production_year';
+    const columns = 'id,brand,model,version,model_year';
     const brand = normalizeMatchText(input.brand);
     const model = normalizeMatchText(input.model);
     const version = normalizeMatchText(input.version);
-    const hasCompleteYears =
-      COMPLETE_YEAR.test(input.modelYear.trim()) && COMPLETE_YEAR.test(input.productionYear.trim());
+    const hasCompleteYears = COMPLETE_YEAR.test(input.modelYear.trim());
     let rows: Row[] = [];
     if (hasCompleteYears) {
       const { data: exactData, error: exactError } = await this.client
@@ -122,14 +121,13 @@ export class ImportProcessingSupabaseAdapter implements ImportProcessingReposito
         .ilike('brand', brand)
         .ilike('model', model)
         .ilike('version', version)
-        .eq('model_year', Number(input.modelYear))
-        .eq('production_year', Number(input.productionYear));
+        .eq('model_year', Number(input.modelYear));
       if (exactError) {
         reportMatchQueryFailure({
           operation: 'exact',
           mmvCount: diagnosticContext.mmvCount,
           batchSize: diagnosticContext.batchSize,
-          filter: 'brand,model,version,model_year,production_year',
+          filter: 'brand,model,version,model_year',
           error: exactError,
         });
         throw new PricingAdapterQueryError('Falha ao carregar catálogo para matching.', {
@@ -147,7 +145,7 @@ export class ImportProcessingSupabaseAdapter implements ImportProcessingReposito
         .ilike('brand', brand)
         .ilike('model', `%${escapedModel}%`)
         .order('model_year', { ascending: false })
-        .order('production_year', { ascending: false })
+
         .limit(50);
       if (error) {
         reportMatchQueryFailure({
@@ -169,7 +167,6 @@ export class ImportProcessingSupabaseAdapter implements ImportProcessingReposito
       model: String(row.model),
       version: String(row.version),
       modelYear: String(row.model_year),
-      productionYear: String(row.production_year),
       externalCodes: [],
     }));
   }

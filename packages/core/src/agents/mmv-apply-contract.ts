@@ -90,10 +90,9 @@ export function mmvApplyEligibility(
 
 /**
  * Sprint 20E intentionally does not create a products row.
- * The current canonical product record requires PY/MY, which belongs to Sprint 21.
+ * The current canonical product record requires MY, which belongs to Sprint 21.
  */
 export const MMV_PRODUCT_APPLY_BLOCKED_UNTIL_PRODUCT_YEAR = true as const;
-
 
 export interface CanonicalMmv {
   readonly id: string;
@@ -131,4 +130,3 @@ export interface CanonicalMmvRepository {
     readonly expectedFingerprint: string;
   }): Promise<readonly CanonicalMmv[]>;
 }
-

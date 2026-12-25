@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formatCompactVehicleName,
-  formatProductionModelYears,
+  formatModelYear,
   formatVehicleVersionOption,
 } from '../src/application/catalog/vehicle-presentation';
 import {
@@ -27,7 +27,6 @@ function vehicle(id: string, overrides: Partial<CatalogVehicleDto> = {}): Catalo
     model: 'Song Plus',
     version: `Versão ${id}`,
     modelYear: '2027',
-    productionYear: '2026',
     displayName: `BYD Song Plus Versão ${id}`,
     ...overrides,
   };
@@ -156,13 +155,13 @@ describe('estrutura responsiva da experiência do vendedor', () => {
   });
 });
 
-describe('apresentação compacta de produção/modelo', () => {
-  it('formata produção/modelo como 26/27 em resultados e selecionados', () => {
+describe('apresentação compacta de ano-modelo', () => {
+  it('formata ano-modelo como MY completo em resultados e selecionados', () => {
     const sample = vehicle('1', { version: 'GS 1.5 TGDI PHEV DHT' });
     const component = source('../src/components/vehicle-selection.tsx');
-    expect(formatProductionModelYears('2026', '2027')).toBe('26/27');
-    expect(formatCompactVehicleName(sample)).toBe('BYD Song Plus GS 1.5 TGDI PHEV DHT · 26/27');
-    expect(component).toContain('formatProductionModelYears');
+    expect(formatModelYear('2027')).toBe('2027');
+    expect(formatCompactVehicleName(sample)).toBe('BYD Song Plus GS 1.5 TGDI PHEV DHT · 2027');
+    expect(component).toContain('formatModelYear');
   });
 
   it('mantém zero à esquerda e não altera uma descrição longa', () => {
@@ -170,7 +169,7 @@ describe('apresentação compacta de produção/modelo', () => {
     const original = vehicle('1', { version: longVersion });
     const before = structuredClone(original);
 
-    expect(formatProductionModelYears('2006', '2007')).toBe('06/07');
+    expect(formatModelYear('2007')).toBe('2007');
     expect(formatVehicleVersionOption(original)).toContain(longVersion);
     expect(original).toEqual(before);
   });

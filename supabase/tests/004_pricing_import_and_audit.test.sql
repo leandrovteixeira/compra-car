@@ -373,10 +373,10 @@ values (
   'pricing-reviewer@example.invalid',
   '{"full_name":"Pricing Reviewer"}'::jsonb
 );
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
 ) values (
-  2100000002, 'Sprint 9', 'Import fixture', 'Structural test', 2026, 2026, true, false
+  2100000002, 'Sprint 9', 'Import fixture', 'Structural test', 2026, true, false
 );
 insert into public.pricing_import_batches (
   id, source_type, idempotency_key, schema_version

@@ -21,7 +21,7 @@ function listClient(result: { data: unknown; error: unknown }) {
     select: vi.fn(() => query),
     order: vi.fn(() => {
       orderCalls += 1;
-      return orderCalls === 5 ? Promise.resolve(result) : query;
+      return orderCalls === 4 ? Promise.resolve(result) : query;
     }),
   };
   return { supabase: { from: vi.fn(() => query) } as unknown as SupabaseClient, query };
@@ -95,14 +95,13 @@ describe('ManualPriceBatch Supabase adapter', () => {
         model: 'Dolphin',
         version: 'GS',
         modelYear: '2027',
-        productionYear: '2026',
         isActive: false,
         isPublic: false,
       },
     ]);
     expect(target.supabase.from).toHaveBeenCalledWith('products');
     expect(target.query.select).toHaveBeenCalledWith(
-      'id,brand,model,version,model_year,production_year,is_active,is_public',
+      'id,brand,model,version,model_year,is_active,is_public',
     );
     expect(target.query).not.toHaveProperty('eq');
   });

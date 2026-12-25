@@ -12,10 +12,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
 update public.profiles set role = 'admin', status = 'active', accepted_at = now()
  where id = 'ac000000-0000-4000-8000-000000000001';
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
-) values
-  (2140000001, 'Policy', 'Atomic', 'Open MSRP', 2026, 2026, true, true);
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
+) values (2140000001, 'Policy', 'Atomic', 'Open MSRP', 2026, true, true);
 
 insert into public.product_public_prices (
   id, product_id, amount, starts_on, ends_on, price_type, status, source_type,

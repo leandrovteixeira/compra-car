@@ -47,7 +47,6 @@ function render(mode: AdminProductFormMode) {
       brand: 'Toyota',
       model: 'Corolla Cross',
       version: 'XRE',
-      productionYear: '2026',
       modelYear: '2027',
       isActive: true,
       isPublic: true,

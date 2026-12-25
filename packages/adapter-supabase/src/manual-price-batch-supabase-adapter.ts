@@ -20,7 +20,6 @@ interface ProductOptionRow {
   readonly model: unknown;
   readonly version: unknown;
   readonly model_year: unknown;
-  readonly production_year: unknown;
   readonly is_active: unknown;
   readonly is_public: unknown;
 }
@@ -38,8 +37,7 @@ interface BatchResultData {
   readonly rows: readonly BatchRowResultData[];
 }
 
-const PRODUCT_OPTION_COLUMNS =
-  'id,brand,model,version,model_year,production_year,is_active,is_public';
+const PRODUCT_OPTION_COLUMNS = 'id,brand,model,version,model_year,is_active,is_public';
 
 function requiredString(value: unknown, field: string): string {
   if (typeof value !== 'string' || !value.trim()) {
@@ -65,8 +63,7 @@ function safeInteger(value: unknown, field: string): number {
 
 function mapProductOption(row: ProductOptionRow): ManualPriceBatchProductOption {
   const modelYear = Number(row.model_year);
-  const productionYear = Number(row.production_year);
-  if (!Number.isSafeInteger(modelYear) || !Number.isSafeInteger(productionYear)) {
+  if (!Number.isSafeInteger(modelYear)) {
     throw new PricingAdapterMappingError('Ano inválido em Product administrativo.');
   }
   return Object.freeze({
@@ -75,7 +72,6 @@ function mapProductOption(row: ProductOptionRow): ManualPriceBatchProductOption 
     model: requiredString(row.model, 'product.model'),
     version: requiredString(row.version, 'product.version'),
     modelYear: String(modelYear),
-    productionYear: String(productionYear),
     isActive: row.is_active === true,
     isPublic: row.is_public === true,
   });
@@ -141,8 +137,7 @@ export class ManualPriceBatchSupabaseAdapter implements ManualPriceBatchReposito
       .order('brand')
       .order('model')
       .order('version')
-      .order('model_year', { ascending: false })
-      .order('production_year', { ascending: false });
+      .order('model_year', { ascending: false });
     if (error)
       throw new PricingAdapterQueryError('Não foi possível carregar os veículos.', {
         cause: error,

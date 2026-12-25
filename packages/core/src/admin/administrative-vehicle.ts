@@ -5,7 +5,6 @@ export interface AdministrativeVehicleInput {
   readonly model: string;
   readonly version: string;
   readonly modelYear: number;
-  readonly productionYear: number;
   readonly isActive: boolean;
   readonly isPublic: boolean;
 }
@@ -61,7 +60,7 @@ export interface AdministrativeVehicleFilters {
 }
 
 export type AdministrativeVehicleField =
-  'brand' | 'model' | 'version' | 'modelYear' | 'productionYear' | 'isActive' | 'isPublic';
+  'brand' | 'model' | 'version' | 'modelYear' | 'isActive' | 'isPublic';
 
 export type AdministrativeVehicleFieldErrors = Partial<
   Readonly<Record<AdministrativeVehicleField, readonly string[]>>
@@ -87,7 +86,9 @@ export function normalizeAdministrativeVehicleInput(
   input: AdministrativeVehicleInput,
 ): AdministrativeVehicleInput {
   return {
-    ...input,
+    modelYear: input.modelYear,
+    isActive: input.isActive,
+    isPublic: input.isPublic,
     brand: normalizeVehicleText(input.brand),
     model: normalizeVehicleText(input.model),
     version: normalizeVehicleText(input.version),
@@ -110,43 +111,25 @@ export function validateAdministrativeVehicle(
   if (!isFourDigitInteger(data.modelYear) || data.modelYear <= 2000) {
     addError(errors, 'modelYear', 'O ano modelo deve ser maior que 2000.');
   }
-  if (!isFourDigitInteger(data.productionYear) || data.productionYear <= 2000) {
-    addError(errors, 'productionYear', 'O ano de produção deve ser maior que 2000.');
-  } else if (
-    isFourDigitInteger(data.modelYear) &&
-    data.productionYear !== data.modelYear &&
-    data.productionYear !== data.modelYear - 1
-  ) {
-    addError(
-      errors,
-      'productionYear',
-      'O ano de produção deve ser igual ao ano modelo ou um ano menor.',
-    );
-  }
 
   return Object.keys(errors).length === 0 ? { ok: true, data } : { ok: false, fieldErrors: errors };
 }
 
 export function administrativeVehicleIdentity(
-  input: Pick<
-    AdministrativeVehicleInput,
-    'brand' | 'model' | 'version' | 'productionYear' | 'modelYear'
-  >,
+  input: Pick<AdministrativeVehicleInput, 'brand' | 'model' | 'version' | 'modelYear'>,
 ): string {
   return [
     vehicleTextComparisonKey(input.brand),
     vehicleTextComparisonKey(input.model),
     vehicleTextComparisonKey(input.version),
     input.modelYear,
-    input.productionYear,
   ].join('\u001f');
 }
 
 export function formatAdministrativeVehicleName(
   input: Pick<AdministrativeVehicleInput, 'brand' | 'model' | 'version'> & {
     readonly modelYear: string | number;
-    readonly productionYear: string | number;
   },
 ): string {
-  return `${input.brand} ${input.model} ${input.version} ${input.productionYear}/${input.modelYear}`;
+  return `${input.brand} ${input.model} ${input.version} ${input.modelYear}`;
 }

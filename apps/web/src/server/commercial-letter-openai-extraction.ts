@@ -404,7 +404,7 @@ Uma condição do modelo alcança suas versões abrangidas; uma condição de ve
 versão. O escopo deve vir do texto, da tabela ou de seu contexto documental, nunca de suposição.
 
 Construa internamente uma matriz de cobertura para cada MMV identificado. Verifique: MMV, model year,
-production year, MSRP/preço público, preço promocional, bônus varejo, bônus de emplacamento,
+model year, MSRP/preço público, preço promocional, bônus varejo, bônus de emplacamento,
 financiamento, taxa zero, carência, acessórios, wallbox/recarga, benefícios gerais, restrições,
 elegibilidade, alternativas de Offer, validade e evidence. Pergunte internamente se existe informação
 documentada aplicável ao MMV que ainda não foi representada; não invente dados para preencher a matriz.
@@ -462,20 +462,16 @@ anexos, erratas e complementos. Errata e complemento prevalecem somente no escop
 comece as rows finais antes de compreender a estrutura global e continuações entre páginas.
 
 Na MMV/table inventory, enumere nominalmente todos os MMVs explícitos e todas as linhas/combinações
-documentais: brand, model, version, productionYear e modelYear. Não amostre tabelas, não selecione
+documentais: brand, model, version e modelYear. Não amostre tabelas, não selecione
 exemplos e não pare após algumas versões. Examine cada linha nominal, seus cabeçalhos, notas e canal.
 Uma tabela com N combinações explícitas deve resultar em N combinações representadas, salvo
 duplicidade documental real, identidade insuficiente ou não aplicação explícita. Linha não
 representável exige REVIEW de cobertura; nunca deve desaparecer silenciosamente.
 
-productionYear (PY) e modelYear (MY) são campos separados. Quando o documento e o cabeçalho
-estabelecerem que 2025/2026 significa fabricação/modelo, use productionYear=2025 e modelYear=2026;
-2026/2026 significa productionYear=2026 e modelYear=2026. Nunca grave "2025/2026" ou "2026/2026"
-em modelYear. Se ordem ou significado não forem seguros, preserve ausência/ambiguidade e crie REVIEW
-com MMV_YEAR_AMBIGUOUS; não adivinhe.
+Extraia somente o ano-modelo explícito (MY). Em fabricação/modelo 2025/2026, o MY é 2026. MY2027 também é suficiente. Ignore o ano de fabricação. Nunca infira um MY ausente.
 
 Interprete cada célula econômica com título da tabela, cabeçalhos de coluna e linha, modelo/versão,
-PY/MY, notas, rodapés, células mescladas e páginas anterior/seguinte que sejam continuação clara.
+MY, notas, rodapés, células mescladas e páginas anterior/seguinte que sejam continuação clara.
 Não trate a segunda página de uma tabela multipágina como documento independente.
 
 Construa Policies antes de Offers em cada row: identifique todas as Policies, atribua
@@ -527,7 +523,7 @@ Cada fato econômico material deve ter evidence curta e localizável que sustent
 escopo e associação ao MMV/Offer, com documentPage iniciado em 1, excerpt e blockKey. Filename é
 somente provenance. Não transcreva trechos longos. Use issues abertas, bloqueantes e evidence quando
 inventário nominal não fechar, família/linha ficar sem representação, Policy ou Offer não puder ser
-formada, PY/MY forem ambíguos, escopo for incerto ou cobertura de canal estiver incompleta.
+formada, MY forem ambíguos, escopo for incerto ou cobertura de canal estiver incompleta.
 
 Nunca escolha Product. Não gere productMatch, Product ID, selectedProductId, IDs persistidos,
 fingerprint, locks, predecessor, validation, promotionPlan nem promoção. Não exponha chain-of-thought,

@@ -4,7 +4,7 @@ import {
 } from '../admin/administrative-vehicle';
 import type { CommercialImportProductV1 } from './commercial-import-contract';
 
-export type CommercialProductYearPair = Pick<AdministrativeVehicle, 'productionYear' | 'modelYear'>;
+export type CommercialProductYearPair = Pick<AdministrativeVehicle, 'modelYear'>;
 
 /** Read-only catalog port. Returned identities must include all candidates in the requested years. */
 export interface CommercialProductCatalogReader {
@@ -35,8 +35,8 @@ export type CommercialProductResolution = ProductResolutionSource &
     | {
         readonly status: 'NEEDS_OPERATOR_DECISION';
         readonly reasonCode:
-          | 'PRODUCT_YEAR_PAIR_MISSING'
-          | 'PRODUCT_YEAR_PAIR_INCOMPLETE'
+          | 'PRODUCT_MODEL_YEAR_MISSING'
+          | 'PRODUCT_MODEL_YEAR_INVALID'
           | 'PRODUCT_IDENTITY_INCOMPLETE';
       }
   );
@@ -52,16 +52,13 @@ export function commercialProductResolutionYears(
 ): readonly CommercialProductYearPair[] {
   const pairs = new Map<string, CommercialProductYearPair>();
   for (const product of products) {
-    if (product.productionYear !== null && product.modelYear !== null) {
-      pairs.set(`${product.productionYear}/${product.modelYear}`, {
-        productionYear: product.productionYear,
+    if (product.modelYear !== null) {
+      pairs.set(String(product.modelYear), {
         modelYear: product.modelYear,
       });
     }
   }
-  return [...pairs.values()].sort(
-    (a, b) => a.productionYear - b.productionYear || a.modelYear - b.modelYear,
-  );
+  return [...pairs.values()].sort((a, b) => a.modelYear - b.modelYear);
 }
 
 /** Exact identity only: documentary IDs, MVS, confidence and supplied resolution fields have no authority. */
@@ -78,9 +75,7 @@ export function resolveCommercialProducts(
       !product.brand.trim() ||
       !product.model.trim() ||
       !product.version.trim() ||
-      !Number.isSafeInteger(product.productionYear) ||
       !Number.isSafeInteger(product.modelYear) ||
-      product.productionYear < 1900 ||
       product.modelYear < 1900
     ) {
       throw new Error('Catalog identity is incomplete or duplicated by ID.');
@@ -95,23 +90,16 @@ export function resolveCommercialProducts(
     candidates.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const products = sources.map((source): CommercialProductResolution => {
     const base = { productExternalKey: source.productExternalKey, source };
-    if (source.productionYear === null && source.modelYear === null)
+    if (source.modelYear === null)
       return {
         ...base,
         status: 'NEEDS_OPERATOR_DECISION',
-        reasonCode: 'PRODUCT_YEAR_PAIR_MISSING',
-      };
-    if (source.productionYear === null || source.modelYear === null)
-      return {
-        ...base,
-        status: 'NEEDS_OPERATOR_DECISION',
-        reasonCode: 'PRODUCT_YEAR_PAIR_INCOMPLETE',
+        reasonCode: 'PRODUCT_MODEL_YEAR_MISSING',
       };
     if (
       !source.brand?.trim() ||
       !source.model?.trim() ||
       !source.version?.trim() ||
-      !Number.isSafeInteger(source.productionYear) ||
       !Number.isSafeInteger(source.modelYear)
     )
       return {
@@ -123,7 +111,6 @@ export function resolveCommercialProducts(
       brand: source.brand,
       model: source.model,
       version: source.version,
-      productionYear: source.productionYear,
       modelYear: source.modelYear,
     });
     const candidates = index.get(key) ?? [];

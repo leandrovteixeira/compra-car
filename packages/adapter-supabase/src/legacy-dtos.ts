@@ -4,7 +4,8 @@ export interface LegacyProductRow {
   readonly model: string | null;
   readonly version: string | null;
   readonly model_year: string | number | null;
-  readonly production_year: string | number | null;
+  /** Storage compatibility only; never used as catalog identity. */
+  readonly production_year?: string | number | null;
   readonly is_active: boolean | null;
   readonly is_public: boolean | null;
 }

@@ -92,7 +92,6 @@ export interface VehicleSpecsCsvDryRunReport {
     readonly brand: string;
     readonly model: string;
     readonly version: string;
-    readonly productionYear: number | null;
     readonly modelYear: number | null;
     readonly matchStatus: VehicleCandidate['matchStatus'];
     readonly existingProductId: string | null;
@@ -330,7 +329,7 @@ export function buildVehicleSpecsRecordDryRunReport(input: {
     issueExamples: base.issueExamples,
     checks: {
       authoritativeYearsValidForAllVehicles: base.vehicles.every(
-        (vehicle) => vehicle.productionYear !== null && vehicle.modelYear !== null,
+        (vehicle) => vehicle.modelYear !== null,
       ),
       vehiclesRequiringYearInference: 0,
       unknownSpecsCreated: 0,
@@ -373,7 +372,6 @@ export function buildVehicleSpecsRecordDryRunReport(input: {
       brand: vehicle.brand,
       model: vehicle.model,
       version: vehicle.version,
-      productionYear: vehicle.productionYear,
       modelYear: vehicle.modelYear,
       matchStatus: vehicle.matchStatus,
       existingProductId: vehicle.existingProductId,

@@ -11,7 +11,6 @@ type Product = {
   brand: string;
   model: string;
   version: string;
-  production_year: number;
   model_year: number;
   is_active: boolean;
 };
@@ -20,7 +19,6 @@ type MsrpRow = {
   brand: string;
   model: string;
   version: string;
-  productionYear: number;
   modelYear: number;
   msrp: number;
   month: number;
@@ -37,7 +35,10 @@ function parseEnv(source: string): Readonly<Record<string, string>> {
         const separator = line.indexOf('=');
         if (separator < 1) throw new Error('Declaração inválida em arquivo de ambiente.');
         const value = line.slice(separator + 1).trim();
-        return [line.slice(0, separator).trim(), /^(['"]).*\1$/u.test(value) ? value.slice(1, -1) : value];
+        return [
+          line.slice(0, separator).trim(),
+          /^(['"]).*\1$/u.test(value) ? value.slice(1, -1) : value,
+        ];
       }),
   );
 }
@@ -56,12 +57,14 @@ function readTarget(env: Readonly<Record<string, string>>) {
 }
 
 async function get<T>(target: { url: string; key: string }, path: string): Promise<readonly T[]> {
-  if (!path.startsWith('/rest/v1/')) throw new Error('Somente GET REST é permitido pelo reconciliador.');
+  if (!path.startsWith('/rest/v1/'))
+    throw new Error('Somente GET REST é permitido pelo reconciliador.');
   const response = await fetch(`${target.url}${path}`, {
     method: 'GET',
     headers: { apikey: target.key, Authorization: `Bearer ${target.key}` },
   });
-  if (!response.ok) throw new Error(`GET ${path}: HTTP ${response.status} ${await response.text()}`);
+  if (!response.ok)
+    throw new Error(`GET ${path}: HTTP ${response.status} ${await response.text()}`);
   return response.json() as Promise<readonly T[]>;
 }
 
@@ -69,7 +72,9 @@ const decodeXml = (value: string) =>
   value.replace(/&(#x[\da-f]+|#\d+|amp|apos|gt|lt|quot);/giu, (_match, entity: string) => {
     if (entity.startsWith('#x')) return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
     if (entity.startsWith('#')) return String.fromCodePoint(Number.parseInt(entity.slice(1), 10));
-    return ({ amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' } as const)[entity as 'amp'] ?? _match;
+    return (
+      ({ amp: '&', apos: "'", gt: '>', lt: '<', quot: '"' } as const)[entity as 'amp'] ?? _match
+    );
   });
 
 function attribute(fragment: string, name: string): string | undefined {
@@ -129,29 +134,32 @@ function parseCell(attributes: string, content: string, strings: readonly string
 }
 
 function worksheetRows(xml: string, strings: readonly string[]) {
-  return [...xml.matchAll(/<(?:\w+:)?row\s([^>]*?)>([\s\S]*?)<\/(?:\w+:)?row>/gu)].map((rowMatch) => {
-    const rowNumber = Number(attribute(rowMatch[1] ?? '', 'r'));
-    const cells = new Map<string, CellValue>();
-    for (const cellMatch of (rowMatch[2] ?? '').matchAll(
-      /<(?:\w+:)?c(\s[^>]*?)(?:\/\s*>|>([\s\S]*?)<\/(?:\w+:)?c>)/gu,
-    )) {
-      const attrs = cellMatch[1] ?? '';
-      const ref = attribute(attrs, 'r');
-      if (!ref) continue;
-      const column = /^[A-Z]+/u.exec(ref.toUpperCase())?.[0];
-      if (column) cells.set(column, parseCell(attrs, cellMatch[2] ?? '', strings));
-    }
-    return { rowNumber, cells };
-  });
+  return [...xml.matchAll(/<(?:\w+:)?row\s([^>]*?)>([\s\S]*?)<\/(?:\w+:)?row>/gu)].map(
+    (rowMatch) => {
+      const rowNumber = Number(attribute(rowMatch[1] ?? '', 'r'));
+      const cells = new Map<string, CellValue>();
+      for (const cellMatch of (rowMatch[2] ?? '').matchAll(
+        /<(?:\w+:)?c(\s[^>]*?)(?:\/\s*>|>([\s\S]*?)<\/(?:\w+:)?c>)/gu,
+      )) {
+        const attrs = cellMatch[1] ?? '';
+        const ref = attribute(attrs, 'r');
+        if (!ref) continue;
+        const column = /^[A-Z]+/u.exec(ref.toUpperCase())?.[0];
+        if (column) cells.set(column, parseCell(attrs, cellMatch[2] ?? '', strings));
+      }
+      return { rowNumber, cells };
+    },
+  );
 }
 
 const text = (value: CellValue | undefined) => String(value ?? '').trim();
-const comparisonKey = (value: string) => value.trim().replace(/\s+/gu, ' ').toLocaleLowerCase('pt-BR');
+const comparisonKey = (value: string) =>
+  value.trim().replace(/\s+/gu, ' ').toLocaleLowerCase('pt-BR');
 
-function parsePyMy(value: CellValue | undefined): { productionYear: number; modelYear: number } | null {
+function parsePyMy(value: CellValue | undefined): { modelYear: number } | null {
   const digits = text(value).replace(/\D/gu, '');
   if (!/^\d{4}$/u.test(digits)) return null;
-  return { productionYear: 2000 + Number(digits.slice(0, 2)), modelYear: 2000 + Number(digits.slice(2, 4)) };
+  return { modelYear: 2000 + Number(digits.slice(2, 4)) };
 }
 
 function monthToDate(value: CellValue | undefined): { month: number; startsOn: string } | null {
@@ -165,14 +173,21 @@ function monthToDate(value: CellValue | undefined): { month: number; startsOn: s
 
 function parseMsrpWorkbook(bytes: Uint8Array): readonly MsrpRow[] {
   const files = unzipSync(bytes);
-  const rows = worksheetRows(xmlEntry(files, workbookSheetPath(files, 'MSRP')), sharedStrings(files));
+  const rows = worksheetRows(
+    xmlEntry(files, workbookSheetPath(files, 'MSRP')),
+    sharedStrings(files),
+  );
   let identity: Omit<MsrpRow, 'excelRow' | 'msrp' | 'month'> | null = null;
   const output: MsrpRow[] = [];
   for (const row of rows) {
     const brand = text(row.cells.get('B'));
     const model = text(row.cells.get('C'));
     const version = text(row.cells.get('D'));
-    if (comparisonKey(brand) === 'brand' || comparisonKey(model) === 'model' || comparisonKey(version) === 'version') {
+    if (
+      comparisonKey(brand) === 'brand' ||
+      comparisonKey(model) === 'model' ||
+      comparisonKey(version) === 'version'
+    ) {
       identity = null;
       continue;
     }
@@ -187,20 +202,36 @@ function parseMsrpWorkbook(bytes: Uint8Array): readonly MsrpRow[] {
   return output;
 }
 
-function identityKey(row: Pick<MsrpRow, 'brand' | 'model' | 'version' | 'productionYear' | 'modelYear'>): string {
-  return [comparisonKey(row.brand), comparisonKey(row.model), comparisonKey(row.version), row.productionYear, row.modelYear].join('|');
+function identityKey(row: Pick<MsrpRow, 'brand' | 'model' | 'version' | 'modelYear'>): string {
+  return [
+    comparisonKey(row.brand),
+    comparisonKey(row.model),
+    comparisonKey(row.version),
+    row.modelYear,
+  ].join('|');
 }
 
 function sqlLiteral(value: string): string {
   return `'${value.replace(/'/gu, "''")}'`;
 }
 
-function buildApplySql(rows: readonly MatchedRow[], workbookName: string, actorId: string, expectedExisting: number): string {
+function buildApplySql(
+  rows: readonly MatchedRow[],
+  workbookName: string,
+  actorId: string,
+  expectedExisting: number,
+): string {
   const tuples = rows.map((row) => {
     const snapshot = JSON.stringify({
-      kind: 'excel_msrp_baseline', workbook: workbookName, sheet: 'MSRP', excel_row: row.excelRow,
-      source_month: row.month, brand: row.brand, model: row.model, version: row.version,
-      production_year: row.productionYear, model_year: row.modelYear,
+      kind: 'excel_msrp_baseline',
+      workbook: workbookName,
+      sheet: 'MSRP',
+      excel_row: row.excelRow,
+      source_month: row.month,
+      brand: row.brand,
+      model: row.model,
+      version: row.version,
+      model_year: row.modelYear,
     });
     return `(${row.productId}, ${row.msrp.toFixed(2)}, ${sqlLiteral(row.startsOn)}, ${sqlLiteral(snapshot)}::jsonb, ${sqlLiteral(`excel-msrp:${row.productId}:${row.month}`)})`;
   });
@@ -209,8 +240,12 @@ function buildApplySql(rows: readonly MatchedRow[], workbookName: string, actorI
 
 async function main(): Promise<void> {
   const root = resolve(__dirname, '../..');
-  const workbookArg = process.argv.find((arg) => arg.startsWith('--workbook='))?.slice('--workbook='.length);
-  const actorArg = process.argv.find((arg) => arg.startsWith('--actor-id='))?.slice('--actor-id='.length) ?? process.env.MSRP_IMPORT_ACTOR_ID;
+  const workbookArg = process.argv
+    .find((arg) => arg.startsWith('--workbook='))
+    ?.slice('--workbook='.length);
+  const actorArg =
+    process.argv.find((arg) => arg.startsWith('--actor-id='))?.slice('--actor-id='.length) ??
+    process.env.MSRP_IMPORT_ACTOR_ID;
   const workbookPath = resolve(root, workbookArg || DEFAULT_WORKBOOK);
   const workbookName = basename(workbookPath);
   const [envText, workbookBytes] = await Promise.all([
@@ -219,13 +254,24 @@ async function main(): Promise<void> {
   ]);
   const target = readTarget(parseEnv(envText));
   const [products, existingPrices] = await Promise.all([
-    get<Product>(target, '/rest/v1/products?select=id,brand,model,version,production_year,model_year,is_active&is_active=eq.true&limit=2000'),
-    get<{ id: number; published_by: string | null }>(target, '/rest/v1/product_public_prices?select=id,published_by&limit=2000'),
+    get<Product>(
+      target,
+      '/rest/v1/products?select=id,brand,model,version,model_year,is_active&is_active=eq.true&limit=2000',
+    ),
+    get<{ id: number; published_by: string | null }>(
+      target,
+      '/rest/v1/product_public_prices?select=id,published_by&limit=2000',
+    ),
   ]);
   const sourceRows = parseMsrpWorkbook(workbookBytes);
   const productsByIdentity = new Map<string, Product[]>();
   for (const product of products) {
-    const key = identityKey({ brand: product.brand, model: product.model, version: product.version, productionYear: product.production_year, modelYear: product.model_year });
+    const key = identityKey({
+      brand: product.brand,
+      model: product.model,
+      version: product.version,
+      modelYear: product.model_year,
+    });
     productsByIdentity.set(key, [...(productsByIdentity.get(key) ?? []), product]);
   }
 
@@ -234,9 +280,19 @@ async function main(): Promise<void> {
   const rawMatches: MatchedRow[] = [];
   for (const row of sourceRows) {
     const candidates = productsByIdentity.get(identityKey(row)) ?? [];
-    if (candidates.length === 0) { unmatched.push(row); continue; }
-    if (candidates.length > 1) { ambiguous.push(row); continue; }
-    rawMatches.push({ ...row, productId: candidates[0]!.id, startsOn: monthToDate(row.month)!.startsOn });
+    if (candidates.length === 0) {
+      unmatched.push(row);
+      continue;
+    }
+    if (candidates.length > 1) {
+      ambiguous.push(row);
+      continue;
+    }
+    rawMatches.push({
+      ...row,
+      productId: candidates[0]!.id,
+      startsOn: monthToDate(row.month)!.startsOn,
+    });
   }
 
   const deduped = new Map<string, MatchedRow>();
@@ -245,11 +301,16 @@ async function main(): Promise<void> {
   for (const row of rawMatches) {
     const key = `${row.productId}|${row.month}`;
     const current = deduped.get(key);
-    if (!current) { deduped.set(key, row); continue; }
+    if (!current) {
+      deduped.set(key, row);
+      continue;
+    }
     if (current.msrp === row.msrp) duplicateRows.push(row);
     else conflicts.push({ current, incoming: row });
   }
-  const matched = [...deduped.values()].sort((a, b) => a.productId - b.productId || a.month - b.month);
+  const matched = [...deduped.values()].sort(
+    (a, b) => a.productId - b.productId || a.month - b.month,
+  );
   const report = {
     target: STAGING_REF,
     workbook: workbookName,
@@ -277,13 +338,21 @@ async function main(): Promise<void> {
   ]);
   console.log(JSON.stringify(report, null, 2));
   if (ambiguous.length || conflicts.length) {
-    throw new Error('Dry-run bloqueado: existem matches ambíguos ou conflitos de MSRP para produto/mês.');
+    throw new Error(
+      'Dry-run bloqueado: existem matches ambíguos ou conflitos de MSRP para produto/mês.',
+    );
   }
   if (actorArg) {
-    await writeFile(resolve(outDir, 'apply.sql'), buildApplySql(matched, workbookName, actorArg, existingPrices.length), 'utf8');
+    await writeFile(
+      resolve(outDir, 'apply.sql'),
+      buildApplySql(matched, workbookName, actorArg, existingPrices.length),
+      'utf8',
+    );
     console.log(`SQL transacional gerado em ${resolve(outDir, 'apply.sql')}`);
   } else {
-    console.log('Dry-run concluído. Para gerar apply.sql, informe --actor-id=<uuid> ou MSRP_IMPORT_ACTOR_ID.');
+    console.log(
+      'Dry-run concluído. Para gerar apply.sql, informe --actor-id=<uuid> ou MSRP_IMPORT_ACTOR_ID.',
+    );
   }
 }
 

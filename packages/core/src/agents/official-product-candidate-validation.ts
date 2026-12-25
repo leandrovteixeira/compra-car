@@ -38,7 +38,6 @@ export function isOfficialProductCandidate(value: unknown): value is OfficialPro
         c.engineDisplacement > 0 &&
         c.engineDisplacement <= 20)) &&
     (c.propulsion === null || ['ICE', 'MHEV', 'HEV', 'PHEV', 'BEV'].includes(c.propulsion)) &&
-    year(c.productionYear) &&
     year(c.modelYear) &&
     Number.isFinite(c.confidence) &&
     c.confidence >= 0 &&

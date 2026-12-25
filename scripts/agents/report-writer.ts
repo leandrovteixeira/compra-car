@@ -59,10 +59,8 @@ function details(item: MatchedProductCandidate | NewProductFinding): string {
         ['Transmission', c.transmission],
         ['Drivetrain', c.drivetrain],
         [
-          'Observed PY/MY',
-          (c.yearObservations ?? [c])
-            .map((y) => String(y.productionYear ?? '—') + '/' + String(y.modelYear ?? '—'))
-            .join(', '),
+          'Observed MY',
+          (c.yearObservations ?? [c]).map((y) => String(y.modelYear ?? '—')).join(', '),
         ],
         ['Match mode', item.matchMode],
         ['Confidence', c.confidence.toFixed(2)],
@@ -82,7 +80,7 @@ function details(item: MatchedProductCandidate | NewProductFinding): string {
       ? item.matchedMmvIdentities.flatMap((mmv) => [
           '- ' + cell(mmv.brand + ' ' + mmv.model + ' / ' + mmv.canonicalVersionLabel),
           '',
-          'Associated product rows (PY/MY observations):',
+          'Associated product rows (MY observations):',
           '',
           ...mmv.productRows.map(
             (p) =>
@@ -90,8 +88,6 @@ function details(item: MatchedProductCandidate | NewProductFinding): string {
               cell(
                 p.id +
                   ' / ' +
-                  p.productionYear +
-                  '/' +
                   p.modelYear +
                   ' / Active: ' +
                   p.isActive +
@@ -128,7 +124,7 @@ function modelDetails(item: NewProductFinding): string {
     '',
     'Resolved official variants (unresolved observations retain their warnings):',
     '',
-    '| Official version | Trim | Powertrain | Engine (L) | Propulsion | Transmission | Drivetrain | PY/MY | Confidence | Warnings |',
+    '| Official version | Trim | Powertrain | Engine (L) | Propulsion | Transmission | Drivetrain | MY | Confidence | Warnings |',
     '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
     ...item.variants.map(
       (c) =>
@@ -141,7 +137,7 @@ function modelDetails(item: NewProductFinding): string {
           c.propulsion,
           c.transmission,
           c.drivetrain,
-          String(c.productionYear ?? '—') + '/' + String(c.modelYear ?? '—'),
+          String(c.modelYear ?? '—'),
           c.confidence.toFixed(2),
           (c.extractionWarnings ?? []).join(', ') || null,
         ]

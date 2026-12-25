@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { getCatalogVehicles } from '@/app/actions/catalog';
-import { formatProductionModelYears } from '@/application/catalog/vehicle-presentation';
+import { formatModelYear } from '@/application/catalog/vehicle-presentation';
 import {
   EMPTY_VEHICLE_SELECTION,
   addSelectedVehicle,
@@ -18,8 +18,7 @@ import { APP_NAME } from '@/config/app-identity';
 const EMPTY_VEHICLES: readonly CatalogVehicleDto[] = [];
 
 function vehicleIdentity(vehicle: CatalogVehicleDto): string {
-  return `${vehicle.brand} ${vehicle.model} · ${vehicle.version} · ${formatProductionModelYears(
-    vehicle.productionYear,
+  return `${vehicle.brand} ${vehicle.model} · ${vehicle.version} · ${formatModelYear(
     vehicle.modelYear,
   )}`;
 }
@@ -148,8 +147,7 @@ export function VehicleSelection({ limit = 3 }: { readonly limit?: number }) {
                 </p>
               ) : limitReached ? (
                 <p className="px-3 py-3 text-sm text-text-muted">
-                  Limite de {limit} veículos atingido. Remova um para escolher
-                  outro.
+                  Limite de {limit} veículos atingido. Remova um para escolher outro.
                 </p>
               ) : results.length === 0 ? (
                 <p className="px-3 py-3 text-sm text-text-muted">Nenhum veículo encontrado.</p>
@@ -166,8 +164,7 @@ export function VehicleSelection({ limit = 3 }: { readonly limit?: number }) {
                           {vehicle.model} · {vehicle.version}
                         </span>
                         <span className="mt-0.5 block text-xs text-text-muted">
-                          {vehicle.brand} ·{' '}
-                          {formatProductionModelYears(vehicle.productionYear, vehicle.modelYear)}
+                          {vehicle.brand} · {formatModelYear(vehicle.modelYear)}
                         </span>
                       </button>
                     </li>
@@ -208,7 +205,7 @@ export function VehicleSelection({ limit = 3 }: { readonly limit?: number }) {
                       </span>
                       <span className="hidden sm:inline">{identity}</span>
                       <span className="block text-xs font-normal text-text-muted sm:hidden">
-                        {formatProductionModelYears(vehicle.productionYear, vehicle.modelYear)}
+                        {formatModelYear(vehicle.modelYear)}
                       </span>
                     </p>
                     {index === 0 ? (

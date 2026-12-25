@@ -27,7 +27,6 @@ function vehicle(id: string, overrides: Partial<Vehicle> = {}): Vehicle {
       model: 'Modelo',
       version: `Versão ${id}`,
       modelYear: '2026',
-      productionYear: '2025',
       isActive: true,
       isPublic: true,
     }),
@@ -82,13 +81,12 @@ describe('Vehicle', () => {
       model: ' Modelo ',
       version: ' Versão ',
       modelYear: ' 2026 ',
-      productionYear: ' 2025 ',
       isActive: true,
       isPublic: true,
     });
 
     expect(created.id).toBe('vehicle-1');
-    expect(created.displayName).toBe('Marca Modelo Versão 2025 2026');
+    expect(created.displayName).toBe('Marca Modelo Versão 2026');
   });
 
   it('rejeita campos obrigatórios vazios', () => {
@@ -99,7 +97,6 @@ describe('Vehicle', () => {
         model: 'Modelo',
         version: 'Versão',
         modelYear: '2026',
-        productionYear: '2025',
         isActive: true,
         isPublic: true,
       }),

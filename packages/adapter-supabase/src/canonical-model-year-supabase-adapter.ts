@@ -28,13 +28,6 @@ function integer(row: Row, key: string): number {
   if (!Number.isInteger(value)) throw new Error('INVALID_MODEL_YEAR_ROW');
   return value;
 }
-function optionalInteger(row: Row, key: string): number | null {
-  const raw = row[key];
-  if (raw === null || raw === undefined) return null;
-  const value = Number(raw);
-  if (!Number.isInteger(value)) throw new Error('INVALID_MODEL_YEAR_ROW');
-  return value;
-}
 
 function modelYear(row: Row): CanonicalMmvModelYear {
   const status = text(row, 'status');
@@ -48,7 +41,6 @@ function modelYear(row: Row): CanonicalMmvModelYear {
   return {
     id: text(row, 'id'),
     mmvId: text(row, 'mmv_id'),
-    productionYear: optionalInteger(row, 'production_year'),
     modelYear: integer(row, 'model_year'),
     status: status as ModelYearStatus,
     confidence,
@@ -65,17 +57,19 @@ export class CanonicalModelYearSupabaseAdapter implements CanonicalMmvModelYearR
     assertLegacyServerRuntime();
   }
 
-  async listModelYears(filters: {
-    readonly mmvId?: string;
-    readonly status?: ModelYearStatus;
-  } = {}): Promise<readonly CanonicalMmvModelYear[]> {
+  async listModelYears(
+    filters: {
+      readonly mmvId?: string;
+      readonly status?: ModelYearStatus;
+    } = {},
+  ): Promise<readonly CanonicalMmvModelYear[]> {
     const rows: Row[] = [];
     for (;;) {
       let query = this.client
         .from('catalog_mmv_model_years')
         .select('*')
         .order('model_year', { ascending: false })
-        .order('production_year', { ascending: false })
+
         .range(rows.length, rows.length + 499);
       if (filters.mmvId) query = query.eq('mmv_id', filters.mmvId);
       if (filters.status) query = query.eq('status', filters.status);

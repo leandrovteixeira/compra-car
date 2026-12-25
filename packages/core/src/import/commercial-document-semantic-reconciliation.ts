@@ -68,7 +68,6 @@ export interface SemanticDocumentaryRecipient {
     readonly brand: string;
     readonly model: string;
     readonly version?: string;
-    readonly productionYear?: number;
     readonly modelYear?: number;
     readonly rawYearText?: string;
     readonly evidence: CommercialDocumentFact['evidence'];
@@ -335,7 +334,6 @@ export function reconcileCommercialDocumentSemantics(
         brand: item.value.brand,
         model: item.value.model,
         ...(item.value.version ? { version: item.value.version } : {}),
-        ...(item.value.productionYear ? { productionYear: item.value.productionYear } : {}),
         ...(item.value.modelYear ? { modelYear: item.value.modelYear } : {}),
         ...(item.value.rawYearText ? { rawYearText: item.value.rawYearText } : {}),
         evidence: structuredClone(item.value.evidence),

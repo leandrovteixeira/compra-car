@@ -18,7 +18,6 @@ const base: OfficialProductCandidate = {
   propulsion: null,
   transmission: null,
   drivetrain: null,
-  productionYear: null,
   modelYear: null,
   confidence: 0.95,
   evidence: [
@@ -66,9 +65,7 @@ describe('MMV current discovery identity', () => {
     };
 
     expect(mmvDiscoveryIdentityKey(mhev)).toBe(mmvDiscoveryIdentityKey(diesel));
-    expect(
-      mmvDiscoveryIdentityKey(mhev, { includeCommercialPowertrain: true }),
-    ).not.toBe(
+    expect(mmvDiscoveryIdentityKey(mhev, { includeCommercialPowertrain: true })).not.toBe(
       mmvDiscoveryIdentityKey(diesel, { includeCommercialPowertrain: true }),
     );
     expect(projectMmvDiscoveryIdentity(mhev).officialVersionLabel).toBe('Overland');

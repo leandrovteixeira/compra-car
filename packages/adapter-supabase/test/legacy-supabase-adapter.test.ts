@@ -348,9 +348,7 @@ describe('LegacySupabaseAdapter', () => {
     expect(calls).toEqual([
       {
         table: 'products',
-        operations: [
-          'select:id,brand,model,version,model_year,production_year,is_active,is_public',
-        ],
+        operations: ['select:id,brand,model,version,model_year,is_active,is_public'],
       },
     ]);
   });
@@ -372,7 +370,7 @@ describe('LegacySupabaseAdapter', () => {
       }),
     ).resolves.toEqual([expect.objectContaining({ id: '1' })]);
     expect(calls[0]?.operations).toEqual([
-      'select:id,brand,model,version,model_year,production_year,is_active,is_public',
+      'select:id,brand,model,version,model_year,is_active,is_public',
       'ilike:model:%corolla%',
       'ilike:brand:%toyota%',
       'ilike:version:%xrx%',
@@ -399,14 +397,11 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla Cross',
         version: 'XRX',
         modelYear: 2026,
-        productionYear: 2025,
         isActive: true,
         isPublic: true,
       }),
     ).resolves.toBe(true);
-    expect(calls[0]?.operations).toEqual(
-      expect.arrayContaining(['eq:model_year:2026', 'eq:production_year:2025']),
-    );
+    expect(calls[0]?.operations).toEqual(expect.arrayContaining(['eq:model_year:2026']));
   });
 
   it('carrega um produto administrativo por ID e retorna null quando ele não existe', async () => {
@@ -419,7 +414,6 @@ describe('LegacySupabaseAdapter', () => {
       model: 'Modelo',
       version: 'Versão',
       modelYear: 2026,
-      productionYear: 2025,
       isActive: true,
       isPublic: true,
     });
@@ -442,7 +436,6 @@ describe('LegacySupabaseAdapter', () => {
           model: 'Corolla',
           version: 'XRX',
           modelYear: 2026,
-          productionYear: 2025,
           isActive: true,
           isPublic: true,
         },
@@ -478,7 +471,6 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla Cross',
         version: 'XRX',
         modelYear: 2026,
-        productionYear: 2025,
         isActive: true,
         isPublic: false,
       }),
@@ -489,7 +481,6 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla Cross',
         version: 'XRX',
         model_year: 2026,
-        production_year: 2025,
         is_active: true,
         is_public: false,
       },
@@ -518,7 +509,6 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla',
         version: 'XRX',
         modelYear: 2026,
-        productionYear: 2025,
         isActive: false,
         isPublic: false,
       }),
@@ -554,7 +544,6 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla',
         version: 'XRX',
         modelYear: 2026,
-        productionYear: 2025,
         isActive: true,
         isPublic: false,
       }),
@@ -566,7 +555,6 @@ describe('LegacySupabaseAdapter', () => {
         model: 'Corolla',
         version: 'XRX',
         model_year: 2026,
-        production_year: 2025,
         is_active: true,
         is_public: false,
         updated_at: expect.any(String),

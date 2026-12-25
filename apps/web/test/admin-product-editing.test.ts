@@ -17,7 +17,6 @@ function formData(overrides: Readonly<Record<string, string>> = {}): FormData {
     model: 'corolla   cross',
     version: 'xrx',
     modelYear: '2026',
-    productionYear: '2025',
     isActive: 'true',
     isPublic: 'true',
     ...overrides,
@@ -67,7 +66,6 @@ describe('administrative product editing', () => {
           model: 'Corolla',
           version: 'XRX',
           modelYear: 2026,
-          productionYear: 2025,
           isActive: true,
           isPublic: false,
         })),
@@ -77,7 +75,6 @@ describe('administrative product editing', () => {
       model: 'Corolla',
       version: 'XRX',
       modelYear: '2026',
-      productionYear: '2025',
       isActive: true,
       isPublic: false,
     });
@@ -113,7 +110,6 @@ describe('administrative product editing', () => {
         model: 'Corolla cross',
         version: 'Xrx',
         modelYear: '2026',
-        productionYear: '2025',
         isActive: true,
         isPublic: true,
       },
@@ -142,7 +138,7 @@ describe('administrative product editing', () => {
     expect(result).toEqual(
       expect.objectContaining({
         status: 'error',
-        message: 'Já existe um veículo Toyota Corolla cross Xrx 2025/2026 cadastrado.',
+        message: 'Já existe um veículo Toyota Corolla cross Xrx 2026 cadastrado.',
       }),
     );
   });
@@ -159,7 +155,7 @@ describe('administrative product editing', () => {
     expect(form).toContain('disabled={pending}');
     expect(form).toContain('role="status"');
     expect(form).toContain('href={`/admin/products/${productId}/edit`}');
-    expect(list).toContain('href={`/admin/products/${product.id}/edit`}');
+    expect(list).toContain("start(product, 'edit')");
     expect(list).toContain('Editar');
   });
 });

@@ -30,7 +30,6 @@ export async function executeAdminProductCreation(
         model: String(formData.get('model') ?? ''),
         version: String(formData.get('version') ?? ''),
         modelYear: String(formData.get('modelYear') ?? ''),
-        productionYear: String(formData.get('productionYear') ?? ''),
         isActive: false,
         isPublic: false,
       },

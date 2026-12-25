@@ -433,7 +433,7 @@ describe('CommercialDocumentExtraction/1', () => {
     expectInvalid({
       ...fixture,
       vehicleIdentities: fixture.vehicleIdentities.map((vehicle, index) =>
-        index === 0 ? { ...vehicle, productionYear: 1700 } : vehicle,
+        index === 0 ? { ...vehicle, modelYear: 1800 } : vehicle,
       ),
     });
   });

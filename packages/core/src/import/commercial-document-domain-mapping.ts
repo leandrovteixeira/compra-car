@@ -883,12 +883,8 @@ export function mapCommercialDocumentToDomain(
           value: identity.modelYear ? String(identity.modelYear) : null,
           meta: structuredClone(mmvMeta),
         },
-        productionYear: {
-          value: identity.productionYear ? String(identity.productionYear) : null,
-          meta: structuredClone(mmvMeta),
-        },
         externalCodes: [],
-        ...(identity.rawYearText && (!identity.productionYear || !identity.modelYear)
+        ...(identity.rawYearText && !identity.modelYear
           ? {
               variantRestrictions: [
                 annotatedString(
@@ -948,10 +944,10 @@ export function mapCommercialDocumentToDomain(
 
   rows.sort((left, right) =>
     compare(
-      ['brand', 'model', 'version', 'productionYear', 'modelYear']
+      ['brand', 'model', 'version', 'modelYear']
         .map((field) => String(((left.mmv as JsonObject)[field] as JsonObject).value ?? ''))
         .join('\u0000'),
-      ['brand', 'model', 'version', 'productionYear', 'modelYear']
+      ['brand', 'model', 'version', 'modelYear']
         .map((field) => String(((right.mmv as JsonObject)[field] as JsonObject).value ?? ''))
         .join('\u0000'),
     ),

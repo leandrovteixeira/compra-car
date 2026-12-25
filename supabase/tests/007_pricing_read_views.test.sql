@@ -237,16 +237,15 @@ update public.profiles
    set role = 'admin', status = 'active', accepted_at = now()
  where id = 'a2000000-0000-4000-8000-000000000001';
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
-) values
-  (2110000201, 'Read Brand', 'Current Model', 'A', 2026, 2026, true, false),
-  (2110000202, 'Read Brand', 'Future Model', 'B', 2026, 2026, true, false),
-  (2110000203, 'Read Brand', 'Transition Model', 'C', 2026, 2026, true, false),
-  (2110000204, 'Read Brand', 'Draft Model', 'D', 2026, 2026, true, false),
-  (2110000205, 'Read Brand', 'Review Model', 'E', 2026, 2026, true, false),
-  (2110000206, 'Read Brand', 'Archived Model', 'F', 2026, 2026, true, false),
-  (2110000207, 'Read Brand', 'No Price Model', 'G', 2026, 2026, true, false);
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
+) values (2110000201, 'Read Brand', 'Current Model', 'A', 2026, true, false),
+  (2110000202, 'Read Brand', 'Future Model', 'B', 2026, true, false),
+  (2110000203, 'Read Brand', 'Transition Model', 'C', 2026, true, false),
+  (2110000204, 'Read Brand', 'Draft Model', 'D', 2026, true, false),
+  (2110000205, 'Read Brand', 'Review Model', 'E', 2026, true, false),
+  (2110000206, 'Read Brand', 'Archived Model', 'F', 2026, true, false),
+  (2110000207, 'Read Brand', 'No Price Model', 'G', 2026, true, false);
 
 insert into public.product_public_prices (
   id, product_id, amount, starts_on, status, source_type, published_at, published_by

@@ -420,7 +420,6 @@ describe('Import processing foundation', () => {
       model: 'EX5',
       version: 'Pro',
       modelYear: '2026',
-      productionYear: '2025',
       externalCodes: ['MVS-10'],
     },
     {
@@ -429,7 +428,6 @@ describe('Import processing foundation', () => {
       model: 'EX5',
       version: 'Max',
       modelYear: '2026',
-      productionYear: '2025',
       externalCodes: ['MVS-20'],
     },
   ];
@@ -456,7 +454,6 @@ describe('Import processing foundation', () => {
           model: '?',
           version: '?',
           modelYear: '?',
-          productionYear: '?',
           externalCodes: ['mvs-10'],
         },
         catalog,
@@ -469,7 +466,6 @@ describe('Import processing foundation', () => {
           model: 'EX5',
           version: 'Pro',
           modelYear: '2026',
-          productionYear: '2025',
         },
         catalog,
       ),
@@ -477,16 +473,11 @@ describe('Import processing foundation', () => {
   });
   it('keeps token candidates as suggestions and reports no match', () => {
     expect(
-      matchProduct(
-        { brand: 'Geely', model: 'EX5', version: '', modelYear: '2026', productionYear: '2025' },
-        catalog,
-      ).status,
+      matchProduct({ brand: 'Geely', model: 'EX5', version: '', modelYear: '2026' }, catalog)
+        .status,
     ).not.toBe('confirmed');
     expect(
-      matchProduct(
-        { brand: 'Outra', model: 'Nada', version: 'X', modelYear: '2026', productionYear: '2025' },
-        catalog,
-      ),
+      matchProduct({ brand: 'Outra', model: 'Nada', version: 'X', modelYear: '2026' }, catalog),
     ).toEqual({ status: 'unmatched', candidates: [] });
   });
   it('never confirms an incomplete year key from token similarity', () => {
@@ -497,7 +488,6 @@ describe('Import processing foundation', () => {
           model: 'EX5',
           version: 'Pro',
           modelYear: '',
-          productionYear: '',
         },
         catalog,
       ),

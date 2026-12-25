@@ -222,7 +222,12 @@ describe('seller publication and generation boundaries', () => {
 
   it('retains an expired MSRP and its source for public comparisons', async () => {
     state.tables.vw_current_product_public_prices = [
-      { product_id: 1, amount: '129900', price_status: 'LAST_KNOWN', source: 'https://example.org' },
+      {
+        product_id: 1,
+        amount: '129900',
+        price_status: 'LAST_KNOWN',
+        source: 'https://example.org',
+      },
     ];
     expect((await loadSellerModelScore(1, 5)).selected).toMatchObject({
       price: 129900,
@@ -384,7 +389,6 @@ describe('admin status persistence and catalog invalidation', () => {
       brand: 'BYD',
       model: 'Dolphin',
       version: 'V1',
-      productionYear: '2026',
       modelYear: '2027',
       isActive: String(isPublic),
       isPublic: String(isPublic),

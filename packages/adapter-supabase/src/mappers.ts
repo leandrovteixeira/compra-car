@@ -31,13 +31,17 @@ export function mapLegacyProductToVehicle(row: LegacyProductRow): Vehicle {
     model: requiredText(row.model, 'products.model', row.id),
     version: requiredText(row.version, 'products.version', row.id),
     modelYear: requiredText(row.model_year, 'products.model_year', row.id),
-    productionYear: requiredText(row.production_year, 'products.production_year', row.id),
     isActive: row.is_active === true,
     isPublic: row.is_public === true,
   });
 }
 
-function localized(primary: string | null | undefined, fallback: string | null, field: string, id: unknown): string {
+function localized(
+  primary: string | null | undefined,
+  fallback: string | null,
+  field: string,
+  id: unknown,
+): string {
   return primary?.trim() || requiredText(fallback, field, id);
 }
 
@@ -62,7 +66,12 @@ export function mapLegacySpecToComparisonItem(row: LegacySpecRow): ComparisonIte
     code: requiredText(row.code, 'specs.code', row.id),
     type: row.type,
     category: localized(row.group_name_pt, row.group_name, 'specs.group_name', row.id),
-    equipmentGroup: localized(row.equipment_group_pt, row.equipment_group, 'specs.equipment_group', row.id),
+    equipmentGroup: localized(
+      row.equipment_group_pt,
+      row.equipment_group,
+      'specs.equipment_group',
+      row.id,
+    ),
     specSet: localized(row.spec_set_pt, row.spec_set, 'specs.spec_set', row.id),
     label: localized(row.display_pt, row.detail_pt?.trim() || row.detail, 'specs.detail', row.id),
     unit: row.type === 'numeric' && row.unit?.trim() ? row.unit.trim() : null,

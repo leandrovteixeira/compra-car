@@ -59,7 +59,6 @@ export interface ProductMatchCandidate {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly externalCodes: readonly string[];
 }
 export interface ProductMatchInput {
@@ -67,7 +66,6 @@ export interface ProductMatchInput {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly externalCodes?: readonly string[];
 }
 export type ProductMatchResult =
@@ -100,11 +98,9 @@ export function matchProduct(
       return { status: 'confirmed', selected: exactCode[0]!, method: 'external_code' };
     if (exactCode.length > 1) return { status: 'ambiguous', candidates: exactCode };
   }
-  const key = [input.brand, input.model, input.version, input.modelYear, input.productionYear].map(
-    normalize,
-  );
+  const key = [input.brand, input.model, input.version, input.modelYear].map(normalize);
   const exact = catalog.filter((product) =>
-    [product.brand, product.model, product.version, product.modelYear, product.productionYear]
+    [product.brand, product.model, product.version, product.modelYear]
       .map(normalize)
       .every((part, index) => part === key[index]),
   );
@@ -129,7 +125,7 @@ const object = (value: unknown, field: string): JsonObject => {
 };
 const fieldValue = (payload: JsonObject, field: string): string => {
   const wrapper = object(object(payload.mmv, 'mmv')[field], `mmv.${field}`);
-  if (wrapper.value === null && (field === 'modelYear' || field === 'productionYear')) return '';
+  if (wrapper.value === null && field === 'modelYear') return '';
   if (typeof wrapper.value !== 'string' || !wrapper.value.trim())
     throw new Error(`mmv.${field}.value inválido.`);
   return wrapper.value.trim();
@@ -386,7 +382,6 @@ export function prepareCommercialLetterRows(
       model: fieldValue(raw, 'model'),
       version: fieldValue(raw, 'version'),
       modelYear: fieldValue(raw, 'modelYear'),
-      productionYear: fieldValue(raw, 'productionYear'),
       externalCodes,
     };
     const period = object(raw.commercialPeriod, 'commercialPeriod');
@@ -407,7 +402,6 @@ export function prepareCommercialLetterRows(
       matchInput.model,
       matchInput.version,
       matchInput.modelYear,
-      matchInput.productionYear,
       String(period.competence ?? ''),
       String(object(period.startsOn, 'startsOn').value ?? ''),
       String(object(period.endsOn, 'endsOn').value ?? ''),
@@ -498,13 +492,9 @@ export function enrichCommercialLetterRow(
         : 'normalized_tokens';
   const candidates = candidateProducts.slice(0, 10).map((candidate) => ({
     productId: Number(candidate.id),
-    displayName: [
-      candidate.brand,
-      candidate.model,
-      candidate.version,
-      candidate.productionYear,
-      candidate.modelYear,
-    ].join(' '),
+    displayName: [candidate.brand, candidate.model, candidate.version, candidate.modelYear].join(
+      ' ',
+    ),
     matchMethod,
     score: selected ? 100 : 70,
   }));
@@ -522,13 +512,7 @@ export function enrichCommercialLetterRow(
       selectedBy: selected ? 'system' : 'none',
       candidates,
       expectedProductFingerprint: selected
-        ? [
-            selected.brand,
-            selected.model,
-            selected.version,
-            selected.modelYear,
-            selected.productionYear,
-          ].join('|')
+        ? [selected.brand, selected.model, selected.version, selected.modelYear].join('|')
         : null,
       issueIds: issueId ? [issueId] : [],
     },

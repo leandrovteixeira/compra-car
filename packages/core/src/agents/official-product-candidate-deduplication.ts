@@ -27,19 +27,12 @@ function merge(a: OfficialProductCandidate, b: OfficialProductCandidate): Offici
     ...officialCandidateTextFields,
     'propulsion',
     'engineDisplacement',
-    'productionYear',
     'modelYear',
   ] as const;
   const conflict = fields.some((field) => {
     const left = a[field],
       right = b[field];
-    if (
-      left === null ||
-      right === null ||
-      field === 'productionYear' ||
-      field === 'modelYear' ||
-      field === 'engineLabel'
-    )
+    if (left === null || right === null || field === 'modelYear' || field === 'engineLabel')
       return false;
     if (field === 'engineDisplacement')
       return !compatibleEngineDisplacement(left as number, right as number);
@@ -57,8 +50,7 @@ function merge(a: OfficialProductCandidate, b: OfficialProductCandidate): Offici
   const result = { ...a };
   for (const field of fields)
     Object.assign(result, {
-      [field]:
-        field === 'productionYear' || field === 'modelYear' ? a[field] : (a[field] ?? b[field]),
+      [field]: field === 'modelYear' ? a[field] : (a[field] ?? b[field]),
     });
   return {
     ...result,
@@ -70,7 +62,6 @@ function merge(a: OfficialProductCandidate, b: OfficialProductCandidate): Offici
             (c) =>
               c.yearObservations ?? [
                 {
-                  productionYear: c.productionYear,
                   modelYear: c.modelYear,
                 },
               ],

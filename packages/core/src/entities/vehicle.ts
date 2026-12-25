@@ -11,7 +11,6 @@ export interface Vehicle {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly displayName: VehicleDisplayName;
   readonly isActive: boolean;
   readonly isPublic: boolean;
@@ -23,7 +22,6 @@ export interface CreateVehicleInput {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly displayName?: string;
   readonly isActive: boolean;
   readonly isPublic: boolean;
@@ -44,8 +42,7 @@ export function createVehicle(input: CreateVehicleInput): Vehicle {
   const model = requiredText(input.model, 'model');
   const version = requiredText(input.version, 'version');
   const modelYear = requiredText(input.modelYear, 'modelYear');
-  const productionYear = requiredText(input.productionYear, 'productionYear');
-  const derivedDisplayName = [brand, model, version, productionYear, modelYear].join(' ');
+  const derivedDisplayName = [brand, model, version, modelYear].join(' ');
 
   return Object.freeze({
     id: createVehicleId(input.id),
@@ -53,8 +50,7 @@ export function createVehicle(input: CreateVehicleInput): Vehicle {
     model,
     version,
     modelYear,
-    productionYear,
-    displayName: createVehicleDisplayName(input.displayName ?? derivedDisplayName),
+    displayName: createVehicleDisplayName(derivedDisplayName),
     isActive: input.isActive,
     isPublic: input.isPublic,
   });

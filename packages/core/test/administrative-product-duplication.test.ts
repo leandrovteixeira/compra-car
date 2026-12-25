@@ -13,7 +13,6 @@ const input: AdministrativeVehicleInput = {
   model: 'Corolla Cross',
   version: 'XRX',
   modelYear: 2027,
-  productionYear: 2026,
   isActive: true,
   isPublic: true,
 };
@@ -44,7 +43,6 @@ function repository(
             model: 'Corolla Cross',
             version: 'XRX',
             modelYear: 2026,
-            productionYear: 2025,
             isActive: true,
             isPublic: true,
           }

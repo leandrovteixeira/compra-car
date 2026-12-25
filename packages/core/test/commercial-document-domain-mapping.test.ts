@@ -114,9 +114,9 @@ describe('Sprint 10C.3E deterministic Domain Mapping', () => {
     },
   );
 
-  it('preserves separate PY/MY and permits both to be absent', () => {
+  it('preserves explicit MY and permits it to be absent', () => {
     const present = mapCommercialDocumentToDomain(inputFrom()).rows[0] as Record<string, any>;
-    expect(present.mmv.productionYear.value).toBe('2025');
+    expect(present.mmv).not.toHaveProperty('productionYear');
     expect(present.mmv.modelYear.value).toBe('2026');
     const input = inputFrom();
     const semantic = clone(input.semanticDocument);
@@ -129,7 +129,7 @@ describe('Sprint 10C.3E deterministic Domain Mapping', () => {
     }).rows.find(
       (row: any) => row.mmv.version.value === vehicle.vehicleIdentity!.version,
     ) as Record<string, any>;
-    expect(missing.mmv.productionYear.value).toBeNull();
+    expect(missing.mmv).not.toHaveProperty('productionYear');
     expect(missing.mmv.modelYear.value).toBeNull();
   });
 

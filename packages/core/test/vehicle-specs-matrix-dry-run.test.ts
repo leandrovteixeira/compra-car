@@ -60,7 +60,6 @@ const existing: readonly ExistingProductIdentity[] = [
     brand: 'Toyota',
     model: 'Corolla cross',
     version: 'Xrx',
-    productionYear: 2025,
     modelYear: 2026,
   },
 ];
@@ -117,7 +116,6 @@ describe('vehicle specs matrix dry-run', () => {
   ])('parses conservative year pair %s', (source, productionYear, modelYear) => {
     expect(parseVehicleYears(source)).toEqual({
       ok: true,
-      productionYear,
       modelYear,
       corrected: false,
     });
@@ -126,7 +124,6 @@ describe('vehicle specs matrix dry-run', () => {
   it('corrects 2.526 only with unequivocal evidence and reviews conflicts', () => {
     expect(parseVehicleYears('2.526', 'Veículo 2026')).toEqual({
       ok: true,
-      productionYear: 2026,
       modelYear: 2026,
       corrected: true,
     });
@@ -500,7 +497,6 @@ describe('vehicle specs matrix dry-run', () => {
     });
     expect(report.vehicles[0]).toMatchObject({
       fullName: 'Toyota Corolla Cross XRX 2526',
-      productionYear: 2025,
       modelYear: 2026,
       matchStatus: 'EXISTING_EXACT',
     });
@@ -516,12 +512,12 @@ describe('vehicle specs matrix dry-run', () => {
     });
   });
 
-  it('never falls back to SC_0001 when either authoritative year is invalid', () => {
-    expect(parseAuthoritativeVehicleYears('2.526', '2026')).toMatchObject({
+  it('never falls back to SC_0001 when the authoritative MY is invalid', () => {
+    expect(parseAuthoritativeVehicleYears('')).toMatchObject({
       ok: false,
       needsReview: true,
     });
-    expect(parseAuthoritativeVehicleYears('', '2026')).toMatchObject({
+    expect(parseAuthoritativeVehicleYears('2.526')).toMatchObject({
       ok: false,
       needsReview: true,
     });

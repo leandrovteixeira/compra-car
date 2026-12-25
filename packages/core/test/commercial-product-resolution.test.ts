@@ -13,7 +13,6 @@ const target = (overrides: Partial<AdministrativeVehicle> = {}): AdministrativeV
   brand: 'Jeep',
   model: 'Compass',
   version: 'Longitude',
-  productionYear: 2026,
   modelYear: 2026,
   isActive: false,
   isPublic: false,
@@ -57,7 +56,6 @@ describe('commercial exact product resolution', () => {
     { brand: 'Jeep2' },
     { model: 'Cômpass' },
     { version: 'Longi-tude' },
-    { productionYear: 2025 },
     { modelYear: 2027 },
   ])('does not approximate identities %j', (overrides) => {
     expect(resolveCommercialProducts([source()], [target(overrides)]).products[0]?.status).toBe(
@@ -76,34 +74,24 @@ describe('commercial exact product resolution', () => {
     expect(result.status).toBe('PRODUCT_REVIEW_REQUIRED');
   });
   it('requires operator decisions for absent years and never uses the only nearby product', () => {
-    const product = { ...source(), productionYear: null, modelYear: null };
+    const product = { ...source(), modelYear: null };
     expect(resolveCommercialProducts([product], [target()]).products[0]).toMatchObject({
       status: 'NEEDS_OPERATOR_DECISION',
-      reasonCode: 'PRODUCT_YEAR_PAIR_MISSING',
+      reasonCode: 'PRODUCT_MODEL_YEAR_MISSING',
     });
     expect(commercialProductResolutionYears([product])).toEqual([]);
   });
-  it.each(['productionYear', 'modelYear'] as const)(
-    'blocks a partial year pair structurally: %s',
-    (field) => {
-      const product = { ...source(), [field]: null };
-      const validation = validateCommercialImportContractV1({
-        ...validContract(),
-        products: [product],
-      });
-      expect(validation.ok).toBe(false);
-      expect(validation.diagnostics).toContainEqual(
-        expect.objectContaining({
-          code: 'INVALID_VALUE',
-          sheet: 'Products',
-          column: field === 'productionYear' ? 'production_year' : 'model_year',
-        }),
-      );
-      expect(resolveCommercialProducts([product], [target()]).products[0]?.status).toBe(
-        'NEEDS_OPERATOR_DECISION',
-      );
-    },
-  );
+  it('resolves MY independently of obsolete manufacturing metadata', () => {
+    const product = Object.assign({}, source(), { productionYear: null });
+    expect(validateCommercialImportContractV1({ ...validContract(), products: [product] }).ok).toBe(
+      true,
+    );
+    expect(resolveCommercialProducts([product], [target()]).products[0]?.status).toBe('MATCHED');
+    const missing = { ...source(), modelYear: null };
+    expect(resolveCommercialProducts([missing], [target()]).products[0]?.reasonCode).toBe(
+      'PRODUCT_MODEL_YEAR_MISSING',
+    );
+  });
   it('does not repair incomplete documentary text', () => {
     expect(
       resolveCommercialProducts([{ ...source(), brand: null }], [target()]).products[0],
@@ -114,16 +102,11 @@ describe('commercial exact product resolution', () => {
   });
   it('derives stable batch years without repeated lookups', () => {
     expect(
-      commercialProductResolutionYears([source(), source(), { ...source(), productionYear: 2025 }]),
-    ).toEqual([
-      { productionYear: 2025, modelYear: 2026 },
-      { productionYear: 2026, modelYear: 2026 },
-    ]);
+      commercialProductResolutionYears([source(), source(), { ...source(), modelYear: 2027 }]),
+    ).toEqual([{ modelYear: 2026 }, { modelYear: 2027 }]);
   });
   it('fails closed on invalid or repeated catalog IDs', () => {
     expect(() => resolveCommercialProducts([source()], [target(), target()])).toThrow();
-    expect(() =>
-      resolveCommercialProducts([source()], [target({ productionYear: NaN })]),
-    ).toThrow();
+    expect(() => resolveCommercialProducts([source()], [target({ modelYear: NaN })])).toThrow();
   });
 });

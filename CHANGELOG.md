@@ -1,3 +1,8 @@
+- QA · 25/12/2026: remove ano de produção do contrato operacional, formulários,
+  catálogo, comparação/PDF, importação e agentes. Preserva os 19 NULL, dados
+  históricos, Specs, preços, FIPE forward-only e política 696. Migration
+  20261225231109; ver docs/agents/MODEL_YEAR_ONLY_RESULTS.md.
+
 - Flight Control · 25/12/2026 · QA: remove matriz oculta marca-agente e listas
   de agentes nas marcas; preserva globais, Gate, budget e guardas. Revisão 696,
   migração 20261225152942. Ver docs/agents/FLIGHT_ACTIVATION_RESULTS.md.

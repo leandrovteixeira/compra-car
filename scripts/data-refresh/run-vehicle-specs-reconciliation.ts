@@ -146,12 +146,12 @@ async function main(): Promise<void> {
     get<Record<string, unknown>>(appTarget, `/rest/v1/specs?select=${specSelect}&limit=1000`),
     get<Record<string, unknown>>(
       appTarget,
-      '/rest/v1/products?select=id,brand,model,version,production_year,model_year&limit=1000',
+      '/rest/v1/products?select=id,brand,model,version,model_year&limit=1000',
     ),
     get<Record<string, unknown>>(stagingTarget, `/rest/v1/specs?select=${specSelect}&limit=1000`),
     get<Record<string, unknown>>(
       stagingTarget,
-      '/rest/v1/products?select=id,brand,model,version,production_year,model_year&limit=1000',
+      '/rest/v1/products?select=id,brand,model,version,model_year&limit=1000',
     ),
   ]);
   const toCatalogSpec = (row: Record<string, unknown>): CatalogSpec => ({
@@ -194,7 +194,6 @@ async function main(): Promise<void> {
     brand: String(row.brand),
     model: String(row.model),
     version: String(row.version),
-    productionYear: Number(row.production_year),
     modelYear: Number(row.model_year),
   }));
   const dryRun = buildVehicleSpecsCsvDryRunReport({
@@ -210,14 +209,12 @@ async function main(): Promise<void> {
     readonly brand: string;
     readonly model: string;
     readonly version: string;
-    readonly productionYear: number;
     readonly modelYear: number;
   }): string =>
     [
       vehicleTextComparisonKey(row.brand),
       vehicleTextComparisonKey(row.model),
       vehicleTextComparisonKey(row.version),
-      row.productionYear,
       row.modelYear,
     ].join('\u001f');
   const appProductGroups = new Map<string, Record<string, unknown>[]>();
@@ -226,7 +223,6 @@ async function main(): Promise<void> {
       brand: String(product.brand),
       model: String(product.model),
       version: String(product.version),
-      productionYear: Number(product.production_year),
       modelYear: Number(product.model_year),
     });
     appProductGroups.set(key, [...(appProductGroups.get(key) ?? []), product]);
@@ -258,14 +254,13 @@ async function main(): Promise<void> {
   const matchedProductIds = [
     ...new Set(
       affected.flatMap((vehicle) => {
-        if (vehicle.productionYear === null || vehicle.modelYear === null) return [];
+        if (vehicle.modelYear === null) return [];
         const matches =
           appProductGroups.get(
             identityKey({
               brand: vehicle.brand,
               model: vehicle.model,
               version: vehicle.version,
-              productionYear: vehicle.productionYear,
               modelYear: vehicle.modelYear,
             }),
           ) ?? [];
@@ -282,14 +277,13 @@ async function main(): Promise<void> {
       : [];
   const specById = new Map(appSpecs.map((spec) => [spec.id, spec]));
   const auditRows = affected.flatMap((vehicle) => {
-    if (vehicle.productionYear === null || vehicle.modelYear === null) return [];
+    if (vehicle.modelYear === null) return [];
     const matches =
       appProductGroups.get(
         identityKey({
           brand: vehicle.brand,
           model: vehicle.model,
           version: vehicle.version,
-          productionYear: vehicle.productionYear,
           modelYear: vehicle.modelYear,
         }),
       ) ?? [];
@@ -347,7 +341,6 @@ async function main(): Promise<void> {
             brand: vehicle.brand,
             model: vehicle.model,
             version: vehicle.version,
-            productionYear: vehicle.productionYear,
             modelYear: vehicle.modelYear,
           },
           category: issue.category,

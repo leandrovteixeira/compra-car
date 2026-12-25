@@ -58,7 +58,6 @@ const input = (index = 0): ProductMatchInput => ({
   model: `Modelo ${index}`,
   version: `Versão ${index}`,
   modelYear: '2026',
-  productionYear: '2025',
 });
 
 const product = (index = 0) => ({
@@ -82,36 +81,27 @@ describe('ImportProcessingSupabaseAdapter matching', () => {
         'ilike:model:Modelo 0',
         'ilike:version:Versão 0',
         'eq:model_year:2026',
-        'eq:production_year:2025',
       ]),
     ]);
   });
 
-  it.each([
-    ['', ''],
-    ['2026', ''],
-    ['', '2025'],
-    ['2026/2027', '2025'],
-  ])('skips exact year filters for incomplete key %s/%s', async (modelYear, productionYear) => {
+  it.each(['', '2026/2027'])('skips exact MY filters for incomplete key %s', async (modelYear) => {
     const target = queryClient(() => ({ data: [], error: null }));
     await new ImportProcessingSupabaseAdapter(target.client).findMatchCandidates({
       ...input(),
       modelYear,
-      productionYear,
     });
     expect(target.queries).toHaveLength(1);
     expect(target.queries[0]).not.toEqual(
-      expect.arrayContaining([expect.stringMatching(/^eq:(model_year|production_year):/u)]),
+      expect.arrayContaining([expect.stringMatching(/^eq:model_year:/u)]),
     );
   });
-
   it('uses parameterized filters and escapes only ILIKE wildcard characters', async () => {
     const target = queryClient(() => ({ data: [], error: null }));
     await new ImportProcessingSupabaseAdapter(target.client).findMatchCandidates({
       ...input(),
       model: ' 500%_ (Abarth), 1.0-T ',
       modelYear: '',
-      productionYear: '',
     });
     expect(target.queries[0]).toContain('ilike:model:%500\\%\\_ (Abarth), 1.0-T%');
   });
@@ -155,7 +145,7 @@ describe('ImportProcessingSupabaseAdapter matching', () => {
       expect.objectContaining({
         operation: 'exact',
         code: '22P02',
-        filter: 'brand,model,version,model_year,production_year',
+        filter: 'brand,model,version,model_year',
       }),
     );
     expect(JSON.stringify(diagnostic.mock.calls)).not.toContain('secret');

@@ -431,7 +431,6 @@ export interface AdministrativeVehicleFormValuesDto {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly isActive: boolean;
   readonly isPublic: boolean;
 }
@@ -497,7 +496,6 @@ export interface CatalogVehicleDto {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly displayName: string;
 }
 
@@ -562,7 +560,6 @@ export interface ComparisonVehiclePresentationDto {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
 }
 
 export interface ComparisonCellDto {
