@@ -62,7 +62,7 @@ describe('MY evidence reuse', () => {
     expect(bundle.findings[0]?.finding).toMatchObject({
       findingType: 'NEW_PRODUCT_YEAR',
       requiresReview: true,
-      proposal: { mmvId: mmv.id, modelYear: 2027, productionYear: null },
+      proposal: { mmvId: mmv.id, modelYear: 2027 },
     });
     expect(bundle.findings[0]?.evidence).toHaveLength(1);
     expect(bundle.run.summary).toMatchObject({

@@ -126,7 +126,7 @@ export function prepareComparisonPdf(
     id: vehicle.id,
     brandModel: [vehicle.brand, vehicle.model].filter(Boolean).join(' '),
     version: vehicle.version,
-    years: `${vehicle.productionYear}/${vehicle.modelYear}`,
+    years: `${vehicle.modelYear}`,
     isReference: index === 0,
   }));
   const geometry = getComparisonPdfColumnGeometry(vehicles.length);

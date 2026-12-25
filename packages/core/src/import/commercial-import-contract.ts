@@ -36,7 +36,6 @@ export const COMMERCIAL_IMPORT_COLUMNS = Object.freeze({
     'brand',
     'model',
     'version',
-    'production_year',
     'model_year',
     'source_mvs',
     'source_page',
@@ -159,7 +158,6 @@ export interface CommercialImportProductV1 {
   readonly brand: string | null;
   readonly model: string | null;
   readonly version: string | null;
-  readonly productionYear: number | null;
   readonly modelYear: number | null;
   readonly sourceMvs: string | null;
   readonly sourcePage: number | null;

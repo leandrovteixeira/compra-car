@@ -152,6 +152,8 @@ function parseSheet(
   const actualByColumn = new Map<string, string>();
   for (const [column, value] of header) {
     const name = cellText(value).trim();
+    // Historical template columns are ignored, never required or imported.
+    if (sheet === 'Products' && name === 'production_year') continue;
     if (name) actualByColumn.set(column, name);
   }
   const names = [...actualByColumn.values()];
@@ -288,7 +290,6 @@ function mapProduct(
     brand: nullableText(row, 'brand'),
     model: nullableText(row, 'model'),
     version: nullableText(row, 'version'),
-    productionYear: nullableNumber(row, 'production_year', 'Products', index + 2, diagnostics),
     modelYear: nullableNumber(row, 'model_year', 'Products', index + 2, diagnostics),
     sourceMvs: nullableText(row, 'source_mvs'),
     sourcePage: nullableNumber(row, 'source_page', 'Products', index + 2, diagnostics),

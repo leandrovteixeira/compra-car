@@ -50,9 +50,8 @@ async function main(): Promise<void> {
       brand: string;
       model: string;
       version: string;
-      production_year: number;
       model_year: number;
-    }>('products', 'id,brand,model,version,production_year,model_year'),
+    }>('products', 'id,brand,model,version,model_year'),
   ]);
   const specs: readonly MasterSpec[] = specRows.map((spec) => ({ ...spec, id: String(spec.id) }));
   const products: readonly ExistingProductIdentity[] = productRows.map((product) => ({
@@ -60,7 +59,6 @@ async function main(): Promise<void> {
     brand: product.brand,
     model: product.model,
     version: product.version,
-    productionYear: Number(product.production_year),
     modelYear: Number(product.model_year),
   }));
 

@@ -16,7 +16,6 @@ interface Artifact {
       readonly brand: string;
       readonly model: string;
       readonly version: string;
-      readonly productionYear: number;
       readonly modelYear: number;
       readonly matchStatus: string;
       readonly existingProductId: string | null;
@@ -75,7 +74,6 @@ async function main(): Promise<void> {
     brand: vehicle.brand,
     model: vehicle.model,
     version: vehicle.version,
-    production_year: vehicle.productionYear,
     model_year: vehicle.modelYear,
     expected_existing_id: vehicle.existingProductId ? Number(vehicle.existingProductId) : null,
   }));

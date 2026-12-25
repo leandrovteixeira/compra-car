@@ -295,7 +295,6 @@ export const commercialDocumentExtractionSchemaV1 = {
         brand: shortText,
         model: shortText,
         version: shortText,
-        productionYear: { type: 'integer', minimum: 1886, maximum: 2100 },
         modelYear: { type: 'integer', minimum: 1886, maximum: 2100 },
         rawYearText: { type: 'string', minLength: 1, maxLength: 100 },
         evidence: { $ref: '#/$defs/evidence' },

@@ -95,11 +95,10 @@ values (
   '{"full_name":"Pricing Lifecycle"}'::jsonb
 );
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
-) values
-  (2100000003, 'Sprint 9', 'Lifecycle', 'Fixture A', 2026, 2026, true, false),
-  (2100000004, 'Sprint 9', 'Lifecycle', 'Fixture B', 2026, 2026, true, false);
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
+) values (2100000003, 'Sprint 9', 'Lifecycle', 'Fixture A', 2026, true, false),
+  (2100000004, 'Sprint 9', 'Lifecycle', 'Fixture B', 2026, true, false);
 
 insert into public.product_public_prices (
   id, product_id, amount, starts_on, status, source_type, updated_at

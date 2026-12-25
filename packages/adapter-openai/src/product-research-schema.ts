@@ -13,7 +13,6 @@ export const candidateProperties = {
   propulsion: { type: ['string', 'null'], enum: ['ICE', 'MHEV', 'HEV', 'PHEV', 'BEV', null] },
   transmission: nullableText,
   drivetrain: nullableText,
-  productionYear: nullableYear,
   modelYear: nullableYear,
   confidence: { type: 'number', minimum: 0, maximum: 1 },
   extractionWarnings: {

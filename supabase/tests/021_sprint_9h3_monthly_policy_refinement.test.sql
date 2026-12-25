@@ -15,8 +15,7 @@ insert into auth.users(id,email,raw_user_meta_data)
 values ('9a300000-0000-4000-8000-000000000001','sprint-9h3-admin@example.invalid','{}');
 update public.profiles set role='admin',status='active',accepted_at=now()
 where id='9a300000-0000-4000-8000-000000000001';
-insert into public.products(id,brand,model,version,model_year,production_year,is_active,is_public)
-values (2083000001,'Sprint 9H.3','Model','Monthly',2032,2031,true,true);
+insert into public.products(id,brand,model,version,model_year,is_active,is_public) values (2083000001,'Sprint 9H.3','Model','Monthly',2032,true,true);
 insert into public.product_public_prices(
   id,product_id,amount,starts_on,ends_on,price_type,status,source_type,published_at,published_by
 ) values (

@@ -301,18 +301,10 @@ describe('Sprint 10C.3C segmented extraction', () => {
     expect(instructions).toContain('never use optimistic complete');
     expect(instructions).toContain('Use partial for known missing or incomplete');
     expect(instructions).toContain('Use ambiguous when unresolved interpretation');
-    expect(instructions).toContain('productionYear and modelYear form an atomic pair');
-    expect(instructions).toContain(
-      'If only one side is known, omit both structured fields, preserve the documentary year expression in rawYearText',
-    );
-    expect(instructions).toContain('Never infer the missing year from automotive convention');
-    expect(instructions).toContain('An explicit 26/27 means productionYear=2026, modelYear=2027');
-    expect(instructions).toContain('an explicit 26/26 means both structured years are 2026');
-    expect(instructions).toContain('MY27 alone emits neither structured year');
-    expect(instructions).toContain('PY26 alone emits neither structured year');
-    expect(instructions).toContain(
-      'PY/MY may be inherited from a table or section header when the source scope is explicit',
-    );
+    expect(instructions).toContain('Extract only explicit modelYear (MY)');
+    expect(instructions).toContain('MY27 supplies modelYear=2027');
+    expect(instructions).toContain('never infer an unknown modelYear');
+    expect(instructions).not.toContain('productionYear');
     expect(buildSegmentedExtractionUnitInstructions.toString()).not.toMatch(
       /Geely|GWM|Fiat|Volvo|Volkswagen/iu,
     );
@@ -323,15 +315,14 @@ describe('Sprint 10C.3C segmented extraction', () => {
     ['26/26', 2026, 2026],
     ['PY2025 MY2026', 2025, 2026],
   ] as const)(
-    'preserves the complete documentary year pair %s',
-    (rawYearText, productionYear, modelYear) => {
+    'preserves the explicit model year in %s',
+    (rawYearText, _historicalYear, modelYear) => {
       const artifact = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
       const vehicle = artifact.vehicleIdentities[0]! as {
-        productionYear?: number;
         modelYear?: number;
         rawYearText?: string;
       };
-      vehicle.productionYear = productionYear;
+
       vehicle.modelYear = modelYear;
       vehicle.rawYearText = rawYearText;
 
@@ -344,12 +335,11 @@ describe('Sprint 10C.3C segmented extraction', () => {
     (rawYearText) => {
       const artifact = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
       const vehicle = artifact.vehicleIdentities[0]! as {
-        productionYear?: number;
         modelYear?: number;
         rawYearText?: string;
         confidence: { requiresReview: boolean };
       };
-      delete vehicle.productionYear;
+
       delete vehicle.modelYear;
       vehicle.rawYearText = rawYearText;
       vehicle.confidence.requiresReview = true;
@@ -369,12 +359,10 @@ describe('Sprint 10C.3C segmented extraction', () => {
     const artifact = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
     const headerBlockId = artifact.blocks[0]!.blockId;
     for (const vehicle of artifact.vehicleIdentities.slice(0, 2) as unknown as Array<{
-      productionYear?: number;
       modelYear?: number;
       rawYearText?: string;
       evidence: { blockIds: string[] };
     }>) {
-      vehicle.productionYear = 2026;
       vehicle.modelYear = 2027;
       vehicle.rawYearText = '26/27';
       vehicle.evidence.blockIds = [headerBlockId];
@@ -385,36 +373,19 @@ describe('Sprint 10C.3C segmented extraction', () => {
     expect(canonical.vehicleIdentities.slice(0, 2)).toHaveLength(2);
     for (const vehicle of canonical.vehicleIdentities.slice(0, 2))
       expect(vehicle).toMatchObject({
-        productionYear: 2026,
         modelYear: 2027,
         rawYearText: '26/27',
         evidence: { blockIds: ['block-u0001-0001'] },
       });
   });
 
-  it('keeps both years absent when the source has no year and rejects every partial pair', () => {
-    const noYear = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
-    const noYearVehicle = noYear.vehicleIdentities[0]! as {
-      productionYear?: number;
-      modelYear?: number;
-      rawYearText?: string;
-    };
-    delete noYearVehicle.productionYear;
-    delete noYearVehicle.modelYear;
-    delete noYearVehicle.rawYearText;
-    expect(() => validateCommercialDocumentExtraction(noYear)).not.toThrow();
-
-    for (const side of ['productionYear', 'modelYear'] as const) {
-      const partial = structuredClone(noYear);
-      (partial.vehicleIdentities[0]! as Record<typeof side, number>)[side] = 2026;
-      expect(() => validateCommercialDocumentExtraction(partial)).toThrowError(
-        expect.objectContaining<Partial<CommercialDocumentExtractionValidationError>>({
-          keywordCounts: { incompleteYearPair: 1 },
-        }),
-      );
-    }
+  it('accepts an explicit MY independently and leaves unknown MY absent', () => {
+    const artifact = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
+    delete (artifact.vehicleIdentities[0] as { modelYear?: number }).modelYear;
+    expect(() => validateCommercialDocumentExtraction(artifact)).not.toThrow();
+    (artifact.vehicleIdentities[0] as { modelYear?: number }).modelYear = 2027;
+    expect(() => validateCommercialDocumentExtraction(artifact)).not.toThrow();
   });
-
   it('carries inherited headers, context-only footnotes and later general rules into instructions', () => {
     const inheritedPlan = createCommercialExtractionUnitPlan(vwLikeCommercialDocumentMapFixture);
     const inherited = inheritedPlan.units.find((unit) => unit.partition?.index === 2)!;
@@ -445,7 +416,7 @@ describe('Sprint 10C.3C segmented extraction', () => {
       '4 identities, exclusions, cumulative/alternative facts and broad scope',
       geelyLikeCommercialDocumentExtractionFixture,
     ],
-    ['13 identities and PY/MY', gwmLikeCommercialDocumentExtractionFixture],
+    ['13 identities and MY', gwmLikeCommercialDocumentExtractionFixture],
     ['100 identities and partial-scale structure', fiatLikeCommercialDocumentExtractionFixture],
     ['20 identities and channel-specific facts', volvoLikeCommercialDocumentExtractionFixture],
   ] as const)(
@@ -1024,15 +995,14 @@ describe('Sprint 10C.3C segmented extraction', () => {
     expect(JSON.stringify(observations)).not.toContain(secret);
   });
 
-  it('traces partial vehicle years through raw, reconstructed, pre-canonical and validation', async () => {
+  it('traces missing MY without requiring a second year', async () => {
     const output = structuredClone(geelyLikeCommercialDocumentExtractionFixture);
     const vehicle = output.vehicleIdentities[0]! as {
-      productionYear?: number;
       modelYear?: number;
       rawYearText?: string;
       confidence: { requiresReview: boolean };
     };
-    vehicle.productionYear = 2026;
+
     delete vehicle.modelYear;
     vehicle.rawYearText = '26';
     vehicle.confidence.requiresReview = true;
@@ -1052,7 +1022,7 @@ describe('Sprint 10C.3C segmented extraction', () => {
       observeUnitYearDiagnostic: (observation) => observations.push(observation),
     });
 
-    expect(result.unitResults[0]).toMatchObject({ code: 'CANONICAL_VALIDATION_FAILED' });
+    expect(result.unitResults[0]?.status).toBe('succeeded');
     expect(observations.map((observation) => observation.stage)).toEqual([
       'raw_structured_output',
       'reconstructed',
@@ -1061,7 +1031,6 @@ describe('Sprint 10C.3C segmented extraction', () => {
     ]);
     for (const observation of observations) {
       expect(observation.vehicleIdentities[0]).toMatchObject({
-        productionYear: { present: true, value: 2026 },
         modelYear: { present: false },
         rawYearText: { present: true, value: '26' },
         confidence: { requiresReview: true },
@@ -1069,12 +1038,11 @@ describe('Sprint 10C.3C segmented extraction', () => {
     }
     expect(observations.at(-1)).toMatchObject({
       validation: {
-        status: 'failed',
-        totalViolations: 1,
-        categories: { incompleteYearPair: 1 },
+        status: 'passed',
+        totalViolations: 0,
+        categories: {},
       },
     });
-    expect(output.vehicleIdentities[0]).toHaveProperty('productionYear', 2026);
     expect(output.vehicleIdentities[0]).not.toHaveProperty('modelYear');
   });
 

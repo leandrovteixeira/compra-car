@@ -7,18 +7,13 @@ import type {
 import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
 
-import {
-  createModelYearOptions,
-  createProductionYearOptions,
-  modelYearAfterProductionYearChange,
-} from '@/application/admin/vehicle-year-options';
+import { createModelYearOptions } from '@/application/admin/vehicle-year-options';
 
 const emptyValues: AdministrativeVehicleFormValuesDto = {
   brand: '',
   model: '',
   version: '',
   modelYear: '',
-  productionYear: '',
   isActive: false,
   isPublic: false,
 };
@@ -111,9 +106,7 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
   const [isActive, setIsActive] = useState(state.values.isActive);
   const [isPublic, setIsPublic] = useState(state.values.isPublic);
   const [modelYear, setModelYear] = useState(state.values.modelYear);
-  const [productionYear, setProductionYear] = useState(state.values.productionYear);
-  const productionYearOptions = createProductionYearOptions(currentYear);
-  const modelYearOptions = createModelYearOptions(productionYear, currentYear);
+  const modelYearOptions = createModelYearOptions(currentYear);
 
   function changeActive(checked: boolean) {
     setIsActive(checked);
@@ -122,11 +115,6 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
 
   function changePublic(checked: boolean) {
     setIsPublic(checked && isActive);
-  }
-
-  function changeProductionYear(nextProductionYear: string) {
-    setProductionYear(nextProductionYear);
-    setModelYear(modelYearAfterProductionYearChange(nextProductionYear, modelYear, currentYear));
   }
 
   return (
@@ -196,36 +184,11 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
 
         <div className="mt-4 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(8.5rem,0.75fr)_minmax(8.5rem,0.75fr)_auto_auto] lg:gap-x-4">
           <label className="ui-label block min-w-0">
-            Ano produção
-            <select
-              aria-describedby={
-                state.fieldErrors.productionYear ? 'production-year-error' : undefined
-              }
-              aria-invalid={Boolean(state.fieldErrors.productionYear)}
-              className={inputClass}
-              name="productionYear"
-              onChange={(event) => changeProductionYear(event.target.value)}
-              required
-              value={productionYear}
-            >
-              <option value="">Selecione</option>
-              {productionYearOptions.map((year) => (
-                <option key={year} value={year}>
-                  {year}
-                </option>
-              ))}
-            </select>
-            <span id="production-year-error">
-              <FieldError messages={state.fieldErrors.productionYear} />
-            </span>
-          </label>
-          <label className="ui-label block min-w-0">
             Ano modelo
             <select
               aria-describedby={state.fieldErrors.modelYear ? 'model-year-error' : undefined}
               aria-invalid={Boolean(state.fieldErrors.modelYear)}
               className={inputClass}
-              disabled={!productionYear}
               name="modelYear"
               onChange={(event) => setModelYear(event.target.value)}
               required
@@ -316,7 +279,6 @@ export function AdminProductForm({
     state.values.model,
     state.values.version,
     state.values.modelYear,
-    state.values.productionYear,
     state.values.isActive,
     state.values.isPublic,
   ].join('\u001f');

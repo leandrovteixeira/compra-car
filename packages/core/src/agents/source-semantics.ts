@@ -5,7 +5,6 @@ export type SourceVehicle = Readonly<{
   model: string;
   version: string;
   modelYear: number | null;
-  productionYear: number | null;
   locator: string;
   excerpt: string;
   rows?: readonly (readonly [string, string])[];
@@ -120,7 +119,6 @@ export function extractSourceDocument(input: {
           model: 'Arcfox ' + series,
           version: match[2]!.toUpperCase(),
           modelYear: null,
-          productionYear: null,
           locator: 'price-heading:' + match.index,
           excerpt: match[0],
         });
@@ -167,7 +165,6 @@ export function extractSourceDocument(input: {
       vehicles.push({
         model,
         version,
-        productionYear: dated ? Number(dated[1]) : null,
         modelYear: dated ? Number(dated[2]) : null,
         locator: `tabpanel:${tab[1]}`,
         excerpt: sourceText(section).slice(0, 2000),
@@ -214,7 +211,6 @@ export function extractSourceDocument(input: {
         modelYear: /^20\d{2}$/u.test(String(obj.vehicleModelDate))
           ? Number(obj.vehicleModelDate)
           : null,
-        productionYear: null,
         locator: 'schema.org/Vehicle',
         excerpt: `${brand} ${model} ${version}`,
       });
@@ -233,7 +229,7 @@ export function extractSourceDocument(input: {
       JSON.stringify([
         SOURCE_SEMANTICS_REVISION,
         text,
-        unique.map((v) => [v.model, v.version, v.modelYear, v.productionYear]),
+        unique.map((v) => [v.model, v.version, v.modelYear]),
       ]),
     ),
   };

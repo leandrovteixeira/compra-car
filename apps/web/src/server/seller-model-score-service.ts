@@ -50,7 +50,6 @@ interface ProductRow {
   readonly brand: string;
   readonly model: string;
   readonly version: string;
-  readonly production_year: number;
   readonly model_year: number;
 }
 interface ValueRow {
@@ -125,7 +124,7 @@ export async function loadSellerModelScore(
   // Do not gate eligibility or the benchmark universe on a public price.
   const { data: productData, error: productError } = await client
     .from('products')
-    .select('id,brand,model,version,production_year,model_year')
+    .select('id,brand,model,version,model_year')
     .eq('is_active', true)
     .eq('is_public', true)
     .order('brand')

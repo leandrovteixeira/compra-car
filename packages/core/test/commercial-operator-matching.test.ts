@@ -14,7 +14,6 @@ const candidate = (overrides: Partial<AdministrativeVehicle> = {}): Administrati
   brand: 'Jeep',
   model: 'Compass',
   version: 'Longitude 1.3 TGDI AT',
-  productionYear: 2026,
   modelYear: 2026,
   isActive: true,
   isPublic: false,
@@ -27,7 +26,7 @@ describe('operator product matching', () => {
     (status) => {
       const documentary = {
         ...source(),
-        ...(status === 'NEEDS_OPERATOR_DECISION' ? { productionYear: null, modelYear: null } : {}),
+        ...(status === 'NEEDS_OPERATOR_DECISION' ? { modelYear: null } : {}),
       };
       const catalog =
         status === 'AMBIGUOUS'
@@ -59,7 +58,7 @@ describe('operator product matching', () => {
     expect(() => confirmOperatorProduct(product, 'real-1', [candidate()])).toThrow();
     expect(effectiveCommercialResolution([product], {}).products[0]).toBe(product);
   });
-  it('narrows by canonical brand/model and exact year pair, never version', () => {
+  it('narrows by canonical brand/model and exact MY, never version', () => {
     const product = resolveCommercialProducts(
       [{ ...source(), brand: ' JEEP ', model: '  ComPASS ' }],
       [],
@@ -69,10 +68,14 @@ describe('operator product matching', () => {
       candidate({ id: 'two', version: 'Completely different' }),
       candidate({ id: 'other-brand', brand: 'Fiat' }),
       candidate({ id: 'other-model', model: 'Renegade' }),
-      candidate({ id: 'other-py', productionYear: 2025 }),
+      candidate({ id: 'other-py' }),
       candidate({ id: 'other-my', modelYear: 2027 }),
     ];
-    expect(initialOperatorCandidates(product, options).map((p) => p.id)).toEqual(['real-1', 'two']);
+    expect(initialOperatorCandidates(product, options).map((p) => p.id)).toEqual([
+      'real-1',
+      'two',
+      'other-py',
+    ]);
     expect(effectiveCommercialResolution([product], {}).counts.OPERATOR_MATCHED).toBe(0);
   });
   it('presents the original exact candidates for AMBIGUOUS', () => {
@@ -85,7 +88,7 @@ describe('operator product matching', () => {
   });
   it('permits explicit fallback selection outside the initial scope without changing the document', () => {
     const product = resolveCommercialProducts([source()], []).products[0]!;
-    const fallback = candidate({ id: 'other', model: 'Different model', productionYear: 2025 });
+    const fallback = candidate({ id: 'other', model: 'Different model' });
     expect(initialOperatorCandidates(product, [fallback])).toEqual([]);
     const decision = confirmOperatorProduct(product, 'other', [fallback]);
     expect(decision.source.model).toBe('Compass');

@@ -62,11 +62,11 @@ describe('BAIC official identity', () => {
   });
 });
 describe('28G semantic evidence, independent from transport hashes', () => {
-  it('extracts real captured Kia tab-bound literal versions and distinct PY/MY', () => {
+  it('extracts real captured Kia tab-bound literal versions and distinct MY', () => {
     const doc = parse(capture)!;
     expect(doc.vehicles).toMatchObject([
-      { model: 'Niro', version: 'EX', productionYear: 2026, modelYear: 2027 },
-      { model: 'Niro', version: 'SX PRESTIGE', productionYear: 2026, modelYear: 2027 },
+      { model: 'Niro', version: 'EX', modelYear: 2027 },
+      { model: 'Niro', version: 'SX PRESTIGE', modelYear: 2027 },
     ]);
     expect(doc.vehicles).toHaveLength(2);
     expect(classify(null, doc, 'MODEL_PAGE', 'FIRST_OBSERVATION')).toMatchObject({

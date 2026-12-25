@@ -3,50 +3,28 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { parseAdminProductFilters } from '../src/application/admin/admin-product-filters';
-import {
-  createModelYearOptions,
-  createProductionYearOptions,
-  modelYearAfterProductionYearChange,
-} from '../src/application/admin/vehicle-year-options';
+import { createModelYearOptions } from '../src/application/admin/vehicle-year-options';
 
 function source(relativePath: string) {
   return readFileSync(resolve(__dirname, relativePath), 'utf8');
 }
 
-describe('administrative vehicle year options', () => {
-  it('generates production years from current year + 2 through 2001', () => {
-    const options = createProductionYearOptions(2026);
-    expect(options[0]).toBe(2028);
-    expect(options.at(-1)).toBe(2001);
-    expect(options).toHaveLength(28);
-    expect(options.every((year, index) => index === 0 || year === options[index - 1]! - 1)).toBe(
-      true,
-    );
+describe('model year is the only administrative year', () => {
+  it('generates MY options independently', () => {
+    const years = createModelYearOptions(2026);
+    expect(years[0]).toBe(2028);
+    expect(years.at(-1)).toBe(2001);
+    expect(years).toHaveLength(28);
   });
-
-  it('offers only production year and production year + 1 for model', () => {
-    expect(createModelYearOptions('2026', 2026)).toEqual([2027, 2026]);
-    expect(createModelYearOptions('', 2026)).toEqual([]);
-  });
-
-  it('clears model when a production year change makes it invalid', () => {
-    expect(modelYearAfterProductionYearChange('2026', '2027', 2026)).toBe('2027');
-    expect(modelYearAfterProductionYearChange('2027', '2026', 2026)).toBe('');
-  });
-
-  it('renders dependent year selects and requires Active for Public without automatic activation', () => {
+  it('has no manufacturing field, gate or inferred assignment', () => {
     const form = source('../src/components/admin/admin-product-form.tsx');
-    expect(form).toContain('<select');
+    const list = source('../src/components/admin/admin-product-list.tsx');
     expect(form).toContain('name="modelYear"');
-    expect(form).toContain('name="productionYear"');
-    expect(form).toContain('disabled={!productionYear}');
-    expect(form).toContain('createModelYearOptions(productionYear, currentYear)');
-    expect(form.indexOf('Ano produção')).toBeLessThan(form.indexOf('Ano modelo'));
-    expect(form).not.toContain('if (checked) setIsActive(true)');
-    expect(form).toContain('if (!checked) setIsPublic(false)');
+    expect(form).not.toContain('productionYear');
+    expect(list).not.toContain('productionYear');
+    expect(list).not.toContain('Ano de produção pendente');
+    expect(form).toContain('createModelYearOptions(currentYear)');
     expect(form).toContain('disabled={!isActive}');
-    expect(form).not.toContain('min-h-20');
-    expect(form).not.toContain('bg-slate-950/60');
   });
 });
 
@@ -115,7 +93,6 @@ describe('administrative product filters', () => {
     expect(form).toContain('ui-field mt-1 min-h-9 text-base sm:text-[0.8125rem]');
     expect(form.indexOf('name="brand"')).toBeLessThan(form.indexOf('name="model"'));
     expect(form.indexOf('name="model"')).toBeLessThan(form.indexOf('name="version"'));
-    expect(form.indexOf('name="productionYear"')).toBeLessThan(form.indexOf('name="modelYear"'));
     expect(form.indexOf('name="isActive"')).toBeLessThan(form.indexOf('name="isPublic"'));
     expect(newPage).toContain('<AdminProductForm');
     expect(editPage).toContain('<AdminProductForm');
@@ -179,7 +156,7 @@ describe('administrative product filters', () => {
     expect(list).toContain('products.map((product)');
     expect(list).toContain('key={product.id}');
     expect(list).toContain('products.length');
-    expect(list).toContain('{product.productionYear}/{product.modelYear}');
+    expect(list).not.toContain('productionYear');
     expect(list).toContain('Editar');
     expect(list).toContain('Duplicar');
     expect(list).toContain('Especificações');

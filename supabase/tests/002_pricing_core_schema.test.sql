@@ -424,10 +424,10 @@ select is(
   'all 21 documented non-unique indexes exist'
 );
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
 ) values (
-  2100000001, 'Sprint 9', 'Fixture', 'Structural test', 2026, 2026, true, false
+  2100000001, 'Sprint 9', 'Fixture', 'Structural test', 2026, true, false
 );
 
 select lives_ok(

@@ -71,7 +71,6 @@ beforeEach(() => {
             model: 'Niro',
             version: 'EX',
             modelYear: 2027,
-            productionYear: 2026,
             locator: 'tabpanel:ex',
             excerpt: 'Kia Niro EX Ano 2026 Modelo 2027',
           },

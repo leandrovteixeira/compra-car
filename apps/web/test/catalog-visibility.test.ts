@@ -374,7 +374,6 @@ describe('admin status persistence and catalog invalidation', () => {
       brand: 'BYD',
       model: 'Dolphin',
       version: 'V1',
-      productionYear: '2026',
       modelYear: '2027',
       isActive: String(isPublic),
       isPublic: String(isPublic),

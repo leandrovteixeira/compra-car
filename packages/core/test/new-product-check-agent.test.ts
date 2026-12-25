@@ -225,7 +225,6 @@ describe('component reconciliation, uniqueness and years', () => {
     });
     const result = await run([c]);
     expect(result.matchedCandidates[0]?.candidate).toMatchObject({
-      productionYear: null,
       modelYear: null,
     });
     expect(result.findings).toHaveLength(0);

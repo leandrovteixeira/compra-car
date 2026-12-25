@@ -114,13 +114,11 @@ describe('CommercialLetterExtraction/1 v4 representation capacity', () => {
     ]);
   });
 
-  it('E. represents productionYear and modelYear as separate fields', () => {
+  it('E. represents MY without requiring manufacturing metadata', () => {
     const row = transportRow();
-    row.mmv.productionYear.value = '2025';
     row.mmv.modelYear.value = '2026';
     const [canonical] = validateEnvelope([row]);
     expect(canonical.mmv).toMatchObject({
-      productionYear: { value: '2025' },
       modelYear: { value: '2026' },
     });
   });

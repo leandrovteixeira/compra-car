@@ -23,7 +23,10 @@ const mmv: CanonicalMmv = {
   updatedAt: '2026-10-01T00:00:00.000Z',
 };
 
-function discovery(modelYear = 2027, productionYear: number | null = 2026): CurrentMmvDiscoverySnapshot {
+function discovery(
+  modelYear = 2027,
+  productionYear: number | null = 2026,
+): CurrentMmvDiscoverySnapshot {
   const candidate = {
     brand: 'Kia',
     model: 'Niro',
@@ -36,7 +39,6 @@ function discovery(modelYear = 2027, productionYear: number | null = 2026): Curr
     propulsion: 'HEV' as const,
     transmission: null,
     drivetrain: null,
-    productionYear,
     modelYear,
     confidence: 0.98,
     evidence: [
@@ -48,6 +50,7 @@ function discovery(modelYear = 2027, productionYear: number | null = 2026): Curr
       },
     ],
   };
+  Object.assign(candidate, { productionYear });
   return {
     schemaVersion: '20C.1',
     runId: 'run-21',
@@ -82,7 +85,6 @@ describe('ModelYearAgent', () => {
       requiresReview: true,
       proposal: {
         action: 'STAGE_PRODUCT_YEAR',
-        productionYear: 2026,
         modelYear: 2027,
       },
     });
@@ -101,15 +103,15 @@ describe('ModelYearAgent', () => {
     });
   });
 
-  it('flags invalid production/model year pairs', () => {
+  it('ignores obsolete production metadata when MY evidence is explicit', () => {
     const result = new ModelYearAgent().run({
       discovery: discovery(2027, 2024),
       mmvs: [mmv],
       knownYears: [],
     });
     expect(result.findings[0]).toMatchObject({
-      findingType: 'PRODUCTION_MODEL_YEAR_CONFLICT',
-      proposal: null,
+      findingType: 'NEW_PRODUCT_YEAR',
+      proposal: expect.objectContaining({ modelYear: 2027 }),
     });
   });
 
@@ -124,10 +126,9 @@ describe('ModelYearAgent', () => {
       reasonCode: 'NEW_MODEL_YEAR',
       proposal: {
         action: 'STAGE_PRODUCT_YEAR',
-        productionYear: null,
         modelYear: 2027,
       },
-      subject: { productionYear: null, modelYear: 2027 },
+      subject: { modelYear: 2027 },
     });
   });
 });

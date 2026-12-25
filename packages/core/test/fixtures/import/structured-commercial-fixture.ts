@@ -26,7 +26,6 @@ export const validContract = (): CommercialImportContractV1 => ({
       brand: 'Jeep',
       model: 'Compass',
       version: 'Longitude',
-      productionYear: 2026,
       modelYear: 2026,
       sourceMvs: null,
       sourcePage: 1,

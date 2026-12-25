@@ -72,7 +72,11 @@
     "confidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["score", "band", "rationale"],
+      "required": [
+        "score",
+        "band",
+        "rationale"
+      ],
       "properties": {
         "score": {
           "type": "integer",
@@ -80,7 +84,11 @@
           "maximum": 100
         },
         "band": {
-          "enum": ["high", "medium", "low"]
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
         },
         "rationale": {
           "type": "string",
@@ -92,7 +100,11 @@
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["documentPage", "excerpt", "blockKey"],
+      "required": [
+        "documentPage",
+        "excerpt",
+        "blockKey"
+      ],
       "properties": {
         "documentPage": {
           "type": "integer",
@@ -115,14 +127,39 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["pageWidth", "pageHeight", "x", "y", "width", "height"],
+              "required": [
+                "pageWidth",
+                "pageHeight",
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
               "properties": {
-                "pageWidth": { "type": "number", "exclusiveMinimum": 0 },
-                "pageHeight": { "type": "number", "exclusiveMinimum": 0 },
-                "x": { "type": "number", "minimum": 0 },
-                "y": { "type": "number", "minimum": 0 },
-                "width": { "type": "number", "exclusiveMinimum": 0 },
-                "height": { "type": "number", "exclusiveMinimum": 0 }
+                "pageWidth": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "pageHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
               }
             }
           ]
@@ -132,10 +169,18 @@
     "fieldMeta": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["origin", "confidence", "evidence"],
+      "required": [
+        "origin",
+        "confidence",
+        "evidence"
+      ],
       "properties": {
         "origin": {
-          "enum": ["source", "operator", "system"]
+          "enum": [
+            "source",
+            "operator",
+            "system"
+          ]
         },
         "confidence": {
           "$ref": "#/$defs/confidence"
@@ -151,7 +196,10 @@
     "annotatedString": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "meta"],
+      "required": [
+        "value",
+        "meta"
+      ],
       "properties": {
         "value": {
           "type": "string",
@@ -166,10 +214,16 @@
     "annotatedNullableString": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "meta"],
+      "required": [
+        "value",
+        "meta"
+      ],
       "properties": {
         "value": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "maxLength": 2000
         },
         "meta": {
@@ -180,7 +234,10 @@
     "annotatedDate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "meta"],
+      "required": [
+        "value",
+        "meta"
+      ],
       "properties": {
         "value": {
           "type": "string",
@@ -194,7 +251,10 @@
     "annotatedInteger": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "meta"],
+      "required": [
+        "value",
+        "meta"
+      ],
       "properties": {
         "value": {
           "type": "integer",
@@ -208,7 +268,11 @@
     "annotatedMoney": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["amount", "currency", "meta"],
+      "required": [
+        "amount",
+        "currency",
+        "meta"
+      ],
       "properties": {
         "amount": {
           "type": "string",
@@ -225,14 +289,21 @@
     "annotatedPercentage": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["value", "unit", "meta"],
+      "required": [
+        "value",
+        "unit",
+        "meta"
+      ],
       "properties": {
         "value": {
           "type": "string",
           "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
         },
         "unit": {
-          "enum": ["percent", "decimal_rate"]
+          "enum": [
+            "percent",
+            "decimal_rate"
+          ]
         },
         "meta": {
           "$ref": "#/$defs/fieldMeta"
@@ -307,113 +378,247 @@
     "mmv": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["brand", "model", "version", "modelYear", "productionYear", "externalCodes"],
+      "required": [
+        "brand",
+        "model",
+        "version",
+        "modelYear",
+        "externalCodes"
+      ],
       "properties": {
-        "brand": { "$ref": "#/$defs/annotatedString" },
-        "model": { "$ref": "#/$defs/annotatedString" },
-        "version": { "$ref": "#/$defs/annotatedString" },
-        "modelYear": { "$ref": "#/$defs/annotatedNullableString" },
-        "productionYear": { "$ref": "#/$defs/annotatedNullableString" },
+        "brand": {
+          "$ref": "#/$defs/annotatedString"
+        },
+        "model": {
+          "$ref": "#/$defs/annotatedString"
+        },
+        "version": {
+          "$ref": "#/$defs/annotatedString"
+        },
+        "modelYear": {
+          "$ref": "#/$defs/annotatedNullableString"
+        },
         "externalCodes": {
           "type": "array",
-          "items": { "$ref": "#/$defs/annotatedString" }
+          "items": {
+            "$ref": "#/$defs/annotatedString"
+          }
         },
         "variantRestrictions": {
           "type": "array",
-          "items": { "$ref": "#/$defs/annotatedString" }
+          "items": {
+            "$ref": "#/$defs/annotatedString"
+          }
         }
       }
     },
     "productCandidate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["productId", "displayName", "matchMethod", "score"],
+      "required": [
+        "productId",
+        "displayName",
+        "matchMethod",
+        "score"
+      ],
       "properties": {
-        "productId": { "type": "integer", "minimum": 1 },
-        "displayName": { "type": "string", "minLength": 1, "maxLength": 500 },
-        "matchMethod": {
-          "enum": ["exact_business_key", "external_code", "normalized_tokens", "manual"]
+        "productId": {
+          "type": "integer",
+          "minimum": 1
         },
-        "score": { "type": "integer", "minimum": 0, "maximum": 100 }
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "matchMethod": {
+          "enum": [
+            "exact_business_key",
+            "external_code",
+            "normalized_tokens",
+            "manual"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
       }
     },
     "productMatch": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "selectedProductId", "selectedBy", "candidates", "expectedProductFingerprint", "issueIds"],
+      "required": [
+        "status",
+        "selectedProductId",
+        "selectedBy",
+        "candidates",
+        "expectedProductFingerprint",
+        "issueIds"
+      ],
       "properties": {
         "status": {
-          "enum": ["unmatched", "ambiguous", "suggested", "confirmed"]
+          "enum": [
+            "unmatched",
+            "ambiguous",
+            "suggested",
+            "confirmed"
+          ]
         },
         "selectedProductId": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 1
         },
         "selectedBy": {
-          "enum": ["none", "system", "operator"]
+          "enum": [
+            "none",
+            "system",
+            "operator"
+          ]
         },
         "candidates": {
           "type": "array",
           "maxItems": 10,
-          "items": { "$ref": "#/$defs/productCandidate" }
+          "items": {
+            "$ref": "#/$defs/productCandidate"
+          }
         },
         "expectedProductFingerprint": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "maxLength": 256
         },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "commercialPeriod": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["competence", "kind", "startsOn", "endsOn", "timezone", "issueIds"],
+      "required": [
+        "competence",
+        "kind",
+        "startsOn",
+        "endsOn",
+        "timezone",
+        "issueIds"
+      ],
       "properties": {
         "competence": {
           "type": "string",
           "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])$"
         },
-        "kind": { "enum": ["monthly", "special"] },
-        "startsOn": { "$ref": "#/$defs/annotatedDate" },
-        "endsOn": { "$ref": "#/$defs/annotatedDate" },
-        "timezone": { "const": "America/Sao_Paulo" },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "kind": {
+          "enum": [
+            "monthly",
+            "special"
+          ]
+        },
+        "startsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
+        "endsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
+        "timezone": {
+          "const": "America/Sao_Paulo"
+        },
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "publicPriceCandidate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["amount", "startsOn", "endsOn", "promotionAction", "existingPriceId", "expectedLockVersion", "issueIds"],
+      "required": [
+        "amount",
+        "startsOn",
+        "endsOn",
+        "promotionAction",
+        "existingPriceId",
+        "expectedLockVersion",
+        "issueIds"
+      ],
       "properties": {
-        "amount": { "$ref": "#/$defs/annotatedMoney" },
-        "startsOn": { "$ref": "#/$defs/annotatedDate" },
+        "amount": {
+          "$ref": "#/$defs/annotatedMoney"
+        },
+        "startsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
         "endsOn": {
           "oneOf": [
-            { "type": "null" },
-            { "$ref": "#/$defs/annotatedDate" }
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedDate"
+            }
           ]
         },
         "promotionAction": {
-          "enum": ["create_draft", "reuse_existing_published", "blocked"]
+          "enum": [
+            "create_draft",
+            "reuse_existing_published",
+            "blocked"
+          ]
         },
-        "existingPriceId": { "type": ["integer", "null"], "minimum": 1 },
-        "expectedLockVersion": { "type": ["integer", "null"], "minimum": 1 },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "existingPriceId": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "expectedLockVersion": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "publicPrice": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["presence", "candidate", "issueIds"],
+      "required": [
+        "presence",
+        "candidate",
+        "issueIds"
+      ],
       "properties": {
-        "presence": { "enum": ["mentioned", "not_mentioned", "ambiguous"] },
-        "candidate": {
-          "oneOf": [
-            { "type": "null" },
-            { "$ref": "#/$defs/publicPriceCandidate" }
+        "presence": {
+          "enum": [
+            "mentioned",
+            "not_mentioned",
+            "ambiguous"
           ]
         },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "candidate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/publicPriceCandidate"
+            }
+          ]
+        },
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "policyParameters": {
@@ -434,31 +639,170 @@
         "firstPaymentOn"
       ],
       "properties": {
-        "termMonths": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "customerInterestRateMonthly": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedPercentage" }] },
-        "downPaymentPercentage": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedPercentage" }] },
-        "annualRate": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedPercentage" }] },
-        "coverageYears": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "offerMonth": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "maintenanceCount": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "coverageMonths": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "coverageKm": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedInteger" }] },
-        "voucherType": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedString" }] },
-        "balloonAmount": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedMoney" }] },
-        "firstPaymentOn": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedDate" }] }
+        "termMonths": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "customerInterestRateMonthly": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedPercentage"
+            }
+          ]
+        },
+        "downPaymentPercentage": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedPercentage"
+            }
+          ]
+        },
+        "annualRate": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedPercentage"
+            }
+          ]
+        },
+        "coverageYears": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "offerMonth": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "maintenanceCount": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "coverageMonths": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "coverageKm": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedInteger"
+            }
+          ]
+        },
+        "voucherType": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedString"
+            }
+          ]
+        },
+        "balloonAmount": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedMoney"
+            }
+          ]
+        },
+        "firstPaymentOn": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedDate"
+            }
+          ]
+        }
       }
     },
     "predecessor": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "expectedLockVersion", "currentStartsOn", "currentEndsOn", "status", "plannedEndsOn"],
+      "required": [
+        "id",
+        "expectedLockVersion",
+        "currentStartsOn",
+        "currentEndsOn",
+        "status",
+        "plannedEndsOn"
+      ],
       "properties": {
-        "id": { "type": "integer", "minimum": 1 },
-        "expectedLockVersion": { "type": "integer", "minimum": 1 },
-        "currentStartsOn": { "type": "string", "format": "date" },
-        "currentEndsOn": { "type": ["string", "null"], "format": "date" },
-        "status": { "enum": ["draft", "needs_review", "published"] },
-        "plannedEndsOn": { "type": "string", "format": "date" }
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expectedLockVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "currentStartsOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "currentEndsOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "needs_review",
+            "published"
+          ]
+        },
+        "plannedEndsOn": {
+          "type": "string",
+          "format": "date"
+        }
       }
     },
     "policy": {
@@ -483,10 +827,17 @@
         "issueIds"
       ],
       "properties": {
-        "clientPolicyId": { "$ref": "#/$defs/clientId" },
-        "sourceLabel": { "$ref": "#/$defs/annotatedString" },
+        "clientPolicyId": {
+          "$ref": "#/$defs/clientId"
+        },
+        "sourceLabel": {
+          "$ref": "#/$defs/annotatedString"
+        },
         "canonicalType": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "enum": [
             "retail_bonus",
             "invoice_discount",
@@ -503,30 +854,82 @@
             null
           ]
         },
-        "mappingStatus": { "enum": ["mapped", "unsupported", "operator_excluded"] },
-        "title": { "$ref": "#/$defs/annotatedString" },
-        "description": { "$ref": "#/$defs/annotatedNullableString" },
-        "startsOn": { "$ref": "#/$defs/annotatedDate" },
-        "endsOn": { "$ref": "#/$defs/annotatedDate" },
+        "mappingStatus": {
+          "enum": [
+            "mapped",
+            "unsupported",
+            "operator_excluded"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/annotatedString"
+        },
+        "description": {
+          "$ref": "#/$defs/annotatedNullableString"
+        },
+        "startsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
+        "endsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
         "customerBenefitAmount": {
-          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedMoney" }]
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedMoney"
+            }
+          ]
         },
         "dealerRebateAmount": {
-          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/annotatedMoney" }]
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/annotatedMoney"
+            }
+          ]
         },
-        "parameters": { "$ref": "#/$defs/policyParameters" },
+        "parameters": {
+          "$ref": "#/$defs/policyParameters"
+        },
         "restrictions": {
           "type": "array",
-          "items": { "$ref": "#/$defs/annotatedString" }
+          "items": {
+            "$ref": "#/$defs/annotatedString"
+          }
         },
         "promotionAction": {
-          "enum": ["create_draft", "reuse_existing", "exclude_by_operator", "blocked"]
+          "enum": [
+            "create_draft",
+            "reuse_existing",
+            "exclude_by_operator",
+            "blocked"
+          ]
         },
-        "existingPolicyId": { "type": ["integer", "null"], "minimum": 1 },
+        "existingPolicyId": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
         "predecessor": {
-          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/predecessor" }]
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/predecessor"
+            }
+          ]
         },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "offer": {
@@ -545,70 +948,173 @@
         "issueIds"
       ],
       "properties": {
-        "clientOfferId": { "$ref": "#/$defs/clientId" },
-        "label": { "$ref": "#/$defs/annotatedString" },
+        "clientOfferId": {
+          "$ref": "#/$defs/clientId"
+        },
+        "label": {
+          "$ref": "#/$defs/annotatedString"
+        },
         "policyClientIds": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "$ref": "#/$defs/clientId" }
+          "items": {
+            "$ref": "#/$defs/clientId"
+          }
         },
         "sourceRelation": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["value", "meta"],
+          "required": [
+            "value",
+            "meta"
+          ],
           "properties": {
-            "value": { "enum": ["and", "or_alternative", "standalone"] },
-            "meta": { "$ref": "#/$defs/fieldMeta" }
+            "value": {
+              "enum": [
+                "and",
+                "or_alternative",
+                "standalone"
+              ]
+            },
+            "meta": {
+              "$ref": "#/$defs/fieldMeta"
+            }
           }
         },
-        "startsOn": { "$ref": "#/$defs/annotatedDate" },
-        "endsOn": { "$ref": "#/$defs/annotatedDate" },
+        "startsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
+        "endsOn": {
+          "$ref": "#/$defs/annotatedDate"
+        },
         "restrictions": {
           "type": "array",
-          "items": { "$ref": "#/$defs/annotatedString" }
+          "items": {
+            "$ref": "#/$defs/annotatedString"
+          }
         },
-        "promotionAction": { "enum": ["create_draft", "reuse_existing", "exclude_by_operator", "blocked"] },
-        "existingOfferId": { "type": ["integer", "null"], "minimum": 1 },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "promotionAction": {
+          "enum": [
+            "create_draft",
+            "reuse_existing",
+            "exclude_by_operator",
+            "blocked"
+          ]
+        },
+        "existingOfferId": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "affectedOffer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["offerId", "expectedLockVersion", "status", "currentValidFrom", "currentValidTo", "plannedValidTo"],
+      "required": [
+        "offerId",
+        "expectedLockVersion",
+        "status",
+        "currentValidFrom",
+        "currentValidTo",
+        "plannedValidTo"
+      ],
       "properties": {
-        "offerId": { "type": "integer", "minimum": 1 },
-        "expectedLockVersion": { "type": "integer", "minimum": 1 },
-        "status": { "enum": ["draft", "published"] },
-        "currentValidFrom": { "type": "string", "format": "date" },
-        "currentValidTo": { "type": ["string", "null"], "format": "date" },
-        "plannedValidTo": { "type": "string", "format": "date" }
+        "offerId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "expectedLockVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "published"
+          ]
+        },
+        "currentValidFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "currentValidTo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "plannedValidTo": {
+          "type": "string",
+          "format": "date"
+        }
       }
     },
     "promotionPlan": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["mode", "publishedPriceIdForOffers", "affectedOffers", "requiresExplicitConfirmation", "issueIds"],
+      "required": [
+        "mode",
+        "publishedPriceIdForOffers",
+        "affectedOffers",
+        "requiresExplicitConfirmation",
+        "issueIds"
+      ],
       "properties": {
         "mode": {
-          "enum": ["single_phase", "two_phase_awaiting_price_publication", "blocked", "nothing_to_promote"]
+          "enum": [
+            "single_phase",
+            "two_phase_awaiting_price_publication",
+            "blocked",
+            "nothing_to_promote"
+          ]
         },
-        "publishedPriceIdForOffers": { "type": ["integer", "null"], "minimum": 1 },
+        "publishedPriceIdForOffers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
         "affectedOffers": {
           "type": "array",
-          "items": { "$ref": "#/$defs/affectedOffer" }
+          "items": {
+            "$ref": "#/$defs/affectedOffer"
+          }
         },
-        "requiresExplicitConfirmation": { "const": true },
-        "issueIds": { "$ref": "#/$defs/issueIds" }
+        "requiresExplicitConfirmation": {
+          "const": true
+        },
+        "issueIds": {
+          "$ref": "#/$defs/issueIds"
+        }
       }
     },
     "issue": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["issueId", "code", "severity", "blocking", "path", "message", "evidence", "status", "resolution"],
+      "required": [
+        "issueId",
+        "code",
+        "severity",
+        "blocking",
+        "path",
+        "message",
+        "evidence",
+        "status",
+        "resolution"
+      ],
       "properties": {
-        "issueId": { "$ref": "#/$defs/clientId" },
+        "issueId": {
+          "$ref": "#/$defs/clientId"
+        },
         "code": {
           "enum": [
             "SOURCE_BLOCK_INCOMPLETE",
@@ -654,33 +1160,79 @@
             "CHANGES_REQUESTED"
           ]
         },
-        "severity": { "enum": ["error", "warning", "info"] },
-        "blocking": { "type": "boolean" },
-        "path": { "type": "string", "pattern": "^/" },
-        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
         "evidence": {
           "type": "array",
-          "items": { "$ref": "#/$defs/evidence" }
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
         },
-        "status": { "enum": ["open", "resolved", "accepted_risk"] },
-        "resolution": { "type": ["string", "null"], "maxLength": 2000 }
+        "status": {
+          "enum": [
+            "open",
+            "resolved",
+            "accepted_risk"
+          ]
+        },
+        "resolution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        }
       }
     },
     "validation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["blockingIssueCount", "warningCount", "readyForApproval", "readyForPromotion"],
+      "required": [
+        "blockingIssueCount",
+        "warningCount",
+        "readyForApproval",
+        "readyForPromotion"
+      ],
       "properties": {
-        "blockingIssueCount": { "type": "integer", "minimum": 0 },
-        "warningCount": { "type": "integer", "minimum": 0 },
-        "readyForApproval": { "type": "boolean" },
-        "readyForPromotion": { "type": "boolean" }
+        "blockingIssueCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "readyForApproval": {
+          "type": "boolean"
+        },
+        "readyForPromotion": {
+          "type": "boolean"
+        }
       }
     },
     "issueIds": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "#/$defs/clientId" }
+      "items": {
+        "$ref": "#/$defs/clientId"
+      }
     },
     "clientId": {
       "type": "string",

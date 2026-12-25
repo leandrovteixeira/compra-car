@@ -108,7 +108,6 @@ function legacyIdentityCandidate(identity: CatalogMmvIdentity): OfficialProductC
     propulsion: legacy.propulsion,
     transmission: legacy.transmission,
     drivetrain: legacy.drivetrain,
-    productionYear: null,
     modelYear: null,
     confidence: 1,
     evidence: [],
@@ -128,7 +127,10 @@ function plausiblePredecessors(
   });
   if (exactTrim.length) return exactTrim;
   return identities.filter((identity) =>
-    namingUncertain(targetTrim, identity.parsedLegacyComponents.trim ?? identity.canonicalVersionLabel),
+    namingUncertain(
+      targetTrim,
+      identity.parsedLegacyComponents.trim ?? identity.canonicalVersionLabel,
+    ),
   );
 }
 
@@ -147,7 +149,10 @@ function classifyNewVersionReason(
     'NEW_COMMERCIAL_VARIANT',
     'POSSIBLE_RENAME',
   ] as const;
-  return priority.find((reason) => classifications.some((item) => item.reasonCode === reason)) ?? 'POSSIBLE_RENAME';
+  return (
+    priority.find((reason) => classifications.some((item) => item.reasonCode === reason)) ??
+    'POSSIBLE_RENAME'
+  );
 }
 
 interface Survivor {
@@ -177,8 +182,11 @@ export class ProductCandidateMatcher {
       reason: string,
       identities: readonly CatalogMmvIdentity[] = [],
       matchMode: ProductMatchMode | null = null,
-      reasonCode: NewProductFinding['reasonCode'] =
-        type === 'NEW_MODEL' ? 'NEW_MODEL' : type === 'AMBIGUOUS' ? 'AMBIGUOUS_IDENTITY' : null,
+      reasonCode: NewProductFinding['reasonCode'] = type === 'NEW_MODEL'
+        ? 'NEW_MODEL'
+        : type === 'AMBIGUOUS'
+          ? 'AMBIGUOUS_IDENTITY'
+          : null,
     ) => ({
       finding: {
         fingerprint: findingFingerprint(scope, candidate, type),
@@ -268,9 +276,10 @@ export class ProductCandidateMatcher {
     // an unknown field compatible with a battery-only electric variant.
     // Never classify a generic "hybrid" marketing claim as REEV.
     const explicitReev = /\breev\b/iu.test(candidate.powertrainLabel ?? '');
-    if(explicitReev){
-      constrain('rangeExtenderVsBev',true,(legacy)=>
-        legacy.propulsion==='BEV' ? 'CONFLICT' : 'COMPATIBLE');
+    if (explicitReev) {
+      constrain('rangeExtenderVsBev', true, (legacy) =>
+        legacy.propulsion === 'BEV' ? 'CONFLICT' : 'COMPATIBLE',
+      );
     }
     constrain('propulsion', propulsion !== null, (legacy) =>
       knownValues(propulsion, legacy.propulsion),

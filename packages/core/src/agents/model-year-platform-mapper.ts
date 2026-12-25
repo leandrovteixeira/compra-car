@@ -1,15 +1,14 @@
 import { createHash } from 'node:crypto';
-import type {
-  AgentFindingBundle,
-  AgentFindingType,
-  AgentRunBundle,
-} from '../agent-platform/types';
+import type { AgentFindingBundle, AgentFindingType, AgentRunBundle } from '../agent-platform/types';
 import {
   canonicalAgentJson,
   safeAgentSourceUrl,
   AgentPlatformError,
 } from '../agent-platform/rules';
-import type { CurrentMmvDiscoverySnapshot, OfficialProductCandidate } from './new-product-check-types';
+import type {
+  CurrentMmvDiscoverySnapshot,
+  OfficialProductCandidate,
+} from './new-product-check-types';
 import type { ModelYearFindingDraft } from './model-year-contract';
 
 function version(candidate: OfficialProductCandidate): string | null {
@@ -27,8 +26,7 @@ function candidateForFinding(
         candidate.model === finding.subject.model &&
         (candidate.resolvedMmvId === finding.mmvId ||
           version(candidate) === finding.subject.officialVersionLabel) &&
-        candidate.modelYear === finding.subject.modelYear &&
-        candidate.productionYear === finding.subject.productionYear,
+        candidate.modelYear === finding.subject.modelYear,
     ) ?? null
   );
 }
@@ -59,7 +57,6 @@ function findingFingerprint(finding: ModelYearFindingDraft): string {
         finding.subject.brand,
         finding.subject.model,
         finding.subject.officialVersionLabel,
-        finding.subject.productionYear,
         finding.subject.modelYear,
       ]),
     )
@@ -113,7 +110,6 @@ export function mapModelYearRunToPlatform(
           draft.subject.brand,
           draft.subject.model,
           draft.subject.officialVersionLabel,
-          draft.subject.productionYear,
           draft.subject.modelYear,
         ]),
         title: draft.title,

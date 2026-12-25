@@ -63,7 +63,6 @@ function createComparisonData(vehicleCount: 2 | 3 | 4): ComparisonPageViewModel 
       model: index === 0 ? 'XC40' : index === 1 ? 'Q3' : 'X1',
       version: 'Plus',
       modelYear: '2026',
-      productionYear: '2025',
     })),
     categories: [
       {
@@ -334,7 +333,7 @@ describe('view model e documento PDF', () => {
     expect(headerText.indexOf('Volvo XC40 Plus')).toBeLessThan(headerText.indexOf('Audi Q3 Plus'));
     expect(headerText.indexOf('Audi Q3 Plus')).toBeLessThan(headerText.indexOf('BMW X1 Plus'));
     expect(headerText).toContain('Referência');
-    expect(headerText).toContain('2025/2026');
+    expect(headerText).toContain('2026');
   });
 
   it('mantém valores por veículo e reutiliza a regra existente de vantagem', () => {

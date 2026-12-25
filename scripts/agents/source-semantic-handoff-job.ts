@@ -134,10 +134,8 @@ export async function runSourceSemanticHandoff(
               structuredCandidate: {
                 ...identity,
                 modelYear: p.vehicle.modelYear,
-                productionYear: p.vehicle.productionYear,
               },
               modelYearObservation: p.vehicle.modelYear,
-              productionYearObservation: p.vehicle.productionYear,
               sourceLocator: p.vehicle.locator,
               automaticIdentityApplied: false,
             },
@@ -193,7 +191,6 @@ export async function runSourceSemanticHandoff(
                 officialVersionLabel: p.vehicle.version,
                 resolvedMmvId: p.exact[0]!.id,
                 modelYear: p.vehicle.modelYear,
-                productionYear: p.vehicle.productionYear,
               },
               evidence: [
                 {

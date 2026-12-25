@@ -6,12 +6,11 @@ select is((select prosecdef from pg_proc where oid='public.create_commercial_off
 
 insert into auth.users(id,email,raw_user_meta_data) values ('ad000000-0000-4000-8000-000000000001','combination-admin@example.invalid','{}');
 update public.profiles set role='admin',status='active',accepted_at=now() where id='ad000000-0000-4000-8000-000000000001';
-insert into public.products(id,brand,model,version,model_year,production_year,is_active,is_public) values
- (2135000001,'Combination','A','Open policy finite MSRP',2026,2026,true,true),
- (2135000002,'Combination','B','Finite policy open MSRP',2026,2026,true,true),
- (2135000003,'Combination','C','Earliest policy end',2026,2026,true,true),
- (2135000004,'Combination','D','All open',2026,2026,true,true),
- (2135000005,'Combination','E','Atomic valid row',2026,2026,true,true);
+insert into public.products(id,brand,model,version,model_year,is_active,is_public) values (2135000001,'Combination','A','Open policy finite MSRP',2026,true,true),
+ (2135000002,'Combination','B','Finite policy open MSRP',2026,true,true),
+ (2135000003,'Combination','C','Earliest policy end',2026,true,true),
+ (2135000004,'Combination','D','All open',2026,true,true),
+ (2135000005,'Combination','E','Atomic valid row',2026,true,true);
 insert into public.product_public_prices(id,product_id,amount,starts_on,ends_on,price_type,status,source_type,published_at,published_by,source_reference) values
  (213500001,2135000001,200000,'2026-01-01','2026-12-31','msrp','published','manual',now(),'ad000000-0000-4000-8000-000000000001','combination-a'),
  (213500002,2135000002,200000,'2026-01-01',null,'msrp','published','manual',now(),'ad000000-0000-4000-8000-000000000001','combination-b'),

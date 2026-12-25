@@ -53,8 +53,7 @@ SELECT
     p.brand,
     p.model,
     p.version,
-    p.model_year,
-    p.production_year
+    p.model_year
 FROM public.products AS p
 WHERE p.is_active IS TRUE
   AND p.is_public IS TRUE
@@ -80,7 +79,6 @@ ORDER BY
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     p.id
 LIMIT 100;
 
@@ -90,8 +88,7 @@ SELECT
     p.brand,
     p.model,
     p.version,
-    p.model_year,
-    p.production_year
+    p.model_year
 FROM public.products AS p
 WHERE p.is_active IS TRUE
   AND p.is_public IS TRUE
@@ -108,7 +105,6 @@ ORDER BY
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     p.id
 LIMIT 100;
 

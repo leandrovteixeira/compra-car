@@ -18,7 +18,6 @@ export interface GoldenBenchmarkFact {
   readonly channel: string;
   readonly model: string;
   readonly version?: string;
-  readonly productionYear?: number;
   readonly modelYear?: number;
   readonly factType: CommercialDocumentFactType;
   readonly value: string;
@@ -218,15 +217,12 @@ const resolvesVehicle = (actual: ActualFact, expected: GoldenBenchmarkFact): boo
         (expected.version === undefined ||
           (vehicle.version !== undefined &&
             normalizedText(vehicle.version) === normalizedText(expected.version))) &&
-        (expected.productionYear === undefined ||
-          vehicle.productionYear === expected.productionYear) &&
         (expected.modelYear === undefined || vehicle.modelYear === expected.modelYear),
     );
   return (
     normalizedIncludes(actual.context.models, expected.model) &&
     (expected.version === undefined ||
       normalizedIncludes(actual.context.versions, expected.version)) &&
-    expected.productionYear === undefined &&
     expected.modelYear === undefined
   );
 };

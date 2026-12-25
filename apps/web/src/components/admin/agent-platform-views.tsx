@@ -1,3 +1,4 @@
+import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
 import Link from 'next/link';
 import { safeConnectorUrl } from '@compra-car/core/agents';
 import { BrandConnectorView } from './brand-connector-view';
@@ -49,7 +50,7 @@ export function AgentDetails({
       <h2 className="text-lg font-semibold">{title}</h2>
       {value ? (
         <pre className="ui-surface overflow-auto whitespace-pre-wrap break-words p-3 text-xs">
-          {JSON.stringify(value, null, 2)}
+          {JSON.stringify(value, catalogJsonReplacer, 2)}
         </pre>
       ) : (
         <p className="text-sm text-text-muted">Nenhuma proposta.</p>
@@ -91,7 +92,9 @@ export function AgentFindingTable({ items }: { readonly items: readonly AgentFin
                 <span className="block text-xs text-text-muted">{run.agentType}</span>
                 {finding.findingType}
                 {typeof finding.payload.reasonCode === 'string' ? (
-                  <span className="block text-xs text-text-muted">{finding.payload.reasonCode}</span>
+                  <span className="block text-xs text-text-muted">
+                    {finding.payload.reasonCode}
+                  </span>
                 ) : null}
               </td>
               <td className="p-3">
@@ -230,12 +233,14 @@ export function AgentRunDetail({ bundle }: { readonly bundle: AgentRunBundle }) 
     </div>
   );
 }
-function BrandIdentityReview({ payload, subject }: {
+function BrandIdentityReview({
+  payload,
+  subject,
+}: {
   readonly payload: AgentObject;
   readonly subject: AgentObject;
 }) {
-  const canonicalBrand =
-    typeof payload.canonicalBrand === 'string' ? payload.canonicalBrand : null;
+  const canonicalBrand = typeof payload.canonicalBrand === 'string' ? payload.canonicalBrand : null;
   const targetBrand = typeof subject.brand === 'string' ? subject.brand : null;
   const aliases = Array.isArray(payload.aliases)
     ? payload.aliases.filter(
@@ -272,26 +277,19 @@ function BrandIdentityReview({ payload, subject }: {
           <ul className="mt-2 divide-y divide-border">
             {aliases.map((alias, index) => {
               const value = typeof alias.alias === 'string' ? alias.alias : '—';
-              const aliasType =
-                typeof alias.aliasType === 'string' ? alias.aliasType : '—';
+              const aliasType = typeof alias.aliasType === 'string' ? alias.aliasType : '—';
               const confidenceValue =
                 typeof alias.confidence === 'number' ? alias.confidence : null;
               const evidenceUrl =
-                typeof alias.evidenceUrl === 'string'
-                  ? safeConnectorUrl(alias.evidenceUrl)
-                  : null;
+                typeof alias.evidenceUrl === 'string' ? safeConnectorUrl(alias.evidenceUrl) : null;
               return (
                 <li key={index} className="space-y-1 py-2">
                   <p>
                     <strong>{value}</strong> · {aliasType}
-                    {confidenceValue !== null
-                      ? ' · ' + confidence(confidenceValue)
-                      : ''}
+                    {confidenceValue !== null ? ' · ' + confidence(confidenceValue) : ''}
                   </p>
                   {typeof alias.evidenceExcerpt === 'string' ? (
-                    <p className="text-sm text-text-secondary">
-                      {alias.evidenceExcerpt}
-                    </p>
+                    <p className="text-sm text-text-secondary">{alias.evidenceExcerpt}</p>
                   ) : null}
                   {evidenceUrl ? (
                     <a
@@ -326,14 +324,17 @@ export function AgentFindingDetailView({ detail }: { readonly detail: AgentFindi
             ? 'Aberto'
             : 'Informativo'}
       </p>
-      <p className="text-sm text-text-secondary">{finding.summary}</p>
+      <p className="text-sm text-text-secondary">
+        {run.agentType === 'PRODUCT_YEAR' ? 'Revise as evidências do ano-modelo.' : finding.summary}
+      </p>
       {typeof finding.payload.reasonCode === 'string' ? (
-        <p className="text-sm">Motivo: <strong>{finding.payload.reasonCode}</strong></p>
+        <p className="text-sm">
+          Motivo: <strong>{finding.payload.reasonCode}</strong>
+        </p>
       ) : null}
       {evidenceAssessment ? (
         <p className="text-sm">
-          Evidência:{' '}
-          <strong>{String(evidenceAssessment.readiness ?? '—')}</strong>
+          Evidência: <strong>{String(evidenceAssessment.readiness ?? '—')}</strong>
           {' · '}
           {String(evidenceAssessment.corroborationLevel ?? '—')}
           {' · '}

@@ -1,3 +1,9 @@
+## QA · 25/12/2026 · MODEL YEAR único
+
+Contratos e UX usam somente MY. Histórico nullable preservado; novos conflitos
+marca/modelo/versão/MY bloqueados, duplicidades históricas não fundidas.
+Migration 20261225231109. Ver docs/agents/MODEL_YEAR_ONLY_RESULTS.md e ADR.
+
 ## Flight Control · 25/12/2026 · Contrato de ativação QA
 
 Revisão 696: agente global ON e marca ON; agents/mode locais históricos não

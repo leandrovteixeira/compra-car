@@ -26,7 +26,6 @@ const real = {
   brand: 'Jeep',
   model: 'Compass',
   version: 'Longitude 1.3 TGDI AT',
-  productionYear: 2026,
   modelYear: 2026,
   isActive: true,
   isPublic: false,

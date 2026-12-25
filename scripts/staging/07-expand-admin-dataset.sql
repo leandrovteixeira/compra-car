@@ -31,17 +31,14 @@ begin
   order by version desc
   limit 1;
 
-  insert into public.products
-    (id,brand,model,version,renavam_reference,model_year,production_year,is_active,is_public)
-  values
-    (610,'Omoda','E5','EV','I/OMODA E5',2026,2025,true,true),
-    (611,'Jaecoo','7','Luxury 1.5 TGDI PHEV DHT','I/JAECOO 7 LUXURY',2026,2025,true,true),
-    (612,'GAC','GS4','Premium 2.0 HEV CVT','I/GAC GS4 PREMIUM',2026,2025,true,true),
-    (613,'GWM','Haval H6','2 1.5 TGDI HEV DHT','I/GWM HAVAL H6 PREM HEV',2025,2025,true,true),
-    (614,'BYD','Song Pro','GS 1.5 PHEV DHT','I/BYD SONG PRO GS DM',2025,2024,true,true),
-    (615,'Toyota','Corolla Cross','XRX 1.8 HEV CVT','TOYOTA/CCROSS XRX HYBRID',2026,2025,true,true),
-    (616,'Jeep','Compass','Limited 1.3 TGDI AT','JEEP/COMPASS LIMITED T',2025,2025,true,true),
-    (617,'VW','Taos','Comfortline 1.4 TGDI AT','I/VW TAOS CL TSI',2025,2025,true,true)
+  insert into public.products(id,brand,model,version,renavam_reference,model_year,is_active,is_public) values (610,'Omoda','E5','EV','I/OMODA E5',2026,true,true),
+    (611,'Jaecoo','7','Luxury 1.5 TGDI PHEV DHT','I/JAECOO 7 LUXURY',2026,true,true),
+    (612,'GAC','GS4','Premium 2.0 HEV CVT','I/GAC GS4 PREMIUM',2026,true,true),
+    (613,'GWM','Haval H6','2 1.5 TGDI HEV DHT','I/GWM HAVAL H6 PREM HEV',2025,true,true),
+    (614,'BYD','Song Pro','GS 1.5 PHEV DHT','I/BYD SONG PRO GS DM',2025,true,true),
+    (615,'Toyota','Corolla Cross','XRX 1.8 HEV CVT','TOYOTA/CCROSS XRX HYBRID',2026,true,true),
+    (616,'Jeep','Compass','Limited 1.3 TGDI AT','JEEP/COMPASS LIMITED T',2025,true,true),
+    (617,'VW','Taos','Comfortline 1.4 TGDI AT','I/VW TAOS CL TSI',2025,true,true)
   on conflict (id) do nothing;
 
   if (select count(*) from public.products where id between 610 and 617) <> 8 then

@@ -14,7 +14,6 @@ const validInput: AdministrativeVehicleInput = {
   model: 'Corolla Cross',
   version: 'XRX',
   modelYear: 2026,
-  productionYear: 2025,
   isActive: false,
   isPublic: false,
 };
@@ -89,7 +88,7 @@ describe('UpdateAdministrativeVehicle', () => {
     ).resolves.toEqual({
       ok: false,
       code: 'DUPLICATE',
-      message: 'Já existe um veículo Toyota Corolla Cross XRX 2025/2026 cadastrado.',
+      message: 'Já existe um veículo Toyota Corolla Cross XRX 2026 cadastrado.',
     });
     expect(target.updateAdministrativeVehicle).not.toHaveBeenCalled();
   });
@@ -98,7 +97,7 @@ describe('UpdateAdministrativeVehicle', () => {
     const target = repository({ update: 'not_found' });
     const invalid = await new UpdateAdministrativeVehicle(target).execute('42', {
       ...validInput,
-      productionYear: 2023,
+      modelYear: 2000,
     });
     expect(invalid).toEqual(expect.objectContaining({ ok: false, code: 'VALIDATION_ERROR' }));
     expect(target.updateAdministrativeVehicle).not.toHaveBeenCalled();
@@ -127,35 +126,21 @@ describe('administrative vehicle validation', () => {
     ['model', { model: ' ' }, 'Informe o modelo.'],
     ['version', { version: ' ' }, 'Informe a versão.'],
     ['modelYear', { modelYear: 2000 }, 'O ano modelo deve ser maior que 2000.'],
-    ['productionYear', { productionYear: 2000 }, 'O ano de produção deve ser maior que 2000.'],
   ] as const)('rejects invalid %s', (field, override, message) => {
     const result = validateAdministrativeVehicle({ ...validInput, ...override });
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.fieldErrors[field]).toContain(message);
   });
 
-  it.each([
-    [2025, 2025],
-    [2026, 2025],
-  ])('accepts model/production years %i/%i', (modelYear, productionYear) => {
-    expect(validateAdministrativeVehicle({ ...validInput, modelYear, productionYear })).toEqual(
-      expect.objectContaining({ ok: true }),
+  it.each([2025, 2026, 2027])('accepts MY%i without manufacturing data', (modelYear) => {
+    expect(validateAdministrativeVehicle({ ...validInput, modelYear }).ok).toBe(true);
+  });
+  it('drops obsolete production metadata from legacy inputs', () => {
+    const result = validateAdministrativeVehicle(
+      Object.assign({}, validInput, { productionYear: 1900 }),
     );
+    expect(result).toEqual({ ok: true, data: validInput });
   });
-
-  it.each([
-    [2025, 2026],
-    [2027, 2025],
-  ])('rejects inconsistent model/production years %i/%i', (modelYear, productionYear) => {
-    const result = validateAdministrativeVehicle({ ...validInput, modelYear, productionYear });
-    expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.fieldErrors.productionYear).toContain(
-        'O ano de produção deve ser igual ao ano modelo ou um ano menor.',
-      );
-    }
-  });
-
   it('rejects a public inactive vehicle', () => {
     const result = validateAdministrativeVehicle({
       ...validInput,
@@ -206,7 +191,7 @@ describe('CreateAdministrativeVehicle', () => {
     expect(result).toEqual({
       ok: false,
       code: 'DUPLICATE',
-      message: 'Já existe um veículo Toyota Corolla Cross XRX 2025/2026 cadastrado.',
+      message: 'Já existe um veículo Toyota Corolla Cross XRX 2026 cadastrado.',
     });
     expect(target.createAdministrativeVehicle).not.toHaveBeenCalled();
   });
@@ -216,12 +201,10 @@ describe('CreateAdministrativeVehicle', () => {
     await new CreateAdministrativeVehicle(target).execute({
       ...validInput,
       modelYear: 2027,
-      productionYear: 2026,
     });
     await new CreateAdministrativeVehicle(target).execute({
       ...validInput,
       modelYear: 2026,
-      productionYear: 2026,
     });
     expect(target.createAdministrativeVehicle).toHaveBeenCalledTimes(2);
   });
@@ -231,7 +214,7 @@ describe('CreateAdministrativeVehicle', () => {
     await expect(new CreateAdministrativeVehicle(target).execute(validInput)).resolves.toEqual({
       ok: false,
       code: 'DUPLICATE',
-      message: 'Já existe um veículo Toyota Corolla Cross XRX 2025/2026 cadastrado.',
+      message: 'Já existe um veículo Toyota Corolla Cross XRX 2026 cadastrado.',
     });
   });
 });

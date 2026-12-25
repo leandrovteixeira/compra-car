@@ -9,8 +9,7 @@ select has_function('public','archive_commercial_offer',array['bigint','integer'
 
 insert into auth.users(id,email,raw_user_meta_data) values ('9a000000-0000-4000-8000-000000000001','sprint-9g-admin@example.invalid','{}');
 update public.profiles set role='admin',status='active',accepted_at=now() where id='9a000000-0000-4000-8000-000000000001';
-insert into public.products(id,brand,model,version,model_year,production_year,is_active,is_public)
-values (2099000001,'Sprint 9G','Model','Version',2027,2026,true,true);
+insert into public.products(id,brand,model,version,model_year,is_active,is_public) values (2099000001,'Sprint 9G','Model','Version',2027,true,true);
 insert into public.product_public_prices(id,product_id,amount,starts_on,ends_on,price_type,status,source_type,published_at,published_by)
 values (209900001,2099000001,200000,'2026-01-01','2026-12-31','msrp','published','manual',now(),'9a000000-0000-4000-8000-000000000001');
 insert into public.commercial_policies(id,product_id,policy_type,scope_type,scope_snapshot,title,starts_on,ends_on,calculation_method,fixed_amount,customer_benefit_amount,status,source_type)

@@ -17,7 +17,6 @@ function duplicateFormData(overrides: Readonly<Record<string, string>> = {}): Fo
     model: 'Corolla Cross',
     version: 'XRX',
     modelYear: '2026',
-    productionYear: '2025',
     isActive: 'true',
     isPublic: 'true',
     ...overrides,
@@ -43,7 +42,6 @@ function repository(
             model: 'Corolla Cross',
             version: 'XRX',
             modelYear: 2026,
-            productionYear: 2025,
             isActive: true,
             isPublic: true,
           }
@@ -72,7 +70,6 @@ describe('administrative product duplication', () => {
               model: 'Corolla Cross',
               version: 'XRX',
               modelYear: 2026,
-              productionYear: 2025,
               isActive: true,
               isPublic: false,
             }
@@ -85,7 +82,6 @@ describe('administrative product duplication', () => {
       model: 'Corolla Cross',
       version: 'XRX',
       modelYear: '2026',
-      productionYear: '2025',
       isActive: true,
       isPublic: false,
     });
@@ -108,7 +104,7 @@ describe('administrative product duplication', () => {
     expect(form).toContain('href={`/admin/products/${productId}/edit`}');
     expect(form).toContain('href={`/admin/products/${productId}/specs`}');
     expect(form).toContain('Revisar equipamentos copiados');
-    expect(list).toContain('href={`/admin/products/${product.id}/duplicate`}');
+    expect(list).toContain("start(product, 'duplicate')");
     expect(list).toContain('Duplicar');
   });
 
@@ -123,7 +119,7 @@ describe('administrative product duplication', () => {
     expect(result).toEqual(
       expect.objectContaining({
         status: 'error',
-        message: 'Já existe um veículo Toyota Corolla Cross XRX 2025/2026 cadastrado.',
+        message: 'Já existe um veículo Toyota Corolla Cross XRX 2026 cadastrado.',
       }),
     );
     expect(target.createAdministrativeVehicle).not.toHaveBeenCalled();
@@ -148,7 +144,6 @@ describe('administrative product duplication', () => {
       model: 'Corolla Cross',
       version: 'Xrx premium',
       modelYear: 2026,
-      productionYear: 2025,
       isActive: true,
       isPublic: true,
     });
@@ -186,7 +181,7 @@ describe('administrative product duplication', () => {
     const revalidate = vi.fn();
     const result = await executeAdminProductDuplication(
       '42',
-      duplicateFormData({ modelYear: '2027', productionYear: '2026' }),
+      duplicateFormData({ modelYear: '2027' }),
       {
         authorize: vi.fn(async () => undefined),
         createRepository: () => target,

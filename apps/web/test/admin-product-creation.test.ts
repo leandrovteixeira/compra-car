@@ -9,7 +9,6 @@ function formData(overrides: Readonly<Record<string, string>> = {}): FormData {
     model: 'corolla   cross',
     version: 'xrx',
     modelYear: '2026',
-    productionYear: '2025',
     isActive: 'false',
     isPublic: 'false',
     ...overrides,
@@ -103,7 +102,6 @@ describe('administrative product creation orchestration', () => {
       model: 'Corolla cross',
       version: 'Xrx',
       modelYear: 2026,
-      productionYear: 2025,
       isActive: false,
       isPublic: false,
     });
@@ -119,7 +117,7 @@ describe('administrative product creation orchestration', () => {
     expect(result).toEqual(
       expect.objectContaining({
         status: 'error',
-        message: 'Já existe um veículo Toyota Corolla cross Xrx 2025/2026 cadastrado.',
+        message: 'Já existe um veículo Toyota Corolla cross Xrx 2026 cadastrado.',
       }),
     );
   });

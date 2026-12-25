@@ -84,7 +84,6 @@ SELECT
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     p.is_active,
     p.is_public
 FROM public.products AS p
@@ -96,6 +95,5 @@ ORDER BY
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     p.id
 LIMIT 100;

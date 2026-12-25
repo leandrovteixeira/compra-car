@@ -340,8 +340,6 @@ export function validateCommercialDocumentExtractionInvariants(
 
   artifact.vehicleIdentities.forEach((vehicle, index) => {
     validateEvidence(vehicle.evidence, `/vehicleIdentities/${index}/evidence`);
-    if ((vehicle.productionYear === undefined) !== (vehicle.modelYear === undefined))
-      issues.push(`/vehicleIdentities/${index}: incompleteYearPair`);
   });
 
   artifact.facts.forEach((fact, index) => {

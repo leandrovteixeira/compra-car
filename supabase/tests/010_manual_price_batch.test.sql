@@ -62,12 +62,11 @@ update public.profiles set role = 'admin', status = 'active', accepted_at = now(
 update public.profiles set role = 'seller', status = 'active', accepted_at = now()
  where id = 'ab000000-0000-4000-8000-000000000002';
 
-insert into public.products (
-  id, brand, model, version, model_year, production_year, is_active, is_public
-) values
-  (2130000001, 'Batch', 'Active', 'Public', 2026, 2026, true, true),
-  (2130000002, 'Batch', 'Inactive', 'Private', 2025, 2024, false, false),
-  (2130000003, 'Batch', 'Atomic', 'Conflict', 2026, 2026, true, false);
+insert into public.products(
+  id, brand, model, version, model_year, is_active, is_public
+) values (2130000001, 'Batch', 'Active', 'Public', 2026, true, true),
+  (2130000002, 'Batch', 'Inactive', 'Private', 2025, false, false),
+  (2130000003, 'Batch', 'Atomic', 'Conflict', 2026, true, false);
 
 create temporary table manual_batch_result (payload jsonb);
 insert into manual_batch_result

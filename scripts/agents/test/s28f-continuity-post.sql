@@ -29,7 +29,7 @@ end $check$;
 select count(*) as active from public.agent_jobs where status in ('QUEUED','RUNNING');
 rollback;
 
-select p.id,m.id mmv,m.model,m.official_version_label label,p.production_year py,p.model_year my,y.id year_id,y.status my_status,c.fipe_code,c.decision,mp.status mapping,mp.source_kind,mp.model_year_hint,mn.state my_node,fn.state fipe_node,rc.status review_case,
+select p.id,m.id mmv,m.model,m.official_version_label label,p.model_year my,y.id year_id,y.status my_status,c.fipe_code,c.decision,mp.status mapping,mp.source_kind,mp.model_year_hint,mn.state my_node,fn.state fipe_node,rc.status review_case,
  (qa_s28b_fipe_proposal(m.id))->>'reviewBlocked' blocked,
  (select count(*) from agent_reviews where finding_id=f.id) human_reviews,
  (select count(*) from agent_fipe_model_year_candidates a where a.mmv_id=m.id and a.decision='PENDING') open_years,
@@ -42,6 +42,6 @@ select p.id,m.id mmv,m.model,m.official_version_label label,p.production_year py
  left join agent_review_cases rc on rc.source_ref=f.id::text and rc.source_kind='AGENT_PLATFORM'
  left join agent_dependency_nodes fn on fn.node_key='fipe-candidate:'||c.id
  left join agent_dependency_nodes mn on mn.node_key='my:mmv:'||m.id
- left join catalog_mmv_model_years y on y.mmv_id=m.id and y.model_year=p.model_year and y.production_year=p.production_year
+ left join catalog_mmv_model_years y on y.mmv_id=m.id and y.model_year=p.model_year
  left join vw_current_product_public_prices vp on vp.product_id=p.id
  where p.is_active and p.brand='VW' order by 1;

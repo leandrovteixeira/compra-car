@@ -55,7 +55,6 @@ describe('mapeadores do legado', () => {
       id: '42',
       brand: 'Marca',
       modelYear: '2026',
-      productionYear: '2025',
       isActive: true,
       isPublic: true,
     });

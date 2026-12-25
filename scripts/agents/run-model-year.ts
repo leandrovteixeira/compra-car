@@ -30,7 +30,10 @@ export function parseModelYearArguments(args: readonly string[]) {
   let noFipe = false;
   for (let index = 0; index < values.length; index += 1) {
     const name = values[index];
-    if (name === '--no-fipe') { noFipe = true; continue; }
+    if (name === '--no-fipe') {
+      noFipe = true;
+      continue;
+    }
     if (name === '--persist-findings') {
       if (persistFindings) throw new Error('INVALID_AGENT_ARGUMENTS');
       persistFindings = true;
@@ -53,8 +56,12 @@ export function parseModelYearArguments(args: readonly string[]) {
   if (
     !brand ||
     (provider !== 'fixture' && provider !== 'openai') ||
-    (parentRunId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(parentRunId)) ||
-    (mmvId !== null && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(mmvId))
+    (parentRunId !== null &&
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(
+        parentRunId,
+      )) ||
+    (mmvId !== null &&
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu.test(mmvId))
   )
     throw new Error('INVALID_AGENT_ARGUMENTS');
   return {
@@ -67,10 +74,14 @@ export function parseModelYearArguments(args: readonly string[]) {
   };
 }
 
-
 function candidateWithEvidence(
   value: unknown,
-  evidence: readonly { sourceUrl: string; title: string | null; excerpt: string | null; sourceType: string }[],
+  evidence: readonly {
+    sourceUrl: string;
+    title: string | null;
+    excerpt: string | null;
+    sourceType: string;
+  }[],
   resolvedMmvId: string | null = null,
 ): OfficialProductCandidate | null {
   if (!value || typeof value !== 'object') return null;
@@ -79,7 +90,8 @@ function candidateWithEvidence(
     typeof candidate.brand !== 'string' ||
     typeof candidate.model !== 'string' ||
     typeof candidate.taxonomy !== 'string'
-  ) return null;
+  )
+    return null;
   return {
     ...(candidate as unknown as OfficialProductCandidate),
     resolvedMmvId,
@@ -152,7 +164,6 @@ async function discoveryFromParentRun(
           candidate.brand,
           candidate.model,
           candidate.officialVersionLabel ?? candidate.trim ?? '',
-          candidate.productionYear ?? '',
           candidate.modelYear ?? '',
         ].join('\u001f'),
         candidate,
@@ -172,7 +183,9 @@ async function discoveryFromParentRun(
     researchedCandidates: deduped.length,
     acceptedCandidates: deduped.length,
     modelsDiscovered: new Set(deduped.map((candidate) => candidate.model)).size,
-    variantsResolved: deduped.filter((candidate) => Boolean(candidate.officialVersionLabel ?? candidate.trim)).length,
+    variantsResolved: deduped.filter((candidate) =>
+      Boolean(candidate.officialVersionLabel ?? candidate.trim),
+    ).length,
     observations: deduped,
     candidates: deduped,
     bodyModelProposals: [],
@@ -194,25 +207,27 @@ function fixtureMmvs(
   return discovery.candidates.flatMap((candidate, index) => {
     const label = candidate.officialVersionLabel ?? candidate.trim;
     if (!label?.trim()) return [];
-    return [{
-      id: 'fixture-mmv-' + String(index + 1),
-      market: discovery.market,
-      identityKey: 'fixture:' + candidate.brand + ':' + candidate.model + ':' + label,
-      brand: candidate.brand,
-      model: candidate.model,
-      officialVersionLabel: label,
-      bodyStyle: candidate.bodyStyle ?? null,
-      powertrainLabel: candidate.powertrainLabel,
-      propulsion: candidate.propulsion,
-      engineDisplacement: candidate.engineDisplacement,
-      status: 'ACTIVE' as const,
-      visibility: 'PRIVATE' as const,
-      sourceFindingId: 'fixture',
-      lastConfirmedFindingId: 'fixture',
-      createdBy: null,
-      createdAt: discovery.startedAt,
-      updatedAt: discovery.completedAt,
-    }];
+    return [
+      {
+        id: 'fixture-mmv-' + String(index + 1),
+        market: discovery.market,
+        identityKey: 'fixture:' + candidate.brand + ':' + candidate.model + ':' + label,
+        brand: candidate.brand,
+        model: candidate.model,
+        officialVersionLabel: label,
+        bodyStyle: candidate.bodyStyle ?? null,
+        powertrainLabel: candidate.powertrainLabel,
+        propulsion: candidate.propulsion,
+        engineDisplacement: candidate.engineDisplacement,
+        status: 'ACTIVE' as const,
+        visibility: 'PRIVATE' as const,
+        sourceFindingId: 'fixture',
+        lastConfirmedFindingId: 'fixture',
+        createdBy: null,
+        createdAt: discovery.startedAt,
+        updatedAt: discovery.completedAt,
+      },
+    ];
   });
 }
 
@@ -223,7 +238,8 @@ export async function runModelYearCli(
   repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..'),
 ): Promise<number> {
   try {
-    const { scope, provider, persistFindings, parentRunId, noFipe, mmvId } = parseModelYearArguments(args);
+    const { scope, provider, persistFindings, parentRunId, noFipe, mmvId } =
+      parseModelYearArguments(args);
     env = await loadAgentEnvironment(repositoryRoot, env);
     if (provider === 'openai' && !parentRunId) {
       requireAgentOpenAiApiKey(env, 'MODEL_YEAR');
@@ -257,21 +273,34 @@ export async function runModelYearCli(
     // A previous MMV run is not a sufficient source for MY/PY discovery.
     let canonicalYearTargets: readonly CanonicalMmv[] = [];
     if (provider === 'openai' && !parentRunId) {
-      const {CanonicalMmvSupabaseAdapter,createLegacySupabaseClient} =
+      const { CanonicalMmvSupabaseAdapter, createLegacySupabaseClient } =
         await import('@compra-car/adapter-supabase');
-      canonicalYearTargets=await new CanonicalMmvSupabaseAdapter(
-        createLegacySupabaseClient({url:env.SUPABASE_URL!,serverKey:env.SUPABASE_SERVER_KEY!}),
-      ).listCanonicalMmvs({market:'BR',brand:scope.brand,status:'ACTIVE'});
-      const db=createLegacySupabaseClient({url:env.SUPABASE_URL!,serverKey:env.SUPABASE_SERVER_KEY!});
-      const {data:eligibility,error:eligibilityError}=await db.from('agent_my_launch_eligibility')
-        .select('mmv_id,eligibility').eq('brand',scope.brand);
-      if(eligibilityError)throw new Error('MY_LAUNCH_ELIGIBILITY_READ_FAILED');
-      const eligible=new Set((eligibility??[]).filter(x=>x.eligibility==='ELIGIBLE').map(x=>x.mmv_id));
-      canonicalYearTargets=canonicalYearTargets.filter(m=>eligible.has(m.id) && (!mmvId||m.id===mmvId));
-      if(canonicalYearTargets.length>1 && !mmvId)
-        canonicalYearTargets=[[...canonicalYearTargets].sort((a,b)=>a.id.localeCompare(b.id))[0]!];
-      if(!canonicalYearTargets.length){
-        log('NO_MY_RESEARCH_REQUIRED: no launch MMV without canonical MY or pending FIPE coverage. OpenAI calls: 0');
+      canonicalYearTargets = await new CanonicalMmvSupabaseAdapter(
+        createLegacySupabaseClient({ url: env.SUPABASE_URL!, serverKey: env.SUPABASE_SERVER_KEY! }),
+      ).listCanonicalMmvs({ market: 'BR', brand: scope.brand, status: 'ACTIVE' });
+      const db = createLegacySupabaseClient({
+        url: env.SUPABASE_URL!,
+        serverKey: env.SUPABASE_SERVER_KEY!,
+      });
+      const { data: eligibility, error: eligibilityError } = await db
+        .from('agent_my_launch_eligibility')
+        .select('mmv_id,eligibility')
+        .eq('brand', scope.brand);
+      if (eligibilityError) throw new Error('MY_LAUNCH_ELIGIBILITY_READ_FAILED');
+      const eligible = new Set(
+        (eligibility ?? []).filter((x) => x.eligibility === 'ELIGIBLE').map((x) => x.mmv_id),
+      );
+      canonicalYearTargets = canonicalYearTargets.filter(
+        (m) => eligible.has(m.id) && (!mmvId || m.id === mmvId),
+      );
+      if (canonicalYearTargets.length > 1 && !mmvId)
+        canonicalYearTargets = [
+          [...canonicalYearTargets].sort((a, b) => a.id.localeCompare(b.id))[0]!,
+        ];
+      if (!canonicalYearTargets.length) {
+        log(
+          'NO_MY_RESEARCH_REQUIRED: no launch MMV without canonical MY or pending FIPE coverage. OpenAI calls: 0',
+        );
         return 0;
       }
       if (!canonicalYearTargets.length) throw new Error('MODEL_YEAR_CANONICAL_MMVS_REQUIRED');
@@ -281,55 +310,80 @@ export async function runModelYearCli(
     const fipePreflight: string[] = [];
     const fipeCoveredMmvs = new Set<string>();
     if (provider === 'openai' && !parentRunId && !noFipe) {
-      const {createLegacySupabaseClient}=await import('@compra-car/adapter-supabase');
-      const db=createLegacySupabaseClient({url:env.SUPABASE_URL!,serverKey:env.SUPABASE_SERVER_KEY!});
+      const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
+      const db = createLegacySupabaseClient({
+        url: env.SUPABASE_URL!,
+        serverKey: env.SUPABASE_SERVER_KEY!,
+      });
       for (const mmv of canonicalYearTargets) {
-        const {data:mappings,error:mapError}=await db.from('catalog_mmv_fipe_mappings')
+        const { data: mappings, error: mapError } = await db
+          .from('catalog_mmv_fipe_mappings')
           .select('fipe_code,status,reference_period,model_year_hint')
-          .eq('mmv_id',mmv.id).eq('status','CONFIRMED').limit(10);
-        if(mapError)throw new Error('MY_FIPE_MAPPING_READ_FAILED');
-        for(const mapping of mappings??[]) {
-          const {data:values,error:valueError}=await db.from('agent_fipe_valuation_history')
+          .eq('mmv_id', mmv.id)
+          .eq('status', 'CONFIRMED')
+          .limit(10);
+        if (mapError) throw new Error('MY_FIPE_MAPPING_READ_FAILED');
+        for (const mapping of mappings ?? []) {
+          const { data: values, error: valueError } = await db
+            .from('agent_fipe_valuation_history')
             .select('model_year,reference_year,reference_month')
-            .eq('fipe_code',mapping.fipe_code)
-            .order('reference_year',{ascending:false})
-            .order('reference_month',{ascending:false}).limit(150);
-          if(valueError)throw new Error('MY_FIPE_VALUES_READ_FAILED');
-          const years=new Set<number>();
-          let zeroKm=false;
-          const latest=values?.[0];
-          for(const row of values??[]) {
-            const parsed=Number(row.model_year);
-            const latestReference=latest&&row.reference_year===latest.reference_year&&
-              row.reference_month===latest.reference_month;
-            if(parsed===32000){if(latestReference)zeroKm=true;continue;}
-            if(Number.isInteger(parsed)&&parsed>=2001&&parsed<=2100)years.add(parsed);
+            .eq('fipe_code', mapping.fipe_code)
+            .order('reference_year', { ascending: false })
+            .order('reference_month', { ascending: false })
+            .limit(150);
+          if (valueError) throw new Error('MY_FIPE_VALUES_READ_FAILED');
+          const years = new Set<number>();
+          let zeroKm = false;
+          const latest = values?.[0];
+          for (const row of values ?? []) {
+            const parsed = Number(row.model_year);
+            const latestReference =
+              latest &&
+              row.reference_year === latest.reference_year &&
+              row.reference_month === latest.reference_month;
+            if (parsed === 32000) {
+              if (latestReference) zeroKm = true;
+              continue;
+            }
+            if (Number.isInteger(parsed) && parsed >= 2001 && parsed <= 2100) years.add(parsed);
           }
           // A current zero-km FIPE entry plus the highest actual MY for the
           // same code is a deterministic coverage signal, not sales proof.
           // Missing MY must first be proposed through the FIPE-to-MY flow.
-          const now=new Date();
-          const currentReference=!!latest && latest.reference_year===now.getUTCFullYear() &&
-            latest.reference_month>=now.getUTCMonth()+1-1;
-          const newestYear=years.size?Math.max(...years):null;
-          if(currentReference&&zeroKm&&newestYear!==null)
-            fipeCoveredMmvs.add(mmv.id);
-          fipePreflight.push([
-            mmv.id,mapping.fipe_code,
-            'FIPE_MY='+([...years].sort((a,b)=>a-b).join(',')||'none'),
-            'FIPE_ZERO_KM='+zeroKm,
-            'FIPE_REFERENCE='+String(latest?latest.reference_month+'/'+latest.reference_year:(mapping.reference_period??'unspecified')),
-          ].join(' | '));
+          const now = new Date();
+          const currentReference =
+            !!latest &&
+            latest.reference_year === now.getUTCFullYear() &&
+            latest.reference_month >= now.getUTCMonth() + 1 - 1;
+          const newestYear = years.size ? Math.max(...years) : null;
+          if (currentReference && zeroKm && newestYear !== null) fipeCoveredMmvs.add(mmv.id);
+          fipePreflight.push(
+            [
+              mmv.id,
+              mapping.fipe_code,
+              'FIPE_MY=' + ([...years].sort((a, b) => a - b).join(',') || 'none'),
+              'FIPE_ZERO_KM=' + zeroKm,
+              'FIPE_REFERENCE=' +
+                String(
+                  latest
+                    ? latest.reference_month + '/' + latest.reference_year
+                    : (mapping.reference_period ?? 'unspecified'),
+                ),
+            ].join(' | '),
+          );
         }
       }
     }
-    if (provider==='openai'&&!parentRunId&&!noFipe) {
-      const covered=canonicalYearTargets.filter(m=>fipeCoveredMmvs.has(m.id));
-      for(const mmv of covered)
-        log('MY FIPE-first: skip redundant source research for '+mmv.id+
-          ' (latest FIPE MY with current zero-km reference; canonical MY approval handled separately).');
-      canonicalYearTargets=canonicalYearTargets.filter(m=>!fipeCoveredMmvs.has(m.id));
-      if(!canonicalYearTargets.length) {
+    if (provider === 'openai' && !parentRunId && !noFipe) {
+      const covered = canonicalYearTargets.filter((m) => fipeCoveredMmvs.has(m.id));
+      for (const mmv of covered)
+        log(
+          'MY FIPE-first: skip redundant source research for ' +
+            mmv.id +
+            ' (latest FIPE MY with current zero-km reference; canonical MY approval handled separately).',
+        );
+      canonicalYearTargets = canonicalYearTargets.filter((m) => !fipeCoveredMmvs.has(m.id));
+      if (!canonicalYearTargets.length) {
         log('NO_MY_RESEARCH_REQUIRED: FIPE coverage complete. OpenAI calls: 0');
         return 0;
       }
@@ -337,9 +391,16 @@ export async function runModelYearCli(
     const modelYearResearchInstructions = [
       'FIRST MODEL YEAR AT LAUNCH — determine only the initial commercial MY of the single listed canonical MMV in Brazil:',
       'Confirmed FIPE references (none means no verified mapping; never infer an absent MY):',
-      ...(noFipe?['ISOLATED TEST: FIPE input deliberately disabled. Do not consult or rely on FIPE data.']:fipePreflight.length?fipePreflight:['No confirmed FIPE mappings available for these canonical identities.']),
+      ...(noFipe
+        ? ['ISOLATED TEST: FIPE input deliberately disabled. Do not consult or rely on FIPE data.']
+        : fipePreflight.length
+          ? fipePreflight
+          : ['No confirmed FIPE mappings available for these canonical identities.']),
       'FIPE year 32000 means zero-km valuation, not MY 32000. Only treat a current reference 0-km record and the maximum real MY of the SAME confirmed FIPE code as a lead for current sales, never proof.',
-      ...canonicalYearTargets.map(m=>`- ${m.brand} ${m.model} | official version: ${m.officialVersionLabel ?? '(commercial version unspecified)'} | canonical ID: ${m.id}`),
+      ...canonicalYearTargets.map(
+        (m) =>
+          `- ${m.brand} ${m.model} | official version: ${m.officialVersionLabel ?? '(commercial version unspecified)'} | canonical ID: ${m.id}`,
+      ),
       'Find the MY currently advertised for this new launch. Do not waste effort reconstructing earlier launches or tracking future MY rollovers.',
       'Search beyond Brand Connector domains. Independently investigate the official Brazilian manufacturer website, build-and-price configurator, official commercial conditions, authorized dealer 0-km inventory, and specialist automotive news.',
       'Prioritize search phrases: brand + exact model + exact version + 0km + 2026/2027, ano modelo, condições comerciais, estoque concessionária and ofertas.',
@@ -361,14 +422,17 @@ export async function runModelYearCli(
         : parentRunId
           ? new FixtureProductResearchProvider()
           : new OpenAIProductResearchProvider({
-              apiKey: requireAgentOpenAiApiKey(env,'MODEL_YEAR'),
+              apiKey: requireAgentOpenAiApiKey(env, 'MODEL_YEAR'),
               model: env.OPENAI_AGENT_MODEL!,
               allowExternalSources: true,
               maxWaitMs: productResearchMaxWaitMs(env.OPENAI_AGENT_MAX_WAIT_MS),
-              prompt: (await readFile(
-                resolve(repositoryRoot, 'docs/agents/prompts/new-product-check-agent-v1.md'),
-                'utf8',
-              )) + '\\n\\n' + modelYearResearchInstructions,
+              prompt:
+                (await readFile(
+                  resolve(repositoryRoot, 'docs/agents/prompts/new-product-check-agent-v1.md'),
+                  'utf8',
+                )) +
+                '\\n\\n' +
+                modelYearResearchInstructions,
             });
 
     const discovery = parentRunId
@@ -400,8 +464,11 @@ export async function runModelYearCli(
               brand: scope.brand,
               status: 'ACTIVE',
             });
-            const mmvs = mmvId ? allMmvs.filter(m => m.id === mmvId)
-              : provider==='openai'&&!parentRunId ? allMmvs.filter(m=>canonicalYearTargets.some(t=>t.id===m.id)) : allMmvs;
+            const mmvs = mmvId
+              ? allMmvs.filter((m) => m.id === mmvId)
+              : provider === 'openai' && !parentRunId
+                ? allMmvs.filter((m) => canonicalYearTargets.some((t) => t.id === m.id))
+                : allMmvs;
             if (mmvId && mmvs.length !== 1) throw new Error('MODEL_YEAR_CANONICAL_MMV_REQUIRED');
             const years = (
               await Promise.all(mmvs.map((mmv) => yearRepository.listModelYears({ mmvId: mmv.id })))
@@ -410,7 +477,9 @@ export async function runModelYearCli(
           })();
 
     const result = new ModelYearAgent().run({ discovery, mmvs, knownYears });
-    const bundle = mapModelYearRunToPlatform(discovery, result, { provider: parentRunId ? 'reused-mmv-run' : provider });
+    const bundle = mapModelYearRunToPlatform(discovery, result, {
+      provider: parentRunId ? 'reused-mmv-run' : provider,
+    });
 
     if (persistFindings) {
       const { AgentPlatformSupabaseAdapter, createLegacySupabaseClient } =
@@ -423,19 +492,28 @@ export async function runModelYearCli(
       );
       await platform.persistRunBundle(bundle);
       if (provider === 'openai' && !parentRunId) {
-        const meta=discovery.researchMetadata;
+        const meta = discovery.researchMetadata;
         if (!meta.model || !Number.isFinite(meta.totalTokens) || !meta.totalTokens)
           throw new Error('MODEL_YEAR_PROVIDER_USAGE_MISSING');
         await recordAiUsage(
           createLegacySupabaseClient({
-            url:env.SUPABASE_URL!,serverKey:env.SUPABASE_SERVER_KEY!,
-          }),{
-            runId:discovery.runId,agentType:'PRODUCT_YEAR',
-            market:scope.country,brand:scope.brand,provider:meta.provider,
-            model:meta.model,inputTokens:meta.inputTokens,
-            outputTokens:meta.outputTokens,totalTokens:meta.totalTokens,
-            webSearchCount:meta.webSearchCount,reason:'MODEL_YEAR_RESEARCH',
-          },env,
+            url: env.SUPABASE_URL!,
+            serverKey: env.SUPABASE_SERVER_KEY!,
+          }),
+          {
+            runId: discovery.runId,
+            agentType: 'PRODUCT_YEAR',
+            market: scope.country,
+            brand: scope.brand,
+            provider: meta.provider,
+            model: meta.model,
+            inputTokens: meta.inputTokens,
+            outputTokens: meta.outputTokens,
+            totalTokens: meta.totalTokens,
+            webSearchCount: meta.webSearchCount,
+            reason: 'MODEL_YEAR_RESEARCH',
+          },
+          env,
         );
         log('Model Year provider token usage persisted.');
       }

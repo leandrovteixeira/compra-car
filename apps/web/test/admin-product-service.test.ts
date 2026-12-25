@@ -11,7 +11,6 @@ function vehicle(overrides: Partial<Vehicle> = {}): Vehicle {
       model: 'Modelo',
       version: 'Versão',
       modelYear: '2026',
-      productionYear: '2025',
       isActive: true,
       isPublic: true,
     }),
@@ -21,6 +20,7 @@ function vehicle(overrides: Partial<Vehicle> = {}): Vehicle {
 
 function reader(result: readonly Vehicle[] | Error): AdminProductReader {
   return {
+    listAdministrativeProductSpecStartedIds: vi.fn(async () => []),
     listAdministrativeVehicles: vi.fn(async () => {
       if (result instanceof Error) throw result;
       return result;
@@ -48,7 +48,7 @@ describe('admin product service', () => {
           model: 'Modelo',
           version: 'Versão',
           modelYear: '2026',
-          productionYear: '2025',
+          specifications: 'not_started',
           isActive: false,
           isPublic: false,
         },
@@ -58,7 +58,7 @@ describe('admin product service', () => {
           model: 'Modelo',
           version: 'Versão',
           modelYear: '2026',
-          productionYear: '2025',
+          specifications: 'not_started',
           isActive: true,
           isPublic: true,
         },

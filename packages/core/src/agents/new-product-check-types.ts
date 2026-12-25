@@ -46,7 +46,6 @@ export type OfficialProductTaxonomy =
   'MODEL' | 'VARIANT' | 'POWERTRAIN' | 'LANDING_PAGE' | 'UNKNOWN';
 export type ProductPropulsion = 'ICE' | 'MHEV' | 'HEV' | 'PHEV' | 'BEV';
 export interface OfficialYearObservation {
-  readonly productionYear: number | null;
   readonly modelYear: number | null;
 }
 export interface OfficialProductCandidate {
@@ -70,7 +69,6 @@ export interface OfficialProductCandidate {
   readonly propulsion: ProductPropulsion | null;
   readonly transmission: string | null;
   readonly drivetrain: string | null;
-  readonly productionYear: number | null;
   readonly modelYear: number | null;
   /** Confidence in extraction, never in novelty. */
   readonly confidence: number;

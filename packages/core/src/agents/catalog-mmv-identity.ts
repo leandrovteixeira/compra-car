@@ -16,7 +16,7 @@ export interface CatalogMmvIdentity {
   readonly normalizedModel: string;
   readonly normalizedVersion: string;
   readonly parsedLegacyComponents: Omit<LegacyParsedProduct, 'product'>;
-  /** Every occurrence, including its original label, PY/MY and visibility. */
+  /** Every occurrence, including its original label, MY and visibility. */
   readonly productRows: readonly AdministrativeVehicle[];
 }
 export function catalogMmvIdentityId(
@@ -40,10 +40,7 @@ export function projectCatalogMmvIdentities(
   return [...groups.entries()].map(([id, rows]) => {
     // Ordering is for display only, never used to select an MMV by year.
     const productRows = [...rows].sort(
-      (a, b) =>
-        a.productionYear - b.productionYear ||
-        a.modelYear - b.modelYear ||
-        a.id.localeCompare(b.id),
+      (a, b) => a.modelYear - b.modelYear || a.id.localeCompare(b.id),
     );
     const representative = productRows[0]!;
     const { product: _product, ...parsedLegacyComponents } =
@@ -63,7 +60,6 @@ export function projectCatalogMmvIdentities(
   });
 }
 
-
 export function projectCanonicalMmvIdentities(
   mmvs: readonly CanonicalMmv[],
 ): readonly CatalogMmvIdentity[] {
@@ -73,13 +69,11 @@ export function projectCanonicalMmvIdentities(
       brand: mmv.brand,
       model: mmv.model,
       version: mmv.officialVersionLabel ?? '',
-      productionYear: 2001,
       modelYear: 2001,
       isActive: mmv.status === 'ACTIVE',
       isPublic: mmv.visibility === 'PUBLIC',
     };
-    const { product: _product, ...parsedLegacyComponents } =
-      parseLegacyProductVersion(synthetic);
+    const { product: _product, ...parsedLegacyComponents } = parseLegacyProductVersion(synthetic);
     void _product;
     return {
       id: mmv.id,
@@ -95,8 +89,7 @@ export function projectCanonicalMmvIdentities(
         propulsion:
           (mmv.propulsion as LegacyParsedProduct['propulsion']) ??
           parsedLegacyComponents.propulsion,
-        engineDisplacement:
-          mmv.engineDisplacement ?? parsedLegacyComponents.engineDisplacement,
+        engineDisplacement: mmv.engineDisplacement ?? parsedLegacyComponents.engineDisplacement,
       },
       productRows: [],
     };

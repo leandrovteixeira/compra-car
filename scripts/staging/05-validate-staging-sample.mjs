@@ -46,25 +46,22 @@ const products = (
   await request(
     url,
     key,
-    '/rest/v1/products?select=id,brand,model,version,model_year,production_year,is_active,is_public&order=id',
+    '/rest/v1/products?select=id,brand,model,version,model_year,is_active,is_public&order=id',
   )
 ).data;
 assert(
   JSON.stringify(products) ===
     JSON.stringify(
       sample.products
-        .map(
-          ({ id, brand, model, version, model_year, production_year, is_active, is_public }) => ({
-            id,
-            brand,
-            model,
-            version,
-            model_year,
-            production_year,
-            is_active,
-            is_public,
-          }),
-        )
+        .map(({ id, brand, model, version, model_year, is_active, is_public }) => ({
+          id,
+          brand,
+          model,
+          version,
+          model_year,
+          is_active,
+          is_public,
+        }))
         .sort((a, b) => a.id - b.id),
     ),
   'Products do not exactly match the sample.',

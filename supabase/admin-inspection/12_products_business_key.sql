@@ -6,30 +6,27 @@ SELECT
     COUNT(*) AS total_products
 FROM public.products;
 
--- 2. Duplicidades exatas da chave protegida por unique_product.
--- O resultado esperado e zero linhas.
+-- 2. Duplicidades históricas por marca/modelo/versão/MY.
+-- Grupos históricos são preservados; novos conflitos são bloqueados pelo guard de MY.
 SELECT
     p.brand,
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     COUNT(*) AS duplicate_count
 FROM public.products AS p
 GROUP BY
     p.brand,
     p.model,
     p.version,
-    p.model_year,
-    p.production_year
+    p.model_year
 HAVING COUNT(*) > 1
 ORDER BY
     duplicate_count DESC,
     p.brand,
     p.model,
     p.version,
-    p.model_year,
-    p.production_year
+    p.model_year
 LIMIT 100;
 
 -- 3. Campos nulos na chave logica.
@@ -37,8 +34,7 @@ SELECT
     COUNT(*) FILTER (WHERE brand IS NULL) AS null_brand,
     COUNT(*) FILTER (WHERE model IS NULL) AS null_model,
     COUNT(*) FILTER (WHERE version IS NULL) AS null_version,
-    COUNT(*) FILTER (WHERE model_year IS NULL) AS null_model_year,
-    COUNT(*) FILTER (WHERE production_year IS NULL) AS null_production_year
+    COUNT(*) FILTER (WHERE model_year IS NULL) AS null_model_year
 FROM public.products;
 
 -- 4. Campos vazios ou compostos apenas por espacos.
@@ -60,7 +56,6 @@ SELECT
     lower(btrim(p.model::text)) AS normalized_model,
     lower(btrim(p.version::text)) AS normalized_version,
     p.model_year,
-    p.production_year,
     COUNT(*) AS product_count,
     array_agg(p.id ORDER BY p.id) AS product_ids
 FROM public.products AS p
@@ -68,16 +63,14 @@ GROUP BY
     lower(btrim(p.brand::text)),
     lower(btrim(p.model::text)),
     lower(btrim(p.version::text)),
-    p.model_year,
-    p.production_year
+    p.model_year
 HAVING COUNT(*) > 1
 ORDER BY
     product_count DESC,
     normalized_brand,
     normalized_model,
     normalized_version,
-    p.model_year,
-    p.production_year
+    p.model_year
 LIMIT 100;
 
 -- 6. Variacoes de grafia de marca que normalizam para o mesmo texto.

@@ -191,7 +191,6 @@ export interface CommercialDocumentVehicleIdentity {
   readonly brand: string;
   readonly model: string;
   readonly version?: string;
-  readonly productionYear?: number;
   readonly modelYear?: number;
   readonly rawYearText?: string;
   readonly evidence: CommercialDocumentEvidence;

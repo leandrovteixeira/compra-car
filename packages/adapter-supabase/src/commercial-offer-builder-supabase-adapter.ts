@@ -67,7 +67,7 @@ export class CommercialOfferBuilderSupabaseAdapter implements CommercialOfferBui
   async listProductOptions(): Promise<readonly ManualPriceBatchProductOption[]> {
     const { data, error } = await this.client
       .from('products')
-      .select('id,brand,model,version,model_year,production_year,is_active,is_public')
+      .select('id,brand,model,version,model_year,is_active,is_public')
       .order('brand')
       .order('model')
       .order('version');
@@ -81,7 +81,6 @@ export class CommercialOfferBuilderSupabaseAdapter implements CommercialOfferBui
       model: required(r.model, 'model'),
       version: required(r.version, 'version'),
       modelYear: id(r.model_year),
-      productionYear: id(r.production_year),
       isActive: r.is_active === true,
       isPublic: r.is_public === true,
     }));

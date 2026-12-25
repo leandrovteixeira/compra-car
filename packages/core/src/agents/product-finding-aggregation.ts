@@ -64,7 +64,6 @@ export function aggregateProductFindings(
         propulsion: null,
         transmission: null,
         drivetrain: null,
-        productionYear: null,
         modelYear: null,
         confidence: representative.confidence,
         evidence,

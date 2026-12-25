@@ -45,7 +45,10 @@ export class CurrentMmvDiscoveryAgent {
     let researchError: unknown;
     for (const candidateSource of sources) {
       try {
-        research = await this.dependencies.research.researchProducts(normalizedScope, candidateSource);
+        research = await this.dependencies.research.researchProducts(
+          normalizedScope,
+          candidateSource,
+        );
         break;
       } catch (error) {
         researchError = error;
@@ -92,24 +95,23 @@ export class CurrentMmvDiscoveryAgent {
       // Explicit projection strips provider-only fields. Published labels stay verbatim.
       accepted.push(
         normalizeDiscoveredVariantLabels({
-        brand: canonicalBrand,
-        model: raw.model,
-        bodyStyle: raw.bodyStyle ?? null,
-        taxonomy: raw.taxonomy,
-        officialVersionLabel: raw.officialVersionLabel,
-        trim: raw.trim,
-        powertrainLabel: raw.powertrainLabel,
-        engineDisplacement: raw.engineDisplacement,
-        engineLabel: raw.engineLabel,
-        propulsion: raw.propulsion,
-        transmission: raw.transmission,
-        drivetrain: raw.drivetrain,
-        productionYear: raw.productionYear,
-        modelYear: raw.modelYear,
-        confidence: raw.confidence,
-        evidence,
-        extractionWarnings: raw.extractionWarnings ?? [],
-      }),
+          brand: canonicalBrand,
+          model: raw.model,
+          bodyStyle: raw.bodyStyle ?? null,
+          taxonomy: raw.taxonomy,
+          officialVersionLabel: raw.officialVersionLabel,
+          trim: raw.trim,
+          powertrainLabel: raw.powertrainLabel,
+          engineDisplacement: raw.engineDisplacement,
+          engineLabel: raw.engineLabel,
+          propulsion: raw.propulsion,
+          transmission: raw.transmission,
+          drivetrain: raw.drivetrain,
+          modelYear: raw.modelYear,
+          confidence: raw.confidence,
+          evidence,
+          extractionWarnings: raw.extractionWarnings ?? [],
+        }),
       );
     });
 

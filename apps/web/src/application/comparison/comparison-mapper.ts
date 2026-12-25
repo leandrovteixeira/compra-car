@@ -72,53 +72,58 @@ export function toComparisonPageData(result: ComparisonResult): ComparisonPageVi
       model: vehicle.model,
       version: vehicle.version,
       modelYear: vehicle.modelYear,
-      productionYear: vehicle.productionYear,
     }),
   );
 
   // Preserve the production ordering contract: display_order within each category,
   // then order category blocks by the earliest displayed specification.
   const categories = [...result.categories]
-    .sort((a, b) =>
-      Math.min(...a.rows.map(r => r.item.sortOrder ?? Number.MAX_SAFE_INTEGER)) -
-      Math.min(...b.rows.map(r => r.item.sortOrder ?? Number.MAX_SAFE_INTEGER)) ||
-      a.category.localeCompare(b.category, 'pt-BR'),
-    ).map((category) =>
-    Object.freeze({
-      name: category.category,
-      rows: [...category.rows].sort((a, b) =>
-        (a.item.sortOrder ?? Number.MAX_SAFE_INTEGER) - (b.item.sortOrder ?? Number.MAX_SAFE_INTEGER) ||
-        a.item.label.localeCompare(b.item.label, 'pt-BR'),
-      ).map((row) => {
-        const rawValues = result.vehicles.map((vehicle) => {
-          const value = row.valuesByVehicle[String(vehicle.id)];
-          if (!value) throw new Error('Resultado de comparação incompleto.');
-          return value;
-        });
-        const values = rawValues.map((value, index) => {
-          const vehicle = result.vehicles[index];
-          if (!vehicle) throw new Error('Resultado de comparação incompleto.');
-          const comparison = row.comparisonByVehicle[String(vehicle.id)];
-          if (!comparison) throw new Error('Resultado de comparação incompleto.');
-          return toComparisonCell(value, comparison, {
-            code: String(row.item.code),
-            label: row.item.label,
-            specSet: row.item.specSet,
-          });
-        });
+    .sort(
+      (a, b) =>
+        Math.min(...a.rows.map((r) => r.item.sortOrder ?? Number.MAX_SAFE_INTEGER)) -
+          Math.min(...b.rows.map((r) => r.item.sortOrder ?? Number.MAX_SAFE_INTEGER)) ||
+        a.category.localeCompare(b.category, 'pt-BR'),
+    )
+    .map((category) =>
+      Object.freeze({
+        name: category.category,
+        rows: [...category.rows]
+          .sort(
+            (a, b) =>
+              (a.item.sortOrder ?? Number.MAX_SAFE_INTEGER) -
+                (b.item.sortOrder ?? Number.MAX_SAFE_INTEGER) ||
+              a.item.label.localeCompare(b.item.label, 'pt-BR'),
+          )
+          .map((row) => {
+            const rawValues = result.vehicles.map((vehicle) => {
+              const value = row.valuesByVehicle[String(vehicle.id)];
+              if (!value) throw new Error('Resultado de comparação incompleto.');
+              return value;
+            });
+            const values = rawValues.map((value, index) => {
+              const vehicle = result.vehicles[index];
+              if (!vehicle) throw new Error('Resultado de comparação incompleto.');
+              const comparison = row.comparisonByVehicle[String(vehicle.id)];
+              if (!comparison) throw new Error('Resultado de comparação incompleto.');
+              return toComparisonCell(value, comparison, {
+                code: String(row.item.code),
+                label: row.item.label,
+                specSet: row.item.specSet,
+              });
+            });
 
-        return Object.freeze({
-          code: String(row.item.code),
-          label: row.item.label,
-          equipmentGroup: row.item.equipmentGroup,
-          specSet: row.item.specSet,
-          hasReferenceAdvantage: row.hasReferenceAdvantage,
-          hasDifference: rowHasDifference(rawValues),
-          values,
-        });
+            return Object.freeze({
+              code: String(row.item.code),
+              label: row.item.label,
+              equipmentGroup: row.item.equipmentGroup,
+              specSet: row.item.specSet,
+              hasReferenceAdvantage: row.hasReferenceAdvantage,
+              hasDifference: rowHasDifference(rawValues),
+              values,
+            });
+          }),
       }),
-    }),
-  );
+    );
 
   return Object.freeze({ vehicles, categories });
 }

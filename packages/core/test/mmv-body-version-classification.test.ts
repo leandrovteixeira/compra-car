@@ -19,7 +19,6 @@ const base: OfficialProductCandidate = {
   propulsion: 'ICE',
   transmission: 'AT6',
   drivetrain: '4x2',
-  productionYear: null,
   modelYear: null,
   confidence: 0.95,
   evidence: [
@@ -52,7 +51,9 @@ describe('MMV body/model proposals', () => {
   });
 
   it('does not propose a split when body is already present or unknown', () => {
-    expect(proposeBodyModelResolution({ ...base, model: 'A3 Sedan', bodyStyle: 'Sedan' })).toBeNull();
+    expect(
+      proposeBodyModelResolution({ ...base, model: 'A3 Sedan', bodyStyle: 'Sedan' }),
+    ).toBeNull();
     expect(proposeBodyModelResolution({ ...base, model: 'A3', bodyStyle: null })).toBeNull();
   });
 });
@@ -65,7 +66,6 @@ describe('MMV matcher reason-code integration', () => {
       brand: 'Jeep',
       model: 'Renegade',
       version: 'Longitude T270 1.3 AT ICE',
-      productionYear: 2026,
       modelYear: 2026,
       isActive: true,
       isPublic: true,
@@ -138,9 +138,7 @@ describe('MMV version-change reason classifier', () => {
   it('classifies AT vs AT6 naming as descriptor-only when powertrain identity is unchanged', () => {
     const previous = { ...base, officialVersionLabel: 'Longitude T270 AT' };
     const next = { ...base, officialVersionLabel: 'Longitude T270 AT6' };
-    expect(classifyMmvVersionChange(previous, next).reasonCode).toBe(
-      'DESCRIPTOR_ONLY_VARIATION',
-    );
+    expect(classifyMmvVersionChange(previous, next).reasonCode).toBe('DESCRIPTOR_ONLY_VARIATION');
   });
 
   it('falls back to possible rename when structured powertrain evidence does not prove novelty', () => {

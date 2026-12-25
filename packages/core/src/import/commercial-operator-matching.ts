@@ -30,13 +30,11 @@ export function initialOperatorCandidates(
   if (product.status === 'MATCHED') return [];
   if (product.status === 'AMBIGUOUS') return product.candidates;
   const source = product.source;
-  if (!source.brand || !source.model || source.productionYear === null || source.modelYear === null)
-    return [];
+  if (!source.brand || !source.model || source.modelYear === null) return [];
   return catalog.filter(
     (candidate) =>
       vehicleTextComparisonKey(candidate.brand) === vehicleTextComparisonKey(source.brand!) &&
       vehicleTextComparisonKey(candidate.model) === vehicleTextComparisonKey(source.model!) &&
-      candidate.productionYear === source.productionYear &&
       candidate.modelYear === source.modelYear,
   );
 }

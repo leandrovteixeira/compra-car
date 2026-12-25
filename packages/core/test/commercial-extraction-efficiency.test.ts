@@ -37,7 +37,6 @@ describe('CommercialTableIR/1', () => {
               rowId: 'row-1',
               product: 'Family Gamma',
               version: 'Longitude',
-              rawProductionYear: '26',
               rawModelYear: '27',
               cells: [
                 { columnId: 'column-04', rawValue: '0% OU bônus', sourceBlockIds: [blockId] },
@@ -68,7 +67,6 @@ describe('CommercialTableIR/1', () => {
     expect(ir.tables[0]?.rows[0]).toMatchObject({
       product: 'Family Gamma',
       version: 'Longitude',
-      rawProductionYear: '26',
       rawModelYear: '27',
     });
     expect(ir.tables[0]?.mergedCellGroups[0]?.rawValue).toBe('0% OU bônus');
@@ -287,7 +285,7 @@ describe('v12 compact candidate', () => {
       primaryPages: context.primaryPages.map((page) => page.pageNumber),
       tableIR: ir,
     });
-    expect(candidate).toContain('productionYear/modelYear are atomic');
+    expect(candidate).toContain('extract only explicit modelYear (MY)');
     expect(candidate).toContain('merged spans');
     expect(candidate).toContain('dealer-participation position');
     expect(candidate).toContain('only for VAREJO');

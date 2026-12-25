@@ -42,7 +42,7 @@ import {
   mapLegacySpecToComparisonItem,
 } from './mappers';
 
-const PRODUCT_COLUMNS = 'id,brand,model,version,model_year,production_year,is_active,is_public';
+const PRODUCT_COLUMNS = 'id,brand,model,version,model_year,is_active,is_public';
 const SPEC_COLUMNS =
   'id,code,type,group_name,equipment_group,spec_set,detail,group_name_pt,equipment_group_pt,spec_set_pt,detail_pt,display_pt,display_order,unit,value_direction,is_active';
 const PRODUCT_SPEC_COLUMNS = 'product_id,equipment_id,value,is_present,input_unit';
@@ -88,7 +88,6 @@ function mapLegacyProductToAdministrativeVehicle(row: LegacyProductRow): Adminis
     model: row.model,
     version: row.version,
     modelYear: Number(row.model_year),
-    productionYear: Number(row.production_year),
     isActive: row.is_active === true,
     isPublic: row.is_public === true,
   };
@@ -110,6 +109,14 @@ export class LegacySupabaseAdapter
     assertLegacyServerRuntime();
   }
 
+  async listAdministrativeProductSpecStartedIds(): Promise<readonly string[]> {
+    const { data, error } = await this.client
+      .from('vw_admin_product_spec_started')
+      .select('product_id');
+    if (error) throw queryError('administrative spec status', error);
+    return (data ?? []).map((row) => String(row.product_id));
+  }
+
   async listAvailableBrands(): Promise<readonly string[]> {
     const vehicles = await this.listPublicEligibleVehicles();
     return [...new Set(vehicles.map((vehicle) => vehicle.brand))].sort((a, b) =>
@@ -123,13 +130,7 @@ export class LegacySupabaseAdapter
     if (years.length === 0) return [];
     if (
       years.length > 100 ||
-      years.some(
-        (pair) =>
-          !Number.isSafeInteger(pair.productionYear) ||
-          !Number.isSafeInteger(pair.modelYear) ||
-          pair.productionYear < 1900 ||
-          pair.modelYear < 1900,
-      )
+      years.some((pair) => !Number.isSafeInteger(pair.modelYear) || pair.modelYear < 1900)
     ) {
       throw new LegacyAdapterMappingError('Invalid or excessive catalog year scope.');
     }
@@ -147,14 +148,8 @@ export class LegacySupabaseAdapter
     let lastId = -1;
     let expectedTotal: number | undefined;
     while (true) {
-      let query = this.client
-        .from('products')
-        .select(PRODUCT_COLUMNS, { count: 'exact' })
-        .not('production_year', 'is', null);
-      if (years)
-        query = query
-          .in('production_year', [...new Set(years.map((pair) => pair.productionYear))])
-          .in('model_year', [...new Set(years.map((pair) => pair.modelYear))]);
+      let query = this.client.from('products').select(PRODUCT_COLUMNS, { count: 'exact' });
+      if (years) query = query.in('model_year', [...new Set(years.map((pair) => pair.modelYear))]);
       const { data, error, count } = await query
         .gt('id', lastId)
         .order('id')
@@ -182,9 +177,7 @@ export class LegacySupabaseAdapter
           !product.brand.trim() ||
           !product.model.trim() ||
           !product.version.trim() ||
-          !Number.isSafeInteger(product.productionYear) ||
           !Number.isSafeInteger(product.modelYear) ||
-          product.productionYear < 1900 ||
           product.modelYear < 1900
         )
           throw new LegacyAdapterMappingError('Incomplete catalog identity.');
@@ -211,10 +204,7 @@ export class LegacySupabaseAdapter
   async listAdministrativeVehicles(
     filters: AdministrativeVehicleFilters = {},
   ): Promise<readonly Vehicle[]> {
-    let query = this.client
-      .from('products')
-      .select(PRODUCT_COLUMNS)
-      .not('production_year', 'is', null);
+    let query = this.client.from('products').select(PRODUCT_COLUMNS);
     if (filters.model) query = query.ilike('model', escapedIlikeContains(filters.model));
     if (filters.brand) query = query.ilike('brand', escapedIlikeContains(filters.brand));
     if (filters.version) query = query.ilike('version', escapedIlikeContains(filters.version));
@@ -234,8 +224,7 @@ export class LegacySupabaseAdapter
     let query = this.client
       .from('products')
       .select(PRODUCT_COLUMNS)
-      .eq('model_year', input.modelYear)
-      .eq('production_year', input.productionYear);
+      .eq('model_year', input.modelYear);
     if (excludeId !== undefined) query = query.neq('id', parseLegacyId(excludeId));
 
     const { data, error } = await query;
@@ -250,7 +239,6 @@ export class LegacySupabaseAdapter
           model: row.model,
           version: row.version,
           modelYear: Number(row.model_year),
-          productionYear: Number(row.production_year),
         }) === identity
       );
     });
@@ -280,7 +268,6 @@ export class LegacySupabaseAdapter
       model: input.model,
       version: input.version,
       model_year: input.modelYear,
-      production_year: input.productionYear,
       is_active: input.isActive,
       is_public: input.isPublic,
     };
@@ -315,7 +302,6 @@ export class LegacySupabaseAdapter
       model: input.model,
       version: input.version,
       model_year: input.modelYear,
-      production_year: input.productionYear,
       is_active: input.isActive,
       is_public: input.isPublic,
       updated_at: new Date().toISOString(),
@@ -393,9 +379,10 @@ export class LegacySupabaseAdapter
         groupName: row.group_name_pt?.trim() || row.group_name,
         equipmentGroup: row.equipment_group_pt?.trim() || row.equipment_group,
         specSet: row.spec_set_pt?.trim() || row.spec_set,
-        detail: row.type === 'scale'
-          ? (row.detail_pt?.trim() || row.detail)
-          : (row.display_pt?.trim() || row.detail_pt?.trim() || row.detail),
+        detail:
+          row.type === 'scale'
+            ? row.detail_pt?.trim() || row.detail
+            : row.display_pt?.trim() || row.detail_pt?.trim() || row.detail,
         unit: row.unit?.trim() || null,
         displayOrder: row.display_order == null ? null : Number(row.display_order),
       };

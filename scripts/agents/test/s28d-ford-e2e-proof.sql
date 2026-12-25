@@ -25,7 +25,7 @@ values('70000000-0000-4000-8000-000000000007','PRODUCT_YEAR','COMPLETED','BR','F
 insert into public.agent_findings(id,run_id,finding_type,fingerprint,subject_key,subject,proposal,payload,requires_review,title)
 values('80000000-0000-4000-8000-000000000008','60000000-0000-4000-8000-000000000006','NEW_PRODUCT_YEAR',repeat('f',64),'scoped-year',
 '{"brand":"Ford","mmvId":"20000000-0000-4000-8000-000000000002","model":"Transit Chassi","officialVersionLabel":"350E MT","modelYear":2026}',
-'{"action":"STAGE_PRODUCT_YEAR","mmvId":"20000000-0000-4000-8000-000000000002","modelYear":2026,"productionYear":null,"status":"ACTIVE"}','{}',true,'Synthetic MY');
+'{"action":"STAGE_PRODUCT_YEAR","mmvId":"20000000-0000-4000-8000-000000000002","modelYear":2026,"status":"ACTIVE"}','{}',true,'Synthetic MY');
 insert into public.agent_evidence(id,finding_id,source_type,source_url,excerpt)
 values(gen_random_uuid(),'80000000-0000-4000-8000-000000000008','MODEL_PAGE','https://www.ford.com.br/ford-pro/transit-chassi/','Literal MY2026 Transit Chassi 350E MT');
 -- Dependency outputs are controlled here; full real functions are tested in QA rollback.

@@ -12,7 +12,7 @@ const row = (id: number) => ({
   is_active: false,
   is_public: false,
 });
-const years = [{ productionYear: 2026, modelYear: 2026 }];
+const years = [{ modelYear: 2026 }];
 
 function fake(
   pages: readonly {
@@ -87,7 +87,6 @@ describe('read-only commercial catalog batch', () => {
         brand: 'Jeep',
         model: 'Compass',
         version: 'Longitude',
-        productionYear: 2026,
         modelYear: 2026,
         isActive: false,
         isPublic: false,
@@ -97,8 +96,7 @@ describe('read-only commercial catalog batch', () => {
       {
         table: 'products',
         operations: [
-          'select:id,brand,model,version,model_year,production_year,is_active,is_public:exact',
-          'in:production_year:2026',
+          'select:id,brand,model,version,model_year,is_active,is_public:exact',
           'in:model_year:2026',
           'gt:id:-1',
           'order:id',

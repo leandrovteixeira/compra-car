@@ -41,14 +41,14 @@ const render = async (file: File) => {
 };
 
 describe('structured policies upload and preview', () => {
-  it('never queries the catalog for structural errors, parser failure or a partial year pair', async () => {
+  it('never queries the catalog for structural errors, parser failure or an invalid MY', async () => {
     const contract = validContract();
     for (const file of [
       new File(['bad'], 'bad.xlsx'),
       upload({ ...contract, metadata: { ...contract.metadata, contractVersion: 'invalid' } }),
       upload({
         ...contract,
-        products: contract.products.map((product) => ({ ...product, productionYear: null })),
+        products: contract.products.map((product) => ({ ...product, modelYear: 1800 })),
       }),
     ]) {
       expect((await previewStructuredPolicies(file)).status).not.toBe('STRUCTURALLY_VALID');
@@ -63,7 +63,6 @@ describe('structured policies upload and preview', () => {
         brand: 'JEEP',
         model: 'COMPASS',
         version: 'LONGITUDE',
-        productionYear: 2026,
         modelYear: 2026,
         isActive: true,
         isPublic: true,
@@ -78,7 +77,7 @@ describe('structured policies upload and preview', () => {
       },
     });
     expect(html).toContain('Compass');
-    expect(html).toContain('JEEP COMPASS LONGITUDE 2026/2026');
+    expect(html).toContain('JEEP COMPASS LONGITUDE 2026');
     expect(html).toContain('catalog-42');
     expect(catalogRead).toHaveBeenCalledTimes(1);
     expect(persist).not.toHaveBeenCalled();
@@ -93,7 +92,6 @@ describe('structured policies upload and preview', () => {
         brand: 'Jeep',
         model: 'Compass',
         version: 'Longitude',
-        productionYear: 2026,
         modelYear: 2026,
         isActive: true,
         isPublic: true,
@@ -103,7 +101,6 @@ describe('structured policies upload and preview', () => {
         brand: 'Jeep',
         model: 'Duplicated',
         version: 'Longitude',
-        productionYear: 2026,
         modelYear: 2026,
         isActive: true,
         isPublic: true,
@@ -116,7 +113,7 @@ describe('structured policies upload and preview', () => {
           product,
           { ...product, productExternalKey: 'missing', model: 'Missing', sourceMvs: 'match' },
           { ...product, productExternalKey: 'ambiguous', model: 'Duplicated' },
-          { ...product, productExternalKey: 'years', productionYear: null, modelYear: null },
+          { ...product, productExternalKey: 'years', modelYear: null },
         ],
       }),
     );
@@ -132,7 +129,7 @@ describe('structured policies upload and preview', () => {
     expect(html).toContain('candidate-1');
     expect(html).toContain('candidate-2');
     expect(html).toContain('2 candidatos');
-    expect(html).toContain('PY/MY pendente');
+    expect(html).toContain('MY pendente');
     expect(html).toContain('MVS/código');
     expect(html).toContain('Issues da extração');
     expect(html).not.toMatch(/READY_TO_APPLY|>Apply<|>Publicar</u);
@@ -283,14 +280,13 @@ describe('structured policies upload and preview', () => {
     expect(await previewStructuredPolicies(file)).toEqual(first.result);
   });
 
-  it('keeps commercial issues and missing PY/MY nonfatal', async () => {
+  it('keeps commercial issues and missing MY nonfatal', async () => {
     const contract = validContract();
     const { result, html } = await render(
       upload({
         ...contract,
         products: contract.products.map((product) => ({
           ...product,
-          productionYear: null,
           modelYear: null,
         })),
         issues: [
@@ -311,7 +307,7 @@ describe('structured policies upload and preview', () => {
       }),
     );
     expect(result.status).toBe('STRUCTURALLY_VALID');
-    expect(html).toContain('PY/MY pendente');
+    expect(html).toContain('MY pendente');
     expect(html).toContain('NEEDS_OPERATOR_DECISION');
     expect(html).toContain('Issues da extração');
     expect(html).toContain('MISSING_YEAR_PAIR');

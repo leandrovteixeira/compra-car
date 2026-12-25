@@ -19,12 +19,21 @@ export default async function AdminProductSpecsPage({ params }: AdminProductSpec
   const vehicle = await loadAdminProductForEditing(id);
   if (!vehicle) notFound();
   const model = await loadAdminProductSpecs(id);
-  const identity = `${vehicle.brand} ${vehicle.model} ${vehicle.version} ${vehicle.productionYear}/${vehicle.modelYear}`;
+  const identity = `${vehicle.brand} ${vehicle.model} ${vehicle.version} ${vehicle.modelYear}`;
 
   return (
     <>
-      <CatalogPageHeading title="Especificações" description="Gestão de especificações e equipamentos" />
-      <div className="py-3"><CarbootBackLink href="/admin/products" label="Voltar aos modelos" className="cc-outline-icon-action" /></div>
+      <CatalogPageHeading
+        title="Especificações"
+        description="Gestão de especificações e equipamentos"
+      />
+      <div className="py-3">
+        <CarbootBackLink
+          href="/admin/products"
+          label="Voltar aos modelos"
+          className="cc-outline-icon-action"
+        />
+      </div>
       <div className="mt-0">
         <AdminProductSpecsEditor
           initialModel={model}

@@ -39,8 +39,7 @@ SELECT
     p.brand,
     p.model,
     p.version,
-    p.model_year,
-    p.production_year
+    p.model_year
 FROM public.products AS p
 LEFT JOIN public.product_price_offers AS ppo
     ON ppo.product_id = p.id
@@ -52,7 +51,6 @@ ORDER BY
     p.model,
     p.version,
     p.model_year,
-    p.production_year,
     p.id
 LIMIT 100;
 

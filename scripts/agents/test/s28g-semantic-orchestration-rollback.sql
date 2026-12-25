@@ -28,7 +28,7 @@ begin
   'url','https://www.kia.com.br/28g-fixture','type','MODEL_PAGE','priority',2))
  from public.brand_connector_targets t where t.id=c.target_id and lower(t.brand)='kia' and c.status='ACTIVE';
  doc:=jsonb_build_object('revision','28G.1','text','SYNTHETIC 28G FIXTURE','fingerprint',repeat('d',64),'vehicles',
-  jsonb_build_array(jsonb_build_object('model','Fixture','version','TEST','modelYear',2027,'productionYear',2026,
+  jsonb_build_array(jsonb_build_object('model','Fixture','version','TEST','modelYear',2027,
   'locator','fixture','excerpt','SYNTHETIC 28G FIXTURE')));
  insert into public.agent_source_snapshots(id,market,brand,source_url,source_type,http_status,content_sha256,normalized_sha256,semantic_document)
  values(s,'BR','Kia','https://www.kia.com.br/28g-fixture','MODEL_PAGE',200,repeat('e',64),repeat('f',64),doc);

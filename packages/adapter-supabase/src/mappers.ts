@@ -31,7 +31,6 @@ export function mapLegacyProductToVehicle(row: LegacyProductRow): Vehicle {
     model: requiredText(row.model, 'products.model', row.id),
     version: requiredText(row.version, 'products.version', row.id),
     modelYear: requiredText(row.model_year, 'products.model_year', row.id),
-    productionYear: requiredText(row.production_year, 'products.production_year', row.id),
     isActive: row.is_active === true,
     isPublic: row.is_public === true,
   });

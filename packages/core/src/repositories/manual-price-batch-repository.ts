@@ -6,7 +6,6 @@ export interface ManualPriceBatchProductOption {
   readonly model: string;
   readonly version: string;
   readonly modelYear: string;
-  readonly productionYear: string;
   readonly isActive: boolean;
   readonly isPublic: boolean;
 }
