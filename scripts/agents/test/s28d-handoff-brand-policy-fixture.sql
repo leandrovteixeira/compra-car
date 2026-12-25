@@ -11,9 +11,6 @@ begin
   if p.mode='DISABLED' then return 'GLOBAL_DISABLED'; end if;
   if p.mode='SHADOW' then return 'SHADOW_PLAN_ONLY'; end if;
   if b is null or b->>'enabled' is distinct from 'true' then return 'BRAND_DISABLED'; end if;
-  if b->>'mode' in ('DISABLED','SHADOW') or b->>'mode' is null then return 'BRAND_PLAN_ONLY'; end if;
   if not public.qa_s28_agent_enabled(p.profiles,p_agent) then return 'AGENT_DISABLED'; end if;
-  if b#>>array['agents',p_agent] is distinct from 'true' then return 'BRAND_AGENT_DISABLED'; end if;
-  if b->>'mode'='WATCH' and p_paid then return 'WATCH_DETERMINISTIC_ONLY'; end if;
   return 'ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK';
 end $function$;

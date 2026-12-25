@@ -1,3 +1,9 @@
+## Flight Control · 25/12/2026 · Contrato de ativação QA
+
+Revisão 696: agente global ON e marca ON; agents/mode locais históricos não
+bloqueiam. Cinco marcas ON, Ford OFF, globais, frequência 4x/dia, Gate e budget
+preservados. Ver docs/agents/FLIGHT_ACTIVATION_RESULTS.md.
+
 ## 28L Hotfix · 24/12/2026 · QA · Planner recuperado
 
 Poll 57014: fingerprint histórico antes do LIMIT, chamadas FIPE repetidas e

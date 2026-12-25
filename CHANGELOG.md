@@ -1,3 +1,7 @@
+- Flight Control · 25/12/2026 · QA: remove matriz oculta marca-agente e listas
+  de agentes nas marcas; preserva globais, Gate, budget e guardas. Revisão 696,
+  migração 20261225152942. Ver docs/agents/FLIGHT_ACTIVATION_RESULTS.md.
+
 - 28L Hotfix · 24/12/2026 · QA: elimina cálculo histórico não limitado de
   fingerprints, limita/retoma reavaliações com cache e preserva erro por item.
   Proposta FIPE materializada, índices da identidade histórica e recuperação
