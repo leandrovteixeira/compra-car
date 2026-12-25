@@ -1,4 +1,4 @@
-import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
+import { catalogJsonReplacer, catalogFindingTitle } from '@/application/catalog/catalog-json';
 import Link from 'next/link';
 import { safeConnectorUrl } from '@compra-car/core/agents';
 import { BrandConnectorView } from './brand-connector-view';
@@ -98,7 +98,9 @@ export function AgentFindingTable({ items }: { readonly items: readonly AgentFin
                 ) : null}
               </td>
               <td className="p-3">
-                <span className="block font-medium">{finding.title}</span>
+                <span className="block font-medium">
+                  {catalogFindingTitle(finding.title, finding.subject, run.agentType)}
+                </span>
                 {run.brand ?? '—'}
               </td>
               <td className="p-3">{confidence(finding.confidence)}</td>
@@ -219,7 +221,8 @@ export function AgentRunDetail({ bundle }: { readonly bundle: AgentRunBundle }) 
             .map((i) => (
               <li key={i.finding.id} className="py-3">
                 <Link href={'/admin/agents/findings/' + i.finding.id}>
-                  {i.finding.findingType} — {i.finding.title}
+                  {i.finding.findingType} —{' '}
+                  {catalogFindingTitle(i.finding.title, i.finding.subject, run.agentType)}
                 </Link>
               </li>
             ))}

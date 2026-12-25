@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AdminProductForm } from '../src/components/admin/admin-product-form';
-import { catalogJsonReplacer } from '../src/application/catalog/catalog-json';
+import { catalogFindingTitle, catalogJsonReplacer } from '../src/application/catalog/catalog-json';
+import { agentPlatformFixture } from '@compra-car/core/agent-platform/testing';
+import { ModelYearFindingReviewView } from '../src/components/admin/model-year-finding-review-view';
 import {
   readAdministrativeVehicleForm,
   toAdministrativeVehicleInput,
@@ -9,6 +11,45 @@ import {
 } from '../src/application/admin/administrative-vehicle-form';
 
 describe('MY-only forms and technical presentation', () => {
+  it('renders historical MY reviews without obsolete metadata or repair instructions', () => {
+    const { bundle } = agentPlatformFixture();
+    const item = bundle.findings[0]!;
+    const finding = {
+      ...item.finding,
+      subject: {
+        brand: 'BAIC',
+        model: 'Arcfox T1',
+        officialVersionLabel: 'PRO',
+        modelYear: 2027,
+        productionYear: 2026,
+      },
+      proposal: { modelYear: 2027, productionYear: 2026 },
+      payload: {
+        productionYearStatus: 'UNKNOWN',
+        operatorMessage: 'Ano de produção pendente; corrigir PY',
+      },
+    };
+    const html = renderToStaticMarkup(
+      <ModelYearFindingReviewView
+        detail={{ ...item, finding, run: bundle.run, reviews: [], latestReview: null }}
+      />,
+    );
+    expect(html).toContain('2027');
+    expect(html).not.toMatch(/production.?year|ano de produção|\bPY\b/iu);
+    expect(finding.subject.productionYear).toBe(2026);
+  });
+  it('normalizes historic finding titles at presentation without changing stored identities', () => {
+    const subject = {
+      brand: 'BAIC',
+      model: 'Arcfox T1',
+      officialVersionLabel: 'MAX',
+      modelYear: 2027,
+    };
+    expect(catalogFindingTitle('BAIC T1 2026/2027', subject, 'PRODUCT_YEAR')).toBe(
+      'BAIC Arcfox T1 MAX MY2027',
+    );
+    expect(catalogFindingTitle('Fonte oficial', subject, 'BRAND_CONNECTOR')).toBe('Fonte oficial');
+  });
   it.each(['create', 'edit', 'duplicate'] as const)(
     'renders %s with an independent MY selector',
     (mode) => {
