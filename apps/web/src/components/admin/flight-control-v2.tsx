@@ -570,9 +570,9 @@ export function FlightPoliciesV2({
                     Object.values(
                       (policy?.profiles.brandControls ?? {}) as Record<
                         string,
-                        { enabled?: boolean; agents?: Record<string, boolean> }
+                        { enabled?: boolean }
                       >,
-                    ).filter((b) => b.enabled && b.agents?.[agent.key]).length
+                    ).filter((b) => b.enabled && flightAgentEnabled(policy, agent.key)).length
                   }
                 </td>
                 <td>

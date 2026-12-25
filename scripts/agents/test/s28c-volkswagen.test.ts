@@ -160,7 +160,7 @@ describe('S28C Volkswagen simulated incremental pipeline', () => {
       }).every((j) => j.reason === 'BRAND_DISABLED'),
     ).toBe(true);
   });
-  it('honors brand × agent switches', () => {
+  it('ignores historical brand × agent switches', () => {
     const s = fixture();
     const b = s.policy.profiles.brandControls!.VOLKSWAGEN!;
     expect(
@@ -173,7 +173,7 @@ describe('S28C Volkswagen simulated incremental pipeline', () => {
             brandControls: { VOLKSWAGEN: { ...b, agents: { FIPE_DISCOVERY: false } } },
           },
         },
-      }).every((j) => j.reason === 'BRAND_AGENT_DISABLED'),
+      }).every((j) => j.state === 'READY'),
     ).toBe(true);
   });
   it('reduces only new discovery under brand backlog, then resumes automatically', () => {
@@ -204,7 +204,7 @@ describe('S28C Volkswagen simulated incremental pipeline', () => {
       jobs({ ...s, brands: [{ ...s.brands[0]!, scopes: scopes.slice(0, 1) }] })[0]?.state,
     ).toBe('READY');
   });
-  it('paid paths stay blocked in WATCH without interfering with deterministic work', () => {
+  it('legacy WATCH does not override global policy or deterministic work', () => {
     const s = fixture();
     const scope = s.brands[0]!.scopes[0]!;
     const paid = {
@@ -223,7 +223,7 @@ describe('S28C Volkswagen simulated incremental pipeline', () => {
       ...s,
       brands: [{ ...s.brands[0]!, scopes: [...s.brands[0]!.scopes, paid] }],
     });
-    expect(plan.find((j) => j.agent === 'PRICE_INTELLIGENCE')?.reason).toBe(
+    expect(plan.find((j) => j.agent === 'PRICE_INTELLIGENCE')?.reason).not.toBe(
       'WATCH_DETERMINISTIC_ONLY',
     );
     expect(plan.filter((j) => j.agent === 'FIPE_DISCOVERY' && j.state === 'READY')).toHaveLength(7);

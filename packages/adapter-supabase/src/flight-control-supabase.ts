@@ -367,10 +367,9 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
             p_actor: input.actorId,
             p_brand: input.changes.brand,
             p_enabled: input.changes.enabled,
-            p_mode: input.changes.mode,
-            p_agents: String(input.changes.agents ?? '')
-              .split(',')
-              .filter(Boolean),
+            // Deprecated RPC arguments: activation is only the brand switch.
+            p_mode: null,
+            p_agents: null,
           }),
         );
       }

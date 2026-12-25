@@ -63,7 +63,7 @@ describe('S28D simple policies', () => {
     expect(html.match(/23:00/gu)).toHaveLength(8);
     expect(html.match(/Auto run de/gu)).toHaveLength(8);
   });
-  it('makes preexisting granular restrictions visible in the status without adding controls', () => {
+  it('ignores legacy matrix and profile metadata without adding controls or agent lists', () => {
     const html = renderToStaticMarkup(
       <FlightSimplePolicies
         policy={{
@@ -78,7 +78,10 @@ describe('S28D simple policies', () => {
         editable
       />,
     );
-    expect(html).toContain('determinístico');
+    expect(html).not.toContain('determinístico');
+    const brandList = html.split('id="flight-brand-search"')[1]!;
+    expect(brandList).not.toContain('FIPE');
+    expect(brandList).not.toContain('WATCH');
     expect(html).toContain('ON');
     expect(html.match(/role="switch"/gu)).toHaveLength(9);
   });

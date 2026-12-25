@@ -35,15 +35,11 @@ export function parseOperationalPolicy(form: FormData): {
   if (operation === 'brand') {
     const brand = form.get('brand');
     const enabled = form.get('enabled');
-    const mode = form.get('mode');
-    const agents = form.getAll('agents');
     if (
       typeof brand !== 'string' ||
       !brand.trim() ||
       brand.length > 100 ||
-      !['true', 'false'].includes(String(enabled)) ||
-      !['DISABLED', 'SHADOW', 'SUPERVISED', 'AUTONOMOUS', 'WATCH'].includes(String(mode)) ||
-      agents.some((agent) => !flightAgents.some((a) => a.key === agent))
+      !['true', 'false'].includes(String(enabled))
     )
       return null;
     return {
@@ -52,8 +48,6 @@ export function parseOperationalPolicy(form: FormData): {
       changes: {
         brand: brand.trim().toUpperCase(),
         enabled: enabled === 'true',
-        mode: String(mode),
-        agents: [...new Set(agents)].join(','),
       },
     };
   }

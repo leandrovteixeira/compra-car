@@ -7,6 +7,8 @@ import type { FlightPolicy } from '@compra-car/adapter-supabase';
 vi.mock('@/application/admin/flight-operational-actions', () => ({
   changeOperationalPolicy: vi.fn(),
 }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('@/application/admin/flight-switch-actions', () => ({ setFlightSwitch: vi.fn() }));
 const policy: FlightPolicy = {
   version: 98,
   mode: 'DISABLED',
@@ -37,7 +39,7 @@ describe('S28C operational UX contracts (server rendering)', () => {
     expect(html).toContain('AUTONOMOUS');
     expect(html).not.toContain('Justificativa');
   });
-  it('renders one brand switch plus eight matrix switches with safe disabled defaults', () => {
+  it('renders only the brand switch with safe disabled defaults', () => {
     const html = renderToStaticMarkup(
       <FlightBrandControls
         policy={policy}
@@ -55,9 +57,10 @@ describe('S28C operational UX contracts (server rendering)', () => {
         ]}
       />,
     );
-    expect(html.match(/role="switch"/gu)).toHaveLength(9);
+    expect(html.match(/role="switch"/gu)).toHaveLength(1);
     expect(html).not.toContain('checked=""');
-    expect(html).toContain('WATCH');
+    expect(html).not.toContain('WATCH');
+    expect(html).not.toContain('Marca × agente');
   });
   it('paginates operational jobs and exposes no review decision actions', () => {
     const html = renderToStaticMarkup(

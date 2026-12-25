@@ -41,8 +41,9 @@ export type PlannerPolicy = Readonly<{
         string,
         Readonly<{
           enabled: boolean;
-          mode: 'DISABLED' | 'SHADOW' | 'WATCH' | 'SUPERVISED' | 'AUTONOMOUS';
-          agents: Readonly<Record<string, boolean>>;
+          /** Deprecated historical metadata; never used for authorization. */
+          mode?: 'DISABLED' | 'SHADOW' | 'WATCH' | 'SUPERVISED' | 'AUTONOMOUS';
+          agents?: Readonly<Record<string, boolean>>;
         }>
       >
     >;
@@ -496,12 +497,6 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
           else if (snapshot.policy.mode === 'DISABLED')
             [state, reason] = ['BLOCKED', 'GLOBAL_DISABLED'];
           else if (!brandControl?.enabled) [state, reason] = ['BLOCKED', 'BRAND_DISABLED'];
-          else if (['DISABLED', 'SHADOW'].includes(brandControl.mode))
-            [state, reason] = ['BLOCKED', 'BRAND_PLAN_ONLY'];
-          else if (brandControl.agents[stage] !== true)
-            [state, reason] = ['BLOCKED', 'BRAND_AGENT_DISABLED'];
-          else if (brandControl.mode === 'WATCH' && decision.requiresPaidReservation)
-            [state, reason] = ['BLOCKED', 'WATCH_DETERMINISTIC_ONLY'];
         }
         const backlog =
           snapshot.jobs.filter(

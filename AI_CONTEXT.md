@@ -1,3 +1,9 @@
+## Flight Control · 25/12/2026 · Contrato de ativação QA
+
+Revisão 696: agente global ON e marca ON; agents/mode locais históricos não
+bloqueiam. Cinco marcas ON, Ford OFF, globais, frequência 4x/dia, Gate e budget
+preservados. Ver docs/agents/FLIGHT_ACTIVATION_RESULTS.md.
+
 ## 28K · 23/12/2026 · QA · MSRP
 
 Revisões mostra o início efetivo da primeira observação quando a fabricante omite a data. Catálogo, comparações e administração usam o estado da referência de MSRP da view de QA. LAST_KNOWN preserva o valor e identifica fonte e data disponíveis. O filtro Vigente exige CURRENT. Depende da migration qa_s28k_msrp_reference.

@@ -15,7 +15,7 @@ type Schedule = { frequency: number; hour: number; autoRun: boolean };
 const defaults: Schedule = { frequency: 0, hour: 0, autoRun: false };
 const schedulesOf = (policy: FlightPolicy | null) =>
   (policy?.profiles.agentSchedules ?? {}) as Record<string, Schedule>;
-type BrandSetting = { enabled?: boolean; mode?: string; agents?: Record<string, boolean> };
+type BrandSetting = { enabled?: boolean };
 export function FlightSimplePolicies({
   policy,
   brands,
@@ -257,15 +257,7 @@ export function FlightSimplePolicies({
                 b.name.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR')),
               )
               .map((b) => {
-                const cfg = settings[b.key];
                 const enabled = brandValues[b.key] === true;
-                const allowed = flightAgents.filter((a) => cfg?.agents?.[a.key] === true);
-                const restriction =
-                  enabled && cfg?.mode === 'WATCH'
-                    ? ' · determinístico'
-                    : enabled && allowed.length > 0 && allowed.length < 8
-                      ? ' · ' + allowed.map((a) => a.label).join(', ')
-                      : '';
                 return (
                   <li
                     key={b.key}
@@ -274,7 +266,6 @@ export function FlightSimplePolicies({
                     <span className="font-medium">{b.name}</span>
                     <span className="max-w-sm text-right text-xs text-text-secondary">
                       {status(enabled)}
-                      {restriction}
                     </span>
                     {toggle('brand', b.key, b.name, enabled)}
                   </li>
