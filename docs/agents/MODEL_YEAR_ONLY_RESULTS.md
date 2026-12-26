@@ -140,4 +140,3 @@ inferência iniciado por esta entrega; o preflight registrou providerAttempts=0.
 **Aceite ainda parcial:** faltam a validação visual autenticada das quatro telas
 solicitadas e a resolução/prova do timeout PAID_PREFLIGHT. Código e migration
 MY-only publicados em QA; nenhuma aprovação ou configuração do operador foi alterada.
-
