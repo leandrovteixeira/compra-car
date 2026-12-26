@@ -1,5 +1,9 @@
 ## QA · 25/12/2026 · Arquivo operacional de Revisões
 
+Marco zero aplicado: 25/12/2026 22:08:39 BRT; lote
+`eea6481b-f2d1-477a-a4e7-826ca2431dac`. 1.766 arquivados, fila ativa zero;
+34 checksums iguais. Web/Worker SUCCESS e verificadores de saúde aprovados.
+Inspeção visual autenticada e execução da próxima janela ficam pendentes.
 Estado operacional separado de ACCEPT/REJECT, histórico somente leitura,
 proteção transacional e supressão de evidência inalterada. Nenhum reset de
 checkpoints, decisões, dados canônicos ou finanças. Política 696 preservada.

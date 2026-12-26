@@ -1,4 +1,4 @@
-﻿-- QA only. Operational lifecycle is separate from immutable findings and human decisions.
+-- QA only. Operational lifecycle is separate from immutable findings and human decisions.
 create table public.qa_review_archive_batches (
  id uuid primary key default gen_random_uuid(), idempotency_key text not null unique,
  reason text not null check(reason='QA_PILOT_BASELINE_RESET'),
@@ -1893,7 +1893,7 @@ begin
  where af.subject->>'productId'=pr.id::text and ar.agent_type='PRICE_INTELLIGENCE'
  and af.finding_type in ('NEW_PRICE','PRICE_CHANGE') and af.requires_review and public.qa_review_active('FINDING',af.id)
  order by af.created_at desc,af.id desc limit 1 for update of af;
- 
+
  if f.id is not null and exists(select from public.agent_reviews rv
     where rv.finding_id=f.id and rv.decision in ('ACCEPT','REJECT'))
    and (f.proposal->>'amount')::numeric is distinct from amount_brl
@@ -1928,4 +1928,3 @@ begin
  (panel->>'observed_at')::timestamptz) on conflict(finding_id,evidence_fingerprint) do nothing;
  return quote||jsonb_build_object('state','AWAITING_REVIEW','finding',f.id,'published',false);
 end $function$;
-
