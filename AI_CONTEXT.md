@@ -1,3 +1,10 @@
+## QA · 25/12/2026 · Recibo MY-only
+
+Web e Worker publicados; histórico dos 19 NULL, Specs, preços, revisões,
+reservas e política 696 preservados. Aceite parcial: conferência visual
+autenticada e timeout PAID_PREFLIGHT (57014) pendentes. Ver
+docs/agents/MODEL_YEAR_ONLY_RESULTS.md para commits, testes e deployments.
+
 ## QA · 25/12/2026 · MODEL YEAR único
 
 Contratos e UX usam somente MY. Histórico nullable preservado; novos conflitos

@@ -31,7 +31,7 @@ globais inalterados, seis agendas 4x/dia, Gate e limites preservados.
 
 - Domínio focado: 176 testes aprovados em 7 arquivos; mais regressões MY-only
   BAIC T1 PRO/MAX MY2027, NULL/histórico preenchido e identidade inalterada.
-- Web focada: 119 aprovados em 9 arquivos, incluindo renderização estática dos
+- Web focada: 121 aprovados em 9 arquivos, incluindo renderização estática dos
   formulários criar/editar/duplicar, conversões, resolução, PDF e serviço de catálogo.
 - Adapter Supabase: 143 aprovados, 3 ignorados em 24 arquivos.
 - Worker: 47 aprovados em 10 arquivos (MY, reuso, handoff, FIPE e orçamento).
@@ -57,10 +57,10 @@ aprovados e 10 falhas. As mesmas 10 falhas foram reproduzidas em snapshot soment
 A execução global sem limitar workers também registrou timeouts de testes maiores.
 
 Web completa antes dos últimos ajustes de fixtures: 775 aprovados, 64 falhas,
-16 ignorados; os 119 testes focados desta entrega passam. Não se declara a suíte
+16 ignorados; os 121 testes focados desta entrega passam. Não se declara a suíte
 inteira aprovada. Há falhas anteriores de navegação, layout e expectativas estáticas.
 
-`pnpm lint` Web chega a 0 erros e 57 warnings, falhando por --max-warnings=0.
+`pnpm lint` Web chega a 0 erros e 55 warnings, falhando por --max-warnings=0.
 Worker para em 7 erros em arquivos anteriores fora da alteração funcional.
 `pnpm format:check` encontra dívida anterior em 229 arquivos na Web e 409 no Worker; os arquivos
 TS/TSX/JSON alterados foram formatados. Não foi aplicada formatação global ao repositório.
@@ -83,5 +83,61 @@ Guias e prompt de importação vigentes foram alinhados ao contrato MY-only.
 
 ## Publicação
 
-Commits, deployments, verificadores e auditoria pós-deploy serão registrados
-no fechamento deste recibo. Production e Legacy não foram alterados.
+### Commits e deployments
+
+| Serviço | Commits de implementação | Commit publicado | Deployment QA |
+| --- | --- | --- | --- |
+| Web | 959edfc7, 71b93631, 28b8e2a8 | 28b8e2a8f9d2ed023003da0733e8557a83460ab4 | 2fea77ba-96bf-437c-9c1f-fb63ed37a245 SUCCESS |
+| Worker | 49eaa948, 5fdc82a3, bd7f1e67 | bd7f1e671058c24ea255914bd86ee0970ad72f4d | 96aa5cf6-6abb-402a-8c02-83f510b48f45 SUCCESS |
+
+As fontes estão fixadas nesses commits. O fechamento documental posterior não
+dispara outro deploy. ADR, AI_CONTEXT e CHANGELOG foram atualizados nas duas árvores.
+Estado final de Git limpo nas árvores da entrega; as 51 entradas preexistentes
+da raiz foram preservadas. Nenhuma alteração em Legacy ou no projeto Production.
+Scan das linhas adicionadas: zero correspondências com padrões de credenciais.
+
+O primeiro build do Worker (0a615875-1231-4095-9987-57338ee50943) falhou porque
+o teste de diagnóstico assumia NODE_ENV=test. O teste agora habilita explicitamente
+o diagnóstico seguro; 43 testes de adapter passaram com NODE_ENV=production.
+O build final do Worker passou em todos os conjuntos focados e quatro typechecks.
+O build final da Web passou nos testes focados, no build Next e na checagem de tipos.
+
+### Provas no ambiente publicado
+
+- Web: verificador 9f4d5de7-2ca2-4347-8b2a-9a2aa37fcb1f VERIFIED:
+  GET https://compra-carqa.up.railway.app/api/health → 200 em 261 ms.
+- Autenticação: verificador browser 16fd72f8-f2d2-4491-9958-476bdb1dd1fe VERIFIED:
+  /admin/products/new exige login; encontrou input[type=email] e texto Entrar.
+  Isso prova a proteção, não o formulário autenticado.
+- O verificador inicial do formulário (8d378285-d532-45d6-95d5-eba97b0fac54)
+  FAILED porque o seletor MY não estava na página anônima; o HTTP registrou 307
+  para /admin/products/new. Não houve bypass de autenticação.
+- Worker real iniciou em 25/12/2026 21:00:58 BRT, recovery IDLE; polls posteriores
+  retornaram claimedJobs=0, com duração aproximada de 6,7–7,4 segundos.
+- **PENDENTE operacional:** verificador a6c1edff-4d20-4f8a-8388-fb202ba294fd FAILED:
+  um AGENT_JOB_CLAIM_FAILED, SQLSTATE 57014, stage=PAID_PREFLIGHT,
+  durationMs=8180 em 25/12/2026 21:02:17 BRT. Os polls seguintes voltaram a retornar
+  sem erro. Às 21:03:03 BRT havia zero jobs QUEUED e zero em execução.
+  Não se declara recuperação integral nem ausência de erros do Worker.
+- A etapa identificada chama qa_s28_paid_plan: percorre conflitos por marca e
+  preflights por agente/marca. Não foi provada a consulta interna responsável,
+  nem atribuída causalidade ao hotfix sem comparação de desempenho.
+  Não foi invocado manualmente o caminho pago para investigar o timeout.
+- A primeira verificação do Worker não chegou ao runtime por falha de build;
+  a verificação posterior falhou no runtime. Foi respeitada a orientação do
+  verificador de interromper novos redeploys após falha repetida da mesma alegação.
+  O timeout exige continuação específica; não foi mascarado ou contornado com
+  aumento de limite, Gate, nova política, inferência paga ou execução manual de jobs.
+
+### Auditoria final dos dados
+
+Repetida em 25/12/2026 21:02:30 BRT, após os deployments: os 19 registros completos
+com PY NULL, todos os 376 pares ID/PY, as 30 associações MMV/MY e os hashes de
+Specs, preços e revisões continuam iguais ao baseline. As 65 reservas completas
+(16 UNKNOWN), o Gate e toda a política 696 continuam iguais. Zero custo de
+inferência iniciado por esta entrega; o preflight registrou providerAttempts=0.
+
+**Aceite ainda parcial:** faltam a validação visual autenticada das quatro telas
+solicitadas e a resolução/prova do timeout PAID_PREFLIGHT. Código e migration
+MY-only publicados em QA; nenhuma aprovação ou configuração do operador foi alterada.
+

@@ -1,3 +1,8 @@
+- QA · 25/12/2026 · MY-only publicado em Web e Worker. Template e guias de
+  importação alinhados; revisões históricas ocultam metadados aposentados.
+  Dados e política preservados. Aceite visual e timeout PAID_PREFLIGHT ainda
+  pendentes; recibo em docs/agents/MODEL_YEAR_ONLY_RESULTS.md.
+
 - QA · 25/12/2026: remove ano de produção do contrato operacional, formulários,
   catálogo, comparação/PDF, importação e agentes. Preserva os 19 NULL, dados
   históricos, Specs, preços, FIPE forward-only e política 696. Migration
