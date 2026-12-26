@@ -136,5 +136,547 @@
       "count": 0,
       "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     }
+  },
+  "batch": {
+    "id": "eea6481b-f2d1-477a-a4e7-826ca2431dac",
+    "counts": {
+      "CASE:ARCHIVED": 316,
+      "FIPE:ARCHIVED": 15,
+      "FIPE:EXCLUDED": 36,
+      "FINDING:ARCHIVED": 1435,
+      "FINDING:EXCLUDED": 123
+    },
+    "reason": "QA_PILOT_BASELINE_RESET",
+    "status": "APPLIED",
+    "archived_at": "2026-12-26T01:08:39.041566+00:00",
+    "executed_by": "postgres",
+    "reversed_at": null,
+    "after_snapshot": {
+      "specs": {
+        "count": 321,
+        "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+      },
+      "products": {
+        "count": 376,
+        "checksum": "534c1e2c13fa550a53da8be1c9a4fd7d"
+      },
+      "agent_jobs": {
+        "count": 430,
+        "checksum": "db60e9a9015263c1cac5f9fc68eb9792"
+      },
+      "agent_runs": {
+        "count": 377,
+        "checksum": "55b567483d8fc72f2e74411b23d12d63"
+      },
+      "catalog_mmvs": {
+        "count": 42,
+        "checksum": "d0d0bb1afdae1d12b8639018d5ae4d2b"
+      },
+      "agent_reviews": {
+        "count": 43,
+        "checksum": "c19980565324e574ec7b46349bdeb566"
+      },
+      "product_specs": {
+        "count": 49638,
+        "checksum": "e9c48fb589e8065967d6ae2d46234264"
+      },
+      "agent_evidence": {
+        "count": 2764,
+        "checksum": "f5b92ee393794ee27f1c0eb08ce1d24f"
+      },
+      "agent_findings": {
+        "count": 1558,
+        "checksum": "81ba072dad973ebcf4baf6d2bb27d725"
+      },
+      "qa_s28e_windows": {
+        "count": 34,
+        "checksum": "e2a6017ac1d8b3a0ffa54a77f9a569dd"
+      },
+      "brand_connectors": {
+        "count": 10,
+        "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+      },
+      "product_fipe_map": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "qa_budget_policy": {
+        "count": 1,
+        "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+      },
+      "agent_review_cases": {
+        "count": 316,
+        "checksum": "0cbf89270511f1603df92a474cd6935e"
+      },
+      "agent_spec_coverage": {
+        "count": 15,
+        "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+      },
+      "agent_spend_budgets": {
+        "count": 30,
+        "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+      },
+      "agent_spec_documents": {
+        "count": 9,
+        "checksum": "8f8ede2601d1538041d60dbea45b080f"
+      },
+      "agent_ai_usage_events": {
+        "count": 101,
+        "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+      },
+      "agent_decision_events": {
+        "count": 14,
+        "checksum": "fad81df6a0688eb29e9604c5654d007e"
+      },
+      "product_public_prices": {
+        "count": 830,
+        "checksum": "b47e83fdae40ce119834596edaaf9b80"
+      },
+      "agent_dependency_nodes": {
+        "count": 75,
+        "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+      },
+      "agent_source_snapshots": {
+        "count": 1664,
+        "checksum": "7b72d20ae9aeaeb04a05f7da7d5a9d3d"
+      },
+      "agent_dependency_events": {
+        "count": 49,
+        "checksum": "f7fbe290b51115bb662f21d65362a30a"
+      },
+      "catalog_mmv_model_years": {
+        "count": 30,
+        "checksum": "2baa63bb136e4c3db10c8cf813595695"
+      },
+      "agent_spend_reservations": {
+        "count": 65,
+        "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+      },
+      "catalog_mmv_fipe_mappings": {
+        "count": 19,
+        "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+      },
+      "agent_mmv_identity_reviews": {
+        "count": 20,
+        "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+      },
+      "agent_source_change_events": {
+        "count": 157,
+        "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+      },
+      "agent_spec_validity_changes": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "agent_spec_source_validities": {
+        "count": 12,
+        "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+      },
+      "agent_fipe_mapping_candidates": {
+        "count": 51,
+        "checksum": "ef6cc876d1d2e089de72644087d21362"
+      },
+      "qa_execution_policy_revisions": {
+        "count": 253,
+        "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+      },
+      "agent_fipe_model_year_candidates": {
+        "count": 66,
+        "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+      },
+      "agent_spec_source_validity_decisions": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "before_snapshot": {
+      "specs": {
+        "count": 321,
+        "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+      },
+      "products": {
+        "count": 376,
+        "checksum": "534c1e2c13fa550a53da8be1c9a4fd7d"
+      },
+      "agent_jobs": {
+        "count": 430,
+        "checksum": "db60e9a9015263c1cac5f9fc68eb9792"
+      },
+      "agent_runs": {
+        "count": 377,
+        "checksum": "55b567483d8fc72f2e74411b23d12d63"
+      },
+      "catalog_mmvs": {
+        "count": 42,
+        "checksum": "d0d0bb1afdae1d12b8639018d5ae4d2b"
+      },
+      "agent_reviews": {
+        "count": 43,
+        "checksum": "c19980565324e574ec7b46349bdeb566"
+      },
+      "product_specs": {
+        "count": 49638,
+        "checksum": "e9c48fb589e8065967d6ae2d46234264"
+      },
+      "agent_evidence": {
+        "count": 2764,
+        "checksum": "f5b92ee393794ee27f1c0eb08ce1d24f"
+      },
+      "agent_findings": {
+        "count": 1558,
+        "checksum": "81ba072dad973ebcf4baf6d2bb27d725"
+      },
+      "qa_s28e_windows": {
+        "count": 34,
+        "checksum": "e2a6017ac1d8b3a0ffa54a77f9a569dd"
+      },
+      "brand_connectors": {
+        "count": 10,
+        "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+      },
+      "product_fipe_map": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "qa_budget_policy": {
+        "count": 1,
+        "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+      },
+      "agent_review_cases": {
+        "count": 316,
+        "checksum": "0cbf89270511f1603df92a474cd6935e"
+      },
+      "agent_spec_coverage": {
+        "count": 15,
+        "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+      },
+      "agent_spend_budgets": {
+        "count": 30,
+        "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+      },
+      "agent_spec_documents": {
+        "count": 9,
+        "checksum": "8f8ede2601d1538041d60dbea45b080f"
+      },
+      "agent_ai_usage_events": {
+        "count": 101,
+        "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+      },
+      "agent_decision_events": {
+        "count": 14,
+        "checksum": "fad81df6a0688eb29e9604c5654d007e"
+      },
+      "product_public_prices": {
+        "count": 830,
+        "checksum": "b47e83fdae40ce119834596edaaf9b80"
+      },
+      "agent_dependency_nodes": {
+        "count": 75,
+        "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+      },
+      "agent_source_snapshots": {
+        "count": 1664,
+        "checksum": "7b72d20ae9aeaeb04a05f7da7d5a9d3d"
+      },
+      "agent_dependency_events": {
+        "count": 49,
+        "checksum": "f7fbe290b51115bb662f21d65362a30a"
+      },
+      "catalog_mmv_model_years": {
+        "count": 30,
+        "checksum": "2baa63bb136e4c3db10c8cf813595695"
+      },
+      "agent_spend_reservations": {
+        "count": 65,
+        "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+      },
+      "catalog_mmv_fipe_mappings": {
+        "count": 19,
+        "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+      },
+      "agent_mmv_identity_reviews": {
+        "count": 20,
+        "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+      },
+      "agent_source_change_events": {
+        "count": 157,
+        "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+      },
+      "agent_spec_validity_changes": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "agent_spec_source_validities": {
+        "count": 12,
+        "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+      },
+      "agent_fipe_mapping_candidates": {
+        "count": 51,
+        "checksum": "ef6cc876d1d2e089de72644087d21362"
+      },
+      "qa_execution_policy_revisions": {
+        "count": 253,
+        "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+      },
+      "agent_fipe_model_year_candidates": {
+        "count": 66,
+        "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+      },
+      "agent_spec_source_validity_decisions": {
+        "count": 0,
+        "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+      }
+    },
+    "idempotency_key": "SPRINT_28_OPERATIONAL_BASELINE_20261225_V1",
+    "policy_revision": 696,
+    "reversal_reason": null
+  },
+  "active": {
+    "findings": 0,
+    "cases": 0,
+    "pendingFipe": 0
+  },
+  "historyRows": 1766,
+  "rowChecksumMismatches": 0,
+  "afterVerification": {
+    "specs": {
+      "count": 321,
+      "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+    },
+    "products": {
+      "count": 376,
+      "checksum": "534c1e2c13fa550a53da8be1c9a4fd7d"
+    },
+    "agent_jobs": {
+      "count": 430,
+      "checksum": "db60e9a9015263c1cac5f9fc68eb9792"
+    },
+    "agent_runs": {
+      "count": 377,
+      "checksum": "55b567483d8fc72f2e74411b23d12d63"
+    },
+    "catalog_mmvs": {
+      "count": 42,
+      "checksum": "d0d0bb1afdae1d12b8639018d5ae4d2b"
+    },
+    "agent_reviews": {
+      "count": 43,
+      "checksum": "c19980565324e574ec7b46349bdeb566"
+    },
+    "product_specs": {
+      "count": 49638,
+      "checksum": "e9c48fb589e8065967d6ae2d46234264"
+    },
+    "agent_evidence": {
+      "count": 2764,
+      "checksum": "f5b92ee393794ee27f1c0eb08ce1d24f"
+    },
+    "agent_findings": {
+      "count": 1558,
+      "checksum": "81ba072dad973ebcf4baf6d2bb27d725"
+    },
+    "qa_s28e_windows": {
+      "count": 34,
+      "checksum": "e2a6017ac1d8b3a0ffa54a77f9a569dd"
+    },
+    "brand_connectors": {
+      "count": 10,
+      "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+    },
+    "product_fipe_map": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "qa_budget_policy": {
+      "count": 1,
+      "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+    },
+    "agent_review_cases": {
+      "count": 316,
+      "checksum": "0cbf89270511f1603df92a474cd6935e"
+    },
+    "agent_spec_coverage": {
+      "count": 15,
+      "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+    },
+    "agent_spend_budgets": {
+      "count": 30,
+      "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+    },
+    "agent_spec_documents": {
+      "count": 9,
+      "checksum": "8f8ede2601d1538041d60dbea45b080f"
+    },
+    "agent_ai_usage_events": {
+      "count": 101,
+      "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+    },
+    "agent_decision_events": {
+      "count": 14,
+      "checksum": "fad81df6a0688eb29e9604c5654d007e"
+    },
+    "product_public_prices": {
+      "count": 830,
+      "checksum": "b47e83fdae40ce119834596edaaf9b80"
+    },
+    "agent_dependency_nodes": {
+      "count": 75,
+      "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+    },
+    "agent_source_snapshots": {
+      "count": 1664,
+      "checksum": "7b72d20ae9aeaeb04a05f7da7d5a9d3d"
+    },
+    "agent_dependency_events": {
+      "count": 49,
+      "checksum": "f7fbe290b51115bb662f21d65362a30a"
+    },
+    "catalog_mmv_model_years": {
+      "count": 30,
+      "checksum": "2baa63bb136e4c3db10c8cf813595695"
+    },
+    "agent_spend_reservations": {
+      "count": 65,
+      "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+    },
+    "catalog_mmv_fipe_mappings": {
+      "count": 19,
+      "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+    },
+    "agent_mmv_identity_reviews": {
+      "count": 20,
+      "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+    },
+    "agent_source_change_events": {
+      "count": 157,
+      "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+    },
+    "agent_spec_validity_changes": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "agent_spec_source_validities": {
+      "count": 12,
+      "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+    },
+    "agent_fipe_mapping_candidates": {
+      "count": 51,
+      "checksum": "ef6cc876d1d2e089de72644087d21362"
+    },
+    "qa_execution_policy_revisions": {
+      "count": 253,
+      "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+    },
+    "agent_fipe_model_year_candidates": {
+      "count": 66,
+      "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+    },
+    "agent_spec_source_validity_decisions": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "details": {
+    "nextWindows": [
+      {
+        "count": 30,
+        "next_at": "2026-12-26T03:00:00+00:00"
+      }
+    ],
+    "fkViolations": 0,
+    "classification": [
+      {
+        "count": 14,
+        "entity_kind": "CASE",
+        "classification": "APPLIED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 245,
+        "entity_kind": "CASE",
+        "classification": "APPROVED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 41,
+        "entity_kind": "CASE",
+        "classification": "PENDING",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 16,
+        "entity_kind": "CASE",
+        "classification": "REJECTED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 63,
+        "entity_kind": "FINDING",
+        "classification": "APPLIED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 11,
+        "entity_kind": "FINDING",
+        "classification": "APPLIED",
+        "exclusion_reason": "INFORMATIONAL_NO_OPERATOR_WORK",
+        "operational_state": "EXCLUDED"
+      },
+      {
+        "count": 9,
+        "entity_kind": "FINDING",
+        "classification": "APPROVED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 112,
+        "entity_kind": "FINDING",
+        "classification": "HISTORICAL",
+        "exclusion_reason": "INFORMATIONAL_NO_OPERATOR_WORK",
+        "operational_state": "EXCLUDED"
+      },
+      {
+        "count": 1359,
+        "entity_kind": "FINDING",
+        "classification": "PENDING",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 4,
+        "entity_kind": "FINDING",
+        "classification": "REJECTED",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 19,
+        "entity_kind": "FIPE",
+        "classification": "APPROVED",
+        "exclusion_reason": "FIPE_DECISION_ALREADY_CLOSED",
+        "operational_state": "EXCLUDED"
+      },
+      {
+        "count": 15,
+        "entity_kind": "FIPE",
+        "classification": "PENDING",
+        "exclusion_reason": null,
+        "operational_state": "ARCHIVED"
+      },
+      {
+        "count": 17,
+        "entity_kind": "FIPE",
+        "classification": "REJECTED",
+        "exclusion_reason": "FIPE_DECISION_ALREADY_CLOSED",
+        "operational_state": "EXCLUDED"
+      }
+    ],
+    "nullHistoricalYear": 19
   }
 }
