@@ -5,3 +5,5 @@ export * from './repository';
 export * from './review-contract';
 export * from './canonical-alias-contract';
 export * from './spec-create-contract';
+
+export * from './review-archive';

@@ -30,3 +30,5 @@ export * from './spec-source-orchestration-supabase-adapter';
 export * from './qa-worker';
 export * from './qa-volkswagen';
 export * from './fipe-year-monitor';
+
+export * from './review-archive-supabase';

@@ -1,3 +1,11 @@
+## QA · 25/12/2026 · Arquivo operacional de Revisões
+
+Estado operacional separado de ACCEPT/REJECT, histórico somente leitura,
+proteção transacional e supressão de evidência inalterada. Nenhum reset de
+checkpoints, decisões, dados canônicos ou finanças. Política 696 preservada.
+Marco zero e recibo: docs/agents/REVIEW_QUEUE_ARCHIVE_RESULTS.md; decisão:
+docs/agents/REVIEW_QUEUE_ARCHIVE_ADR.md. Aplicação do lote registrada no recibo.
+
 ## QA · 25/12/2026 · Recibo MY-only
 
 Web e Worker publicados; histórico dos 19 NULL, Specs, preços, revisões,
