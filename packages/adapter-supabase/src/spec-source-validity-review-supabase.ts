@@ -50,9 +50,10 @@ export class SpecSourceValidityReviewSupabaseAdapter {
     const [reviews, docs] = await Promise.all([
       caseIds.length
         ? this.client
-            .from('agent_review_cases')
+            .from('qa_operational_review_cases')
             .select('id,status,revision,source_snapshot_fingerprint,source_ref,case_kind')
             .in('id', caseIds)
+            .eq('operational_state', 'ACTIVE')
         : Promise.resolve({ data: [], error: null }),
       docIds.length
         ? this.client
@@ -62,7 +63,13 @@ export class SpecSourceValidityReviewSupabaseAdapter {
         : Promise.resolve({ data: [], error: null }),
     ]);
     if (reviews.error || docs.error) throw Error('SPEC_SOURCE_VALIDITY_EVIDENCE_UNAVAILABLE');
-    return { policies, reviews: reviews.data ?? [], docs: docs.data ?? [] };
+    return {
+      policies: policies.filter((p) =>
+        (reviews.data ?? []).some((c) => c.id === p.source_review_case_id),
+      ),
+      reviews: reviews.data ?? [],
+      docs: docs.data ?? [],
+    };
   }
   async listForInbox(): Promise<SourceValidityReviewContext[]> {
     const { policies, reviews, docs } = await this.list();

@@ -20,9 +20,10 @@ async function readScopedReviews(client: LegacySupabaseClient, ids: string[]) {
   const by = (column: string) =>
     readPages((start, end) =>
       client
-        .from('agent_findings')
+        .from('qa_operational_review_findings')
         .select('id,subject_key,subject')
         .eq('requires_review', true)
+        .eq('operational_state', 'ACTIVE')
         .in(column, ids)
         .order('id')
         .range(start, end),
@@ -486,9 +487,10 @@ export function createFlightControlAdapter(client: LegacySupabaseClient) {
       const [findings, runs, reviews] = await Promise.all([
         readPages((from, to) =>
           client
-            .from('agent_findings')
+            .from('qa_operational_review_findings')
             .select('id,run_id')
             .eq('requires_review', true)
+            .eq('operational_state', 'ACTIVE')
             .order('id')
             .range(from, to),
         ),

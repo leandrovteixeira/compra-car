@@ -1,3 +1,9 @@
+- QA · 25/12/2026 · Revisões: arquivo operacional auditável separado das
+  decisões humanas; histórico somente leitura e novo ciclo sem repetição de
+  evidência inalterada. Protege registros arquivados contra nova aprovação.
+  Preserva catálogo, provenance, finanças, checkpoints e política 696.
+  Recibo: docs/agents/REVIEW_QUEUE_ARCHIVE_RESULTS.md.
+
 - QA · 25/12/2026 · MY-only publicado em Web e Worker. Template e guias de
   importação alinhados; revisões históricas ocultam metadados aposentados.
   Dados e política preservados. Aceite visual e timeout PAID_PREFLIGHT ainda

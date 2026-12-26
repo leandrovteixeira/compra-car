@@ -3,14 +3,19 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { SpecSourceValidityReviewSupabaseAdapter } from '../src/spec-source-validity-review-supabase';
 function clientFor(tables: Record<string, unknown[]>) {
   const from = vi.fn((table: string) => {
+    let rows = tables[table] ?? [];
     const q = {
       select: () => q,
-      eq: () => q,
+      eq: (key: string, value: string) => {
+        if (key === 'operational_state')
+          rows = rows.filter((row) => (row as Record<string, unknown>)[key] === value);
+        return q;
+      },
       in: () => q,
       order: () => q,
       limit: () => q,
       then: (resolve: (v: unknown) => unknown) =>
-        Promise.resolve({ data: tables[table] ?? [], error: null }).then(resolve),
+        Promise.resolve({ data: rows, error: null }).then(resolve),
     };
     return q;
   });
@@ -36,9 +41,10 @@ const tables = () => ({
       applicability_evidence: { documentIdentity: 'Blackhawk' },
     },
   ],
-  agent_review_cases: [
+  qa_operational_review_cases: [
     {
       id: 'case',
+      operational_state: 'ACTIVE',
       status: 'WAITING',
       revision: 1,
       source_snapshot_fingerprint: 'sha',
@@ -82,6 +88,13 @@ const tables = () => ({
   agent_spec_source_validity_decisions: [],
 });
 describe('source drawer relationship checks', () => {
+  it('omits archived source cases without hiding canonical receipts', async () => {
+    const t = tables();
+    t.qa_operational_review_cases[0]!.operational_state = 'ARCHIVED';
+    const { client } = clientFor(t);
+    expect(await new SpecSourceValidityReviewSupabaseAdapter(client).listForInbox()).toEqual([]);
+    expect(t.agent_spec_source_validities[0]!.status).toBe('PENDING');
+  });
   it('joins the document, source case, source run and canonical product', async () => {
     const { client } = clientFor(tables());
     const row = (await new SpecSourceValidityReviewSupabaseAdapter(client).listForInbox())[0]!;
@@ -99,7 +112,7 @@ describe('source drawer relationship checks', () => {
       if (mutation === 'run') t.agent_runs[0]!.input.pdfSha256 = 'other';
       if (mutation === 'product') t.products[0]!.mmv_id = 'other';
       if (mutation === 'year') t.products[0]!.model_year = 2026;
-      if (mutation === 'case') t.agent_review_cases[0]!.source_ref = 'other';
+      if (mutation === 'case') t.qa_operational_review_cases[0]!.source_ref = 'other';
       const { client } = clientFor(t);
       expect(
         (await new SpecSourceValidityReviewSupabaseAdapter(client).listForInbox())[0]?.canDecide,

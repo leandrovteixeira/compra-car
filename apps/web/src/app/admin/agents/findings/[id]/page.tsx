@@ -1,3 +1,4 @@
+import { loadReviewOperationalState } from '@/application/admin/review-archive';
 import { catalogFindingTitle } from '@/application/catalog/catalog-json';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export default async function AgentFindingPage({
   const { id } = await params;
   const detail = await loadAgentFinding(id);
   if (!detail) notFound();
+  const operational = await loadReviewOperationalState(id);
   return (
     <>
       <PageHeader
@@ -22,6 +24,15 @@ export default async function AgentFindingPage({
         )}
         description="Detalhes e evidências da descoberta. As decisões definitivas ficam na fila de Revisões."
       />
+      {operational.state !== 'ACTIVE' ? (
+        <p
+          className="mt-4 rounded-lg border border-border bg-surface-muted p-4 text-sm"
+          role="status"
+        >
+          Histórico somente leitura. Este item está fora da fila ativa; decisões e evidências
+          originais foram preservadas. {operational.batchId ? `Lote ${operational.batchId}` : ''}
+        </p>
+      ) : null}
       <div className="mt-5 space-y-5">
         <AgentFindingDetailView detail={detail} />
         <div className="rounded-lg border border-[#D6DEE3] bg-[#F6F7F8] p-4 text-sm text-[#526670]">

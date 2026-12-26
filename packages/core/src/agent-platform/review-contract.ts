@@ -1,3 +1,5 @@
+import { canDecideOperationalReview, type ReviewOperationalState } from './review-archive';
+
 /** Sprint 26: operator-facing contract. No persistence or browser permissions here. */
 export const REVIEW_STATUSES = ['WAITING', 'APPROVED', 'REJECTED', 'POSTPONED'] as const;
 export const REVIEW_ACTIONS = ['APPROVE', 'MERGE', 'REJECT', 'POSTPONE'] as const;
@@ -54,19 +56,33 @@ export type ReviewCasePolicy = Readonly<{
 
 const shared = ['REJECT', 'POSTPONE'] as const;
 const base = (domain: ReviewDomain, approveEffect: DecisionEffect): ReviewCasePolicy => ({
-  domain, actions: ['APPROVE', ...shared], approveEffect,
-  mergeTarget: null, approvalRequiresInput: false, showInReviewQueue: true,
+  domain,
+  actions: ['APPROVE', ...shared],
+  approveEffect,
+  mergeTarget: null,
+  approvalRequiresInput: false,
+  showInReviewQueue: true,
 });
 const mergeable = (
-  domain: ReviewDomain, approveEffect: DecisionEffect, mergeTarget: CanonicalKind,
+  domain: ReviewDomain,
+  approveEffect: DecisionEffect,
+  mergeTarget: CanonicalKind,
   approvalRequiresInput = false,
 ): ReviewCasePolicy => ({
-  domain, actions: ['APPROVE', 'MERGE', ...shared], approveEffect,
-  mergeTarget, approvalRequiresInput, showInReviewQueue: true,
+  domain,
+  actions: ['APPROVE', 'MERGE', ...shared],
+  approveEffect,
+  mergeTarget,
+  approvalRequiresInput,
+  showInReviewQueue: true,
 });
 const info = (domain: ReviewDomain): ReviewCasePolicy => ({
-  domain, actions: [], approveEffect: 'NONE', mergeTarget: null,
-  approvalRequiresInput: false, showInReviewQueue: false,
+  domain,
+  actions: [],
+  approveEffect: 'NONE',
+  mergeTarget: null,
+  approvalRequiresInput: false,
+  showInReviewQueue: false,
 });
 
 /** Pure policy registry. Agent-specific outputs are mapped to these case kinds by adapters. */
@@ -87,7 +103,7 @@ export const REVIEW_CASE_POLICIES: Readonly<Record<ReviewCaseKind, ReviewCasePol
   SPEC_NEW: mergeable('SPEC', 'CREATE_SPEC', 'SPEC_FIELD', true),
   SPEC_AMBIGUOUS: mergeable('SPEC', 'CREATE_SPEC', 'SPEC_FIELD', true),
   SPEC_MATCHED: info('SPEC'),
-  SPEC_SOURCE_VALIDITY: base('SOURCE','NONE'),
+  SPEC_SOURCE_VALIDITY: base('SOURCE', 'NONE'),
   WATCHER_SIGNAL: base('NEWS', 'CONFIRM_SIGNAL'),
 };
 
@@ -110,6 +126,7 @@ export type ReviewQueueItem = Readonly<{
   status: ReviewStatus;
   snapshotFingerprint: string;
   caseVersion: number;
+  operationalState?: ReviewOperationalState;
 }>;
 
 export type ReviewDecisionCommand = Readonly<{
@@ -127,7 +144,10 @@ export type ReviewDecisionCommand = Readonly<{
 }>;
 
 export class ReviewContractError extends Error {
-  constructor(readonly code: string) { super(code); this.name = 'ReviewContractError'; }
+  constructor(readonly code: string) {
+    super(code);
+    this.name = 'ReviewContractError';
+  }
 }
 
 export function reviewPolicy(kind: ReviewCaseKind): ReviewCasePolicy {
@@ -137,16 +157,24 @@ export function reviewPolicy(kind: ReviewCaseKind): ReviewCasePolicy {
 }
 
 export function assertReviewQueueItem(item: ReviewQueueItem): ReviewQueueItem {
-  if (!item || !item.caseId?.trim() || !item.businessKey?.trim() ||
-      !item.sourceAgent?.trim() || !item.title?.trim() ||
-      !item.shortDescription?.trim() || !item.recommendation?.trim() ||
-      !item.snapshotFingerprint?.trim() ||
-      !Number.isSafeInteger(item.caseVersion) || item.caseVersion < 0 ||
-      !REVIEW_STATUSES.includes(item.status) ||
-      (item.confidence !== null &&
-        (!Number.isFinite(item.confidence) || item.confidence < 0 || item.confidence > 1)) ||
-      !Number.isSafeInteger(item.evidenceCount) || item.evidenceCount < 0 ||
-      !Number.isFinite(Date.parse(item.observedAt)))
+  if (
+    !item ||
+    !item.caseId?.trim() ||
+    !item.businessKey?.trim() ||
+    !item.sourceAgent?.trim() ||
+    !item.title?.trim() ||
+    !item.shortDescription?.trim() ||
+    !item.recommendation?.trim() ||
+    !item.snapshotFingerprint?.trim() ||
+    !Number.isSafeInteger(item.caseVersion) ||
+    item.caseVersion < 0 ||
+    !REVIEW_STATUSES.includes(item.status) ||
+    (item.confidence !== null &&
+      (!Number.isFinite(item.confidence) || item.confidence < 0 || item.confidence > 1)) ||
+    !Number.isSafeInteger(item.evidenceCount) ||
+    item.evidenceCount < 0 ||
+    !Number.isFinite(Date.parse(item.observedAt))
+  )
     throw new ReviewContractError('INVALID_REVIEW_CASE');
   reviewPolicy(item.caseKind);
   return item;
@@ -158,27 +186,40 @@ export function validateReviewDecision(
 ): Readonly<{ action: ReviewAction; effect: DecisionEffect; target: string | null }> {
   assertReviewQueueItem(item);
   const policy = reviewPolicy(item.caseKind);
-  if (!['WAITING', 'POSTPONED'].includes(item.status) ||
-      !command || !REVIEW_ACTIONS.includes(command.action) ||
-      !policy.actions.includes(command.action) ||
-      item.caseId !== command.caseId ||
-      item.caseVersion !== command.expectedCaseVersion ||
-      item.snapshotFingerprint !== command.expectedSnapshotFingerprint)
+  if (!canDecideOperationalReview(item.operationalState))
+    throw new ReviewContractError('ARCHIVED_REVIEW_CASE');
+  if (
+    !['WAITING', 'POSTPONED'].includes(item.status) ||
+    !command ||
+    !REVIEW_ACTIONS.includes(command.action) ||
+    !policy.actions.includes(command.action) ||
+    item.caseId !== command.caseId ||
+    item.caseVersion !== command.expectedCaseVersion ||
+    item.snapshotFingerprint !== command.expectedSnapshotFingerprint
+  )
     throw new ReviewContractError('STALE_OR_INVALID_DECISION');
-  if (!command.idempotencyKey?.trim() || !command.actorId?.trim() ||
-      (command.note?.length ?? 0) > 4000)
+  if (
+    !command.idempotencyKey?.trim() ||
+    !command.actorId?.trim() ||
+    (command.note?.length ?? 0) > 4000
+  )
     throw new ReviewContractError('INVALID_DECISION_META');
   if (command.action === 'MERGE') {
-    if (!policy.mergeTarget || !command.canonicalTargetId?.trim() ||
-        command.canonicalInput !== undefined)
+    if (
+      !policy.mergeTarget ||
+      !command.canonicalTargetId?.trim() ||
+      command.canonicalInput !== undefined
+    )
       throw new ReviewContractError('INVALID_MERGE_TARGET');
     return { action: command.action, effect: 'LINK_ALIAS', target: command.canonicalTargetId };
   }
   if (command.canonicalTargetId !== undefined && command.canonicalTargetId !== null)
     throw new ReviewContractError('UNEXPECTED_MERGE_TARGET');
   if (command.action === 'APPROVE') {
-    if (policy.approvalRequiresInput && (command.canonicalInput === null ||
-        command.canonicalInput === undefined))
+    if (
+      policy.approvalRequiresInput &&
+      (command.canonicalInput === null || command.canonicalInput === undefined)
+    )
       throw new ReviewContractError('CANONICAL_INPUT_REQUIRED');
     return { action: command.action, effect: policy.approveEffect, target: null };
   }
@@ -225,12 +266,14 @@ export type ReviewCaseDetail = Readonly<{
 }>;
 
 export interface CanonicalDecisionRepository {
-  listQueue(options?: Readonly<{
-    offset?: number;
-    limit?: number;
-    sourceAgent?: string;
-    status?: ReviewStatus;
-  }>): Promise<Readonly<{ items: readonly ReviewQueueItem[]; total: number }>>;
+  listQueue(
+    options?: Readonly<{
+      offset?: number;
+      limit?: number;
+      sourceAgent?: string;
+      status?: ReviewStatus;
+    }>,
+  ): Promise<Readonly<{ items: readonly ReviewQueueItem[]; total: number }>>;
   getDetail(caseId: string): Promise<ReviewCaseDetail | null>;
   /**
    * Must reauthorize the actor on the server and validate type-specific canonicalInput.
@@ -243,8 +286,9 @@ export interface CanonicalDecisionRepository {
 export function reviewRowActions(item: ReviewQueueItem): readonly ReviewAction[] {
   assertReviewQueueItem(item);
   const policy = reviewPolicy(item.caseKind);
-  return policy.showInReviewQueue &&
-      (item.status === 'WAITING' || item.status === 'POSTPONED')
+  return canDecideOperationalReview(item.operationalState) &&
+    policy.showInReviewQueue &&
+    (item.status === 'WAITING' || item.status === 'POSTPONED')
     ? policy.actions
     : [];
 }

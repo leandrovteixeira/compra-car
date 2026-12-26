@@ -609,3 +609,9 @@ export type AdministrativeVehicleStatusPatchDto = AdministrativeVehicleStatusPat
 
 export type UpdateAdministrativeVehicleStatusActionResultDto =
   { readonly status: 'success' } | { readonly status: 'error'; readonly message: string };
+
+export type {
+  ReviewArchiveState,
+  ReviewArchiveHistoryItem,
+  ReviewOperationalState,
+} from '@compra-car/core/agent-platform';
