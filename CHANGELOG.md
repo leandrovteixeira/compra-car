@@ -2664,3 +2664,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Prepara o cálculo por chave pela janela operacional da 28A e bloqueia admissões QA pelos RPCs legados sem a política vigente após o corte.
 
 - Prepara a autorização de lote Price, valida os hashes de contagem e geração e encerra o escopo com pausa automática.
+
+
+## Sprint 28 ? compatibilidade de identidade progressiva (QA)
+
+Worker baseado no SHA publicado e7f74244, preservando os especialistas atuais. Leitura
+can?nica exclui o registro hist?rico sem vers?o e aceita origem administrativa sem
+fabricar finding. Produtos legados continuam contexto, sem valer como MMV confirmado
+quando o cat?logo can?nico est? dispon?vel. Persist?ncia compartilhada e migra??o s?o
+entregues na branch fix/s28-canonical-identity-pipeline (ADR-028).
+
+Typecheck: 9 tarefas aprovadas; build raiz aprovado. Regress?es focadas do adaptador
+(15 testes anteriores) e novo contrato can?nico aprovadas. Su?te geral: 1628 aprovados,
+11 falhas (incluindo timeout). Lint geral: 7 erros em arquivos fora deste diff; format
+geral: 404 arquivos com diverg?ncias. Esses checks foram executados e n?o est?o verdes.
+Inspe??o visual e aceite operacional PENDENTES. Sem altera??o em Production/Legacy,
+Flight 696, Gate, frequ?ncia, or?amento ou execu??o manual de jobs pagos.

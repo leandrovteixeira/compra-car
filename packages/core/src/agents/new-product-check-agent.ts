@@ -55,7 +55,7 @@ export class NewProductCheckAgent {
         )
       : [];
     const byCore = new Map(
-      legacyIdentities.map((identity) => [
+      (this.dependencies.canonicalMmvs ? [] : legacyIdentities).map((identity) => [
         [identity.normalizedBrand, identity.normalizedModel, identity.normalizedVersion].join('|'),
         identity,
       ]),
@@ -66,7 +66,7 @@ export class NewProductCheckAgent {
         canonical.normalizedModel,
         canonical.normalizedVersion,
       ].join('|');
-      const legacy = byCore.get(core);
+      const legacy = legacyIdentities.find((item) => [item.normalizedBrand, item.normalizedModel, item.normalizedVersion].join('|') === core);
       byCore.set(core, legacy ? { ...canonical, productRows: legacy.productRows } : canonical);
     }
     const identities = [...byCore.values()];

@@ -108,8 +108,8 @@ export interface CanonicalMmv {
   readonly engineDisplacement: number | null;
   readonly status: 'ACTIVE' | 'INACTIVE';
   readonly visibility: 'PRIVATE' | 'PUBLIC';
-  readonly sourceFindingId: string;
-  readonly lastConfirmedFindingId: string;
+  readonly sourceFindingId: string | null;
+  readonly lastConfirmedFindingId: string | null;
   readonly createdBy: string | null;
   readonly createdAt: string;
   readonly updatedAt: string;
