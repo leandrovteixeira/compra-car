@@ -1,6 +1,6 @@
 # Sprint 28 — reconciliação de produtos existentes (QA)
 
-Estado: migration aplicada em QA e regressões focadas validadas; Web em publicação. O aceite da próxima janela natural está PENDENTE. Uma avaliação ou fixture não substitui o aceite operacional.
+Estado: migration aplicada e Web SUCCESS em QA; regressões focadas validadas. O aceite da próxima janela natural está PENDENTE. Uma avaliação ou fixture não substitui o aceite operacional.
 
 ## Auditoria e causa raiz
 
@@ -127,3 +127,20 @@ e novas revisões operacionais de reconciliação ainda não são resultados
 demonstrados. Ora 5 segue sem MMV, com MY2027, 151 specs e sem MSRP;
 BAIC 1296/1297 e Kia 1233/1234 continuam intactos. Custo adicional de IA
 registrado no período: zero (reservas e eventos de uso preservados).
+
+Confirmação final Web: deployment `f311189e-ba02-4d60-beeb-bfff04fd4442`
+SUCCESS às 13:12:09 UTC, mesmo commit `6298a57f`. O primeiro deployment
+`6aad2559-c393-44e7-a68c-4cb1281ea9b6` foi recusado pelo guard porque o
+startCommand ainda fixava o SHA antigo. Apenas o SHA esperado foi alinhado
+com `6298a57fa4cb50aa3882b6b03de421878894840c`; os demais controles de
+startup foram preservados. Log: `QA_FLIGHT_START revision=696 mode=SUPERVISED paused=false`,
+seguido de Next Ready em 411 ms. Em rollback, o SHA esperado deve voltar
+a corresponder ao commit restaurado (`74a41029a5a712a6e8ca63c6e9aa8d58e5f56b85`
+para o deployment de base), junto da source/deployment; não remover o guard.
+
+A consulta de logs até 13:12:58 UTC continuou sem erro de claim após
+13:06:20 UTC. A jornada sintética foi repetida contra as funções já
+implantadas e passou com ROLLBACK. As tentativas externas de leitura HTTP
+da máquina local foram inconclusivas por bloqueio do proxy local; a
+confirmação de saúde disponível é o SUCCESS/healthcheck da Railway e o
+startup do container. Inspeção visual autenticada permanece PENDENTE.

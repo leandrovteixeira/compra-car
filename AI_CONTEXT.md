@@ -3097,4 +3097,5 @@ Worker retomou 22 checks canônicos e duas execuções Price determinísticas;
 catálogo, specs, preços, decisões e finanças com checksums preservados.
 Sem novos erros de claim na janela inicial observada após 13:06:20 UTC.
 Reconciliação operacional aguarda 12h BRT; não declarar aceite completo.
-Web 6298a57f está em publicação no deployment 6aad2559-c393-44e7-a68c-4cb1281ea9b6.
+Web 6298a57f SUCCESS no deployment f311189e-ba02-4d60-beeb-bfff04fd4442;
+SHA esperado do startup alinhado, guard e política 696 preservados.
