@@ -2666,17 +2666,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Prepara a autorização de lote Price, valida os hashes de contagem e geração e encerra o escopo com pausa automática.
 
 
-## Sprint 28 ? compatibilidade de identidade progressiva (QA)
+## Sprint 28 — compatibilidade de identidade progressiva (QA)
 
 Worker baseado no SHA publicado e7f74244, preservando os especialistas atuais. Leitura
-can?nica exclui o registro hist?rico sem vers?o e aceita origem administrativa sem
+canônica exclui o registro histórico sem versão e aceita origem administrativa sem
 fabricar finding. Produtos legados continuam contexto, sem valer como MMV confirmado
-quando o cat?logo can?nico est? dispon?vel. Persist?ncia compartilhada e migra??o s?o
+quando o catálogo canônico está disponível. Persistência compartilhada e migração são
 entregues na branch fix/s28-canonical-identity-pipeline (ADR-028).
 
-Typecheck: 9 tarefas aprovadas; build raiz aprovado. Regress?es focadas do adaptador
-(15 testes anteriores) e novo contrato can?nico aprovadas. Su?te geral: 1628 aprovados,
+Typecheck: 9 tarefas aprovadas; build raiz aprovado. Regressões focadas do adaptador
+(16 testes) e novo contrato canônico (2 testes) aprovados. Suíte geral: 1628 aprovados,
 11 falhas (incluindo timeout). Lint geral: 7 erros em arquivos fora deste diff; format
-geral: 404 arquivos com diverg?ncias. Esses checks foram executados e n?o est?o verdes.
-Inspe??o visual e aceite operacional PENDENTES. Sem altera??o em Production/Legacy,
-Flight 696, Gate, frequ?ncia, or?amento ou execu??o manual de jobs pagos.
+geral: 404 arquivos com divergências. Esses checks foram executados e não estão verdes.
+Inspeção visual e aceite operacional PENDENTES. Sem alteração em Production/Legacy,
+Flight 696, Gate, frequência, orçamento ou execução manual de jobs pagos.
+
+Deploy QA 87701bb0 / 66881fa8: SUCCESS. Regressões downstream adicionais:
+28 testes de domínio e 24 testes de jobs aprovados. Web eb24f3e3 também publicado
+em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
