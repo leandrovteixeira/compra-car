@@ -28,3 +28,4 @@ export * from './spec-source-validity-review-supabase';
 export * from './price-finding-review-supabase';
 
 export * from './review-archive-supabase';
+export { MmvResolutionSupabaseAdapter, MmvResolutionError } from './mmv-resolution-supabase-adapter';

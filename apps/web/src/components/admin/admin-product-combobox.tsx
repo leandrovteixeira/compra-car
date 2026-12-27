@@ -18,6 +18,9 @@ interface AdminProductComboboxProps {
   readonly onQueryChange?: (query: string) => void;
   readonly options: readonly ManualPriceBatchProductOptionDto[];
   readonly value: string;
+  readonly remoteResults?: boolean;
+  readonly clearLabel?: string;
+  readonly emptyMessage?: string;
 }
 
 function optionLabel(option: ManualPriceBatchProductOptionDto): string {
@@ -39,6 +42,9 @@ export function AdminProductCombobox({
   onQueryChange,
   options,
   value,
+  remoteResults = false,
+  clearLabel = 'Limpar veículo',
+  emptyMessage = 'Nenhum veículo encontrado.',
 }: AdminProductComboboxProps) {
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,10 +60,14 @@ export function AdminProductCombobox({
   }, [selected, onQueryChange]);
 
   const filtered = useMemo(() => {
-    if (!normalizeVehicleSearch(query) || (selected && query === optionLabel(selected)))
+    if (
+      remoteResults ||
+      !normalizeVehicleSearch(query) ||
+      (selected && query === optionLabel(selected))
+    )
       return options;
     return options.filter((option) => matchesVehicleSearch(optionLabel(option), query));
-  }, [options, query, selected]);
+  }, [options, query, selected, remoteResults]);
 
   useEffect(() => {
     if (!open) return;
@@ -150,7 +160,7 @@ export function AdminProductCombobox({
         />
         {query ? (
           <button
-            aria-label="Limpar veículo"
+            aria-label={clearLabel}
             className={`${buttonClassName({ size: 'micro', variant: 'ghost' })} absolute inset-y-0 right-0 min-h-0 min-w-9 px-0 text-text-muted`}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
@@ -194,9 +204,7 @@ export function AdminProductCombobox({
                   </li>
                 ))
               ) : (
-                <li className="px-2.5 py-1.5 text-sm text-text-muted">
-                  Nenhum veículo encontrado.
-                </li>
+                <li className="px-2.5 py-1.5 text-sm text-text-muted">{emptyMessage}</li>
               )}
             </ul>,
             document.body,

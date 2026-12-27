@@ -14,6 +14,7 @@ import {
   PriceFindingReviewSupabaseAdapter,
   SpecSourceValidityReviewSupabaseAdapter,
   ReviewArchiveSupabaseAdapter,
+  MmvResolutionSupabaseAdapter,
 } from '@compra-car/adapter-supabase';
 import {
   enrichPriceReviewFindings,
@@ -184,8 +185,20 @@ export async function loadReviewInbox(
       !isResolvedMmvCase(g, existingCanonical) &&
       !(g.kind.startsWith('CONNECTOR_') && activeConnectorSources.has(g.finding.id)),
   );
+  const resolvedMmvScopes = await new MmvResolutionSupabaseAdapter(client).listResolvedScopes(
+    activeCases.map((g) => g.finding.id),
+  );
+  const unresolvedCases = activeCases.filter(
+    (g) =>
+      !resolvedMmvScopes.some(
+        (d) =>
+          d.finding_id === g.finding.id &&
+          (d.scope_key === 'identity:' + g.selectedIdentity?.identityKey ||
+            d.scope_key === 'product:' + g.finding.subject.productId),
+      ),
+  );
   const specCasesByFinding = new Map(specCaseResult.data.map((c) => [c.source_ref, c]));
-  const all: ReviewInboxRow[] = activeCases.map((g) => {
+  const all: ReviewInboxRow[] = unresolvedCases.map((g) => {
     const price = priceContexts.get(g.finding.id);
     const confidence = g.finding.confidence == null ? null : Number(g.finding.confidence);
     const specCase = specCasesByFinding.get(g.finding.id);

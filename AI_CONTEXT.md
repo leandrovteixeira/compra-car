@@ -2696,3 +2696,14 @@ passaram; checks globais têm falhas preexistentes documentadas. SQL e
 auditoria estão no worktree legacy-mmv-reconciliation. Deploy, janela
 natural e aceite visual precisam de recibo. Legacy e produção intactos.
 Detalhes: docs/agents/LEGACY_MMV_REVIEW_VISIBILITY.md.
+## QA · 27/12/2026 · Resolução MMV inline
+
+Sprint 28: revisão com VINCULAR MMV / CRIAR MMV, contexto atual do produto,
+autocomplete canônico e dedupe determinístico com debounce. RPC transacional
+com locks, stale guard, idempotência, evidências e auditoria; MY fora da chave.
+Migration QA 20261227183835 aplicada. Homologação SQL e concorrência HTTPS
+com rollback aprovadas; nenhuma decisão de teste persistida. Ora 5 1173
+permanece BEV58 MY2027, 151 Specs, sem mmv_id. Todos os checksums protegidos
+e política 696 preservados. Validação visual autenticada PENDENTE por orientação
+do usuário. Detalhes, testes, publicação e rollback:
+docs/agents/MMV_RESOLUTION_UX_RESULTS.md.

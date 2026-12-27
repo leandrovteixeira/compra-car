@@ -514,7 +514,10 @@ export function isResolvedMmvCase(
   canonical: readonly CurrentCanonicalMmv[],
 ): boolean {
   // The server resolves this condition from the actual product association.
-  if (value(candidate.finding.payload?.reasonCode) === 'LEGACY_PRODUCT_IDENTITY_GAP')
+  if (
+    value(candidate.finding.payload?.reasonCode) === 'LEGACY_PRODUCT_IDENTITY_GAP' ||
+    value(candidate.finding.subject.productId)
+  )
     return false;
   if (candidate.selectedIdentity && ['MMV_NEW', 'MMV_AMBIGUOUS'].includes(candidate.kind)) {
     return canonical.some((item) =>

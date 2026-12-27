@@ -2344,3 +2344,9 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   real, confirmado pelo servidor. Regressão isolada, typecheck e build
   passaram; aceite natural/visual PENDENTE. Recibo de implementação:
   docs/agents/LEGACY_MMV_REVIEW_VISIBILITY.md.
+- QA · 27/12/2026 · Sprint 28: resolução MMV completa na revisão com contexto
+  atual, autocomplete canônico, criação inline, dedupe exato/alias/possível,
+  operação atômica idempotente, proveniência e reativação do Planner.
+  Homologação SQL e concorrência HTTPS revertidas; dados e política preservados.
+  Validação visual autenticada PENDENTE conforme usuário. Recibo e rollback:
+  docs/agents/MMV_RESOLUTION_UX_RESULTS.md.

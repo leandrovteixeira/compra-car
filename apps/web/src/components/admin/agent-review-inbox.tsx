@@ -4,16 +4,14 @@ import { extractionReviewOptions27 } from '@compra-car/core/spec-extraction-revi
 import { replaySpecExtraction27 } from '@compra-car/core/spec-extraction-learning';
 
 import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
-import { reviewMmvIdentityAction } from '@/app/admin/agents/identity-actions';
+import { MmvResolutionControls } from './mmv-resolution-controls';
+import type { MmvResolutionIdentity } from '@compra-car/contracts';
 import { reviewConnectorAction } from '@/app/admin/agents/connector-decisions';
 import { reviewModelYearAction } from '@/app/admin/agents/model-year-decisions';
 import { reviewSpecFindingAction } from '@/app/admin/agents/spec-decisions';
 import { reviewFipeCandidateAction } from '@/app/admin/agents/fipe-decisions';
 import { reviewGenerationDecisionAction } from '@/app/admin/agents/generation-decisions';
-import {
-  decideOperatorSpec,
-  linkOperatorExistingMmv,
-} from '@/app/admin/agents/operator-binding-actions';
+import { decideOperatorSpec } from '@/app/admin/agents/operator-binding-actions';
 import { SpecValueReviewControls } from './spec-value-review-controls';
 import { allowsOperatorSpecLearning } from '@/application/admin/spec-operator-learning';
 import { formatReviewVehicle } from '@/application/admin/format-review-vehicle';
@@ -366,10 +364,7 @@ function DetailContent({
   const router = useRouter();
   const searchParams = useSearchParams();
   const returnTo = '/admin/agents' + (searchParams.toString() ? '?' + searchParams.toString() : '');
-  const [reviewState, reviewAction, reviewPending] = useActionState(reviewMmvIdentityAction, {
-    status: 'idle' as const,
-    message: '',
-  });
+  const [mmvCurrent, setMmvCurrent] = useState<MmvResolutionIdentity | null>(null);
   const [connectorState, connectorAction, connectorPending] = useActionState(
     reviewConnectorAction,
     { status: 'idle' as const, message: '' },
@@ -424,32 +419,21 @@ function DetailContent({
     decideOperatorSpec,
     { status: 'idle' as const, message: '' },
   );
-  const [mmvLinkState, mmvLinkAction, mmvLinkPending] = useActionState(linkOperatorExistingMmv, {
-    status: 'idle' as const,
-    message: '',
-  });
-  const [mmvSearch, setMmvSearch] = useState('');
-  const [chosenMmvId, setChosenMmvId] = useState('');
-
   useEffect(() => {
     if (
-      reviewState.status === 'success' ||
       connectorState.status === 'success' ||
       yearState.status === 'success' ||
       generationState.status === 'success' ||
       specState.status === 'success' ||
-      valueBindingState.status === 'success' ||
-      mmvLinkState.status === 'success'
+      valueBindingState.status === 'success'
     )
       router.refresh();
   }, [
-    reviewState.status,
     connectorState.status,
     yearState.status,
     generationState.status,
     specState.status,
     valueBindingState.status,
-    mmvLinkState.status,
     router,
   ]);
   const subject = detail.subject ?? {};
@@ -458,9 +442,9 @@ function DetailContent({
     return typeof val === 'string' || typeof val === 'number' ? String(val) : null;
   };
   const observed = formatReviewVehicle(
-    get('brand') || row.brand,
-    get('model') || row.model,
-    row.version || get('officialVersionLabel'),
+    mmvCurrent?.brand || get('brand') || row.brand,
+    mmvCurrent?.model || get('model') || row.model,
+    mmvCurrent?.version || row.version || get('officialVersionLabel'),
     get('modelYear'),
   );
   const proposal =
@@ -1311,127 +1295,20 @@ function DetailContent({
               ) : null}
             </form>
           ) : null}
-          {row.caseKind === 'MMV_AMBIGUOUS' ? (
-            <div className="mt-3 rounded-md border border-[#D6DEE3] p-3">
-              <p className="text-sm font-semibold">Vincular a um MMV existente</p>
-              <label className="mt-2 block text-xs">
-                Buscar modelo ou versão
-                <input
-                  className="ui-field mt-1 w-full"
-                  type="search"
-                  value={mmvSearch}
-                  onChange={(e) => {
-                    setMmvSearch(e.target.value);
-                    setChosenMmvId('');
-                  }}
-                  placeholder="Digite para buscar no catálogo"
-                />
-              </label>
-              <div className="mt-2 max-h-32 overflow-y-auto">
-                {(detail.existingMmvOptions ?? [])
-                  .filter((x) =>
-                    x.label
-                      .toLocaleLowerCase('pt-BR')
-                      .includes(mmvSearch.trim().toLocaleLowerCase('pt-BR')),
-                  )
-                  .map((x) => (
-                    <button
-                      type="button"
-                      key={x.id}
-                      onClick={() => setChosenMmvId(x.id)}
-                      className={
-                        'block w-full rounded-md p-2 text-left text-xs ' +
-                        (chosenMmvId === x.id ? 'bg-[#EDF4F6] font-semibold' : 'hover:bg-[#F0F3F5]')
-                      }
-                    >
-                      {x.label}
-                    </button>
-                  ))}
-              </div>
-              {!(detail.existingMmvOptions ?? []).length ? (
-                <p className="mt-1 text-xs text-[#526670]">
-                  Nenhum MMV compatível cadastrado. O caso permanece pendente até uma nova
-                  identidade comercial ser criada no Cadastro de Modelos.
-                </p>
-              ) : null}
-              <form
-                action={mmvLinkAction}
-                className="mt-2 flex flex-wrap items-center gap-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <input type="hidden" name="findingId" value={detail.findingId} />
-                <input type="hidden" name="fingerprint" value={row.snapshotFingerprint} />
-                <input type="hidden" name="targetMmvId" value={chosenMmvId} />
-                <button
-                  type="submit"
-                  disabled={mmvLinkPending || !chosenMmvId}
-                  className="ui-button ui-button--primary ui-button--action"
-                >
-                  Vincular MMV
-                </button>
-                <a
-                  href="/admin/products"
-                  className="ui-button ui-button--secondary ui-button--action"
-                >
-                  Cadastro de Modelos
-                </a>
-                {mmvLinkState.message ? (
-                  <p
-                    role={mmvLinkState.status === 'error' ? 'alert' : 'status'}
-                    className="w-full text-xs"
-                  >
-                    {mmvLinkState.message}
-                  </p>
-                ) : null}
-              </form>
-            </div>
-          ) : null}
-          {row.caseKind === 'MMV_NEW' && typeof row.selectedIdentity?.identityKey === 'string' ? (
-            <form
-              action={reviewAction}
-              className="mt-3 flex flex-wrap gap-2"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <input type="hidden" name="findingId" value={detail.findingId} />
-              <input
-                type="hidden"
-                name="identityKey"
-                value={String(row.selectedIdentity?.identityKey)}
-              />
-              <input type="hidden" name="fingerprint" value={row.snapshotFingerprint} />
-              <button
-                type="submit"
-                name="decision"
-                value="ACCEPT"
-                disabled={reviewPending}
-                className="ui-button ui-button--primary ui-button--action"
-              >
-                Aprovar
-              </button>
-              <button
-                type="submit"
-                name="decision"
-                value="REJECT"
-                disabled={reviewPending}
-                className="ui-button ui-button--destructive ui-button--action"
-              >
-                Rejeitar
-              </button>
-
-              {reviewState.message ? (
-                <p
-                  className="w-full text-xs"
-                  role={reviewState.status === 'error' ? 'alert' : 'status'}
-                >
-                  {reviewState.message}
-                </p>
-              ) : null}
-            </form>
+          {row.caseKind === 'MMV_NEW' || row.caseKind === 'MMV_AMBIGUOUS' ? (
+            <MmvResolutionControls
+              findingId={detail.findingId}
+              identityKey={
+                typeof row.selectedIdentity?.identityKey === 'string'
+                  ? row.selectedIdentity.identityKey
+                  : null
+              }
+              onCurrentIdentity={setMmvCurrent}
+            />
           ) : row.caseKind === 'CONNECTOR_NEW' ||
             row.caseKind === 'CONNECTOR_UPDATE' ||
             row.caseKind === 'MODEL_YEAR_NEW' ||
             row.caseKind === 'MMV_GENERATION' ||
-            row.caseKind === 'MMV_AMBIGUOUS' ||
             isSpecCase ||
             isPriceCase ? null : (
             <div className="mt-2">

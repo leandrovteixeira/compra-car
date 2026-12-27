@@ -1,5 +1,6 @@
 import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
 import type { AgentFindingDetail, AgentJson, AgentObject } from '@compra-car/core/agent-platform';
+import { MmvResolutionControls } from './mmv-resolution-controls';
 
 function object(value: AgentJson | undefined): AgentObject | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -165,13 +166,26 @@ export function MmvFindingReviewView({ detail }: { readonly detail: AgentFinding
         </div>
       ) : null}
 
-      <div className="ui-surface p-3">
-        <h3 className="font-semibold">O que acontece depois da revisão</h3>
-        <p className="mt-1 text-sm text-text-secondary">
-          Aceitar registra somente a concordância humana com o finding. A criação ou atualização do
-          catálogo continua sendo uma ação separada e explícita.
-        </p>
-      </div>
+      {text(finding.payload.reasonCode) !== 'GENERATION_CHANGE_REVIEW' ? (
+        <div className="ui-surface p-3">
+          {proposed.length > 1 ? (
+            proposed.map((identity, index) => (
+              <MmvResolutionControls
+                key={String(identity.identityKey ?? index)}
+                findingId={finding.id}
+                identityKey={typeof identity.identityKey === 'string' ? identity.identityKey : null}
+              />
+            ))
+          ) : (
+            <MmvResolutionControls
+              findingId={finding.id}
+              identityKey={
+                typeof proposed[0]?.identityKey === 'string' ? proposed[0].identityKey : null
+              }
+            />
+          )}
+        </div>
+      ) : null}
 
       <details className="ui-surface p-3">
         <summary className="cursor-pointer font-medium">Ver detalhes técnicos / JSON</summary>

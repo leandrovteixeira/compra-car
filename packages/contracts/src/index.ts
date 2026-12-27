@@ -615,3 +615,13 @@ export type {
   ReviewArchiveHistoryItem,
   ReviewOperationalState,
 } from '@compra-car/core/agent-platform';
+export type {
+  MmvResolutionIdentity,
+  MmvResolutionEvidence,
+  MmvResolutionContext,
+  MmvMatchKind,
+  MmvResolutionMatch,
+  MmvResolutionSearch,
+  MmvResolutionCommand,
+  MmvResolutionReceipt,
+} from './mmv-resolution';
