@@ -2664,3 +2664,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Prepara o cálculo por chave pela janela operacional da 28A e bloqueia admissões QA pelos RPCs legados sem a política vigente após o corte.
 
 - Prepara a autorização de lote Price, valida os hashes de contagem e geração e encerra o escopo com pausa automática.
+- QA · 27/12/2026 · Hotfix Sprint 28: reconciliação determinística de produtos
+  existentes sem MMV, revisões atuais idempotentes, proteção contra aprovação
+  obsoleta e recuperação incremental FIPE/MY. Seleção limitada antes das
+  propostas e ativação Brand materializada por conector. Preserva catálogo,
+  arquivo, finanças, controles e Legacy. Aceite da janela natural PENDENTE;
+  relatório: docs/agents/LEGACY_MMV_RECONCILIATION.md.

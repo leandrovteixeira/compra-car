@@ -3079,3 +3079,16 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 O preflight identificou oito chaves QA totalmente bloqueadas por reservas pré-corte. O candidato usa a janela da 28A nos pontos compartilhados e preserva o ledger. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md.
 
 O Price 28B usa a revisão de política, Agent Jobs e permissões compactas existentes. Ver docs/agents/S28B_LEGACY_BUDGET_RECONCILIATION.md para a decisão de escopo e recuperação.
+## QA · 27/12/2026 · Reconciliação de produtos sem MMV
+
+Hotfix em worktree `legacy-mmv-reconciliation`, base Worker c8f35176; ajuste
+Web separado em `legacy-mmv-web`, base e62080cc. Migration determinística
+com lote de oito produtos, propostas FIPE/MY limitadas a dois MMVs por poll,
+outbox de dependências e revisão por produto. Regressões SQL com ROLLBACK
+passaram, inclusive jornada sintética e 57014 isolado. Cinco polls simulados
+avaliaram 34 produtos em 2,7–4,3s cada. Cobertura: GWM 10 (9 revisão/1 fonte),
+Jeep 17 (11/6), VW 7 (7/0). Ora 5 1173 exige evidência da versão comercial;
+151 specs e preço ausente preservados. Typecheck/build passaram; checks
+globais têm falhas preexistentes documentadas. Aceite natural e deploy devem
+ser registrados em docs/agents/LEGACY_MMV_RECONCILIATION.md. Não declarar
+concluído com base na fixture. Produção, Legacy e checkout Sprint 10R intactos.
