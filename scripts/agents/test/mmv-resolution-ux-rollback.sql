@@ -79,6 +79,17 @@ begin
  values('BR','gwm','ora 5','','BEV 58','bev 58',mid,evt,fid,'CONTROLLED ROLLBACK: existing-source contract validation');
  search:=public.qa_mmv_resolution_search(fid,null,actor,ctx->'currentIdentity','');
  if search->>'status'<>'ALIAS' then raise exception 'CONFIRMED_ALIAS_NOT_FOUND';end if;
+ -- A verified canonical body style cannot be silently replaced by an incompatible one.
+ update public.catalog_mmvs set body_style='SUV' where id=mid;
+ identity:=jsonb_set(ctx->'currentIdentity','{bodyStyle}','"Sedan"');
+ search:=public.qa_mmv_resolution_search(fid,null,actor,identity,'');
+ if exists(select from jsonb_array_elements(search->'matches') m where m->>'compatible'='true')
+  or search#>>'{matches,0,differences,bodyStyle}'<>'SUV' then raise exception 'BODY_STYLE_CONFLICT_IGNORED';end if;
+ caught:=false;
+ begin perform public.qa_mmv_resolution_commit(fid,null,actor,pg_temp.mmv_command(ctx,'LINK',mid)||jsonb_build_object('identity',identity));
+ exception when others then if sqlerrm='MMV_TARGET_INCOMPATIBLE' then caught:=true;else raise;end if;end;
+ if not caught then raise exception 'INCOMPATIBLE_BODY_STYLE_LINKED';end if;
+ update public.catalog_mmvs set body_style=null where id=mid;
  result:=public.qa_mmv_resolution_commit(fid,null,actor,pg_temp.mmv_command(ctx,'LINK',mid));
  insert into pg_temp.mmv_receipts values('LINK_ALIAS_OTHER_MY_CONTROLLED_ROLLBACK',result);
  if result->>'mmvId'<>mid::text then raise exception 'MY_DUPLICATED_MMV';end if;

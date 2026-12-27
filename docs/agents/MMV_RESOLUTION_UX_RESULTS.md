@@ -50,7 +50,8 @@ Isso não confirma FIPE/MY nem executa chamadas pagas durante a decisão.
   e arquivos de UI/aplicação alterados passaram na checagem focada; export barrel preexistente
   continua no baseline, com somente o export novo adicionado.
 - `pnpm build`: tentativa local falhou no download/processamento de fontes Google pelo Next;
-  ambiente local Node 24.18.0 diverge do Node 22.x exigido. Build Railway será registrado abaixo.
+  ambiente local Node 24.18.0 diverge do Node 22.x exigido. **Build Railway aprovado**, incluindo
+  regressões focadas novas e todos os checks anteriores do comando de build, sem removê-los.
 
 **PENDENTE — validação visual autenticada**, conforme orientação expressa do usuário.
 Computer Use retornou “browser access host is unavailable”, sem apps/navegadores disponíveis.
@@ -76,6 +77,27 @@ decisão real em subtransação revertida e a outra encontrou o lock ocupado. Re
 O conector SQL serializava chamadas e não serviu como prova de concorrência; esse ensaio foi
 substituído pelo HTTPS. Harness temporário instalado pela migration 20261227184120 e removido
 pela 20261227184148. Ausência da função temporária confirmada após o teste.
+
+Hardening final: migration `20261227184625_qa_mmv_resolution_body_style_guard.sql` bloqueia
+também divergência conhecida de carroceria e a devolve em diferenças verificáveis. Regressão
+SQL completa reexecutada contra as migrations aplicadas: PASS, incluindo rejeição do vínculo
+incompatível. Esse complemento é SQL; não altera o binário Web validado.
+
+Web QA **SUCCESS**: deployment `695c0f2e-8728-4c00-8bb2-afecb6741cca`, commit
+`c7cf1397a1e490c85bf6de4971895bb9a859ae10`, branch `fix/s28-mmv-resolution-ux`.
+Source fixado nesse SHA; novos pushes documentais não disparam publicação. Alterar o source
+para publicar outro commit exige atualizar antes o SHA esperado no startup guard.
+URL: https://compra-carqa.up.railway.app. `/api/health`: HTTP 200, `{"status":"ok"}`;
+endpoint de revisão sem sessão redireciona ao login (307). Container confirmou
+`QA_FLIGHT_START revision=696 mode=SUPERVISED paused=false` e Next Ready.
+Recibo: `mmv-resolution-ux-deployment.json`. Auditoria final após publicação: todos os
+checksums iguais, zero decisões persistidas, zero preços públicos para 1173, função temporária
+removida, EXECUTE de commit negado a anon/authenticated e permitido somente a service_role.
+
+Estado Git: implementação isolada em worktree/branch própria; alterações anteriores da raiz
+preservadas; nenhuma diferença em Legacy. Documentação, CHANGELOG e AI_CONTEXT sincronizados.
+Aceite funcional demonstrado em homologação controlada; aceite visual autenticado permanece
+PENDENTE. Não foi tomada decisão humana persistente sobre a identidade do Ora 5.
 
 ## Rollback operacional
 
