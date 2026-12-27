@@ -17,6 +17,10 @@ export interface MmvResolutionEvidence {
 }
 
 export interface MmvResolutionContext {
+  readonly selectedIdentityKey?: string | null;
+  readonly availableIdentities?: readonly { readonly key: string; readonly label: string }[];
+  readonly identityLevel?: 'MM' | 'MMV';
+  readonly sourceKind?: 'AGENT_PLATFORM' | 'WATCHER' | 'CATALOG_MODEL';
   readonly findingId: string;
   readonly findingFingerprint: string;
   readonly contextToken: string;
@@ -37,17 +41,29 @@ export interface MmvResolutionContext {
 
 export type MmvMatchKind = 'EXACT' | 'ALIAS' | 'POSSIBLE_DUPLICATE';
 export interface MmvResolutionMatch extends MmvResolutionIdentity {
+  readonly kind?: 'CANONICAL_MM' | 'CANONICAL_MMV';
+  readonly level?: 'MM' | 'MMV';
   readonly id: string;
   readonly match: MmvMatchKind;
   readonly compatible: boolean;
   readonly differences: Readonly<Record<string, string>>;
 }
 export interface MmvResolutionSearch {
+  readonly level?: 'MM' | 'MMV';
+  readonly productContexts?: readonly {
+    readonly id: string;
+    readonly kind: 'PRODUCT_CONTEXT';
+    readonly brand: string;
+    readonly model: string;
+    readonly version: string;
+    readonly modelYear: number;
+    readonly canonical: boolean;
+  }[];
   readonly status: MmvMatchKind | 'NONE';
   readonly matches: readonly MmvResolutionMatch[];
 }
 export interface MmvResolutionCommand {
-  readonly action: 'LINK' | 'CREATE';
+  readonly action: 'LINK' | 'CREATE' | 'REJECT';
   readonly identity: MmvResolutionIdentity;
   readonly findingFingerprint: string;
   readonly contextToken: string;
@@ -61,10 +77,12 @@ export interface MmvResolutionCommand {
   readonly note: string;
 }
 export interface MmvResolutionReceipt {
+  readonly identityLevel?: 'MM' | 'MMV';
+  readonly modelId?: string | null;
   readonly decisionId: string;
   readonly findingId: string;
-  readonly action: 'LINK' | 'CREATE';
-  readonly mmvId: string;
+  readonly action: 'LINK' | 'CREATE' | 'REJECT';
+  readonly mmvId: string | null;
   readonly productId: string | null;
   readonly productReused: boolean;
   readonly dependencies: Readonly<Record<string, string>>;

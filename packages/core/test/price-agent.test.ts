@@ -82,13 +82,25 @@ describe('Price Agent', () => {
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
       fetchedAt: '2026-10-07T12:00:00.000Z',
-      body:
-        'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus varejo de R$ 5.000,00.',
+      body: 'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus varejo de R$ 5.000,00.',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
     expect(result?.retailBonusAmount).toBe('5000.00');
     expect(result?.confidence).toBeGreaterThan(0.9);
+  });
+  it('preserves explicitly announced public MSRP with documented promotional conditions', () => {
+    const snapshot = makePriceSnapshot({
+      target,
+      sourceUrl: 'https://www.jeep.com.br/compass.html',
+      sourceKind: 'OFFICIAL_MODEL_PAGE',
+      fetchedAt: '2026-12-27T12:00:00Z',
+      body: 'Jeep Compass Longitude T270. Preço público sugerido: R$ 174.990,00. Promoção válida até 31/12/2026 para pintura sólida, sujeita à disponibilidade de estoque.',
+    });
+    const result = extractDeterministicPrice(snapshot, target);
+    expect(result?.msrpAmount).toBe('174990.00');
+    expect(JSON.stringify(result?.evidence)).toContain('31/12/2026');
+    expect(JSON.stringify(result?.evidence)).toContain('pintura sólida');
   });
 
   it('normalizes fragmented HTML before matching model, version and price', () => {
@@ -96,8 +108,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        '<div>Jeep <strong>Compass</strong></div><div>Longitude <span>T270</span></div><p>Preço público sugerido:&nbsp;<b>R$ 184.990,00</b></p>',
+      body: '<div>Jeep <strong>Compass</strong></div><div>Longitude <span>T270</span></div><p>Preço público sugerido:&nbsp;<b>R$ 184.990,00</b></p>',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -108,8 +119,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        '<section><h3>Compass Longitude T270</h3><div>R$ 184.990,00</div><p>Consulte condições.</p></section>',
+      body: '<section><h3>Compass Longitude T270</h3><div>R$ 184.990,00</div><p>Consulte condições.</p></section>',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -123,7 +133,9 @@ describe('Price Agent', () => {
       sourceKind: 'OFFICIAL_CONFIGURATOR',
       body:
         '<main>' +
-        '<div>' + 'x'.repeat(900) + '</div>' +
+        '<div>' +
+        'x'.repeat(900) +
+        '</div>' +
         '<section><h3>COMPASS LONGITUDE T270</h3><div>R$ 199.990,00</div></section>' +
         '</main>',
     });
@@ -158,8 +170,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus de R$ 10.000,00 mediante troca do usado.',
+      body: 'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus de R$ 10.000,00 mediante troca do usado.',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -280,14 +291,13 @@ describe('Price Agent', () => {
             : null,
       ),
     };
-    const result = await new PlatformPriceModelYearSelectionReader(repository as unknown as ConstructorParameters<typeof PlatformPriceModelYearSelectionReader>[0]).latestCompleted(
-      'Jeep',
-      'BR',
-    );
+    const result = await new PlatformPriceModelYearSelectionReader(
+      repository as unknown as ConstructorParameters<
+        typeof PlatformPriceModelYearSelectionReader
+      >[0],
+    ).latestCompleted('Jeep', 'BR');
     expect(result?.runId).toBe(run.id);
-    expect(result?.pairs).toEqual([
-      { mmvIdentity: 'jeep|renegade|willys', modelYear: 2027 },
-    ]);
+    expect(result?.pairs).toEqual([{ mmvIdentity: 'jeep|renegade|willys', modelYear: 2027 }]);
   });
 
   it('reuses an upstream source snapshot before network or document intelligence', async () => {

@@ -1,12 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import {
-  type AgentObject,
-  assertAgentUuid,
-} from '@compra-car/core/agent-platform';
-import type {
-  CanonicalMmv,
-  CanonicalMmvRepository,
-} from '@compra-car/core/agents';
+import { type AgentObject, assertAgentUuid } from '@compra-car/core/agent-platform';
+import type { CanonicalMmv, CanonicalMmvRepository } from '@compra-car/core/agents';
 import { assertLegacyServerRuntime } from './client';
 
 type Row = Record<string, unknown>;
@@ -56,8 +50,8 @@ function canonicalMmv(row: Row): CanonicalMmv {
     engineDisplacement: numeric,
     status: status as CanonicalMmv['status'],
     visibility: visibility as CanonicalMmv['visibility'],
-    sourceFindingId: text(row, 'source_finding_id'),
-    lastConfirmedFindingId: text(row, 'last_confirmed_finding_id'),
+    sourceFindingId: optionalText(row, 'source_finding_id'),
+    lastConfirmedFindingId: optionalText(row, 'last_confirmed_finding_id'),
     createdBy: optionalText(row, 'created_by'),
     createdAt: text(row, 'created_at'),
     updatedAt: text(row, 'updated_at'),
@@ -69,17 +63,20 @@ export class CanonicalMmvSupabaseAdapter implements CanonicalMmvRepository {
     assertLegacyServerRuntime();
   }
 
-  async listCanonicalMmvs(filters: {
-    readonly market?: string;
-    readonly brand?: string;
-    readonly status?: CanonicalMmv['status'];
-    readonly visibility?: CanonicalMmv['visibility'];
-  } = {}): Promise<readonly CanonicalMmv[]> {
+  async listCanonicalMmvs(
+    filters: {
+      readonly market?: string;
+      readonly brand?: string;
+      readonly status?: CanonicalMmv['status'];
+      readonly visibility?: CanonicalMmv['visibility'];
+    } = {},
+  ): Promise<readonly CanonicalMmv[]> {
     const rows: Row[] = [];
     for (;;) {
       let query = this.client
         .from('catalog_mmvs')
         .select('*')
+        .not('official_version_label', 'is', null)
         .order('brand')
         .order('model')
         .order('official_version_label')

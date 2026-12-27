@@ -13,20 +13,14 @@ import { AdminProductCombobox } from './admin-product-combobox';
 import { LatestMmvRequest } from '@/application/admin/mmv-resolution-search';
 
 const endpoint = '/api/admin/agents/mmv-resolution';
-const identityText = (i: MmvResolutionIdentity) =>
+const label = (i: MmvResolutionIdentity) =>
   [i.brand, i.model, i.version].filter(Boolean).join(' · ');
-const kinds = {
+const statusLabels = {
   EXACT: 'Correspondência exata',
-  ALIAS: 'Alias comercial confirmado',
+  ALIAS: 'Alias confirmado',
   POSSIBLE_DUPLICATE: 'Possível duplicidade',
-  NONE: 'Nenhuma correspondência',
+  NONE: 'Identidade inexistente',
 };
-const emptyIdentity = (i: MmvResolutionIdentity): MmvResolutionIdentity => ({
-  ...i,
-  brand: i.brand ?? '',
-  model: i.model ?? '',
-  version: i.version ?? '',
-});
 
 export function MmvResolutionControls({
   findingId,
@@ -40,28 +34,28 @@ export function MmvResolutionControls({
   const [context, setContext] = useState<MmvResolutionContext | null>(null);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
-  const [refreshed, setRefreshed] = useState(false);
+  const [chosenIdentity, setChosenIdentity] = useState(identityKey);
   useEffect(() => {
-    const controller = new AbortController();
-    const query = new URLSearchParams({ findingId });
-    if (identityKey) query.set('identityKey', identityKey);
+    const abort = new AbortController();
     setContext(null);
     setError('');
-    void fetch(`${endpoint}?${query}`, { cache: 'no-store', signal: controller.signal })
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) throw new Error(body.error || 'Erro ao carregar a identidade atual.');
-        if (controller.signal.aborted) return;
-        setContext(body);
-        onCurrentIdentity?.(body.currentIdentity);
+    const query = new URLSearchParams({ findingId });
+    if (chosenIdentity) query.set('identityKey', chosenIdentity);
+    void fetch(`${endpoint}?${query}`, { cache: 'no-store', signal: abort.signal })
+      .then(async (r) => {
+        const body = await r.json();
+        if (!r.ok) throw new Error(body.error || 'Não foi possível abrir a revisão.');
+        if (!abort.signal.aborted) {
+          setContext(body);
+          onCurrentIdentity?.(body.currentIdentity);
+        }
       })
-      .catch((error) => {
-        if (!controller.signal.aborted)
-          setError(error instanceof Error ? error.message : 'Erro ao carregar revisão.');
+      .catch((e) => {
+        if (!abort.signal.aborted)
+          setError(e instanceof Error ? e.message : 'Não foi possível abrir a revisão.');
       });
-    return () => controller.abort();
-  }, [findingId, identityKey, revision, onCurrentIdentity]);
-
+    return () => abort.abort();
+  }, [findingId, chosenIdentity, revision, onCurrentIdentity]);
   if (error)
     return (
       <div role="alert" className="ui-form-section text-sm">
@@ -69,33 +63,41 @@ export function MmvResolutionControls({
         <button
           type="button"
           className="ui-button ui-button--secondary mt-2"
-          onClick={() => setRevision((n) => n + 1)}
+          onClick={() => setRevision((v) => v + 1)}
         >
-          Tentar novamente
+          Atualizar revisão
         </button>
       </div>
     );
   if (!context)
     return (
       <p role="status" className="text-sm">
-        Carregando identidade atual do produto…
+        Carregando revisão…
       </p>
     );
   return (
     <>
-      {refreshed ? (
-        <p role="status" className="text-sm">
-          Contexto atualizado. Confira os valores e confirme novamente com base nas fontes.
-        </p>
+      {(context.availableIdentities?.length ?? 0) > 1 ? (
+        <label className="block text-xs">
+          Identidade observada
+          <select
+            className="ui-field mt-1"
+            value={context.selectedIdentityKey ?? ''}
+            onChange={(e) => setChosenIdentity(e.target.value)}
+          >
+            {context.availableIdentities!.map((i) => (
+              <option key={i.key} value={i.key}>
+                {i.label}
+              </option>
+            ))}
+          </select>
+        </label>
       ) : null}
       <MmvResolutionForm
         key={context.contextToken}
         context={context}
-        identityKey={identityKey}
-        onRefresh={() => {
-          setRefreshed(true);
-          setRevision((n) => n + 1);
-        }}
+        identityKey={context.selectedIdentityKey ?? chosenIdentity}
+        onRefresh={() => setRevision((v) => v + 1)}
       />
     </>
   );
@@ -113,47 +115,44 @@ export function MmvResolutionForm({
   readonly initialSearch?: MmvResolutionSearch;
 }) {
   const router = useRouter();
-  const [draft, setDraft] = useState(() => emptyIdentity(context.currentIdentity));
-  const [createOpen, setCreateOpen] = useState(false);
+  const [draft, setDraft] = useState({
+    ...context.currentIdentity,
+    brand: context.currentIdentity.brand ?? '',
+    model: context.currentIdentity.model ?? '',
+    version: context.currentIdentity.version ?? '',
+  });
   const [selected, setSelected] = useState('');
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState<MmvResolutionSearch | null>(initialSearch ?? null);
-  const [searchError, setSearchError] = useState('');
   const [searching, setSearching] = useState(!initialSearch);
+  const [searchError, setSearchError] = useState('');
   const [searchRevision, setSearchRevision] = useState(0);
-  const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
-  const [referenceUrl, setReferenceUrl] = useState('');
-  const [referenceExcerpt, setReferenceExcerpt] = useState('');
-  const [note, setNote] = useState('');
-  const [confirmed, setConfirmed] = useState(false);
-  const [distinctConfirmed, setDistinctConfirmed] = useState(false);
-  const [sameProductConfirmed, setSameProductConfirmed] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [message, setMessage] = useState('');
-  const [stale, setStale] = useState(false);
   const [receipt, setReceipt] = useState<MmvResolutionReceipt | null>(null);
   const key = useRef<string | null>(null);
   const latest = useMemo(() => new LatestMmvRequest(), []);
-  const compatible = search?.matches.filter((m) => m.compatible) ?? [];
-  const options = compatible.map((m) => ({
-    id: m.id,
-    displayName: `${identityText(m)} · ${kinds[m.match]}`,
-    isActive: true,
-    isPublic: true,
-  }));
+  const options = (search?.matches ?? [])
+    .filter((m) => m.compatible)
+    .map((m) => ({
+      id: m.id,
+      displayName: `${label(m)} · ${statusLabels[m.match]}`,
+      isActive: true,
+      isPublic: true,
+    }));
   const exact = search?.status === 'EXACT' || search?.status === 'ALIAS';
-  const normalize = (value: string) => value.trim().replace(/\s+/gu, ' ').toLowerCase();
-  const productCorrection =
-    !!context.product && normalize(context.product.version) !== normalize(draft.version);
+  const valid =
+    draft.brand.trim() && draft.model.trim() && (!context.product || draft.version.trim());
 
   useEffect(() => {
     latest.cancel();
     setSearching(true);
     setSearchError('');
     const timeout = setTimeout(() => {
-      if (!draft.brand.trim() || !draft.model.trim() || !draft.version.trim()) {
-        setSearching(false);
+      if (!draft.brand.trim() || !draft.model.trim()) {
         setSearch(null);
+        setSearching(false);
         return;
       }
       const params = new URLSearchParams({
@@ -169,8 +168,8 @@ export function MmvResolutionForm({
           setSearching(false);
         },
         (error) => {
-          setSearchError(error);
           setSearch(null);
+          setSearchError(error);
           setSearching(false);
         },
       );
@@ -181,23 +180,16 @@ export function MmvResolutionForm({
     };
   }, [draft, query, context.findingId, identityKey, latest, searchRevision]);
 
-  function edit(field: keyof MmvResolutionIdentity, value: string) {
+  function edit(field: 'brand' | 'model' | 'version', value: string) {
     latest.cancel();
-    setSelected('');
-    setSearch(null);
-    setConfirmed(false);
-    setSameProductConfirmed(false);
-    setDistinctConfirmed(false);
-    setDraft((old) => ({ ...old, [field]: value }));
     setSearching(true);
+    setSearch(null);
+    setSelected('');
+    setMessage('');
+    setDraft((old) => ({ ...old, [field]: value }));
   }
-
-  async function save(action: MmvResolutionCommand['action']) {
-    if (action === 'CREATE' && !createOpen) {
-      setCreateOpen(true);
-      return;
-    }
-    if (saving || stale || !search || searching || searchError) return;
+  async function decide(action: MmvResolutionCommand['action']) {
+    if (saving || blocked || (action !== 'REJECT' && (!valid || searching || !search))) return;
     setSaving(true);
     setMessage('');
     key.current ??= crypto.randomUUID();
@@ -208,14 +200,12 @@ export function MmvResolutionForm({
       findingFingerprint: context.findingFingerprint,
       idempotencyKey: key.current,
       mmvId: selected || null,
-      confirmed,
-      distinctConfirmed,
-      sameProductConfirmed,
-      note,
-      evidenceIds,
-      reference: referenceUrl.trim()
-        ? { url: referenceUrl.trim(), excerpt: referenceExcerpt.trim() }
-        : null,
+      confirmed: true,
+      distinctConfirmed: true,
+      sameProductConfirmed: true,
+      evidenceIds: [],
+      reference: null,
+      note: '',
     };
     try {
       const response = await fetch(endpoint, {
@@ -225,141 +215,81 @@ export function MmvResolutionForm({
       });
       const body = await response.json();
       if (!response.ok) {
-        if (body.code === 'MMV_REVIEW_STALE') onRefresh();
-        if (body.code === 'MMV_EXACT_EXISTS') {
-          setSelected('');
-          setSearching(true);
-          setSearchRevision((n) => n + 1);
+        if (body.code === 'MMV_REVIEW_STALE') {
+          setBlocked(true);
+          onRefresh();
         }
-        if (
-          body.code === 'MMV_REVIEW_STALE' ||
-          body.code === 'MMV_REVIEW_NOT_ACTIVE' ||
-          body.code === 'MMV_PRODUCT_ALREADY_LINKED' ||
-          body.code === 'MMV_REVIEW_ALREADY_DECIDED'
-        )
-          setStale(true);
-        if (body.code === 'MMV_REVIEW_NOT_ACTIVE') router.refresh();
+        if (body.code === 'MMV_REVIEW_NOT_ACTIVE' || body.code === 'MMV_PRODUCT_ALREADY_LINKED') {
+          setBlocked(true);
+          router.refresh();
+        }
+        if (body.code === 'MMV_EXACT_EXISTS') {
+          setSearchRevision((v) => v + 1);
+          setSelected('');
+        }
         throw new Error(
-          body.error || 'Não foi possível salvar. Nenhuma aplicação parcial foi gravada.',
+          body.error || 'Não foi possível concluir. Atualize a revisão e tente novamente.',
         );
       }
       setReceipt(body);
       router.refresh();
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Erro ao salvar.');
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : 'Não foi possível concluir.');
     } finally {
       setSaving(false);
     }
   }
-
   if (receipt)
     return (
-      <div role="status" className="ui-form-section text-sm">
-        MMV {receipt.action === 'CREATE' ? 'criado e validado' : 'vinculado'}.
-        {receipt.productId
-          ? ` Produto ${receipt.productId} preservado e associado.`
-          : ' Identidade canônica validada.'}{' '}
-        FIPE, MY, Specs e Preços serão reavaliados pelo Planner.
-        <p className="mt-2 text-xs">Recibo: {receipt.decisionId}</p>
-      </div>
+      <p role="status" className="ui-form-section text-sm">
+        {receipt.action === 'REJECT'
+          ? 'Proposta rejeitada. Cadastro preservado.'
+          : receipt.action === 'LINK'
+            ? 'Identidade vinculada.'
+            : 'Identidade criada e aplicada.'}
+      </p>
     );
-
   return (
-    <div className="ui-form-section space-y-4" aria-label="Resolver identidade MMV">
-      <div className="grid gap-3 md:grid-cols-2 text-sm">
-        <div>
-          <p className="font-semibold">Identidade atual do produto</p>
-          <p>{identityText(context.currentIdentity)}</p>
-          {context.product ? (
-            <p>
-              Produto {context.product.id} · MY{context.product.modelYear}
-            </p>
-          ) : (
-            <p>Proposta sem produto existente associado.</p>
-          )}
-        </div>
-        <div>
-          <p className="font-semibold">Identidade proposta pelo agente</p>
-          <p>{identityText(context.agentIdentity)}</p>
-        </div>
-      </div>
-      {context.staleFinding ? (
-        <p role="status" className="text-sm text-[#A9541B]">
-          O produto mudou após o finding. A revisão usa os valores atuais; confira as fontes antes
-          de confirmar.
-        </p>
-      ) : null}
-      {createOpen ? (
-        <fieldset disabled={saving || stale} className="space-y-3">
-          <legend className="font-semibold text-sm">Identidade validada pelo operador</legend>
-          <div className="grid gap-3 md:grid-cols-3">
-            {(['brand', 'model', 'version'] as const).map((field) => (
-              <label key={field} className="text-xs">
-                {{ brand: 'Marca', model: 'Modelo', version: 'Versão comercial' }[field]}
-                <input
-                  className="ui-field mt-1 w-full"
-                  value={draft[field]}
-                  readOnly={!!context.product && field !== 'version'}
-                  maxLength={field === 'brand' ? 120 : 200}
-                  onChange={(e) => edit(field, e.target.value)}
-                />
-              </label>
-            ))}
-          </div>
-          {context.product ? (
-            <p className="text-xs text-[#526670]">
-              Marca e modelo preservam o escopo do produto atual. Editar o nome da versão não
-              comprova equivalência documental.
-            </p>
-          ) : null}
-          <div className="grid gap-3 md:grid-cols-3">
-            <label className="text-xs">
-              Propulsão
-              <select
-                className="ui-field mt-1 w-full"
-                value={draft.propulsion ?? ''}
-                onChange={(e) => edit('propulsion', e.target.value)}
-              >
-                <option value="">Não informada</option>
-                {['ICE', 'MHEV', 'HEV', 'PHEV', 'BEV'].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="text-xs">
-              Motorização
-              <input
-                className="ui-field mt-1 w-full"
-                value={draft.powertrain ?? ''}
-                maxLength={200}
-                onChange={(e) => edit('powertrain', e.target.value)}
-              />
-            </label>
-            <label className="text-xs">
-              Carroceria
-              <input
-                className="ui-field mt-1 w-full"
-                value={draft.bodyStyle ?? ''}
-                maxLength={200}
-                onChange={(e) => edit('bodyStyle', e.target.value)}
-              />
-            </label>
-          </div>
-        </fieldset>
-      ) : null}
+    <div className="ui-form-section space-y-3" aria-label="Resolver identidade">
+      <p className="text-sm font-semibold">
+        {label(context.currentIdentity)}
+        {context.product ? ` · MY${context.product.modelYear}` : ''}
+      </p>
+      <fieldset disabled={saving || blocked} className="grid gap-3 sm:grid-cols-3">
+        {(['brand', 'model', 'version'] as const).map((field) => (
+          <label className="text-xs" key={field}>
+            {
+              {
+                brand: 'Marca',
+                model: 'Modelo',
+                version:
+                  context.identityLevel === 'MM' && !context.product
+                    ? 'Versão comercial (opcional)'
+                    : 'Versão comercial',
+              }[field]
+            }
+            <input
+              className="ui-field mt-1 w-full"
+              value={draft[field]}
+              maxLength={field === 'brand' ? 120 : 200}
+              onChange={(e) => edit(field, e.target.value)}
+            />
+          </label>
+        ))}
+      </fieldset>
       <AdminProductCombobox
-        label="Buscar MMV canônico existente"
-        value={selected}
+        label="Vincular identidade existente"
         options={options}
+        value={selected}
         remoteResults
-        clearLabel="Limpar MMV"
-        disabled={saving || stale}
+        clearLabel="Limpar seleção"
+        disabled={saving || blocked}
         emptyMessage={
           searching
-            ? 'Consultando catálogo…'
+            ? 'Buscando…'
             : searchError
-              ? 'Catálogo indisponível.'
-              : 'Nenhum MMV compatível encontrado.'
+              ? 'Busca indisponível.'
+              : 'Nenhuma identidade compatível encontrada.'
         }
         onChange={setSelected}
         onQueryChange={(value) => {
@@ -371,188 +301,98 @@ export function MmvResolutionForm({
           }
         }}
       />
-      {searching ? (
-        <p role="status" className="text-xs">
-          Consultando catálogo e duplicidades…
-        </p>
-      ) : searchError ? (
+      {searchError ? (
         <p role="alert" className="text-sm">
-          {searchError} A criação está bloqueada até a consulta funcionar.
+          {searchError}
+        </p>
+      ) : searching ? (
+        <p role="status" className="text-xs">
+          Buscando identidades…
         </p>
       ) : search ? (
-        <p role="status" className="text-sm">
-          {kinds[search.status]}
-          {exact
-            ? '. Não é possível criar outro MMV equivalente. Selecione o existente para vincular.'
-            : ''}
+        <p role="status" className="text-xs">
+          {statusLabels[search.status]}
+          {exact ? '. Selecione a identidade para vincular.' : ''}
         </p>
-      ) : (
-        <p className="text-xs">Preencha marca, modelo e versão para consultar o catálogo.</p>
-      )}
-      {search?.matches.some((m) => !m.compatible) ? (
-        <div className="space-y-1 rounded-md border border-[#D6DEE3] p-3 text-xs">
-          <p className="font-semibold">Compare as diferenças antes de criar</p>
-          {search.matches
-            .filter((m) => !m.compatible)
-            .map((m) => (
-              <p key={m.id}>
-                {identityText(m)}
-                {m.propulsion ? ` · ${m.propulsion}` : ''}
-                {m.powertrain ? ` · ${m.powertrain}` : ''} ·{' '}
-                {m.match === 'POSSIBLE_DUPLICATE'
-                  ? 'Versão comercial diferente; vínculo direto indisponível.'
-                  : 'Configuração técnica divergente; revise os dados e as fontes.'}
-              </p>
-            ))}
-          {search.status === 'POSSIBLE_DUPLICATE' ? (
-            <label className="flex gap-2 pt-2">
-              <input
-                type="checkbox"
-                checked={distinctConfirmed}
-                onChange={(e) => setDistinctConfirmed(e.target.checked)}
-              />
-              Conferi as fontes e justifico que esta identidade comercial é distinta.
-            </label>
-          ) : null}
-        </div>
       ) : null}
-      <fieldset disabled={saving || stale} className="space-y-2 text-xs">
-        <legend className="font-semibold">Referências oficiais conferidas pelo operador</legend>
-        <p>
-          Selecione as fontes que fundamentam a identidade e explique a confirmação. Referência
-          disponível não significa versão automaticamente comprovada.
+      {search?.matches
+        .filter((m) => !m.compatible)
+        .map((m) => (
+          <p className="text-xs text-text-secondary" key={m.id}>
+            {label(m)}
+            {m.propulsion ? ` · ${m.propulsion}` : ''}
+            {m.powertrain ? ` · ${m.powertrain}` : ''}
+            {m.bodyStyle ? ` · ${m.bodyStyle}` : ''} · Compare a versão e a configuração antes de
+            criar.
+          </p>
+        ))}
+      {search?.productContexts?.length ? (
+        <details className="text-xs">
+          <summary className="cursor-pointer">Produtos existentes como contexto</summary>
+          {search.productContexts.map((p) => (
+            <p key={p.id}>
+              {p.brand} · {p.model} · {p.version} · MY{p.modelYear} ·{' '}
+              {p.canonical ? 'Produto associado' : 'Produto sem identidade canônica vinculada'}
+            </p>
+          ))}
+        </details>
+      ) : null}
+      <details className="text-xs">
+        <summary className="cursor-pointer">Ver evidências</summary>
+        <p className="mt-2">
+          Proposta observada: {label(context.agentIdentity)}. Confira as fontes antes de decidir a
+          identidade.
         </p>
         {context.evidence.map((e) => (
-          <label key={e.id} className="flex items-start gap-2">
-            <input
-              type="checkbox"
-              checked={evidenceIds.includes(e.id)}
-              onChange={(event) =>
-                setEvidenceIds((ids) =>
-                  event.target.checked ? [...ids, e.id] : ids.filter((id) => id !== e.id),
-                )
-              }
-            />
-            <span>
+          <div className="mt-2" key={e.id}>
+            {e.url ? (
               <a
+                className="underline break-all"
                 href={e.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline break-all"
               >
                 {e.title || e.url}
               </a>
-              <span className="block text-[#526670]">{e.excerpt}</span>
-            </span>
-          </label>
+            ) : (
+              <span>Referência registrada</span>
+            )}
+            <p>{e.excerpt}</p>
+          </div>
         ))}
-        <details>
-          <summary className="cursor-pointer">Informar outra referência oficial conferida</summary>
-          <label className="block mt-2">
-            URL oficial
-            <input
-              type="url"
-              className="ui-field mt-1 w-full"
-              value={referenceUrl}
-              maxLength={2000}
-              onChange={(e) => setReferenceUrl(e.target.value)}
-            />
-          </label>
-          <label className="block mt-2">
-            Trecho que fundamenta a identidade
-            <textarea
-              className="ui-field mt-1 w-full"
-              value={referenceExcerpt}
-              maxLength={1000}
-              onChange={(e) => setReferenceExcerpt(e.target.value)}
-            />
-          </label>
-        </details>
-        <label className="block">
-          Justificativa da identidade e das correções
-          <textarea
-            className="ui-field mt-1 w-full"
-            value={note}
-            minLength={20}
-            maxLength={4000}
-            onChange={(e) => setNote(e.target.value)}
-          />
-        </label>
-        <label className="flex gap-2">
-          <input
-            type="checkbox"
-            checked={confirmed}
-            onChange={(e) => setConfirmed(e.target.checked)}
-          />
-          Validei a identidade comercial e a configuração nas referências indicadas. A decisão não
-          se baseia apenas em semelhança de nomes.
-        </label>
-      </fieldset>
-      {productCorrection ? (
-        <label className="flex gap-2 text-xs">
-          <input
-            type="checkbox"
-            checked={sameProductConfirmed}
-            onChange={(e) => setSameProductConfirmed(e.target.checked)}
-          />
-          Conferi que o nome corrigido identifica a mesma versão e configuração do produto atual. A
-          correção não troca trim, motor ou bateria nem transfere specs para outra versão.
-        </label>
-      ) : null}
+      </details>
       {message ? (
         <p role="alert" className="text-sm">
           {message}
         </p>
       ) : null}
-      {stale ? (
-        <button type="button" className="ui-button ui-button--secondary" onClick={onRefresh}>
-          Atualizar contexto e dedupe
-        </button>
-      ) : null}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          className="ui-button ui-button--primary ui-button--action"
-          disabled={
-            saving ||
-            stale ||
-            searching ||
-            !selected ||
-            !compatible.some((m) => m.id === selected) ||
-            !confirmed ||
-            (productCorrection && !sameProductConfirmed) ||
-            note.trim().length < 20
-          }
-          onClick={() => void save('LINK')}
+          className="ui-button ui-button--primary"
+          disabled={saving || blocked || searching || !selected || !valid}
+          onClick={() => void decide('LINK')}
         >
-          VINCULAR MMV
+          VINCULAR
         </button>
         <button
           type="button"
-          className="ui-button ui-button--secondary ui-button--action"
-          disabled={
-            saving ||
-            stale ||
-            searching ||
-            !search ||
-            !!searchError ||
-            exact ||
-            (createOpen &&
-              (!confirmed ||
-                (productCorrection && !sameProductConfirmed) ||
-                note.trim().length < 20 ||
-                (search.status === 'POSSIBLE_DUPLICATE' && !distinctConfirmed)))
-          }
-          onClick={() => void save('CREATE')}
+          className="ui-button ui-button--secondary"
+          disabled={saving || blocked || searching || !search || exact || !valid}
+          onClick={() => void decide('CREATE')}
         >
-          CRIAR MMV
+          CRIAR
+        </button>
+        <button
+          type="button"
+          className="ui-button ui-button--destructive"
+          disabled={saving || blocked}
+          onClick={() => void decide('REJECT')}
+        >
+          REJEITAR
         </button>
       </div>
-      <p className="text-xs text-[#526670]">
-        {saving
-          ? 'Salvando decisão e vínculo em operação única…'
-          : 'Sem decisão, a revisão permanece aguardando. O ano-modelo não faz parte da chave MMV.'}
-      </p>
+      <p className="text-xs text-text-muted">Sem decisão, permanece AGUARDANDO.</p>
     </div>
   );
 }

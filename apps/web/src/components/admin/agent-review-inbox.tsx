@@ -670,7 +670,10 @@ function DetailContent({
               <p className="mt-2 whitespace-pre-wrap">{detail.summary}</p>
             </details>
           ) : null}
-          {!userDocumentSpec && detail.reasonCode ? (
+          {!userDocumentSpec &&
+          row.caseKind !== 'MMV_NEW' &&
+          row.caseKind !== 'MMV_AMBIGUOUS' &&
+          detail.reasonCode ? (
             <p className="mt-2 text-xs text-[#526670]">
               Motivo: <strong>{detail.reasonCode}</strong>
             </p>
@@ -1326,55 +1329,57 @@ function DetailContent({
             </div>
           )}
         </section>
-        <section className="rounded-md bg-white p-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">
-            {isSpecCase ? '3. Conferir fonte' : 'Evidências'}
-          </h3>
-          {!detail.evidence.length ? (
-            <p className="text-xs text-[#526670]">Nenhuma fonte disponível.</p>
-          ) : (
-            <div className="max-h-44 space-y-2 overflow-x-auto overflow-y-auto">
-              {detail.evidence
-                .filter((e) => !!e.url)
-                .map((e, i) => (
-                  <div key={i} className="min-w-0 border-b border-[#EAF1F4] pb-2 text-xs">
-                    <a
-                      href={e.url!}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block font-medium text-[#A9541B] underline underline-offset-2"
-                    >
-                      {e.title || e.url}
-                    </a>
-                    {row.caseKind === 'CONNECTOR_NEW' || row.caseKind === 'CONNECTOR_UPDATE' ? (
-                      <p className="mt-1 max-w-full whitespace-nowrap font-mono text-[11px] text-[#526670]">
-                        {e.url}
-                      </p>
-                    ) : null}
-                    {isPriceCase && e.excerpt ? (
-                      <p className="mt-2 break-words leading-5 text-[#526670]">{e.excerpt}</p>
-                    ) : null}
-                    {isSpecCase && e.excerpt ? (
-                      <p className="mt-1 line-clamp-1 text-[#526670]">{e.excerpt}</p>
-                    ) : null}
-                  </div>
-                ))}
-              {!detail.evidence.some((e) => !!e.url) ? (
-                <p className="text-xs text-[#526670]">
-                  Documentos e evidências disponíveis no histórico.
-                </p>
-              ) : null}
-              <details className="text-xs text-[#526670]">
-                <summary className="cursor-pointer">Ver detalhes das fontes</summary>
-                {detail.evidence.map((e, i) => (
-                  <p key={i} className="mt-1 break-words">
-                    {e.sourceType} · {date(e.capturedAt)} · {e.excerpt || e.title || 'Fonte'}
+        {row.caseKind !== 'MMV_NEW' && row.caseKind !== 'MMV_AMBIGUOUS' ? (
+          <section className="rounded-md bg-white p-3">
+            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">
+              {isSpecCase ? '3. Conferir fonte' : 'Evidências'}
+            </h3>
+            {!detail.evidence.length ? (
+              <p className="text-xs text-[#526670]">Nenhuma fonte disponível.</p>
+            ) : (
+              <div className="max-h-44 space-y-2 overflow-x-auto overflow-y-auto">
+                {detail.evidence
+                  .filter((e) => !!e.url)
+                  .map((e, i) => (
+                    <div key={i} className="min-w-0 border-b border-[#EAF1F4] pb-2 text-xs">
+                      <a
+                        href={e.url!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block font-medium text-[#A9541B] underline underline-offset-2"
+                      >
+                        {e.title || e.url}
+                      </a>
+                      {row.caseKind === 'CONNECTOR_NEW' || row.caseKind === 'CONNECTOR_UPDATE' ? (
+                        <p className="mt-1 max-w-full whitespace-nowrap font-mono text-[11px] text-[#526670]">
+                          {e.url}
+                        </p>
+                      ) : null}
+                      {isPriceCase && e.excerpt ? (
+                        <p className="mt-2 break-words leading-5 text-[#526670]">{e.excerpt}</p>
+                      ) : null}
+                      {isSpecCase && e.excerpt ? (
+                        <p className="mt-1 line-clamp-1 text-[#526670]">{e.excerpt}</p>
+                      ) : null}
+                    </div>
+                  ))}
+                {!detail.evidence.some((e) => !!e.url) ? (
+                  <p className="text-xs text-[#526670]">
+                    Documentos e evidências disponíveis no histórico.
                   </p>
-                ))}
-              </details>
-            </div>
-          )}
-        </section>
+                ) : null}
+                <details className="text-xs text-[#526670]">
+                  <summary className="cursor-pointer">Ver detalhes das fontes</summary>
+                  {detail.evidence.map((e, i) => (
+                    <p key={i} className="mt-1 break-words">
+                      {e.sourceType} · {date(e.capturedAt)} · {e.excerpt || e.title || 'Fonte'}
+                    </p>
+                  ))}
+                </details>
+              </div>
+            )}
+          </section>
+        ) : null}
       </div>
       <details className="mt-3 rounded-md border border-[#D6DEE3] bg-white p-3 text-xs text-[#526670]">
         <summary className="cursor-pointer font-medium">Dados da execução</summary>

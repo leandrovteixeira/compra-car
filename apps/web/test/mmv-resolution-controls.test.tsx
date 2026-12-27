@@ -41,20 +41,53 @@ const render = (search: MmvResolutionSearch) =>
   );
 
 describe('MMV resolution drawer', () => {
-  it('shows live BEV58 independently of the stale BEV proposal and exactly two decision intents', () => {
+  it('uses live identity with three decisions and keeps sources/proposal collapsed', () => {
     const html = render({ status: 'NONE', matches: [] });
     expect(html).toContain('GWM · Ora 5 · BEV58');
     expect(html).toContain('GWM · Ora 5 · BEV');
-    expect(html).toContain('Identidade atual do produto');
-    expect(html).toContain('Identidade proposta pelo agente');
-    expect(html).toContain('O produto mudou após o finding');
-    expect(html).toContain('VINCULAR MMV');
-    expect(html).toContain('CRIAR MMV');
-    expect(html).not.toMatch(/>Adiar<|>Rejeitar<|>Aprovar</u);
+    expect(html).not.toContain('O produto mudou após o finding');
+    expect(html).toContain('>VINCULAR<');
+    expect(html).toContain('>CRIAR<');
+    expect(html).toContain('>REJEITAR<');
+    expect(html).not.toMatch(/>Adiar<|>Aprovar</u);
+    expect(html).toContain(
+      '<details class="text-xs"><summary class="cursor-pointer">Ver evidências</summary>',
+    );
+    expect(html).not.toContain('type="checkbox"');
+    expect(html).not.toContain('textarea');
     expect(html).not.toContain('href="/admin/products"');
     expect(html).toContain('role="combobox"');
     expect(html).toContain('aria-autocomplete="list"');
-    expect(html).toContain('Sem decisão, a revisão permanece aguardando');
+    expect(html).toContain('Sem decisão, permanece AGUARDANDO.');
+  });
+
+  it('accepts a model without a version and distinguishes unlinked product context', () => {
+    const html = renderToStaticMarkup(
+      <MmvResolutionForm
+        context={{ ...context, identityLevel: 'MM', currentIdentity: { ...identity, version: '' } }}
+        identityKey={null}
+        onRefresh={() => undefined}
+        initialSearch={{
+          level: 'MM',
+          status: 'NONE',
+          matches: [],
+          productContexts: [
+            {
+              id: '1173',
+              kind: 'PRODUCT_CONTEXT',
+              brand: 'GWM',
+              model: 'Ora 5',
+              version: 'BEV58',
+              modelYear: 2027,
+              canonical: false,
+            },
+          ],
+        }}
+      />,
+    );
+    expect(html).toContain('>CRIAR<');
+    expect(html).not.toContain('type="checkbox"');
+    expect(html).toContain('Produto sem identidade canônica vinculada');
   });
 
   it.each(['EXACT', 'ALIAS'] as const)(
@@ -64,8 +97,8 @@ describe('MMV resolution drawer', () => {
         status: match,
         matches: [{ ...identity, id: 'canonical', match, compatible: true, differences: {} }],
       });
-      expect(html).toMatch(/<button[^>]+disabled=""[^>]*>CRIAR MMV<\/button>/u);
-      expect(html).toContain('Não é possível criar outro MMV equivalente');
+      expect(html).toMatch(/<button[^>]+disabled=""[^>]*>CRIAR<\/button>/u);
+      expect(html).toContain('Selecione a identidade para vincular');
       expect(html).not.toContain('Ora 03');
     },
   );
@@ -86,7 +119,6 @@ describe('MMV resolution drawer', () => {
       ],
     });
     expect(html).toContain('BEV44');
-    expect(html).toContain('Versão comercial diferente; vínculo direto indisponível');
-    expect(html).toContain('esta identidade comercial é distinta');
+    expect(html).toContain('Compare a versão e a configuração antes de criar');
   });
 });

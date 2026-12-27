@@ -123,7 +123,9 @@ describe('QA MMV resolution endpoint', () => {
         body: JSON.stringify({ findingId: fid, command: { ...command, action } }),
       });
     expect((await POST(request('https://other.test', 'CREATE'))).status).toBe(403);
-    expect((await POST(request('https://qa.test', 'REJECT'))).status).toBe(400);
+    mocks.commit.mockResolvedValueOnce({ action: 'REJECT' });
+    expect((await POST(request('https://qa.test', 'REJECT'))).status).toBe(200);
+    mocks.commit.mockClear();
     expect((await POST(request('https://qa.test', 'DEFER'))).status).toBe(400);
     vi.stubEnv('APP_ENV', 'production');
     expect((await POST(request('https://qa.test', 'CREATE'))).status).toBe(404);

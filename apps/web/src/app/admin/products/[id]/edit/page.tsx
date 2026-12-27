@@ -36,6 +36,7 @@ export default async function EditAdminProductPage({ params }: EditAdminProductP
       />
       <div className="mt-5">
         <AdminProductForm
+          productId={id}
           action={updateAdminProductAction.bind(null, id)}
           currentYear={new Date().getFullYear()}
           initialValues={values}

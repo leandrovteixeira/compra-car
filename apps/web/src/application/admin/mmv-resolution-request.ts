@@ -7,13 +7,22 @@ export const mmvUuid = (value: unknown): value is string =>
 const text = (value: unknown, max: number) =>
   typeof value === 'string' && value.trim().length <= max ? value.trim() : null;
 
-export function parseMmvIdentity(value: unknown): MmvResolutionIdentity | null {
+export function parseMmvIdentity(
+  value: unknown,
+  allowIncomplete = false,
+): MmvResolutionIdentity | null {
   if (!value || typeof value !== 'object') return null;
   const input = value as Record<string, unknown>;
   const brand = text(input.brand, 120);
   const model = text(input.model, 200);
-  const version = text(input.version, 200);
-  if (!brand || !model || !version) return null;
+  const version = text(input.version ?? '', 200);
+  if (
+    brand === null ||
+    model === null ||
+    (!allowIncomplete && (!brand || !model)) ||
+    version === null
+  )
+    return null;
   if (input.propulsion && !['ICE', 'MHEV', 'HEV', 'PHEV', 'BEV'].includes(String(input.propulsion)))
     return null;
   return {
@@ -29,13 +38,12 @@ export function parseMmvIdentity(value: unknown): MmvResolutionIdentity | null {
 export function parseMmvCommand(value: unknown): MmvResolutionCommand | null {
   if (!value || typeof value !== 'object') return null;
   const input = value as Record<string, unknown>;
-  const identity = parseMmvIdentity(input.identity);
-  const note = text(input.note, 4000);
+  const identity = parseMmvIdentity(input.identity, input.action === 'REJECT');
+  const note = text(input.note ?? '', 4000);
   if (
     !identity ||
-    !note ||
-    note.length < 20 ||
-    !['LINK', 'CREATE'].includes(String(input.action)) ||
+    note === null ||
+    !['LINK', 'CREATE', 'REJECT'].includes(String(input.action)) ||
     !mmvUuid(input.idempotencyKey) ||
     (input.action === 'LINK' && !mmvUuid(input.mmvId)) ||
     typeof input.findingFingerprint !== 'string' ||

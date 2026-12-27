@@ -2355,3 +2355,9 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   concorrência de dois commits, integridade e reavaliação real do Planner em
   transação revertida. Publica roteiro visual para o operador; inspeção e aceite
   operacional permanecem PENDENTES, sem substituição por evidências simuladas.
+- QA · 27/12/2026 · Identidade progressiva MM → MMV → produto/MY; serviço único
+  transacional com dedupe, aliases, locks e idempotência. Cadastro e revisões
+  VINCULAR/CRIAR/REJEITAR integrados; reconciliação e retomada incremental do Planner.
+  Production/Legacy preservados. Homologação operacional e visual PENDENTES.
+  Recibos e plano: docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
+

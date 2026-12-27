@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "kind": "AUTOMATED_CONCURRENCY_REGRESSION",
+  "visualEvidence": false,
+  "operationalAcceptance": "PENDENTE",
+  "committed": false,
+  "evidence": "NOT DOCUMENTARY CERTIFICATION",
+  "sessions": [
+    {
+      "result": "CONCURRENT_COMMIT_ROLLED_BACK",
+      "committed": false,
+      "enteredAt": "2026-12-27T21:56:23.626307+00:00",
+      "releaseAt": "2026-12-27T21:56:25.700912+00:00",
+      "decisionAt": "2026-12-27T21:56:23.698641+00:00",
+      "identityLevel": "MMV"
+    },
+    {
+      "result": "CONCURRENT_COMMIT_ROLLED_BACK",
+      "committed": false,
+      "enteredAt": "2026-12-27T21:56:24.435495+00:00",
+      "releaseAt": "2026-12-27T21:56:27.728994+00:00",
+      "decisionAt": "2026-12-27T21:56:25.726758+00:00",
+      "identityLevel": "MMV"
+    }
+  ]
+}

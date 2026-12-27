@@ -11,6 +11,7 @@ import {
 import { createAdminProductAction } from '@/app/admin/products/new/actions';
 import { ComparisonLoadingOverlay } from './comparison-loading-overlay';
 import { AdminProductStatusToggle } from './admin-product-status-toggle';
+import { AdminCanonicalIdentity } from './admin-canonical-identity';
 
 interface AdminProductListProps {
   readonly products: readonly AdminProductListItem[];
@@ -43,6 +44,9 @@ const cellInput =
   'h-8 w-full min-w-0 rounded-md border border-[#D6DEE3] bg-white px-2 text-sm text-[#1A1D21] focus:border-[#9ABCC8] focus:outline-none focus:ring-2 focus:ring-[#9ABCC8]/25';
 
 export function AdminProductList({ products, brands, initialNew = false }: AdminProductListProps) {
+  const canonicalQa = process.env.NEXT_PUBLIC_APP_ENV === 'qa';
+  const [canonicalNewReady, setCanonicalNewReady] = useState(!canonicalQa);
+  const [canonicalEditReady, setCanonicalEditReady] = useState(!canonicalQa);
   const router = useRouter();
   const [opened, setOpened] = useState<{ id: string; mode: Mode } | null>(null);
   const [creating, setCreating] = useState(initialNew);
@@ -70,7 +74,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
   const submit = (event: FormEvent<HTMLFormElement>, product: AdminProductListItem, mode: Mode) => {
     event.preventDefault();
     if (!draft || pending) return;
-    const data = new FormData();
+    const data = new FormData(event.currentTarget);
     data.set('brand', draft.brand);
     data.set('model', draft.model);
     data.set('version', draft.version);
@@ -189,7 +193,11 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                   </label>
                 </>
               )}
-              <button type="submit" disabled={pending} className="cc-btn cc-btn--p cc-btn--primary">
+              <button
+                type="submit"
+                disabled={pending || !canonicalEditReady}
+                className="cc-btn cc-btn--p cc-btn--primary"
+              >
                 {pending ? 'Salvando…' : 'Salvar'}
               </button>
               <button
@@ -201,6 +209,16 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                 Cancelar
               </button>
             </div>
+            {canonicalQa ? (
+              <AdminCanonicalIdentity
+                key={product.id + mode}
+                identity={draft}
+                initialIdentity={draftFrom(product, mode)}
+                productId={mode === 'edit' ? product.id : undefined}
+                onReady={setCanonicalEditReady}
+                onPick={(identity) => setDraft((v) => (v ? { ...v, ...identity } : v))}
+              />
+            ) : null}
             {message && (
               <p role="alert" className="mt-2 text-sm text-red-700">
                 {message}
@@ -219,7 +237,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
       setMessage('Selecione uma marca cadastrada.');
       return;
     }
-    const data = new FormData();
+    const data = new FormData(event.currentTarget);
     for (const [key, value] of Object.entries(newDraft)) data.set(key, value.trim());
     data.set('isActive', 'false');
     data.set('isPublic', 'false');
@@ -340,6 +358,14 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                         </label>
                       ))}
                     </div>
+                    {canonicalQa ? (
+                      <AdminCanonicalIdentity
+                        identity={newDraft}
+                        initialIdentity={newDraft}
+                        onReady={setCanonicalNewReady}
+                        onPick={(identity) => setNewDraft((v) => ({ ...v, ...identity }))}
+                      />
+                    ) : null}
                     {message && (
                       <p role="alert" className="mt-2 text-xs text-red-700">
                         {message}
@@ -354,7 +380,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                   <button
                     type="submit"
                     form="catalog-new-vehicle"
-                    disabled={pending}
+                    disabled={pending || !canonicalNewReady}
                     className="cc-btn cc-btn--p cc-btn--primary"
                   >
                     {pending ? 'Salvando…' : 'Salvar'}
@@ -444,6 +470,18 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                             value={draft.modelYear}
                             onChange={(e) => setDraft({ ...draft, modelYear: e.target.value })}
                           />
+                          {canonicalQa ? (
+                            <div className="col-span-4">
+                              <AdminCanonicalIdentity
+                                key={product.id + '-edit'}
+                                identity={draft}
+                                initialIdentity={draftFrom(product, 'edit')}
+                                productId={product.id}
+                                onReady={setCanonicalEditReady}
+                                onPick={(value) => setDraft((v) => (v ? { ...v, ...value } : v))}
+                              />
+                            </div>
+                          ) : null}
                         </form>
                       ) : (
                         <Link
@@ -484,7 +522,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                         <button
                           type="submit"
                           form={`catalog-edit-${product.id}`}
-                          disabled={pending}
+                          disabled={pending || !canonicalEditReady}
                           className="cc-btn cc-btn--p cc-btn--primary"
                         >
                           {pending ? 'Salvando…' : 'Salvar'}

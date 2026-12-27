@@ -10,6 +10,7 @@ import {
 } from '@/application/admin/update-admin-product';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { invalidateCatalog } from './catalog-cache';
+import { canonicalAdminProductRepository } from './canonical-admin-product';
 
 const defaultDependencies: UpdateAdminProductDependencies = {
   authorize: () => requireFeatureIdentity23C('vehicle-administration', 'write'),
@@ -22,5 +23,13 @@ export async function executeAdminProductUpdate(
   id: string,
   formData: FormData,
 ): Promise<UpdateAdministrativeVehicleActionStateDto> {
+  if (process.env.APP_ENV === 'qa') {
+    const session = await requireFeatureIdentity23C('vehicle-administration', 'write');
+    return executeUpdate(id, formData, {
+      ...defaultDependencies,
+      authorize: async () => session,
+      createRepository: () => canonicalAdminProductRepository(session.profile.id, formData),
+    });
+  }
   return executeUpdate(id, formData, defaultDependencies);
 }

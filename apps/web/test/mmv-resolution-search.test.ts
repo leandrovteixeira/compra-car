@@ -77,7 +77,9 @@ describe('deterministic MMV live requests', () => {
       propulsion: null,
       bodyStyle: null,
     });
-    expect(parseMmvIdentity({ brand: 'GWM', model: 'Ora 5', version: '' })).toBeNull();
+    expect(parseMmvIdentity({ brand: 'GWM', model: 'Ora 5', version: '' })).toMatchObject({
+      version: '',
+    });
     expect(parseMmvCommand({ action: 'REJECT' })).toBeNull();
     expect(parseMmvCommand({ action: 'DEFER' })).toBeNull();
   });

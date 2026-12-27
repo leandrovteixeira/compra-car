@@ -22,16 +22,29 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
   const parsed = parseAdminProductFilters(params);
   const creating = params.new === '1';
   const [result, brands] = await Promise.all([
-    loadAdminProducts(parsed.filters, undefined, parsed.values.search, parsed.values.specifications),
+    loadAdminProducts(
+      parsed.filters,
+      undefined,
+      parsed.values.search,
+      parsed.values.specifications,
+    ),
     loadExistingCatalogBrands(),
   ]);
 
   return (
     <section className="admin-catalog-workspace">
       <div className="admin-catalog-page-header">
-        <CatalogPageHeading title="Cadastro de Modelos" description="Consulte e administre o catálogo de veículos." />
+        <CatalogPageHeading
+          title="Cadastro de Modelos"
+          description="Consulte e administre o catálogo de veículos."
+        />
       </div>
       <div className="admin-catalog-toolbar">
+        {process.env.APP_ENV === 'qa' ? (
+          <Link className="ui-button ui-button--secondary" href="/admin/products/identities">
+            Modelos e identidades
+          </Link>
+        ) : null}
         <AdminProductFilters values={parsed.values} />
       </div>
 

@@ -2715,3 +2715,15 @@ tratamento 409 de revisão já inativa. Inspeção visual autenticada e comprova
 nenhum aceite completo declarado. Roteiro para sessão real do operador:
 docs/agents/MMV_RESOLUTION_UX_VISUAL_PLAN.md. Recibos automatizados explicitamente
 separados de evidências visuais/operacionais. Production e Legacy intocados.
+## QA · 27/12/2026 · Identidade progressiva e pipeline
+
+ADR-028 implementada na branch fix/s28-canonical-identity-pipeline. MM independente
+de versão, MMV independente de MY; cadastro/revisões/agentes compartilham aplicação
+e dedupe transacionais. Worker compatível: 87701bb0, publicado somente em QA.
+Migração 20261227215517; probes temporários removidos. Primeiros polls naturais
+criaram seis MMs, incluindo Ora 5; não criaram versão/MY/produto. Mantidos 34
+elegíveis (27 REVIEW_REQUIRED/7 AWAITING_SOURCE). 1173 continua sem MMV, 151 Specs,
+aguardando prova/decisão BEV58. Aceite completo e inspeção visual PENDENTES.
+Relatório, falhas gerais de checks e plano autenticado:
+docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
+

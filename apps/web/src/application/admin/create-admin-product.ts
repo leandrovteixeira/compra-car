@@ -23,10 +23,10 @@ export async function executeAdminProductCreation(
   dependencies: CreateAdminProductDependencies,
 ): Promise<CreateAdministrativeVehicleActionStateDto> {
   await dependencies.authorize();
-  const repository = dependencies.createRepository();
   const values = readAdministrativeVehicleForm(formData);
 
   try {
+    const repository = dependencies.createRepository();
     const result = await new CreateAdministrativeVehicle(repository).execute(
       toAdministrativeVehicleInput(values),
     );
