@@ -10,9 +10,9 @@ deste roteiro. Não há captura simulada nem evidência visual produzida pelo ag
 
 Acessar https://compra-carqa.up.railway.app/admin/agents com perfil autorizado e abrir
 Revisões. Registrar data/hora, perfil (sem credenciais), navegador, tamanho da janela e
-finding/produto usado. Web publicada: commit c7cf1397a1e490c85bf6de4971895bb9a859ae10,
-deployment inicial 695c0f2e-8728-4c00-8bb2-afecb6741cca. O recibo da continuação identifica
-o deploy posterior com a mensagem de revisão não ativa. Production e Legacy fora deste roteiro.
+finding/produto usado. Web publicada: commit 25f173557a920b672d4905eb827bb90d3605c3cf,
+deployment e8edcc4c-6fcd-4028-a369-3188b5d914dd (SUCCESS), incluindo a mensagem de revisão
+não ativa. Production e Legacy fora deste roteiro.
 
 Repetir a inspeção de layout em desktop e viewport mobile (por exemplo 390 px), verificando
 rolagem, campos, mensagens e botões acessíveis dentro do drawer. Guardar capturas reais

@@ -135,8 +135,19 @@ com source fixado no SHA validado. Esta continuação também corrige o tratamen
 resolvida em outra aba: o adapter traduz o guard exato de revisão inativa para código seguro,
 a API retorna 409 e a UI bloqueia nova gravação no formulário obsoleto e atualiza a fila.
 Não presume que uma revisão arquivada tenha sido aprovada. Regressões de adapter/HTTP cobrem
-a tradução e a mensagem; interação visual permanece PENDENTE. Novo deploy QA será registrado
-após publicar essa correção, preservando o guard e os checks anteriores.
+a tradução e a mensagem; interação visual permanece PENDENTE.
+
+Deploy da continuação: **SUCCESS**, `e8edcc4c-6fcd-4028-a369-3188b5d914dd`, commit
+`25f173557a920b672d4905eb827bb90d3605c3cf`, source fixado nesse SHA. Build preservou os checks
+anteriores e passou também a incluir a regressão do autocomplete. Guard confirmou política 696,
+SUPERVISED, paused=false; Next Ready. Após publicação: health HTTP 200 e endpoint anônimo
+redirecionando ao login (307). Recibo atualizado em `mmv-resolution-ux-followup-audit.json`.
+
+Na última comparação posterior, somente os checksums operacionais de agent_jobs e
+qa_s28e_windows variaram em relação ao baseline; catálogo, produtos, Specs, preços, MY/FIPE,
+finanças, política e arquivo permaneceram iguais. Zero decisões de homologação persistidas e
+harness removido. A variação operacional não é usada como prova do fluxo MMV nem de aceite;
+a origem exata dessa variação não foi atribuída às decisões revertidas e fica sem conclusão.
 
 **Inspeção visual autenticada e comprovação operacional: PENDENTES, sem bloquear QA.**
 Roteiro executável pelo operador após deploy: `MMV_RESOLUTION_UX_VISUAL_PLAN.md`.

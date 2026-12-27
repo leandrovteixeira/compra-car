@@ -11,10 +11,13 @@
   "test": "FAIL baseline core: 6 failed, 1124 passed; focused suites PASS",
   "format": "FAIL baseline: 225 files",
   "qaDeployment": {
-    "id": "695c0f2e-8728-4c00-8bb2-afecb6741cca",
-    "commit": "c7cf1397a1e490c85bf6de4971895bb9a859ae10",
+    "id": "e8edcc4c-6fcd-4028-a369-3188b5d914dd",
+    "commit": "25f173557a920b672d4905eb827bb90d3605c3cf",
     "status": "SUCCESS",
-    "sourcePinned": true
+    "sourcePinned": true,
+    "healthStatus": 200,
+    "anonymousEndpointStatus": 307,
+    "startupGuard": "QA_FLIGHT_START revision=696 mode=SUPERVISED paused=false; Next Ready"
   },
   "preservation": {
     "changedSnapshotKeys": [],
@@ -173,5 +176,16 @@
     "policyVersion": 696,
     "archiveChecksum": "134d32179e1ed3a1d66cf4f8105cf87e",
     "persistedDecisions": 0
-  }
+  },
+  "postDeploymentAudit": {
+    "decisions": 0,
+    "probeRemoved": true,
+    "policyVersion": 696,
+    "changedSnapshotKeys": [
+      "agent_jobs",
+      "qa_s28e_windows"
+    ],
+    "archiveUnchanged": true
+  },
+  "postDeploymentAuditNote": "Operational job/window checksums changed; no claim of operational MMV acceptance or attribution. Canonical data, financial data, policy and archive unchanged."
 }

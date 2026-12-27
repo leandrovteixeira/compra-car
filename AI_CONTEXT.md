@@ -2710,7 +2710,8 @@ docs/agents/MMV_RESOLUTION_UX_RESULTS.md.
 Continuação MMV · 27/12: 56 testes Web + 15 adapter, SQL CREATE/LINK/dedupe,
 concorrência de dois commits com rollback, integridade e Planner de dependências
 aprovados; typecheck e build local também aprovados. QA permanece no SHA fixado
-c7cf1397. Inspeção visual autenticada e comprovação operacional PENDENTES;
+25f17355 (deployment e8edcc4c-6fcd-4028-a369-3188b5d914dd SUCCESS), incluindo
+tratamento 409 de revisão já inativa. Inspeção visual autenticada e comprovação operacional PENDENTES;
 nenhum aceite completo declarado. Roteiro para sessão real do operador:
 docs/agents/MMV_RESOLUTION_UX_VISUAL_PLAN.md. Recibos automatizados explicitamente
 separados de evidências visuais/operacionais. Production e Legacy intocados.
