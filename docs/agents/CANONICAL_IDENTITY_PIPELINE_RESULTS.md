@@ -37,6 +37,8 @@ ator validado. O apply antigo conserva aprovação, fingerprint e prova autoriza
   A API de aprovação existente foi executada como service_role.
 - Concorrência: duas sessões HTTPS sobrepostas executaram CREATE real serialmente,
   ambas com rollback obrigatório. Probe temporário removido, sem fixture persistida.
+- Downstream no Worker realmente publicado: 7 arquivos/28 testes de domínio e
+  5 arquivos/24 testes de jobs aprovados (FIPE, MY forward-only/reuso, Specs e Price).
 - Typecheck raiz: 9 tarefas aprovadas em ambos os checkouts.
 - Build raiz: aprovado em ambos. Build duplicado local foi interrompido e repetido
   em uma única execução final; o resultado válido é identity-final-build3.log.
@@ -77,7 +79,15 @@ Projeto Railway QA ebeddc5e-bb68-4fce-96b3-a43bb9e4d387, único ambiente interno
 production (5a264f14-4d5b-465d-a327-32607dcb698e). Não é o projeto de Production.
 Supabase QA shfsjyjxmgwnlexmdkcs. Worker 87701bb0 / deployment 66881fa8:
 SUCCESS; startup SUPERVISED, Gate ativo, providerAttempts=0, AUTHORIZATION_REQUIRED.
-Web: publicação deste checkout com SHA fixado e startup guard preservado.
+Web eb24f3e3 / deployment 44ae5f89: SUCCESS; health 200, página e API de
+identidades sem sessão retornam 307/login; guard revision=696 SUPERVISED.
+Recibos: canonical-identity-deployment.json e canonical-identity-post-deployment.json.
+Arquivo: 1.925 entradas, checksum 134d32179e1ed3a1d66cf4f8105cf87e preservado.
+ACL das rotinas novas verificada; avisos gerais existentes do advisor constam em
+canonical-identity-security-audit.json e não foram alterados fora deste escopo.
+Nos 24 polls naturais amostrados, duração 3.596–3.879 ms, nenhum job reclamado;
+sem AGENT_JOB_CLAIM_FAILED/57014 observado no intervalo consultado. A amostra não
+substitui monitoramento de janelas futuras nem prova de conclusão downstream.
 
 Reversão: repinar serviços aos SHAs anteriores (Web 25f17355, Worker e7f74244)
 preserva dados; não remover MM/model_id nem eventos criados. A migração é aditiva,
@@ -115,4 +125,3 @@ Executar em https://compra-carqa.up.railway.app, sessão administrativa autoriza
     ações e evidências). Registrar URL, horário, identidade, decisão e capturas reais.
 
 Aceite completo depende dos recibos operacionais restantes e dessa inspeção real.
-

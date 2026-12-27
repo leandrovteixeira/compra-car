@@ -1,0 +1,31 @@
+{
+  "environment": "QA_ONLY",
+  "web": {
+    "sha": "eb24f3e35f363b19b2558991c8ab2f94498d7670",
+    "deploymentId": "44ae5f89-4ad6-475b-932a-811becf61a41",
+    "status": "SUCCESS",
+    "health": 200,
+    "unauthenticatedRegistry": 307,
+    "unauthenticatedApi": 307,
+    "startup": "QA_FLIGHT_START revision=696 mode=SUPERVISED paused=false"
+  },
+  "worker": {
+    "sha": "87701bb097c28c45a42e1d0093ff793d87f4d12f",
+    "deploymentId": "66881fa8-21f7-4899-a3e3-41d2ca7736ff",
+    "status": "SUCCESS",
+    "startup": "QA_GATE_POSTFLIGHT WORKER AUTHORIZATION_REQUIRED providerAttempts=0 mode=SUPERVISED gate=true mmvCredentialConfigured=true 87701bb097c28c45a42e1d0093ff793d87f4d12f"
+  },
+  "pollSample": {
+    "start": "2026-12-27T21:55:00.000Z",
+    "end": "2026-12-27T22:02:54.086Z",
+    "count": 24,
+    "minMs": 3596,
+    "maxMs": 3879,
+    "claimedJobs": 0,
+    "meaning": "Natural poll sample; no complete downstream operational acceptance"
+  },
+  "visual": "PENDENTE",
+  "operationalAcceptance": "PENDENTE",
+  "productionTouched": false,
+  "legacyTouched": false
+}

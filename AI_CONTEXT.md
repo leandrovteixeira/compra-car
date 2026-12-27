@@ -2727,3 +2727,8 @@ aguardando prova/decisão BEV58. Aceite completo e inspeção visual PENDENTES.
 Relatório, falhas gerais de checks e plano autenticado:
 docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
 
+Post-deploy: Web eb24f3e3 / 44ae5f89 e Worker 87701bb0 / 66881fa8 SUCCESS.
+Saúde 200; rotas canônicas protegidas por login. Arquivo checksum
+134d32179e1ed3a1d66cf4f8105cf87e preservado, política 696 SUPERVISED.
+Regressões downstream adicionais: 28 domínio + 24 jobs aprovados. Inspeção
+autenticada e comprovação da cadeia MMV → FIPE/MY/Spec/Price continuam PENDENTES.

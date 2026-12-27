@@ -2360,4 +2360,3 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   VINCULAR/CRIAR/REJEITAR integrados; reconciliação e retomada incremental do Planner.
   Production/Legacy preservados. Homologação operacional e visual PENDENTES.
   Recibos e plano: docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
-
