@@ -23,6 +23,9 @@ export class MmvResolutionSupabaseAdapter {
   private async invoke<T>(rpc: string, args: Record<string, unknown>): Promise<T> {
     const { data, error } = await this.db.rpc(rpc, args);
     if (error || data == null) {
+      if (error?.code === '55000' && error.message === 'REVIEW_ITEM_ARCHIVED_OR_SUPERSEDED') {
+        throw new MmvResolutionError('MMV_REVIEW_NOT_ACTIVE');
+      }
       throw new MmvResolutionError(
         error?.message?.match(/\bMMV_[A-Z_]+\b/u)?.[0] ?? 'MMV_REQUEST_FAILED',
       );

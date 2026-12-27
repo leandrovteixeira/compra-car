@@ -70,6 +70,8 @@ export function parseMmvCommand(value: unknown): MmvResolutionCommand | null {
 }
 
 export const mmvResolutionMessages: Readonly<Record<string, string>> = {
+  MMV_REVIEW_NOT_ACTIVE:
+    'Esta revisão não está mais ativa. Atualize a fila para conferir seu estado atual.',
   MMV_REVIEW_STALE: 'O produto ou a evidência mudou. Atualize o contexto e confira novamente.',
   MMV_EXACT_EXISTS: 'Já existe MMV equivalente ou alias confirmado. Selecione VINCULAR MMV.',
   MMV_TARGET_INCOMPATIBLE:

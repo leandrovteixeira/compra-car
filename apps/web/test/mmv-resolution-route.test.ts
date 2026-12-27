@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET, POST } from '../src/app/api/admin/agents/mmv-resolution/route';
+import { MmvResolutionError } from '@compra-car/adapter-supabase';
 
 const mocks = vi.hoisted(() => ({
   context: vi.fn(),
@@ -13,7 +14,11 @@ vi.mock('@/auth/account-tier-server', () => ({
 vi.mock('@/auth/admin-client', () => ({ createPrivilegedAdminClient: () => ({}) }));
 vi.mock('next/cache', () => ({ revalidatePath: mocks.refresh }));
 vi.mock('@compra-car/adapter-supabase', () => ({
-  MmvResolutionError: class extends Error {},
+  MmvResolutionError: class extends Error {
+    constructor(readonly code: string) {
+      super(code);
+    }
+  },
   MmvResolutionSupabaseAdapter: class {
     context = mocks.context;
     search = mocks.search;
@@ -55,6 +60,22 @@ describe('QA MMV resolution endpoint', () => {
     expect(response.status).toBe(200);
     expect(mocks.context).toHaveBeenCalledWith(fid, null, 'operator-from-session');
     expect(response.headers.get('cache-control')).toBe('no-store');
+  });
+  it('returns an actionable 409 for a review resolved in another tab without claiming a decision type', async () => {
+    mocks.commit.mockRejectedValueOnce(new MmvResolutionError('MMV_REVIEW_NOT_ACTIVE'));
+    const response = await POST(
+      new Request('https://qa.test/api/admin/agents/mmv-resolution', {
+        method: 'POST',
+        headers: { origin: 'https://qa.test', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ findingId: fid, command }),
+      }),
+    );
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({
+      code: 'MMV_REVIEW_NOT_ACTIVE',
+      error: 'Esta revisão não está mais ativa. Atualize a fila para conferir seu estado atual.',
+    });
+    expect(mocks.refresh).not.toHaveBeenCalled();
   });
   it('consults the canonical repository for each debounced query', async () => {
     mocks.search.mockResolvedValue({ status: 'NONE', matches: [] });

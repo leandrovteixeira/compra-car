@@ -37,6 +37,29 @@ describe('deterministic MMV live requests', () => {
     expect(accept).toHaveBeenCalledWith({ status: 'NONE', matches: [] });
   });
 
+  it('discards a late error after clearing or changing the identity', async () => {
+    let reject!: (error: Error) => void;
+    const transport = vi.fn(
+      () =>
+        new Promise<Response>((_resolve, fail) => {
+          reject = fail;
+        }),
+    ) as unknown as typeof fetch;
+    const latest = new LatestMmvRequest();
+    const accept = vi.fn();
+    const fail = vi.fn();
+    const pending = latest.run('/old-identity', accept, fail, transport);
+    latest.cancel();
+    reject(new Error('late network failure'));
+    await pending;
+    expect(accept).not.toHaveBeenCalled();
+    expect(fail).not.toHaveBeenCalled();
+    expect(transport).toHaveBeenCalledWith(
+      '/old-identity',
+      expect.objectContaining({ cache: 'no-store' }),
+    );
+  });
+
   it('requires the commercial identity and excludes MY and price from the command identity', () => {
     expect(
       parseMmvIdentity({

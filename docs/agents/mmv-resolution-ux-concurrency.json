@@ -1,15 +1,16 @@
 {
   "result": "PASS",
   "controlledHomologation": true,
+  "visualEvidence": false,
+  "operationalAcceptance": "PENDENTE",
   "committed": false,
   "evidence": "NOT DOCUMENTARY CERTIFICATION",
   "sessions": [
     {
-      "at": "2026-12-27T18:41:38.883794+00:00",
-      "result": "CONTROLLED_DECISION_ROLLED_BACK",
+      "result": "CONCURRENT_COMMIT_ROLLED_BACK",
       "receipt": {
-        "at": "2026-12-27T18:41:33.868233+00:00",
-        "mmvId": "54c9749f-1a08-4245-b51e-5cf2a199ded0",
+        "at": "2026-12-27T18:55:02.43751+00:00",
+        "mmvId": "514720a3-171c-4ee8-95c5-97215445e267",
         "action": "CREATE",
         "identity": {
           "brand": "GWM",
@@ -21,7 +22,7 @@
         },
         "findingId": "43003708-0fac-45e5-8402-6c43d9d916aa",
         "productId": "1173",
-        "decisionId": "ce929851-715b-4895-a479-0df8724e8bc1",
+        "decisionId": "f145482c-7367-41f1-9c9c-be8eb30e75d5",
         "dependencies": {
           "MY": "REVIEW_REQUIRED",
           "FIPE": "DISCOVERY_REQUIRED",
@@ -49,12 +50,59 @@
           "updatedAt": "2026-12-27T17:51:36.519"
         }
       },
-      "committed": false
+      "committed": false,
+      "enteredAt": "2026-12-27T18:55:02.404701+00:00",
+      "releaseAt": "2026-12-27T18:55:04.452128+00:00",
+      "decisionAt": "2026-12-27T18:55:02.449848+00:00"
     },
     {
-      "at": "2026-12-27T18:41:35.465078+00:00",
-      "result": "BLOCKED_CONCURRENT_DECISION",
-      "committed": false
+      "result": "CONCURRENT_COMMIT_ROLLED_BACK",
+      "receipt": {
+        "at": "2026-12-27T18:55:04.482876+00:00",
+        "mmvId": "2f245510-b90e-44c8-8b65-73600f4a91ba",
+        "action": "CREATE",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "findingId": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "productId": "1173",
+        "decisionId": "69c139da-989e-48cf-94f6-49e5043a913e",
+        "dependencies": {
+          "MY": "REVIEW_REQUIRED",
+          "FIPE": "DISCOVERY_REQUIRED",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityBasis": "OPERATOR_CONFIRMED",
+        "productReused": true,
+        "humanConfirmed": true,
+        "sameProductConfirmed": false,
+        "previousProductIdentity": {
+          "id": "1173",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "modelYear": 2027,
+          "updatedAt": "2026-12-27T17:51:36.519"
+        }
+      },
+      "committed": false,
+      "enteredAt": "2026-12-27T18:55:03.205045+00:00",
+      "releaseAt": "2026-12-27T18:55:06.498614+00:00",
+      "decisionAt": "2026-12-27T18:55:04.496368+00:00"
     }
   ]
 }

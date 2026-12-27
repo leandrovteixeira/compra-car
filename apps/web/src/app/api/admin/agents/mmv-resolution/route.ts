@@ -23,7 +23,12 @@ function failure(error: unknown) {
         mmvResolutionMessages[code] ??
         'Não foi possível carregar ou salvar a revisão. Tente novamente.',
     },
-    code.includes('STALE') || code.includes('EXISTS') || code.includes('ALREADY') ? 409 : 400,
+    code.includes('STALE') ||
+      code.includes('EXISTS') ||
+      code.includes('ALREADY') ||
+      code === 'MMV_REVIEW_NOT_ACTIVE'
+      ? 409
+      : 400,
   );
 }
 

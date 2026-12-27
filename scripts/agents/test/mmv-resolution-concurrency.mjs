@@ -23,22 +23,39 @@ async function probe() {
     headers,
     body: JSON.stringify({ p_actor: actor_id }),
   });
-  if (!response.ok) throw Error(`QA_PROBE_HTTP_${response.status}`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    const code =
+      typeof error.code === 'string' && /^[A-Z0-9]{5}$/u.test(error.code) ? error.code : 'UNKNOWN';
+    throw Error(`QA_PROBE_HTTP_${response.status}_${code}`);
+  }
   return response.json();
 }
 const first = probe();
-await new Promise((resolve) => setTimeout(resolve, 1000));
+await new Promise((resolve) => setTimeout(resolve, 500));
 const second = probe();
 const sessions = await Promise.all([first, second]);
+const ordered = [...sessions].sort((a, b) => Date.parse(a.decisionAt) - Date.parse(b.decisionAt));
+const [early, late] = ordered;
 if (
-  !sessions.some((s) => s.result === 'BLOCKED_CONCURRENT_DECISION') ||
-  !sessions.some((s) => s.result === 'CONTROLLED_DECISION_ROLLED_BACK') ||
-  sessions.some((s) => s.committed !== false)
+  sessions.some((s) => s.result !== 'CONCURRENT_COMMIT_ROLLED_BACK' || s.committed !== false) ||
+  ![
+    early.enteredAt,
+    early.decisionAt,
+    early.releaseAt,
+    late.enteredAt,
+    late.decisionAt,
+    late.releaseAt,
+  ].every((value) => Number.isFinite(Date.parse(value))) ||
+  Date.parse(late.enteredAt) >= Date.parse(early.releaseAt) ||
+  Date.parse(late.decisionAt) < Date.parse(early.releaseAt)
 )
   throw Error('CONCURRENT_ASSERTION_FAILED');
 const result = {
   result: 'PASS',
   controlledHomologation: true,
+  visualEvidence: false,
+  operationalAcceptance: 'PENDENTE',
   committed: false,
   evidence: 'NOT DOCUMENTARY CERTIFICATION',
   sessions,
@@ -48,5 +65,5 @@ writeFileSync(
   JSON.stringify(result, null, 2) + '\n',
 );
 console.log(
-  'PASS: overlapping independent HTTPS requests; one decision rolled back, peer blocked; no decision persisted.',
+  'PASS: overlapping HTTPS requests executed both commit paths serially; both rolled back; no visual or operational acceptance claimed.',
 );

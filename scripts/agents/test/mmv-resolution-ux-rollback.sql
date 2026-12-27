@@ -30,6 +30,7 @@ $$;
 do $tests$
 declare actor uuid; ctx jsonb; search jsonb; cmd jsonb; result jsonb; mid uuid; fid uuid; pid bigint; evt uuid;
  caught boolean; n integer; identity jsonb; before_state jsonb; after_state jsonb;
+ policy public.qa_execution_policy_revisions; dependency jsonb;
 begin
  select actor_id into actor from public.qa_execution_policy_revisions order by version desc limit 1;
  ctx:=public.qa_mmv_resolution_context('43003708-0fac-45e5-8402-6c43d9d916aa',null,actor);
@@ -62,6 +63,21 @@ begin
  if not caught then raise exception 'IDEMPOTENCY_PAYLOAD_CONFLICT_IGNORED';end if;
  if not exists(select from public.qa_legacy_mmv_dirty_brands where brand='GWM') then raise exception 'PLANNER_NOT_WOKEN';end if;
  if (select count(*) from public.catalog_mmv_model_years where mmv_id=mid)<>0 then raise exception 'MODEL_YEAR_INVENTED';end if;
+ -- Exercise the real dependency Planner in this isolated transaction, without provider execution.
+ -- Other canonical targets are postponed only inside this rollback to make target selection deterministic.
+ select * into policy from public.qa_execution_policy_revisions order by version desc limit 1;
+ if exists(select from public.agent_jobs where status='RUNNING') then raise exception 'TEST_REQUIRES_IDLE_QA_WORKER';end if;
+ insert into public.qa_legacy_mmv_dependency_checks(mmv_id,next_at,receipt)
+ select id,'infinity'::timestamptz,'{}'::jsonb from public.catalog_mmvs where id<>mid
+ on conflict(mmv_id) do update set next_at='infinity';
+ if not public.qa_legacy_mmv_dependencies_due(policy) then raise exception 'NEW_MMV_DEPENDENCIES_NOT_DUE';end if;
+ perform public.qa_legacy_mmv_dependencies(policy);
+ select receipt into dependency from public.qa_legacy_mmv_dependency_checks where mmv_id=mid and next_at>now() and attempts=0;
+ if dependency is null then raise exception 'PLANNER_DID_NOT_REEVALUATE_NEW_MMV';end if;
+ insert into pg_temp.mmv_receipts values('PLANNER_REEVALUATION_CONTROLLED_ROLLBACK',jsonb_build_object(
+  'mmvId',mid,'dependencyReceipt',dependency,'FIPE',public.qa_s28b_fipe_proposal(mid),
+  'MY',public.qa_s28b_stage_proposal('PRODUCT_YEAR','GWM',jsonb_build_object('mmvId',mid),null),
+  'providerCalls',0,'committed',false));
  select event_id into evt from public.qa_mmv_resolution_decisions where id=(result->>'decisionId')::uuid;
  -- A different MY uses exactly the same MMV identity; no MY goes into the key.
  insert into public.products(brand,model,version,model_year,is_active,is_public) values('GWM','Ora 5','BEV 58',2028,true,false) returning id into pid;

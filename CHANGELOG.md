@@ -2350,3 +2350,7 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   Homologação SQL e concorrência HTTPS revertidas; dados e política preservados.
   Validação visual autenticada PENDENTE conforme usuário. Recibo e rollback:
   docs/agents/MMV_RESOLUTION_UX_RESULTS.md.
+- QA · 27/12/2026 · MMV: amplia regressões de autocomplete, busca obsoleta,
+  concorrência de dois commits, integridade e reavaliação real do Planner em
+  transação revertida. Publica roteiro visual para o operador; inspeção e aceite
+  operacional permanecem PENDENTES, sem substituição por evidências simuladas.

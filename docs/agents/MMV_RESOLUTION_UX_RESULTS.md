@@ -96,8 +96,51 @@ removida, EXECUTE de commit negado a anon/authenticated e permitido somente a se
 
 Estado Git: implementação isolada em worktree/branch própria; alterações anteriores da raiz
 preservadas; nenhuma diferença em Legacy. Documentação, CHANGELOG e AI_CONTEXT sincronizados.
-Aceite funcional demonstrado em homologação controlada; aceite visual autenticado permanece
-PENDENTE. Não foi tomada decisão humana persistente sobre a identidade do Ora 5.
+Regressões técnicas aprovadas em homologação controlada; comprovação visual autenticada e
+aceite operacional permanecem PENDENTES. Não foi tomada decisão humana persistente sobre a
+identidade do Ora 5. Testes automatizados não substituem esses aceites.
+
+## Continuação — regressões e aceite pendente
+
+Nova rodada: **56 testes Web e 15 testes adapter aprovados**, typecheck (9 tarefas) e
+`pnpm build` local aprovados. O problema de fontes da primeira tentativa local não se
+reproduziu nesta rodada. `pnpm lint` continua bloqueado pelos 55 avisos preexistentes;
+`pnpm test`, pelas mesmas seis falhas do core (1124 passaram); `pnpm format:check`, pelos
+mesmos 225 arquivos preexistentes. O teste antigo do autocomplete que inspecionava uma
+substring do código foi substituído por asserções do HTML renderizado e do campo padrão,
+sem alterar o componente. Inclui seleção/limpeza visíveis no HTML e descarte de erro tardio.
+Teclado, foco, dropdown e layout na sessão real continuam no roteiro visual, sem comprovação.
+
+A regressão SQL executou CREATE/LINK, exato/alias/possível duplicado, MY independente,
+incompatibilidade técnica, stale, idempotência e falha de banco. Agora também executa o
+Planner de dependências: FIPE ELIGIBLE, reviewBlocked=false e trabalho MATERIALIZED sob
+política 696. Tudo revertido na mesma transação, sem executar provider. MY não foi confirmado;
+o avanço operacional FIPE/MY/Spec/Price continua sujeito a evidências e elegibilidade.
+Resultado técnico em `mmv-resolution-ux-followup-regression.json`.
+
+A prova concorrente foi ampliada para **dois commits reais ao RPC**, em requisições HTTPS
+sobrepostas, com execução serial comprovada por timestamps do servidor e rollback de ambos.
+Recibo automatizado: `mmv-resolution-ux-concurrency.json`, marcado visualEvidence=false e
+operationalAcceptance=PENDENTE. Primeiro ensaio com espera artificial de 5 s retornou HTTP
+500 na segunda requisição; o limite configurado do authenticator é 8 s, menor que a espera
+mais execução artificial acumulada do segundo commit. O ensaio com espera de 2 s passou.
+Não se apresenta o ensaio
+falho como aprovado. Migrations temporárias: 20261227185312/20261227185340 (primeiro ensaio),
+20261227185458/20261227185515 (espera curta); ambos os harnesses foram removidos.
+
+Auditoria posterior: zero decisões persistidas, zero duplicados canônicos, produto 1173
+com 151 Specs, sem MMV e sem preços, política 696 e arquivo preservados. Recibo consolidado:
+`mmv-resolution-ux-followup-audit.json`. Web QA permanece no deployment SUCCESS já publicado,
+com source fixado no SHA validado. Esta continuação também corrige o tratamento de revisão
+resolvida em outra aba: o adapter traduz o guard exato de revisão inativa para código seguro,
+a API retorna 409 e a UI bloqueia nova gravação no formulário obsoleto e atualiza a fila.
+Não presume que uma revisão arquivada tenha sido aprovada. Regressões de adapter/HTTP cobrem
+a tradução e a mensagem; interação visual permanece PENDENTE. Novo deploy QA será registrado
+após publicar essa correção, preservando o guard e os checks anteriores.
+
+**Inspeção visual autenticada e comprovação operacional: PENDENTES, sem bloquear QA.**
+Roteiro executável pelo operador após deploy: `MMV_RESOLUTION_UX_VISUAL_PLAN.md`.
+Não há screenshots simuladas nem declaração de aceite completo. Production e Legacy intocados.
 
 ## Rollback operacional
 

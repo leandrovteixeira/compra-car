@@ -233,10 +233,12 @@ export function MmvResolutionForm({
         }
         if (
           body.code === 'MMV_REVIEW_STALE' ||
+          body.code === 'MMV_REVIEW_NOT_ACTIVE' ||
           body.code === 'MMV_PRODUCT_ALREADY_LINKED' ||
           body.code === 'MMV_REVIEW_ALREADY_DECIDED'
         )
           setStale(true);
+        if (body.code === 'MMV_REVIEW_NOT_ACTIVE') router.refresh();
         throw new Error(
           body.error || 'Não foi possível salvar. Nenhuma aplicação parcial foi gravada.',
         );
