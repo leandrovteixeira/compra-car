@@ -3092,3 +3092,9 @@ Jeep 17 (11/6), VW 7 (7/0). Ora 5 1173 exige evidência da versão comercial;
 globais têm falhas preexistentes documentadas. Aceite natural e deploy devem
 ser registrados em docs/agents/LEGACY_MMV_RECONCILIATION.md. Não declarar
 concluído com base na fixture. Produção, Legacy e checkout Sprint 10R intactos.
+Migration QA aplicada em 27/12 às 13:06 UTC, versão 20261227130608.
+Worker retomou 22 checks canônicos e duas execuções Price determinísticas;
+catálogo, specs, preços, decisões e finanças com checksums preservados.
+Sem novos erros de claim na janela inicial observada após 13:06:20 UTC.
+Reconciliação operacional aguarda 12h BRT; não declarar aceite completo.
+Web 6298a57f está em publicação no deployment 6aad2559-c393-44e7-a68c-4cb1281ea9b6.

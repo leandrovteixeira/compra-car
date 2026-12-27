@@ -1,6 +1,6 @@
 # Sprint 28 — reconciliação de produtos existentes (QA)
 
-Estado: implementação e regressões focadas validadas; deploy e recibo da janela natural devem ser registrados abaixo. O aceite operacional não está concluído apenas por uma avaliação ou fixture passar.
+Estado: migration aplicada em QA e regressões focadas validadas; Web em publicação. O aceite da próxima janela natural está PENDENTE. Uma avaliação ou fixture não substitui o aceite operacional.
 
 ## Auditoria e causa raiz
 
@@ -85,3 +85,45 @@ Rollback: aplicar **somente em QA** `scripts/agents/test/legacy-mmv-disable-roll
 - Registrar jobs/achados efetivamente executados, vínculos, MMVs criados/reutilizados, gaps Spec/Price e custo nessa janela.
 - Resolver por evidência/decisão legítima as identidades ainda incertas, inclusive Ora 5; a fixture de jornada não substitui esse aceite.
 - Inspeção visual autenticada da fila e verificação sob carga de longo prazo permanecem pendentes até recibo específico.
+
+## Publicação QA e auditoria posterior — 27/12/2026
+
+Migration aplicada pelo conector Supabase às 13:06 UTC: versão remota
+`20261227130608`, nome `qa_legacy_product_mmv_reconciliation`. O arquivo
+local foi alinhado com a versão efetivamente registrada, substituindo o
+timestamp de criação local da CLI. Commit de implementação Worker/SQL:
+`4e5f88a7`; a mudança de nome posterior é apenas alinhamento de histórico.
+
+Web: commit testado `6298a57fa4cb50aa3882b6b03de421878894840c`, branch
+`fix/s28-legacy-mmv-web`, deployment iniciado
+`6aad2559-c393-44e7-a68c-4cb1281ea9b6`. A CLI local recusou o upload por
+OAuth expirado (`invalid_grant`); o conector Railway autenticado publicou
+a mesma branch no serviço Web do projeto QA. Nenhuma configuração do
+projeto de produção foi alterada. A source do serviço QA agora acompanha
+essa branch; rollback inclui restaurar a source anterior
+`fix/qa-review-archive-web`, além de restaurar o deployment se necessário.
+
+Após a migration, o Worker existente avançou naturalmente por 22 checks
+canônicos, sem erro, e concluiu duas execuções determinísticas de Price
+`official-panel` (`4432e18b-9ee2-4104-81c3-a7bddacd88bc` e
+`64aa619e-e7f3-4c5c-95ee-b73bb4793818`, estado RESOLVED). Não são execuções
+de reconciliação de produtos sem MMV. Nenhum job foi despachado manualmente.
+
+Logs Railway entre 13:06:20 e 13:07:51 UTC: zero
+`AGENT_JOB_CLAIM_FAILED`; o último erro observado, 13:06:11 UTC, pertence
+à chamada anterior/em curso durante a aplicação. Essa janela curta
+comprova retomada inicial, não estabilidade de longo prazo.
+
+`s28-legacy-mmv-postflight.json` registra auditoria posterior. Comparados
+os 34 conjuntos do baseline, somente jobs (+2), runs (+2) e metadados das
+janelas mudaram. Produtos, associações MMV, MMVs, MY, FIPE, 49.638 specs,
+830 registros de preço, decisões/revisões, política e reservas/spend
+mantiveram contagens e checksums. Novas funções internas não possuem
+EXECUTE para anon/authenticated/service_role. Arquivo continua APPLIED.
+
+Até esse recibo, jobs de reconciliação operacional: **zero**, aguardando
+a janela MMV natural das 12h BRT. Portanto vínculos, MMVs criados/reusados
+e novas revisões operacionais de reconciliação ainda não são resultados
+demonstrados. Ora 5 segue sem MMV, com MY2027, 151 specs e sem MSRP;
+BAIC 1296/1297 e Kia 1233/1234 continuam intactos. Custo adicional de IA
+registrado no período: zero (reservas e eventos de uso preservados).
