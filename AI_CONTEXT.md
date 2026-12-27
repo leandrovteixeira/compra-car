@@ -2687,3 +2687,12 @@ A ativação 28C foi preparada com startup por revisão efetiva e flag própria.
 A correção do envelope administrativo 28C separa a revisão vigente dos tetos de segurança e da escala visual. O baseline QA permanece US$ 100 / 3 / 1 e três slots.
 
 Controles individuais e autorização FIPE única implementados localmente. QA permanece na revisão 10 com Soft Launch em SHADOW pausado. O roteiro de rollout e o aceite do Ranger estão em docs/agents/S28_INDIVIDUAL_CONTROLS_FIPE.md.
+## QA · 27/12/2026 · Pendência de identidade por produto
+
+Base Web e62080cc, branch fix/s28-legacy-mmv-web. Projeção da fila mantém
+LEGACY_PRODUCT_IDENTITY_GAP por produto e delega resolução ao servidor;
+conhecer a versão não oculta a obrigação. Teste novo, typecheck e build
+passaram; checks globais têm falhas preexistentes documentadas. SQL e
+auditoria estão no worktree legacy-mmv-reconciliation. Deploy, janela
+natural e aceite visual precisam de recibo. Legacy e produção intactos.
+Detalhes: docs/agents/LEGACY_MMV_REVIEW_VISIBILITY.md.

@@ -2339,3 +2339,8 @@ Preparação da edição do Flight Control em QA com startup por revisão efetiv
 Flight Control 28C passa a aceitar revisões financeiras configuráveis dentro do envelope administrativo e preserva os valores ao gravar um perfil na 28A.
 
 Controles individuais auditados para oito agentes e autorização FIPE determinística de escopo único, com revalidação pela fila, Worker e materializador existentes.
+- QA · 27/12/2026 · Sprint 28: a fila preserva a pendência MMV por produto
+  mesmo quando já conhece o nome da versão. Resolução depende do vínculo
+  real, confirmado pelo servidor. Regressão isolada, typecheck e build
+  passaram; aceite natural/visual PENDENTE. Recibo de implementação:
+  docs/agents/LEGACY_MMV_REVIEW_VISIBILITY.md.

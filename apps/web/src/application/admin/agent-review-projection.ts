@@ -272,6 +272,15 @@ export function buildReviewProjection(
           recommendation = 'Validar identidade-base';
         } else if (f.finding_type === 'AMBIGUOUS_MMV') {
           if (
+            reason === 'LEGACY_PRODUCT_IDENTITY_GAP' &&
+            /^[1-9][0-9]*$/u.test(value(f.subject.productId))
+          ) {
+            // Knowing a trim does not resolve the association of this existing product.
+            kind = 'MMV_AMBIGUOUS';
+            businessKey = JSON.stringify(['LEGACY_PRODUCT_IDENTITY', market, f.subject.productId]);
+            discovery = 'Identidade do produto pendente';
+            recommendation = 'Conferir versão, ano-modelo e evidências antes de vincular';
+          } else if (
             reason === 'GENERATION_CHANGE_REVIEW' &&
             obj(f.proposal)?.action === 'REVIEW_GENERATION_CHANGE'
           ) {
@@ -504,6 +513,9 @@ export function isResolvedMmvCase(
   candidate: ProjectedCase,
   canonical: readonly CurrentCanonicalMmv[],
 ): boolean {
+  // The server resolves this condition from the actual product association.
+  if (value(candidate.finding.payload?.reasonCode) === 'LEGACY_PRODUCT_IDENTITY_GAP')
+    return false;
   if (candidate.selectedIdentity && ['MMV_NEW', 'MMV_AMBIGUOUS'].includes(candidate.kind)) {
     return canonical.some((item) =>
       sameCanonicalIdentity(candidate.selectedIdentity!, item, candidate.run.market ?? 'BR'),
