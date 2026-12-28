@@ -2760,3 +2760,11 @@ Post-deploy do hotfix: Web 6534f7b6 / ac366e59 SUCCESS em QA; health 200 e login
 preservado. Projeção real retorna zero linhas ACTIVE para BEV/BEV58 de 1173.
 Decisão LINK, MMV existente, MY2027 e 151 Specs inalterados; snapshot protegido
 idêntico. Contexto antigo bloqueado sem repetir LINK. Inspeção autenticada PENDENTE.
+## QA · 28/12/2026 · Investigação FIPE assistida
+
+O editor solicita investigação por código e pode anexar referência oficial do
+operador. Persistência fica no adaptador; execução e dedupe usam Planner/Worker
+existentes. Nenhum código é vinculado pela digitação. Parallelum permanece
+secundária. Nove testes de actions, typecheck raiz e build aprovados; suíte geral,
+lint/format têm falhas anteriores. Inspeção de navegador PENDENTE por host
+indisponível. Ver docs/agents/S28_FIPE_MANUAL_LOOKUP_WEB.md.

@@ -1,4 +1,5 @@
 'use client';
+import { FipeManualLookup } from './fipe-manual-lookup';
 
 import type {
   AdministrativeVehicleActionStateDto,
@@ -327,6 +328,7 @@ export function AdminProductForm({
       {mode !== 'edit' && state.status === 'success' ? (
         <SuccessDialog mode={mode} productId={state.id} />
       ) : null}
+      {mode === 'edit' && productId ? <FipeManualLookup productId={productId} /> : null}
     </>
   );
 }
