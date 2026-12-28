@@ -1834,7 +1834,7 @@ export function AgentReviewInbox({
               onClick={(e) => {
                 if (
                   !(e.target as HTMLElement).closest(
-                    'a,summary,details,input,button,select,textarea,[data-review-controls]',
+                    'a,summary,details,input,button,select,textarea,[role="listbox"],[role="option"],[data-review-controls]',
                   )
                 )
                   toggle(row.caseId);
