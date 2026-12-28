@@ -44,6 +44,40 @@ const key = (text: string) =>
     .replace(/[\u0300-\u036f]/gu, '')
     .toLowerCase();
 
+/** Follow at most two model-directed articles beneath an approved media root. */
+export function officialVersionArticleLinks(
+  html: string,
+  rootUrl: string,
+  model: string,
+): readonly string[] {
+  const root = new URL(rootUrl),
+    urls = new Set<string>();
+  const modelKey = key(model).replace(/\s+/g, ' ');
+  if (root.protocol !== 'https:' || root.username || root.password) return [];
+  for (const link of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/giu)) {
+    const label = key(link[2]!);
+    if (!label.includes(modelKey) || !/(?:bev|phev|reev)\d{2,3}|nova\s+vers[aã]o/iu.test(label))
+      continue;
+    try {
+      const url = new URL(link[1]!, root);
+      if (
+        url.origin === root.origin &&
+        !url.username &&
+        !url.password &&
+        !url.search &&
+        !url.hash &&
+        url.pathname.startsWith(root.pathname.replace(/\/$/, '') + '/news/') &&
+        /^[\w/-]+$/.test(url.pathname)
+      )
+        urls.add(url.href);
+    } catch {
+      continue;
+    }
+    if (urls.size === 2) break;
+  }
+  return [...urls];
+}
+
 /** Bind labeled columns and the advertised price to the same literal version. */
 function versionDetails(html: string, vehicle: SourceVehicle): SourceVehicle {
   const trim = key(vehicle.version);
@@ -91,6 +125,7 @@ export function extractSourceDocument(input: {
   brand: string;
   url: string;
   sourceType: string;
+  knownModels?: readonly string[];
 }): SourceDocument | null {
   if (Buffer.byteLength(input.html) > 3_000_000) return null;
   const region =
@@ -101,6 +136,25 @@ export function extractSourceDocument(input: {
   if (!text || text.length > 300_000) return null;
   const vehicles: SourceVehicle[] = [];
   const url = new URL(input.url);
+  // A news lead can wake an approved manufacturer page. Only a literal,
+  // adjacent model/version pair is evidence; dates in prose are never MY.
+  if (input.sourceType === 'MODEL_PAGE' || input.sourceType === 'MEDIA_CENTER') {
+    for (const model of input.knownModels ?? []) {
+      const escaped = model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+      const literal = new RegExp(
+        '(?:^|[^\\p{L}\\p{N}])(' + escaped + ')\\s+((?:BEV|PHEV|REEV)\\d{2,3})(?![\\p{L}\\p{N}])',
+        'giu',
+      );
+      for (const match of text.matchAll(literal))
+        vehicles.push({
+          model,
+          version: match[2]!.toUpperCase(),
+          modelYear: null,
+          locator: 'literal-electric-version:' + match.index,
+          excerpt: match[0].trim(),
+        });
+    }
+  }
   // Only explicit trim/price headings on the manufacturer's own vehicle page.
   const baic = /^\/veiculos\/arcfox-(t[15])\/?$/iu.exec(url.pathname);
   if (
@@ -250,6 +304,13 @@ export function classifySourceChange(input: {
     return { state: 'UNKNOWN', reason: 'HISTORICAL_CONTENT_UNAVAILABLE' };
   if (input.current.revision !== input.previous.revision)
     return { state: 'UNKNOWN', reason: 'SEMANTIC_REVISION_CHANGED' };
+  if (
+    JSON.stringify(input.previous.vehicles.map((v) => [v.model, v.version, v.modelYear])) !==
+      JSON.stringify(input.current.vehicles.map((v) => [v.model, v.version, v.modelYear])) &&
+    input.current.vehicles.length &&
+    input.current.text === input.previous.text
+  )
+    return { state: 'RELEVANT', reason: 'OFFICIAL_LITERAL_IDENTITIES_CHANGED' };
   if (
     input.current.fingerprint === input.previous.fingerprint ||
     input.current.text === input.previous.text

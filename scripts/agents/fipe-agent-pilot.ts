@@ -1,4 +1,5 @@
 import { isVolkswagenPilotVariant, compatibleVolkswagenLabel, matchesFipeBrand } from './s28f-brand';
+import { fipeSearchModelMatches, fipeGenericElectricCandidate } from '@compra-car/core/agents';
 import {
   createLegacySupabaseClient, readUnmappedFipeTargets, readFipeYearMonitor,
   recordFipeValuations, type FipeYearMonitor,
@@ -60,9 +61,7 @@ export function fipeDatedVersionMatches(input: {
 }
 
 function matchingModel(mmv:Pick<Mmv,'model'>,label:string):boolean {
- const official=modelTokens(mmv.model).filter(t=>t!=='haval'&&t!=='gwm');
- const candidate=modelTokens(label);
- return official.length>0 && official.every(t=>candidate.includes(t));
+ return fipeSearchModelMatches(mmv.model,label);
 }
 /** Ranking is only a request-budget priority, never a canonical approval.
  * Prefer exact commercial version evidence before scanning historical FIPE rows.
@@ -227,7 +226,7 @@ export async function monitorFipeYears(
 export async function runFipePilot(
  env:NodeJS.ProcessEnv=process.env,
  log:(message:string)=>void=console.log,
- scope:{brand?:string;mmvId?:string}={},
+ scope:{brand?:string;mmvId?:string;fipeCode?:string;originalCode?:string}={},
 ){
  if(env.APP_ENV!=='qa'||env.SUPABASE_URL!=='https://shfsjyjxmgwnlexmdkcs.supabase.co')
   throw new Error('FIPE_QA_ONLY');
@@ -338,14 +337,20 @@ export async function runFipePilot(
          validatedModelYears:(approvedYears??[]).filter(y=>y.mmv_id===target.id)
            .map(y=>Number(y.model_year))
        });
+       const genericElectric=fipeGenericElectricCandidate({model:target.model,
+         version:commercial.version,powertrain:target.powertrain_label,label,
+         fuel:String(detail.fuel??''),modelYear:targetYear,
+         validatedModelYears:(approvedYears??[]).filter(y=>y.mmv_id===target.id).map(y=>Number(y.model_year))});
        if (commercial.modelYear !== null) {
-         if (commercial.modelYear !== targetYear || (!datedMatch && !extender)) continue;
-       } else if (versionNorm && !evidence.partial && !h6Phev19 && !extender) continue;
+         if (commercial.modelYear !== targetYear || (!datedMatch && !extender && !genericElectric)) continue;
+       } else if (versionNorm && !evidence.partial && !h6Phev19 && !extender && !genericElectric) continue;
        const {error:candidateError}=await db.from('agent_fipe_mapping_candidates').upsert({
          mmv_id:target.id,fipe_code:fipeCode,fipe_model_label:label,provider:'parallelum-v2',
          source_url:BASE+'/cars/brands/'+manufacturer.code+'/models/'+model.code+'/years/'+year.code,
          match_confidence:evidence.strong||datedMatch?0.78:extender?0.76:0.55,
-         evidence:{brandName:manufacturer.name,modelCode:model.code,modelLabel:model.name,yearCode:year.code,modelYear:targetYear,reasonCode:datedMatch?'FIPE_DATED_VERSION_EQUIVALENCE':extender?'FIPE_REEV_ICE_DESCRIPTOR':null},
+         evidence:{brandName:manufacturer.name,modelCode:model.code,modelLabel:model.name,yearCode:year.code,modelYear:targetYear,fuel:detail.fuel,
+           commercialVersion:target.official_version_label,reviewRequired:true,
+           reasonCode:genericElectric?'FIPE_GENERIC_ELECTRIC_MODEL_REQUIRES_REVIEW':datedMatch?'FIPE_DATED_VERSION_EQUIVALENCE':extender?'FIPE_REEV_ICE_DESCRIPTOR':null},
        },{onConflict:'mmv_id,fipe_code,provider',ignoreDuplicates:true});
        if(candidateError)throw new Error('FIPE_CANDIDATE_PERSIST_FAILED');
        candidateCount++;

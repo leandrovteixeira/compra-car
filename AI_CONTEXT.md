@@ -3095,3 +3095,11 @@ Flight 696, Gate, frequência, orçamento ou execução manual de jobs pagos.
 Deploy QA 87701bb0 / 66881fa8: SUCCESS. Regressões downstream adicionais:
 28 testes de domínio e 24 testes de jobs aprovados. Web eb24f3e3 também publicado
 em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
+## QA · 28/12/2026 · FIPE discovery recovery em implementação
+
+Diagnóstico operacional dos dois runs Ora 5: 2 requests/0 candidatos, gate 5/05
+e igualdade de versão comercial. Correção local com candidatos genéricos
+elétricos revisáveis; lookup manual na fila existente; Watcher NEW_VERSION
+desperta leitura oficial limitada e handoff semântico. Sem autoaceite ou criação
+automática de MY. Consulta oficial FIPE automatizada **PENDENTE**: fonte atual
+Parallelum é secundária. Ver docs/agents/S28_FIPE_DISCOVERY_RECOVERY.md.

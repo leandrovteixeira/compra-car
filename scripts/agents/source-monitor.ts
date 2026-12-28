@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { fetchSourceObservation, type SourceTransportReceipt } from './source-monitor-transport';
 import type { LegacySupabaseClient } from '@compra-car/adapter-supabase';
+import { CanonicalMmvSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { BrandConnectorSupabaseAdapter } from '@compra-car/adapter-supabase/brand-connectors';
 
 import {
@@ -10,6 +11,7 @@ import {
 import {
   extractSourceDocument,
   classifySourceChange,
+  officialVersionArticleLinks,
   type SourceDocument,
 } from '@compra-car/core/agents';
 
@@ -74,6 +76,11 @@ function classifyChange(previous: SnapshotRow | null, current: SnapshotRow) {
   if (!previous) return isComparable(current) ? ('FIRST_OBSERVATION' as const) : null;
   if (!isComparable(previous)) return isComparable(current) ? ('FIRST_OBSERVATION' as const) : null;
   if (!isComparable(current)) return 'SOURCE_UNAVAILABLE' as const;
+  if (
+    previous.semantic_document?.fingerprint !== current.semantic_document?.fingerprint &&
+    current.semantic_document?.vehicles.length
+  )
+    return 'CONTENT_CHANGED' as const;
   if (previous.normalized_sha256 !== current.normalized_sha256) return 'CONTENT_CHANGED' as const;
   return null;
 }
@@ -84,6 +91,7 @@ export async function monitorBrandSources(
   market = 'BR',
   options: {
     sourceUrls?: readonly string[];
+    watcherModel?: string;
     onObservation?: (receipt: SourceMonitorResult['receipts'][number]) => Promise<void>;
   } = {},
 ): Promise<SourceMonitorResult> {
@@ -115,6 +123,21 @@ export async function monitorBrandSources(
   const entries = options.sourceUrls
     ? allEntries.filter((entry) => options.sourceUrls!.includes(entry.url))
     : allEntries;
+  if (options.watcherModel)
+    entries.sort((a, b) => Number(b.type === 'MEDIA_CENTER') - Number(a.type === 'MEDIA_CENTER'));
+  const knownModels = entries.some((e) => ['MODEL_PAGE', 'MEDIA_CENTER'].includes(e.type))
+    ? [
+        ...new Set(
+          (
+            await new CanonicalMmvSupabaseAdapter(client).listCanonicalMmvs({
+              brand: canonicalBrand,
+              market,
+              status: 'ACTIVE',
+            })
+          ).map((m) => m.model),
+        ),
+      ]
+    : [];
   const receipts: SourceMonitorResult['receipts'][number][] = [];
   let baselined = 0;
   let changed = 0;
@@ -129,9 +152,21 @@ export async function monitorBrandSources(
     const needsColumns = previous?.semantic_document?.vehicles.some(
       (v) => v.locator.startsWith('price-heading:') && !v.rows,
     );
-    if (!needsColumns && previous && isComparable(previous) && previous.etag)
+    if (
+      !options.watcherModel &&
+      !needsColumns &&
+      previous &&
+      isComparable(previous) &&
+      previous.etag
+    )
       headers.set('if-none-match', previous.etag);
-    if (!needsColumns && previous && isComparable(previous) && previous.last_modified)
+    if (
+      !options.watcherModel &&
+      !needsColumns &&
+      previous &&
+      isComparable(previous) &&
+      previous.last_modified
+    )
       headers.set('if-modified-since', previous.last_modified);
 
     let status = 599;
@@ -152,6 +187,25 @@ export async function monitorBrandSources(
       contentLength = length && /^\d+$/u.test(length) ? Number(length) : null;
     }
     if (receipt.code) unavailable++;
+    if (
+      options.watcherModel &&
+      entry.type === 'MEDIA_CENTER' &&
+      allEntries.some((e) => e.url === entry.url) &&
+      bytes &&
+      bytes.length <= 3_000_000 &&
+      status === 200 &&
+      !receipt.code &&
+      response &&
+      new URL(response.url || entry.url).origin === new URL(entry.url).origin
+    ) {
+      const links = officialVersionArticleLinks(
+        new TextDecoder().decode(bytes),
+        entry.url,
+        options.watcherModel,
+      );
+      for (const url of links)
+        if (!entries.some((e) => e.url === url)) entries.push({ ...entry, url });
+    }
     if (status === 304 && previous && isComparable(previous) && !receipt.code) {
       status = effectiveStatusForNotModified(previous);
       rawHash = previous.content_sha256;
@@ -178,6 +232,7 @@ export async function monitorBrandSources(
         brand: canonicalBrand,
         url: entry.url,
         sourceType: entry.type,
+        knownModels,
       });
     }
     if (

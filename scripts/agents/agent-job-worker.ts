@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import type {AgentRunBundle} from '@compra-car/core/agent-platform';
 import { createLegacySupabaseClient, recoverQaBrand, reconcileVolkswagenJob } from '@compra-car/adapter-supabase';
 import { runNewProductCheckCli } from './run-new-product-check';
 import { runSourceSemanticHandoff } from './source-semantic-handoff-job';
@@ -11,6 +12,7 @@ import { runModelYearReuseJob } from './run-model-year-reuse-job';
 import { ModelYearReuseSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { runMyLaunchBenchmark } from './my-launch-benchmark';
 import { runFipePilot } from './fipe-agent-pilot';
+import {runFipeManualInvestigation} from './fipe-manual-investigation';
 import { runPriceCli } from './run-price';
 import { validatePriceExecutionMode } from './price-source-first-envelope';
 import { runFordSpecDocumentJob } from './ford-spec-document-job';
@@ -52,10 +54,11 @@ type JobRow = {
   claimed_at?: string | null;
   input: {
     provider?: string;
-    agentRecoveryBundle?: import('@compra-car/core/agent-platform').AgentRunBundle;
+    agentRecoveryBundle?: AgentRunBundle;
     brandIdentitySourceRunId?: string;
     classifiedBrandRunId?: string;
     sourceMonitorUrls?: string[];
+    watcherVersionLead?: {model:string};
     sourceMonitorReceipt?: unknown;
     supervisedPrice?: boolean;
     s28Planner?: Readonly<{ origin?: string }>;
@@ -78,6 +81,7 @@ type JobRow = {
     parentRunId?: string;
     noFipe?: boolean;
     mmvId?: string;
+    fipeInvestigation?: {code:string;originalCode:string};
     allowMyFallback?: boolean;
     launchWatchId?: string;
     launchWatchAuditMmvId?: string;
@@ -676,7 +680,9 @@ async function execute(job: JobRow) {
     }
     const fipeStarted=new Date().toISOString();
     const fipeRunId=randomUUID();
-    const fipe=await runFipePilot(env,log,{
+    const fipe=job.input.fipeInvestigation && job.input.mmvId
+      ?await runFipeManualInvestigation(env,{brand:job.brand,mmvId:job.input.mmvId,...job.input.fipeInvestigation},log)
+      :await runFipePilot(env,log,{
       brand:job.brand,mmvId:job.input.mmvId,
     });
     const {error:fipeRunErr}=await client.from('agent_runs').insert({
@@ -684,9 +690,10 @@ async function execute(job: JobRow) {
       brand:job.brand,market:job.market,provider:'parallelum-v2',
       run_mode:'CANONICAL_FIPE_MAPPING',schema_version:'FIPE-1',
       started_at:fipeStarted,completed_at:new Date().toISOString(),
-      input:{jobId:job.id,mmvId:job.input.mmvId??null},
+      input:{jobId:job.id,mmvId:job.input.mmvId??null,fipeInvestigation:job.input.fipeInvestigation??null},
       summary:{requests:fipe.requests,requestRetries:fipe.requestRetries,candidatesObserved:fipe.candidateCount,
         valuationsObserved:fipe.valuationCount,targets:fipe.targets,
+        ...('outcome' in fipe && 'reason' in fipe?{outcome:fipe.outcome,reason:fipe.reason,officialValidated:false}:{}),
         aiCalls:0,estimatedCostUsd:0},
     });
     if(fipeRunErr)throw new Error('FIPE_AGENT_RUN_PERSIST_FAILED');
@@ -820,6 +827,7 @@ async function execute(job: JobRow) {
     };
     const result = await monitorBrandSources(client, job.brand, job.market, {
       sourceUrls: job.input.sourceMonitorUrls,
+      watcherModel: job.input.watcherVersionLead?.model,
       onObservation: async receipt => {
         observed.push(receipt);
         await persistMonitor({ status: 'OBSERVING', receipts: observed });

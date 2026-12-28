@@ -2684,3 +2684,9 @@ Flight 696, Gate, frequência, orçamento ou execução manual de jobs pagos.
 Deploy QA 87701bb0 / 66881fa8: SUCCESS. Regressões downstream adicionais:
 28 testes de domínio e 24 testes de jobs aprovados. Web eb24f3e3 também publicado
 em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
+- QA · 28/12/2026 · FIPE discovery: aliases numéricos de modelo, descrições
+  elétricas genéricas revisáveis e investigação por código preservando input,
+  operador e controles existentes. Watcher NEW_VERSION ganha handoff idempotente
+  para releitura oficial e Revisões MMV, sem inferir MY de datas de lançamento.
+  Validação oficial FIPE automatizada e aceite operacional seguem PENDENTES.
+  Diagnóstico, limites e rollback: docs/agents/S28_FIPE_DISCOVERY_RECOVERY.md.

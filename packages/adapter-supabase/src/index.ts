@@ -32,3 +32,4 @@ export * from './qa-volkswagen';
 export * from './fipe-year-monitor';
 
 export * from './review-archive-supabase';
+export * from './fipe-investigation';
