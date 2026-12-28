@@ -50,3 +50,13 @@ Documentos semânticos 28G.1 já armazenados permitem reavaliar lacunas sem muda
 de fonte ou novas chamadas de IA. Rótulo literal e domínio aprovado são necessários;
 MY não é inferido. Detalhes, limites, riscos, regressões e plano visual estão em
 docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
+## Decisão de produto — reconciliação em uma confirmação
+
+A UX não distingue produto de identidade canônica. A busca unificada retorna
+seleções estáveis com token; o backend verifica o registro e resolve sua identidade
+na transação existente. CRIAR reutiliza equivalências em vez de solicitar nova ação.
+Não se adiciona catálogo paralelo. Somente equivalentes exatos e únicos por MY são
+associados automaticamente; colisões permanecem pendentes e dados são preservados.
+Origem pública QA fixa corrige o POST atrás do Railway sem confiar em headers de
+proxy fornecidos pelo chamador. Inspeção autenticada e vínculo real de 1173 ficam
+para a sessão do operador conforme sua escolha explícita.

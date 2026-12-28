@@ -61,7 +61,7 @@ describe('MMV resolution drawer', () => {
     expect(html).toContain('Sem decisão, permanece AGUARDANDO.');
   });
 
-  it('accepts a model without a version and distinguishes unlinked product context', () => {
+  it('accepts a model without a version without exposing storage distinctions', () => {
     const html = renderToStaticMarkup(
       <MmvResolutionForm
         context={{ ...context, identityLevel: 'MM', currentIdentity: { ...identity, version: '' } }}
@@ -87,23 +87,23 @@ describe('MMV resolution drawer', () => {
     );
     expect(html).toContain('>CRIAR<');
     expect(html).not.toContain('type="checkbox"');
-    expect(html).toContain('Produto sem identidade canônica vinculada');
+    expect(html).not.toMatch(/Produto sem identidade|MMV|mmv_id|canônica|dedupe/u);
   });
 
   it.each(['EXACT', 'ALIAS'] as const)(
-    'blocks CREATE on %s, leaving explicit LINK selection',
+    'keeps one-click CREATE available on %s for transactional reuse',
     (match) => {
       const html = render({
         status: match,
         matches: [{ ...identity, id: 'canonical', match, compatible: true, differences: {} }],
       });
-      expect(html).toMatch(/<button[^>]+disabled=""[^>]*>CRIAR<\/button>/u);
-      expect(html).toContain('Selecione a identidade para vincular');
+      expect(html).toMatch(/<button[^>]*>CRIAR<\/button>/u);
+      expect(html).not.toMatch(/<button[^>]+disabled=""[^>]*>CRIAR<\/button>/u);
       expect(html).not.toContain('Ora 03');
     },
   );
 
-  it('shows concrete trim and technical differences without exposing incompatible direct links', () => {
+  it('keeps technical comparisons and database explanations out of the compact form', () => {
     const html = render({
       status: 'POSSIBLE_DUPLICATE',
       matches: [
@@ -118,7 +118,7 @@ describe('MMV resolution drawer', () => {
         },
       ],
     });
-    expect(html).toContain('BEV44');
-    expect(html).toContain('Compare a versão e a configuração antes de criar');
+    expect(html).not.toContain('Compare a versão');
+    expect(html).not.toMatch(/Possível duplicidade|Identidade inexistente|MMV|powertrain/u);
   });
 });

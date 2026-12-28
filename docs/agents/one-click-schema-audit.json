@@ -1,0 +1,16 @@
+{
+  "ora": {
+    "id": 1173,
+    "mmvId": null,
+    "specs": 151,
+    "modelYear": 2027
+  },
+  "policy": 696,
+  "migrations": [
+    {
+      "name": "qa_one_click_reconciliation",
+      "version": "20261228012311"
+    }
+  ],
+  "archiveChecksum": "134d32179e1ed3a1d66cf4f8105cf87e"
+}

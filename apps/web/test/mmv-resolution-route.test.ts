@@ -66,7 +66,10 @@ describe('QA MMV resolution endpoint', () => {
     const response = await POST(
       new Request('https://qa.test/api/admin/agents/mmv-resolution', {
         method: 'POST',
-        headers: { origin: 'https://qa.test', 'Content-Type': 'application/json' },
+        headers: {
+          origin: 'https://compra-carqa.up.railway.app',
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({ findingId: fid, command }),
       }),
     );
@@ -102,7 +105,10 @@ describe('QA MMV resolution endpoint', () => {
     const response = await POST(
       new Request('https://qa.test/api/admin/agents/mmv-resolution', {
         method: 'POST',
-        headers: { origin: 'https://qa.test', 'Content-Type': 'application/json' },
+        headers: {
+          origin: 'https://compra-carqa.up.railway.app',
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({ findingId: fid, actorId: 'forged', command }),
       }),
     );
@@ -124,11 +130,43 @@ describe('QA MMV resolution endpoint', () => {
       });
     expect((await POST(request('https://other.test', 'CREATE'))).status).toBe(403);
     mocks.commit.mockResolvedValueOnce({ action: 'REJECT' });
-    expect((await POST(request('https://qa.test', 'REJECT'))).status).toBe(200);
+    expect((await POST(request('https://compra-carqa.up.railway.app', 'REJECT'))).status).toBe(200);
     mocks.commit.mockClear();
-    expect((await POST(request('https://qa.test', 'DEFER'))).status).toBe(400);
+    expect((await POST(request('https://compra-carqa.up.railway.app', 'DEFER'))).status).toBe(400);
     vi.stubEnv('APP_ENV', 'production');
-    expect((await POST(request('https://qa.test', 'CREATE'))).status).toBe(404);
+    expect((await POST(request('https://compra-carqa.up.railway.app', 'CREATE'))).status).toBe(404);
+    expect(mocks.commit).not.toHaveBeenCalled();
+  });
+  it('accepts the fixed public QA origin behind Railway but never trusts forwarded headers', async () => {
+    const request = (origin?: string, extra = {}) =>
+      new Request('http://web.railway.internal:8080/api/admin/agents/mmv-resolution', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...extra, ...(origin ? { origin } : {}) },
+        body: JSON.stringify({ findingId: fid, command }),
+      });
+    mocks.commit.mockResolvedValue({ action: 'CREATE' });
+    expect((await POST(request('https://compra-carqa.up.railway.app'))).status).toBe(200);
+    mocks.commit.mockClear();
+    expect(
+      (
+        await POST(
+          request('https://evil.test', {
+            'x-forwarded-host': 'compra-carqa.up.railway.app',
+            'x-forwarded-proto': 'https',
+          }),
+        )
+      ).status,
+    ).toBe(403);
+    expect((await POST(request(undefined, { host: 'compra-carqa.up.railway.app' }))).status).toBe(
+      403,
+    );
+    expect(
+      (
+        await POST(
+          request('https://compra-carqa.up.railway.app', { 'sec-fetch-site': 'cross-site' }),
+        )
+      ).status,
+    ).toBe(403);
     expect(mocks.commit).not.toHaveBeenCalled();
   });
 });

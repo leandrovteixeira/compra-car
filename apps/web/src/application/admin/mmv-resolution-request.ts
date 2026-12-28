@@ -50,6 +50,9 @@ export function parseMmvCommand(value: unknown): MmvResolutionCommand | null {
     input.findingFingerprint.length > 4000 ||
     typeof input.contextToken !== 'string' ||
     input.contextToken.length > 200 ||
+    (input.selectionToken != null &&
+      (typeof input.selectionToken !== 'string' ||
+        !/^[a-f0-9]{32}$/u.test(input.selectionToken))) ||
     !Array.isArray(input.evidenceIds) ||
     input.evidenceIds.length > 30 ||
     !input.evidenceIds.every(mmvUuid)
@@ -69,6 +72,7 @@ export function parseMmvCommand(value: unknown): MmvResolutionCommand | null {
     contextToken: input.contextToken,
     idempotencyKey: input.idempotencyKey,
     mmvId: mmvUuid(input.mmvId) ? input.mmvId : null,
+    selectionToken: typeof input.selectionToken === 'string' ? input.selectionToken : null,
     confirmed: input.confirmed === true,
     distinctConfirmed: input.distinctConfirmed === true,
     sameProductConfirmed: input.sameProductConfirmed === true,
@@ -80,22 +84,17 @@ export function parseMmvCommand(value: unknown): MmvResolutionCommand | null {
 export const mmvResolutionMessages: Readonly<Record<string, string>> = {
   MMV_REVIEW_NOT_ACTIVE:
     'Esta revisão não está mais ativa. Atualize a fila para conferir seu estado atual.',
-  MMV_REVIEW_STALE: 'O produto ou a evidência mudou. Atualize o contexto e confira novamente.',
-  MMV_EXACT_EXISTS: 'Já existe MMV equivalente ou alias confirmado. Selecione VINCULAR MMV.',
-  MMV_TARGET_INCOMPATIBLE:
-    'O MMV selecionado não corresponde à identidade comercial e técnica validada.',
-  MMV_PRODUCT_INCOMPATIBLE: 'Marca e modelo precisam corresponder ao produto atual.',
+  MMV_REVIEW_STALE: 'O cadastro mudou. Atualize a revisão e confira novamente.',
+  MMV_EXACT_EXISTS: 'Este veículo já existe. Atualize a busca.',
+  MMV_TARGET_INCOMPATIBLE: 'Confira se marca, modelo e versão correspondem ao veículo selecionado.',
+  MMV_PRODUCT_INCOMPATIBLE: 'Confira marca e modelo do cadastro atual.',
   MMV_PRODUCT_CONFLICT:
-    'Outro produto já está associado a esse MMV e ano-modelo. O vínculo exige revisão do conflito.',
-  MMV_OFFICIAL_REFERENCE_REQUIRED:
-    'Selecione uma evidência oficial ou informe a referência oficial conferida.',
-  MMV_CONFIRMATION_REQUIRED:
-    'Confirme a identidade com base nas fontes e registre uma justificativa de pelo menos 20 caracteres.',
-  MMV_DISTINCT_CONFIRMATION_REQUIRED:
-    'Confirme e justifique por que esta versão comercial é distinta dos candidatos existentes.',
-  MMV_PRODUCT_CORRECTION_REQUIRED:
-    'Confirme nas fontes que o nome corrigido identifica a mesma versão e configuração do produto atual.',
-  MMV_PRODUCT_ALREADY_LINKED: 'Este produto já possui vínculo MMV. Atualize a fila.',
+    'Já existe outro cadastro desta versão no mesmo ano-modelo. Confira os registros.',
+  MMV_OFFICIAL_REFERENCE_REQUIRED: 'Confira a fonte para resolver esta inconsistência.',
+  MMV_CONFIRMATION_REQUIRED: 'Confira marca, modelo e versão antes de confirmar.',
+  MMV_DISTINCT_CONFIRMATION_REQUIRED: 'Confira se esta é uma versão comercial diferente.',
+  MMV_PRODUCT_CORRECTION_REQUIRED: 'Confira marca, modelo e versão antes de confirmar a alteração.',
+  MMV_PRODUCT_ALREADY_LINKED: 'Este cadastro já foi atualizado. Atualize a fila.',
   MMV_REVIEW_ALREADY_DECIDED: 'Esta identidade já foi decidida. Atualize a fila.',
-  MMV_OPERATOR_NOT_AUTHORIZED: 'Operador sem permissão para resolver MMV.',
+  MMV_OPERATOR_NOT_AUTHORIZED: 'Você não tem permissão para concluir esta revisão.',
 };

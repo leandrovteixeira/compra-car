@@ -41,7 +41,9 @@ export interface MmvResolutionContext {
 
 export type MmvMatchKind = 'EXACT' | 'ALIAS' | 'POSSIBLE_DUPLICATE';
 export interface MmvResolutionMatch extends MmvResolutionIdentity {
-  readonly kind?: 'CANONICAL_MM' | 'CANONICAL_MMV';
+  readonly kind?: 'CANONICAL_MM' | 'CANONICAL_MMV' | 'CATALOG_RECORD';
+  readonly selectionToken?: string;
+  readonly modelYear?: number | null;
   readonly level?: 'MM' | 'MMV';
   readonly id: string;
   readonly match: MmvMatchKind;
@@ -69,6 +71,7 @@ export interface MmvResolutionCommand {
   readonly contextToken: string;
   readonly idempotencyKey: string;
   readonly mmvId: string | null;
+  readonly selectionToken?: string | null;
   readonly confirmed: boolean;
   readonly distinctConfirmed: boolean;
   readonly sameProductConfirmed: boolean;

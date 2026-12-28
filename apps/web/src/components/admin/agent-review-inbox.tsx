@@ -587,6 +587,20 @@ function DetailContent({
     selectedSpecId: selectedSpec?.id,
     verifiedConfiguratorAliasSpecId: detail.verifiedConfiguratorAliasSpecId ?? null,
   });
+  if (['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind))
+    return (
+      <div className="rounded-b-lg border border-t-0 border-border bg-surface p-3 sm:p-4">
+        <MmvResolutionControls
+          findingId={detail.findingId}
+          identityKey={
+            typeof row.selectedIdentity?.identityKey === 'string'
+              ? row.selectedIdentity.identityKey
+              : null
+          }
+          onCurrentIdentity={setMmvCurrent}
+        />
+      </div>
+    );
   return (
     <div className="rounded-b-lg border border-t-0 border-[#D6DEE3] bg-[#F6F7F8] p-3 sm:p-4">
       <div className="grid gap-3 xl:grid-cols-[1fr_1fr_1.1fr]">

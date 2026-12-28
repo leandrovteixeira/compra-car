@@ -2360,3 +2360,8 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   VINCULAR/CRIAR/REJEITAR integrados; reconciliação e retomada incremental do Planner.
   Production/Legacy preservados. Homologação operacional e visual PENDENTES.
   Recibos e plano: docs/agents/CANONICAL_IDENTITY_PIPELINE_RESULTS.md.
+- QA · Sprint 28 · Reconciliação simplificada: busca unificada de todos os registros,
+  VINCULAR/CRIAR com aplicação transacional e reutilização automática, sem etapa
+  técnica do operador. POST confia na origem pública QA, preservando CSRF/permissões.
+  Vínculo real de 1173 reservado pelo usuário à própria sessão; aceite PENDENTE.
+  Relatório: docs/agents/ONE_CLICK_RECONCILIATION_RESULTS.md.

@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { MmvResolutionError, MmvResolutionSupabaseAdapter } from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
+import { trustedQaWriteOrigin } from '@/application/admin/trusted-qa-origin';
 import {
   mmvResolutionMessages,
   mmvUuid,
@@ -64,8 +65,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (process.env.APP_ENV !== 'qa') return response({ error: 'Disponível apenas em QA.' }, 404);
   // Same-origin write endpoint. Privileged database access remains in the adapter.
-  if (request.headers.get('origin') !== new URL(request.url).origin)
-    return response({ error: 'Origem inválida.' }, 403);
+  if (!trustedQaWriteOrigin(request)) return response({ error: 'Origem inválida.' }, 403);
   try {
     const { profile } = await requireFeatureIdentity23C('agents', 'write');
     const body = await request.json();
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
       (body.identityKey != null &&
         (typeof body.identityKey !== 'string' || body.identityKey.length > 2000))
     )
-      return response({ error: 'Confira os campos e a justificativa antes de salvar.' }, 400);
+      return response({ error: 'Confira marca, modelo e versão antes de salvar.' }, 400);
     const receipt = await new MmvResolutionSupabaseAdapter(createPrivilegedAdminClient()).commit(
       body.findingId,
       body.identityKey ?? null,

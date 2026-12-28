@@ -22,7 +22,6 @@ export function AdminCanonicalIdentity({
   const [error, setError] = useState('');
   const [selected, setSelected] = useState('');
   const [query, setQuery] = useState('');
-  const [confirmed, setConfirmed] = useState(false);
   const [commandId, setCommandId] = useState('');
   const [token, setToken] = useState('');
   const [contextReady, setContextReady] = useState(!productId);
@@ -65,7 +64,6 @@ export function AdminCanonicalIdentity({
     latest.cancel();
     setLoading(true);
     setSelected('');
-    setConfirmed(false);
     if (contextReady) setError('');
     const timeout = setTimeout(() => {
       if (!identity.brand.trim() || !identity.model.trim() || !identity.version.trim()) {
@@ -100,9 +98,7 @@ export function AdminCanonicalIdentity({
       latest.cancel();
     };
   }, [identity.brand, identity.model, identity.version, query, latest, contextReady]);
-  const exact = search?.status === 'EXACT' || search?.status === 'ALIAS';
-  const ready =
-    !!commandId && contextReady && !loading && !error && !!search && (exact || confirmed);
+  const ready = !!commandId && contextReady && !loading && !error && !!search;
   useEffect(() => onReady(ready), [ready, onReady]);
   const compatible = search?.matches.filter((m) => m.compatible) ?? [];
   const options = compatible.map((m) => ({
@@ -115,20 +111,16 @@ export function AdminCanonicalIdentity({
     <div className="ui-surface mt-4 space-y-2 p-3">
       <input type="hidden" name="canonicalCommandId" value={commandId} />
       <input type="hidden" name="canonicalContextToken" value={token} />
-      <input type="hidden" name="canonicalConfirmed" value={String(confirmed)} />
+      <input type="hidden" name="canonicalConfirmed" value="true" />
       <input type="hidden" name="canonicalTargetId" value={selected} />
       <AdminProductCombobox
-        label="Identidade do cadastro"
+        label="Buscar veículo"
         options={options}
         value={selected}
         remoteResults
-        clearLabel="Limpar identidade"
+        clearLabel="Limpar seleção"
         emptyMessage={
-          loading
-            ? 'Buscando…'
-            : error
-              ? 'Busca indisponível.'
-              : 'Nenhuma identidade compatível encontrada.'
+          loading ? 'Buscando…' : error ? 'Busca indisponível.' : 'Nenhum veículo encontrado.'
         }
         onQueryChange={(value) => {
           const next = options.some((o) => o.displayName === value) ? '' : value;
@@ -150,29 +142,8 @@ export function AdminCanonicalIdentity({
         </p>
       ) : loading ? (
         <p role="status" className="text-xs">
-          Buscando identidades…
+          Buscando veículos…
         </p>
-      ) : exact ? (
-        <p className="text-xs">A identidade existente será reutilizada ao salvar.</p>
-      ) : search ? (
-        <>
-          <p className="text-xs">
-            {search.status === 'POSSIBLE_DUPLICATE'
-              ? 'Há outras versões do modelo. Confira os nomes antes de criar.'
-              : 'Esta identidade ainda não está cadastrada.'}
-          </p>
-          <button
-            type="button"
-            className="ui-button ui-button--secondary"
-            onClick={() => setConfirmed(true)}
-            disabled={confirmed}
-          >
-            {confirmed ? 'Identidade selecionada para criação' : 'CRIAR IDENTIDADE'}
-          </button>
-          <p className="text-xs">
-            A criação e a associação serão aplicadas juntas ao salvar o produto.
-          </p>
-        </>
       ) : null}
     </div>
   );

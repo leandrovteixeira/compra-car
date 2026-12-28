@@ -2732,3 +2732,13 @@ Saúde 200; rotas canônicas protegidas por login. Arquivo checksum
 134d32179e1ed3a1d66cf4f8105cf87e preservado, política 696 SUPERVISED.
 Regressões downstream adicionais: 28 domínio + 24 jobs aprovados. Inspeção
 autenticada e comprovação da cadeia MMV → FIPE/MY/Spec/Price continuam PENDENTES.
+## QA · Sprint 28 · Reconciliação em uma confirmação
+
+Decisão de produto aplicada na branch fix/s28-one-click-reconciliation: busca única
+sem distinção de armazenamento na UX; backend cria/reutiliza e associa na mesma
+transação. CRIAR reutiliza equivalentes. Seleções obsoletas e versões/modelos distintos
+são recusados. POST Railway valida exclusivamente a origem pública confiável QA,
+sem confiar em Host/Forwarded. Preservados policy 696, finanças, arquivo e Legacy.
+Usuário escolheu deixar a transação real de 1173 para sua sessão autenticada:
+vínculo e retomada operacional do Planner PENDENTES; não declarar aceite completo.
+Recibos e roteiro: docs/agents/ONE_CLICK_RECONCILIATION_RESULTS.md.

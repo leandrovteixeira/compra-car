@@ -15,12 +15,6 @@ import { LatestMmvRequest } from '@/application/admin/mmv-resolution-search';
 const endpoint = '/api/admin/agents/mmv-resolution';
 const label = (i: MmvResolutionIdentity) =>
   [i.brand, i.model, i.version].filter(Boolean).join(' · ');
-const statusLabels = {
-  EXACT: 'Correspondência exata',
-  ALIAS: 'Alias confirmado',
-  POSSIBLE_DUPLICATE: 'Possível duplicidade',
-  NONE: 'Identidade inexistente',
-};
 
 export function MmvResolutionControls({
   findingId,
@@ -79,7 +73,7 @@ export function MmvResolutionControls({
     <>
       {(context.availableIdentities?.length ?? 0) > 1 ? (
         <label className="block text-xs">
-          Identidade observada
+          Veículo observado
           <select
             className="ui-field mt-1"
             value={context.selectedIdentityKey ?? ''}
@@ -133,15 +127,12 @@ export function MmvResolutionForm({
   const [receipt, setReceipt] = useState<MmvResolutionReceipt | null>(null);
   const key = useRef<string | null>(null);
   const latest = useMemo(() => new LatestMmvRequest(), []);
-  const options = (search?.matches ?? [])
-    .filter((m) => m.compatible)
-    .map((m) => ({
-      id: m.id,
-      displayName: `${label(m)} · ${statusLabels[m.match]}`,
-      isActive: true,
-      isPublic: true,
-    }));
-  const exact = search?.status === 'EXACT' || search?.status === 'ALIAS';
+  const options = (search?.matches ?? []).map((m) => ({
+    id: m.id,
+    displayName: `${label(m)}${m.modelYear ? ` · MY${m.modelYear}` : ''}`,
+    isActive: true,
+    isPublic: true,
+  }));
   const valid =
     draft.brand.trim() && draft.model.trim() && (!context.product || draft.version.trim());
 
@@ -200,6 +191,7 @@ export function MmvResolutionForm({
       findingFingerprint: context.findingFingerprint,
       idempotencyKey: key.current,
       mmvId: selected || null,
+      selectionToken: search?.matches.find((m) => m.id === selected)?.selectionToken ?? null,
       confirmed: true,
       distinctConfirmed: true,
       sameProductConfirmed: true,
@@ -245,12 +237,12 @@ export function MmvResolutionForm({
         {receipt.action === 'REJECT'
           ? 'Proposta rejeitada. Cadastro preservado.'
           : receipt.action === 'LINK'
-            ? 'Identidade vinculada.'
-            : 'Identidade criada e aplicada.'}
+            ? 'Veículo vinculado.'
+            : 'Cadastro atualizado.'}
       </p>
     );
   return (
-    <div className="ui-form-section space-y-3" aria-label="Resolver identidade">
+    <div className="ui-form-section space-y-3" aria-label="Resolver veículo">
       <p className="text-sm font-semibold">
         {label(context.currentIdentity)}
         {context.product ? ` · MY${context.product.modelYear}` : ''}
@@ -278,7 +270,7 @@ export function MmvResolutionForm({
         ))}
       </fieldset>
       <AdminProductCombobox
-        label="Vincular identidade existente"
+        label="Buscar veículo"
         options={options}
         value={selected}
         remoteResults
@@ -289,7 +281,7 @@ export function MmvResolutionForm({
             ? 'Buscando…'
             : searchError
               ? 'Busca indisponível.'
-              : 'Nenhuma identidade compatível encontrada.'
+              : 'Nenhum veículo encontrado.'
         }
         onChange={setSelected}
         onQueryChange={(value) => {
@@ -307,41 +299,14 @@ export function MmvResolutionForm({
         </p>
       ) : searching ? (
         <p role="status" className="text-xs">
-          Buscando identidades…
+          Buscando...
         </p>
-      ) : search ? (
-        <p role="status" className="text-xs">
-          {statusLabels[search.status]}
-          {exact ? '. Selecione a identidade para vincular.' : ''}
-        </p>
-      ) : null}
-      {search?.matches
-        .filter((m) => !m.compatible)
-        .map((m) => (
-          <p className="text-xs text-text-secondary" key={m.id}>
-            {label(m)}
-            {m.propulsion ? ` · ${m.propulsion}` : ''}
-            {m.powertrain ? ` · ${m.powertrain}` : ''}
-            {m.bodyStyle ? ` · ${m.bodyStyle}` : ''} · Compare a versão e a configuração antes de
-            criar.
-          </p>
-        ))}
-      {search?.productContexts?.length ? (
-        <details className="text-xs">
-          <summary className="cursor-pointer">Produtos existentes como contexto</summary>
-          {search.productContexts.map((p) => (
-            <p key={p.id}>
-              {p.brand} · {p.model} · {p.version} · MY{p.modelYear} ·{' '}
-              {p.canonical ? 'Produto associado' : 'Produto sem identidade canônica vinculada'}
-            </p>
-          ))}
-        </details>
       ) : null}
       <details className="text-xs">
         <summary className="cursor-pointer">Ver evidências</summary>
         <p className="mt-2">
           Proposta observada: {label(context.agentIdentity)}. Confira as fontes antes de decidir a
-          identidade.
+          revisão.
         </p>
         {context.evidence.map((e) => (
           <div className="mt-2" key={e.id}>
@@ -378,7 +343,7 @@ export function MmvResolutionForm({
         <button
           type="button"
           className="ui-button ui-button--secondary"
-          disabled={saving || blocked || searching || !search || exact || !valid}
+          disabled={saving || blocked || searching || !search || !valid}
           onClick={() => void decide('CREATE')}
         >
           CRIAR

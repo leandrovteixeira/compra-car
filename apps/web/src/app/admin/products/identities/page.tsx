@@ -16,7 +16,7 @@ export default async function CanonicalModelsPage() {
       <Link className="ui-button ui-button--ghost" href="/admin/products">
         Voltar ao cadastro
       </Link>
-      <h1 className="text-xl font-semibold">Modelos e identidades</h1>
+      <h1 className="text-xl font-semibold">Modelos e versões</h1>
       <p className="text-sm">
         Um modelo pode existir antes de suas versões comerciais e anos-modelo.
       </p>
