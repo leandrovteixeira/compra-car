@@ -2742,3 +2742,8 @@ sem confiar em Host/Forwarded. Preservados policy 696, finanças, arquivo e Lega
 Usuário escolheu deixar a transação real de 1173 para sua sessão autenticada:
 vínculo e retomada operacional do Planner PENDENTES; não declarar aceite completo.
 Recibos e roteiro: docs/agents/ONE_CLICK_RECONCILIATION_RESULTS.md.
+Post-deploy da simplificação: bc76410f / ce0d5c5f SUCCESS em QA, health 200,
+login obrigatório, Flight 696 SUPERVISED. Snapshot protegido e arquivo inalterados.
+Migração 20261228013329 permite REJEITAR com campos apagados sem alterar cadastro.
+1173 sem vínculo, MY2027/151 Specs preservados. Usuário executará a decisão real;
+transação operacional, retomada real do Planner e inspeção autenticada PENDENTES.

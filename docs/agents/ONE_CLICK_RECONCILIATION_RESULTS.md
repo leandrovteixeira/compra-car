@@ -16,6 +16,7 @@ foi executada pelo agente. Testes com rollback não substituem essa comprovaçã
   Uma corrida de criação não exige outra etapa de canonicalização do operador.
 - REJEITAR registra a decisão sem editar/excluir o cadastro; a supressão por
   evidência/contexto inalterado permanece.
+  Usa o contexto atual mesmo se o operador apagou os campos editáveis.
 - Outros registros são associados somente com marca/modelo/versão exatos, um único
   registro naquele MY e ausência de outro vínculo nesse MY. Limite de dez por
   transação; colisões permanecem pendentes. Nenhum produto é criado ou mesclado.
@@ -92,7 +93,8 @@ de uma função/recibo de replanejamento.
 ## Operação protegida e reversão
 
 Migrações QA: 20261228012311 (fluxo), 20261228012333/356 (probe removido),
-20261228012620 (aliases). Política 696, cinco marcas ON, Ford OFF, quatro janelas/dia,
+20261228012620 (aliases), 20261228013329 (rejeição independente dos campos).
+Política 696, cinco marcas ON, Ford OFF, quatro janelas/dia,
 Gate, budgets, UNKNOWN e concorrência global preservados. Arquivo checksum
 134d32179e1ed3a1d66cf4f8105cf87e preservado. Production e Legacy intocados.
 
@@ -100,3 +102,17 @@ Worker permanece no SHA 87701bb0; não requer nova publicação. A reversão do 
 pode repinar eb24f3e3. Para restaurar a busca antiga, uma migração não destrutiva
 deve fazer qa_mmv_resolution_search retornar qa_canonical_identity_search novamente.
 Não remover registros, vínculos, proveniência, arquivo nem índices/tabelas do catálogo.
+
+## Publicação final
+
+Web bc76410f / deployment ce0d5c5f: SUCCESS, health 200, rotas administrativas
+sem sessão redirecionam ao login (307). Startup confirma revision=696 SUPERVISED.
+Worker mantido. O drawer móvel não fecha ao usar campos, teclado ou opções do
+autocomplete em portal; os rótulos técnicos foram removidos também da lista.
+Uma publicação intermediária e14f foi recusada pelo guard de SHA durante a troca;
+a versão final passou o guard. Nenhum bypass foi adicionado.
+
+Auditoria final: todos os checksums do snapshot protegido iguais ao preflight,
+arquivo intacto e 1173 ainda sem vínculo, MY2027, 151 Specs, revisão ativa.
+Recibo: one-click-deployment.json. A transação real e sua retomada do Planner
+continuam PENDENTES para a sessão do usuário; inspeção visual não foi simulada.

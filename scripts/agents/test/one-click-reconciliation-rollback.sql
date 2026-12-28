@@ -58,6 +58,16 @@ begin
  results:=public.qa_mmv_resolution_search('43003708-0fac-45e5-8402-6c43d9d916aa',null,actor,ctx->'currentIdentity','Ora');
  select value into hit from jsonb_array_elements(results->'matches') where value->>'id'=public.qa_reconciliation_record_id(1173)::text;
  if hit is null then raise exception 'ORA_SEARCH_MISSING_1173';end if;
+ -- A rejection remains possible even after clearing all editable identity fields.
+ select to_jsonb(p) into before_reject from public.products p where id=1173;
+ begin
+  perform public.qa_mmv_resolution_commit('43003708-0fac-45e5-8402-6c43d9d916aa',null,actor,
+   jsonb_build_object('action','REJECT','identity','{"brand":"","model":"","version":""}'::jsonb,
+    'contextToken',ctx->>'contextToken','findingFingerprint',ctx->>'findingFingerprint','idempotencyKey',gen_random_uuid()));
+  if before_reject is distinct from(select to_jsonb(p) from public.products p where id=1173) then raise exception 'REJECT_CHANGED_1173';end if;
+  raise exception using errcode='P0998',message='ROLLBACK_REJECT_FIXTURE';
+ exception when sqlstate 'P0998' then null;
+ end;
  caught:=false;
  begin perform public.qa_canonical_identity_apply(ctx->'currentIdentity'||'{"model":"Ora 03"}','LINK',(hit->>'id')::uuid,actor,
   jsonb_build_object('origin','CONTROLLED_ROLLBACK','selectionToken',hit->>'selectionToken'),gen_random_uuid());
