@@ -1,0 +1,42 @@
+{
+  "environment": "QA",
+  "supabaseProject": "shfsjyjxmgwnlexmdkcs",
+  "railwayProject": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "policy": {"revision":696,"mode":"SUPERVISED","enabledBrands":5,"dailyFrequency":4},
+  "deployments": {
+    "worker": {"commit":"5842b8eb9b82d278ae0400b5f5212f923623177a","deployment":"cbac3619-e58f-45b7-8cd5-60af32063785","status":"SUCCESS"},
+    "web": {"commit":"e8e65098717ebae04d00876072cbf9b6e3a97672","deployment":"84bbcf0d-ced9-4c9e-a1ba-fab4f6fda5bb","status":"SUCCESS","healthHttpStatus":200,"anonymousEditorHttpStatus":307}
+  },
+  "manualFipe": {
+    "productId":1173,"mmvId":"5295d751-b3a7-49f8-9f7b-e0a019bddf34","requestedCode":"096018-7",
+    "jobId":"64cf1be7-20ba-4207-af89-4709f46979a7","runId":"96043725-f514-4c34-b378-bc350868268f",
+    "outcome":"REVIEW_REQUIRED","requests":2,"candidateObservations":1,"valuationObservations":1,"aiCalls":0,"costUsd":0,
+    "provider":"parallelum-v2","officialValidated":false,"operatorReferenceAttached":true,
+    "observed":{"brand":"GWM","model":"Ora 05","modelYear":2027,"fuel":"Elétrico","referencePeriod":"dezembro de 2026","valuationBrl":139809},
+    "candidateId":"c6bd537c-912f-41cb-a6ae-eb5a9da3b4e6","findingId":"de91fd90-9b53-4d8a-b0bb-5499a1d81b6f","decision":"PENDING","duplicateFindings":0,
+    "concurrentRequestProof":{"jobId":"ce1930ce-79e0-435f-a629-b9a2946a52aa","sameJobReturned":true,"secondDeduplicated":true}
+  },
+  "watcher": {
+    "articleId":"49c69109-a1e0-4302-940d-c8fde4f2dd76","revisionId":"7b3c1447-37a0-4992-bbbe-8c51e49efcdd",
+    "originalAiResult":{"newVersionEvent":true,"launches":0,"rejectedClaims":1},
+    "sourceJobId":"f7cd623c-7a04-446a-87be-1d838c17107a","officialHttpRequests":2,"httpStatuses":[200,200],
+    "snapshots":["abe03923-0b8a-4c43-a9fa-61d848c51559","162f814c-0994-43b5-b381-9bd9cc261c31"],
+    "brandJobId":"60930509-ecf1-42a6-b4da-12161ad17dfb","mmvJobId":"614e615c-5ed6-4e23-ab7d-3d56386d4d22",
+    "findingId":"a90c0f66-3351-4c26-9ac5-fe7397c03c97","commercialVersion":"BEV45","modelYear":null,
+    "destination":"MMV_REVIEW_REQUIRED","aiCalls":0,"costUsd":0,"sameRequestDeduplicated":true,
+    "automaticCanonicalMmvsCreated":0,"automaticProductsCreated":0
+  },
+  "decisionRegression": {
+    "transactionRolledBack":true,"humanDecisionCommitted":false,"reusedExistingProduct":true,"productId":1173,"modelYear":2027,"productsAfterReconciliation":1,
+    "specReason":"SPEC_SOURCE_NOT_APPLICABLE","priceEligible":true,"priceReason":"PRICE_COMPACT_PERMIT_REQUIRED",
+    "finalConfirmedMappings":0,"finalCanonicalModelYears":0,"finalFipeDecision":"PENDING"
+  },
+  "validation": {
+    "workerTypecheckTasksPassed":9,"webTypecheckTasksPassed":9,"workerRootBuild":"PASS","webRootBuild":"PASS",
+    "focusedCoreTestsPassed":27,"focusedManualAndYearTestsPassed":17,"webActionTestsPassed":9,
+    "workerGeneralTests":{"passed":1643,"failed":11},"webGeneralTests":{"passed":1121,"failed":9},
+    "workerGeneralLintErrors":7,"webGeneralLintWarnings":55,"workerGeneralFormatDivergences":411,"webGeneralFormatDivergences":221,
+    "criticalSupabaseIssues":0,"browserInspection":"UNAVAILABLE_HOST"
+  },
+  "productionChanged":false,"legacyChanged":false
+}

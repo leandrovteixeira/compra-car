@@ -27,4 +27,3 @@ begin
 end $$;
 revoke all on function public.qa_request_fipe_with_reference(bigint,text,uuid,text) from public,anon,authenticated;
 grant execute on function public.qa_request_fipe_with_reference(bigint,text,uuid,text) to service_role;
-

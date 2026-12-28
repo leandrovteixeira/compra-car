@@ -2695,3 +2695,7 @@ em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
   slot ocupado e continuidade por código sem exclusividade entre MMVs. Handoff
   Watcher aceita fontes oficiais adicionais sob raiz aprovada. Execução real
   produziu candidato revisável Ora 05/MY2027; nenhuma decisão foi inventada.
+- QA · 28/12/2026 · Entrega FIPE/Watcher publicada e exercitada com dados reais:
+  um candidato FIPE revisável e um finding BEV45. Regressão transacional comprovou
+  reuso do produto 1173/MY2027 e replanejamento independente de Spec/Price, sem
+  confirmar decisão do operador. Recibos em docs/agents/receipts/S28_FIPE_RECOVERY_QA.json.

@@ -28,4 +28,3 @@ begin
 end $$;
 revoke all on function public.qa_request_watcher_version_sources(uuid,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.qa_request_watcher_version_sources(uuid,jsonb,uuid) to service_role;
-

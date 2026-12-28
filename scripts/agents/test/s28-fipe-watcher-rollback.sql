@@ -1,5 +1,96 @@
 -- QA rollback. Preserve all jobs, findings and audit history.
 begin;
+CREATE OR REPLACE FUNCTION public.qa_s28k_dependencies(p qa_execution_policy_revisions)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+ x record; m public.catalog_mmvs; c public.agent_fipe_model_year_candidates;
+ j public.agent_jobs; rid uuid; fid uuid; yid uuid; pid bigint; result jsonb; k text; node text;
+begin
+ if p.paused or p.mode not in ('SUPERVISED','AUTONOMOUS')
+ or not pg_try_advisory_xact_lock(hashtextextended('qa_s28e_claim',0))
+ or public.qa_s28_fipe_batch_open(p) or p.profiles#>>'{priceBatch,status}'='OPEN'
+ or exists(select from public.agent_jobs where status='RUNNING')
+ or exists(select from public.watcher_schedule_jobs where status='RUNNING')
+ or not exists(select from public.profiles where id=p.actor_id and status='active' and lower(role::text) in ('admin','master'))
+ then return; end if;
+ for x in select * from public.qa_s28k_fipe_years() q
+ where public.qa_s28_brand_policy_reason(p,q.brand,'PRODUCT_YEAR',false)='ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK'
+ order by q.event_key nulls last,q.yr desc,q.candidate loop
+  begin
+   j.job_type:='PRODUCT_YEAR'; j.brand:=x.brand;
+   k:=md5(jsonb_build_array('FIPE_MY',x.candidate,x.history_id)::text);
+   if not public.qa_s28e_open(p,j) or exists(select from public.agent_jobs a where a.market='BR'
+     and a.job_type='PRODUCT_YEAR' and coalesce(a.input->>'mmvId',a.input#>>'{s28Planner,target,mmvId}')=x.mid::text
+     and (a.status in ('QUEUED','RUNNING') or a.input#>>'{s28Planner,scopeKey}'=k
+      or (a.status='FAILED' and a.completed_at+interval '1 millisecond'*
+        coalesce((p.profiles#>>'{brandPlanner,limitsByStage,PRODUCT_YEAR,retryDelayMs}')::int,60000)>now())))
+   then continue;end if;
+   perform 1 from public.qa_budget_policy where singleton for update nowait;
+   if p.version is distinct from (select max(version) from public.qa_execution_policy_revisions) then return;end if;
+   select * into strict m from public.catalog_mmvs where id=x.mid for update nowait;
+   select * into strict c from public.agent_fipe_model_year_candidates where id=x.candidate for update nowait;
+   perform 1 from public.catalog_mmv_fipe_mappings where mmv_id=m.id for share nowait;
+   perform 1 from public.agent_fipe_valuation_history where id=x.history_id for share nowait;
+   node:='my:mmv:'||m.id;
+   perform 1 from public.agent_dependency_nodes where node_key=node for update nowait;
+   if not exists(select from public.qa_s28k_fipe_years() where candidate=c.id and history_id=x.history_id)
+   then continue;end if;
+   -- Revalidate under the MMV lock, including historical and unlinked identities.
+   if x.yr<=public.qa_s28l_catalog_max(m.id) then continue;end if;
+   if exists(select from public.products pr where pr.model_year=x.yr and (pr.mmv_id=m.id or
+     (public.qa_s28f_key(pr.brand)=public.qa_s28f_key(m.brand) and upper(pr.model)=upper(m.model)
+      and upper(pr.version)=upper(m.official_version_label)))) then continue;end if;
+   insert into public.agent_jobs(job_type,status,market,brand,input,created_by)
+   values('PRODUCT_YEAR','QUEUED','BR',m.brand,jsonb_build_object('provider','fipe-reference',
+    'mmvId',m.id,'modelYear',x.yr,'candidateId',c.id,'historyId',x.history_id,'dependencyEvent',x.event_key,
+    'fipeCode',c.fipe_code,'referenceYear',c.reference_year,'referenceMonth',c.reference_month,'source',c.source_url,
+    's28Planner',jsonb_build_object('origin','S28B_BRAND_PLANNER','reason','FIPE_EXACT_MY',
+     'scopeKey',k,'evidenceVersion',k,'policyRevision',p.version,'maximumProviderCalls',0,'maximumUsd',0,
+     'target',jsonb_build_object('mmvId',m.id,'modelYear',x.yr,'model',m.model,'version',m.official_version_label))),
+     p.actor_id) returning * into j;
+   update public.agent_jobs set status='RUNNING',claimed_at=now() where id=j.id;
+   rid:=gen_random_uuid(); fid:=gen_random_uuid();
+   insert into public.agent_runs(id,agent_type,status,market,brand,provider,run_mode,schema_version,
+    started_at,completed_at,input,summary,created_by)
+   values(rid,j.job_type,'COMPLETED','BR',m.brand,'fipe-reference','FIPE_EXACT_MY','28K.1',
+    now(),now(),j.input||jsonb_build_object('jobId',j.id),'{}',p.actor_id);
+   insert into public.agent_findings(id,run_id,finding_type,fingerprint,subject_key,title,requires_review,subject,payload)
+   values(fid,rid,'NEW_PRODUCT_YEAR',encode(sha256(convert_to(k,'UTF8')),'hex'),m.id::text,
+    'Ano-modelo comprovado pela FIPE',false,j.input#>'{s28Planner,target}',j.input);
+   insert into public.agent_evidence(id,finding_id,source_type,source_url,excerpt,evidence_fingerprint,metadata,captured_at)
+    select gen_random_uuid(),fid,'FIPE',source_url,fipe_model_label||' MY '||model_year,
+     encode(sha256(convert_to(k,'UTF8')),'hex'),j.input,fetched_at from public.agent_fipe_valuation_history where id=x.history_id;
+   insert into public.catalog_mmv_model_years(mmv_id,model_year,status,source_finding_id,last_confirmed_finding_id)
+    values(m.id,x.yr,'ACTIVE',fid,fid) returning id into yid;
+   insert into public.products(brand,model,version,model_year,is_active,is_public,mmv_id)
+    values(m.brand,m.model,m.official_version_label,x.yr,true,false,m.id) returning id into pid;
+   update public.agent_fipe_model_year_candidates set decision='ACCEPT',reviewed_at=now()
+    where id=c.id and decision='PENDING' and reviewed_by is null;
+   if not found then raise exception 'STALE_FIPE_MY'; end if;
+
+   result:=jsonb_build_object('mmvId',m.id,'canonicalId',yid,'findingId',fid,'modelYear',x.yr,'productId',pid,
+     'humanDecision',false,'jobId',j.id,'runId',rid,'dependencyEvent',x.event_key,'candidateId',c.id,
+     'aiCalls',0,'totalTokens',0,'estimatedCostUsd',0,'method','FIPE_EXACT_MY');
+   update public.agent_runs set summary=result where id=rid;
+   insert into public.agent_dependency_nodes(node_key,entity_kind,entity_ref,state)
+    values(node,'MODEL_YEAR',m.id::text,'APPLIED') on conflict(node_key)
+    do update set state='APPLIED',updated_at=now(),revision=agent_dependency_nodes.revision+1;
+   insert into public.agent_dependency_events(event_key,node_key,event_type,payload)
+    values('fipe-my:'||c.id,node,'CANONICAL_APPLIED',result);
+   update public.agent_jobs set input=jsonb_set(input,'{automaticCanonicalReceipt}',result) where id=j.id;
+   perform public.complete_agent_job(j.id,rid);
+   return;
+  exception when lock_not_available or deadlock_detected then continue;
+  when integrity_constraint_violation then
+   -- Preserve the event and continue polling unrelated work.
+   raise warning 'FIPE_MY_CONSTRAINT candidate=% state=%',x.candidate,sqlstate;
+  end;
+ end loop;
+end $function$
+
 CREATE OR REPLACE FUNCTION public.qa_s28k_fipe_years()
  RETURNS TABLE(candidate uuid, mid uuid, yr integer, brand text, event_key text, history_id bigint)
  LANGUAGE sql

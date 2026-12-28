@@ -37,5 +37,3 @@ do $$ declare src text;anchor text;begin
  if strpos(src,anchor)=0 then raise exception 'FIPE_SHARED_CODE_GUARD_DRIFT';end if;
  execute replace(src,anchor,'and other.mmv_id=m.id and other.fipe_code<>a.fipe_code');
 end $$;
-
-

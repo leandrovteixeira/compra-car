@@ -151,3 +151,44 @@ First worker deployment `ce8cf0b4-f281-4998-8d3f-74733dd97da0` / SHA `544faa96`
 succeeded. Supabase migrations are named with the actual server-assigned versions
 after application; local filenames are synchronized. Final continuation deploy
 and official-source handoff receipts are recorded after execution.
+## Final operational receipts
+
+[Machine-readable receipts](receipts/S28_FIPE_RECOVERY_QA.json) distinguish committed
+observations from rolled-back decision tests. Worker `cbac3619` / SHA `5842b8eb`
+and web `84bbcf0d` / SHA `e8e65098` are SUCCESS. Web `/api/health` returns 200;
+anonymous editor access redirects to login (307). The SHA argument of the existing
+web preflight was updated to the deployed SHA; the verifier was not disabled.
+For web rollback, first restore the startup argument to the rollback SHA, then
+redeploy that SHA. Flight policy remains 696, SUPERVISED, five brands, 4/day.
+
+Real FIPE job `64cf1be7-20ba-4207-af89-4709f46979a7`, run
+`96043725-f514-4c34-b378-bc350868268f`: two requests, one candidate, one actual
+valuation, REVIEW_REQUIRED and no AI cost. The supplied official reference is
+additive evidence with operator/date and no automatic official verification.
+
+Real official-source recovery `f7cd623c-7a04-446a-87be-1d838c17107a` read both
+GWM news URLs with HTTP 200. Both semantic events became RELEVANT/CONSUMED.
+Brand job `60930509-ecf1-42a6-b4da-12161ad17dfb` completed and handed off to
+MMV job `614e615c-5ed6-4e23-ab7d-3d56386d4d22`, which created exactly one
+BEV45 NEW_VERSION finding `a90c0f66-3351-4c26-9ac5-fe7397c03c97`. No MY,
+canonical BEV45 or product was created. Repeating the request returned the same
+completed source job. The short attachment article supplied a literal BEV45
+label; full raw source hashes/snapshots remain distinct and preserved.
+
+The decision regression found two old guards that skipped an already-existing
+MY/product. Migration `qa_s28_fipe_existing_my_reuse` now permits equality only
+to reconcile exactly one active product already linked to the same MMV. Older
+years and ambiguous/unlinked products remain blocked. The real-case test
+`scripts/agents/test/s28-fipe-existing-my-proof.sql` passed with ROLLBACK: valid
+mapping decision -> canonical MY2027 -> product 1173 reused, count remains one.
+Spec was separately blocked by SPEC_SOURCE_NOT_APPLICABLE; Price was eligible
+but required its existing compact permit. No paid job or permit was fabricated.
+After rollback, the actual candidate remains PENDING, with zero confirmed maps
+and zero newly committed canonical MYs. No operator decision was committed.
+
+Seven QA migrations are applied with synchronized local filenames. Rollback now
+restores nine pre-change function definitions and removes only new helpers.
+Modified implementation lint and selected new-file formatting pass. Full-suite
+failures and older formatting/warnings remain disclosed above. Visual acceptance
+and the operator's actual decisions remain pending; implementation and real
+operational request/handoff were exercised in QA.

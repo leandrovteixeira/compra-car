@@ -3113,3 +3113,12 @@ MSRP, remove exclusividade comercial de código e exige decisão por MMV.
 Watcher original gerou monitor 26b59fe3; links oficiais podem ser acrescentados
 como evidência auditada quando o HTML da central é incompleto. Ver relatório
 S28_FIPE_DISCOVERY_RECOVERY.md para recibos, validações e pendências.
+## QA · 28/12/2026 · Recibos finais Sprint 28 FIPE/Watcher
+
+Worker cbac3619 (5842b8eb) e web 84bbcf0d (e8e65098) publicados com sucesso.
+Investigação FIPE com referência do operador concluiu REVIEW_REQUIRED; valuation
+separada de MSRP. Watcher -> Brand -> MMV gerou um único finding BEV45 a90c0f66,
+sem MY/produto automático. Ensaio real de decisão/replanejamento foi revertido:
+MY2027 reconciliado reutilizando 1173; Spec e Price respeitaram bloqueios próprios.
+Decisão FIPE real segue PENDING e nenhum mapping foi confirmado. Health web 200;
+política 696/cinco marcas/4x dia preservadas. Recibos JSON e rollback no relatório.

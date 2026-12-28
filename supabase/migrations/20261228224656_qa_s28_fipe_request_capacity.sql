@@ -7,4 +7,3 @@ do $$ declare src text;anchor text;begin
  execute replace(src,anchor,$new$and (j.status='QUEUED' or (not exists(select from public.agent_jobs other where other.status='RUNNING' and other.id<>j.id)
  and not exists(select from public.watcher_schedule_jobs where status='RUNNING')))$new$);
 end $$;
-
