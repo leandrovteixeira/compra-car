@@ -589,7 +589,10 @@ function DetailContent({
   });
   if (['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind))
     return (
-      <div className="rounded-b-lg border border-t-0 border-border bg-surface p-3 sm:p-4">
+      <div
+        data-review-controls
+        className="rounded-b-lg border border-t-0 border-border bg-surface p-3 sm:p-4"
+      >
         <MmvResolutionControls
           findingId={detail.findingId}
           identityKey={
@@ -1663,6 +1666,7 @@ export function AgentReviewInbox({
   }, [expanded, selectedFindingId, selectedIsFipe, selectedIsSource]);
   const toggle = (id: string) => setExpanded((prev) => (prev === id ? null : id));
   const onKey = (event: React.KeyboardEvent, caseId: string) => {
+    if (event.target !== event.currentTarget) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       toggle(caseId);
@@ -1766,8 +1770,12 @@ export function AgentReviewInbox({
                       </p>
                     ) : null}
                   </td>
-                  <td className="min-w-0 px-2.5 py-3" title={row.title}>
-                    <p className="break-words font-medium">{row.title}</p>
+                  <td className="min-w-0 px-2.5 py-3">
+                    <p className="break-words font-medium">
+                      {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
+                        ? 'Conferir veículo'
+                        : row.title}
+                    </p>
                   </td>
                   <td
                     className="px-2.5 py-3 font-semibold tabular-nums"
@@ -1792,7 +1800,9 @@ export function AgentReviewInbox({
                   </td>
                   <td className="min-w-0 px-2.5 py-3">
                     <p className="whitespace-normal break-words text-[11px] leading-4 font-medium">
-                      {row.recommendation}
+                      {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
+                        ? 'Conferir marca, modelo e versão'
+                        : row.recommendation}
                     </p>
                   </td>
                 </tr>
@@ -1822,7 +1832,12 @@ export function AgentReviewInbox({
               aria-expanded={expanded === row.caseId}
               aria-label={`Abrir detalhes de ${row.brand} ${row.model} ${row.version}`}
               onClick={(e) => {
-                if (!(e.target as HTMLElement).closest('a,summary,details')) toggle(row.caseId);
+                if (
+                  !(e.target as HTMLElement).closest(
+                    'a,summary,details,input,button,select,textarea,[data-review-controls]',
+                  )
+                )
+                  toggle(row.caseId);
               }}
               onKeyDown={(e) => onKey(e, row.caseId)}
               className="cursor-pointer px-3 py-3 hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]"
@@ -1835,7 +1850,11 @@ export function AgentReviewInbox({
                   {row.version ? (
                     <p className="mt-1 text-xs font-medium">Versão: {row.version}</p>
                   ) : null}
-                  <p className="mt-1 text-xs">{row.title}</p>
+                  <p className="mt-1 text-xs">
+                    {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
+                      ? 'Conferir veículo'
+                      : row.title}
+                  </p>
                   {row.specDisplayValue ? (
                     <p className="mt-1 text-xs font-semibold">Valor: {row.specDisplayValue}</p>
                   ) : null}
@@ -1846,7 +1865,9 @@ export function AgentReviewInbox({
                 <Status status={row.status} />
               </div>
               <p className="mt-2 whitespace-normal break-words text-xs font-medium">
-                {row.recommendation}
+                {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
+                  ? 'Conferir marca, modelo e versão'
+                  : row.recommendation}
               </p>
               {row.evidencePreview ? (
                 <p className="mt-1 line-clamp-2 text-[11px] text-[#526670]">
