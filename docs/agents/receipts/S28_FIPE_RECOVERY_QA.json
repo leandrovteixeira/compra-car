@@ -36,7 +36,8 @@
     "focusedCoreTestsPassed":27,"focusedManualAndYearTestsPassed":17,"webActionTestsPassed":9,
     "workerGeneralTests":{"passed":1643,"failed":11},"webGeneralTests":{"passed":1121,"failed":9},
     "workerGeneralLintErrors":7,"webGeneralLintWarnings":55,"workerGeneralFormatDivergences":411,"webGeneralFormatDivergences":221,
-    "criticalSupabaseIssues":0,"browserInspection":"UNAVAILABLE_HOST"
+    "criticalSupabaseIssues":0,"browserInspection":"UNAVAILABLE_HOST",
+    "rollbackTransactionTestPassed":true,"rollbackCommitted":false
   },
   "productionChanged":false,"legacyChanged":false
 }

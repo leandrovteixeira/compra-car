@@ -89,7 +89,7 @@ begin
    raise warning 'FIPE_MY_CONSTRAINT candidate=% state=%',x.candidate,sqlstate;
   end;
  end loop;
-end $function$
+end $function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28k_fipe_years()
  RETURNS TABLE(candidate uuid, mid uuid, yr integer, brand text, event_key text, history_id bigint)
@@ -131,7 +131,7 @@ AS $function$
    and coalesce(f.proposal->>'mmvId',f.subject->>'mmvId')=m.id::text
    and coalesce(f.proposal->>'modelYear',f.subject->>'modelYear')=c.model_year::text and f.requires_review)
  and public.qa_s28b_fipe_proposal(m.id)->>'reviewBlocked'='false'
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28l_fipe_monitor(mid uuid)
  RETURNS jsonb
@@ -156,7 +156,7 @@ AS $function$
   and not exists(select from public.agent_fipe_mapping_candidates c where c.mmv_id=m.id and c.decision in ('PENDING','DEFER'))
  group by m.id,m.brand,a.fipe_code,a.fipe_model_label
  having count(distinct split_part(h.source_url,'/years/',1))=1
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.claim_next_agent_job()
  RETURNS SETOF agent_jobs
@@ -348,7 +348,7 @@ begin
   if job_id is null then return; end if;
   return query update public.agent_jobs set status='RUNNING',claimed_at=now(),updated_at=now()
     where id=job_id and status='QUEUED' returning *;
-end $function$
+end $function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28_job_start_allowed(p qa_execution_policy_revisions, j agent_jobs)
  RETURNS boolean
@@ -378,7 +378,7 @@ AS $function$
    and not exists(select from public.watcher_schedule_jobs where status='RUNNING'),false)
  when j.input->>'provider'='semantic-evidence' then public.qa_s28g_job_allowed(p,j)
  else public.qa_s28g_previous_job_start_allowed(p,j) end
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28b_can_start_fipe(p_job uuid)
  RETURNS boolean
@@ -401,7 +401,7 @@ AS $function$
       and nullif(btrim(evidence#>>'{target,version}'),'') is not null
       and evidence->>'eligibility'='ELIGIBLE' and evidence->>'reviewBlocked'='false'
   );
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28e_open(p qa_execution_policy_revisions, j agent_jobs)
  RETURNS boolean
@@ -413,7 +413,7 @@ AS $function$
  or exists(select from public.qa_s28e_windows w where w.agent=a and w.brand=public.qa_s28f_key(j.brand)
     and w.scanned_at is not null and now()<w.scanned_at+interval '1 hour')
  from (select case when j.job_type='SOURCE_MONITOR' then 'BRAND_CONNECTOR' else public.qa_s28_controlled_agent(j.job_type) end a) s
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28g_job_allowed(p qa_execution_policy_revisions, j agent_jobs)
  RETURNS boolean
@@ -446,7 +446,7 @@ AS $function$
    and parent.job_type='BRAND_CONNECTOR' and parent.market=j.market and parent.brand=j.brand
    and parent.input->>'provider'='semantic-evidence' and r.status='COMPLETED'
    and r.input->>'evidenceVersion'=j.input#>>'{s28Planner,evidenceVersion}' and r.summary->>'aiCalls'='0') end) end,false)
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.qa_s28g_reconcile(p qa_execution_policy_revisions)
  RETURNS void
@@ -626,7 +626,7 @@ begin
     's28Planner',jsonb_build_object('origin','S28B_BRAND_PLANNER','reason',case when parent.input->>'provider'='flight-paid' then 'FLIGHT_BRAND_HANDOFF' else 'VERIFIED_SEMANTIC_BRAND_HANDOFF' end,
      'evidenceVersion',case when parent.input->>'provider'='flight-paid' then parent.input->>'hash' else parent.input#>>'{s28Planner,evidenceVersion}' end,'policyRevision',p.version,'priority','P1','maximumProviderCalls',0,'maximumUsd',0)));
  end loop;
-perform public.qa_s28j_expand(p); end $function$
+perform public.qa_s28j_expand(p); end $function$;
 
 drop function public.qa_request_fipe_with_reference(bigint,text,uuid,text);
 drop function public.qa_request_watcher_version_sources(uuid,jsonb,uuid);

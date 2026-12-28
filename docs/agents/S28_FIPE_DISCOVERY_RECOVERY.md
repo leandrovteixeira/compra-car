@@ -93,7 +93,7 @@ and web SHA `6534f7b6ca014acabf41b7a2761e023cb503bdfd`. Before schema rollback,
 inspect/drain active investigations. `scripts/agents/test/s28-fipe-watcher-rollback.sql`
 restores six exact pre-change functions captured from QA and removes new helper
 definitions. Review drift before execution. Preserve jobs, runs, snapshots,
-findings, operator decisions and confirmed mappings. No rollback was executed.
+findings, operator decisions and confirmed mappings. No rollback was committed.
 
 PENDENTE: official boundary, complete real QA acceptance, final regression
 matrix, deployment receipts and explicit downstream replan proof after a real
@@ -192,3 +192,6 @@ Modified implementation lint and selected new-file formatting pass. Full-suite
 failures and older formatting/warnings remain disclosed above. Visual acceptance
 and the operator's actual decisions remain pending; implementation and real
 operational request/handoff were exercised in QA.
+Rollback script validation also passed in a reverted QA transaction: the new
+request RPCs were removed and the prior Planner definitions remained present
+inside the test, then ROLLBACK restored this release. No rollback was committed.
