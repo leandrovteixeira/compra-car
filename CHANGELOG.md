@@ -2374,3 +2374,6 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   oficial opcional atribuída ao operador e acompanhamento da investigação na
   fila existente. Ambiguidades e correções seguem para Revisões, sem vínculo
   automático por digitação. Recibo: docs/agents/S28_FIPE_MANUAL_LOOKUP_WEB.md.
+- QA · 28/12/2026 · Interface FIPE publicada em 84bbcf0d/e8e65098, health 200;
+  preflight atualizado para o SHA da entrega sem desativar a validação ou mudar
+  a revisão 696. Referência oficial opcional e solicitação assistida testadas.

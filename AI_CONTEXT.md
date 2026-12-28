@@ -2768,3 +2768,11 @@ existentes. Nenhum código é vinculado pela digitação. Parallelum permanece
 secundária. Nove testes de actions, typecheck raiz e build aprovados; suíte geral,
 lint/format têm falhas anteriores. Inspeção de navegador PENDENTE por host
 indisponível. Ver docs/agents/S28_FIPE_MANUAL_LOOKUP_WEB.md.
+## QA · 28/12/2026 · Publicação FIPE assistida confirmada
+
+Web e8e65098 publicada no deployment 84bbcf0d, health 200 e editor protegido por
+login. Preflight mantém a validação de SHA e informou Flight 696/SUPERVISED.
+Worker 5842b8eb gerou candidato FIPE revisável e handoff BEV45 real, sem decisões
+inventadas. Referência oficial do operador ficou anexada como evidência não
+verificada automaticamente. Inspeção visual continua pendente por host de
+navegador indisponível; recibos detalhados na branch do worker.

@@ -32,3 +32,11 @@ lockfile was added or changed.
 Rollback: redeploy QA web commit
 `6534f7b6ca014acabf41b7a2761e023cb503bdfd`; preserve all backend job/evidence
 receipts. No Production/Legacy/Flight policy modification belongs to this diff.
+Final QA deployment: `84bbcf0d-ced9-4c9e-a1ba-fab4f6fda5bb`, commit
+`e8e65098717ebae04d00876072cbf9b6e3a97672`, SUCCESS. `/api/health` returned 200;
+anonymous editor access returned 307 to login. Startup preflight still verifies
+the exact deployed SHA and reports revision 696 / SUPERVISED. An initial attempt
+was refused because its startup command expected the old SHA. The command's SHA
+argument was synchronized to this release, retaining the verifier. For rollback,
+restore that argument to `6534f7b6ca014acabf41b7a2761e023cb503bdfd` before
+redeploying the rollback commit. No Flight policy or credential was changed.
