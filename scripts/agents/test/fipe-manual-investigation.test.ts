@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   years: vi.fn(),
 }));
 vi.mock('@compra-car/adapter-supabase', () => ({
+  recordFipeValuations: vi.fn(async () => {}),
   createLegacySupabaseClient: () => ({}),
   fipeInvestigationRepository: () => ({
     target: mocks.target,
@@ -40,6 +41,7 @@ beforeEach(() => {
     official_version_label: 'BEV58',
   });
   mocks.years.mockResolvedValue([2027]);
+  mocks.fallback.mockResolvedValue({ requests: 2, candidateCount: 0, valuationCount: 0 });
   mocks.read.mockResolvedValueOnce([{ code: '2027-3' }]).mockResolvedValueOnce(observation);
 });
 describe('operator FIPE investigation never directly applies a mapping', () => {
@@ -84,8 +86,9 @@ describe('operator FIPE investigation never directly applies a mapping', () => {
     mocks.read.mockReset().mockRejectedValueOnce(new Error('FIPE_HTTP_404'));
     mocks.fallback.mockResolvedValue({ requests: 2, candidateCount: 0, valuationCount: 0 });
     const result = await runFipeManualInvestigation(env, scope, () => {});
-    expect(result.outcome).toBe('TEMPORARILY_UNAVAILABLE');
-    expect(result.reason).toBe('OFFICIAL_ABSENCE_NOT_VERIFIED');
+    expect(result.outcome).toBe('NOT_FOUND');
+    expect(result.officialValidated).toBe(false);
+    expect(result.reason).toBe('SECONDARY_DISCOVERY_NOT_FOUND_OFFICIAL_UNVERIFIED');
   });
   it('distinguishes unavailable source from a nonexistent code', async () => {
     mocks.read.mockReset().mockRejectedValueOnce(new Error('FIPE_HTTP_503'));

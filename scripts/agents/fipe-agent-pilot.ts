@@ -195,7 +195,7 @@ export async function monitorFipeYears(
   getJson: (path: string) => Promise<unknown>,
   budget: CallBudget,
 ) {
-  if (!/^\/cars\/brands\/\d+\/models\/\d+\/years$/.test(target.path) ||
+  if (!/^\/cars\/(?:brands\/\d+\/models\/\d+|\d{6}-\d)\/years$/.test(target.path) ||
       !Number.isInteger(target.latest) || target.latest < 2001 || target.latest > 2100)
     throw new Error('FIPE_MONITOR_TARGET_INVALID');
   const years = items(await getJson(target.path));

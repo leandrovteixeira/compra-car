@@ -3103,3 +3103,13 @@ elétricos revisáveis; lookup manual na fila existente; Watcher NEW_VERSION
 desperta leitura oficial limitada e handoff semântico. Sem autoaceite ou criação
 automática de MY. Consulta oficial FIPE automatizada **PENDENTE**: fonte atual
 Parallelum é secundária. Ver docs/agents/S28_FIPE_DISCOVERY_RECOVERY.md.
+## QA · 28/12/2026 · FIPE operacional e continuidade
+
+Investigação real ce1930ce concluída em REVIEW_REQUIRED, candidato c6bd537c e
+finding de91fd90 pendentes. Concorrência reutilizou o mesmo job; sem aprovação.
+Usuário confirmou Parallelum secundária e referência oficial do operador como
+escopo autorizado, sem scraping oficial. Continuidade registra valuation sem
+MSRP, remove exclusividade comercial de código e exige decisão por MMV.
+Watcher original gerou monitor 26b59fe3; links oficiais podem ser acrescentados
+como evidência auditada quando o HTML da central é incompleto. Ver relatório
+S28_FIPE_DISCOVERY_RECOVERY.md para recibos, validações e pendências.

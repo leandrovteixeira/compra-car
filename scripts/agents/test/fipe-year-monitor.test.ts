@@ -22,6 +22,14 @@ const years = ['2026-5', '2027-5', '32000-5', '2028-5', '2028-5'].map((code) => 
 }));
 
 describe('confirmed FIPE code', () => {
+  it('monitors a documented direct-code path without assuming commercial exclusivity', async () => {
+    const direct = { ...target, path: '/cars/' + target.code + '/years' };
+    const read = vi.fn().mockResolvedValueOnce(years).mockResolvedValueOnce(valuation);
+    expect(await monitorFipeYears(direct, read, { count: 0, max: 3 })).toMatchObject([
+      { model_year: 2028 },
+    ]);
+    expect(read.mock.calls).toEqual([[direct.path], [direct.path + '/2028-5']]);
+  });
   it('requests only a newer MY and preserves the provider fuel code', async () => {
     const read = vi.fn().mockResolvedValueOnce(years).mockResolvedValueOnce(valuation);
     const result = await monitorFipeYears(target, read, { count: 0, max: 3 });

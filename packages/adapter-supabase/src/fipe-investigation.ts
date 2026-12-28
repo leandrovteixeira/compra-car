@@ -42,13 +42,18 @@ export async function requestFipeInvestigation(
     productId: string;
     code: string;
     actorId: string;
+    officialReference?: string;
   },
 ): Promise<{ jobId: string; status: string }> {
-  const { data, error } = await client.rpc('qa_request_fipe_investigation', {
-    p_product: input.productId,
-    p_code: input.code,
-    p_actor: input.actorId,
-  });
+  const { data, error } = await client.rpc(
+    input.officialReference ? 'qa_request_fipe_with_reference' : 'qa_request_fipe_investigation',
+    {
+      p_product: input.productId,
+      p_code: input.code,
+      p_actor: input.actorId,
+      ...(input.officialReference ? { p_reference: input.officialReference } : {}),
+    },
+  );
   if (error || !data || typeof data !== 'object' || Array.isArray(data))
     throw new Error('FIPE_REQUEST_FAILED');
   const receipt = data as Record<string, unknown>;

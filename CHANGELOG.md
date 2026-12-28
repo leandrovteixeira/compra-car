@@ -2690,3 +2690,8 @@ em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
   para releitura oficial e Revisões MMV, sem inferir MY de datas de lançamento.
   Validação oficial FIPE automatizada e aceite operacional seguem PENDENTES.
   Diagnóstico, limites e rollback: docs/agents/S28_FIPE_DISCOVERY_RECOVERY.md.
+- QA · 28/12/2026 · Fluxo FIPE assistido com referência atribuída ao operador,
+  observações de valuation separadas de MSRP, admissão de solicitação durante
+  slot ocupado e continuidade por código sem exclusividade entre MMVs. Handoff
+  Watcher aceita fontes oficiais adicionais sob raiz aprovada. Execução real
+  produziu candidato revisável Ora 05/MY2027; nenhuma decisão foi inventada.

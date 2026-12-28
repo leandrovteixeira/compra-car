@@ -114,14 +114,42 @@ export async function monitorBrandSources(
   const allEntries = [
     ...new Map(connector.sourceEntries.map((entry) => [entry.url, entry])).values(),
   ];
+  const permittedArticle = (url: string) =>
+    options.watcherModel
+      ? allEntries.find((root) => {
+          if (root.type !== 'MEDIA_CENTER') return false;
+          try {
+            const candidate = new URL(url),
+              base = new URL(root.url);
+            return (
+              candidate.origin === base.origin &&
+              candidate.protocol === 'https:' &&
+              !candidate.username &&
+              !candidate.password &&
+              !candidate.search &&
+              !candidate.hash &&
+              candidate.pathname.startsWith(base.pathname.replace(/\/$/, '') + '/news/') &&
+              /^[a-zA-Z0-9_/-]+$/.test(candidate.pathname)
+            );
+          } catch {
+            return false;
+          }
+        })
+      : undefined;
   if (
     options.sourceUrls &&
     (!options.sourceUrls.length ||
-      options.sourceUrls.some((url) => !allEntries.some((entry) => entry.url === url)))
+      options.sourceUrls.length > 20 ||
+      options.sourceUrls.some(
+        (url) => !allEntries.some((entry) => entry.url === url) && !permittedArticle(url),
+      ))
   )
     throw new Error('SOURCE_MONITOR_SCOPE_INVALID');
   const entries = options.sourceUrls
-    ? allEntries.filter((entry) => options.sourceUrls!.includes(entry.url))
+    ? options.sourceUrls.map(
+        (url) =>
+          allEntries.find((entry) => entry.url === url) ?? { ...permittedArticle(url)!, url },
+      )
     : allEntries;
   if (options.watcherModel)
     entries.sort((a, b) => Number(b.type === 'MEDIA_CENTER') - Number(a.type === 'MEDIA_CENTER'));

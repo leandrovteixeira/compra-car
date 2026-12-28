@@ -1,15 +1,22 @@
 import {
   createLegacySupabaseClient,
   fipeInvestigationRepository,
+  recordFipeValuations,
 } from '@compra-car/adapter-supabase';
-import { fipeSearchModelMatches } from '@compra-car/core/agents';
+import { fipeSearchModelMatches, fipeObservedValuation } from '@compra-car/core/agents';
 import { matchesFipeBrand } from './s28f-brand';
 import { readFipeJson, runFipePilot } from './fipe-agent-pilot';
 
 /** Secondary-source investigation. Official confirmation is deliberately not asserted. */
 export async function runFipeManualInvestigation(
   env: NodeJS.ProcessEnv,
-  scope: { brand: string; mmvId: string; code: string; originalCode: string },
+  scope: {
+    brand: string;
+    mmvId: string;
+    code: string;
+    originalCode: string;
+    operatorOfficialReferences?: readonly Record<string, unknown>[];
+  },
   log: (line: string) => void,
 ) {
   if (
@@ -105,11 +112,31 @@ export async function runFipeManualInvestigation(
           rawResponse: detail,
           officialValidated: false,
           commercialVersion: target.official_version_label,
+          operatorOfficialReferences: scope.operatorOfficialReferences ?? [],
           modelYearAmbiguous: !known.has(Number(detail.modelYear)),
           reviewRequired: true,
         },
       });
       result.candidateCount++;
+      const valuation = fipeObservedValuation(detail);
+      if (valuation) {
+        await recordFipeValuations(db, [
+          {
+            fipe_code: scope.code,
+            model_year: detail.modelYear,
+            fuel_code: String(detail.fuelAcronym ?? ''),
+            reference_year: valuation.year,
+            reference_month: valuation.month,
+            valuation_brl: valuation.amount,
+            manufacturer_label: detail.brand,
+            fipe_model_label: detail.model,
+            source_provider: 'parallelum-v2',
+            source_url: 'https://fipe.parallelum.com.br/api/v2' + path,
+            raw_payload: detail,
+          },
+        ]);
+        result.valuationCount++;
+      }
       result.outcome =
         scope.originalCode.trim() === scope.code ? 'REVIEW_REQUIRED' : 'CORRECTION_SUGGESTED';
       result.reason = 'OFFICIAL_AND_COMMERCIAL_VALIDATION_REQUIRED';
@@ -126,12 +153,10 @@ export async function runFipeManualInvestigation(
       budget.count += recovered.requests;
       result.candidateCount = recovered.candidateCount;
       result.valuationCount = recovered.valuationCount;
-      result.outcome = recovered.candidateCount
-        ? 'CORRECTION_SUGGESTED'
-        : 'TEMPORARILY_UNAVAILABLE';
+      result.outcome = recovered.candidateCount ? 'CORRECTION_SUGGESTED' : 'NOT_FOUND';
       result.reason = recovered.candidateCount
         ? 'MODEL_DIRECTED_ALTERNATIVE_REQUIRES_REVIEW'
-        : 'OFFICIAL_ABSENCE_NOT_VERIFIED';
+        : 'SECONDARY_DISCOVERY_NOT_FOUND_OFFICIAL_UNVERIFIED';
     } else if (
       error instanceof Error &&
       /^FIPE_(HTTP_|NETWORK|REQUEST_TIMEOUT|RATE_LIMITED)/.test(error.message)
@@ -139,6 +164,21 @@ export async function runFipeManualInvestigation(
       result.outcome = 'TEMPORARILY_UNAVAILABLE';
       result.reason = 'FIPE_SOURCE_UNAVAILABLE';
     } else throw error;
+  }
+  if (
+    !result.candidateCount &&
+    ['FIPE_CODE_INCOMPATIBLE_WITH_TARGET', 'FIPE_FUEL_INCOMPATIBLE'].includes(result.reason)
+  ) {
+    const recovered = await runFipePilot(
+      { ...env, FIPE_PILOT_MAX_REQUESTS: String(Math.min(25, 40 - budget.count)) },
+      log,
+      { brand: scope.brand, mmvId: scope.mmvId },
+    );
+    budget.count += recovered.requests;
+    result.candidateCount = recovered.candidateCount;
+    result.valuationCount += recovered.valuationCount;
+    result.outcome = recovered.candidateCount ? 'CORRECTION_SUGGESTED' : 'NOT_FOUND';
+    if (recovered.candidateCount) result.reason = 'MODEL_DIRECTED_ALTERNATIVE_REQUIRES_REVIEW';
   }
   return { ...result, requests: budget.count, requestRetries: budget.retried ? 1 : 0 };
 }

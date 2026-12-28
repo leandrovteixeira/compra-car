@@ -1,5 +1,72 @@
 -- QA rollback. Preserve all jobs, findings and audit history.
 begin;
+CREATE OR REPLACE FUNCTION public.qa_s28k_fipe_years()
+ RETURNS TABLE(candidate uuid, mid uuid, yr integer, brand text, event_key text, history_id bigint)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO ''
+AS $function$
+ select c.id,m.id,c.model_year::int,m.brand,e.event_key,h.id
+ from public.agent_fipe_model_year_candidates c
+ join public.catalog_mmvs m on m.id=c.mmv_id and m.market='BR' and m.status='ACTIVE'
+ join public.catalog_mmv_fipe_mappings a on a.mmv_id=c.mmv_id and a.fipe_code=c.fipe_code and a.status='CONFIRMED'
+ join public.agent_fipe_valuation_history h on h.fipe_code=c.fipe_code and h.model_year=c.model_year
+  and h.reference_year=c.reference_year and h.reference_month=c.reference_month
+  and h.source_url=c.source_url and h.valuation_brl=c.valuation_brl and h.valuation_brl>0
+ left join public.agent_dependency_nodes n on n.node_key='my:mmv:'||m.id
+ left join lateral (
+  select ev.event_key from public.agent_dependency_events ev
+  where ev.node_key=n.node_key and ev.event_type='DEPENDENCY_READY'
+    and ev.payload->>'mmvId'=m.id::text and ev.payload->>'fipeCode'=a.fipe_code
+  order by ev.created_at desc,ev.id limit 1
+ ) e on true
+ where c.decision='PENDING' and c.reviewed_by is null and c.reviewed_at is null
+ and (n.node_key is null or (n.state in ('READY','APPLIED') and e.event_key is not null))
+ and public.qa_s28l_fipe_year_allowed(m.id,c.model_year)
+ and c.model_year between 2001 and least(2100,c.reference_year+1) and c.reference_month between 1 and 12
+ and h.source_url like 'https://%' and public.qa_s28f_key(h.manufacturer_label)=public.qa_s28f_key(m.brand)
+ and nullif(trim(m.official_version_label),'') is not null
+ and upper(trim(h.fipe_model_label))=upper(trim(a.fipe_model_label))
+ and (regexp_replace(upper(trim(a.fipe_model_label)),'[[:space:]]+',' ','g')=
+     regexp_replace(upper(trim(m.model)||' '||trim(m.official_version_label)),'[[:space:]]+',' ','g') or
+   (h.source_provider='parallelum-v2' and h.source_url ~ ('^https://fipe[.]parallelum[.]com[.]br/api/v2'||
+      (public.qa_s28l_fipe_monitor(m.id)->>'path')||'/'||c.model_year||'-[0-9]+$')
+    and a.fipe_code=public.qa_s28l_fipe_monitor(m.id)->>'code'))
+ and not public.qa_s28g_niro_variant_conflict(m.id,a.fipe_code)
+ and not exists(select from public.catalog_mmv_fipe_mappings other where other.status='CONFIRMED'
+   and ((other.mmv_id=m.id and other.fipe_code<>a.fipe_code) or (other.fipe_code=a.fipe_code and other.mmv_id<>m.id)))
+ and not exists(select from public.catalog_mmv_model_years y where y.mmv_id=m.id and y.model_year=c.model_year)
+ and not exists(select from public.agent_findings f where f.finding_type='NEW_PRODUCT_YEAR'
+   and coalesce(f.proposal->>'mmvId',f.subject->>'mmvId')=m.id::text
+   and coalesce(f.proposal->>'modelYear',f.subject->>'modelYear')=c.model_year::text and f.requires_review)
+ and public.qa_s28b_fipe_proposal(m.id)->>'reviewBlocked'='false'
+$function$
+
+CREATE OR REPLACE FUNCTION public.qa_s28l_fipe_monitor(mid uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE
+ SET search_path TO ''
+AS $function$
+ select jsonb_build_object('brand',m.brand,'code',a.fipe_code,'label',a.fipe_model_label,
+  'path',min(substring(h.source_url from '(/cars/brands/[0-9]+/models/[0-9]+/years)/')),
+  'latest',public.qa_s28l_catalog_max(m.id))
+ from public.catalog_mmvs m join public.catalog_mmv_fipe_mappings a on a.mmv_id=m.id and a.status='CONFIRMED'
+ join public.agent_fipe_valuation_history h on h.fipe_code=a.fipe_code
+ join public.catalog_mmv_model_years y on y.mmv_id=m.id and y.model_year=h.model_year
+ where m.id=mid and m.market='BR' and m.status='ACTIVE'
+  and h.source_provider='parallelum-v2' and h.valuation_brl>0
+  and h.source_url ~ ('^https://fipe[.]parallelum[.]com[.]br/api/v2/cars/brands/[0-9]+/models/[0-9]+/years/'||h.model_year||'-[0-9]+$')
+  and public.qa_s28f_key(h.manufacturer_label)=public.qa_s28f_key(m.brand)
+  and public.qa_s28l_identity_key(h.fipe_model_label)=public.qa_s28l_identity_key(a.fipe_model_label)
+  and not public.qa_s28g_niro_variant_conflict(m.id,a.fipe_code)
+  and not exists(select from public.catalog_mmv_fipe_mappings other where other.status='CONFIRMED'
+   and ((other.mmv_id=m.id and other.fipe_code<>a.fipe_code) or (other.fipe_code=a.fipe_code and other.mmv_id<>m.id)))
+  and not exists(select from public.agent_fipe_mapping_candidates c where c.mmv_id=m.id and c.decision in ('PENDING','DEFER'))
+ group by m.id,m.brand,a.fipe_code,a.fipe_model_label
+ having count(distinct split_part(h.source_url,'/years/',1))=1
+$function$
+
 CREATE OR REPLACE FUNCTION public.claim_next_agent_job()
  RETURNS SETOF agent_jobs
  LANGUAGE plpgsql
@@ -328,7 +395,7 @@ begin
   end loop;
  end if;
  -- Resume interrupted deterministic work with the same input/job ID after policy allows it.
- 
+
  if not exists(select from public.agent_jobs where status='RUNNING') then
   for existing in select * from public.agent_jobs where status='FAILED'
    and error->>'code' in ('SEMANTIC_INTERRUPTED','SOURCE_MONITOR_INTERRUPTED') order by created_at limit 20 loop
@@ -470,10 +537,11 @@ begin
  end loop;
 perform public.qa_s28j_expand(p); end $function$
 
+drop function public.qa_request_fipe_with_reference(bigint,text,uuid,text);
+drop function public.qa_request_watcher_version_sources(uuid,jsonb,uuid);
 drop function public.qa_request_fipe_investigation(bigint,text,uuid);
 drop function public.qa_read_fipe_investigation(uuid,uuid);
 drop function public.qa_operator_fipe_allowed(public.qa_execution_policy_revisions,public.agent_jobs);
 drop function public.qa_watcher_version_handoff(public.qa_execution_policy_revisions);
 drop function public.qa_official_version_source_allowed(jsonb,text);
 commit;
-

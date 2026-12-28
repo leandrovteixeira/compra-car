@@ -81,7 +81,7 @@ type JobRow = {
     parentRunId?: string;
     noFipe?: boolean;
     mmvId?: string;
-    fipeInvestigation?: {code:string;originalCode:string};
+    fipeInvestigation?: {code:string;originalCode:string;operatorOfficialReferences?:readonly Record<string,unknown>[]};
     allowMyFallback?: boolean;
     launchWatchId?: string;
     launchWatchAuditMmvId?: string;

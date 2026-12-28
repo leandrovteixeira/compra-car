@@ -98,3 +98,56 @@ findings, operator decisions and confirmed mappings. No rollback was executed.
 PENDENTE: official boundary, complete real QA acceptance, final regression
 matrix, deployment receipts and explicit downstream replan proof after a real
 operator confirmation. Do not insert 096018-7 or simulate an operator acceptance.
+## Operational continuation — 28/12/2026
+
+The operator explicitly confirmed that no integrated official FIPE service is
+available and authorized secondary Parallelum discovery with attributed official
+consultation references. This supersedes the earlier official-service acceptance
+block: no official scraper/feed is being implemented. `NOT_FOUND` means no
+candidate in secondary discovery, not proven absence in the official database.
+Unavailable transport remains TEMPORARILY_UNAVAILABLE. The optional reference
+is retained with operator/date and `verifiedByWorker=false`; existing findings
+receive additive evidence, preserving their prior evidence.
+
+Real QA investigation `ce1930ce-79e0-435f-a629-b9a2946a52aa` completed as run
+`92006f44-81f9-426e-ad2a-f3149c4df8c7`: two HTTP requests, zero AI calls/cost,
+one candidate and REVIEW_REQUIRED. Two concurrent requests returned that same
+job (QUEUED then RUNNING, second deduplicated). Candidate
+`c6bd537c-912f-41cb-a6ae-eb5a9da3b4e6` is Ora 05 / MY2027 / Elétrico /
+dezembro de 2026. Finding `de91fd90-9b53-4d8a-b0bb-5499a1d81b6f` is pending
+review. No approval or canonical mapping was fabricated. The source returned
+R$139,809 as FIPE valuation, never MSRP.
+
+The real request exposed that the enqueue trigger also enforced execution-slot
+capacity. The capacity migration separates QUEUED admission from RUNNING checks;
+the existing claim lock and running-job guards still serialize execution.
+Budget row acquisition has a bounded two-second wait; lock contention is a
+retryable request refusal, not permission to bypass Budget Control.
+
+Watcher revision `7b3c1447-37a0-4992-bbbe-8c51e49efcdd` produced monitor job
+`26b59fe3-3e66-4135-96c3-47425a55e047`, completed with six successful official
+HTTP reads and zero provider calls. The raw media-center HTML did not contain
+the current BEV45 links. An additive service-role source-evidence request can
+therefore route up to two independently found official URLs under the already
+approved media root. It retains the Watcher revision, operator and dedupe key;
+the worker fetches/verifies those actual pages before creating semantic evidence.
+This is a targeted evidence recovery, not silent connector activation or MY creation.
+
+Continuity now stores actual by-code valuations independently and monitors
+documented `/cars/{code}/years` paths. A confirmed code is not exclusive across
+MMVs. Each commercial mapping still needs its own accepted candidate. A human
+decision on a generic label can unlock a matching observed MY, retaining fuel,
+brand, exact code/source and forward-only checks; existing products are reused.
+
+Final root worker build and nine-task typecheck passed. General worker test rerun:
+1,643 passed / 11 failed outside this diff; full lint seven pre-existing errors;
+format had 411 divergences. Focused core 27 passed, latest manual/monitor 17 passed,
+and source-monitor/manual/year combination 20 passed. Updated-file lint passed.
+Web has nine action tests, full typecheck and build passed on its separate base.
+General web checks are recorded in its own report. Browser inspection could not
+run: browser host unavailable. No visual acceptance is claimed.
+
+First worker deployment `ce8cf0b4-f281-4998-8d3f-74733dd97da0` / SHA `544faa96`
+succeeded. Supabase migrations are named with the actual server-assigned versions
+after application; local filenames are synchronized. Final continuation deploy
+and official-source handoff receipts are recorded after execution.
