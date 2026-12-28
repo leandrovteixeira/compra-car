@@ -2756,3 +2756,7 @@ BEV antigo e BEV58 atual retornam zero linhas ACTIVE na projeção real. Sem nov
 ou MMV; todos os checksums do preflight preservados. Cliente atualiza fila inteira,
 contadores e abas, fechando o detalhe quando resolvido. Inspeção visual PENDENTE.
 Relatório: docs/agents/RESOLVED_MMV_INBOX_HOTFIX.md.
+Post-deploy do hotfix: Web 6534f7b6 / ac366e59 SUCCESS em QA; health 200 e login
+preservado. Projeção real retorna zero linhas ACTIVE para BEV/BEV58 de 1173.
+Decisão LINK, MMV existente, MY2027 e 151 Specs inalterados; snapshot protegido
+idêntico. Contexto antigo bloqueado sem repetir LINK. Inspeção autenticada PENDENTE.

@@ -83,3 +83,16 @@ não são apresentadas como inspeção visual.
 Reversão sem apagar dados: repinar Web bc76410f e restaurar a definição anterior
 de qa_review_state em migração auditada. Funções/índice de leitura podem permanecer.
 Nenhum reset de fila, mudança de política, job pago ou alteração de Production/Legacy.
+
+## Post-deploy
+
+Web 6534f7b6 / deployment ac366e59: SUCCESS. Saúde 200, /admin/agents sem sessão
+retorna 307/login. Startup confirma Flight 696 SUPERVISED. Build Railway preservou
+os checks anteriores e executou as novas regressões.
+
+Auditoria posterior: zero findings-alvo ativos, MMV e MY2027 preservados, 151 Specs,
+decisão LINK original idêntica e todos os checksums do preflight iguais.
+A abertura do contexto antigo foi recusada como já resolvida, sem enviar comando
+LINK — cobre o caso de uma aba antiga. Recibo: resolved-inbox-deployment.json.
+Recarregar a página uma vez carrega o hotfix; futuras decisões e Atualizar revisão
+invalidam a fila inteira. Inspeção visual autenticada continua PENDENTE.
