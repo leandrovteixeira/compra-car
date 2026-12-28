@@ -11,6 +11,7 @@ import type {
 } from '@compra-car/contracts';
 import { AdminProductCombobox } from './admin-product-combobox';
 import { LatestMmvRequest } from '@/application/admin/mmv-resolution-search';
+import { notifyReviewInboxChanged } from '@/application/admin/review-inbox-refresh';
 
 const endpoint = '/api/admin/agents/mmv-resolution';
 const label = (i: MmvResolutionIdentity) =>
@@ -25,6 +26,7 @@ export function MmvResolutionControls({
   readonly identityKey?: string | null;
   readonly onCurrentIdentity?: (identity: MmvResolutionIdentity) => void;
 }) {
+  const router = useRouter();
   const [context, setContext] = useState<MmvResolutionContext | null>(null);
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
@@ -38,7 +40,13 @@ export function MmvResolutionControls({
     void fetch(`${endpoint}?${query}`, { cache: 'no-store', signal: abort.signal })
       .then(async (r) => {
         const body = await r.json();
-        if (!r.ok) throw new Error(body.error || 'Não foi possível abrir a revisão.');
+        if (!r.ok) {
+          if (body.code === 'MMV_REVIEW_NOT_ACTIVE' || body.code === 'MMV_PRODUCT_ALREADY_LINKED') {
+            notifyReviewInboxChanged();
+            router.refresh();
+          }
+          throw new Error(body.error || 'Não foi possível abrir a revisão.');
+        }
         if (!abort.signal.aborted) {
           setContext(body);
           onCurrentIdentity?.(body.currentIdentity);
@@ -49,7 +57,7 @@ export function MmvResolutionControls({
           setError(e instanceof Error ? e.message : 'Não foi possível abrir a revisão.');
       });
     return () => abort.abort();
-  }, [findingId, chosenIdentity, revision, onCurrentIdentity]);
+  }, [findingId, chosenIdentity, revision, onCurrentIdentity, router]);
   if (error)
     return (
       <div role="alert" className="ui-form-section text-sm">
@@ -57,7 +65,11 @@ export function MmvResolutionControls({
         <button
           type="button"
           className="ui-button ui-button--secondary mt-2"
-          onClick={() => setRevision((v) => v + 1)}
+          onClick={() => {
+            notifyReviewInboxChanged();
+            router.refresh();
+            setRevision((v) => v + 1);
+          }}
         >
           Atualizar revisão
         </button>
@@ -91,7 +103,11 @@ export function MmvResolutionControls({
         key={context.contextToken}
         context={context}
         identityKey={context.selectedIdentityKey ?? chosenIdentity}
-        onRefresh={() => setRevision((v) => v + 1)}
+        onRefresh={() => {
+          notifyReviewInboxChanged();
+          router.refresh();
+          setRevision((v) => v + 1);
+        }}
       />
     </>
   );
@@ -213,6 +229,7 @@ export function MmvResolutionForm({
         }
         if (body.code === 'MMV_REVIEW_NOT_ACTIVE' || body.code === 'MMV_PRODUCT_ALREADY_LINKED') {
           setBlocked(true);
+          notifyReviewInboxChanged();
           router.refresh();
         }
         if (body.code === 'MMV_EXACT_EXISTS') {
@@ -224,6 +241,7 @@ export function MmvResolutionForm({
         );
       }
       setReceipt(body);
+      notifyReviewInboxChanged();
       router.refresh();
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'Não foi possível concluir.');

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildReviewProjection,
   isResolvedMmvCase,
+  operationalMmvStatus,
   type LegacyDiscovery,
   type LegacyRun,
 } from './agent-review-projection';
@@ -33,6 +34,34 @@ function gap(id: string, productId: string, modelYear: number): LegacyDiscovery 
 }
 
 describe('legacy product MMV review visibility', () => {
+  it('projects LINK/CREATE and REJECT receipts only onto the exact obligation before counting', () => {
+    const cases = buildReviewProjection(
+      [gap('old', '1173', 2027), gap('other', '100', 2027)],
+      new Map([[run.id, run]]),
+      new Map(),
+    ).cases;
+    const target = cases.find((c) => c.finding.id === 'old')!;
+    const other = cases.find((c) => c.finding.id === 'other')!;
+    for (const status of ['APPROVED', 'REJECTED'] as const) {
+      const receipts = [{ finding_id: 'old', scope_key: 'product:1173', status }];
+      expect(operationalMmvStatus(target, receipts)).toBe(status);
+      expect(operationalMmvStatus(other, receipts)).toBeUndefined();
+      expect(operationalMmvStatus({ ...target, kind: 'SPEC_NEW' }, receipts)).toBeUndefined();
+      expect(
+        operationalMmvStatus(target, [{ ...receipts[0]!, scope_key: 'product:other' }]),
+      ).toBeUndefined();
+      expect(
+        operationalMmvStatus(
+          {
+            ...target,
+            selectedIdentity: { identityKey: 'sibling' },
+            finding: { ...target.finding, subject: {} },
+          },
+          [{ finding_id: 'old', scope_key: 'identity:different', status }],
+        ),
+      ).toBeUndefined();
+    }
+  });
   it('keeps separate product gaps visible when a commercial trim is already known', () => {
     const known: LegacyDiscovery = {
       ...gap('known-version', '99', 2027),

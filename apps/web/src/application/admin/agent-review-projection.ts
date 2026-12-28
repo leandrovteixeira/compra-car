@@ -43,6 +43,28 @@ export type ProjectedCase = {
   priorRuns: number;
   reviewedSameFingerprint: string | null;
 };
+
+/** Receipts are checked against the current catalog by the shared read-only RPC. */
+export function operationalMmvStatus(
+  item: ProjectedCase,
+  resolutions: readonly {
+    finding_id: string;
+    scope_key: string;
+    status: 'APPROVED' | 'REJECTED';
+  }[],
+): 'APPROVED' | 'REJECTED' | undefined {
+  if (!['MMV_NEW', 'MMV_AMBIGUOUS'].includes(item.kind)) return undefined;
+  const scopes = [
+    typeof item.selectedIdentity?.identityKey === 'string'
+      ? 'identity:' + item.selectedIdentity.identityKey
+      : null,
+    typeof item.finding.subject.productId === 'string'
+      ? 'product:' + item.finding.subject.productId
+      : null,
+  ].filter(Boolean);
+  return resolutions.find((r) => r.finding_id === item.finding.id && scopes.includes(r.scope_key))
+    ?.status;
+}
 export type ProjectionDiagnostics = Readonly<{
   yearToMmv: number;
   yearToMmvIdentities: number;

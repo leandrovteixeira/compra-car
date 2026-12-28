@@ -86,4 +86,32 @@ export class MmvResolutionSupabaseAdapter {
     }
     return resolved;
   }
+
+  async listOperationalResolutions(findingIds: readonly string[]): Promise<
+    readonly {
+      finding_id: string;
+      scope_key: string;
+      status: 'APPROVED' | 'REJECTED';
+    }[]
+  > {
+    const ids = [...new Set(findingIds)];
+    const result: { finding_id: string; scope_key: string; status: 'APPROVED' | 'REJECTED' }[] = [];
+    for (let offset = 0; offset < ids.length; offset += 100) {
+      const rows = await this.invoke<typeof result>('qa_mmv_operational_resolutions', {
+        p_findings: ids.slice(offset, offset + 100),
+      });
+      if (
+        !Array.isArray(rows) ||
+        rows.some(
+          (row) =>
+            typeof row.finding_id !== 'string' ||
+            typeof row.scope_key !== 'string' ||
+            !['APPROVED', 'REJECTED'].includes(row.status),
+        )
+      )
+        throw new MmvResolutionError('MMV_RESOLUTIONS_UNAVAILABLE');
+      result.push(...rows);
+    }
+    return result;
+  }
 }

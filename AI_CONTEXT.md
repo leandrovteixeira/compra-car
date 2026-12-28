@@ -2747,3 +2747,12 @@ login obrigatório, Flight 696 SUPERVISED. Snapshot protegido e arquivo inaltera
 Migração 20261228013329 permite REJEITAR com campos apagados sem alterar cadastro.
 1173 sem vínculo, MY2027/151 Specs preservados. Usuário executará a decisão real;
 transação operacional, retomada real do Planner e inspeção autenticada PENDENTES.
+## QA · 28/12/2026 · Hotfix da fila MMV resolvida
+
+Branch fix/qa-resolved-mmv-inbox. Migração 20261228174624 adiciona projeção de
+resolução comprovada por produto/obrigação e conserva arquivo e conflitos novos.
+1173 já vinculado pelo operador ao MMV 5295d751-b3a7-49f8-9f7b-e0a019bddf34:
+BEV antigo e BEV58 atual retornam zero linhas ACTIVE na projeção real. Sem novo LINK
+ou MMV; todos os checksums do preflight preservados. Cliente atualiza fila inteira,
+contadores e abas, fechando o detalhe quando resolvido. Inspeção visual PENDENTE.
+Relatório: docs/agents/RESOLVED_MMV_INBOX_HOTFIX.md.

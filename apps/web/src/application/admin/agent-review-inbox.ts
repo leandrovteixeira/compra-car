@@ -25,6 +25,7 @@ import {
   buildReviewProjection,
   reviewState,
   isResolvedMmvCase,
+  operationalMmvStatus,
   type LegacyDiscovery,
   type LegacyRun,
   type LegacyReview,
@@ -185,20 +186,14 @@ export async function loadReviewInbox(
       !isResolvedMmvCase(g, existingCanonical) &&
       !(g.kind.startsWith('CONNECTOR_') && activeConnectorSources.has(g.finding.id)),
   );
-  const resolvedMmvScopes = await new MmvResolutionSupabaseAdapter(client).listResolvedScopes(
-    activeCases.map((g) => g.finding.id),
-  );
-  const unresolvedCases = activeCases.filter(
-    (g) =>
-      !resolvedMmvScopes.some(
-        (d) =>
-          d.finding_id === g.finding.id &&
-          (d.scope_key === 'identity:' + g.selectedIdentity?.identityKey ||
-            d.scope_key === 'product:' + g.finding.subject.productId),
-      ),
+  const resolvedMmvScopes = await new MmvResolutionSupabaseAdapter(
+    client,
+  ).listOperationalResolutions(activeCases.map((g) => g.finding.id));
+  const checkedMmvStatuses = new Map(
+    activeCases.map((g) => [g.businessKey, operationalMmvStatus(g, resolvedMmvScopes)]),
   );
   const specCasesByFinding = new Map(specCaseResult.data.map((c) => [c.source_ref, c]));
-  const all: ReviewInboxRow[] = unresolvedCases.map((g) => {
+  const all: ReviewInboxRow[] = activeCases.map((g) => {
     const price = priceContexts.get(g.finding.id);
     const confidence = g.finding.confidence == null ? null : Number(g.finding.confidence);
     const specCase = specCasesByFinding.get(g.finding.id);
@@ -251,12 +246,14 @@ export async function loadReviewInbox(
         price?.evidenceAt && Date.parse(price.evidenceAt) > Date.parse(g.finding.created_at)
           ? price.evidenceAt
           : g.finding.created_at,
-      status: price?.publishedPriceId
-        ? 'APPROVED'
-        : ((specCase?.status as ReviewStatus) ??
-          (g.kind === 'MMV_GENERATION' && g.reviewedSameFingerprint === 'ACCEPT'
-            ? 'APPROVED'
-            : reviewState(g.reviewedSameFingerprint))),
+      status:
+        checkedMmvStatuses.get(g.businessKey) ??
+        (price?.publishedPriceId
+          ? 'APPROVED'
+          : ((specCase?.status as ReviewStatus) ??
+            (g.kind === 'MMV_GENERATION' && g.reviewedSameFingerprint === 'ACCEPT'
+              ? 'APPROVED'
+              : reviewState(g.reviewedSameFingerprint)))),
       snapshotFingerprint: specCase?.source_snapshot_fingerprint ?? g.finding.fingerprint,
       caseVersion: specCase?.revision ?? 0,
       legacyAccepted: g.reviewedSameFingerprint === 'ACCEPT',
@@ -406,7 +403,12 @@ export async function loadReviewInbox(
   // A controlled operator link resolves an ambiguous MMV without creating
   // another canonical model. Respect the immutable link receipt in the inbox.
   const ambiguousIds = all
-    .filter((row) => row.caseKind === 'MMV_AMBIGUOUS' && row.findingType !== 'FIPE_MAPPING')
+    .filter(
+      (row) =>
+        row.caseKind === 'MMV_AMBIGUOUS' &&
+        row.findingType !== 'FIPE_MAPPING' &&
+        row.reasonCode !== 'LEGACY_PRODUCT_IDENTITY_GAP',
+    )
     .map((row) => row.findingId);
   if (ambiguousIds.length) {
     const linkedIds = new Set<string>();
@@ -421,6 +423,11 @@ export async function loadReviewInbox(
     for (let i = 0; i < all.length; i++) {
       if (linkedIds.has(all[i]!.findingId)) all[i] = { ...all[i]!, status: 'APPROVED' };
     }
+  }
+  // Valid applied decisions take precedence over old individual review/link projections.
+  for (let i = 0; i < all.length; i++) {
+    const status = checkedMmvStatuses.get(all[i]!.businessKey);
+    if (status) all[i] = { ...all[i]!, status };
   }
   const statusCounts: Record<ReviewStatus, number> = {
     WAITING: 0,

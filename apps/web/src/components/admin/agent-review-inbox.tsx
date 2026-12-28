@@ -5,6 +5,7 @@ import { replaySpecExtraction27 } from '@compra-car/core/spec-extraction-learnin
 
 import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
 import { MmvResolutionControls } from './mmv-resolution-controls';
+import { subscribeReviewInboxChanges } from '@/application/admin/review-inbox-refresh';
 import type { MmvResolutionIdentity } from '@compra-car/contracts';
 import { reviewConnectorAction } from '@/app/admin/agents/connector-decisions';
 import { reviewModelYearAction } from '@/app/admin/agents/model-year-decisions';
@@ -1616,21 +1617,41 @@ export function AgentReviewInbox({
     </th>
   );
   const [expanded, setExpanded] = useState<string | null>(null);
+  const openedWaiting = useRef<string | null>(null);
+  useEffect(() => {
+    const unsubscribe = subscribeReviewInboxChanges((remote) => {
+      if (remote) router.refresh();
+      else setExpanded(null);
+    });
+    const refresh = () => router.refresh();
+    window.addEventListener('focus', refresh);
+    return () => {
+      unsubscribe();
+      window.removeEventListener('focus', refresh);
+    };
+  }, [router]);
   const [detail, setDetail] = useState<FindingDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const selectedRow = items.find((row) => row.caseId === expanded);
   const selectedFindingId = selectedRow?.findingId ?? null;
+  const selectedStatus = selectedRow?.status;
   const selectedIsFipe = Boolean(selectedRow?.fipeCandidate);
   const selectedIsSource = Boolean(selectedRow?.sourceValidity);
   useEffect(() => {
     if (!expanded) {
+      openedWaiting.current = null;
       setDetail(null);
       setError(null);
       setLoading(false);
       return;
     }
     if (!selectedFindingId) {
+      setExpanded(null);
+      return;
+    }
+    if (selectedStatus === 'WAITING') openedWaiting.current = expanded;
+    else if (openedWaiting.current === expanded) {
       setExpanded(null);
       return;
     }
@@ -1663,7 +1684,7 @@ export function AgentReviewInbox({
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [expanded, selectedFindingId, selectedIsFipe, selectedIsSource]);
+  }, [expanded, selectedFindingId, selectedStatus, selectedIsFipe, selectedIsSource]);
   const toggle = (id: string) => setExpanded((prev) => (prev === id ? null : id));
   const onKey = (event: React.KeyboardEvent, caseId: string) => {
     if (event.target !== event.currentTarget) return;

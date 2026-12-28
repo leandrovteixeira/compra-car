@@ -2365,3 +2365,8 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   técnica do operador. POST confia na origem pública QA, preservando CSRF/permissões.
   Vínculo real de 1173 reservado pelo usuário à própria sessão; aceite PENDENTE.
   Relatório: docs/agents/ONE_CLICK_RECONCILIATION_RESULTS.md.
+- QA · 28/12/2026 · Fila reconhece obrigações legadas já reconciliadas por decisão
+  aplicada e vínculo atual comprovado, sem ocultar conflitos novos/independentes.
+  Refresh completo, contadores e sincronização de abas após decisão. 1173 conferido
+  sem repetir LINK; nenhum produto/MMV/Spec/preço/MY alterado.
+  Recibos: docs/agents/RESOLVED_MMV_INBOX_HOTFIX.md.
