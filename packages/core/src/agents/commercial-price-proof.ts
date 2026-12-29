@@ -67,6 +67,7 @@ export function buildCommercialPriceProof(input: {
         new RegExp(literal(t.model), 'iu').test(h),
     );
   const candidates: CommercialPriceProof[] = [];
+  const scopedOffers: { amount: string; starts: string | null; ends: string | null }[] = [];
   const scoped = sections(input.body, identity);
   for (const localText of scoped.length ? scoped : [text]) {
     identity.lastIndex = 0;
@@ -85,7 +86,7 @@ export function buildCommercialPriceProof(input: {
       }
       for (const m of localText.slice(start + mention[0].length).matchAll(nextIdentity)) {
         if (new RegExp(`^${literal(t.model)}\\s+${literal(t.version)}$`, 'iu').test(m[0])) continue;
-        end = start + mention[0].length + m.index!;
+        end = Math.min(end, start + mention[0].length + m.index!);
         break;
       }
       const segment = localText.slice(start, end).trim();
@@ -99,6 +100,11 @@ export function buildCommercialPriceProof(input: {
       );
       const match = offers.find(
         (e) => e.amount === Number(input.amount).toFixed(2) && e.modelYear === t.modelYear,
+      );
+      scopedOffers.push(
+        ...offers
+          .filter((e) => e.modelYear === t.modelYear)
+          .map((e) => ({ amount: e.amount, starts: e.validFrom, ends: e.validTo })),
       );
       if (!match || new Set(offers.map((e) => e.amount)).size !== 1 || match.conflicts.length)
         continue;
@@ -122,5 +128,16 @@ export function buildCommercialPriceProof(input: {
     }
   }
   // Prefer the first complete identity before the price, never a trailing sentence after it.
-  return candidates[0] ?? null;
+  const selected = candidates[0];
+  if (!selected) return null;
+  if (
+    scopedOffers.some(
+      (o) =>
+        o.amount !== selected.amount &&
+        (o.starts ?? '0000') <= (selected.endsOn ?? '9999') &&
+        (o.ends ?? '9999') >= (selected.startsOn ?? '0000'),
+    )
+  )
+    return null;
+  return selected;
 }

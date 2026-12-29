@@ -19,6 +19,13 @@ const proof = (body: string, amount = '169990.00') =>
     capturedAt: '2026-12-29T12:00:00Z',
   });
 describe('commercial review segment contract', () => {
+  it('rejects contradictory prices split across separate HTML cards', () => {
+    expect(
+      proof(
+        '<div>Alpha BEV58 MY2027 Preço R$ 169.990 entre 01/12/2026 e 31/12/2026.</div><div>Alpha BEV58 MY2027 Preço R$ 179.990 entre 01/12/2026 e 31/12/2026.</div>',
+      ),
+    ).toBeNull();
+  });
   it('keeps sibling prices and periods out of the selected trim', () => {
     const p = proof(
       'Alpha BEV45 26/27 Preço R$ 149.990 entre 01/01/2026 e 31/01/2026, varejo. Alpha BEV58 26/27 Preço R$ 169.990 entre 01/12/2026 e 31/12/2026, reserva de R$ 9.000 via Pix. Alpha BEV45 26/27 Oferta R$ 139.990 entre 01/02/2026 e 28/02/2026.',
