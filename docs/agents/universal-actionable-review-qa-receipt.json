@@ -1,5 +1,7 @@
 {
   "qaProject": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "subsequentDecisionsReceipt": "universal-review-subsequent-decisions.json",
+  "observationScope": "Validation checkpoint before subsequent authenticated approvals; timestamps and later activity are recorded separately.",
   "supabaseProject": "shfsjyjxmgwnlexmdkcs",
   "web": {
     "commit": "f249ad807acac8c45d42e0defb4a16674fb5dac9",
