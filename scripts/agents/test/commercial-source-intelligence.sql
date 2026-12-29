@@ -32,13 +32,21 @@ begin
     'excerpt','QA synthetic price, not manufacturer evidence','conditions','QA rollback only',
     'modelYear',null,'validFrom',null,'validTo',null,'confidence',.85,'conflicts','[]'::jsonb))));
  rec:=public.qa_commercial_source_capture(j.id,j.claimed_at,rid,capture);
- assert rec->>'findings'='1','REVIEW_CANDIDATE_CREATED';
- assert exists(select from public.agent_findings f where f.run_id=rid and f.proposal->>'publicationBlocked'='true'), 'PUBLICATION_BLOCKED';
+ assert rec->>'findings'='0','GATHER_BEFORE_REVIEW';
  rec:=public.qa_commercial_source_capture(j.id,j.claimed_at,rid,capture);
  assert rec->>'findings'='0','DEDUPE_REEXECUTION';
  assert (select count(*) from public.qa_commercial_artifacts)=1,'CONTENT_DEDUPE';
- perform public.qa_commercial_source_finish(j.id,j.claimed_at,rid,
+ -- Correlated source supplies explicit MY. Gather before review and prefer it.
+ capture:=jsonb_set(jsonb_set(capture,'{matches,0,evidence,modelYear}','2027'),
+  '{matches,0,evidence,fingerprint}',to_jsonb(encode(sha256(convert_to('QA_EXPLICIT_YEAR','UTF8')),'hex')));
+ rec:=public.qa_commercial_source_capture(j.id,j.claimed_at,rid,capture);
+ rec:=public.qa_commercial_source_finish(j.id,j.claimed_at,rid,
   '{"outcome":"PRICE_CANDIDATE","providerCalls":0,"costUsd":0,"coverage":{"strategy":"HTML"}}');
+ assert rec->>'findings'='1','CONSOLIDATED_REVIEW_CREATED';
+ assert exists(select from public.agent_findings f where f.run_id=rid and f.proposal->>'publicationBlocked'='true'), 'PUBLICATION_BLOCKED';
+ assert exists(select from public.agent_findings f where f.run_id=rid and f.subject->>'modelYear'='2027'),'EXPLICIT_MY_PREFERRED';
+ rec:=public.qa_commercial_source_finish(j.id,j.claimed_at,rid,'{"outcome":"PRICE_CANDIDATE"}');
+ assert rec->>'findings'='1','FINISH_IDEMPOTENT';
  assert (select count(*) from public.product_public_prices)=before_prices,'NO_PRICE_PUBLICATION';
  assert (select count(*) from public.products)=before_products,'NO_CANONICAL_CHANGE';
  assert (select max(version) from public.qa_execution_policy_revisions)=696,'NO_POLICY_REVISION';

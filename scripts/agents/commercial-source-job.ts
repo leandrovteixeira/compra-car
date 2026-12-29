@@ -29,6 +29,7 @@ export async function investigateCommercialSources(
           text: page.text,
           matches: page.matches,
           receipts: page.receipts,
+          sourceDocument: page.sourceDocument,
           renderedArtifact: page.renderedArtifact,
         });
         evidence += receipt.evidence;
@@ -48,7 +49,8 @@ export async function investigateCommercialSources(
       evidence,
       findings,
     };
-    await adapter.finish(context.runId, receipt);
+    const settled = await adapter.finish(context.runId, receipt);
+    receipt.findings = settled.findings;
     return receipt;
   } catch {
     await adapter.finish(context.runId, {

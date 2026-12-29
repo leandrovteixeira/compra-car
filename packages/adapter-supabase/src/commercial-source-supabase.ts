@@ -1,6 +1,6 @@
 import { gzipSync } from 'node:zlib';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { CommercialTarget, CommercialMatch } from '@compra-car/core/agents';
+import type { CommercialTarget, CommercialMatch, SourceDocument } from '@compra-car/core/agents';
 
 export class CommercialSourceSupabaseAdapter {
   constructor(
@@ -33,6 +33,7 @@ export class CommercialSourceSupabaseAdapter {
     text: string;
     matches: readonly CommercialMatch[];
     receipts: unknown;
+    sourceDocument?: SourceDocument | null;
     renderedArtifact?: { bytes: Uint8Array; sha256: string };
   }) {
     const { data, error } = await this.db.rpc('qa_commercial_source_capture', {
@@ -50,6 +51,7 @@ export class CommercialSourceSupabaseAdapter {
         text: input.text,
         matches: input.matches,
         receipts: input.receipts,
+        sourceDocument: input.sourceDocument,
         artifacts: input.renderedArtifact
           ? [
               {
@@ -66,12 +68,13 @@ export class CommercialSourceSupabaseAdapter {
     return data as { snapshotId: string; findings: number; evidence: number };
   }
   async finish(runId: string, receipt: unknown) {
-    const { error } = await this.db.rpc('qa_commercial_source_finish', {
+    const { data, error } = await this.db.rpc('qa_commercial_source_finish', {
       p_job: this.job,
       p_claimed: this.claimed,
       p_run: runId,
       p_receipt: receipt,
     });
     if (error) throw Error('COMMERCIAL_RECEIPT_FAILED');
+    return data as { findings: number };
   }
 }

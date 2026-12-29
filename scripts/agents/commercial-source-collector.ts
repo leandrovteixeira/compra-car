@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
 import {
   commercialText,
+  extractSourceDocument,
   extractCommercialEvidence,
   reconcileCommercialPage,
   type CommercialEvidence,
   type CommercialTarget,
   type CommercialMatch,
+  type SourceDocument,
 } from '@compra-car/core/agents';
 
 type Strategy =
@@ -34,6 +36,7 @@ export type CommercialPageCapture = {
   evidence: readonly CommercialEvidence[];
   matches: readonly CommercialMatch[];
   receipts: readonly CommercialStrategyReceipt[];
+  sourceDocument?: SourceDocument | null;
   renderedArtifact?: { bytes: Uint8Array; sha256: string };
 };
 const digest = (v: string | Uint8Array) => createHash('sha256').update(v).digest('hex');
@@ -562,6 +565,18 @@ export async function collectCommercialSources(input: {
         evidence,
         matches: reconcileCommercialPage(evidence, input.targets),
         receipts: pageReceipts,
+        sourceDocument: extractSourceDocument({
+          html: body,
+          brand: input.brand,
+          url: final,
+          sourceType:
+            strategy === 'PDF'
+              ? 'TECHNICAL_SHEET'
+              : item.category === 'MODEL_PAGE'
+                ? 'MODEL_PAGE'
+                : item.category,
+          knownModels: [...new Set(input.targets.map((t) => t.model))],
+        }),
         renderedArtifact,
       };
       pages.push(page);

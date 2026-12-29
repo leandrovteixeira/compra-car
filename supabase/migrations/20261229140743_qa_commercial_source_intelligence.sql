@@ -69,6 +69,15 @@ begin
   select e from jsonb_array_elements(c.source_entries) e
   where e->>'type' in ('MODEL_INDEX','MODEL_PAGE','PRICE_LIST','MEDIA_CENTER','CONFIGURATOR')
   order by case e->>'type' when 'MODEL_INDEX' then 0 when 'MODEL_PAGE' then 1 else 2 end,(e->>'priority')::int limit 4) q;
+ seeds:=coalesce(seeds,'[]')||coalesce((select jsonb_agg(jsonb_build_object('url',known.source_url,
+  'category',known.semantic_document#>>'{commercial,category}')) from (
+   select distinct on(s.source_url) s.source_url,s.semantic_document from public.agent_source_snapshots s
+   where s.market='BR' and s.brand=j.brand and s.observed_at>now()-interval '7 days'
+    and s.semantic_document#>>'{commercial,revision}'='COMMERCIAL_SOURCE_V1'
+    and public.qa_commercial_url_allowed(j.brand,s.source_url)
+    and not exists(select from jsonb_array_elements(seeds) seed where seed->>'url'=s.source_url)
+    and exists(select from public.qa_commercial_evidence ce where ce.snapshot_id=s.id and ce.evidence->>'kind' in('MSRP','PROMOTIONAL'))
+   order by s.source_url,s.observed_at desc limit 3) known),'[]');
  select coalesce(jsonb_agg(jsonb_build_object('productId',pr.id::text,'mmvId',pr.mmv_id,'brand',pr.brand,
   'model',pr.model,'version',pr.version,'modelYear',pr.model_year,'aliases',coalesce((
    select jsonb_agg(observed_label) from public.price_identity_reconciliation_cache a
@@ -109,10 +118,11 @@ begin
  insert into public.agent_source_snapshots(market,brand,source_url,source_type,http_status,content_sha256,normalized_sha256,semantic_document,observed_at)
  values('BR',j.brand,p_capture->>'url',case when p_capture->>'contentType' like '%pdf%' then 'TECHNICAL_SHEET' else 'MODEL_PAGE' end,
   200,p_capture->>'sha256',encode(sha256(convert_to(p_capture->>'text','UTF8')),'hex'),
-  jsonb_build_object('revision','28G.1','text',p_capture->>'text','vehicles','[]'::jsonb,
-   'fingerprint',encode(sha256(convert_to(p_capture->>'text','UTF8')),'hex'),
+  jsonb_build_object('revision','28G.1','text',coalesce(p_capture#>>'{sourceDocument,text}',p_capture->>'text'),
+   'vehicles',coalesce(p_capture#>'{sourceDocument,vehicles}','[]'::jsonb),
+   'fingerprint',coalesce(p_capture#>>'{sourceDocument,fingerprint}',encode(sha256(convert_to(p_capture->>'text','UTF8')),'hex')),
    'commercial',jsonb_build_object('revision','COMMERCIAL_SOURCE_V1','jobId',j.id,'runId',p_run,
-    'discoveredFrom',p_capture->'discoveredFrom','category',p_capture->>'category','receipts',p_capture->'receipts',
+    'discoveredFrom',p_capture->'discoveredFrom','category',p_capture->>'category','receipts',p_capture->'receipts','fullText',p_capture->>'text',
     'artifactSha256',p_capture->>'sha256','additionalArtifacts',p_capture->'artifacts' #- '{0,gzipBase64}')),clock_timestamp()) returning id into sid;
  end if;
  for item in select value from jsonb_array_elements(p_capture->'matches') loop
@@ -121,7 +131,25 @@ begin
    or e->>'currency'<>'BRL' then raise exception 'COMMERCIAL_EVIDENCE_INVALID';end if;
   seen_count:=seen_count+1;
   if exists(select from public.qa_commercial_evidence ce where ce.brand=j.brand and ce.fingerprint=e->>'fingerprint'
-   and ce.reconciliation=recon) then continue;end if;
+   and ce.reconciliation=recon) then
+   update public.qa_commercial_evidence ce set run_id=p_run,snapshot_id=sid,observed_at=now()
+    where ce.brand=j.brand and ce.fingerprint=e->>'fingerprint';
+   continue;
+  end if;
+  insert into public.qa_commercial_evidence(brand,fingerprint,run_id,snapshot_id,artifact_sha256,evidence,reconciliation,finding_id)
+  values(j.brand,e->>'fingerprint',p_run,sid,p_capture->>'sha256',e,recon,fid) on conflict(brand,fingerprint) do update
+   set reconciliation=excluded.reconciliation,evidence=excluded.evidence,run_id=excluded.run_id,
+    snapshot_id=excluded.snapshot_id,finding_id=case when qa_commercial_evidence.reconciliation is distinct from excluded.reconciliation
+      then excluded.finding_id else coalesce(excluded.finding_id,qa_commercial_evidence.finding_id) end,observed_at=now();
+ end loop;
+ return jsonb_build_object('snapshotId',sid,'findings',found_count,'evidence',seen_count);
+end $$;
+
+create function public.qa_commercial_stage_evidence(j public.agent_jobs,rid uuid,sid uuid,artifact_sha text,e jsonb,recon jsonb)
+returns uuid language plpgsql set search_path='' as $$
+declare fid uuid;existing uuid;key text;subject jsonb;proposal jsonb;pid bigint;pr public.products;
+kind text;model_label text;result jsonb;
+begin
   if e->>'kind' in ('MSRP','PROMOTIONAL') and (e->>'amount')::numeric between 20000 and 5000000
    and (e->>'validTo' is null or (e->>'validTo')::date >= (now() at time zone 'America/Sao_Paulo')::date) then
    if jsonb_array_length(recon->'candidateProductIds')=1 and recon->>'status'='PRICE_CANDIDATE' then
@@ -149,44 +177,89 @@ begin
      'priceType','msrp','startsOn',e->'validFrom','endsOn',e->'validTo','commercialConditions',e->>'conditions',
      'manufacturerAdvertised',true,'workflowStatus','needs_review','publicationBlocked',true,
      'applicabilityReason',recon->>'reason') end;
+    if pid is not null and e->>'modelYear' is not null then
+     result:=public.qa_s28h_record_price(pr,jsonb_build_object('id',sid,'source_url',e->>'sourceUrl',
+       'observed_at',e->>'capturedAt','v',jsonb_build_object('excerpt',e->>'excerpt','locator',e->>'locator')),rid,proposal);
+     return (result->>'finding')::uuid;
+    end if;
     key:=encode(sha256(convert_to(jsonb_build_array('COMMERCIAL_SOURCE_V1',j.brand,subject,
      e->>'amount',e->>'kind',e->'validFrom',e->'validTo',e->>'conditions')::text,'UTF8')),'hex');
     select f.id into existing from public.agent_findings f where f.fingerprint=key order by created_at limit 1;
     if existing is null and model_label is not null then
      fid:=gen_random_uuid();
      insert into public.agent_findings(id,run_id,finding_type,fingerprint,subject_key,title,requires_review,subject,proposal,payload,confidence)
-     values(fid,p_run,kind,key,coalesce(pid::text,concat_ws(':',j.brand,model_label,e->>'versionHint')),
+     values(fid,rid,kind,key,coalesce(pid::text,concat_ws(':',j.brand,model_label,e->>'versionHint')),
       left(concat_ws(' ',j.brand,model_label,coalesce(pr.version,e->>'versionHint'),'preço oficial candidato'),220),true,
       subject,proposal,jsonb_build_object('sourceSnapshotId',sid,'commercialEvidence',e,'reconciliation',recon,
        'automaticPublication',false,'reasonCode',recon->>'reason'),(e->>'confidence')::numeric);
-     found_count:=found_count+1;
     else fid:=existing;end if;
     if fid is not null then
      insert into public.agent_evidence(id,finding_id,source_type,source_url,excerpt,evidence_fingerprint,metadata,captured_at)
      values(gen_random_uuid(),fid,case when e->>'method'='PDF' then 'TECHNICAL_SHEET' else 'MODEL_PAGE' end,e->>'sourceUrl',left(e->>'excerpt',4000),e->>'fingerprint',
-      jsonb_build_object('sourceSnapshotId',sid,'artifactSha256',p_capture->>'sha256','locator',e->>'locator',
+      jsonb_build_object('sourceSnapshotId',sid,'artifactSha256',artifact_sha,'locator',e->>'locator',
        'conditions',e->>'conditions','method',e->>'method','modelYear',e->'modelYear'),(e->>'capturedAt')::timestamptz)
      on conflict(finding_id,evidence_fingerprint) do nothing;
     end if;
    end if;
   end if;
-  insert into public.qa_commercial_evidence(brand,fingerprint,run_id,snapshot_id,artifact_sha256,evidence,reconciliation,finding_id)
-  values(j.brand,e->>'fingerprint',p_run,sid,p_capture->>'sha256',e,recon,fid) on conflict(brand,fingerprint) do update
-   set reconciliation=excluded.reconciliation,evidence=excluded.evidence,run_id=excluded.run_id,
-    snapshot_id=excluded.snapshot_id,finding_id=coalesce(excluded.finding_id,qa_commercial_evidence.finding_id),observed_at=now();
- end loop;
- return jsonb_build_object('snapshotId',sid,'findings',found_count,'evidence',seen_count);
+
+ return fid;
 end $$;
 
 create function public.qa_commercial_source_finish(p_job uuid,p_claimed timestamptz,p_run uuid,p_receipt jsonb)
-returns void language plpgsql security definer set search_path='' as $$
-declare j public.agent_jobs;begin
- select * into strict j from public.agent_jobs where id=p_job and status='RUNNING' and claimed_at=p_claimed for update;
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare j public.agent_jobs;ce public.qa_commercial_evidence;fid uuid;receipt_summary jsonb;new_findings int;product_key bigint;begin
+ select * into strict j from public.agent_jobs where id=p_job and claimed_at=p_claimed for update;
  if j.input->>'commercialRunId' is distinct from p_run::text then raise exception 'COMMERCIAL_RUN_SCOPE';end if;
+ select r.summary into receipt_summary from public.agent_runs r where r.id=p_run and r.status='COMPLETED';
+ if found then return receipt_summary;end if;
+ if j.status<>'RUNNING' then raise exception 'COMMERCIAL_JOB_NOT_RUNNING';end if;
+ if p_receipt->>'outcome'<>'EXTRACTION_FAILED' then
+  -- Gather all sources first. A stronger explicit MY/validity source wins over
+  -- an undated landing page for the same commercial price; no MMV per MY.
+  for ce in
+   select (q.row_data).* from (
+    select source_row row_data,row_number() over(partition by jsonb_build_array(
+     source_row.reconciliation->'candidateProductIds',source_row.reconciliation->'mmvIds',
+     source_row.evidence->>'versionHint',source_row.evidence->>'amount',source_row.evidence->>'kind')
+     order by (source_row.evidence->>'modelYear') is not null desc,
+      (source_row.evidence->>'validFrom') is not null desc,(source_row.evidence->>'validTo') is not null desc,
+      (source_row.evidence->>'confidence')::numeric desc,source_row.observed_at desc) rn
+    from public.qa_commercial_evidence source_row where source_row.run_id=p_run
+     and source_row.evidence->>'kind' in ('MSRP','PROMOTIONAL')) q where rn=1 limit 60
+  loop
+   if ce.finding_id is not null then continue;end if;
+   fid:=public.qa_commercial_stage_evidence(j,p_run,ce.snapshot_id,ce.artifact_sha256,ce.evidence,ce.reconciliation);
+   if fid is not null then
+    update public.qa_commercial_evidence related set finding_id=fid where related.run_id=p_run
+     and related.reconciliation->'candidateProductIds'=ce.reconciliation->'candidateProductIds'
+     and related.reconciliation->'mmvIds'=ce.reconciliation->'mmvIds'
+     and related.evidence->>'versionHint' is not distinct from ce.evidence->>'versionHint'
+     and related.evidence->>'amount'=ce.evidence->>'amount' and related.evidence->>'kind'=ce.evidence->>'kind';
+    if jsonb_array_length(ce.reconciliation->'candidateProductIds')=1 and public.qa_review_active('FINDING',fid) then
+     product_key:=(ce.reconciliation#>>'{candidateProductIds,0}')::bigint;
+     insert into public.qa_price_chain_state(product_id,evidence_key,state,reason,job_id,details,checked_at,retry_at)
+     values(product_key,ce.fingerprint,'AWAITING_REVIEW','OFFICIAL_COMMERCIAL_PRICE_CANDIDATE',j.id,
+       jsonb_build_object('runId',p_run,'findingId',fid,'amount',ce.evidence->>'amount','source',ce.evidence->>'sourceUrl',
+        'publicationBlocked',true,'costUsd',0),clock_timestamp(),now()+interval '1 hour')
+     on conflict(product_id) do update set evidence_key=excluded.evidence_key,state=excluded.state,reason=excluded.reason,
+      job_id=excluded.job_id,details=excluded.details,checked_at=excluded.checked_at,retry_at=excluded.retry_at;
+     update public.qa_s28e_windows set enrichment=jsonb_set(enrichment,
+       array['products',product_key::text,'PRICE_INTELLIGENCE'],jsonb_build_object('state','AWAITING_REVIEW',
+        'finding',fid,'published',false,'costUsd',0,'source',ce.evidence->>'sourceUrl'))
+      where brand=j.brand and enrichment#>array['products',product_key::text] is not null;
+    end if;
+   end if;
+  end loop;
+ end if;
+ select count(*) into new_findings from public.agent_findings where run_id=p_run;
+ receipt_summary:=p_receipt||jsonb_build_object('findings',new_findings,'consolidated',true,'financial',
+  jsonb_build_object('decision','ZERO_PROVIDER_NO_RESERVATION_REQUIRED','policyRevision',j.input->'revision','actualUsd',0));
  update public.agent_runs set status=case when p_receipt->>'outcome'='EXTRACTION_FAILED' then 'FAILED' else 'COMPLETED' end,
-  completed_at=clock_timestamp(),summary=p_receipt where id=p_run and input->>'jobId'=j.id::text;
+  completed_at=clock_timestamp(),summary=receipt_summary where id=p_run and input->>'jobId'=j.id::text;
  if not found then raise exception 'COMMERCIAL_RUN_MISSING';end if;
- update public.agent_jobs set input=input||jsonb_build_object('sourceMonitorReceipt',p_receipt),updated_at=now() where id=j.id;
+ update public.agent_jobs set input=input||jsonb_build_object('sourceMonitorReceipt',receipt_summary),updated_at=now() where id=j.id;
+ return receipt_summary;
 end $$;
 
 -- Snapshot exact previous behavior. No old permit is broadened.
