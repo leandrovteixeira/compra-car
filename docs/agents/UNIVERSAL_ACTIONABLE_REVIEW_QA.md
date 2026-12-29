@@ -53,7 +53,27 @@ Real collection exposed a lifecycle defect: proof refresh ran after the agent ru
 
 All five brands completed real existing-Worker SOURCE_MONITOR collection automatically after migration: BAIC, GWM, JEEP and KIA returned PRICE_CANDIDATE; VOLKSWAGEN returned NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES. Every receipt reports0 provider calls/USD0. These outcomes are candidates or source gaps, not publication permission. The initial Web build failed because its existing resolved-MMV test mock lacked the new adapter; the mock was updated and a new incomplete-review regression added. No build guard was removed.
 
-**PENDENTE:** QA deployment IDs, actual five-brand Worker receipts, financial/preservation comparisons, and visual verification are recorded after release below. Production and Legacy are outside this release.
+## Real QA operating result
+
+Released Web `f249ad807acac8c45d42e0defb4a16674fb5dac9`, deployment `cac36224-ca2f-41cb-87c0-9d805e901775` SUCCESS; QA health endpoint returned HTTP200/statusok. Released Worker `6df2dec86e3d913b5c7b0de2a77f38b210f64b54`, deployment `1fdeda15-0e4d-489e-8cd7-2b6ede22942f` SUCCESS, booted23:10:54Z. The automatic zero-provider retry recovered H6 at23:11:05Z: same finding/fingerprint/product1165, MY2027/R$225000, official conditions01–31/12/2026, verified/validNowtrue, ACCEPT/REJECT available. It also recovered PHEV19 independently. No human decision or publication was persisted by this release.
+
+Wey07 remains INVALID_COMMERCIAL_EVIDENCE/NO_VERIFIED_PRICE_SEGMENT on the original finding1213, amount429000, MYnull. Its latest completed GWM collection receipt is linked to the investigation. It is absent from active human decisions, remains inspectable, and resumes on new verified source/identity evidence or the eligible existing source refresh. No MY/trim/period was inferred. Ora5's existing ACCEPT and published MY2027/R$169990 receipt remain; changed current proof does not reopen that decision.
+
+| Enabled brand | Actionable findings | Actionable FIPE | Tracked investigations | Impossible active reviews | Actual source collection outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BAIC | 0 | 0 | 0 | 0 | PRICE_CANDIDATE;14 captures/15 observations |
+| GWM | 3 | 0 | 20 | 0 | PRICE_CANDIDATE;10 captures/5 observations |
+| JEEP | 0 | 0 | 16 | 0 | PRICE_CANDIDATE;8 captures/124 observations |
+| KIA | 0 | 0 | 4 | 0 | PRICE_CANDIDATE;14 captures/33 observations |
+| VOLKSWAGEN | 0 | 1 | 0 | 0 | NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES;6 captures/2 partial observations |
+
+The observations/candidates above are not confirmed MSRP or publication permission. Each brand has a real COMPLETED existing-Worker job/run with0 provider calls/USD0. No job was manually inserted. The source planner scheduled these collections naturally after the new recovery contract; final Worker boot/idle proof processing is separately recorded.
+
+Post-deploy SQL universal and original MY/publication regressions passed with rollback, including operator confirmation, source contradictions/tamper, rejection, duplicate/stale publication prevention and five brands × five agents. Operational audits materialize active IDs before detailed validation. The first unbounded audit timed out on historical Spec rows; a fixture rehearsal also encountered a replan-trigger deadlock against the live Planner. Tests now use the existing claim lock ordering and materialized active IDs; no production guard was disabled and every fixture mutation was rolled back. Lifecycle/integrity SQL tests and the seven-function/three-view rollback passed with rollback.
+
+The23:16Z preservation comparison matches the22:29Z baseline for policy696, products, MMVs, canonical MY, FIPE mappings, specs, published prices and archive. UNKNOWN remains16. Historical reservation, send, review and identity-decision hashes up to22:29:16.847599Z match exactly. Since that cutoff:0 ALLOWED paid sends,0 reservations,USD0 actual spend. Seven deployment preflight checks returned AUTHORIZATION_REQUIRED with no provider attempt; these are startup guard probes, not scheduled product jobs awaiting operator approval. Logs23:10:54–23:16:30Z contain0 claim/execution failures. Final critical Supabase security/performance/health checks completed with no issues.
+
+Machine-readable evidence: `universal-actionable-review-qa-receipt.json`. **PENDENTE:** authenticated visual inspection (the computer-use helper could not start) and observation of the next complete natural scheduled window. These are not claimed as executed. Production and Legacy remain untouched.
 
 The first new Worker boot exposed the eight-second API limit in the proof-input batch. Migration `20261229230024_qa_actionable_bounded_proof_inputs` limits each request to one finding, retaining fair rotation. Startup verifies financial policy first, then treats a proof-processing interruption as retryable rather than preventing the existing Worker from starting. Idle proof retries remain zero-provider and do not create jobs.
 

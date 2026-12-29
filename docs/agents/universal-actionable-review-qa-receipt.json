@@ -1,0 +1,258 @@
+{
+  "qaProject": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "supabaseProject": "shfsjyjxmgwnlexmdkcs",
+  "web": {
+    "commit": "f249ad807acac8c45d42e0defb4a16674fb5dac9",
+    "deployment": "cac36224-ca2f-41cb-87c0-9d805e901775",
+    "status": "SUCCESS",
+    "healthHttp": 200
+  },
+  "worker": {
+    "commit": "6df2dec86e3d913b5c7b0de2a77f38b210f64b54",
+    "deployment": "1fdeda15-0e4d-489e-8cd7-2b6ede22942f",
+    "status": "SUCCESS",
+    "bootedAt": "2026-12-29T23:10:54.208Z",
+    "automaticH6ReassessmentAt": "2026-12-29T23:11:05.9247Z",
+    "claimFailuresObserved": 0,
+    "observationEnd": "2026-12-29T23:16:30.498Z"
+  },
+  "migrations": [
+    "20261229224048",
+    "20261229224430",
+    "20261229225314",
+    "20261229230024",
+    "20261229230547"
+  ],
+  "brandMatrix": [
+    {
+      "brand": "BAIC",
+      "actionable_findings": 0,
+      "actionable_fipe": 0,
+      "investigations": 0,
+      "impossible_active_reviews": 0
+    },
+    {
+      "brand": "GWM",
+      "actionable_findings": 3,
+      "actionable_fipe": 0,
+      "investigations": 20,
+      "impossible_active_reviews": 0
+    },
+    {
+      "brand": "JEEP",
+      "actionable_findings": 0,
+      "actionable_fipe": 0,
+      "investigations": 16,
+      "impossible_active_reviews": 0
+    },
+    {
+      "brand": "KIA",
+      "actionable_findings": 0,
+      "actionable_fipe": 0,
+      "investigations": 4,
+      "impossible_active_reviews": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "actionable_findings": 0,
+      "actionable_fipe": 1,
+      "investigations": 0,
+      "impossible_active_reviews": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "425eaa64-e342-4b0b-9232-f631b268bf9c",
+      "gate": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "NO_VERIFIED_PRICE_SEGMENT",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "amount": "429000.00",
+      "reason": "NO_VERIFIED_PRICE_SEGMENT",
+      "revision": 3,
+      "modelYear": null,
+      "productId": "1213",
+      "assessedAt": "2026-12-29T23:13:00.205978+00:00",
+      "assessment": "INVALID_COMMERCIAL_EVIDENCE",
+      "fingerprint": "65cc1a48b28d9673d68146fc168e506b17f25e60da922dfcec4ab4f121fb0f49",
+      "reviewDecisions": 0
+    },
+    {
+      "id": "5430b750-8333-45ca-bec9-daf24072a45f",
+      "gate": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "VERIFIED_COMMERCIAL_PRICE",
+        "status": "READY",
+        "actions": [
+          "ACCEPT",
+          "REJECT"
+        ],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "amount": "225000.00",
+      "reason": "OFFICIAL_TRIM_MY_PRICE_PROOF",
+      "revision": 3,
+      "modelYear": "2027",
+      "productId": "1165",
+      "assessedAt": "2026-12-29T23:11:05.9247+00:00",
+      "assessment": "VERIFIED",
+      "fingerprint": "d358591881e5e08e79e2c5284e13c8e3bf71152c65eaacca3e035d85c42624a0",
+      "reviewDecisions": 0
+    },
+    {
+      "id": "86cf5d3e-1619-4ed2-8118-95e1b833133f",
+      "gate": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "amount": "169990.00",
+      "reason": null,
+      "revision": null,
+      "modelYear": "2027",
+      "productId": "1173",
+      "assessedAt": null,
+      "assessment": null,
+      "fingerprint": "e4f2ed2a32ecc30fbd4f1bb4972961ea995058e7777fdf6378cb5246f8af8c8a",
+      "reviewDecisions": 1
+    }
+  ],
+  "h6Contract": {
+    "id": "5430b750-8333-45ca-bec9-daf24072a45f",
+    "verified": true,
+    "valid_now": true,
+    "starts_on": "2026-12-01",
+    "ends_on": "2026-12-31",
+    "source_url": "https://www.gwmmotors.com.br/pt/saiba-mais/condicoes-comerciais"
+  },
+  "sourceReceipts": [
+    {
+      "job_id": "65583cf3-9709-45d9-97b8-9de4f435b086",
+      "brand": "BAIC",
+      "status": "COMPLETED",
+      "run_id": "16b958e9-a311-4fc0-8532-12be0c451762",
+      "outcome": "PRICE_CANDIDATE",
+      "provider_calls": "0",
+      "cost_usd": "0",
+      "official_snapshots": 14,
+      "evidence_records": 15
+    },
+    {
+      "job_id": "167c2c3a-1920-4333-8ef7-3783b58a9108",
+      "brand": "GWM",
+      "status": "COMPLETED",
+      "run_id": "538a137a-34d6-4cc5-b6b6-591aea77210b",
+      "outcome": "PRICE_CANDIDATE",
+      "provider_calls": "0",
+      "cost_usd": "0",
+      "official_snapshots": 10,
+      "evidence_records": 5
+    },
+    {
+      "job_id": "d85ce05a-cb6d-4245-81bf-4f7c4f6327da",
+      "brand": "JEEP",
+      "status": "COMPLETED",
+      "run_id": "29ba2ab1-4f8e-44f7-bde5-75941a04d36e",
+      "outcome": "PRICE_CANDIDATE",
+      "provider_calls": "0",
+      "cost_usd": "0",
+      "official_snapshots": 8,
+      "evidence_records": 124
+    },
+    {
+      "job_id": "4e4efe20-9df3-44ac-905e-830cedfab3cc",
+      "brand": "KIA",
+      "status": "COMPLETED",
+      "run_id": "b626ba9b-d027-4ee0-9c5e-9d877e3dc990",
+      "outcome": "PRICE_CANDIDATE",
+      "provider_calls": "0",
+      "cost_usd": "0",
+      "official_snapshots": 14,
+      "evidence_records": 33
+    },
+    {
+      "job_id": "21db98fc-72d2-450b-9cc7-62e8a33cc444",
+      "brand": "VOLKSWAGEN",
+      "status": "COMPLETED",
+      "run_id": "5dbe6fe3-cf7e-4b84-8b3e-ffd671b41974",
+      "outcome": "NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES",
+      "provider_calls": "0",
+      "cost_usd": "0",
+      "official_snapshots": 6,
+      "evidence_records": 2
+    }
+  ],
+  "preservation": {
+    "before": {
+      "at": "2026-12-29T22:29:11.389298+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "87a7d382fcf6c62a00341aad4b300f6a",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "fda1d81ea10a22fd61f24944c0ee1c18",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    },
+    "after": {
+      "at": "2026-12-29T23:16:29.205672+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "87a7d382fcf6c62a00341aad4b300f6a",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "fda1d81ea10a22fd61f24944c0ee1c18",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    },
+    "unchanged": true
+  },
+  "finance": {
+    "baseline": {
+      "cutoff": "2026-12-29T22:29:16.847599+00:00",
+      "sendsHash": "f45516ede13fc7082523b08db447a593",
+      "reviewsHash": "76c58948b2af5c435b0dae8a8dd6b1aa",
+      "reservationsHash": "2dba1a78258e2cc42680be754358f575",
+      "identityDecisionsHash": "fc02f2de2a2214df910f5e1b44da5d27"
+    },
+    "after": {
+      "at": "2026-12-29T23:17:44.702848+00:00",
+      "actualUsd": 0,
+      "sendsHash": "f45516ede13fc7082523b08db447a593",
+      "reviewsHash": "76c58948b2af5c435b0dae8a8dd6b1aa",
+      "newReservations": 0,
+      "reservationsHash": "2dba1a78258e2cc42680be754358f575",
+      "newAllowedPaidSends": 0,
+      "identityDecisionsHash": "fc02f2de2a2214df910f5e1b44da5d27",
+      "startupPreflightChecks": 7
+    },
+    "historicalRowsUnchanged": true
+  },
+  "validations": {
+    "universalSql": "PASS, all mutations rolled back",
+    "pricePublicationAndRejectionSql": "PASS, all mutations rolled back",
+    "receiptLifecycleSql": "PASS, all mutations rolled back",
+    "generatedIntegritySql": "PASS, all mutations rolled back",
+    "rollback": "Seven shared definitions and three operational views rehearsed with rollback",
+    "typecheck": "9/9 both branches; final relevant checks and Railway guards passed",
+    "build": "Web and Worker Railway builds passed with existing guards retained",
+    "globalFailures": "Existing lint/test/format backlog documented in report"
+  },
+  "pending": [
+    "Authenticated visual inspection: computer-use helper unavailable",
+    "Next complete natural scheduled window; not simulated or claimed"
+  ]
+}

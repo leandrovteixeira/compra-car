@@ -2,11 +2,16 @@
 begin;
 set local statement_timeout='40s';
 set local lock_timeout='3s';
+-- Use the existing Planner lock ordering while rolled-back fixtures fire replan triggers.
+select pg_advisory_xact_lock(hashtextextended('qa_s28e_claim',0));
 select set_config('request.jwt.claim.sub',(select actor_id::text from public.qa_execution_policy_revisions where version=696),true);
 create temp table gate_fixture as select f.id,f.fingerprint,f.subject,s.assessment,
  (select count(*) from public.agent_reviews) reviews,(select count(*) from public.product_public_prices) prices
  from public.agent_findings f join public.qa_price_my_state s on s.finding_id=f.id
  where f.id='5430b750-8333-45ca-bec9-daf24072a45f';
+-- Bound the audit to the active IDs before evaluating detailed domain contracts.
+create temp table gate_active_findings as select id from public.qa_operational_review_findings where requires_review and operational_state='ACTIVE';
+create temp table gate_active_fipe as select id from public.qa_operational_fipe_candidates where operational_state='ACTIVE';
 
 do $real$ begin
  assert public.qa_review_actionability('FINDING','5430b750-8333-45ca-bec9-daf24072a45f')->>'status'='READY','H6_VERIFIED_REVIEW';
@@ -14,10 +19,10 @@ do $real$ begin
  assert exists(select from public.product_public_prices where product_id=1173 and amount=169990
   and source_snapshot->>'modelYear'='2027' and source_snapshot->>'operatorReviewedFindingId'='86cf5d3e-1619-4ed2-8118-95e1b833133f'),'ORA_PRICE_MY_PUBLICATION_RECEIPT_RETAINED';
  assert public.qa_review_actionability('FINDING','86cf5d3e-1619-4ed2-8118-95e1b833133f')->>'status'='DECIDED','ORA_DECISION_NOT_REOPENED';
- assert not exists(select from public.qa_operational_review_findings f where operational_state='ACTIVE'
-  and public.qa_review_actionability('FINDING',f.id)->>'status' not in('READY','HUMAN')),'ALL_ACTIVE_FINDINGS_ACTIONABLE';
- assert not exists(select from public.qa_operational_fipe_candidates f where operational_state='ACTIVE'
-  and public.qa_review_actionability('FIPE',f.id)->>'status' not in('READY','HUMAN')),'ALL_ACTIVE_FIPE_ACTIONABLE';
+ assert not exists(select from gate_active_findings f
+  where public.qa_review_actionability('FINDING',f.id)->>'status' not in('READY','HUMAN')),'ALL_ACTIVE_FINDINGS_ACTIONABLE';
+ assert not exists(select from gate_active_fipe f
+  where public.qa_review_actionability('FIPE',f.id)->>'status' not in('READY','HUMAN')),'ALL_ACTIVE_FIPE_ACTIONABLE';
  assert exists(select from public.qa_review_investigations where entity_id='425eaa64-e342-4b0b-9232-f631b268bf9c'),'WEY_REMAINS_TRACEABLE';
 end $real$;
 savepoint original;
