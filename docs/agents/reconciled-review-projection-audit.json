@@ -1,0 +1,1199 @@
+{
+  "scope": "QA_ONLY",
+  "baseline": "2026-12-29T23:40:36.809626Z",
+  "project": "shfsjyjxmgwnlexmdkcs",
+  "migration": "20261229234449_qa_live_review_projection",
+  "integrityValidatorsChanged": false,
+  "brands": {
+    "GWM": {
+      "active": 1,
+      "investigating": 20,
+      "delegated": 2,
+      "decided": 4
+    },
+    "JEEP": {
+      "active": 0,
+      "investigating": 16,
+      "delegated": 0,
+      "decided": 1
+    },
+    "KIA": {
+      "active": 0,
+      "investigating": 4,
+      "delegated": 0,
+      "decided": 0
+    },
+    "VOLKSWAGEN": {
+      "active": 0,
+      "investigating": 6,
+      "delegated": 1,
+      "decided": 0
+    },
+    "BAIC": {
+      "active": 0,
+      "investigating": 0,
+      "delegated": 0,
+      "decided": 0
+    }
+  },
+  "items": [
+    {
+      "kind": "FINDING",
+      "id": "de91fd90-9b53-4d8a-b0bb-5499a1d81b6f",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "original_reason": null,
+      "current_contract": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "GWM",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "checked_at": "2026-12-29 23:44:51.577562+00",
+      "projected_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FIPE",
+      "id": "e40c2c56-f5d2-4fb4-81b1-1b7041b87ccc",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "original_reason": null,
+      "current_contract": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": null,
+      "journal_reason": null,
+      "checked_at": null,
+      "projected_reason": "DECISION_RETAINED",
+      "projected_state": "RESOLVED"
+    },
+    {
+      "kind": "FINDING",
+      "id": "e62041d9-291e-48bf-8fc3-d703b64fe3cd",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "original_reason": null,
+      "current_contract": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "GWM",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "checked_at": "2026-12-29 23:44:55.54836+00",
+      "projected_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "b2a63137-8bac-4274-9582-0be5d16bce7a",
+      "agent": "MMV_DISCOVERY",
+      "brand": "GWM",
+      "original_reason": "LEGACY_PRODUCT_IDENTITY_GAP",
+      "current_contract": {
+        "agent": "MMV_DISCOVERY",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_OPTIONS",
+        "status": "HUMAN",
+        "actions": [
+          "RESOLVE_MMV",
+          "REJECT"
+        ],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "HUMAN",
+      "journal_reason": "COMMERCIAL_IDENTITY_OPTIONS",
+      "checked_at": "2026-12-29 23:45:34.370238+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_OPTIONS",
+      "projected_state": "ACTIVE"
+    },
+    {
+      "kind": "FINDING",
+      "id": "0474e197-e189-497e-be37-10c5c6a4cd3f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:22.786908+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "0dae5904-fcf4-404e-a245-cb0b9ce0a788",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:26.9612+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "1ad2ae9a-cbf2-40dc-b0d5-dc1f04b7b35c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:30.593336+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "425eaa64-e342-4b0b-9232-f631b268bf9c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "MODEL_YEAR_NOT_EXPLICIT",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "NO_VERIFIED_PRICE_SEGMENT",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "NO_VERIFIED_PRICE_SEGMENT",
+      "checked_at": "2026-12-29 23:45:34.370238+00",
+      "projected_reason": "NO_VERIFIED_PRICE_SEGMENT",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "5430b750-8333-45ca-bec9-daf24072a45f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "MODEL_YEAR_NOT_EXPLICIT",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "DECIDED",
+      "journal_reason": "DECISION_RETAINED",
+      "checked_at": "2026-12-29 23:44:55.54836+00",
+      "projected_reason": "DECISION_RETAINED",
+      "projected_state": "RESOLVED"
+    },
+    {
+      "kind": "FINDING",
+      "id": "638efc1a-6f46-4d37-a1c6-ea2055656dae",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:44:59.487994+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "7085eecd-7bfd-44b1-a5f5-e6d0bf69f68b",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:07.459841+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "86cf5d3e-1619-4ed2-8118-95e1b833133f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": null,
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "DECIDED",
+      "journal_reason": "DECISION_RETAINED",
+      "checked_at": "2026-12-29 23:45:14.875967+00",
+      "projected_reason": "DECISION_RETAINED",
+      "projected_state": "RESOLVED"
+    },
+    {
+      "kind": "FINDING",
+      "id": "8d74afb5-292f-4d1f-9562-eb1850c0472c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:18.856245+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "96d735a2-0e5c-494d-a569-f7d5409d2aca",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:03.296068+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "9c41948a-57e2-4bbf-b5f2-2d587526f0f7",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:07.459841+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "a0f8eb94-812c-40c6-b294-5e08a3b1a8b4",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:11.148062+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "a905549d-3f00-4c3a-bcc0-ec131dc08296",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:26.9612+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "d636c5ab-c52e-477d-bc4b-b485dca6529b",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "MODEL_YEAR_NOT_EXPLICIT",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "DECIDED",
+      "journal_reason": "DECISION_RETAINED",
+      "checked_at": "2026-12-29 23:45:39.127232+00",
+      "projected_reason": "DECISION_RETAINED",
+      "projected_state": "RESOLVED"
+    },
+    {
+      "kind": "FINDING",
+      "id": "eeeb2072-d5fd-4cdc-928c-573bcf4d4d47",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:07.459841+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "faf50339-c9bb-4543-a44f-41e11535a460",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:22.786908+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "3b691601-f1e5-40ae-9d20-b8c1e48a76be",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:34.370238+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "537e29ba-710b-4c0e-8154-edc72fc9ca78",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:42.879869+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "8582c183-a1be-47a6-a966-c12ff185a7ea",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:14.875967+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "91b07509-3bb1-4fdd-aa6c-eb1e9b29667c",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:44:51.577562+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "a41b6165-9742-4bbf-afc4-da192613cb82",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:14.875967+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "aa987123-62be-4200-8057-43cb658bb965",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:30.593336+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "bab7e58a-b5ac-477e-8364-af7b35d99df8",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:39.127232+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "1319c3c7-2fb5-44c3-8846-2974676f6e85",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:26.9612+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "174e5b06-8a1b-41d5-8070-227ca40c15b1",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:30.593336+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "4d34492d-db84-4bfe-b8fc-535c4a58a623",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:39.127232+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "6d3a9db4-78c6-4bff-8d1d-7db171ce3438",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:03.296068+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "92098116-ff25-4021-9f9f-556e76a54ff7",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:44:55.54836+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "9318c37b-35f1-4bc9-9728-47de75a5db32",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "NEW_MODEL_YEAR",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "DECIDED",
+      "journal_reason": "DECISION_RETAINED",
+      "checked_at": "2026-12-29 23:44:59.487994+00",
+      "projected_reason": "DECISION_RETAINED",
+      "projected_state": "RESOLVED"
+    },
+    {
+      "kind": "FINDING",
+      "id": "adf05247-fab1-47b4-9aff-258a9bd7199a",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:30.593336+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "b7800206-2d11-4159-8e4c-3c23643df805",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:34.370238+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "eb5ed02c-f6f0-4962-9744-1411476ec54e",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:03.296068+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "f0c62708-981d-4737-9515-2f8e9f572fe7",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:14.875967+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "f634ff4c-ae3b-46d3-8acf-855c6c664518",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:18.856245+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "fff7e3cb-7900-412c-b1e1-5425d04c9cd1",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:26.9612+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "473d67f6-9b79-41e2-8aa6-321f5780d015",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:39.127232+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "4e199e9d-e0a1-4b23-b58e-dfbb34ea2517",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:42.879869+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "6fa51b3d-7c6b-4791-abb4-f4ac3111f2e3",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:03.296068+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "76eb3fd1-0d21-461b-8b55-fd1041f2bdc3",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:11.148062+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "c6355903-35bc-4818-9e1b-018f9f4e8a1d",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:42.879869+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "087b0211-9c16-400b-9f83-d21bc0598d1a",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:22.786908+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "53f179ed-58f7-4827-ab43-5a5345740b23",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:44:55.54836+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "de103479-b5a9-44b2-aa5e-07d6cba4945a",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:42.879869+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "f0553f1d-4520-47fd-a1ba-0ed883fecb50",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "original_reason": "COMMERCIAL_TRIM_NOT_UNIQUE",
+      "current_contract": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "checked_at": "2026-12-29 23:45:11.148062+00",
+      "projected_reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "e77b2a92-1666-4056-85f1-b909fdc66e89",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "original_reason": null,
+      "current_contract": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "Volkswagen",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "checked_at": "2026-12-29 23:44:59.487994+00",
+      "projected_reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "a704148f-2238-456d-8a55-2c9e93efca27",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Volkswagen",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:18.856245+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "165ab9df-5b0b-460e-934f-ad14c5504004",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:44:59.487994+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "217e00f5-9925-4b92-8deb-5a4e2fd0ca36",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:07.459841+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "6e8a26d0-dfad-4a93-ac4a-0d36f52f9e96",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:11.148062+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "6ff3f479-4588-4861-8601-35a98167ebfe",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:18.856245+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    },
+    {
+      "kind": "FINDING",
+      "id": "cafa736a-146d-4f4b-a9c5-33d2ae22c1ad",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "original_reason": "INSUFFICIENT_YEAR_EVIDENCE",
+      "current_contract": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "journal_status": "INVESTIGATING",
+      "journal_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "checked_at": "2026-12-29 23:45:22.786908+00",
+      "projected_reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "projected_state": "INVESTIGATING"
+    }
+  ]
+}
