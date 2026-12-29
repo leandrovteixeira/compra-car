@@ -1,3 +1,7 @@
+## QA · 29/12/2026 · Commercial Price Review Compatibility
+
+Contrato comum de prova para official-panel/commercial-source, artefato íntegro e termos segmentados por versão. Finding 86cf5d3e-1619-4ed2-8118-95e1b833133f preservado e elegível (R$ 169.990, 01–31/12/2026); nenhuma decisão/publicação. Worker existente deriva provas; Flight 696 e dados preservados. Recibos e limites: docs/agents/COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md.
+
 ## QA · 29/12/2026 · Commercial Source Intelligence
 
 Coletor comercial genérico integrado ao Worker/Flight 696. Cinco marcas reais concluídas; Ora 5 BEV58 R$ 169.990 e BEV45 R$ 149.990 descobertos sem seeds manuais, em revisão separada, sem publicação. Artefatos auditáveis, alias aggregation, isolamento Spec/MY e poll sem segunda passagem do planner. Recibos e limites: docs/agents/COMMERCIAL_SOURCE_INTELLIGENCE_RESULTS.md.

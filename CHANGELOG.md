@@ -1,3 +1,5 @@
+- QA · 29/12/2026: compatibilidade de revisão entre official-panel e commercial-source, com integridade gzip/snapshot, segmentação por versão e prova comum na RPC existente. Recupera o finding Ora 5 BEV58 sem novo finding ou decisão automática. Regressões SQL/Web e recibo em docs/agents/COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md.
+
 - QA · 29/12/2026: descoberta comercial multimarcas com captura original, extração HTML/JSON/PDF, browser controlado, consolidação e revisão canônica. Cinco marcas executadas pelo Worker existente, correção de aliases e timeout do poll; política 696 e dados protegidos preservados. Recibos em docs/agents/COMMERCIAL_SOURCE_INTELLIGENCE_RESULTS.md.
 
 - QA · 28/12/2026: Price investiga automaticamente após MMV/FIPE/MY pelo

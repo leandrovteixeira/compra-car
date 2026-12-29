@@ -43,6 +43,7 @@ rollback;
 
 begin;
 do $$ declare fid uuid:='86cf5d3e-1619-4ed2-8118-95e1b833133f';e public.qa_commercial_evidence;
+ old_price public.product_public_prices;actor uuid;run_summary jsonb;original_proposal jsonb;
 begin
  select * into strict e from public.qa_commercial_evidence
   where id=(public.qa_price_review_contract(fid)#>>'{period,commercialEvidenceId}')::uuid;
@@ -52,11 +53,35 @@ begin
  assert public.qa_price_review_contract(fid)->>'verified'='false','MY_NOT_BORROWED';
  update public.qa_commercial_evidence set evidence=e.evidence where id=e.id;
  assert public.qa_price_review_contract(fid)->>'verified'='true','ORIGINAL_PROOF_RESTORED';
+ select summary into run_summary from public.agent_runs where id=e.run_id;
+ update public.agent_runs set summary=jsonb_set(summary,'{receipts}','[]') where id=e.run_id;
+ assert public.qa_price_review_contract(fid)->>'verified'='false','WORKER_RECEIPT_REQUIRED';
+ update public.agent_runs set summary=run_summary where id=e.run_id;
+ select proposal into original_proposal from public.agent_findings where id=fid;
+ update public.agent_findings set proposal=jsonb_set(proposal,'{amount}','"149990.00"') where id=fid;
+ assert public.qa_price_review_contract(fid)->>'verified'='false','PROPOSAL_AMOUNT_TAMPER';
+ update public.agent_findings set proposal=original_proposal where id=fid;
  assert public.qa_s28k_msrp_status('2027-01-01','2026-12-01','2026-12-31',null)='LAST_KNOWN','EXPIRED_NOT_CURRENT';
  assert not exists(select from public.qa_s28h_price_review_evidence(array['0b69c40e-58dd-4a01-a0ac-d37c52fc999a',
   '63d73c81-03d8-423f-ac50-d3649c432df2','faac591b-bc55-4367-a435-fd5315cbe705']::uuid[]) where not verified),
   'BAIC_KIA_LEGACY_PANEL_PRESERVED';
+ assert not exists(
+  (select * from public.qa_price_previous_review_evidence(array['0b69c40e-58dd-4a01-a0ac-d37c52fc999a',
+    '63d73c81-03d8-423f-ac50-d3649c432df2','faac591b-bc55-4367-a435-fd5315cbe705']::uuid[]))
+  except
+  (select * from public.qa_s28h_price_review_evidence(array['0b69c40e-58dd-4a01-a0ac-d37c52fc999a',
+    '63d73c81-03d8-423f-ac50-d3649c432df2','faac591b-bc55-4367-a435-fd5315cbe705']::uuid[]))),
+  'LEGACY_BATCH_EXACT_COMPATIBILITY';
  assert public.qa_price_review_contract(gen_random_uuid())->>'verified'='false','MISSING_EVIDENCE_BLOCKED';
+ assert exists(select from public.agent_runs where id='ea6456e1-bf55-473f-bd9f-4ea5401ebd72'
+  and summary->>'state'='BLOCKED_SOURCE' and summary->>'published'='false' and summary->>'findingCreated'='false'),
+  'REAL_JEEP_INSUFFICIENT_EVIDENCE';
+ select * into strict old_price from public.product_public_prices where status='published' order by id limit 1;
+ select actor_id into actor from public.qa_execution_policy_revisions where version=696;
+ begin
+  perform public.publish_product_public_price(old_price.id,actor,old_price.lock_version,gen_random_uuid());
+  raise exception 'DUPLICATE_PUBLICATION_WAS_ALLOWED';
+ exception when sqlstate '55000' then null;end;
  assert (select max(version) from public.qa_execution_policy_revisions)=696,'FLIGHT_PRESERVED';
 end $$;
 select 'PASS real GWM segmented proof, BAIC/Kia legacy, artifact/snapshot tamper, FIPE, MY, conflict, expiry; no decisions' result;

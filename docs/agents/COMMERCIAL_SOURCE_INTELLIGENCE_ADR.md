@@ -16,6 +16,12 @@ comercial genérica não depende deles.
 
 ## Decisão
 
+Compatibilidade de revisão: o contrato normalizado PRICE_REVIEW_CONTRACT_V1 mantém
+a assinatura da RPC consumida pela Web e pela decisão transacional. Commercial
+Source deriva prova de bytes originais verificados e seção da versão; o painel
+legado conserva seu verificador. Provas anexas não alteram o finding nem aprovam
+preços. Detalhes em [Commercial Price Review Compatibility](COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md).
+
 Atualização após piloto: agregar conectores de aliases da mesma marca sem ampliar
 domínios; consolidar capturas antes de gerar revisão; limitar excerpt a 1.000
 caracteres preservando conteúdo integral. Snapshots comerciais ficam isolados das
