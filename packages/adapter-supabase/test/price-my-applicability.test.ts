@@ -107,5 +107,6 @@ describe('MY artifact and receipt adapter', () => {
       }),
     );
     expect(rpc.mock.calls.map((c) => c[0])).toEqual(['qa_price_my_work', 'qa_price_my_record']);
+    expect(rpc).toHaveBeenCalledWith('qa_price_my_work', { p_run: null, p_limit: 1 });
   });
 });

@@ -35,12 +35,24 @@ describe('commercial proof lifecycle', () => {
       await completeAndReassessCommercial(complete, async () => {
         throw Error('transient');
       }),
-    ).toEqual({ status: 'REASSESSMENT_PENDING', providerCalls: 0, costUsd: 0 });
+    ).toMatchObject({ status: 'REASSESSMENT_PENDING', providerCalls: 0, costUsd: 0 });
     expect(complete).toHaveBeenCalledOnce();
   });
   it('retries proof processing without creating or dispatching a job', async () => {
     expect((await reassessCommercialReviews(async () => ({ verified: 1 }))).status).toBe(
       'REASSESSED',
     );
+  });
+  it('records a timeout class without copying SQL or provider diagnostics', async () => {
+    expect(
+      await reassessCommercialReviews(async () => {
+        throw Error('PRICE_MY_INPUTS_FAILED sqlstate=57014');
+      }),
+    ).toMatchObject({
+      status: 'REASSESSMENT_PENDING',
+      reason: 'DATABASE_TIMEOUT',
+      providerCalls: 0,
+      costUsd: 0,
+    });
   });
 });

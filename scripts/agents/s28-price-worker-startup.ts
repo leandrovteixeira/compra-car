@@ -3,6 +3,7 @@ import { verifyWorker, staging } from './s28-worker-preflight';
 import { commercialBrowserExecutable } from './commercial-controlled-browser';
 import { refreshCommercialPriceProofs } from '@compra-car/adapter-supabase/commercial-source';
 import { commercialPdfText } from './commercial-pdf-text';
+import { reassessCommercialReviews } from './commercial-review-postflight';
 
 async function main() {
   console.log(
@@ -19,7 +20,11 @@ async function main() {
   const { decision, mode, enabled } = await verifyWorker(() => readQaWorkerPolicy(db));
   console.log(
     'COMMERCIAL_REVIEW_PROOFS',
-    JSON.stringify(await refreshCommercialPriceProofs(db, null, commercialPdfText)),
+    JSON.stringify(
+      await reassessCommercialReviews(() =>
+        refreshCommercialPriceProofs(db, null, commercialPdfText),
+      ),
+    ),
   );
   console.log(
     'QA_GATE_POSTFLIGHT WORKER ' +

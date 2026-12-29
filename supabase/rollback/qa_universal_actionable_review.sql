@@ -2,14 +2,14 @@
 begin;
 set local lock_timeout='3s';
 do $restore_receipt$ declare d text;begin
- if md5(pg_get_functiondef('public.qa_price_my_hash(uuid)'::regprocedure))<>'afbdc34c1bf2beb1a32a2c9a9a5b19cd' then raise exception 'ACTIONABLE_ROLLBACK_PARALLEL_CHANGE:qa_price_my_hash';end if;
+ if md5(pg_get_functiondef('public.qa_price_my_hash(uuid)'::regprocedure))<>'a85bfc8a07b43c9fe2d0d2a22dbd5339' then raise exception 'ACTIONABLE_ROLLBACK_PARALLEL_CHANGE:qa_price_my_hash';end if;
  select pg_get_functiondef(oid) into strict d from pg_proc where pronamespace='public'::regnamespace and proname='qa_actionable_prev_price_my_hash';
  execute replace(d,'FUNCTION public.qa_actionable_prev_price_my_hash(','FUNCTION public.qa_price_my_hash(');
  if md5(pg_get_functiondef('public.qa_price_my_hash(uuid)'::regprocedure))<>'bee340a28fc83d8deaeb8b4eb18ad049' then raise exception 'ACTIONABLE_ROLLBACK_MISMATCH:qa_price_my_hash';end if;
 end $restore_receipt$;
 
 do $restore_receipt$ declare d text;begin
- if md5(pg_get_functiondef('public.qa_price_my_work(uuid,integer)'::regprocedure))<>'2695c7a584e60486c9e090d1893ea48f' then raise exception 'ACTIONABLE_ROLLBACK_PARALLEL_CHANGE:qa_price_my_work';end if;
+ if md5(pg_get_functiondef('public.qa_price_my_work(uuid,integer)'::regprocedure))<>'19dfc597f299d88dd322b8d8b2a23a1a' then raise exception 'ACTIONABLE_ROLLBACK_PARALLEL_CHANGE:qa_price_my_work';end if;
  select pg_get_functiondef(oid) into strict d from pg_proc where pronamespace='public'::regnamespace and proname='qa_actionable_prev_price_my_work';
  execute replace(d,'FUNCTION public.qa_actionable_prev_price_my_work(','FUNCTION public.qa_price_my_work(');
  if md5(pg_get_functiondef('public.qa_price_my_work(uuid,integer)'::regprocedure))<>'e98218170089b60650e01804318d4e24' then raise exception 'ACTIONABLE_ROLLBACK_MISMATCH:qa_price_my_work';end if;

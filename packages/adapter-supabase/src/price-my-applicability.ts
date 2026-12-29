@@ -85,8 +85,12 @@ export async function refreshPriceMyApplicability(
   runId: string | null = null,
   decodePdf?: (bytes: Uint8Array) => Promise<string>,
 ) {
-  const { data, error } = await db.rpc('qa_price_my_work', { p_run: runId, p_limit: 8 });
-  if (error) throw Error('PRICE_MY_INPUTS_FAILED');
+  const { data, error } = await db.rpc('qa_price_my_work', { p_run: runId, p_limit: 1 });
+  if (error)
+    throw Error(
+      'PRICE_MY_INPUTS_FAILED sqlstate=' +
+        (/^[A-Z0-9]{5}$/u.test(error.code ?? '') ? error.code : 'UNKNOWN'),
+    );
   let verified = 0,
     pending = 0;
   for (const work of (data ?? []) as Work[]) {
