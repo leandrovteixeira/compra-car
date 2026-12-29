@@ -136,14 +136,16 @@ begin
     select mdl.model into model_label from public.products mdl
      where public.qa_s28f_key(mdl.brand)=public.qa_s28f_key(j.brand)
      and position(upper(mdl.model) in upper(e->>'identityText'))>0 order by length(mdl.model) desc limit 1;
-    kind:=case when pid is null then 'AMBIGUOUS_MMV' else
+    kind:=case when pid is null then case when recon->>'status'='PRICE_CANDIDATE'
+     and jsonb_array_length(recon->'mmvIds')=1 then 'NEW_PRICE' else 'AMBIGUOUS_MMV' end else
      case when exists(select from public.product_public_prices where product_id=pid and status='published')
       then 'PRICE_CHANGE' else 'NEW_PRICE' end end;
     subject:=case when pid is null then jsonb_build_object('brand',j.brand,'model',model_label,
-     'officialVersionLabel',e->>'versionHint','modelYear',e->'modelYear') else
+     'officialVersionLabel',e->>'versionHint','modelYear',e->'modelYear','mmvId',case when kind='NEW_PRICE' then recon#>'{mmvIds,0}' end,
+     'candidateProductIds',recon->'candidateProductIds') else
      jsonb_build_object('productId',pid::text,'mmvIdentity',pr.mmv_id,'mmvId',pr.mmv_id,
       'brand',pr.brand,'model',pr.model,'officialVersionLabel',pr.version,'modelYear',e->'modelYear') end;
-    proposal:=case when pid is null then null else jsonb_build_object('amount',e->>'amount','currencyCode','BRL',
+    proposal:=case when kind='AMBIGUOUS_MMV' then null else jsonb_build_object('amount',e->>'amount','currencyCode','BRL',
      'priceType','msrp','startsOn',e->'validFrom','endsOn',e->'validTo','commercialConditions',e->>'conditions',
      'manufacturerAdvertised',true,'workflowStatus','needs_review','publicationBlocked',true,
      'applicabilityReason',recon->>'reason') end;
@@ -219,8 +221,10 @@ declare b text;j public.agent_jobs;fingerprint text;begin
     and public.qa_s28f_key(ev.brand)=b and ev.confirmation_status='CONFIRMED'))::text);
   if exists(select from public.agent_jobs prior where prior.input->>'provider'='commercial-source' and prior.brand=b
    and (prior.status in ('RUNNING','QUEUED') or
-    (prior.status<>'FAILED' and prior.input->>'evidenceVersion'=fingerprint and prior.created_at>now()-interval '6 hours')
-    or (prior.status='FAILED' and prior.created_at>now()-interval '1 hour'))) then continue;end if;
+    (prior.status<>'FAILED' and prior.input#>>'{sourceMonitorReceipt,outcome}' is distinct from 'EXTRACTION_FAILED'
+      and prior.input->>'evidenceVersion'=fingerprint and prior.created_at>now()-interval '6 hours')
+    or ((prior.status='FAILED' or prior.input#>>'{sourceMonitorReceipt,outcome}'='EXTRACTION_FAILED')
+      and prior.created_at>now()-interval '1 hour'))) then continue;end if;
   j.id:=gen_random_uuid();j.job_type:='SOURCE_MONITOR';j.market:='BR';j.brand:=b;j.created_by:=p.actor_id;
   j.input:=jsonb_build_object('provider','commercial-source','revision',p.version,'maximumProviderCalls',0,'maximumUsd',0,
     'evidenceVersion',fingerprint,'origin','PRICE_ADAPTIVE_SOURCE_RECOVERY');

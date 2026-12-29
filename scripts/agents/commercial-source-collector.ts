@@ -390,6 +390,7 @@ export async function collectCommercialSources(input: {
       let body = new TextDecoder().decode(bytes),
         text = commercialText(body);
       let renderedArtifact: CommercialPageCapture['renderedArtifact'];
+      let extractionCode: string | null = null;
       if (
         /(?:proibid[ao]|vedad[ao])[^.]{0,180}(?:scraping|raspagem|coleta automatizada|robôs)|(?:automated scraping|automated access)[^.]{0,100}(?:prohibited|not permitted)/iu.test(
           text,
@@ -400,10 +401,29 @@ export async function collectCommercialSources(input: {
         continue;
       }
       if (strategy === 'PDF') {
-        const { extractText } = await import('unpdf');
-        const result = await extractText(bytes.slice(), { mergePages: true });
-        body = result.text;
-        text = body;
+        try {
+          const { getDocumentProxy } = await import('unpdf');
+          const pdf = await getDocumentProxy(bytes.slice());
+          try {
+            if (pdf.numPages > 80) throw Error('PDF_PAGE_LIMIT');
+            body = '';
+            for (let page = 1; page <= pdf.numPages; page++) {
+              const sheet = await pdf.getPage(page),
+                content = await sheet.getTextContent();
+              body += content.items.map((item) => ('str' in item ? item.str : '')).join(' ') + '\n';
+              sheet.cleanup();
+              if (body.length > 300000) throw Error('PDF_TEXT_LIMIT');
+            }
+            text = body.trim();
+            if (!text) extractionCode = 'PDF_TEXT_LAYER_EMPTY';
+          } finally {
+            await pdf.loadingTask.destroy();
+          }
+        } catch {
+          body = '';
+          text = '';
+          extractionCode = 'PDF_EXTRACTION_FAILED';
+        }
       }
       if (strategy === 'SITEMAP') {
         receipt(final, strategy, 'OK', null, t, r.status, bytes);
@@ -423,8 +443,8 @@ export async function collectCommercialSources(input: {
         receipt(
           final,
           strategy,
-          evidence.length ? 'OK' : 'EMPTY',
-          null,
+          evidence.length ? 'OK' : extractionCode === 'PDF_EXTRACTION_FAILED' ? 'FAILED' : 'EMPTY',
+          extractionCode,
           t,
           r.status,
           bytes,
@@ -568,9 +588,11 @@ export async function collectCommercialSources(input: {
     costUsd: 0,
     outcome: pages.some((p) => p.evidence.length)
       ? 'PRICE_CANDIDATE'
-      : pages.length
-        ? 'NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES'
-        : 'SOURCE_UNAVAILABLE',
+      : receipts.some((r) => r.code === 'PDF_EXTRACTION_FAILED')
+        ? 'EXTRACTION_FAILED'
+        : pages.length
+          ? 'NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES'
+          : 'SOURCE_UNAVAILABLE',
     coverage: {
       visited: seen.size,
       pendingUrls: queue.length,
