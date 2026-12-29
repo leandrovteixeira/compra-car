@@ -1,5 +1,8 @@
 import 'server-only';
-import { ReviewArchiveSupabaseAdapter } from '@compra-car/adapter-supabase';
+import {
+  ReviewArchiveSupabaseAdapter,
+  ActionableReviewSupabaseAdapter,
+} from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
 
@@ -9,5 +12,5 @@ export async function loadReviewArchive(page = 1) {
 }
 export async function loadReviewOperationalState(id: string) {
   await requireFeatureIdentity23C('agents', 'write');
-  return new ReviewArchiveSupabaseAdapter(createPrivilegedAdminClient()).state('FINDING', id);
+  return new ActionableReviewSupabaseAdapter(createPrivilegedAdminClient()).state('FINDING', id);
 }

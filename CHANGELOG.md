@@ -2384,3 +2384,4 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
 - QA · 28/12/2026 · Interface FIPE publicada em 84bbcf0d/e8e65098, health 200;
   preflight atualizado para o SHA da entrega sem desativar a validação ou mudar
   a revisão 696. Referência oficial opcional e solicitação assistida testadas.
+- QA · 29/12/2026: fila universal somente com decisões executáveis, investigações rastreáveis e histórico de decisões separado da prova atual. Aprovação de preço ausente até elegibilidade, com confirmação MY inline existente. Relatório: docs/agents/UNIVERSAL_ACTIONABLE_REVIEW_WEB_QA.md.

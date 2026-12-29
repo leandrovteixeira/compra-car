@@ -15,7 +15,9 @@ import {
   SpecSourceValidityReviewSupabaseAdapter,
   ReviewArchiveSupabaseAdapter,
   MmvResolutionSupabaseAdapter,
+  ActionableReviewSupabaseAdapter,
 } from '@compra-car/adapter-supabase';
+import { isActionableReview } from '@compra-car/core/agent-platform';
 import {
   enrichPriceReviewFindings,
   formatPriceReviewAmount,
@@ -429,16 +431,35 @@ export async function loadReviewInbox(
     const status = checkedMmvStatuses.get(all[i]!.businessKey);
     if (status) all[i] = { ...all[i]!, status };
   }
+  const readiness = await new ActionableReviewSupabaseAdapter(client).resolve(
+    all.map((row) => ({
+      kind: row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING',
+      id: row.sourceValidity?.caseId ?? row.findingId,
+    })),
+  );
+  // Revalidate after projection: every active row has an implemented business decision.
+  const actionable = all.filter(
+    (row) =>
+      row.status === 'APPROVED' ||
+      row.status === 'REJECTED' ||
+      isActionableReview(
+        readiness.get(
+          (row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING') +
+            ':' +
+            (row.sourceValidity?.caseId ?? row.findingId),
+        ),
+      ),
+  );
   const statusCounts: Record<ReviewStatus, number> = {
     WAITING: 0,
     APPROVED: 0,
     REJECTED: 0,
     POSTPONED: 0,
   };
-  for (const item of all) statusCounts[item.status]++;
+  for (const item of actionable) statusCounts[item.status]++;
 
   const term = options.search?.trim().toLocaleLowerCase('pt-BR') ?? '';
-  const filtered = all.filter(
+  const filtered = actionable.filter(
     (row) =>
       (!options.status || options.status === 'ALL' || row.status === options.status) &&
       (!options.agent ||

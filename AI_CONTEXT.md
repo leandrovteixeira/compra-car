@@ -2786,3 +2786,6 @@ Worker 5842b8eb gerou candidato FIPE revisável e handoff BEV45 real, sem decis�
 inventadas. Referência oficial do operador ficou anexada como evidência não
 verificada automaticamente. Inspeção visual continua pendente por host de
 navegador indisponível; recibos detalhados na branch do worker.
+## QA · 29/12/2026 · Universal actionable review
+
+Fila usa contrato compartilhado do backend e revalida após projeção. Investigações paginadas preservam o mesmo finding, sem decisões artificiais; histórico de decisões independe da validade atual da fonte. Publicação Price só aparece quando elegível; confirmação MY existente reutilizada. Worker/SQL em fix/qa-actionable-review-worker. Deploy/recibos PENDENTES em docs/agents/UNIVERSAL_ACTIONABLE_REVIEW_WEB_QA.md. Production/Legacy intocados.

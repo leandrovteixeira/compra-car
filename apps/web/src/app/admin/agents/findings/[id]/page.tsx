@@ -29,8 +29,9 @@ export default async function AgentFindingPage({
           className="mt-4 rounded-lg border border-border bg-surface-muted p-4 text-sm"
           role="status"
         >
-          Histórico somente leitura. Este item está fora da fila ativa; decisões e evidências
-          originais foram preservadas. {operational.batchId ? `Lote ${operational.batchId}` : ''}
+          {operational.state === 'INVESTIGATING'
+            ? 'Em investigação. O agente está complementando as evidências; o caso retornará à revisão quando houver uma decisão segura.'
+            : 'Histórico somente leitura. As decisões e evidências originais foram preservadas.'}
         </p>
       ) : null}
       <div className="mt-5 space-y-5">

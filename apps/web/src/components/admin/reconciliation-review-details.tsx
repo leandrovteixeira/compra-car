@@ -140,15 +140,17 @@ export function PriceReviewControls({
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2">
-            <button
-              type="submit"
-              name="decision"
-              value="ACCEPT"
-              disabled={!context.canDecide || pending}
-              className="ui-button ui-button--primary ui-button--action"
-            >
-              Aprovar e publicar preço
-            </button>
+            {context.canDecide ? (
+              <button
+                type="submit"
+                name="decision"
+                value="ACCEPT"
+                disabled={!context.canDecide || pending}
+                className="ui-button ui-button--primary ui-button--action"
+              >
+                Aprovar e publicar preço
+              </button>
+            ) : null}
             <button
               type="submit"
               name="decision"

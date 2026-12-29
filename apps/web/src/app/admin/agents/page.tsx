@@ -11,6 +11,12 @@ import {
 import { AgentReviewFilters, type AgentFilter } from '@/components/admin/agent-review-filters';
 import { AgentReviewInbox } from '@/components/admin/agent-review-inbox';
 import { PageHeader } from '@/components/admin/page-header';
+import {
+  loadReviewInvestigations,
+  loadCompletedReviewDecisions,
+} from '@/application/admin/review-investigations';
+import { ReviewInvestigations } from '@/components/admin/review-investigations';
+import { CompletedReviewDecisions } from '@/components/admin/completed-review-decisions';
 
 export default async function AgentsPage({
   searchParams,
@@ -56,10 +62,20 @@ export default async function AgentsPage({
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
   const archived = params.view === 'archived';
+  const decided = params.view === 'decisions';
+  const decisions = decided ? await loadCompletedReviewDecisions(page) : null;
   const history = archived ? await loadReviewArchive(page) : null;
-  const inbox = archived
-    ? null
-    : await loadReviewInbox({ page, limit: 25, status, agent, search, sort, direction });
+  const requestedInvestigationPage = Number(params.investigationPage ?? 1);
+  const investigationPage =
+    Number.isSafeInteger(requestedInvestigationPage) && requestedInvestigationPage > 0
+      ? requestedInvestigationPage
+      : 1;
+  const investigations =
+    archived || decided ? null : await loadReviewInvestigations(investigationPage);
+  const inbox =
+    archived || decided
+      ? null
+      : await loadReviewInbox({ page, limit: 25, status, agent, search, sort, direction });
 
   const pageLink = (p: number) =>
     '/admin/agents?' +
@@ -81,10 +97,17 @@ export default async function AgentsPage({
       >
         <Link
           href="/admin/agents"
-          aria-current={!archived ? 'page' : undefined}
+          aria-current={!archived && !decided ? 'page' : undefined}
           className="underline"
         >
           Fila ativa
+        </Link>
+        <Link
+          href="/admin/agents?view=decisions"
+          aria-current={decided ? 'page' : undefined}
+          className="underline"
+        >
+          Decisões registradas
         </Link>
         <Link
           href="/admin/agents?view=archived"
@@ -94,6 +117,10 @@ export default async function AgentsPage({
           Histórico arquivado
         </Link>
       </nav>
+      {decisions ? <CompletedReviewDecisions {...decisions} page={page} /> : null}
+      {investigations ? (
+        <ReviewInvestigations {...investigations} page={investigationPage} />
+      ) : null}
       {history ? (
         <div className="mt-4">
           <ReviewArchiveHistory items={history.items} total={history.total} page={page} />

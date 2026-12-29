@@ -46,7 +46,7 @@ describe('inline price MY controls', () => {
     expect(html).toContain('MY 2026');
     expect(html).toContain('name="confirmApplicability"');
     expect(html).toContain('value="CONFIRM_MY"');
-    expect(html).toMatch(/value="ACCEPT" disabled/u);
+    expect(html).not.toContain('value="ACCEPT"');
     expect(html).not.toMatch(/value="REJECT" disabled/u);
   });
   it('shows the normal publication controls after applicability is established', () => {
