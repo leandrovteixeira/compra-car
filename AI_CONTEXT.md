@@ -1,3 +1,10 @@
+## QA · 28/12/2026 · Price Autonomous Chain
+
+Price usa admissão financeira automática do Flight, sem abrir priceBatch.
+Worker real executou Ora 5 BEV58 MY2027 (1173): BLOCKED_SOURCE, evidência sem
+preço; reserva USD 0,002174, usage reconciliado USD 0,000139. Política 696
+preservada. Recibo, regressões e limites: docs/agents/PRICE_AUTONOMOUS_CHAIN_RESULTS.md.
+
 ## QA · 25/12/2026 · Arquivo operacional de Revisões
 
 Estado operacional separado de ACCEPT/REJECT, histórico somente leitura,

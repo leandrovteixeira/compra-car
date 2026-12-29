@@ -1,3 +1,9 @@
+- QA · 28/12/2026: Price investiga automaticamente após MMV/FIPE/MY pelo
+  Worker e Gate existentes, com reserva atômica, limites e revisão separados.
+  Mantém permits legados restritos, dedupe semântico e retry de orçamento.
+  Execução real do produto 1173 e recibo financeiro documentados em
+  docs/agents/PRICE_AUTONOMOUS_CHAIN_RESULTS.md.
+
 - QA · 25/12/2026 · Revisões: arquivo operacional auditável separado das
   decisões humanas; histórico somente leitura e novo ciclo sem repetição de
   evidência inalterada. Protege registros arquivados contra nova aprovação.
