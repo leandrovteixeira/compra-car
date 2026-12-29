@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   findings: [] as LegacyDiscovery[],
   receipts: [] as { finding_id: string; scope_key: string; status: 'APPROVED' | 'REJECTED' }[],
   from: vi.fn(),
+  blocked: new Set<string>(),
 }));
 vi.mock('@/auth/account-tier-server', () => ({
   requireFeatureIdentity23C: async () => ({ profile: { id: 'fixture-operator' } }),
@@ -15,6 +16,20 @@ vi.mock('@/auth/admin-client', () => ({
 }));
 vi.mock('@/application/admin/fipe-review-inbox', () => ({ loadFipeReviewItems: async () => [] }));
 vi.mock('@compra-car/adapter-supabase', () => ({
+  ActionableReviewSupabaseAdapter: class {
+    resolve = async (items: { kind: string; id: string }[]) =>
+      new Map(
+        items.map((item) => [
+          item.kind + ':' + item.id,
+          {
+            revision: 'ACTIONABLE_REVIEW_V1',
+            status: mocks.blocked.has(item.id) ? 'INVESTIGATING' : 'HUMAN',
+            actions: mocks.blocked.has(item.id) ? [] : ['RESOLVE_MMV', 'REJECT'],
+            reason: 'FIXTURE_IDENTITY_OPTIONS',
+          },
+        ]),
+      );
+  },
   ReviewArchiveSupabaseAdapter: class {
     listActiveFindings = async () => mocks.findings;
   },
@@ -84,6 +99,7 @@ describe('resolved MMV inbox projection and counts', () => {
       },
     ];
     mocks.receipts = [];
+    mocks.blocked.clear();
     mocks.from.mockImplementation((table: string) => {
       const chain: Record<string, unknown> = {};
       for (const method of ['select', 'eq', 'in', 'order', 'limit', 'range'])
@@ -121,5 +137,11 @@ describe('resolved MMV inbox projection and counts', () => {
     expect(result.items).toEqual([]);
     expect(result.total).toBe(0);
     expect(result.statusCounts.WAITING).toBe(0);
+  });
+  it('excludes an incomplete latest review without deleting the underlying discoveries', async () => {
+    mocks.blocked.add('current');
+    const result = await loadReviewInbox({ status: 'WAITING' });
+    expect(result.items.map((row) => row.findingId).sort()).toEqual(['independent', 'other']);
+    expect(mocks.findings).toHaveLength(4);
   });
 });

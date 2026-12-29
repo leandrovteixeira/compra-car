@@ -27,9 +27,16 @@ export function ReviewInvestigations({
             </p>
             <p className="text-text-secondary">{reviewInvestigationMessage(item.reason)}</p>
             {item.entity_kind === 'FINDING' ? (
-              <Link className="underline" href={'/admin/agents/findings/' + item.entity_id}>
-                Ver evidências e histórico
-              </Link>
+              <span className="flex gap-4">
+                <Link className="underline" href={'/admin/agents/findings/' + item.entity_id}>
+                  Ver evidências e histórico
+                </Link>
+                {item.run_id ? (
+                  <Link className="underline" href={'/admin/agents/runs/' + item.run_id}>
+                    Ver investigação
+                  </Link>
+                ) : null}
+              </span>
             ) : item.run_id ? (
               <Link className="underline" href={'/admin/agents/runs/' + item.run_id}>
                 Ver investigação
