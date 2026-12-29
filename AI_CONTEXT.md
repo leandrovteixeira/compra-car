@@ -1,6 +1,6 @@
 ## QA · 29/12/2026 · Price MY applicability recovery
 
-Hotfix genérico no Worker existente e Web c9336d8: provas oficiais complementares, aliases confirmados, confirmação auditada do operador e rejeição de candidato sem MY. Mesmo finding, publicação condicionada à prova de preço/MY/condições/vigência. Relatório: docs/agents/PRICE_MY_APPLICABILITY_QA.md; implantação operacional será registrada nele. Production e Legacy fora do escopo.
+Hotfix genérico no Worker existente e Web c9336d8: provas oficiais complementares, aliases confirmados, confirmação auditada do operador e rejeição de candidato sem MY. Worker2312f27/Web b7dd9dd publicados em QA; H6 produto1165 recuperado no mesmo finding, MY2027/R$225000/vigência01–31/12, sem decisão/publicação automática e custoUSD0. Claim limitado por ciclo, sem relaxar preflight financeiro; sete funções com rollback ensaiado. SQL operacional passou com rollback; inspeção visual do drawer PENDENTE por indisponibilidade da ferramenta. Relatório e recibo: docs/agents/PRICE_MY_APPLICABILITY_QA.md. Production e Legacy fora do escopo.
 
 ## QA · 29/12/2026 · Runtime gates consolidation
 
