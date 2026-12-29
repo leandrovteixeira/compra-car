@@ -1,0 +1,72 @@
+{
+  "observedAt": "2026-12-29T23:26:08.161009+00:00",
+  "prices": [
+    {
+      "id": 2820,
+      "my": "2027",
+      "amount": 225000,
+      "createdAt": "2026-12-29T23:22:46.463998+00:00",
+      "findingId": "5430b750-8333-45ca-bec9-daf24072a45f",
+      "productId": 1165
+    },
+    {
+      "id": 2821,
+      "my": "2027",
+      "amount": 250000,
+      "createdAt": "2026-12-29T23:23:03.639718+00:00",
+      "findingId": "d636c5ab-c52e-477d-bc4b-b485dca6529b",
+      "productId": 1166
+    }
+  ],
+  "fipe": [
+    {
+      "code": "005557-3",
+      "mmvId": "cfd348be-eee3-4dd5-a446-655fbb698d32",
+      "status": "CONFIRMED",
+      "sourceKind": "SECONDARY",
+      "confirmedAt": "2026-12-29T23:23:30.176456+00:00"
+    }
+  ],
+  "fipeReviews": [
+    {
+      "code": "005557-3",
+      "decision": "ACCEPT",
+      "reviewedAt": "2026-12-29T23:23:30.176456+00:00",
+      "candidateId": "c0179d3e-d7f3-4863-ae77-f3ee7676e8d8"
+    }
+  ],
+  "replanEvents": [
+    {
+      "event_key": "my-ready:fipe:c0179d3e-d7f3-4863-ae77-f3ee7676e8d8",
+      "node_key": "my:mmv:cfd348be-eee3-4dd5-a446-655fbb698d32",
+      "event_type": "DEPENDENCY_READY",
+      "payload": {
+        "mmvId": "cfd348be-eee3-4dd5-a446-655fbb698d32",
+        "source": "FIPE_APPROVAL",
+        "fipeCode": "005557-3"
+      }
+    },
+    {
+      "event_key": "fipe-applied:c0179d3e-d7f3-4863-ae77-f3ee7676e8d8",
+      "node_key": "fipe-candidate:c0179d3e-d7f3-4863-ae77-f3ee7676e8d8",
+      "event_type": "CANONICAL_APPLIED",
+      "payload": {
+        "mmvId": "cfd348be-eee3-4dd5-a446-655fbb698d32",
+        "fipeCode": "005557-3"
+      }
+    }
+  ],
+  "activeFindings": 1,
+  "activeFipe": 0,
+  "investigations": 46,
+  "h6Gate": {
+    "agent": "PRICE_INTELLIGENCE",
+    "brand": "GWM",
+    "reason": "DECISION_RETAINED",
+    "status": "DECIDED",
+    "actions": [],
+    "recovery": null,
+    "revision": "ACTIONABLE_REVIEW_V1"
+  },
+  "note": "Authenticated review decisions committed after the preservation checkpoint and after all rollback tests; preserved as subsequent activity."
+}

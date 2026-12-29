@@ -75,6 +75,12 @@ The23:16Z preservation comparison matches the22:29Z baseline for policy696, prod
 
 Machine-readable evidence: `universal-actionable-review-qa-receipt.json`. **PENDENTE:** authenticated visual inspection (the computer-use helper could not start) and observation of the next complete natural scheduled window. These are not claimed as executed. Production and Legacy remain untouched.
 
+### Subsequent authenticated decisions
+
+After the preservation checkpoint and rollback tests, the live review flow recorded ACCEPT for H6 product1165 at23:22:46Z (price2820, MY2027/R$225000), and H6 PHEV19 product1166 at23:23:03Z (price2821, MY2027/R$250000). At23:23:30Z it recorded FIPE candidatec0179d3e ACCEPT, mapping005557-3 confirmed as SECONDARY for Tera. These are separate committed review transactions, not the rolled-back test decisions; they were retained. They legitimately change the current published-price/FIPE aggregates, so the unchanged baseline comparison above is explicitly the earlier23:16Z checkpoint.
+
+At23:26Z the active queue contained one finding and no FIPE candidate; H6 was DECIDED, and46 incomplete investigations remained tracked. The FIPE decision produced the existing CANONICAL_APPLIED and DEPENDENCY_READY events for automatic MY replanning. Evidence: `universal-review-subsequent-decisions.json`. No subsequent decision was reverted or substituted.
+
 The first new Worker boot exposed the eight-second API limit in the proof-input batch. Migration `20261229230024_qa_actionable_bounded_proof_inputs` limits each request to one finding, retaining fair rotation. Startup verifies financial policy first, then treats a proof-processing interruption as retryable rather than preventing the existing Worker from starting. Idle proof retries remain zero-provider and do not create jobs.
 
 Migration `20261229230547_qa_actionable_stored_integrity_digests` stores generated checksums of snapshot JSON and original compressed artifacts, plus generated commercial revision/run references. PostgreSQL recalculates them atomically whenever source data changes; callers cannot assign a forged generated value. Live admission binds the same evidence through those checksums without repeatedly decoding every artifact and serializing the full source bank. No snapshot, receipt, financial or publication validation is waived. The tamper/override SQL regression passed with rollback. The live active-view read fell from5.739s to0.337s; generated metadata is retained and ignored by prior functions on rollback.
