@@ -73,6 +73,67 @@ export function PriceReviewControls({
           <input type="hidden" name="findingId" value={findingId} />
           <input type="hidden" name="fingerprint" value={fingerprint} />
           <input type="hidden" name="expectedReviewId" value={context.latestReviewId ?? ''} />
+          {context.applicability?.canConfirm ? (
+            <fieldset className="space-y-2 rounded border border-[#D6DEE3] p-3">
+              <legend className="font-semibold">Confirmar ano-modelo</legend>
+              <p>
+                O preço oficial não informa claramente o MY. Confirme a qual produto ele se aplica.
+              </p>
+              <input
+                type="hidden"
+                name="applicabilityRevision"
+                value={context.applicability.revision}
+              />
+              <input
+                type="hidden"
+                name="applicabilityHash"
+                value={context.applicability.inputHash}
+              />
+              <input
+                type="hidden"
+                name="applicabilitySource"
+                value={context.applicability.sourceUrl ?? ''}
+              />
+              <label className="block">
+                Ano-modelo aplicável
+                <select
+                  name="applicableProductId"
+                  className="mt-1 block w-full rounded border p-2"
+                  defaultValue=""
+                >
+                  <option value="">Selecione o MY</option>
+                  {context.applicability.choices.map((choice) => (
+                    <option key={choice.productId} value={choice.productId}>
+                      MY {choice.modelYear} · Produto {choice.productId}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                Trecho da evidência oficial
+                <textarea
+                  name="applicabilityExcerpt"
+                  maxLength={4000}
+                  rows={3}
+                  className="mt-1 block w-full rounded border p-2"
+                  defaultValue={context.applicability.evidenceText?.slice(0, 1000) ?? ''}
+                />
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" name="confirmApplicability" />
+                Confirmo que o preço e suas condições se aplicam ao ano-modelo selecionado.
+              </label>
+              <button
+                type="submit"
+                name="decision"
+                value="CONFIRM_MY"
+                disabled={pending}
+                className="ui-button ui-button--secondary"
+              >
+                Confirmar aplicabilidade
+              </button>
+            </fieldset>
+          ) : null}
           {!context.effectiveStartsOn && !context.startsOn ? (
             <p className="text-[#526670]">
               A vigência começa na data da identificação do preço em São Paulo.

@@ -23,17 +23,47 @@ export async function reviewPriceFindingAction(
     !/^[a-f0-9-]{36}$/iu.test(findingId) ||
     !/^[a-f0-9]{64}$/u.test(fingerprint) ||
     (expectedReviewId !== null && !/^[a-f0-9-]{36}$/iu.test(expectedReviewId)) ||
-    !['ACCEPT', 'REJECT', 'DEFER'].includes(decision)
+    !['ACCEPT', 'REJECT', 'DEFER', 'CONFIRM_MY'].includes(decision)
   )
     return { status: 'error', message: 'Decisão inválida. Recarregue o detalhe.' };
   const client = await createMutableServerClient();
-  const { error } = await new PriceFindingReviewSupabaseAdapter(client).decide({
+  const adapter = new PriceFindingReviewSupabaseAdapter(client);
+  const applicability = {
     findingId,
     fingerprint,
-    expectedReviewId,
-    decision,
-    startsOn: null,
-  });
+    revision: Number(value(data, 'applicabilityRevision')),
+    inputHash: value(data, 'applicabilityHash'),
+    productId: Number(value(data, 'applicableProductId')),
+    sourceUrl: value(data, 'applicabilitySource'),
+    excerpt: value(data, 'applicabilityExcerpt'),
+  };
+  if (
+    decision === 'CONFIRM_MY' &&
+    (!Number.isSafeInteger(applicability.revision) ||
+      applicability.revision < 1 ||
+      !Number.isSafeInteger(applicability.productId) ||
+      applicability.productId < 1 ||
+      !/^[a-f0-9]{64}$/u.test(applicability.inputHash) ||
+      !applicability.sourceUrl.startsWith('https://') ||
+      applicability.excerpt.length < 20 ||
+      applicability.excerpt.length > 4000 ||
+      data.get('confirmApplicability') !== 'on')
+  )
+    return {
+      status: 'error',
+      message:
+        'Selecione o ano-modelo e confirme a aplicabilidade com um trecho da evidência oficial.',
+    };
+  const { error } =
+    decision === 'CONFIRM_MY'
+      ? await adapter.confirmApplicability(applicability)
+      : await adapter.decide({
+          findingId,
+          fingerprint,
+          expectedReviewId,
+          decision,
+          startsOn: null,
+        });
   if (error) {
     const code = error.message?.match(/S28_PRICE_[A-Z_]+/u)?.[0];
     return {
@@ -49,8 +79,10 @@ export async function reviewPriceFindingAction(
   return {
     status: 'success',
     message:
-      decision === 'ACCEPT'
-        ? 'Preço aprovado e publicado com auditoria na mesma operação.'
-        : 'Decisão registrada. Nenhum preço foi publicado.',
+      decision === 'CONFIRM_MY'
+        ? 'Aplicabilidade confirmada. Confira a revisão para aprovar ou rejeitar o preço.'
+        : decision === 'ACCEPT'
+          ? 'Preço aprovado e publicado com auditoria na mesma operação.'
+          : 'Decisão registrada. Nenhum preço foi publicado.',
   };
 }

@@ -6,6 +6,7 @@ import {
   type ReviewProductIdentity,
   type PriceReviewContext,
   safeAgentSourceUrl,
+  type PriceMyApplicability,
 } from '@compra-car/core/agent-platform';
 import { assertLegacyServerRuntime } from './client';
 type PriceProofRow = {
@@ -19,6 +20,8 @@ type PriceProofRow = {
     priceType: string;
     effectiveStartsOn?: string;
     commercialTerms?: string;
+    myApplicabilityVerified?: boolean;
+    applicability?: PriceMyApplicability;
   } | null;
   verified: boolean;
   valid_now: boolean;
@@ -75,7 +78,7 @@ export class PriceFindingReviewSupabaseAdapter {
         mmvIds.length
           ? this.client
               .from('catalog_mmv_model_years')
-              .select('mmv_id,model_year')
+              .select('mmv_id,model_year,status')
               .in('mmv_id', mmvIds)
           : Promise.resolve({ data: [], error: null }),
       ]);
@@ -97,10 +100,15 @@ export class PriceFindingReviewSupabaseAdapter {
                 !!m &&
                 m.status === 'ACTIVE' &&
                 m.market === 'BR' &&
-                m.brand === p.brand &&
-                m.model === p.model,
+                m.brand.trim().toLocaleLowerCase('pt-BR') ===
+                  p.brand.trim().toLocaleLowerCase('pt-BR') &&
+                m.model.trim().toLocaleLowerCase('pt-BR') ===
+                  p.model.trim().toLocaleLowerCase('pt-BR'),
               yearVerified: !!years.data?.some(
-                (y) => y.mmv_id === p.mmv_id && Number(y.model_year) === Number(p.model_year),
+                (y) =>
+                  y.mmv_id === p.mmv_id &&
+                  Number(y.model_year) === Number(p.model_year) &&
+                  y.status === 'ACTIVE',
               ),
             },
           ];
@@ -150,6 +158,25 @@ export class PriceFindingReviewSupabaseAdapter {
       p_expected_review: input.expectedReviewId,
       p_decision: input.decision,
       p_starts_on: input.startsOn,
+    });
+  }
+  confirmApplicability(input: {
+    findingId: string;
+    fingerprint: string;
+    revision: number;
+    inputHash: string;
+    productId: number;
+    sourceUrl: string;
+    excerpt: string;
+  }) {
+    return this.client.rpc('qa_confirm_price_my', {
+      p_finding: input.findingId,
+      p_fingerprint: input.fingerprint,
+      p_revision: input.revision,
+      p_input_hash: input.inputHash,
+      p_product: input.productId,
+      p_source: input.sourceUrl,
+      p_excerpt: input.excerpt,
     });
   }
 }

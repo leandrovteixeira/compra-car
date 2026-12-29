@@ -17,6 +17,7 @@ export type PriceReviewFinding = {
   payload: Readonly<Record<string, unknown>> | null;
 };
 export type PriceReviewContext = {
+  applicability?: PriceMyApplicability | null;
   identity: ReviewProductIdentity | null;
   amount: string | null;
   observedAmount?: string | null;
@@ -55,10 +56,22 @@ export type PriceReviewEvidence = {
     priceType: string;
     effectiveStartsOn?: string;
     commercialTerms?: string;
+    myApplicabilityVerified?: boolean;
+    applicability?: PriceMyApplicability;
   } | null;
   verified: boolean;
   validNow: boolean;
   bonus: string | null;
+};
+export type PriceMyApplicability = {
+  status: string;
+  reason?: string;
+  revision: number;
+  inputHash: string;
+  canConfirm: boolean;
+  choices: readonly { productId: string; modelYear: number }[];
+  sourceUrl?: string;
+  evidenceText?: string;
 };
 
 export function resolvePriceReview(
@@ -79,8 +92,8 @@ export function resolvePriceReview(
   const linked =
     !!p &&
     p.active &&
-    p.mmvVerified &&
-    p.yearVerified &&
+    (p.mmvVerified || evidence?.period?.myApplicabilityVerified === true) &&
+    (p.yearVerified || evidence?.period?.myApplicabilityVerified === true) &&
     p.productId === reviewProductId(f.subject.productId) &&
     pointer === p.mmvId &&
     Number(f.subject.modelYear) === p.modelYear &&
@@ -116,15 +129,19 @@ export function resolvePriceReview(
     evidenceAt: evidence?.verified ? evidence.evidenceAt : null,
     bonus: evidence?.verified ? evidence.bonus : null,
     sourceUrl: evidence?.sourceUrl ?? null,
-    canReject: linked && consistent,
+    // Rejecting an incomplete candidate never publishes or weakens an acceptance check.
+    canReject: true,
+    applicability: evidence?.period?.applicability ?? null,
     canDecide: linked && consistent && (!evidence || evidence.validNow),
-    blockedReason: !linked
-      ? 'Identidade canônica não comprovada para o produto/MMV/MY.'
-      : !consistent
-        ? 'Valor ou evidência de preço inconsistente.'
-        : evidence && !evidence.validNow
-          ? 'Preço fora do período de vigência.'
-          : null,
+    blockedReason: evidence?.period?.applicability?.canConfirm
+      ? 'Confirme o ano-modelo aplicável com a evidência oficial.'
+      : !linked
+        ? 'Identidade canônica não comprovada para o produto/MMV/MY.'
+        : !consistent
+          ? 'Valor ou evidência de preço inconsistente.'
+          : evidence && !evidence.validNow
+            ? 'Preço fora do período de vigência.'
+            : null,
     latestReviewId,
   };
 }

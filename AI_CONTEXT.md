@@ -1,3 +1,7 @@
+## QA · 29/12/2026 · Price MY applicability UI
+
+Base Web real c9336d8 preservada. Confirmação MY inline e auditada, sem publicação nessa etapa, e rejeição de candidato incompleto. Prova específica de preço pode comprovar MY sem criar catálogo de anos. Contrato Worker/SQL na branch fix/qa-price-my-applicability; docs/agents/PRICE_MY_APPLICABILITY_WEB_QA.md. QA only; Production/Legacy intocados.
+
 ## QA · 28/12/2026 · VINCULAR MMV comercial
 
 Autocomplete agrupa Marca + Modelo + Versão sem MY; preserva handles, tokens,

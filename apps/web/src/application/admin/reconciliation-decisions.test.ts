@@ -22,6 +22,39 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 describe('existing authenticated human decision flows (isolated RPC mocks)', () => {
+  it('confirms MY on the same review without publishing', async () => {
+    const result = await reviewPriceFindingAction(
+      state,
+      form({
+        findingId: id,
+        fingerprint: 'a'.repeat(64),
+        decision: 'CONFIRM_MY',
+        applicabilityRevision: '2',
+        applicabilityHash: 'b'.repeat(64),
+        applicableProductId: '1165',
+        applicabilitySource: 'https://official.example/model',
+        applicabilityExcerpt: 'Preço oficial anunciado de R$ 225.000.',
+        confirmApplicability: 'on',
+      }),
+    );
+    expect(result.status).toBe('success');
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith(
+      'qa_confirm_price_my',
+      expect.objectContaining({ p_finding: id, p_revision: 2, p_product: 1165 }),
+    );
+    expect(mocks.rpc).not.toHaveBeenCalledWith('s28_decide_price_finding', expect.anything());
+  });
+  it('requires explicit MY attestation and evidence before calling the confirmation RPC', async () => {
+    expect(
+      (
+        await reviewPriceFindingAction(
+          state,
+          form({ findingId: id, fingerprint: 'a'.repeat(64), decision: 'CONFIRM_MY' }),
+        )
+      ).status,
+    ).toBe('error');
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
   it('leaves the validity date and amount to the database', async () => {
     const f = form({
       findingId: id,

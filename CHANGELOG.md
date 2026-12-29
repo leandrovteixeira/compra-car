@@ -1,3 +1,5 @@
+- QA · 29/12/2026: revisão de preço permite confirmação simples de aplicabilidade MY com evidência oficial no drawer existente. Rejeição disponível para MY pendente; publicação mantém validação integral. Relatório docs/agents/PRICE_MY_APPLICABILITY_WEB_QA.md.
+
 - QA · 28/12/2026: VINCULAR MMV consolida MYs por identidade comercial e
   remove MY das sugestões, mantendo produtos sem mmv_id selecionáveis e
   validação transacional existente. Outros seletores inalterados.
