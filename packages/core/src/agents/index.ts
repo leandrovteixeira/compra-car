@@ -131,3 +131,4 @@ export * from './ford-configurator';
 export * from './source-semantics';
 export * from './fipe-discovery-match';
 export * from './commercial-source-intelligence';
+export * from './commercial-price-proof';

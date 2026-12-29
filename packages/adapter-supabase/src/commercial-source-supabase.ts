@@ -1,4 +1,5 @@
 import { gzipSync } from 'node:zlib';
+export { refreshCommercialPriceProofs } from './commercial-price-proof';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CommercialTarget, CommercialMatch, SourceDocument } from '@compra-car/core/agents';
 

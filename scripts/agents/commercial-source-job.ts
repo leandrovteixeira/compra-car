@@ -1,5 +1,8 @@
 import type { LegacySupabaseClient } from '@compra-car/adapter-supabase';
-import { CommercialSourceSupabaseAdapter } from '@compra-car/adapter-supabase/commercial-source';
+import {
+  CommercialSourceSupabaseAdapter,
+  refreshCommercialPriceProofs,
+} from '@compra-car/adapter-supabase/commercial-source';
 import { collectCommercialSources } from './commercial-source-collector';
 import { renderCommercialPage } from './commercial-controlled-browser';
 
@@ -51,6 +54,7 @@ export async function investigateCommercialSources(
     };
     const settled = await adapter.finish(context.runId, receipt);
     receipt.findings = settled.findings;
+    await refreshCommercialPriceProofs(db, context.runId);
     return receipt;
   } catch (error) {
     await adapter.finish(context.runId, {
