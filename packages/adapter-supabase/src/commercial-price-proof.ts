@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
+import { refreshPriceMyApplicability } from './price-my-applicability';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   buildCommercialPriceProof,
@@ -51,6 +52,7 @@ export function deriveCommercialReviewProof(row: ProofInput) {
 export async function refreshCommercialPriceProofs(
   db: SupabaseClient,
   runId: string | null = null,
+  decodePdf?: (bytes: Uint8Array) => Promise<string>,
 ) {
   const { data, error } = await db.rpc('qa_commercial_review_inputs', {
     p_run: runId,
@@ -71,5 +73,6 @@ export async function refreshCommercialPriceProofs(
     if (result.proof) verified++;
     else blocked++;
   }
-  return { verified, blocked, providerCalls: 0, costUsd: 0 };
+  const applicability = await refreshPriceMyApplicability(db, runId, decodePdf);
+  return { verified, blocked, applicability, providerCalls: 0, costUsd: 0 };
 }

@@ -1,3 +1,7 @@
+## QA · 29/12/2026 · Price MY applicability recovery
+
+Hotfix genérico no Worker existente e Web c9336d8: provas oficiais complementares, aliases confirmados, confirmação auditada do operador e rejeição de candidato sem MY. Mesmo finding, publicação condicionada à prova de preço/MY/condições/vigência. Relatório: docs/agents/PRICE_MY_APPLICABILITY_QA.md; implantação operacional será registrada nele. Production e Legacy fora do escopo.
+
 ## QA · 29/12/2026 · Runtime gates consolidation
 
 Admissão compartilhada separa operação multimarcas de permits históricos sem ampliar aprovações antigas. Preserva Gate/budgets/UNKNOWN/concorrência e prova comum Price. Spec usa investigação zero-provider no Worker existente, fonte oficial estrita por versão/MY, revisão e passos limitados. Inventário de 426 funções, regressões e rollback de 28 definições em docs/agents/RUNTIME_GATES_CONSOLIDATION.md. Worker QA 0ed6292 implantado com sucesso; oito migrations e cinco marcas executadas, recibos de custo zero, Price separado e bloqueios reais de fonte. Próximo ciclo natural completo PENDENTE; consultar relatório; Production/Legacy fora do escopo.

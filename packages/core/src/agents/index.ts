@@ -132,4 +132,5 @@ export * from './source-semantics';
 export * from './fipe-discovery-match';
 export * from './commercial-source-intelligence';
 export * from './commercial-price-proof';
+export * from './price-my-applicability';
 export * from './runtime-job-policy';

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { commercialPdfText } from './commercial-pdf-text';
 import {
   commercialText,
   extractSourceDocument,
@@ -405,23 +406,9 @@ export async function collectCommercialSources(input: {
       }
       if (strategy === 'PDF') {
         try {
-          const { getDocumentProxy } = await import('unpdf');
-          const pdf = await getDocumentProxy(bytes.slice());
-          try {
-            if (pdf.numPages > 80) throw Error('PDF_PAGE_LIMIT');
-            body = '';
-            for (let page = 1; page <= pdf.numPages; page++) {
-              const sheet = await pdf.getPage(page),
-                content = await sheet.getTextContent();
-              body += content.items.map((item) => ('str' in item ? item.str : '')).join(' ') + '\n';
-              sheet.cleanup();
-              if (body.length > 300000) throw Error('PDF_TEXT_LIMIT');
-            }
-            text = body.trim();
-            if (!text) extractionCode = 'PDF_TEXT_LAYER_EMPTY';
-          } finally {
-            await pdf.loadingTask.destroy();
-          }
+          body = await commercialPdfText(bytes);
+          text = body;
+          if (!text) extractionCode = 'PDF_TEXT_LAYER_EMPTY';
         } catch {
           body = '';
           text = '';

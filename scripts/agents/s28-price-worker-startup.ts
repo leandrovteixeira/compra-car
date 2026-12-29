@@ -2,6 +2,7 @@ import { createLegacySupabaseClient, readQaWorkerPolicy } from '@compra-car/adap
 import { verifyWorker, staging } from './s28-worker-preflight';
 import { commercialBrowserExecutable } from './commercial-controlled-browser';
 import { refreshCommercialPriceProofs } from '@compra-car/adapter-supabase/commercial-source';
+import { commercialPdfText } from './commercial-pdf-text';
 
 async function main() {
   console.log(
@@ -16,7 +17,10 @@ async function main() {
     serverKey: process.env.SUPABASE_SERVER_KEY ?? '',
   });
   const { decision, mode, enabled } = await verifyWorker(() => readQaWorkerPolicy(db));
-  console.log('COMMERCIAL_REVIEW_PROOFS', JSON.stringify(await refreshCommercialPriceProofs(db)));
+  console.log(
+    'COMMERCIAL_REVIEW_PROOFS',
+    JSON.stringify(await refreshCommercialPriceProofs(db, null, commercialPdfText)),
+  );
   console.log(
     'QA_GATE_POSTFLIGHT WORKER ' +
       decision +

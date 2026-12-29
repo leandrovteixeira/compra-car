@@ -1,3 +1,5 @@
+- QA · 29/12/2026: Price recupera aplicabilidade de MY em evidências oficiais complementares, mantém o finding e permite confirmação inline e rejeição sem MY. Validações de publicação preservadas; QA only. Recibos em docs/agents/PRICE_MY_APPLICABILITY_QA.md.
+
 - QA · 29/12/2026: consolidação de admissão normal/compatibilidade, isolamento dos gates priceBatch/fipePilot, escopo imutável e diagnóstico de falhas. Spec multimarcas no Worker existente com fontes verificadas, checkpoints e revisão humana. Inventário, limites e rollback em docs/agents/RUNTIME_GATES_CONSOLIDATION.md.
 
 - QA · 29/12/2026: compatibilidade de revisão entre official-panel e commercial-source, com integridade gzip/snapshot, segmentação por versão e prova comum na RPC existente. Recupera o finding Ora 5 BEV58 sem novo finding ou decisão automática. Regressões SQL/Web e recibo em docs/agents/COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md.

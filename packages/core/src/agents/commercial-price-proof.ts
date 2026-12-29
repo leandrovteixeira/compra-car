@@ -3,12 +3,25 @@ import {
   commercialText,
   extractCommercialEvidence,
   type CommercialTarget,
+  commercialKey,
 } from './commercial-source-intelligence';
 
 export const COMMERCIAL_PROOF_REVISION = 'COMMERCIAL_PRICE_PROOF_V1';
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 const literal = (s: string) => escape(s.trim()).replace(/\s+/gu, '\\s+');
+/** Only confirmed aliases are supplied by the adapter; fuel suffixes are not trim identity. */
+export function commercialProofIdentities(t: CommercialTarget): string[] {
+  const model = new RegExp(`^(?:${literal(t.brand)}\\s+)?${literal(t.model)}\\s+`, 'iu');
+  return [
+    ...new Set(
+      [t.version, ...(t.aliases ?? [])].map(
+        (v) =>
+          `${t.model} ${v.replace(model, '').replace(/\s+(?:flex|diesel|gasolina|elétrico|eletrico)$/iu, '')}`,
+      ),
+    ),
+  ];
+}
 function sections(body: string, identity: RegExp): string[] {
   const stack: { tag: string; at: number }[] = [],
     found: string[] = [];
@@ -46,18 +59,34 @@ export type CommercialPriceProof = Readonly<{
 }>;
 
 /** Derive a narrow quote from original text. Never borrow dates/terms from a sibling trim. */
-export function buildCommercialPriceProof(input: {
+export type CommercialPriceSegment = Omit<CommercialPriceProof, 'modelYear' | 'revision'> & {
+  revision: 'COMMERCIAL_PRICE_BASE_V1';
+  modelYear: number | null;
+};
+export function buildCommercialPriceSegment(input: {
   body: string;
   sourceUrl: string;
   capturedAt: string;
   amount: string;
   target: CommercialTarget;
   targets: readonly CommercialTarget[];
-}): CommercialPriceProof | null {
+  allowMissingModelYear?: boolean;
+}): CommercialPriceSegment | null {
   const text = commercialText(input.body);
   if (text.length > 300000) return null;
   const t = input.target;
-  const identity = new RegExp(`\\b${literal(t.model)}\\s+${literal(t.version)}\\b`, 'giu');
+  const labels = commercialProofIdentities(t);
+  if (
+    input.targets.some(
+      (other) =>
+        other.mmvId !== t.mmvId &&
+        commercialProofIdentities(other).some((label) =>
+          labels.some((own) => commercialKey(own) === commercialKey(label)),
+        ),
+    )
+  )
+    return null;
+  const identity = new RegExp(`\\b(?:${labels.map(literal).join('|')})\\b`, 'giu');
   const campaignHeadings = [...input.body.matchAll(/<(h[1-6]|b|strong)\b[^>]*>([\s\S]*?)<\/\1>/giu)]
     .map((m) => commercialText(m[2]!))
     .filter(
@@ -66,7 +95,7 @@ export function buildCommercialPriceProof(input: {
         /condi[cç][oõ]es|campanha|oferta|promo[cç][aã]o/iu.test(h) &&
         new RegExp(literal(t.model), 'iu').test(h),
     );
-  const candidates: CommercialPriceProof[] = [];
+  const candidates: CommercialPriceSegment[] = [];
   const scopedOffers: { amount: string; starts: string | null; ends: string | null }[] = [];
   const scoped = sections(input.body, identity);
   for (const localText of scoped.length ? scoped : [text]) {
@@ -76,16 +105,29 @@ export function buildCommercialPriceProof(input: {
       // Stop at another commercial identity, including an unknown numeric EV trim.
       const boundaries = input.targets
         .filter((other) => other.model !== t.model || other.version !== t.version)
-        .map((other) => `${literal(other.model)}\\s+${literal(other.version)}`);
+        .flatMap((other) => commercialProofIdentities(other).map(literal));
       const ev = `${literal(t.model)}\\s+(?:BEV|PHEV|REEV|HEV)\\s*\\d{2,3}\\b`;
-      const nextIdentity = new RegExp(`\\b(?:${[...boundaries, ev].join('|')})`, 'giu');
+      const nextIdentity = new RegExp(
+        `\\b(?:${[...boundaries, ...labels.map(literal), ev].join('|')})`,
+        'giu',
+      );
       let end = Math.min(localText.length, start + 12000);
       for (const heading of campaignHeadings) {
         const boundary = localText.indexOf(heading, start + mention[0].length);
         if (boundary >= 0) end = Math.min(end, boundary);
       }
       for (const m of localText.slice(start + mention[0].length).matchAll(nextIdentity)) {
-        if (new RegExp(`^${literal(t.model)}\\s+${literal(t.version)}$`, 'iu').test(m[0])) continue;
+        if (labels.some((label) => new RegExp(`^${literal(label)}$`, 'iu').test(m[0]))) {
+          // The same trim may have a different MY campaign immediately after this one.
+          const head = localText.slice(start, start + mention[0].length + 15);
+          const next = localText.slice(
+            start + mention[0].length + m.index!,
+            start + mention[0].length + m.index! + m[0].length + 15,
+          );
+          const years = (s: string) =>
+            s.match(/(?:MY\s*20\d{2}|\b(?:20)?\d{2}\s*\/\s*(?:20)?\d{2}\b)/iu)?.[0] ?? null;
+          if (years(head) === years(next)) continue;
+        }
         end = Math.min(end, start + mention[0].length + m.index!);
         break;
       }
@@ -99,7 +141,9 @@ export function buildCommercialPriceProof(input: {
         (e) => ['MSRP', 'PROMOTIONAL'].includes(e.kind) && Number(e.amount) >= 20000,
       );
       const match = offers.find(
-        (e) => e.amount === Number(input.amount).toFixed(2) && e.modelYear === t.modelYear,
+        (e) =>
+          e.amount === Number(input.amount).toFixed(2) &&
+          (e.modelYear === t.modelYear || (input.allowMissingModelYear && e.modelYear === null)),
       );
       scopedOffers.push(
         ...offers
@@ -111,13 +155,13 @@ export function buildCommercialPriceProof(input: {
       // An explicit date range must be ordered; dates in unrelated paragraphs are never imported.
       if (match.validFrom && match.validTo && match.validFrom > match.validTo) continue;
       candidates.push({
-        revision: COMMERCIAL_PROOF_REVISION,
+        revision: 'COMMERCIAL_PRICE_BASE_V1',
         amount: match.amount,
         currencyCode: 'BRL',
         priceType: 'msrp',
         productId: t.productId,
         mmvId: t.mmvId,
-        modelYear: t.modelYear,
+        modelYear: match.modelYear,
         startsOn: match.validFrom,
         endsOn: match.validTo,
         commercialTerms: segment,
@@ -140,4 +184,14 @@ export function buildCommercialPriceProof(input: {
   )
     return null;
   return selected;
+}
+
+/** Existing strict publication proof: an active product never supplies the missing MY. */
+export function buildCommercialPriceProof(
+  input: Parameters<typeof buildCommercialPriceSegment>[0],
+): CommercialPriceProof | null {
+  const proof = buildCommercialPriceSegment({ ...input, allowMissingModelYear: false });
+  return proof?.modelYear === input.target.modelYear
+    ? { ...proof, modelYear: proof.modelYear, revision: COMMERCIAL_PROOF_REVISION }
+    : null;
 }

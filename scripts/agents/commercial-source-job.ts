@@ -5,6 +5,7 @@ import {
 } from '@compra-car/adapter-supabase/commercial-source';
 import { collectCommercialSources } from './commercial-source-collector';
 import { renderCommercialPage } from './commercial-controlled-browser';
+import { commercialPdfText } from './commercial-pdf-text';
 import { classifyRuntimeFailure, RuntimeJobFailure } from '@compra-car/core/agents';
 
 /** Called only by the existing Source Monitor job in the existing Worker. */
@@ -55,7 +56,7 @@ export async function investigateCommercialSources(
     };
     const settled = await adapter.finish(context.runId, receipt);
     receipt.findings = settled.findings;
-    await refreshCommercialPriceProofs(db, context.runId);
+    await refreshCommercialPriceProofs(db, context.runId, commercialPdfText);
     return receipt;
   } catch (error) {
     const failure = classifyRuntimeFailure(error);
