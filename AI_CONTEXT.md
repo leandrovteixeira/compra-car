@@ -3137,3 +3137,6 @@ sem MY/produto automático. Ensaio real de decisão/replanejamento foi revertido
 MY2027 reconciliado reutilizando 1173; Spec e Price respeitaram bloqueios próprios.
 Decisão FIPE real segue PENDING e nenhum mapping foi confirmado. Health web 200;
 política 696/cinco marcas/4x dia preservadas. Recibos JSON e rollback no relatório.
+## QA · 29/12/2026 · Runtime gates consolidation
+
+Admissão compartilhada separa operação multimarcas de permits históricos sem ampliar aprovações antigas. Preserva Gate/budgets/UNKNOWN/concorrência e prova comum Price. Spec usa investigação zero-provider no Worker existente, fonte oficial estrita por versão/MY, revisão e passos limitados. Inventário de426 funções, regressões e rollback28 definições em docs/agents/RUNTIME_GATES_CONSOLIDATION.md. Publicação operacional QA: consultar registro nesse relatório; Production/Legacy fora do escopo.

@@ -5,6 +5,32 @@ const url = 'https://www.ford.com.br/todos-os-veiculos/';
 const headers = new Headers();
 
 describe('source monitor transport receipts', () => {
+  it('rejects a redirect beyond verified domains before requesting it', async () => {
+    let calls = 0;
+    const r = await fetchSourceObservation(
+      'https://official.example/model',
+      headers,
+      (async () => {
+        calls++;
+        return new Response(null, {
+          status: 302,
+          headers: { location: 'https://unverified.example/model' },
+        });
+      }) as typeof fetch,
+      { allowedDomains: ['official.example'] },
+    );
+    expect(calls).toBe(1);
+    expect(r.receipt.code).toBe('SOURCE_REDIRECT_UNVERIFIED');
+  });
+  it('enforces the streamed response limit and keeps the received HTTP status', async () => {
+    const r = await fetchSourceObservation(
+      'https://official.example/model',
+      headers,
+      (async () => new Response('too long')) as typeof fetch,
+      { allowedDomains: ['official.example'], maximumBytes: 2 },
+    );
+    expect(r.receipt).toMatchObject({ httpStatus: 200, code: 'SOURCE_BODY_LIMIT', bytes: null });
+  });
   it('preserves body/hash for successful evidence', async () => {
     const result = await fetchSourceObservation(
       url,

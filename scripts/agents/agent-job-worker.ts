@@ -19,6 +19,9 @@ import { runFordSpecDocumentJob } from './ford-spec-document-job';
 import {runJeepSpecSourceJob} from './jeep-spec-source-job';
 import { flightLedger, pollFlightWorker } from '@compra-car/adapter-supabase';
 import { executeFlightReview } from './s28-flight-paid';
+import { assertRuntimeClaim, recordRuntimeFailure, registerRuntimeWorker } from '@compra-car/adapter-supabase';
+import { classifyRuntimeFailure } from '@compra-car/core/agents';
+import { investigateVerifiedSpecSources } from './runtime-spec-job';
 import { withOpenAiScope, currentPriceDiagnostics, PriceExecutionDiagnostics, withPriceDiagnostics } from '@compra-car/adapter-openai';
 import type { CompactPriceExecution } from '@compra-car/adapter-openai';
 import { PriceAgentSupabaseTelemetry } from '@compra-car/adapter-supabase/price-agent-context';
@@ -185,6 +188,8 @@ async function fail(jobId: string, code: string) {
 }
 
 async function execute(job: JobRow) {
+  if (!job.claimed_at) throw Error('AGENT_JOB_CLAIM_REQUIRED');
+  await assertRuntimeClaim(client, job.id, job.claimed_at);
   const startedAtMs=Date.now();
   const preserveExecution = async (bundle?: unknown, field: 'priceRecoveryBundle'|'agentRecoveryBundle' = 'priceRecoveryBundle') => {
     const diagnostic = currentPriceDiagnostics()?.snapshot();
@@ -203,6 +208,14 @@ async function execute(job: JobRow) {
     logs.push(line);
     console.log('[agent-job]', job.id, line);
   };
+
+  if (job.input.provider === 'runtime-spec-source') {
+    const result = await investigateVerifiedSpecSources(client, job.id, job.claimed_at);
+    await complete(job.id, result.runId);
+    await journal('SUCCESS', result.runId);
+    log('Verified Spec source investigation: ' + JSON.stringify(result.result));
+    return;
+  }
 
   if (job.input.provider === 'flight-paid') {
     const agent = job.job_type;
@@ -939,11 +952,16 @@ async function execute(job: JobRow) {
 }
 
 const workerBoot = new Date().toISOString();
+let runtimeHeartbeatAt = 0;
 let recoveryPending = true;
 console.log('[agent-worker] started');
 
 for (;;) {
   try {
+    if (Date.now() - runtimeHeartbeatAt > 60000) {
+      await registerRuntimeWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
+      runtimeHeartbeatAt = Date.now();
+    }
     if (recoveryPending) {
       const result = await recoverQaBrand(client, workerBoot);
       if (result.status === 'WAITING') {
@@ -966,6 +984,11 @@ for (;;) {
       const work = () => withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
       await (priceDiagnostics ? withPriceDiagnostics(priceDiagnostics, work) : work());
     } catch (error) {
+      const runtimeFailure = classifyRuntimeFailure(error);
+      if (job.claimed_at) {
+        try { await recordRuntimeFailure(client, job.id, job.claimed_at, runtimeFailure); }
+        catch { console.error('[agent-worker] runtime failure receipt unavailable', job.id); }
+      }
       if (job.input.provider==='flight-paid') {
         console.error('[agent-worker] financial reconciliation pending',job.id);
         continue;
@@ -1030,7 +1053,7 @@ for (;;) {
       const inboxCode=(job.input.specDocumentInbox||job.input.specInboxConfiguratorReview) && error instanceof Error &&
         /^SPEC_(?:INBOX|PDF|SUPERVISED)_[A-Z0-9_]{3,70}$/u.test(error.message)
         ?error.message:null;
-      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??'AGENT_JOB_EXECUTION_FAILED';
+      const failureCode=budgetError??fipeCode??matrixCode??geometryCode??fusionCode??reviewPreviewCode??aliasReuseCode??aliasStageCode??aliasAutoCode??validityCode??htmlSpecCode??specReplayCode??configuratorCode??inboxCode??runtimeFailure.code;
       console.error('[agent-worker] execution failed', job.id,failureCode);
       try {
         if (priceDiagnostics) {

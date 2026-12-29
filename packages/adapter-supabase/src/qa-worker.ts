@@ -1,5 +1,11 @@
 import type { createLegacySupabaseClient } from './client';
 type WorkerDb = ReturnType<typeof createLegacySupabaseClient>;
+export {
+  assertRuntimeClaim,
+  recordRuntimeFailure,
+  registerRuntimeWorker,
+} from './runtime-job-policy';
+export { RuntimeSpecSupabaseAdapter } from './runtime-spec';
 
 export async function readQaWorkerPolicy(client: WorkerDb) {
   const { data, error } = await client.rpc('qa_s28e_worker_policy');
@@ -42,7 +48,7 @@ export async function pollFlightWorker(db: WorkerDb) {
     const diagnostic = `${error.details ?? ''} ${error.hint ?? ''}`;
     const stage =
       diagnostic.match(
-      /\bstage=(REPLAN_FINGERPRINT|REPLAN_REASSESS|FIPE_PROPOSAL|FIPE_MY|PAID_PREFLIGHT|SOURCE_HANDOFF|PLANNER_CLAIM|FLIGHT_POLL)\b/,
+        /\bstage=(REPLAN_FINGERPRINT|REPLAN_REASSESS|FIPE_PROPOSAL|FIPE_MY|PAID_PREFLIGHT|SOURCE_HANDOFF|PLANNER_CLAIM|FLIGHT_POLL)\b/,
       )?.[1] ?? 'FLIGHT_POLL';
     // Never copy SQL, provider bodies, arbitrary messages or credentials into logs.
     const reason = sqlstate === '57014' ? 'STATEMENT_TIMEOUT' : 'DATABASE_ERROR';

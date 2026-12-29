@@ -2709,3 +2709,4 @@ em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
   um candidato FIPE revisável e um finding BEV45. Regressão transacional comprovou
   reuso do produto 1173/MY2027 e replanejamento independente de Spec/Price, sem
   confirmar decisão do operador. Recibos em docs/agents/receipts/S28_FIPE_RECOVERY_QA.json.
+- QA · 29/12/2026: consolidação de admissão normal/compatibilidade, isolamento dos gates priceBatch/fipePilot, escopo imutável e diagnóstico de falhas. Spec multimarcas no Worker existente com fontes verificadas, checkpoints e revisão humana. Inventário, limites e rollback em docs/agents/RUNTIME_GATES_CONSOLIDATION.md.

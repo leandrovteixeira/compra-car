@@ -5,6 +5,7 @@ import {
 } from '@compra-car/adapter-supabase/commercial-source';
 import { collectCommercialSources } from './commercial-source-collector';
 import { renderCommercialPage } from './commercial-controlled-browser';
+import { classifyRuntimeFailure, RuntimeJobFailure } from '@compra-car/core/agents';
 
 /** Called only by the existing Source Monitor job in the existing Worker. */
 export async function investigateCommercialSources(
@@ -57,10 +58,12 @@ export async function investigateCommercialSources(
     await refreshCommercialPriceProofs(db, context.runId);
     return receipt;
   } catch (error) {
+    const failure = classifyRuntimeFailure(error);
     await adapter.finish(context.runId, {
       revision: 'COMMERCIAL_SOURCE_V1',
       outcome: 'EXTRACTION_FAILED',
       code: 'CAPTURE_OR_PERSISTENCE_FAILED',
+      failure,
       sqlstate:
         error instanceof Error
           ? (error.message.match(/sqlstate=([A-Z0-9]{5}|UNKNOWN)\b/u)?.[1] ?? null)
@@ -71,6 +74,6 @@ export async function investigateCommercialSources(
       findings,
       retry: 'BACKOFF_OR_CHANGED_EVIDENCE',
     });
-    throw Error('COMMERCIAL_SOURCE_JOB_FAILED');
+    throw new RuntimeJobFailure(failure);
   }
 }

@@ -92,6 +92,8 @@ export async function monitorBrandSources(
   options: {
     sourceUrls?: readonly string[];
     watcherModel?: string;
+    maximumEntries?: number;
+    technicalPriority?: boolean;
     onObservation?: (receipt: SourceMonitorResult['receipts'][number]) => Promise<void>;
   } = {},
 ): Promise<SourceMonitorResult> {
@@ -153,6 +155,21 @@ export async function monitorBrandSources(
     : allEntries;
   if (options.watcherModel)
     entries.sort((a, b) => Number(b.type === 'MEDIA_CENTER') - Number(a.type === 'MEDIA_CENTER'));
+  if (options.maximumEntries !== undefined) {
+    if (
+      !Number.isInteger(options.maximumEntries) ||
+      options.maximumEntries < 1 ||
+      options.maximumEntries > 20
+    )
+      throw Error('SOURCE_MONITOR_SCOPE_INVALID');
+    if (options.technicalPriority)
+      entries.sort(
+        (a, b) =>
+          Number(['TECHNICAL_SHEET', 'MODEL_PAGE', 'CONFIGURATOR'].includes(b.type)) -
+          Number(['TECHNICAL_SHEET', 'MODEL_PAGE', 'CONFIGURATOR'].includes(a.type)),
+      );
+    entries.splice(options.maximumEntries);
+  }
   const knownModels = entries.some((e) => ['MODEL_PAGE', 'MEDIA_CENTER'].includes(e.type))
     ? [
         ...new Set(
@@ -205,7 +222,9 @@ export async function monitorBrandSources(
     let normalizedHash: string | null = null;
     let semanticDocument: SourceDocument | null = null;
 
-    const observation = await fetchSourceObservation(entry.url, headers);
+    const observation = await fetchSourceObservation(entry.url, headers, fetch, {
+      allowedDomains: connector.allowedDomains,
+    });
     const { response, bytes, receipt } = observation;
     status = receipt.httpStatus ?? 599;
     if (response) {

@@ -6,6 +6,7 @@ vi.mock('@compra-car/adapter-supabase/brand-connectors', () => ({
     }
     async getActiveConnector() {
       return {
+        allowedDomains: ['ford.com.br'],
         sourceEntries: [{ url: 'https://www.ford.com.br/test.pdf', type: 'TECHNICAL_SHEET' }],
       };
     }
