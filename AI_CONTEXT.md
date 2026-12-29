@@ -1,3 +1,7 @@
+## QA · 29/12/2026 · Commercial Source Intelligence
+
+Coletor comercial genérico integrado ao Worker/Flight 696. Cinco marcas reais concluídas; Ora 5 BEV58 R$ 169.990 e BEV45 R$ 149.990 descobertos sem seeds manuais, em revisão separada, sem publicação. Artefatos auditáveis, alias aggregation, isolamento Spec/MY e poll sem segunda passagem do planner. Recibos e limites: docs/agents/COMMERCIAL_SOURCE_INTELLIGENCE_RESULTS.md.
+
 ## QA · 28/12/2026 · Price Autonomous Chain
 
 Price usa admissão financeira automática do Flight, sem abrir priceBatch.

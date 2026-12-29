@@ -25,7 +25,7 @@ begin
   'sha256',encode(sha256(convert_to('QA rollback fixture','UTF8')),'hex'),'byteLength',19,
   'gzipBase64','H4sIAAAAAAAACgt0VCjKz8lJSkzOVkjLrCgpLUoFAGjh54QTAAAA','text','QA rollback fixture',
   'receipts','[]'::jsonb,'matches',jsonb_build_array(jsonb_build_object('status','PRICE_CANDIDATE',
-   'reason','MODEL_YEAR_NOT_EXPLICIT','candidateProductIds',jsonb_build_array(target.id::text),'mmvIds',jsonb_build_array(target.mmv_id),
+   'reason','MODEL_YEAR_NOT_EXPLICIT','candidateProductIds','[]'::jsonb,'mmvIds',jsonb_build_array(target.mmv_id),
    'publicationEligible',false,'evidence',jsonb_build_object('fingerprint',fp,'sourceUrl',source_url,'capturedAt',now(),
     'locator','QA_ROLLBACK_ONLY','method','HTML','amount','123450.00','currency','BRL','kind','MSRP',
     'identityText',concat_ws(' ',target.brand,target.model,target.version),'versionHint',target.version,
@@ -35,7 +35,7 @@ begin
  assert rec->>'findings'='0','GATHER_BEFORE_REVIEW';
  rec:=public.qa_commercial_source_capture(j.id,j.claimed_at,rid,capture);
  assert rec->>'findings'='0','DEDUPE_REEXECUTION';
- assert (select count(*) from public.qa_commercial_artifacts)=1,'CONTENT_DEDUPE';
+ assert (select count(*) from public.qa_commercial_artifacts where sha256=capture->>'sha256')=1,'CONTENT_DEDUPE';
  -- Correlated source supplies explicit MY. Gather before review and prefer it.
  capture:=jsonb_set(jsonb_set(capture,'{matches,0,evidence,modelYear}','2027'),
   '{matches,0,evidence,fingerprint}',to_jsonb(encode(sha256(convert_to('QA_EXPLICIT_YEAR','UTF8')),'hex')));

@@ -16,6 +16,14 @@ comercial genérica não depende deles.
 
 ## Decisão
 
+Atualização após piloto: agregar conectores de aliases da mesma marca sem ampliar
+domínios; consolidar capturas antes de gerar revisão; limitar excerpt a 1.000
+caracteres preservando conteúdo integral. Snapshots comerciais ficam isolados das
+entradas de Spec/MY. Price usa seu relógio, não o do Brand Connector. Chromium
+está instalado somente no Worker QA; o browser permite GET/HEAD. O poll faz uma
+única passagem do planejador e deixa novos jobs para o próximo claim com as
+mesmas validações. Recibos e pendências no relatório de resultados.
+
 Separar descoberta, captura, extração e identidade. Um módulo puro de core
 produz evidências comerciais e reconcilia candidatos usando identidades já
 canônicas, sem criar MMVs ou inferir MY de URL. O coletor do Source Monitor

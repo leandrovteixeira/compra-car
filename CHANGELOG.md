@@ -1,3 +1,5 @@
+- QA · 29/12/2026: descoberta comercial multimarcas com captura original, extração HTML/JSON/PDF, browser controlado, consolidação e revisão canônica. Cinco marcas executadas pelo Worker existente, correção de aliases e timeout do poll; política 696 e dados protegidos preservados. Recibos em docs/agents/COMMERCIAL_SOURCE_INTELLIGENCE_RESULTS.md.
+
 - QA · 28/12/2026: Price investiga automaticamente após MMV/FIPE/MY pelo
   Worker e Gate existentes, com reserva atômica, limites e revisão separados.
   Mantém permits legados restritos, dedupe semântico e retry de orçamento.
