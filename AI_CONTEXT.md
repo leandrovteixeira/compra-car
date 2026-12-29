@@ -1,3 +1,9 @@
+## QA · 28/12/2026 · VINCULAR MMV comercial
+
+Autocomplete agrupa Marca + Modelo + Versão sem MY; preserva handles, tokens,
+canonicalização e MY revisado. Ora 03 EV58 MY2026/MY2027: prova QA com rollback
+aprovada. Detalhes e limitações: docs/agents/MMV_COMMERCIAL_AUTOCOMPLETE_QA.md.
+
 ## QA · 25/12/2026 · Arquivo operacional de Revisões
 
 Marco zero aplicado: 25/12/2026 22:08:39 BRT; lote

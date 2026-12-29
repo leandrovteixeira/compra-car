@@ -1,3 +1,8 @@
+- QA · 28/12/2026: VINCULAR MMV consolida MYs por identidade comercial e
+  remove MY das sugestões, mantendo produtos sem mmv_id selecionáveis e
+  validação transacional existente. Outros seletores inalterados.
+  Evidências: docs/agents/MMV_COMMERCIAL_AUTOCOMPLETE_QA.md.
+
 - QA · 25/12/2026 · Revisões: arquivo operacional auditável separado das
   decisões humanas; histórico somente leitura e novo ciclo sem repetição de
   evidência inalterada. Protege registros arquivados contra nova aprovação.

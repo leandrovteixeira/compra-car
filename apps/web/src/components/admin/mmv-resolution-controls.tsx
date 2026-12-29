@@ -11,6 +11,7 @@ import type {
 } from '@compra-car/contracts';
 import { AdminProductCombobox } from './admin-product-combobox';
 import { LatestMmvRequest } from '@/application/admin/mmv-resolution-search';
+import { mmvLinkOptions } from '@/application/admin/mmv-link-options';
 import { notifyReviewInboxChanged } from '@/application/admin/review-inbox-refresh';
 
 const endpoint = '/api/admin/agents/mmv-resolution';
@@ -143,12 +144,7 @@ export function MmvResolutionForm({
   const [receipt, setReceipt] = useState<MmvResolutionReceipt | null>(null);
   const key = useRef<string | null>(null);
   const latest = useMemo(() => new LatestMmvRequest(), []);
-  const options = (search?.matches ?? []).map((m) => ({
-    id: m.id,
-    displayName: `${label(m)}${m.modelYear ? ` · MY${m.modelYear}` : ''}`,
-    isActive: true,
-    isPublic: true,
-  }));
+  const options = mmvLinkOptions(search?.matches ?? []);
   const valid =
     draft.brand.trim() && draft.model.trim() && (!context.product || draft.version.trim());
 
