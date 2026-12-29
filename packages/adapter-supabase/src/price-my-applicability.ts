@@ -35,7 +35,7 @@ export async function derivePriceMyWork(
   decodePdf?: (bytes: Uint8Array) => Promise<string>,
 ) {
   try {
-    const documents = [];
+    const documents: (Document & { body: string })[] = [];
     for (const d of work.documents) {
       if (!/html|json|text|pdf/iu.test(d.contentType)) throw Error('UNSUPPORTED_ARTIFACT');
       const compressed = Buffer.from(d.gzipBase64, 'base64');
