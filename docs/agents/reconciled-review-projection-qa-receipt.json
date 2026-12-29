@@ -1,0 +1,218 @@
+{
+  "scope": "QA_ONLY",
+  "webCommit": "0c99c3b964dbcb3d3bfa17c18e9db437a8e6b6a0",
+  "webDeployment": "7a5a3179-9893-4be6-8de1-3320bc509c8b",
+  "status": "SUCCESS",
+  "workerUnchanged": "6df2dec86e3d913b5c7b0de2a77f38b210f64b54",
+  "migration": "20261229234449_qa_live_review_projection",
+  "audit": {
+    "entities": 55,
+    "presentationMismatches": 0,
+    "brands": {
+      "GWM": {
+        "active": 1,
+        "investigating": 20,
+        "delegated": 2,
+        "decided": 4
+      },
+      "JEEP": {
+        "active": 0,
+        "investigating": 16,
+        "delegated": 0,
+        "decided": 1
+      },
+      "KIA": {
+        "active": 0,
+        "investigating": 4,
+        "delegated": 0,
+        "decided": 0
+      },
+      "VOLKSWAGEN": {
+        "active": 0,
+        "investigating": 6,
+        "delegated": 1,
+        "decided": 0
+      },
+      "BAIC": {
+        "active": 0,
+        "investigating": 0,
+        "delegated": 0,
+        "decided": 0
+      }
+    }
+  },
+  "validators": {
+    "unchanged": true,
+    "functions": [
+      {
+        "signature": "qa_actionable_review_state(text,uuid)",
+        "hash": "e85f15b6b6b0c2f0b466aaf0c8cddd61"
+      },
+      {
+        "signature": "qa_confirm_price_my(uuid,text,integer,text,bigint,text,text)",
+        "hash": "ee61fde63f65c23b9408fa1ef240ceb9"
+      },
+      {
+        "signature": "qa_price_advertised_quote(text,date)",
+        "hash": "5fa82fd2328c77b4ba5796e7795327e0"
+      },
+      {
+        "signature": "qa_price_chain_candidate(text)",
+        "hash": "3efa2b3b6341af7344cd3658e24e352a"
+      },
+      {
+        "signature": "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+        "hash": "42afa35c4296b715447030a9d571793d"
+      },
+      {
+        "signature": "qa_price_my_artifact_valid(uuid)",
+        "hash": "861d85056ae21889152df36486c583ec"
+      },
+      {
+        "signature": "qa_price_my_contract(uuid)",
+        "hash": "613461ee1097cfe88b4630ad1c847e03"
+      },
+      {
+        "signature": "qa_price_my_hash(uuid)",
+        "hash": "a85bfc8a07b43c9fe2d0d2a22dbd5339"
+      },
+      {
+        "signature": "qa_price_my_next_admission(qa_execution_policy_revisions,text)",
+        "hash": "a825c19a7e6581b24a2ef053c386a04b"
+      },
+      {
+        "signature": "qa_price_my_previous_qa_commercial_price_review_contract(uuid)",
+        "hash": "4208cb41a73595c026ecbec0e181ab84"
+      },
+      {
+        "signature": "qa_price_my_previous_qa_commercial_stage_evidence(agent_jobs,uuid,uuid,text,jsonb,jsonb)",
+        "hash": "cc271778ae439872af92e54e17df23df"
+      },
+      {
+        "signature": "qa_price_my_previous_s28_decide_price_finding(uuid,text,uuid,text,date)",
+        "hash": "a244096ef3a37460f9b8c4b29d0e351a"
+      },
+      {
+        "signature": "qa_price_my_proof_valid(jsonb,products,boolean)",
+        "hash": "8d5e6ce3cbc3a8dfd3727e9d85a86aac"
+      },
+      {
+        "signature": "qa_price_my_record(uuid,text,jsonb)",
+        "hash": "61393b2de4660cacf95257bb3a395d64"
+      },
+      {
+        "signature": "qa_price_my_target(uuid)",
+        "hash": "cf846ccf2bb5cc05668fa7a2dc632125"
+      },
+      {
+        "signature": "qa_price_my_work(uuid,integer)",
+        "hash": "19dfc597f299d88dd322b8d8b2a23a1a"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "hash": "04df379345d819e0e53bc6faec507a82"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28b_stage_proposal(text,text,jsonb,uuid)",
+        "hash": "10b75861a0e1c85a33c3a5f7564ee951"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28i_candidate(text,text,text,uuid)",
+        "hash": "0e66bfe90e6914f2ed978e20d9f19d95"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28i_finance(qa_execution_policy_revisions,text,numeric,boolean,text,integer)",
+        "hash": "64002ab5f1eebfb0b91e78332772c82b"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+        "hash": "f17ab9d92cbd7cdbd3eb82e12a061649"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28i_proposal(agent_jobs,uuid,text)",
+        "hash": "ae44b81a7a166b96b78f8bcda274cffb"
+      },
+      {
+        "signature": "qa_price_previous_review_evidence(uuid[])",
+        "hash": "1237b2a82e153f156ed1e2ef84746e2f"
+      },
+      {
+        "signature": "qa_price_review_contract(uuid)",
+        "hash": "ee83e61d2eaf82eaf5100dd09295693e"
+      },
+      {
+        "signature": "qa_review_actionability(text,uuid)",
+        "hash": "a4c86026e18f1117ac1268ad47da5130"
+      },
+      {
+        "signature": "qa_review_verified_spec(uuid)",
+        "hash": "d28ad1ccb7410c684075e16ec3469eb3"
+      },
+      {
+        "signature": "qa_s28h_price_review_evidence(uuid[])",
+        "hash": "066e348ef355d6f6794f9e466cf8cc04"
+      },
+      {
+        "signature": "s28_decide_price_finding(uuid,text,uuid,text,date)",
+        "hash": "4ccab2f93b29bbc2ee91137379fa488a"
+      }
+    ]
+  },
+  "preservation": {
+    "before": {
+      "at": "2026-12-29T23:40:36.809626+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    },
+    "after": {
+      "at": "2026-12-29T23:55:06.947209+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    }
+  },
+  "finance": {
+    "at": "2026-12-29 23:56:07.735125+00",
+    "new_reservations": 0,
+    "new_actual_usd": "0",
+    "unknown_count": 16,
+    "historical_reservations_hash": "0c63ff30fd4bec9be582f950824f4976",
+    "new_send_preflights": null
+  },
+  "sql": {
+    "staleJournalRegression": "PASSED_WITH_ROLLBACK",
+    "rollbackRehearsal": "PASSED_WITH_ROLLBACK",
+    "viewExecutionMs": 352.719
+  },
+  "checks": {
+    "typecheck": "PASSED_9_OF_9",
+    "build": "PASSED",
+    "deploymentGuardChain": "PASSED_23_STEPS",
+    "focusedCoreTests": 17,
+    "focusedWebTests": "27 projection/context + 6 detail + 18 final UI/queue/investigation checks",
+    "changedFileLint": "PASSED",
+    "changedFileFormat": "PASSED",
+    "globalLint": "55 pre-existing warnings",
+    "globalTests": "1145 core passed; 6 pre-existing assertions failed; 3 timeouts; timeout file rerun passed 18/18",
+    "globalFormat": "220 files on initial scan"
+  },
+  "pending": [
+    "Interactive visual review: desktop helper unavailable"
+  ],
+  "noManualPaidJobs": true,
+  "noAutomaticReviewOrPublication": true,
+  "productionAndLegacyUntouched": true
+}

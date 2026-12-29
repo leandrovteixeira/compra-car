@@ -22,4 +22,6 @@ PENDENTE: inspeção visual interativa, pois o helper de automação de desktop 
 
 ## Rollback
 
+Publicado em QA: Web `0c99c3b964dbcb3d3bfa17c18e9db437a8e6b6a0`, deployment `7a5a3179-9893-4be6-8de1-3320bc509c8b` SUCCESS e healthcheck OK. Os 23 passos da cadeia de build passaram localmente e no deploy. Presenter real aplicado às 55 entidades QA: zero divergências de estado/motivo. Visão de investigações: 352,719 ms em EXPLAIN ANALYZE; rollback da visão ensaiado em transação e desfeito. Recibo: `reconciled-review-projection-qa-receipt.json`. Catálogo, publicações, FIPE, arquivo, política 696 e UNKNOWN16 iguais ao checkpoint inicial desta correção.
+
 Reimplantar Web `f249ad807acac8c45d42e0defb4a16674fb5dac9`, restaurando o SHA do startup guard. Se necessário, aplicar `supabase/rollback/qa_live_review_projection.sql` da branch SQL; ele bloqueia rollback se a visão foi alterada em paralelo. Worker permanece `6df2dec86e3d913b5c7b0de2a77f38b210f64b54`. Catálogo, decisões, diário, finanças, política 696 e Legacy são preservados.

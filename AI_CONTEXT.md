@@ -1,6 +1,6 @@
 ## QA ? 29/12/2026 ? Proje??o reconciliada de revis?es
 
-Lista, detalhe e investiga??es compartilham o contrato ACTIONABLE_REVIEW_V1 atual. Finding e di?rio s?o auditoria, sem preced?ncia sobre estado reconciliado. Resumo responsivo m?nimo, condi??es completas recolhidas. Migration de vis?o somente leitura 20261229234449; validators intactos. Relat?rio: docs/agents/RECONCILED_REVIEW_PROJECTION_QA.md. QA somente.
+Lista, detalhe e investiga??es compartilham o contrato ACTIONABLE_REVIEW_V1 atual. Finding e di?rio s?o auditoria, sem preced?ncia sobre estado reconciliado. Resumo responsivo m?nimo, condi??es completas recolhidas. Migration de vis?o somente leitura 20261229234449; validators intactos. Relat?rio: docs/agents/RECONCILED_REVIEW_PROJECTION_QA.md. Web 0c99c3b9 publicado em QA, healthcheck OK; recibo em docs/agents/reconciled-review-projection-qa-receipt.json. QA somente.
 
 ## QA · 29/12/2026 · Price MY applicability UI
 
