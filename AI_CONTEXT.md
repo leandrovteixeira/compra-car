@@ -3145,3 +3145,6 @@ sem MY/produto automático. Ensaio real de decisão/replanejamento foi revertido
 MY2027 reconciliado reutilizando 1173; Spec e Price respeitaram bloqueios próprios.
 Decisão FIPE real segue PENDING e nenhum mapping foi confirmado. Health web 200;
 política 696/cinco marcas/4x dia preservadas. Recibos JSON e rollback no relatório.
+## QA · 29/12/2026 · Universal actionable review gate
+
+Contrato compartilhado separa READY/HUMAN de investigação interna; fila operacional revalida prova atual. Diário privado preserva lacunas/eventos e vincula recuperação ao Source Monitor existente, sem novos jobs pagos manuais ou mudanças de orçamento. Web em branch isolada inclui investigações paginadas e decisões registradas; Spec alias multimarcas exige painel oficial aplicável e mantém contexto por marca. Cinco funções/três views com rollback ensaiado. Implantação/recibos PENDENTES em docs/agents/UNIVERSAL_ACTIONABLE_REVIEW_QA.md. Production/Legacy intocados.

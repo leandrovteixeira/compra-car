@@ -42,6 +42,9 @@ import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job'
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
 import { investigateCommercialSources } from './commercial-source-job';
+import { refreshCommercialPriceProofs } from '@compra-car/adapter-supabase/commercial-source';
+import { commercialPdfText } from './commercial-pdf-text';
+import { completeAndReassessCommercial, reassessCommercialReviews } from './commercial-review-postflight';
 import { runBrandIdentityClassification, runClassifiedMmvHandoff } from './brand-mmv-handoff-job';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -836,7 +839,10 @@ async function execute(job: JobRow) {
     if(job.input.provider==='commercial-source'){
       const receipt=await investigateCommercialSources(client,job.id,job.claimed_at);
       console.log('[commercial-source]',job.id,JSON.stringify(receipt));
-      await completeWithoutRun(job.id);return;
+      console.log('[commercial-review-postflight]', job.id, JSON.stringify(await completeAndReassessCommercial(
+        () => completeWithoutRun(job.id),
+        () => refreshCommercialPriceProofs(client, null, commercialPdfText),
+      )));return;
     }
     const observed: unknown[] = [];
     const persistMonitor = async (result: unknown) => {
@@ -956,6 +962,7 @@ let runtimeHeartbeatAt = 0;
 let recoveryPending = true;
 console.log('[agent-worker] started');
 
+let lastCommercialReassessment = 0;
 for (;;) {
   try {
     if (Date.now() - runtimeHeartbeatAt > 60000) {
@@ -973,6 +980,12 @@ for (;;) {
     }
     const job = await claim();
     if (!job) {
+      if (Date.now() - lastCommercialReassessment > 60000) {
+        lastCommercialReassessment = Date.now();
+        console.log('[commercial-review-retry]', JSON.stringify(await reassessCommercialReviews(
+          () => refreshCommercialPriceProofs(client, null, commercialPdfText),
+        )));
+      }
       await sleep(2000);
       continue;
     }
