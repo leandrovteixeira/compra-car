@@ -17,7 +17,7 @@ import {
   MmvResolutionSupabaseAdapter,
   ActionableReviewSupabaseAdapter,
 } from '@compra-car/adapter-supabase';
-import { isActionableReview } from '@compra-car/core/agent-platform';
+import { isActionableReview, reconciledReviewPresentation } from '@compra-car/core/agent-platform';
 import {
   enrichPriceReviewFindings,
   formatPriceReviewAmount,
@@ -438,7 +438,29 @@ export async function loadReviewInbox(
     })),
   );
   // Revalidate after projection: every active row has an implemented business decision.
-  const actionable = all.filter(
+  const reconciled = all.map((row) => {
+    const current = readiness.get(
+      (row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING') +
+        ':' +
+        (row.sourceValidity?.caseId ?? row.findingId),
+    );
+    const presentation = reconciledReviewPresentation(current);
+    return {
+      ...row,
+      reasonCode: presentation.reasonCode,
+      recommendation: presentation.recommendation,
+      shortDescription: presentation.recommendation,
+      // Commercial values and source come from the current verified price contract.
+      ...(row.priceReview
+        ? {
+            specDisplayValue: formatPriceReviewAmount(row.priceReview),
+            primaryEvidenceUrl: row.priceReview.sourceUrl,
+            evidencePreview: null,
+          }
+        : {}),
+    };
+  });
+  const actionable = reconciled.filter(
     (row) =>
       row.status === 'APPROVED' ||
       row.status === 'REJECTED' ||

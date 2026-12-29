@@ -33,12 +33,7 @@ export function PriceReviewControls({
       <p className="text-base font-bold text-[#293D47]">
         Preço proposto: {formatPriceReviewAmount(context) ?? 'Não comprovado'}
       </p>
-      {context.identity ? (
-        <p>
-          Produto {context.identity.productId} · MY {context.identity.modelYear}
-        </p>
-      ) : null}
-      {context.priceType === 'msrp' ? <p>Preço público sugerido (MSRP)</p> : null}
+      {context.identity ? <p>MY {context.identity.modelYear}</p> : null}
       {context.startsOn ? (
         <p>Início informado em {context.startsOn.split('-').reverse().join('/')}</p>
       ) : context.effectiveStartsOn ? (
@@ -49,9 +44,16 @@ export function PriceReviewControls({
         </p>
       ) : null}
       {context.endsOn ? <p>Vigência até {context.endsOn.split('-').reverse().join('/')}</p> : null}
-      {context.commercialTerms ? <p>{context.commercialTerms}</p> : null}
-      {context.bonus ? (
-        <p>Bônus promocional de R$ {context.bonus} · separado do preço de tabela</p>
+      {context.commercialTerms || context.bonus ? (
+        <details>
+          <summary className="cursor-pointer font-medium">Condições comerciais completas</summary>
+          {context.commercialTerms ? (
+            <p className="mt-2 whitespace-pre-wrap">{context.commercialTerms}</p>
+          ) : null}
+          {context.bonus ? (
+            <p>Bônus promocional de R$ {context.bonus} · separado do preço de tabela</p>
+          ) : null}
+        </details>
       ) : null}
       {context.sourceUrl?.startsWith('https://') ? (
         <a

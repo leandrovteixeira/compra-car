@@ -1,3 +1,5 @@
+- QA ? 29/12/2026: fila, detalhe e investiga??es usam o contrato reconciliado atual em vez do motivo original ou do di?rio. Resumo com identidade, valor, vig?ncia, fonte e a??es; condi??es completas recolhidas. Integridade preservada. Relat?rio: docs/agents/RECONCILED_REVIEW_PROJECTION_QA.md.
+
 - QA · 29/12/2026: revisão de preço permite confirmação simples de aplicabilidade MY com evidência oficial no drawer existente. Rejeição disponível para MY pendente; publicação mantém validação integral. Relatório docs/agents/PRICE_MY_APPLICABILITY_WEB_QA.md.
 
 - QA · 28/12/2026: VINCULAR MMV consolida MYs por identidade comercial e

@@ -144,4 +144,13 @@ describe('resolved MMV inbox projection and counts', () => {
     expect(result.items.map((row) => row.findingId).sort()).toEqual(['independent', 'other']);
     expect(mocks.findings).toHaveLength(4);
   });
+  it('uses the same reconciled evidence reason for every active row, retaining original audit data', async () => {
+    const result = await loadReviewInbox({ status: 'WAITING' });
+    expect(result.items.length).toBeGreaterThan(0);
+    for (const row of result.items) {
+      expect(row.reasonCode).toBe('FIXTURE_IDENTITY_OPTIONS');
+      expect(row.recommendation).toBe('Conferir marca, modelo e versão');
+    }
+    expect(mocks.findings[0]?.payload?.reasonCode).toBe('LEGACY_PRODUCT_IDENTITY_GAP');
+  });
 });

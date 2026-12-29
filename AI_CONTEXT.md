@@ -1,3 +1,7 @@
+## QA ? 29/12/2026 ? Proje??o reconciliada de revis?es
+
+Lista, detalhe e investiga??es compartilham o contrato ACTIONABLE_REVIEW_V1 atual. Finding e di?rio s?o auditoria, sem preced?ncia sobre estado reconciliado. Resumo responsivo m?nimo, condi??es completas recolhidas. Migration de vis?o somente leitura 20261229234449; validators intactos. Relat?rio: docs/agents/RECONCILED_REVIEW_PROJECTION_QA.md. QA somente.
+
 ## QA · 29/12/2026 · Price MY applicability UI
 
 Base Web real c9336d8 preservada; Web b7dd9dd publicado em QA. Confirmação MY inline e auditada, sem publicação nessa etapa, e rejeição de candidato incompleto. Worker2312f27 recuperou H6 produto1165/MY2027/R$225000 no mesmo finding, custoUSD0 e nenhuma decisão/publicação. SQL operacional passou com rollback. Inspeção visual do drawer PENDENTE por ferramenta indisponível. Contrato Worker/SQL na branch fix/qa-price-my-applicability; docs/agents/PRICE_MY_APPLICABILITY_WEB_QA.md. QA only; Production/Legacy intocados.

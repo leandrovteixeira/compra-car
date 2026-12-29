@@ -39,6 +39,18 @@ const render = (context: PriceReviewContext) =>
     <PriceReviewControls context={context} findingId="finding" fingerprint="hash" open />,
   );
 describe('inline price MY controls', () => {
+  it('keeps complete commercial conditions collapsed without dropping content', () => {
+    const html = render({
+      ...pending,
+      commercialTerms: 'Oferta BEV58 válida até 31/12; estoque limitado.',
+      endsOn: '2026-12-31',
+    });
+    expect(html).toContain('<details>');
+    expect(html).not.toMatch(/<details[^>]*\bopen/u);
+    expect(html).toContain('Condições comerciais completas');
+    expect(html).toContain('Oferta BEV58 válida até 31/12; estoque limitado.');
+    expect(html).toContain('31/12/2026');
+  });
   it('keeps MY, evidence and attestation in the existing drawer', () => {
     const html = render(pending);
     expect(html).toContain('Ano-modelo aplicável');

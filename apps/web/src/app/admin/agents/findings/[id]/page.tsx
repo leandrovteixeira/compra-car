@@ -1,4 +1,7 @@
-import { loadReviewOperationalState } from '@/application/admin/review-archive';
+import {
+  loadReviewOperationalState,
+  loadReconciledReviewPresentation,
+} from '@/application/admin/review-archive';
 import { catalogFindingTitle } from '@/application/catalog/catalog-json';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -14,6 +17,19 @@ export default async function AgentFindingPage({
   const detail = await loadAgentFinding(id);
   if (!detail) notFound();
   const operational = await loadReviewOperationalState(id);
+  const current = await loadReconciledReviewPresentation(id);
+  const reconciledDetail = {
+    ...detail,
+    finding: {
+      ...detail.finding,
+      summary: current.recommendation,
+      payload: {
+        ...detail.finding.payload,
+        reasonCode: current.reasonCode,
+        evidenceAssessment: current.evidenceAssessment,
+      },
+    },
+  };
   return (
     <>
       <PageHeader
@@ -35,7 +51,7 @@ export default async function AgentFindingPage({
         </p>
       ) : null}
       <div className="mt-5 space-y-5">
-        <AgentFindingDetailView detail={detail} />
+        <AgentFindingDetailView detail={reconciledDetail} />
         <div className="rounded-lg border border-[#D6DEE3] bg-[#F6F7F8] p-4 text-sm text-[#526670]">
           Aprovar na fila de Revisões já aplica a descoberta elegível. Nenhum segundo clique de
           Aplicar é necessário.

@@ -3,7 +3,8 @@ import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
 import { extractionReviewOptions27 } from '@compra-car/core/spec-extraction-review';
 import { replaySpecExtraction27 } from '@compra-car/core/spec-extraction-learning';
 
-import { Fragment, useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
+import { ReviewQueueSummary } from './review-queue-summary';
 import { MmvResolutionControls } from './mmv-resolution-controls';
 import { subscribeReviewInboxChanges } from '@/application/admin/review-inbox-refresh';
 import type { MmvResolutionIdentity } from '@compra-car/contracts';
@@ -17,10 +18,10 @@ import { SpecValueReviewControls } from './spec-value-review-controls';
 import { allowsOperatorSpecLearning } from '@/application/admin/spec-operator-learning';
 import { formatReviewVehicle } from '@/application/admin/format-review-vehicle';
 import { PriceReviewControls, SourceValidityReviewDetail } from './reconciliation-review-details';
+import { isActionableReview, type ReviewActionability } from '@compra-car/core/agent-platform';
 import type { PriceReviewContext } from '@compra-car/core/agent-platform';
 import { formatPriceReviewAmount } from '@/application/admin/reconciliation-review-projection';
 import { useRouter, useSearchParams } from 'next/navigation';
-import type { ReviewStatus } from '@compra-car/core/agent-platform';
 import type {
   ReviewInboxRow,
   ReviewSort,
@@ -28,6 +29,7 @@ import type {
 } from '@/application/admin/agent-review-inbox';
 
 type FindingDetail = {
+  reviewContract: ReviewActionability | null;
   priceReview?: PriceReviewContext | null;
   findingId: string;
   title: string;
@@ -66,12 +68,6 @@ type FindingDetail = {
   history: readonly { decision: string; note: string | null; at: string }[];
 };
 
-const statusLabels: Record<ReviewStatus, string> = {
-  WAITING: 'Aguardando',
-  APPROVED: 'Aprovado',
-  REJECTED: 'Rejeitado',
-  POSTPONED: 'Adiado',
-};
 const date = (raw: string | null) =>
   raw && Number.isFinite(Date.parse(raw))
     ? new Intl.DateTimeFormat('pt-BR', {
@@ -80,28 +76,6 @@ const date = (raw: string | null) =>
         timeZone: 'America/Sao_Paulo',
       }).format(new Date(raw))
     : '—';
-const percent = (v: number | null) =>
-  v === null
-    ? '—'
-    : new Intl.NumberFormat('pt-BR', {
-        style: 'percent',
-        maximumFractionDigits: 0,
-      }).format(v);
-const labelClasses: Record<ReviewStatus, string> = {
-  WAITING: 'bg-[#FFF1E7] text-[#B85C1B]',
-  APPROVED: 'bg-[#E8F6EF] text-[#246946]',
-  REJECTED: 'bg-[#FDEDEE] text-[#A33737]',
-  POSTPONED: 'bg-[#F3F4F5] text-[#526670]',
-};
-function Status({ status }: { readonly status: ReviewStatus }) {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-semibold ${labelClasses[status]}`}
-    >
-      {statusLabels[status]}
-    </span>
-  );
-}
 /** UI-only proposal. All values remain subject to server-side unit/source checks. */
 function compactSpecDraft(raw: string, unit: string | null): string {
   const value = raw.trim();
@@ -463,9 +437,6 @@ function DetailContent({
   const versionLabels = proposal
     .map((v) => String(v.officialVersionLabel ?? '').trim())
     .filter(Boolean);
-  const data = detail.evidenceAssessment as Record<string, unknown> | null;
-  const readiness =
-    data && typeof data === 'object' && typeof data.readiness === 'string' ? data.readiness : null;
   const generation = detail.technicalPayload.generationAssessment;
   const generationData =
     generation && typeof generation === 'object' && !Array.isArray(generation)
@@ -588,6 +559,31 @@ function DetailContent({
     selectedSpecId: selectedSpec?.id,
     verifiedConfiguratorAliasSpecId: detail.verifiedConfiguratorAliasSpecId ?? null,
   });
+  if (!isActionableReview(detail.reviewContract ?? undefined))
+    return (
+      <p role="status" className="p-4 text-sm">
+        {detail.summary ?? 'Atualizando evid?ncias da revis?o.'}
+      </p>
+    );
+  if (isPriceCase && priceReview)
+    return (
+      <section
+        data-review-controls
+        className="rounded-b-lg border border-t-0 border-border bg-surface p-4"
+      >
+        <p className="font-semibold">
+          {[priceReview.identity?.brand, priceReview.identity?.model, priceReview.identity?.version]
+            .filter(Boolean)
+            .join(' ? ')}
+        </p>
+        <PriceReviewControls
+          context={priceReview}
+          findingId={detail.findingId}
+          fingerprint={row.snapshotFingerprint}
+          open={row.status === 'WAITING' || row.status === 'POSTPONED'}
+        />
+      </section>
+    );
   if (['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind))
     return (
       <div
@@ -688,14 +684,6 @@ function DetailContent({
               <p className="mt-2 whitespace-pre-wrap">{detail.summary}</p>
             </details>
           ) : null}
-          {!userDocumentSpec &&
-          row.caseKind !== 'MMV_NEW' &&
-          row.caseKind !== 'MMV_AMBIGUOUS' &&
-          detail.reasonCode ? (
-            <p className="mt-2 text-xs text-[#526670]">
-              Motivo: <strong>{detail.reasonCode}</strong>
-            </p>
-          ) : null}
         </section>
         <section className="rounded-md bg-white p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#526670]">
@@ -718,12 +706,7 @@ function DetailContent({
               informações comerciais ou preços próprios. A escolha exigirá confirmação do destino.
             </p>
           ) : null}
-          {!userDocumentSpec ? (
-            <p className="mt-1 text-xs text-[#526670]">
-              Confiança {percent(row.confidence)}
-              {readiness ? ` · Evidência: ${readiness}` : ''}
-            </p>
-          ) : null}
+
           {isSpecValueReview ? (
             <SpecValueReviewControls
               findingId={detail.findingId}
@@ -1596,26 +1579,6 @@ export function AgentReviewInbox({
     next.delete('page');
     router.replace('/admin/agents?' + next.toString(), { scroll: false });
   };
-  const th = (field: ReviewSort, label: string, width: string) => (
-    <th
-      scope="col"
-      aria-sort={sort === field ? (direction === 'asc' ? 'ascending' : 'descending') : undefined}
-      className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3 text-left"
-      style={{ width }}
-    >
-      <button
-        type="button"
-        onClick={() => order(field)}
-        className="flex w-full items-center gap-1 whitespace-nowrap text-left hover:text-[#EF7732]"
-        aria-label={`Ordenar por ${label}`}
-      >
-        {label}
-        <span aria-hidden="true" className="text-[10px]">
-          {sort === field ? (direction === 'asc' ? '↑' : '↓') : '↕'}
-        </span>
-      </button>
-    </th>
-  );
   const [expanded, setExpanded] = useState<string | null>(null);
   const openedWaiting = useRef<string | null>(null);
   useEffect(() => {
@@ -1686,13 +1649,6 @@ export function AgentReviewInbox({
     return () => controller.abort();
   }, [expanded, selectedFindingId, selectedStatus, selectedIsFipe, selectedIsSource]);
   const toggle = (id: string) => setExpanded((prev) => (prev === id ? null : id));
-  const onKey = (event: React.KeyboardEvent, caseId: string) => {
-    if (event.target !== event.currentTarget) return;
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggle(caseId);
-    }
-  };
   const body = (row: ReviewInboxRow) =>
     row.sourceValidity ? (
       <SourceValidityReviewDetail source={row.sourceValidity} />
@@ -1719,195 +1675,20 @@ export function AgentReviewInbox({
       </div>
     );
   return (
-    <>
-      <div className="hidden rounded-lg border border-[#D6DEE3] lg:block">
-        <table className="w-full table-fixed border-separate border-spacing-0 bg-white text-left text-[12px]">
-          <thead className="text-[10px] font-semibold uppercase text-[#526670]">
-            <tr>
-              {th('brand', 'Marca', '8%')}
-              {th('model', 'Modelo', '9%')}
-              <th
-                scope="col"
-                className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3"
-                style={{ width: '12%' }}
-              >
-                VERSÃO
-              </th>
-              <th
-                scope="col"
-                className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3"
-                style={{ width: '19%' }}
-              >
-                DESCOBERTA
-              </th>
-              <th
-                scope="col"
-                className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3"
-                style={{ width: '9%' }}
-              >
-                VALOR
-              </th>
-              {th('agent', 'Agente', '8%')}
-              {th('date', 'Data', '7%')}
-              {th('confidence', 'Confiança', '6%')}
-              <th
-                scope="col"
-                className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3"
-                style={{ width: '8%' }}
-              >
-                STATUS
-              </th>
-              <th
-                scope="col"
-                className="sticky top-0 z-20 border-b border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3"
-                style={{ width: '14%' }}
-              >
-                RECOMENDAÇÃO
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((row) => (
-              <Fragment key={row.caseId}>
-                <tr
-                  tabIndex={0}
-                  aria-label={`Abrir detalhes de ${row.brand} ${row.model} ${row.version}`}
-                  aria-expanded={expanded === row.caseId}
-                  onClick={() => toggle(row.caseId)}
-                  onKeyDown={(e) => onKey(e, row.caseId)}
-                  className={`cursor-pointer border-b border-[#EAF1F4] transition-colors hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-[#9ABCC8] ${expanded === row.caseId ? 'bg-[#EDF4F6]' : ''}`}
-                >
-                  <td className="px-2.5 py-3 font-semibold" title={row.brand}>
-                    <p className="truncate">{row.brand || '—'}</p>
-                  </td>
-                  <td className="px-2.5 py-3 font-medium" title={row.model}>
-                    <p className="truncate">{row.model || '—'}</p>
-                  </td>
-                  <td className="px-2.5 py-3" title={row.version}>
-                    <p className="truncate font-medium">{row.version || '—'}</p>
-                    {row.priceReview?.identity || row.sourceValidity ? (
-                      <p className="text-[11px] text-[#526670]">
-                        MY {row.priceReview?.identity?.modelYear ?? row.sourceValidity?.modelYear}
-                      </p>
-                    ) : null}
-                  </td>
-                  <td className="min-w-0 px-2.5 py-3">
-                    <p className="break-words font-medium">
-                      {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
-                        ? 'Conferir veículo'
-                        : row.title}
-                    </p>
-                  </td>
-                  <td
-                    className="px-2.5 py-3 font-semibold tabular-nums"
-                    title={row.specDisplayValue ?? undefined}
-                  >
-                    {row.specDisplayValue ?? '—'}
-                  </td>
-                  <td className="whitespace-nowrap px-2 py-3 text-[11px]" title={row.agentLabel}>
-                    <p className="truncate">{row.agentLabel}</p>
-                  </td>
-                  <td
-                    className="whitespace-nowrap px-2 py-3 text-[11px]"
-                    title={date(row.observedAt)}
-                  >
-                    {date(row.observedAt)?.split(',')[0]}
-                  </td>
-                  <td className="whitespace-nowrap px-2 py-3 font-semibold tabular-nums">
-                    {percent(row.confidence)}
-                  </td>
-                  <td className="px-2.5 py-3">
-                    <Status status={row.status} />
-                  </td>
-                  <td className="min-w-0 px-2.5 py-3">
-                    <p className="whitespace-normal break-words text-[11px] leading-4 font-medium">
-                      {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
-                        ? 'Conferir marca, modelo e versão'
-                        : row.recommendation}
-                    </p>
-                  </td>
-                </tr>
-                {expanded === row.caseId ? (
-                  <tr>
-                    <td colSpan={10} className="p-0">
-                      {body(row)}
-                    </td>
-                  </tr>
-                ) : null}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <section className="lg:hidden" aria-label="Revisões para celular">
-        <div className="sticky top-0 z-10 flex items-center justify-between rounded-t-md border border-[#D6DEE3] bg-[#DCE8ED] px-3 py-3 text-[11px] font-semibold uppercase text-[#526670]">
-          <span>Descoberta</span>
-          <span>Status / ação</span>
-        </div>
-        <div className="divide-y divide-[#EAF1F4] border-x border-b border-[#D6DEE3] bg-white">
-          {items.map((row) => (
-            <article
-              key={row.caseId}
-              tabIndex={0}
-              role="button"
-              aria-expanded={expanded === row.caseId}
-              aria-label={`Abrir detalhes de ${row.brand} ${row.model} ${row.version}`}
-              onClick={(e) => {
-                if (
-                  !(e.target as HTMLElement).closest(
-                    'a,summary,details,input,button,select,textarea,[role="listbox"],[role="option"],[data-review-controls]',
-                  )
-                )
-                  toggle(row.caseId);
-              }}
-              onKeyDown={(e) => onKey(e, row.caseId)}
-              className="cursor-pointer px-3 py-3 hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-[13px] font-semibold">
-                    {[row.brand, row.model].filter(Boolean).join(' ')}
-                  </h3>
-                  {row.version ? (
-                    <p className="mt-1 text-xs font-medium">Versão: {row.version}</p>
-                  ) : null}
-                  <p className="mt-1 text-xs">
-                    {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
-                      ? 'Conferir veículo'
-                      : row.title}
-                  </p>
-                  {row.specDisplayValue ? (
-                    <p className="mt-1 text-xs font-semibold">Valor: {row.specDisplayValue}</p>
-                  ) : null}
-                  <p className="mt-1 text-[11px] text-[#526670]">
-                    {row.agentLabel} · {date(row.observedAt)} · {percent(row.confidence)}
-                  </p>
-                </div>
-                <Status status={row.status} />
-              </div>
-              <p className="mt-2 whitespace-normal break-words text-xs font-medium">
-                {['MMV_NEW', 'MMV_AMBIGUOUS'].includes(row.caseKind)
-                  ? 'Conferir marca, modelo e versão'
-                  : row.recommendation}
-              </p>
-              {row.evidencePreview ? (
-                <p className="mt-1 line-clamp-2 text-[11px] text-[#526670]">
-                  {row.evidencePreview}
-                </p>
-              ) : null}
-              {expanded === row.caseId ? (
-                <div
-                  className="mt-3"
-                  onClick={(e) => e.stopPropagation()}
-                  onKeyDown={(e) => e.stopPropagation()}
-                >
-                  {body(row)}
-                </div>
-              ) : null}
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+    <section aria-label="Revis?es" className="space-y-3">
+      <button type="button" className="text-xs underline" onClick={() => order('brand')}>
+        Ordenar por identidade
+      </button>
+      {items.map((row) => (
+        <article key={row.caseId} className="rounded-lg border border-border bg-surface p-4">
+          <ReviewQueueSummary
+            row={row}
+            expanded={expanded === row.caseId}
+            onReview={() => toggle(row.caseId)}
+          />
+          {expanded === row.caseId ? <div className="mt-3">{body(row)}</div> : null}
+        </article>
+      ))}
+    </section>
   );
 }
