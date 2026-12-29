@@ -1,0 +1,415 @@
+{
+  "version": "QA_RUNTIME_RELEASE_RECEIPT_V1",
+  "qaProject": "shfsjyjxmgwnlexmdkcs",
+  "workerCommit": "0ed6292a8aaa28e315e03966dc67d60f97867005",
+  "workerDeployment": "d930367e-d5c6-4288-885a-20e09089cd35",
+  "webCommitUnchanged": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+  "jobs": [
+    {
+      "brand": "BAIC",
+      "job_id": "efa6e545-b673-44c3-a8db-2605446e6c2b",
+      "status": "COMPLETED",
+      "run_id": "9f8b28d0-5097-4245-bbc5-4d0d53252faf",
+      "claimed_at": "2026-12-29 19:37:55.25065+00",
+      "completed_at": "2026-12-29 19:38:03.520953+00",
+      "outcome": "SOURCE_OUTCOME_RECORDED",
+      "financial": {
+        "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+        "actualUsd": 0,
+        "policyRevision": 696
+      },
+      "sources": [
+        {
+          "code": null,
+          "bytes": 140005,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+          "durationMs": 621,
+          "httpStatus": 200,
+          "snapshotId": "d115c589-3b0a-4746-9e11-ad0944ff9a38",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "5bde0f76605f80fa4fb3f587066d200c23615178b3fa1ec90e590aeb1083609e",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "1689215f-e361-405c-9cd3-85025ce7c0fa"
+        },
+        {
+          "code": null,
+          "bytes": 162106,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t5",
+          "durationMs": 324,
+          "httpStatus": 200,
+          "snapshotId": "cab53605-8768-4a37-88ea-e56848899760",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "6de19c05f7f8aa75ed678b02044ce79777f2d3c03028b518f26453a2baff5342",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "7935d32b-4a40-48d4-ad41-d44c9600ad6c"
+        },
+        {
+          "code": null,
+          "bytes": 29219,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.baicauto.com.br/",
+          "durationMs": 163,
+          "httpStatus": 200,
+          "snapshotId": "198f97ac-8523-4b32-96bd-da2db00e3536",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "6092b04a6aa7ae142168d204aa2fc235597666960e14424fb88f30fef03e64cb",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "c0739423-a5b9-4b8e-ada0-d76a6b4a3396"
+        }
+      ],
+      "targets": "2",
+      "findings": "0",
+      "partial": "false"
+    },
+    {
+      "brand": "GWM",
+      "job_id": "c27bfe65-a8c9-4230-886b-376e23fc65ce",
+      "status": "COMPLETED",
+      "run_id": "41d973c3-195b-4b67-a0c1-5ef0cbb93034",
+      "claimed_at": "2026-12-29 19:38:03.666182+00",
+      "completed_at": "2026-12-29 19:38:10.73638+00",
+      "outcome": "SOURCE_OUTCOME_RECORDED",
+      "financial": {
+        "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+        "actualUsd": 0,
+        "policyRevision": 696
+      },
+      "sources": [
+        {
+          "code": null,
+          "bytes": 385223,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/haval-h7",
+          "durationMs": 30,
+          "httpStatus": 200,
+          "snapshotId": "ad950b4c-9523-4696-8e9e-1ea3e633807e",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "17860734485d90849ef761f21ce071c3eec674df688769f1557416fae3dcceb9",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "c8689173-0022-40d2-acbb-5dcc3fd172de"
+        },
+        {
+          "code": null,
+          "bytes": 250138,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/tank-300",
+          "durationMs": 8,
+          "httpStatus": 200,
+          "snapshotId": "e6b91f9f-733a-48ce-bdf0-e4c6640f8451",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "c5b79e7401001d2bed63a8d67e961ced747c53282f9368a7ce076b74e2421f74",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "b55950a3-3f1c-4358-b283-987bbe63bfb8"
+        },
+        {
+          "code": null,
+          "bytes": 296411,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/poer-p30-exclusive",
+          "durationMs": 8,
+          "httpStatus": 200,
+          "snapshotId": "f755bb07-f79d-4457-a456-aba38121a93c",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "09dd8e020e6b4fc5b79c1fe52ccdf9b90cfd1233a710249aab2375a6e59d4060",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "a551de3c-a8be-48af-af59-37dc04af7a3c"
+        }
+      ],
+      "targets": "1",
+      "findings": "0",
+      "partial": "false"
+    },
+    {
+      "brand": "JEEP",
+      "job_id": "47126a6e-4e30-40c4-9b52-b91d73636f25",
+      "status": "COMPLETED",
+      "run_id": "17fa9778-ae99-46b7-9224-28b4cfef3c46",
+      "claimed_at": "2026-12-29 19:38:11.018657+00",
+      "completed_at": "2026-12-29 19:38:17.886482+00",
+      "outcome": "SOURCE_OUTCOME_RECORDED",
+      "financial": {
+        "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+        "actualUsd": 0,
+        "policyRevision": 696
+      },
+      "sources": [
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.jeep.com.br/avenger/monte.html",
+          "durationMs": 149,
+          "httpStatus": 304,
+          "snapshotId": "548812ce-6c4c-4863-a90a-6500e3d0a252",
+          "contentType": "text/html; charset=UTF-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "3f5355a9-ace5-4b00-8578-444c4ef6ea06"
+        },
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.jeep.com.br/commander/monte.html",
+          "durationMs": 76,
+          "httpStatus": 304,
+          "snapshotId": "54184eb8-2762-4d6a-9a1a-2719e8020ba1",
+          "contentType": "text/html; charset=UTF-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "44c1be79-8356-4b5d-9789-5a46fc763ae9"
+        },
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.jeep.com.br/compass/monte.html",
+          "durationMs": 99,
+          "httpStatus": 304,
+          "snapshotId": "c85b5580-1f05-4ae4-85c8-3bf8a3b974cb",
+          "contentType": "text/html; charset=UTF-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "0e4905ae-3eef-4d48-aaac-68516edf2182"
+        }
+      ],
+      "targets": "2",
+      "findings": "0",
+      "partial": "false"
+    },
+    {
+      "brand": "KIA",
+      "job_id": "f70936c1-a50a-4ab1-9244-b5a2f233a26f",
+      "status": "COMPLETED",
+      "run_id": "ef8d44f3-edf2-4a90-b93d-9cf819bc151a",
+      "claimed_at": "2026-12-29 19:38:18.027348+00",
+      "completed_at": "2026-12-29 19:38:24.951396+00",
+      "outcome": "SOURCE_OUTCOME_RECORDED",
+      "financial": {
+        "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+        "actualUsd": 0,
+        "policyRevision": 696
+      },
+      "sources": [
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.kia.com.br/carnival",
+          "durationMs": 108,
+          "httpStatus": 304,
+          "snapshotId": "9ac11441-ae85-488c-b273-45ae2c224293",
+          "contentType": null,
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "349deeb0-9263-49cd-855d-f7df5cc14780"
+        },
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.kia.com.br/niro",
+          "durationMs": 30,
+          "httpStatus": 304,
+          "snapshotId": "bc16fda9-6838-4d32-930b-d2e2162d9f30",
+          "contentType": null,
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "acdea984-1c66-4c67-b84b-2bf583e06831"
+        },
+        {
+          "code": "SOURCE_HTTP_ERROR",
+          "bytes": 215,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/Kia-ficha-tecnica-sorento.pdf",
+          "durationMs": 165,
+          "httpStatus": 404,
+          "snapshotId": "196d1568-d551-42ef-9e79-4dc8f3499eba",
+          "contentType": "application/xml",
+          "contentSha256": "5a05d64ff249f305f344cbbbc7006f6e86dbd74c2ba2a643f371faebcc4b6283",
+          "evidenceState": "UNUSABLE_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "7a1b385a-30d9-4aee-9526-a12e1a8677af"
+        }
+      ],
+      "targets": "2",
+      "findings": "0",
+      "partial": "false"
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "job_id": "7e2b69fb-4025-4ee5-ae0e-38bf9b34dd4e",
+      "status": "COMPLETED",
+      "run_id": "06d8eacb-53f7-4082-a37d-21eab0a020ae",
+      "claimed_at": "2026-12-29 19:38:25.088181+00",
+      "completed_at": "2026-12-29 19:38:33.189529+00",
+      "outcome": "SOURCE_OUTCOME_RECORDED",
+      "financial": {
+        "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+        "actualUsd": 0,
+        "policyRevision": 696
+      },
+      "sources": [
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.vw.com.br/pt/carros/amarok.html/",
+          "durationMs": 50,
+          "httpStatus": 304,
+          "snapshotId": "3c5c41b1-50b5-4e47-a9fc-61a7eba0d9bb",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "1c4642e0-3b8b-433a-b608-8f97ac4b3e22"
+        },
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/id-4.app",
+          "durationMs": 19,
+          "httpStatus": 304,
+          "snapshotId": "a05bf1ee-3752-44d8-b577-a5f40d4919e0",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "2e01b0e4-6e5b-4e95-a61f-0c3f64ee89eb"
+        },
+        {
+          "code": null,
+          "bytes": 0,
+          "stage": "COMPLETE",
+          "sourceUrl": "https://www.vw.com.br/pt/carros.html/__app/polo-track.app",
+          "durationMs": 19,
+          "httpStatus": 304,
+          "snapshotId": "4b43a6af-5938-4bf8-9c1c-a307cb0d369b",
+          "contentType": "text/html;charset=utf-8",
+          "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidenceState": "KNOWN_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": true,
+          "previousSnapshotId": "7c90e57f-1ac2-4dc0-bf20-f728856204ef"
+        }
+      ],
+      "targets": "9",
+      "findings": "0",
+      "partial": "false"
+    }
+  ],
+  "targets": [
+    {
+      "brand": "BAIC",
+      "state": "AWAITING_SOURCE",
+      "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+      "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH",
+      "products": [
+        1296,
+        1297
+      ]
+    },
+    {
+      "brand": "GWM",
+      "state": "AWAITING_SOURCE",
+      "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+      "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH",
+      "products": [
+        1173
+      ]
+    },
+    {
+      "brand": "JEEP",
+      "state": "AWAITING_SOURCE",
+      "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+      "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH",
+      "products": [
+        1240,
+        1241
+      ]
+    },
+    {
+      "brand": "KIA",
+      "state": "AWAITING_SOURCE",
+      "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+      "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH",
+      "products": [
+        1233,
+        1234
+      ]
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "state": "AWAITING_SOURCE",
+      "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+      "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH",
+      "products": [
+        1075,
+        1076,
+        1082,
+        1083,
+        1143,
+        1220,
+        1221,
+        1222,
+        1223
+      ]
+    }
+  ],
+  "finances": [
+    {
+      "observed_at": "2026-12-29 19:43:17.681237+00",
+      "ai_gate": true,
+      "unknown_count": 16,
+      "historical_reservations_hash": "2dba1a78258e2cc42680be754358f575",
+      "historical_send_hash": "d37fa1e743c84dd91d7b7466306ca29d",
+      "new_reservations": 0,
+      "new_usage_usd": "0",
+      "new_allowed_sends": 0
+    }
+  ],
+  "preservation": [
+    {
+      "preservation": {
+        "at": "2026-12-29T19:43:20.73356+00:00",
+        "policy": "de17754455b34d9d036713fbc6553e49",
+        "products": "7183b5dd5a9d3fee45ba7bcd4451b9c9",
+        "catalog_mmvs": "f96cd100fbe11f604b1a320c8329d3e6",
+        "unknownCount": 16,
+        "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+        "product_public_prices": "92d586d6983545afdba2f9950eba1b5e",
+        "catalog_mmv_model_years": "9ad52455d09d10a809d443a2be585701",
+        "catalog_mmv_fipe_mappings": "fda1d81ea10a22fd61f24944c0ee1c18",
+        "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+      }
+    }
+  ]
+}

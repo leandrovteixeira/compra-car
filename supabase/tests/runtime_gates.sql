@@ -108,6 +108,10 @@ begin
   assert r->>'reason' is not null,'PREFLIGHT_REASON_REQUIRED';
   assert extract(epoch from clock_timestamp()-started)<8,'BOUNDED_SPEC_PREFLIGHT';
  end loop;
+ -- A canonical-input change must wake the planner, even after all current scopes completed.
+ -- This alias fixture is visible only inside this rolled-back transaction.
+ update public.products set version=version||' ROLLBACK_ONLY' where id=(select min(id) from public.products
+  where is_active and mmv_id is not null and public.qa_s28f_key(brand)='BAIC');
  started:=clock_timestamp();select * into j from public.claim_next_agent_job();
  assert extract(epoch from clock_timestamp()-started)<8,'BOUNDED_NORMAL_CLAIM';
  assert j.input->>'provider'='runtime-spec-source','GENERIC_SPEC_AUTOMATIC_PLANNER';

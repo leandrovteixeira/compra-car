@@ -1,0 +1,27 @@
+{
+  "qaProject": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "environment": "5a264f14-4d5b-465d-a327-32607dcb698e",
+  "workerService": "0090397d-6b8b-464b-bf7b-9dff89967526",
+  "workerBefore": {
+    "deployment": "ced72fe3-4447-4c71-94ed-72b40b5d20d0",
+    "commit": "a440de473be6b83687f097a8bde9e8e4be1bbf7b",
+    "buildCommand": "pnpm --filter @compra-car/core exec vitest run test/commercial-source-intelligence.test.ts test/commercial-price-proof.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/commercial-source.test.ts test/commercial-price-proof.test.ts && pnpm --filter @compra-car/agents exec vitest run test/commercial-source-collector.test.ts && pnpm --filter @compra-car/core exec vitest run test/canonical-identity-pipeline.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/canonical-identity-provenance.test.ts && pnpm --filter @compra-car/core exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/core exec vitest run test/model-year-only.test.ts test/administrative-vehicle.test.ts test/administrative-product-duplication.test.ts test/commercial-import-xlsx-parser.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/legacy-supabase-adapter.test.ts test/mappers.test.ts test/manual-price-batch-supabase-adapter.test.ts test/import-processing-supabase-adapter.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/qa-worker-poll.test.ts && pnpm --filter @compra-car/agents exec vitest run test/fipe-year-monitor.test.ts && pnpm --filter @compra-car/core exec vitest run test/source-semantics.test.ts && pnpm --filter @compra-car/agents exec vitest run test/source-semantic-handoff-job.test.ts && pnpm --filter @compra-car/core exec vitest run test/ford-spec-document.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/ford-spec.test.ts && pnpm --filter @compra-car/agents exec vitest run test/ford-spec-document-job.test.ts test/ford-price-source-first.test.ts && pnpm --filter @compra-car/core exec vitest run test/brand-mmv-handoff.test.ts test/current-mmv-discovery-agent.test.ts test/mmv-apply-contract.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/brand-mmv-handoff.test.ts test/canonical-mmv.test.ts && pnpm --filter @compra-car/agents exec vitest run test/brand-mmv-handoff-job.test.ts && pnpm --filter @compra-car/agents exec vitest run test/brand-ford-redirects.test.ts test/source-monitor.test.ts test/source-monitor-transport.test.ts test/brand-product-source-expansion.test.ts test/mmv-launch-watch.test.ts && pnpm --filter @compra-car/agents exec vitest run test/jeep-raster-document.test.ts test/jeep-raster-document-job.test.ts && pnpm --filter @compra-car/core exec vitest run test/model-year-evidence-reuse.test.ts test/model-year-agent.test.ts && pnpm --filter @compra-car/adapter-openai exec vitest run test/price-failure-diagnostics.test.ts test/price-frozen-scope.test.ts test/bounded-execution.test.ts test/global-ai-gate.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/price-execution-receipt.test.ts test/model-year-reuse-context.test.ts && pnpm --filter @compra-car/agents exec vitest run test/jeep-spec-source.test.ts test/jeep-spec-source-job.test.ts test/price-source-first-envelope.test.ts test/price-persistence-diagnostics.test.ts test/agent-pilot-budget.test.ts test/leapmotor-configurator-equipment.test.ts test/model-year-job.test.ts test/model-year-cli.test.ts test/model-year-reuse-job.test.ts test/fipe-ranger-transmission.test.ts test/fipe-dated-version.test.ts test/fipe-reev-descriptor.test.ts test/fipe-transport.test.ts && pnpm --filter @compra-car/core typecheck && pnpm --filter @compra-car/adapter-openai typecheck && pnpm --filter @compra-car/adapter-supabase typecheck && pnpm --filter @compra-car/agents typecheck",
+    "startCommand": "pnpm --filter @compra-car/agents exec tsx s28-price-worker-startup.ts && exec pnpm --filter @compra-car/agents exec tsx agent-job-worker.ts"
+  },
+  "webUnchanged": {
+    "service": "65d95a1e-4920-4169-843f-c66aac945a38",
+    "deployment": "c2b5df20-223b-4ff4-9f19-a0b2b983f56e",
+    "commit": "6534f7b6ca014acabf41b7a2761e023cb503bdfd"
+  },
+  "runtimePollSample": {
+    "deployment": "d930367e-d5c6-4288-885a-20e09089cd35",
+    "first": "2026-12-29 19:33:52.482",
+    "last": "2026-12-29 19:44:23.863",
+    "polls": 88,
+    "minMs": 614,
+    "p95Ms": 5731,
+    "maxMs": 7494,
+    "claimFailures": 0,
+    "executionFailures": 0
+  }
+}

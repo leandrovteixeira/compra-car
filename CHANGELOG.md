@@ -1,3 +1,5 @@
+- QA · 29/12/2026: consolidação de admissão normal/compatibilidade, isolamento dos gates priceBatch/fipePilot, escopo imutável e diagnóstico de falhas. Spec multimarcas no Worker existente com fontes verificadas, checkpoints e revisão humana. Inventário, limites e rollback em docs/agents/RUNTIME_GATES_CONSOLIDATION.md.
+
 - QA · 29/12/2026: compatibilidade de revisão entre official-panel e commercial-source, com integridade gzip/snapshot, segmentação por versão e prova comum na RPC existente. Recupera o finding Ora 5 BEV58 sem novo finding ou decisão automática. Regressões SQL/Web e recibo em docs/agents/COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md.
 
 - QA · 29/12/2026: descoberta comercial multimarcas com captura original, extração HTML/JSON/PDF, browser controlado, consolidação e revisão canônica. Cinco marcas executadas pelo Worker existente, correção de aliases e timeout do poll; política 696 e dados protegidos preservados. Recibos em docs/agents/COMMERCIAL_SOURCE_INTELLIGENCE_RESULTS.md.
@@ -2709,4 +2711,3 @@ em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
   um candidato FIPE revisável e um finding BEV45. Regressão transacional comprovou
   reuso do produto 1173/MY2027 e replanejamento independente de Spec/Price, sem
   confirmar decisão do operador. Recibos em docs/agents/receipts/S28_FIPE_RECOVERY_QA.json.
-- QA · 29/12/2026: consolidação de admissão normal/compatibilidade, isolamento dos gates priceBatch/fipePilot, escopo imutável e diagnóstico de falhas. Spec multimarcas no Worker existente com fontes verificadas, checkpoints e revisão humana. Inventário, limites e rollback em docs/agents/RUNTIME_GATES_CONSOLIDATION.md.

@@ -1,3 +1,7 @@
+## QA · 29/12/2026 · Runtime gates consolidation
+
+Admissão compartilhada separa operação multimarcas de permits históricos sem ampliar aprovações antigas. Preserva Gate/budgets/UNKNOWN/concorrência e prova comum Price. Spec usa investigação zero-provider no Worker existente, fonte oficial estrita por versão/MY, revisão e passos limitados. Inventário de 426 funções, regressões e rollback de 28 definições em docs/agents/RUNTIME_GATES_CONSOLIDATION.md. Worker QA 0ed6292 implantado com sucesso; oito migrations e cinco marcas executadas, recibos de custo zero, Price separado e bloqueios reais de fonte. Próximo ciclo natural completo PENDENTE; consultar relatório; Production/Legacy fora do escopo.
+
 ## QA · 29/12/2026 · Commercial Price Review Compatibility
 
 Contrato comum de prova para official-panel/commercial-source, artefato íntegro e termos segmentados por versão. Finding 86cf5d3e-1619-4ed2-8118-95e1b833133f preservado e elegível (R$ 169.990, 01–31/12/2026); nenhuma decisão/publicação. Worker existente deriva provas; Flight 696 e dados preservados. Recibos e limites: docs/agents/COMMERCIAL_PRICE_REVIEW_COMPATIBILITY.md.
@@ -3137,6 +3141,3 @@ sem MY/produto automático. Ensaio real de decisão/replanejamento foi revertido
 MY2027 reconciliado reutilizando 1173; Spec e Price respeitaram bloqueios próprios.
 Decisão FIPE real segue PENDING e nenhum mapping foi confirmado. Health web 200;
 política 696/cinco marcas/4x dia preservadas. Recibos JSON e rollback no relatório.
-## QA · 29/12/2026 · Runtime gates consolidation
-
-Admissão compartilhada separa operação multimarcas de permits históricos sem ampliar aprovações antigas. Preserva Gate/budgets/UNKNOWN/concorrência e prova comum Price. Spec usa investigação zero-provider no Worker existente, fonte oficial estrita por versão/MY, revisão e passos limitados. Inventário de426 funções, regressões e rollback28 definições em docs/agents/RUNTIME_GATES_CONSOLIDATION.md. Publicação operacional QA: consultar registro nesse relatório; Production/Legacy fora do escopo.
