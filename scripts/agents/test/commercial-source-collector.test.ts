@@ -5,6 +5,26 @@ import {
   parseCommercialRobots,
 } from '../commercial-source-collector';
 describe('bounded multibrand commercial collector', () => {
+  it('does not report a vehicle-price outcome for installments or bonuses alone', async () => {
+    const fetcher: typeof fetch = async (url) =>
+      String(url).endsWith('/robots.txt')
+        ? new Response('')
+        : String(url).endsWith('.xml')
+          ? new Response('<urlset/>', { headers: { 'content-type': 'application/xml' } })
+          : new Response(
+              '<h1>North Auto</h1><p>Parcela mensal R$ 1.999</p><p>Bônus de R$ 25.000</p>',
+              { headers: { 'content-type': 'text/html' } },
+            );
+    const result = await collectCommercialSources({
+      brand: 'North Auto',
+      domains: ['official.example'],
+      seeds: [{ url: 'https://official.example/offers' }],
+      targets: [],
+      fetcher,
+      wait: async () => {},
+    });
+    expect(result.outcome).toBe('NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES');
+  });
   it('uses controlled rendering only for an empty script shell, preserving both artifacts', async () => {
     let renders = 0;
     const fetcher: typeof fetch = async (url) =>

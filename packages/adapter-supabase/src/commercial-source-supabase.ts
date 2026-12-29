@@ -64,7 +64,11 @@ export class CommercialSourceSupabaseAdapter {
           : [],
       },
     });
-    if (error || !data?.snapshotId) throw Error('COMMERCIAL_CAPTURE_FAILED');
+    if (error || !data?.snapshotId)
+      throw Error(
+        'COMMERCIAL_CAPTURE_FAILED sqlstate=' +
+          (/^[A-Z0-9]{5}$/u.test(error?.code ?? '') ? error!.code : 'UNKNOWN'),
+      );
     return data as { snapshotId: string; findings: number; evidence: number };
   }
   async finish(runId: string, receipt: unknown) {
@@ -74,7 +78,11 @@ export class CommercialSourceSupabaseAdapter {
       p_run: runId,
       p_receipt: receipt,
     });
-    if (error) throw Error('COMMERCIAL_RECEIPT_FAILED');
+    if (error)
+      throw Error(
+        'COMMERCIAL_RECEIPT_FAILED sqlstate=' +
+          (/^[A-Z0-9]{5}$/u.test(error.code ?? '') ? error.code : 'UNKNOWN'),
+      );
     return data as { findings: number };
   }
 }

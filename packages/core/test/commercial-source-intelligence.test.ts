@@ -9,6 +9,12 @@ const capturedAt = '2026-12-29T12:00:00Z';
 const extract = (body: string) =>
   extractCommercialEvidence({ body, sourceUrl: 'https://official.example/offers', capturedAt });
 describe('commercial extraction is independent from canonical matching', () => {
+  it('does not turn a bonus or deposit into MSRP when a vehicle price precedes it in the same paragraph', () => {
+    const prices = extract(
+      '<h1>North Auto Alpha Luxury</h1><p>Preço único R$ 123.450, incluindo bônus de R$ 25.000 e reserva de R$ 30.000.</p>',
+    );
+    expect(prices.map((p) => p.kind)).toEqual(['MSRP', 'BONUS', 'DEPOSIT']);
+  });
   it('records contradictory prices for the same trim and validity without silently choosing one', () => {
     const evidence = extract(
       '<h1>Example Alpha Luxury MY2027</h1><p>Preço único R$ 123.450</p><p>Preço único R$ 125.450</p>',

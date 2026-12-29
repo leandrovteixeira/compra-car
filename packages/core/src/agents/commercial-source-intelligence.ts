@@ -102,6 +102,8 @@ function kind(prefix: string, suffix: string): CommercialPriceKind {
     near = p.slice(-65),
     after = commercialKey(suffix).slice(0, 55);
   if (/fipe/u.test(near)) return 'FIPE';
+  if (/(?:bonus|bonificacao)(?: de| no valor de| total de)\s*$/u.test(near)) return 'BONUS';
+  if (/(?:reserva|sinal|entrada)(?: de| no valor de)?\s*$/u.test(near)) return 'DEPOSIT';
   if (
     /parcela|mensalidade|vezes|\b\d+ x\b/u.test(near) ||
     /^(?:por mes|mensais|cada parcela)/u.test(after)

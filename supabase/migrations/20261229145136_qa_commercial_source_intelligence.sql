@@ -18,6 +18,8 @@ create table public.qa_commercial_evidence (
  unique(brand,fingerprint)
 );
 create index qa_commercial_evidence_brand_seen on public.qa_commercial_evidence(brand,observed_at desc);
+create index qa_commercial_snapshots_latest on public.agent_source_snapshots(brand,source_url,observed_at desc)
+ where semantic_document#>>'{commercial,revision}'='COMMERCIAL_SOURCE_V1';
 alter table public.qa_commercial_artifacts enable row level security;
 alter table public.qa_commercial_evidence enable row level security;
 revoke all on public.qa_commercial_artifacts,public.qa_commercial_evidence from public,anon,authenticated;
@@ -264,10 +266,34 @@ end $$;
 
 -- Snapshot exact previous behavior. No old permit is broadened.
 do $$ declare n text;ddl text;begin
- foreach n in array array['qa_s28_job_start_allowed','qa_s28_paid_plan'] loop
+ foreach n in array array['qa_s28_job_start_allowed','qa_s28_paid_plan','qa_s28h_panel','qa_s28k_sources','qa_price_chain_candidate'] loop
   select pg_get_functiondef(oid) into strict ddl from pg_proc where pronamespace='public'::regnamespace and proname=n;
   execute replace(ddl,'FUNCTION public.'||n||'(','FUNCTION public.qa_commercial_previous_'||n||'(');
  end loop;
+end $$;
+-- Commercial collection is a Price observation, not a replacement for Spec/MY
+-- observations. Keep their latest-source selectors in their own namespace.
+do $$ declare ddl text;original text;begin
+ select pg_get_functiondef('public.qa_s28h_panel(public.products)'::regprocedure) into original;
+ ddl:=replace(original,'where ss.market=''BR'' and ss.source_url=u.url',
+  'where ss.semantic_document#>>''{commercial,revision}'' is null and ss.market=''BR'' and ss.source_url=u.url');
+ if ddl=original then raise exception 'PANEL_SELECTOR_REQUIRES_REVIEW';end if;execute ddl;
+ select pg_get_functiondef('public.qa_s28k_sources(text,text)'::regprocedure) into original;
+ ddl:=replace(original,'and x.source_url=u.url and x.source_url like',
+  'and x.semantic_document#>>''{commercial,revision}'' is null and x.source_url=u.url and x.source_url like');
+ if ddl=original then raise exception 'SOURCE_SELECTOR_REQUIRES_REVIEW';end if;execute ddl;
+ select pg_get_functiondef('public.qa_price_chain_candidate(text)'::regprocedure) into original;
+ ddl:=replace(original,'select s.* from public.qa_s28j_sources(public.qa_s28f_key(pr.brand)) s',
+  'select s.* from (select distinct on(all_sources.source_url) all_sources.* from (
+   select * from public.qa_s28j_sources(public.qa_s28f_key(pr.brand))
+   union all select css.* from public.agent_source_snapshots css where css.market=''BR''
+    and css.brand=public.qa_s28f_key(pr.brand) and css.semantic_document#>>''{commercial,revision}''=''COMMERCIAL_SOURCE_V1''
+    and public.qa_commercial_url_allowed(pr.brand,css.source_url)
+   ) all_sources order by all_sources.source_url,all_sources.observed_at desc) s');
+ if ddl=original then raise exception 'PRICE_SELECTOR_REQUIRES_REVIEW';end if;
+ ddl:=replace(ddl,'s.semantic_document->>''text''',
+  'coalesce(s.semantic_document#>>''{commercial,fullText}'',s.semantic_document->>''text'')');
+ execute ddl;
 end $$;
 create or replace function public.qa_s28_job_start_allowed(p public.qa_execution_policy_revisions,j public.agent_jobs)
 returns boolean language sql stable set search_path='' as $$

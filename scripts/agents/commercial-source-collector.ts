@@ -601,7 +601,13 @@ export async function collectCommercialSources(input: {
     requestCount: requests,
     durationMs: Date.now() - started,
     costUsd: 0,
-    outcome: pages.some((p) => p.evidence.length)
+    outcome: pages.some((p) =>
+      p.evidence.some(
+        (e) =>
+          Number(e.amount) >= 20000 &&
+          ['MSRP', 'PROMOTIONAL', 'STARTING_AT', 'UNCLASSIFIED'].includes(e.kind),
+      ),
+    )
       ? 'PRICE_CANDIDATE'
       : receipts.some((r) => r.code === 'PDF_EXTRACTION_FAILED')
         ? 'EXTRACTION_FAILED'

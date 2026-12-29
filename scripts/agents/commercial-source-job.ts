@@ -52,11 +52,15 @@ export async function investigateCommercialSources(
     const settled = await adapter.finish(context.runId, receipt);
     receipt.findings = settled.findings;
     return receipt;
-  } catch {
+  } catch (error) {
     await adapter.finish(context.runId, {
       revision: 'COMMERCIAL_SOURCE_V1',
       outcome: 'EXTRACTION_FAILED',
       code: 'CAPTURE_OR_PERSISTENCE_FAILED',
+      sqlstate:
+        error instanceof Error
+          ? (error.message.match(/sqlstate=([A-Z0-9]{5}|UNKNOWN)\b/u)?.[1] ?? null)
+          : null,
       providerCalls: 0,
       costUsd: 0,
       evidence,
