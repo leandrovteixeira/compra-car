@@ -1,7 +1,15 @@
 import { createLegacySupabaseClient, readQaWorkerPolicy } from '@compra-car/adapter-supabase';
 import { verifyWorker, staging } from './s28-worker-preflight';
+import { commercialBrowserExecutable } from './commercial-controlled-browser';
 
 async function main() {
+  console.log(
+    'COMMERCIAL_BROWSER_CONFIG',
+    JSON.stringify({
+      executable: commercialBrowserExecutable(),
+      deployAptPackages: process.env.RAILPACK_DEPLOY_APT_PACKAGES ?? null,
+    }),
+  );
   const db = createLegacySupabaseClient({
     url: staging,
     serverKey: process.env.SUPABASE_SERVER_KEY ?? '',

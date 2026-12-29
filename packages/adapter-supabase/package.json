@@ -5,6 +5,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./commercial-source": "./src/commercial-source-supabase.ts",
     "./source-monitor": "./src/source-monitor-supabase-adapter.ts",
     "./source-semantic-handoff": "./src/source-semantic-handoff.ts",
     ".": "./src/index.ts",

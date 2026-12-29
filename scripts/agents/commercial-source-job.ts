@@ -1,0 +1,66 @@
+import type { LegacySupabaseClient } from '@compra-car/adapter-supabase';
+import { CommercialSourceSupabaseAdapter } from '@compra-car/adapter-supabase/commercial-source';
+import { collectCommercialSources } from './commercial-source-collector';
+import { renderCommercialPage } from './commercial-controlled-browser';
+
+/** Called only by the existing Source Monitor job in the existing Worker. */
+export async function investigateCommercialSources(
+  db: LegacySupabaseClient,
+  job: string,
+  claimed: string,
+) {
+  const adapter = new CommercialSourceSupabaseAdapter(db, job, claimed),
+    context = await adapter.context();
+  let evidence = 0,
+    findings = 0;
+  try {
+    const result = await collectCommercialSources({
+      ...context,
+      render: renderCommercialPage,
+      onPage: async (page) => {
+        const receipt = await adapter.capture({
+          runId: context.runId,
+          url: page.url,
+          from: page.discoveredFrom,
+          category: page.category,
+          contentType: page.contentType,
+          bytes: page.bytes,
+          sha256: page.sha256,
+          text: page.text,
+          matches: page.matches,
+          receipts: page.receipts,
+          renderedArtifact: page.renderedArtifact,
+        });
+        evidence += receipt.evidence;
+        findings += receipt.findings;
+      },
+    });
+    const receipt = {
+      revision: 'COMMERCIAL_SOURCE_V1',
+      runId: context.runId,
+      outcome: result.outcome,
+      receipts: result.receipts,
+      coverage: result.coverage,
+      durationMs: result.durationMs,
+      requestCount: result.requestCount,
+      providerCalls: 0,
+      costUsd: 0,
+      evidence,
+      findings,
+    };
+    await adapter.finish(context.runId, receipt);
+    return receipt;
+  } catch {
+    await adapter.finish(context.runId, {
+      revision: 'COMMERCIAL_SOURCE_V1',
+      outcome: 'EXTRACTION_FAILED',
+      code: 'CAPTURE_OR_PERSISTENCE_FAILED',
+      providerCalls: 0,
+      costUsd: 0,
+      evidence,
+      findings,
+      retry: 'BACKOFF_OR_CHANGED_EVIDENCE',
+    });
+    throw Error('COMMERCIAL_SOURCE_JOB_FAILED');
+  }
+}

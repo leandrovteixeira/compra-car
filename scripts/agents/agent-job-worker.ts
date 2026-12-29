@@ -38,6 +38,7 @@ import {runSpecInboxConfiguratorReview,type SpecConfiguratorReviewInput} from '.
 import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job';
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
+import { investigateCommercialSources } from './commercial-source-job';
 import { runBrandIdentityClassification, runClassifiedMmvHandoff } from './brand-mmv-handoff-job';
 import { runMmvLaunchWatch } from './mmv-launch-watch';
 import { journalWorkerJob } from './engineering-worker-telemetry';
@@ -819,6 +820,11 @@ async function execute(job: JobRow) {
       ...(job.input.shadowConnectorRunId ? ['--shadow-connector-run-id',job.input.shadowConnectorRunId] : [])],priceEnv,log,repositoryRoot,{compactExecution,sourceFirstEnvelope,preserveBundle:preserveExecution});
   } else if (job.job_type === 'SOURCE_MONITOR') {
     if (!job.claimed_at) throw Error('SOURCE_MONITOR_CLAIM_REQUIRED');
+    if(job.input.provider==='commercial-source'){
+      const receipt=await investigateCommercialSources(client,job.id,job.claimed_at);
+      console.log('[commercial-source]',job.id,JSON.stringify(receipt));
+      await completeWithoutRun(job.id);return;
+    }
     const observed: unknown[] = [];
     const persistMonitor = async (result: unknown) => {
       const input = { ...job.input, sourceMonitorReceipt: result };
