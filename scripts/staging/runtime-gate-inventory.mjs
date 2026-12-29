@@ -7,7 +7,7 @@ if (!input) throw new Error('Usage: node runtime-gate-inventory.mjs <function-ex
 const functions = JSON.parse(readFileSync(input, 'utf8'));
 const baselines = {
   worker: 'a440de473be6b83687f097a8bde9e8e4be1bbf7b',
-  web: '6534f7b6ca014acabf41b7a2761e023cb503bdfd',
+  web: 'c9336d87a086b4ec286b365f024be4dbe434fb84',
 };
 const dependencies = new Map(functions.map((f) => [f.name, new Set()]));
 for (const f of functions) {

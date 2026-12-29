@@ -1,6 +1,6 @@
 # QA runtime gate inventory
 
-426 public functions; 8435 SQL decision lines; 540 deployed source references.
+426 public functions; 8435 SQL decision lines; 542 deployed source references.
 
 Generated with `node scripts/staging/runtime-gate-inventory.mjs <authorized-function-export.json>`. Definition MD5 is the PostgreSQL definition hash, used for concurrency guards rather than evidence integrity. SHA-256 remains required for source snapshots.
 

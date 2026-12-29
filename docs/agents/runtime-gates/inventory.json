@@ -2,7 +2,7 @@
   "version": "QA_RUNTIME_GATE_INVENTORY_V1",
   "baselines": {
     "worker": "a440de473be6b83687f097a8bde9e8e4be1bbf7b",
-    "web": "6534f7b6ca014acabf41b7a2761e023cb503bdfd"
+    "web": "c9336d87a086b4ec286b365f024be4dbe434fb84"
   },
   "method": "Static exhaustive public-function decision-line index; lexical categories are an audit aid. Critical operational overrides and recoveries are reviewed in RUNTIME_GATES_CONSOLIDATION.md. SQL consumers exclude dynamic/external clients; absence of a caller does not establish dead code.",
   "deadCode": "No deletion justified by static analysis alone. Historical compatibility and rollback definitions retained.",
@@ -51471,7 +51471,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/connector-decisions.ts",
       "line": 17,
       "classification": "ACTIVE_REQUIRED",
@@ -51479,7 +51479,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/fipe-decisions.ts",
       "line": 13,
       "classification": "ACTIVE_REQUIRED",
@@ -51487,7 +51487,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/identity-actions.ts",
       "line": 36,
       "classification": "ACTIVE_REQUIRED",
@@ -51495,7 +51495,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/model-year-decisions.ts",
       "line": 16,
       "classification": "ACTIVE_REQUIRED",
@@ -51503,7 +51503,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
       "line": 40,
       "classification": "ACTIVE_REQUIRED",
@@ -51511,7 +51511,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
       "line": 72,
       "classification": "ACTIVE_REQUIRED",
@@ -51519,7 +51519,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
       "line": 147,
       "classification": "ACTIVE_REQUIRED",
@@ -51527,7 +51527,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
       "line": 156,
       "classification": "ACTIVE_REQUIRED",
@@ -51535,7 +51535,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/review-detail/[id]/route.ts",
       "line": 105,
       "classification": "ACTIVE_REQUIRED",
@@ -51543,7 +51543,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/spec-decisions.ts",
       "line": 40,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51551,7 +51551,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/spec-decisions.ts",
       "line": 48,
       "classification": "ACTIVE_REQUIRED",
@@ -51559,7 +51559,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/agents/spec-value-decisions.ts",
       "line": 47,
       "classification": "LEGACY_COMPATIBILITY",
@@ -51567,7 +51567,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/prices/actions.ts",
       "line": 56,
       "classification": "ACTIVE_REQUIRED",
@@ -51575,7 +51575,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/prices/input/actions.ts",
       "line": 32,
       "classification": "ACTIVE_REQUIRED",
@@ -51583,7 +51583,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/products/new/page.tsx",
       "line": 4,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51591,7 +51591,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/users/access-tier-actions.ts",
       "line": 25,
       "classification": "ACTIVE_REQUIRED",
@@ -51599,7 +51599,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/app/admin/users/corporate-actions.ts",
       "line": 33,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51607,7 +51607,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/application/admin/agent-finance.ts",
       "line": 8,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51615,7 +51615,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/application/admin/agent-finance.ts",
       "line": 38,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51623,7 +51623,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/application/admin/agent-runner.ts",
       "line": 47,
       "classification": "ACTIVE_REQUIRED",
@@ -51631,7 +51631,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/application/admin/agent-runner.ts",
       "line": 84,
       "classification": "ACTIVE_REQUIRED",
@@ -51639,7 +51639,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/application/comparison/comparison-mapper.ts",
       "line": 78,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51647,7 +51647,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/auth/update-session.ts",
       "line": 30,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51655,7 +51655,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/auth/update-session.ts",
       "line": 61,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51663,7 +51663,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/auth/update-session.ts",
       "line": 64,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51671,7 +51671,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/admin-product-combobox.tsx",
       "line": 30,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51679,7 +51679,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/agent-finance-panel.tsx",
       "line": 39,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51687,7 +51687,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/flight-control-v2.tsx",
       "line": 351,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51695,7 +51695,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/flight-control-v2.tsx",
       "line": 384,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51703,7 +51703,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/flight-control-v2.tsx",
       "line": 739,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51711,7 +51711,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/components/admin/multi-model-radar.tsx",
       "line": 41,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51719,7 +51719,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/commercial-letter-openai-extraction.ts",
       "line": 384,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51727,7 +51727,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/commercial-letter-openai-extraction.ts",
       "line": 419,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51735,7 +51735,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/commercial-letter-openai-extraction.ts",
       "line": 499,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51743,7 +51743,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/commercial-letter-openai-extraction.ts",
       "line": 501,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51751,7 +51751,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/commercial-letter-openai-extraction.ts",
       "line": 566,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51759,7 +51759,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/segmented-import-runtime.ts",
       "line": 301,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51767,7 +51767,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "apps/web/src/server/segmented-import-runtime.ts",
       "line": 594,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51775,7 +51775,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/brand-connector-supabase-adapter.ts",
       "line": 209,
       "classification": "ACTIVE_REQUIRED",
@@ -51783,7 +51783,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/brand-planner-supabase-adapter.ts",
       "line": 18,
       "classification": "ACTIVE_REQUIRED",
@@ -51791,7 +51791,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/brand-planner-supabase-adapter.ts",
       "line": 28,
       "classification": "ACTIVE_REQUIRED",
@@ -51799,7 +51799,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/brand-planner-supabase-adapter.ts",
       "line": 38,
       "classification": "ACTIVE_REQUIRED",
@@ -51807,7 +51807,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/brand-planner-supabase-adapter.ts",
       "line": 48,
       "classification": "ACTIVE_REQUIRED",
@@ -51815,7 +51815,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/canonical-identity-supabase-adapter.ts",
       "line": 19,
       "classification": "ACTIVE_REQUIRED",
@@ -51823,7 +51823,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/canonical-mmv-supabase-adapter.ts",
       "line": 110,
       "classification": "ACTIVE_REQUIRED",
@@ -51831,7 +51831,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/canonical-model-year-supabase-adapter.ts",
       "line": 98,
       "classification": "ACTIVE_REQUIRED",
@@ -51839,7 +51839,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 153,
       "classification": "ACTIVE_REQUIRED",
@@ -51847,7 +51847,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 173,
       "classification": "ACTIVE_REQUIRED",
@@ -51855,7 +51855,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 191,
       "classification": "ACTIVE_REQUIRED",
@@ -51863,7 +51863,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 211,
       "classification": "ACTIVE_REQUIRED",
@@ -51871,7 +51871,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 255,
       "classification": "ACTIVE_REQUIRED",
@@ -51879,7 +51879,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 288,
       "classification": "ACTIVE_REQUIRED",
@@ -51887,7 +51887,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts",
       "line": 314,
       "classification": "ACTIVE_REQUIRED",
@@ -51895,7 +51895,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-pricing-supabase-adapter.ts",
       "line": 211,
       "classification": "ACTIVE_REQUIRED",
@@ -51903,7 +51903,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-pricing-supabase-adapter.ts",
       "line": 228,
       "classification": "ACTIVE_REQUIRED",
@@ -51911,7 +51911,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-pricing-supabase-adapter.ts",
       "line": 244,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51919,7 +51919,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/commercial-pricing-supabase-adapter.ts",
       "line": 261,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -51927,7 +51927,23 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
+      "path": "packages/adapter-supabase/src/fipe-investigation.ts",
+      "line": 12,
+      "classification": "ACTIVE_REQUIRED",
+      "expression": "const { data, error } = await client.rpc("
+    },
+    {
+      "surface": "web",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
+      "path": "packages/adapter-supabase/src/fipe-investigation.ts",
+      "line": 34,
+      "classification": "ACTIVE_REQUIRED",
+      "expression": "const { data, error } = await client.rpc('qa_read_fipe_investigation', {"
+    },
+    {
+      "surface": "web",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 190,
       "classification": "ACTIVE_REQUIRED",
@@ -51935,7 +51951,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 208,
       "classification": "ACTIVE_REQUIRED",
@@ -51943,7 +51959,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 249,
       "classification": "ACTIVE_REQUIRED",
@@ -51951,7 +51967,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 278,
       "classification": "ACTIVE_REQUIRED",
@@ -51959,7 +51975,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 366,
       "classification": "ACTIVE_REQUIRED",
@@ -51967,7 +51983,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 379,
       "classification": "ACTIVE_REQUIRED",
@@ -51975,7 +51991,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 389,
       "classification": "ACTIVE_REQUIRED",
@@ -51983,7 +51999,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 528,
       "classification": "ACTIVE_REQUIRED",
@@ -51991,7 +52007,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/flight-control-supabase.ts",
       "line": 712,
       "classification": "ACTIVE_REQUIRED",
@@ -51999,7 +52015,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-engine-supabase-adapter.ts",
       "line": 226,
       "classification": "ACTIVE_REQUIRED",
@@ -52007,7 +52023,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-engine-supabase-adapter.ts",
       "line": 266,
       "classification": "ACTIVE_REQUIRED",
@@ -52015,7 +52031,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-engine-supabase-adapter.ts",
       "line": 375,
       "classification": "ACTIVE_REQUIRED",
@@ -52023,7 +52039,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-engine-supabase-adapter.ts",
       "line": 387,
       "classification": "ACTIVE_REQUIRED",
@@ -52031,7 +52047,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-engine-supabase-adapter.ts",
       "line": 399,
       "classification": "ACTIVE_REQUIRED",
@@ -52039,7 +52055,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-processing-supabase-adapter.ts",
       "line": 67,
       "classification": "ACTIVE_REQUIRED",
@@ -52047,7 +52063,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-processing-supabase-adapter.ts",
       "line": 72,
       "classification": "ACTIVE_REQUIRED",
@@ -52055,7 +52071,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-processing-supabase-adapter.ts",
       "line": 83,
       "classification": "ACTIVE_REQUIRED",
@@ -52063,7 +52079,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-processing-supabase-adapter.ts",
       "line": 203,
       "classification": "ACTIVE_REQUIRED",
@@ -52071,7 +52087,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/import-processing-supabase-adapter.ts",
       "line": 214,
       "classification": "ACTIVE_REQUIRED",
@@ -52079,7 +52095,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/manual-policy-batch-supabase-adapter.ts",
       "line": 125,
       "classification": "ACTIVE_REQUIRED",
@@ -52087,7 +52103,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/manual-policy-batch-supabase-adapter.ts",
       "line": 162,
       "classification": "ACTIVE_REQUIRED",
@@ -52095,7 +52111,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/manual-price-batch-supabase-adapter.ts",
       "line": 153,
       "classification": "ACTIVE_REQUIRED",
@@ -52103,7 +52119,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/mmv-resolution-supabase-adapter.ts",
       "line": 24,
       "classification": "ACTIVE_REQUIRED",
@@ -52111,7 +52127,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/price-finding-review-supabase.ts",
       "line": 59,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52119,7 +52135,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/price-finding-review-supabase.ts",
       "line": 147,
       "classification": "ACTIVE_REQUIRED",
@@ -52127,7 +52143,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/product-public-price-supabase-adapter.ts",
       "line": 261,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52135,7 +52151,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/review-archive-supabase.ts",
       "line": 11,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52143,7 +52159,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 200,
       "classification": "ACTIVE_REQUIRED",
@@ -52151,7 +52167,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 309,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52159,7 +52175,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 358,
       "classification": "ACTIVE_REQUIRED",
@@ -52167,7 +52183,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 360,
       "classification": "ACTIVE_REQUIRED",
@@ -52175,7 +52191,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 374,
       "classification": "ACTIVE_REQUIRED",
@@ -52183,7 +52199,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 387,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52191,7 +52207,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/segmented-artifact-supabase-adapter.ts",
       "line": 418,
       "classification": "ACTIVE_REQUIRED",
@@ -52199,7 +52215,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/adapter-supabase/src/spec-source-validity-review-supabase.ts",
       "line": 182,
       "classification": "ACTIVE_REQUIRED",
@@ -52207,7 +52223,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/brand-connector-resolver.ts",
       "line": 22,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52215,7 +52231,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/brand-connector-resolver.ts",
       "line": 77,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52223,7 +52239,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-cost-policy.ts",
       "line": 7,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52231,7 +52247,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-cost-policy.ts",
       "line": 11,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52239,7 +52255,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-cost-policy.ts",
       "line": 12,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52247,7 +52263,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 12,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52255,7 +52271,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 13,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52263,7 +52279,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 14,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52271,7 +52287,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 36,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52279,7 +52295,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 37,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52287,7 +52303,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/engineering-iteration-gate.ts",
       "line": 38,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52295,7 +52311,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/new-product-check-types.ts",
       "line": 62,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52303,7 +52319,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/s27-orchestration-preflight.ts",
       "line": 43,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52311,7 +52327,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/s27-orchestration-preflight.ts",
       "line": 102,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52319,7 +52335,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/s27-orchestration-preflight.ts",
       "line": 104,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52327,7 +52343,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "packages/core/src/agents/s27-orchestration-preflight.ts",
       "line": 109,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52335,7 +52351,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 45,
       "classification": "ACTIVE_REQUIRED",
@@ -52343,7 +52359,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 46,
       "classification": "ACTIVE_REQUIRED",
@@ -52351,7 +52367,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 52,
       "classification": "ACTIVE_REQUIRED",
@@ -52359,7 +52375,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 60,
       "classification": "ACTIVE_REQUIRED",
@@ -52367,7 +52383,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 67,
       "classification": "ACTIVE_REQUIRED",
@@ -52375,7 +52391,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 122,
       "classification": "ACTIVE_REQUIRED",
@@ -52383,7 +52399,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-job-worker.ts",
       "line": 181,
       "classification": "ACTIVE_REQUIRED",
@@ -52391,7 +52407,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-work-plan.ts",
       "line": 344,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52399,7 +52415,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/agent-work-plan.ts",
       "line": 354,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52407,7 +52423,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 13,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52415,7 +52431,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 17,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52423,7 +52439,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 18,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52431,7 +52447,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 21,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52439,7 +52455,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 27,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52447,7 +52463,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/engineering-supabase-cost-admission.ts",
       "line": 30,
       "classification": "ACTIVE_REQUIRED",
@@ -52455,7 +52471,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/run-new-product-check.ts",
       "line": 127,
       "classification": "ACTIVE_REQUIRED",
@@ -52463,7 +52479,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/run-new-product-check.ts",
       "line": 351,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",
@@ -52471,7 +52487,7 @@
     },
     {
       "surface": "web",
-      "revision": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+      "revision": "c9336d87a086b4ec286b365f024be4dbe434fb84",
       "path": "scripts/agents/run-price.ts",
       "line": 362,
       "classification": "SECURITY_OR_FINANCIAL_GUARD",

@@ -4,9 +4,11 @@
 
 QA project `shfsjyjxmgwnlexmdkcs`; Railway project `ebeddc5e-bb68-4fce-96b3-a43bb9e4d387`. The environment inside that **QA project** is named `production`; it is not the separate Production project. Production and `Legacy` are outside this change.
 
-Before modification, the deployed Worker was `a440de473be6b83687f097a8bde9e8e4be1bbf7b` (`ced72fe3-4447-4c71-94ed-72b40b5d20d0`), Web `6534f7b6ca014acabf41b7a2761e023cb503bdfd` (`c2b5df20-223b-4ff4-9f19-a0b2b983f56e`). Both were re-read before migration and unchanged, with no staged Railway configuration. This branch starts at `0b5d9ae` and incorporates the already deployed commercial-price proof work. Web remains on its compatible deployed revision; no Web files change here. Five common Price proof/publication functions are protected by before/after hashes. Each replaced historical function is copied before modification; migration guards fail on a concurrent definition change.
+Before modification, the deployed Worker was `a440de473be6b83687f097a8bde9e8e4be1bbf7b` (`ced72fe3-4447-4c71-94ed-72b40b5d20d0`), Web `c9336d87a086b4ec286b365f024be4dbe434fb84` (`c2b5df20-223b-4ff4-9f19-a0b2b983f56e`). Both were re-read before migration and unchanged, with no staged Railway configuration. This branch starts at `0b5d9ae` and incorporates the already deployed commercial-price proof work. Web remains on its compatible deployed revision; no Web files change here. Five common Price proof/publication functions are protected by before/after hashes. Each replaced historical function is copied before modification; migration guards fail on a concurrent definition change.
 
-The [inventory](runtime-gates/INDEX.md) indexes 426 public functions, 8,435 SQL decision lines and 540 deployed source references, with definition hashes and SQL call dependencies. Lexical classifications in its JSON are a discovery aid; the operational disposition below is the reviewed interpretation. Dynamic SQL and external clients cannot establish dead-code status from a static call graph. Consequently **DEAD_CODE: no deletion authorized by evidence**; stored compatibility functions remain for audit and rollback.
+The [inventory](runtime-gates/INDEX.md) indexes 426 public functions, 8,435 SQL decision lines and 542 deployed source references, with definition hashes and SQL call dependencies. Lexical classifications in its JSON are a discovery aid; the operational disposition below is the reviewed interpretation. Dynamic SQL and external clients cannot establish dead-code status from a static call graph. Consequently **DEAD_CODE: no deletion authorized by evidence**; stored compatibility functions remain for audit and rollback.
+
+Deployment metadata is authoritative for the active binary: the Web service's configured source points at `6534f7b`, while its successful deployment receipt `c2b5df20` points at `c9336d8`. The latter contains the grouped MMV autocomplete/manual lookup work and was preserved. The inventory was regenerated against that actual deployed revision; neither the Web deployment nor its configured source was changed.
 
 ## Reviewed gates before and after
 
@@ -64,7 +66,7 @@ Migrations applied only in QA: `20261229192801`, `20261229192808`, `202612291928
 
 ## Observed QA execution and finance
 
-Worker deployment `d930367e-d5c6-4288-885a-20e09089cd35` is SUCCESS at commit `0ed6292a8aaa28e315e03966dc67d60f97867005`. It registered the compatible heartbeat and autonomously planned/claimed the jobs below. Source-cache and claim-lock SQL supplements were then applied without changing the binary. The original build guard chain was preserved and the new runtime suites prepended. Web remains `6534f7b` to preserve the independently deployed review UI.
+Worker deployment `d930367e-d5c6-4288-885a-20e09089cd35` is SUCCESS at commit `0ed6292a8aaa28e315e03966dc67d60f97867005`. It registered the compatible heartbeat and autonomously planned/claimed the jobs below. Source-cache and claim-lock SQL supplements were then applied without changing the binary. The original build guard chain was preserved and the new runtime suites prepended. Web remains `c9336d8` to preserve the independently deployed review UI.
 
 The [operational receipt](runtime-gates/qa-release-receipt.json) contains full job/run IDs, source URL/hash/status/timing receipts, target outcomes and financial preservation checks. Latest completed Spec investigations after the source-cache migration:
 
