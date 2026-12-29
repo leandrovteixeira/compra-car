@@ -43,6 +43,7 @@ export async function renderCommercialPage(
         target = request.url();
       if (
         ++requests > 35 ||
+        !['GET', 'HEAD'].includes(request.method()) ||
         ['image', 'media', 'font', 'websocket'].includes(request.resourceType()) ||
         !commercialUrl(target, url, domains) ||
         !permitted(target)
