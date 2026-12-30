@@ -1,7 +1,7 @@
 'use client';
 
 import type { AdminProductListItem } from '@/server/admin-product-service';
-import { Fragment, useEffect, useState, useTransition, type FormEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -12,11 +12,13 @@ import { createAdminProductAction } from '@/app/admin/products/new/actions';
 import { ComparisonLoadingOverlay } from './comparison-loading-overlay';
 import { AdminProductStatusToggle } from './admin-product-status-toggle';
 import { AdminCanonicalIdentity } from './admin-canonical-identity';
+import { FipeManualLookup } from './fipe-manual-lookup';
 
 interface AdminProductListProps {
   readonly products: readonly AdminProductListItem[];
   readonly brands: readonly string[];
   readonly initialNew?: boolean;
+  readonly initialIdentity?: { brand: string; model: string; version: string };
 }
 
 type Mode = 'edit' | 'duplicate';
@@ -43,7 +45,12 @@ function draftFrom(product: AdminProductListItem, mode: Mode): Draft {
 const cellInput =
   'h-8 w-full min-w-0 rounded-md border border-[#D6DEE3] bg-white px-2 text-sm text-[#1A1D21] focus:border-[#9ABCC8] focus:outline-none focus:ring-2 focus:ring-[#9ABCC8]/25';
 
-export function AdminProductList({ products, brands, initialNew = false }: AdminProductListProps) {
+export function AdminProductList({
+  products,
+  brands,
+  initialNew = false,
+  initialIdentity,
+}: AdminProductListProps) {
   const canonicalQa = process.env.NEXT_PUBLIC_APP_ENV === 'qa';
   const [canonicalNewReady, setCanonicalNewReady] = useState(!canonicalQa);
   const [canonicalEditReady, setCanonicalEditReady] = useState(!canonicalQa);
@@ -54,7 +61,16 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
     if (initialNew) setCreating(true);
   }, [initialNew]);
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [newDraft, setNewDraft] = useState({ brand: '', model: '', version: '', modelYear: '' });
+  const [newDraft, setNewDraft] = useState({
+    brand: initialIdentity?.brand ?? '',
+    model: initialIdentity?.model ?? '',
+    version: initialIdentity?.version ?? '',
+    modelYear: '',
+  });
+  const incrementalCommand = useRef<string | null>(null);
+  useEffect(() => {
+    incrementalCommand.current = null;
+  }, [newDraft.brand, newDraft.model, newDraft.version]);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -225,6 +241,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
               </p>
             )}
           </form>
+          {canonicalQa && mode === 'edit' ? <FipeManualLookup productId={product.id} /> : null}
         </td>
       </tr>
     );
@@ -244,6 +261,23 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
     setMessage(null);
     startTransition(async () => {
       try {
+        if (canonicalQa && !newDraft.modelYear.trim()) {
+          incrementalCommand.current ??= crypto.randomUUID();
+          const response = await fetch('/api/admin/identities', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identity: newDraft, commandId: incrementalCommand.current }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error('INCREMENTAL_IDENTITY_SAVE_FAILED');
+          setMessage(
+            result.receipt.identityLevel === 'MM'
+              ? 'Modelo salvo. Adicione versão e ano-modelo quando disponíveis.'
+              : 'Versão salva sem ano-modelo. Nenhum produto foi publicado.',
+          );
+          router.refresh();
+          return;
+        }
         const result = await createAdminProductAction(
           {
             status: 'idle',
@@ -318,6 +352,12 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                     <p className="mb-2 text-xs font-semibold text-[#61747B]">
                       NOVO VEÍCULO — CADASTRO MANUAL
                     </p>
+                    {canonicalQa ? (
+                      <p className="mb-2 text-xs text-text-secondary">
+                        Salve somente marca e modelo, adicione uma versão sem ano-modelo ou informe
+                        o ano-modelo para criar o produto privado.
+                      </p>
+                    ) : null}
                     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,2fr)_minmax(5rem,.8fr)] gap-2">
                       <label className="min-w-0">
                         <span className="sr-only">Marca</span>
@@ -345,7 +385,11 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                           </span>
                           <input
                             className={cellInput}
-                            required
+                            required={
+                              field === 'model' ||
+                              !canonicalQa ||
+                              (field === 'version' && !!newDraft.modelYear)
+                            }
                             value={newDraft[field]}
                             placeholder={
                               { model: 'Modelo', version: 'Versão', modelYear: 'Ano-modelo' }[field]
@@ -358,7 +402,7 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                         </label>
                       ))}
                     </div>
-                    {canonicalQa ? (
+                    {canonicalQa && newDraft.version && newDraft.modelYear ? (
                       <AdminCanonicalIdentity
                         identity={newDraft}
                         initialIdentity={newDraft}
@@ -380,7 +424,9 @@ export function AdminProductList({ products, brands, initialNew = false }: Admin
                   <button
                     type="submit"
                     form="catalog-new-vehicle"
-                    disabled={pending || !canonicalNewReady}
+                    disabled={
+                      pending || (canonicalQa && !!newDraft.modelYear && !canonicalNewReady)
+                    }
                     className="cc-btn cc-btn--p cc-btn--primary"
                   >
                     {pending ? 'Salvando…' : 'Salvar'}

@@ -8,6 +8,35 @@ import { CanonicalMmvSupabaseAdapter } from '../src/canonical-mmv-supabase-adapt
 import { MmvResolutionError } from '../src/mmv-resolution-supabase-adapter';
 
 describe('single canonical persistence service', () => {
+  it('registers incremental identities through the restricted service facade without accepting actions or source provenance', async () => {
+    const identity = {
+      brand: 'GWM',
+      model: 'Tank 400',
+      version: '',
+      powertrain: null,
+      propulsion: null,
+      bodyStyle: null,
+    };
+    const db = createClient('https://fixture.test', 'fixture-key', {
+      auth: { persistSession: false },
+      global: {
+        fetch: async (input, init) => {
+          expect(new URL(String(input)).pathname).toBe(
+            '/rest/v1/rpc/qa_register_incremental_identity',
+          );
+          expect(JSON.parse(String(init?.body))).toEqual({
+            p_identity: identity,
+            p_actor: 'session-actor',
+            p_command: 'command',
+          });
+          return Response.json({ identityLevel: 'MM', modelId: 'model', mmvId: null });
+        },
+      },
+    });
+    expect(
+      await new CanonicalIdentitySupabaseAdapter(db).register(identity, 'session-actor', 'command'),
+    ).toMatchObject({ identityLevel: 'MM', mmvId: null });
+  });
   it('uses the same dedupe and atomic product RPC with the authenticated actor and version token', async () => {
     const calls: { path: string; body: Record<string, unknown> }[] = [];
     const db = createClient('https://fixture.test', 'fixture-key', {

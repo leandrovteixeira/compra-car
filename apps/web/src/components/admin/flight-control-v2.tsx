@@ -92,6 +92,18 @@ export function FlightOverviewV2({
                 {agent.label}
               </Link>
             </h2>
+            {agent.chain ? (
+              <p className="text-xs text-text-secondary">
+                {!agent.chain.agentEnabled ? 'Desabilitado no Flight Control. ' : ''}
+                {agent.chain.articles} notícias · {agent.chain.analyses} análises ·{' '}
+                {agent.chain.candidates} propostas · {agent.chain.canonicalHandoffs} vínculos
+                encaminhados ao Planner. Última coleta:{' '}
+                {agent.chain.lastFeedAt
+                  ? new Date(agent.chain.lastFeedAt).toLocaleString('pt-BR')
+                  : 'sem registro'}
+                .
+              </p>
+            ) : null}
             <dl className="grid grid-cols-2 gap-2">
               <div>
                 <dt className="text-xs text-text-muted">Saúde</dt>

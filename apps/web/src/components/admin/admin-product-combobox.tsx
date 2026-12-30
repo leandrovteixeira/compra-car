@@ -7,8 +7,10 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { matchesVehicleSearch, normalizeVehicleSearch } from '@/application/catalog/vehicle-search';
 import { buttonClassName, fieldClassName, labelClassName } from '@compra-car/ui';
+import { adminVehicleOptions } from '@/application/admin/admin-vehicle-options';
 
 interface AdminProductComboboxProps {
+  readonly brand?: string;
   readonly disabled?: boolean;
   readonly error?: boolean;
   readonly errorDescriptionId?: string;
@@ -33,6 +35,7 @@ function optionLabel(option: ManualPriceBatchProductOptionDto): string {
 }
 
 export function AdminProductCombobox({
+  brand = '',
   disabled = false,
   error = false,
   errorDescriptionId,
@@ -48,7 +51,8 @@ export function AdminProductCombobox({
 }: AdminProductComboboxProps) {
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const selected = options.find((option) => option.id === value);
+  const scoped = useMemo(() => adminVehicleOptions(options, brand), [options, brand]);
+  const selected = scoped.find((option) => option.id === value);
   const [query, setQuery] = useState(selected ? optionLabel(selected) : '');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,9 +69,9 @@ export function AdminProductCombobox({
       !normalizeVehicleSearch(query) ||
       (selected && query === optionLabel(selected))
     )
-      return options;
-    return options.filter((option) => matchesVehicleSearch(optionLabel(option), query));
-  }, [options, query, selected, remoteResults]);
+      return scoped;
+    return scoped.filter((option) => matchesVehicleSearch(optionLabel(option), query));
+  }, [scoped, query, selected, remoteResults]);
 
   useEffect(() => {
     if (!open) return;

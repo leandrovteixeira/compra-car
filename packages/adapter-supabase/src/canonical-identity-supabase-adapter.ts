@@ -29,6 +29,18 @@ export class CanonicalIdentitySupabaseAdapter {
       p_query: query,
     });
   }
+  register(identity: MmvResolutionIdentity, actorId: string, commandId: string) {
+    return this.rpc<{
+      identityLevel: 'MM' | 'MMV';
+      modelId: string;
+      mmvId: string | null;
+      replayed?: boolean;
+    }>('qa_register_incremental_identity', {
+      p_identity: identity,
+      p_actor: actorId,
+      p_command: commandId,
+    });
+  }
   productContext(productId: string, actorId: string) {
     return this.rpc<{
       contextToken: string;
@@ -70,10 +82,10 @@ export class CanonicalIdentitySupabaseAdapter {
         .select('id,brand,model_hint,status')
         .eq('status', 'OBSERVED')
         .order('created_at', { ascending: false })
-        .limit(20),
+        .limit(200),
       this.db
         .from('catalog_mmvs')
-        .select('id,model_id')
+        .select('id,model_id,brand,model,official_version_label')
         .eq('status', 'ACTIVE')
         .not('official_version_label', 'is', null)
         .limit(1000),
@@ -93,6 +105,7 @@ export class CanonicalIdentitySupabaseAdapter {
         };
       }),
       pendingModels: watcher.data ?? [],
+      versions: versions.data ?? [],
     };
   }
 }

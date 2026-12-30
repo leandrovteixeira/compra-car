@@ -71,7 +71,24 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
             title={parsed.hasFilters ? 'Nenhum veículo encontrado.' : 'Nenhum veículo cadastrado'}
           />
         ) : (
-          <AdminProductList products={result.data} brands={brands} initialNew={creating} />
+          <AdminProductList
+            products={result.data}
+            brands={brands}
+            initialNew={creating}
+            initialIdentity={
+              creating && process.env.APP_ENV === 'qa'
+                ? {
+                    brand:
+                      typeof params.newBrand === 'string' && brands.includes(params.newBrand)
+                        ? params.newBrand
+                        : '',
+                    model: typeof params.newModel === 'string' ? params.newModel.slice(0, 200) : '',
+                    version:
+                      typeof params.newVersion === 'string' ? params.newVersion.slice(0, 200) : '',
+                  }
+                : undefined
+            }
+          />
         )}
       </div>
     </section>

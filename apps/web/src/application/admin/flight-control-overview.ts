@@ -1,5 +1,5 @@
 import 'server-only';
-import { createFlightControlAdapter } from '@compra-car/adapter-supabase';
+import { createFlightControlAdapter, readWatcherChainHealth } from '@compra-car/adapter-supabase';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { flightAgents } from './flight-agent-labels';
@@ -12,6 +12,7 @@ export async function readFlightOverview() {
     createPrivilegedAdminClient(),
   ).readOperationalEvidence();
   const watcher = entries.schedule;
+  const chain = await readWatcherChainHealth(createPrivilegedAdminClient()).catch(() => null);
   const watcherRuns = [
     ...(watcher
       ? [
@@ -66,15 +67,20 @@ export async function readFlightOverview() {
       blocked,
       last,
       health:
-        last?.status === 'FAILED'
-          ? 'Atenção'
-          : last?.status === 'COMPLETED' || last?.status === 'SUCCEEDED'
+        agent.key === 'WATCHER'
+          ? chain?.status === 'CURRENT'
             ? 'Saudável'
-            : 'Sem resultado conclusivo',
+            : 'Atenção'
+          : last?.status === 'FAILED'
+            ? 'Atenção'
+            : last?.status === 'COMPLETED' || last?.status === 'SUCCEEDED'
+              ? 'Saudável'
+              : 'Sem resultado conclusivo',
       running:
         entries.jobs.some((job) => job.status === 'RUNNING' && matches(job.job_type)) ||
         (agent.key === 'WATCHER' &&
           entries.watcherJobs.some((job) => ['CLAIMED', 'RUNNING'].includes(job.state))),
+      chain: agent.key === 'WATCHER' ? chain : null,
     };
   });
 }

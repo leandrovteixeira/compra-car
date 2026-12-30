@@ -33,6 +33,37 @@ export default async function CanonicalModelsPage() {
                 anos-modelo confirmados
               </p>
               <CanonicalModelReview id={m.id} />
+              <ul className="mt-2 space-y-1 text-sm">
+                {data.versions
+                  .filter((v) => v.model_id === m.id)
+                  .map((v) => (
+                    <li key={v.id}>
+                      {v.official_version_label} ·{' '}
+                      <Link
+                        className="underline"
+                        href={
+                          '/admin/products?new=1&' +
+                          new URLSearchParams({
+                            newBrand: v.brand,
+                            newModel: v.model,
+                            newVersion: v.official_version_label ?? '',
+                          })
+                        }
+                      >
+                        Adicionar ano-modelo e produto
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+              <Link
+                className="mt-2 inline-block text-sm underline"
+                href={
+                  '/admin/products?new=1&' +
+                  new URLSearchParams({ newBrand: m.brand, newModel: m.model })
+                }
+              >
+                Adicionar versão
+              </Link>
             </li>
           ))}
         </ul>

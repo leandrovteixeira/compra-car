@@ -2389,3 +2389,4 @@ Controles individuais auditados para oito agentes e autorização FIPE determin�
   preflight atualizado para o SHA da entrega sem desativar a validação ou mudar
   a revisão 696. Referência oficial opcional e solicitação assistida testadas.
 - QA · 29/12/2026: fila universal somente com decisões executáveis, investigações rastreáveis e histórico de decisões separado da prova atual. Aprovação de preço ausente até elegibilidade, com confirmação MY inline existente. Relatório: docs/agents/UNIVERSAL_ACTIONABLE_REVIEW_WEB_QA.md.
+- QA · 30/12/2026: cadastro incremental MM/MMV, seleção administrativa por marca com ativos privados, saúde do Watcher por freshness e recuperação histórica auditada. Política 696 e preços Arcfox preservados; ativação do Watcher pendente de decisão explícita. docs/agents/WATCHER_INCREMENTAL_INPUT_QA.md.

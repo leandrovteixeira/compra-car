@@ -12,6 +12,7 @@ import { useActionState, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { EMPTY_MANUAL_PRICE_BATCH_ROW } from '@/application/admin/manual-price-batch';
 import { AdminProductCombobox } from '@/components/admin/admin-product-combobox';
+import { adminVehicleOptions } from '@/application/admin/admin-vehicle-options';
 import { ComparisonLoadingOverlay } from '@/components/admin/comparison-loading-overlay';
 import { fieldClassName } from '@compra-car/ui';
 
@@ -95,16 +96,9 @@ export function AdminPriceBatchGrid({ action, products, brands }: AdminPriceBatc
 
   function loadBrand() {
     if (!brand) return;
-    const canonical = products.filter(
-      (p) =>
-        p.isActive &&
-        p.isPublic &&
-        p.displayName.toLocaleLowerCase('pt-BR').startsWith(brand.toLocaleLowerCase('pt-BR') + ' '),
-    );
+    const canonical = adminVehicleOptions(products, brand, true);
     if (!canonical.length) {
-      setBrandFeedback(
-        `Nenhuma versão ativa e pública de ${brand} disponível para cadastrar preços.`,
-      );
+      setBrandFeedback(`Nenhuma versão ativa de ${brand} disponível para cadastrar preços.`);
       return;
     }
     if (canonical.length > 100) {
@@ -165,11 +159,18 @@ export function AdminPriceBatchGrid({ action, products, brands }: AdminPriceBatc
           Preencher por marca
           <select
             aria-label="Marca para preenchimento em lote"
+            disabled={pending}
             className="ui-field mt-1 !h-10 w-full"
             value={brand}
             onChange={(event) => {
+              if (
+                filledCount > 0 &&
+                !window.confirm('Trocar a marca e limpar as linhas não salvas?')
+              )
+                return;
               setBrand(event.target.value);
               setBrandFeedback('');
+              setRows([newEmptyRow(`row-${nextRowId.current++}`)]);
             }}
           >
             <option value="">Selecione uma marca</option>
@@ -220,6 +221,7 @@ export function AdminPriceBatchGrid({ action, products, brands }: AdminPriceBatc
               >
                 <div>
                   <AdminProductCombobox
+                    brand={brand}
                     disabled={maxReached}
                     error={Boolean(errors.productId || errors.row)}
                     errorDescriptionId={
