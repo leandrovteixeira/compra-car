@@ -5,10 +5,28 @@ select pg_advisory_xact_lock(hashtextextended('qa_s28e_claim',0));
 do $test$
 declare p public.qa_execution_policy_revisions;j public.agent_jobs;c jsonb;w text;rev uuid;rid uuid;
  boot timestamptz:=clock_timestamp();policy_hash text;n integer;why text;reservation uuid;other_job uuid:=gen_random_uuid();
+ src public.watcher_article_revisions;fixture uuid;payload jsonb;
 begin
  select * into strict p from public.qa_execution_policy_revisions order by version desc limit 1;
  policy_hash:=md5(to_jsonb(p)::text);
  if p.version<>701 then raise exception 'POLICY_CHANGED_REBASE_REQUIRED';end if;
+ -- Two new, explicitly synthetic revisions exist only inside this rollback transaction.
+ -- Reuse source/item identity; never mutate or delete an immutable historical revision.
+ for src in select r.* from public.watcher_article_revisions r join public.watcher_feed_items i on i.current_revision_id=r.id
+  where i.source_id='motor1-br-pilot' and not exists(select from public.watcher_ai_revision_jobs a where a.revision_id=r.id)
+  order by r.id limit 2
+ loop
+  fixture:=gen_random_uuid();
+  payload:=src.item_payload||jsonb_build_object('title','GWM rollback financial fixture, not news',
+   'excerpt','Brasil: teste isolado sem HTTP ou fato comercial. Nenhum modelo, versão ou preço é confirmado.');
+  insert into public.watcher_article_revisions(id,article_id,feed_item_id,evidence_fingerprint,item_payload,first_observed_at)
+   values(fixture,src.article_id,src.feed_item_id,public.qa_watcher_payload_fingerprint(payload),payload,now());
+  update public.watcher_feed_items set current_revision_id=fixture,current_observed_at=now(),last_seen_at=now() where id=src.feed_item_id;
+ end loop;
+ if not exists(select from public.watcher_schedule_jobs where status='QUEUED') then
+  update public.watcher_schedule_jobs set status='QUEUED',claimed_at=null,completed_at=null
+   where id=(select id from public.watcher_schedule_jobs where status='COMPLETED' order by window_utc limit 1);
+ end if;
  perform public.qa_runtime_register_worker(boot,repeat('a',40));
  perform public.qa_watcher_register_worker(boot,repeat('a',40));
  if not public.qa_runtime_worker_ready('WATCHER_FLIGHT_V1') then raise exception 'CAPABILITY_REQUIRED';end if;
@@ -64,6 +82,7 @@ begin
  if (select count(*) from public.agent_jobs where job_type='WATCHER' and input->>'watcherRevisionId'=rev::text)<>n then raise exception 'UNCHANGED_SOURCE_REPAID';end if;
  -- A second admitted send without usage stays UNKNOWN and cannot be replayed.
  select * into j from public.agent_jobs where job_type='WATCHER' and status='QUEUED' order by created_at,id limit 1;
+ if j.id is null then raise exception 'SECOND_UNKNOWN_FIXTURE_REQUIRED';end if;
  if j.id is not null then
   update public.agent_jobs set status='RUNNING',claimed_at=boot where id=j.id returning * into j;
   w:=public.qa_s28_flight_reserve(j.id,boot);

@@ -3,6 +3,7 @@
 begin;
 select pg_advisory_xact_lock(hashtextextended('qa_s28e_claim',0));
 do $guard$ begin
+ if md5(pg_get_functiondef('public.qa_review_readiness_tick(qa_execution_policy_revisions)'::regprocedure))<>'1d9fdf8985db890ed285d9927ae43824' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_review_readiness_tick';end if;
  if exists(select from public.agent_jobs where job_type in('WATCHER','PRICE_INTELLIGENCE') and input->>'provider'='flight-paid' and status in('RUNNING','QUEUED')) then raise exception 'DRAIN_FINANCIAL_INVESTIGATIONS_BEFORE_ROLLBACK';end if;
  if md5(pg_get_functiondef('public.qa_price_chain_candidate(text)'::regprocedure))<>'298c91bb46f3fcb052a9df18b499152f' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_price_chain_candidate';end if;
  if md5(pg_get_functiondef('public.qa_price_chain_preflight(qa_execution_policy_revisions,text)'::regprocedure))<>'61c25e59874f8e33bdecf8a7b793912b' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_price_chain_preflight';end if;
@@ -573,5 +574,34 @@ begin
   if why='ELIGIBLE' then return jsonb_build_object('reason',why,'candidate',c-'wire'-'panel'-'deterministicQuote','exposure',c->'usd');end if;
  end loop;
  return jsonb_build_object('reason',coalesce(why,'NO_ELIGIBLE_GAP'));
+end $function$;
+CREATE OR REPLACE FUNCTION public.qa_review_readiness_tick(p qa_execution_policy_revisions)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare item record;g jsonb;h text;rev integer;changed integer:=0;checked integer:=0;begin
+ for item in select q.* from (
+  select 'FINDING'::text kind,f.id from public.agent_findings f where f.requires_review
+   and public.qa_review_active('FINDING',f.id)
+  union all select 'FIPE',c.id from public.agent_fipe_mapping_candidates c where c.decision in('PENDING','DEFER') and public.qa_review_active('FIPE',c.id)
+  union all select 'CASE',c.id from public.agent_review_cases c where c.status in('WAITING','POSTPONED')
+   and c.case_kind='SPEC_SOURCE_VALIDITY' and public.qa_review_active('CASE',c.id)
+ )q left join public.qa_review_readiness s on s.entity_kind=q.kind and s.entity_id=q.id
+ order by s.checked_at nulls first,q.kind,q.id limit 4
+ loop
+  g:=public.qa_review_actionability(item.kind,item.id);h:=md5(g::text||coalesce(case when item.kind='FINDING' then
+   (select md5(jsonb_build_array(f.fingerprint,f.subject,f.proposal,public.qa_review_evidence(f),public.qa_review_context(f))::text) from public.agent_findings f where f.id=item.id) end,''));
+  if not exists(select from public.qa_review_readiness where entity_kind=item.kind and entity_id=item.id and input_hash=h) then
+   insert into public.qa_review_readiness(entity_kind,entity_id,status,reason,contract,input_hash)
+    values(item.kind,item.id,g->>'status',g->>'reason',g,h)
+    on conflict(entity_kind,entity_id) do update set status=excluded.status,reason=excluded.reason,contract=excluded.contract,
+     input_hash=excluded.input_hash,revision=qa_review_readiness.revision+1,checked_at=now() returning revision into rev;
+   insert into public.qa_review_readiness_events(entity_kind,entity_id,revision,input_hash,contract) values(item.kind,item.id,rev,h,g);
+   changed:=changed+1;
+  else update public.qa_review_readiness set checked_at=now() where entity_kind=item.kind and entity_id=item.id;end if;
+  checked:=checked+1;
+ end loop;
+ return jsonb_build_object('checked',checked,'changed',changed,'providerCalls',0,'costUsd',0);
 end $function$;
 commit;
