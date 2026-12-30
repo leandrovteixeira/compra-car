@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   receipts: [] as { finding_id: string; scope_key: string; status: 'APPROVED' | 'REJECTED' }[],
   from: vi.fn(),
   blocked: new Set<string>(),
+  investigations: [] as Record<string, unknown>[],
+  decisions: [] as Record<string, unknown>[],
 }));
 vi.mock('@/auth/account-tier-server', () => ({
   requireFeatureIdentity23C: async () => ({ profile: { id: 'fixture-operator' } }),
@@ -17,6 +19,14 @@ vi.mock('@/auth/admin-client', () => ({
 vi.mock('@/application/admin/fipe-review-inbox', () => ({ loadFipeReviewItems: async () => [] }));
 vi.mock('@compra-car/adapter-supabase', () => ({
   ActionableReviewSupabaseAdapter: class {
+    investigations = async (page = 1) => ({
+      items: mocks.investigations.slice((page - 1) * 25, page * 25),
+      total: mocks.investigations.length,
+    });
+    decisions = async (page = 1) => ({
+      items: mocks.decisions.slice((page - 1) * 25, page * 25),
+      total: mocks.decisions.length,
+    });
     resolve = async (items: { kind: string; id: string }[]) =>
       new Map(
         items.map((item) => [
@@ -100,6 +110,8 @@ describe('resolved MMV inbox projection and counts', () => {
     ];
     mocks.receipts = [];
     mocks.blocked.clear();
+    mocks.investigations = [];
+    mocks.decisions = [];
     mocks.from.mockImplementation((table: string) => {
       const chain: Record<string, unknown> = {};
       for (const method of ['select', 'eq', 'in', 'order', 'limit', 'range'])
@@ -121,10 +133,10 @@ describe('resolved MMV inbox projection and counts', () => {
       const waiting = await loadReviewInbox({ status: 'WAITING' });
       expect(waiting.items.map((row) => row.findingId).sort()).toEqual(['independent', 'other']);
       expect(waiting.statusCounts.WAITING).toBe(2);
-      expect(waiting.statusCounts[status]).toBe(1);
+      expect(waiting.statusCounts.RESOLVED).toBe(1);
       const all = await loadReviewInbox({ status: 'ALL' });
       expect(all.total).toBe(3);
-      expect(all.items.find((r) => r.findingId === 'current')?.status).toBe(status);
+      expect(all.items.find((r) => r.findingId === 'current')?.status).toBe('RESOLVED');
       // A second refresh/tab sees the same state without another decision/write.
       expect(await loadReviewInbox({ status: 'WAITING' })).toEqual(waiting);
       expect(mocks.findings).toHaveLength(4);
@@ -152,5 +164,103 @@ describe('resolved MMV inbox projection and counts', () => {
       expect(row.recommendation).toBe('Conferir marca, modelo e versão');
     }
     expect(mocks.findings[0]?.payload?.reasonCode).toBe('LEGACY_PRODUCT_IDENTITY_GAP');
+  });
+  it('keeps blocked cases in the same table and makes INVESTIGANDO searchable/filterable', async () => {
+    mocks.blocked.add('current');
+    const result = await loadReviewInbox({ status: 'INVESTIGATING', search: 'Ora 5' });
+    expect(result.items.map((row) => row.findingId)).toEqual(['current']);
+    expect(result.statusCounts.INVESTIGATING).toBe(1);
+    expect(result.items[0]?.status).toBe('INVESTIGATING');
+    expect(
+      (await loadReviewInbox({ status: 'WAITING' })).items.map((row) => row.findingId),
+    ).not.toContain('current');
+  });
+  it('merges investigation pages and decision history without duplicate findings', async () => {
+    mocks.investigations = [
+      {
+        entity_id: 'current',
+        entity_kind: 'FINDING',
+        agent: 'MMV_DISCOVERY',
+        brand: 'GWM',
+        model: 'Ora 5',
+        version: 'BEV58',
+        title: 'Same case',
+        run_id: 'run',
+        observed_at: '2026-12-29',
+        reason: 'IDENTITY_REQUIRED',
+        recovery: 'NEW_EVIDENCE',
+      },
+      {
+        entity_id: 'wey',
+        entity_kind: 'FINDING',
+        agent: 'PRICE_INTELLIGENCE',
+        brand: 'GWM',
+        model: 'Wey 07',
+        version: 'PHEV',
+        title: 'Price investigation',
+        run_id: 'run',
+        observed_at: '2026-12-29',
+        reason: 'NO_VERIFIED_PRICE_SEGMENT',
+        recovery: 'NEW_EVIDENCE',
+      },
+    ];
+    mocks.decisions = [
+      {
+        id: 'receipt-new',
+        finding_id: 'resolved',
+        agent: 'PRICE_INTELLIGENCE',
+        brand: 'GWM',
+        model: 'H6',
+        version: 'HEV',
+        title: 'Price decision',
+        run_id: 'run',
+        decision: 'ACCEPT',
+        decided_at: '2026-12-29',
+      },
+      {
+        id: 'receipt-old',
+        finding_id: 'resolved',
+        agent: 'PRICE_INTELLIGENCE',
+        brand: 'GWM',
+        model: 'H6',
+        version: 'HEV',
+        title: 'Older receipt',
+        run_id: 'run',
+        decision: 'REJECT',
+        decided_at: '2026-12-28',
+      },
+    ];
+    const result = await loadReviewInbox({ status: 'ALL' });
+    expect(result.items.filter((row) => row.findingId === 'current')).toHaveLength(1);
+    expect(result.items.filter((row) => row.findingId === 'resolved')).toHaveLength(1);
+    expect(result.statusCounts.INVESTIGATING).toBe(1);
+    expect(result.statusCounts.RESOLVED).toBe(1);
+    expect((await loadReviewInbox({ status: 'RESOLVED' })).items[0]?.title).toBe('Price decision');
+    expect((await loadReviewInbox({ status: 'APPROVED' })).items[0]?.status).toBe('RESOLVED');
+    expect(
+      (await loadReviewInbox({ status: 'INVESTIGATING', agent: 'PRICE_INTELLIGENCE' })).items[0]
+        ?.findingId,
+    ).toBe('wey');
+  });
+  it('paginates investigations together with the original table and preserves stable totals', async () => {
+    mocks.investigations = Array.from({ length: 26 }, (_, i) => ({
+      entity_id: 'investigation-' + i,
+      entity_kind: 'FINDING',
+      agent: 'PRICE_INTELLIGENCE',
+      brand: 'KIA',
+      model: 'Niro',
+      version: 'HEV',
+      title: 'Price investigation',
+      run_id: 'run',
+      observed_at: '2026-12-29',
+      reason: 'NO_VERIFIED_PRICE_SEGMENT',
+      recovery: 'NEW_EVIDENCE',
+    }));
+    const first = await loadReviewInbox({ status: 'INVESTIGATING', page: 1, limit: 25 });
+    const second = await loadReviewInbox({ status: 'INVESTIGATING', page: 2, limit: 25 });
+    expect(first.total).toBe(26);
+    expect(first.items).toHaveLength(25);
+    expect(second.items).toHaveLength(1);
+    expect(new Set([...first.items, ...second.items].map((row) => row.caseId)).size).toBe(26);
   });
 });

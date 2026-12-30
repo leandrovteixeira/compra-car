@@ -2,21 +2,17 @@ import { loadReviewArchive } from '@/application/admin/review-archive';
 import { ReviewArchiveHistory } from '@/components/admin/review-archive-history';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { REVIEW_STATUSES, type ReviewStatus } from '@compra-car/core/agent-platform';
+
 import {
   loadReviewInbox,
+  REVIEW_INBOX_STATUSES,
+  type ReviewInboxStatus,
   type ReviewSort,
   type ReviewDirection,
 } from '@/application/admin/agent-review-inbox';
 import { AgentReviewFilters, type AgentFilter } from '@/components/admin/agent-review-filters';
 import { AgentReviewInbox } from '@/components/admin/agent-review-inbox';
 import { PageHeader } from '@/components/admin/page-header';
-import {
-  loadReviewInvestigations,
-  loadCompletedReviewDecisions,
-} from '@/application/admin/review-investigations';
-import { ReviewInvestigations } from '@/components/admin/review-investigations';
-import { CompletedReviewDecisions } from '@/components/admin/completed-review-decisions';
 
 export default async function AgentsPage({
   searchParams,
@@ -31,11 +27,12 @@ export default async function AgentsPage({
       '/admin/agents/flight-control?area=' + (params.tab === 'runs' ? 'orchestration' : 'policies'),
     );
   }
+  if (params.view === 'decisions') redirect('/admin/agents?status=RESOLVED');
   const status =
     typeof params.status === 'string' &&
-    (params.status === 'ALL' || REVIEW_STATUSES.includes(params.status as ReviewStatus))
-      ? (params.status as ReviewStatus | 'ALL')
-      : 'WAITING';
+    (params.status === 'ALL' || REVIEW_INBOX_STATUSES.includes(params.status as ReviewInboxStatus))
+      ? (params.status as ReviewInboxStatus | 'ALL')
+      : 'ALL';
   const agent: AgentFilter =
     params.agent === 'MODEL_YEAR' || params.agent === 'PRODUCT_YEAR'
       ? 'YEAR'
@@ -62,20 +59,10 @@ export default async function AgentsPage({
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
   const archived = params.view === 'archived';
-  const decided = params.view === 'decisions';
-  const decisions = decided ? await loadCompletedReviewDecisions(page) : null;
   const history = archived ? await loadReviewArchive(page) : null;
-  const requestedInvestigationPage = Number(params.investigationPage ?? 1);
-  const investigationPage =
-    Number.isSafeInteger(requestedInvestigationPage) && requestedInvestigationPage > 0
-      ? requestedInvestigationPage
-      : 1;
-  const investigations =
-    archived || decided ? null : await loadReviewInvestigations(investigationPage);
-  const inbox =
-    archived || decided
-      ? null
-      : await loadReviewInbox({ page, limit: 25, status, agent, search, sort, direction });
+  const inbox = archived
+    ? null
+    : await loadReviewInbox({ page, limit: 25, status, agent, search, sort, direction });
 
   const pageLink = (p: number) =>
     '/admin/agents?' +
@@ -90,21 +77,25 @@ export default async function AgentsPage({
 
   return (
     <>
-      <PageHeader title="Revisões" description="Descobertas para decisão dos operadores." compact />
+      <PageHeader
+        title="Revisões"
+        description="Investigações, decisões disponíveis e histórico."
+        compact
+      />
       <nav
         aria-label="Ciclo de revisões"
         className="mt-4 flex gap-4 border-b border-border pb-3 text-sm"
       >
         <Link
           href="/admin/agents"
-          aria-current={!archived && !decided ? 'page' : undefined}
+          aria-current={!archived && status !== 'RESOLVED' ? 'page' : undefined}
           className="underline"
         >
-          Fila ativa
+          Todas as revisões
         </Link>
         <Link
-          href="/admin/agents?view=decisions"
-          aria-current={decided ? 'page' : undefined}
+          href="/admin/agents?status=RESOLVED"
+          aria-current={status === 'RESOLVED' ? 'page' : undefined}
           className="underline"
         >
           Decisões registradas
@@ -117,10 +108,6 @@ export default async function AgentsPage({
           Histórico arquivado
         </Link>
       </nav>
-      {decisions ? <CompletedReviewDecisions {...decisions} page={page} /> : null}
-      {investigations ? (
-        <ReviewInvestigations {...investigations} page={investigationPage} />
-      ) : null}
       {history ? (
         <div className="mt-4">
           <ReviewArchiveHistory items={history.items} total={history.total} page={page} />
@@ -138,7 +125,10 @@ export default async function AgentsPage({
                   {inbox.statusCounts.WAITING} aguardando
                 </span>
                 <span className="rounded-md bg-[#F0F3F5] px-3 py-2 text-[#526670]">
-                  {inbox.statusCounts.POSTPONED} adiados
+                  {inbox.statusCounts.INVESTIGATING} investigando
+                </span>
+                <span className="rounded-md bg-[#E8F6EF] px-3 py-2 text-[#246946]">
+                  {inbox.statusCounts.RESOLVED} resolvidos
                 </span>
               </div>
             </div>

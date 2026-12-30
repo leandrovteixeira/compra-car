@@ -16,6 +16,8 @@ import {
   ReviewArchiveSupabaseAdapter,
   MmvResolutionSupabaseAdapter,
   ActionableReviewSupabaseAdapter,
+  type ReviewInvestigation,
+  type CompletedReviewDecision,
 } from '@compra-car/adapter-supabase';
 import { isActionableReview, reconciledReviewPresentation } from '@compra-car/core/agent-platform';
 import {
@@ -36,8 +38,20 @@ import {
 } from './agent-review-projection';
 
 /** Read-only UX projection: no reviews or catalog data are written here. */
-export type ReviewInboxRow = ReviewQueueItem &
+export type ReviewInboxStatus = ReviewStatus | 'INVESTIGATING' | 'RESOLVED';
+export const REVIEW_INBOX_STATUSES = [
+  'WAITING',
+  'INVESTIGATING',
+  'RESOLVED',
+  'APPROVED',
+  'REJECTED',
+  'POSTPONED',
+] as const;
+export type ReviewInboxRow = Omit<ReviewQueueItem, 'status'> &
   Readonly<{
+    status: ReviewInboxStatus;
+    presentationEntityKind?: 'FINDING' | 'CASE' | 'FIPE';
+    resolvedDisposition?: ReviewStatus;
     findingId: string;
     priceReview?: PriceReviewContext | null;
     sourceValidity?: SourceValidityReviewContext | null;
@@ -69,7 +83,7 @@ export type ReviewDirection = 'asc' | 'desc';
 export type ReviewInboxResponse = Readonly<{
   items: readonly ReviewInboxRow[];
   total: number;
-  statusCounts: Record<ReviewStatus, number>;
+  statusCounts: Record<ReviewInboxStatus, number>;
   diagnostics: ProjectionDiagnostics;
 }>;
 
@@ -108,11 +122,99 @@ const col = (r: ReviewInboxRow, sort: ReviewSort): number | string | null => {
   }
 };
 
+/** Read-only presentation rows. Never used as a domain decision command. */
+function lifecycleRow(item: ReviewInvestigation | CompletedReviewDecision): ReviewInboxRow {
+  const investigating = 'entity_kind' in item;
+  const id = investigating ? item.entity_id : (item.finding_id ?? item.id);
+  const agent = item.agent;
+  const recommendation = investigating
+    ? reconciledReviewPresentation({
+        revision: 'ACTIONABLE_REVIEW_V1',
+        status: 'INVESTIGATING',
+        reason: item.reason,
+        actions: [],
+        agent,
+        brand: item.brand,
+        recovery: item.recovery,
+      }).recommendation
+    : 'Decisão aplicada. Histórico preservado.';
+  return {
+    caseId: (investigating ? item.entity_kind : 'DECISION') + ':' + id,
+    findingId: id,
+    presentationEntityKind: investigating
+      ? item.entity_kind
+      : agent === 'FIPE_DISCOVERY'
+        ? 'FIPE'
+        : 'FINDING',
+    caseKind:
+      agent === 'PRICE_INTELLIGENCE'
+        ? 'PRICE_NEW'
+        : agent === 'SPEC_INTELLIGENCE'
+          ? 'SPEC_NEW'
+          : agent === 'PRODUCT_YEAR'
+            ? 'MODEL_YEAR_NEW'
+            : agent === 'MMV_DISCOVERY'
+              ? 'MMV_AMBIGUOUS'
+              : agent === 'FIPE_DISCOVERY'
+                ? 'MMV_MATCHED'
+                : agent === 'BRAND_CONNECTOR'
+                  ? 'CONNECTOR_NEW'
+                  : 'WATCHER_SIGNAL',
+    runId: item.run_id ?? '',
+    fipeCandidate: null,
+    identityDecision: null,
+    findingType: 'LIFECYCLE',
+    sourceFindingType: 'LIFECYCLE',
+    sourceAgent: agent,
+    agentLabel: labels[agent] ?? agent,
+    specDisplayValue: null,
+    sourceSheetLabel: null,
+    reasonCode: investigating ? item.reason : null,
+    businessKey: (investigating ? item.entity_kind : 'DECISION') + ':' + id,
+    brand: item.brand ?? '',
+    model: item.model ?? '',
+    version: item.version ?? '',
+    selectedIdentity: null,
+    possibleAppearanceVariant: false,
+    title: item.title,
+    shortDescription: recommendation,
+    recommendation,
+    confidence: null,
+    evidenceCount: 0,
+    evidencePreview: null,
+    primaryEvidenceUrl: null,
+    observedAt: investigating ? item.observed_at : item.decided_at,
+    status: investigating ? 'INVESTIGATING' : 'RESOLVED',
+    resolvedDisposition: investigating
+      ? undefined
+      : item.decision === 'REJECT'
+        ? 'REJECTED'
+        : 'APPROVED',
+    snapshotFingerprint: '',
+    caseVersion: 0,
+    legacyAccepted: false,
+    priorRuns: 1,
+  };
+}
+
+async function lifecycleRows(adapter: ActionableReviewSupabaseAdapter): Promise<ReviewInboxRow[]> {
+  const rows: ReviewInboxRow[] = [];
+  for (const read of [adapter.investigations.bind(adapter), adapter.decisions.bind(adapter)]) {
+    for (let page = 1; page <= 200; page++) {
+      const result = await read(page);
+      rows.push(...result.items.map(lifecycleRow));
+      if (page * 25 >= result.total) break;
+      if (page === 200) throw Error('REVIEW_LIFECYCLE_PAGINATION_LIMIT');
+    }
+  }
+  return rows;
+}
+
 export async function loadReviewInbox(
   options: Readonly<{
     page?: number;
     limit?: number;
-    status?: ReviewStatus | 'ALL';
+    status?: ReviewInboxStatus | 'ALL';
     agent?: string;
     search?: string;
     sort?: ReviewSort;
@@ -460,30 +562,78 @@ export async function loadReviewInbox(
         : {}),
     };
   });
-  const actionable = reconciled.filter(
-    (row) =>
-      row.status === 'APPROVED' ||
-      row.status === 'REJECTED' ||
-      isActionableReview(
-        readiness.get(
-          (row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING') +
-            ':' +
-            (row.sourceValidity?.caseId ?? row.findingId),
-        ),
-      ),
-  );
-  const statusCounts: Record<ReviewStatus, number> = {
+  const supplemental = await lifecycleRows(new ActionableReviewSupabaseAdapter(client));
+  const combined = new Map<string, ReviewInboxRow>();
+  const entityRows = new Map<string, string[]>();
+  // Latest decisions are ordered newest first; retain a single row per entity.
+  for (const row of [...reconciled, ...supplemental]) {
+    const key =
+      (row.presentationEntityKind ??
+        (row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING')) +
+      ':' +
+      (row.sourceValidity?.caseId ?? row.findingId);
+    const existing = entityRows.get(key);
+    if (row.findingType !== 'LIFECYCLE') {
+      combined.set(row.caseId, row);
+      entityRows.set(key, [...(existing ?? []), row.caseId]);
+    } else if (!existing) {
+      combined.set(row.caseId, row);
+      entityRows.set(key, [row.caseId]);
+    } else if (row.status === 'RESOLVED') {
+      for (const id of existing) {
+        const prior = combined.get(id)!;
+        if (prior.status !== 'RESOLVED')
+          combined.set(id, {
+            ...prior,
+            status: 'RESOLVED',
+            resolvedDisposition: row.resolvedDisposition,
+          });
+      }
+    }
+  }
+  const actionable = [...combined.values()].map((row): ReviewInboxRow => {
+    if (row.status === 'RESOLVED') return row;
+    if (row.status === 'APPROVED' || row.status === 'REJECTED')
+      return { ...row, status: 'RESOLVED', resolvedDisposition: row.status };
+    if (row.findingType === 'LIFECYCLE') return row;
+    const gate = readiness.get(
+      (row.fipeCandidate ? 'FIPE' : row.sourceValidity ? 'CASE' : 'FINDING') +
+        ':' +
+        (row.sourceValidity?.caseId ?? row.findingId),
+    );
+    return {
+      ...row,
+      status:
+        gate?.status === 'DECIDED'
+          ? 'RESOLVED'
+          : isActionableReview(gate)
+            ? row.status === 'POSTPONED'
+              ? 'POSTPONED'
+              : 'WAITING'
+            : 'INVESTIGATING',
+    };
+  });
+  const statusCounts: Record<ReviewInboxStatus, number> = {
     WAITING: 0,
+    INVESTIGATING: 0,
+    RESOLVED: 0,
     APPROVED: 0,
     REJECTED: 0,
     POSTPONED: 0,
   };
-  for (const item of actionable) statusCounts[item.status]++;
+  for (const item of actionable) {
+    statusCounts[item.status]++;
+    if (item.status === 'RESOLVED' && item.resolvedDisposition)
+      statusCounts[item.resolvedDisposition]++;
+  }
 
   const term = options.search?.trim().toLocaleLowerCase('pt-BR') ?? '';
   const filtered = actionable.filter(
     (row) =>
-      (!options.status || options.status === 'ALL' || row.status === options.status) &&
+      (!options.status ||
+        options.status === 'ALL' ||
+        row.status === options.status ||
+        (row.status === 'RESOLVED' && row.resolvedDisposition === options.status)) &&
       (!options.agent ||
         (options.agent === 'YEAR'
           ? ['MODEL_YEAR', 'PRODUCT_YEAR'].includes(row.sourceAgent)
@@ -530,14 +680,20 @@ export async function loadReviewInbox(
     : 25;
   const visible = filtered.slice((page - 1) * limit, page * limit);
 
-  if (visible.some((row) => !row.fipeCandidate && !row.sourceValidity)) {
+  if (
+    visible.some(
+      (row) => !row.fipeCandidate && !row.sourceValidity && row.findingType !== 'LIFECYCLE',
+    )
+  ) {
     const { data: evidence, error } = await client
       .from('agent_evidence')
       .select('finding_id,source_url,excerpt,title')
       .in(
         'finding_id',
         visible
-          .filter((row) => !row.fipeCandidate && !row.sourceValidity)
+          .filter(
+            (row) => !row.fipeCandidate && !row.sourceValidity && row.findingType !== 'LIFECYCLE',
+          )
           .map((row) => row.findingId),
       )
       .order('created_at', { ascending: false })
@@ -554,7 +710,13 @@ export async function loadReviewInbox(
     }
     for (let i = 0; i < visible.length; i++) {
       const row = visible[i]!;
-      if (row.fipeCandidate || row.sourceValidity) continue;
+      if (
+        row.fipeCandidate ||
+        row.sourceValidity ||
+        row.findingType === 'LIFECYCLE' ||
+        row.priceReview
+      )
+        continue;
       const matched = first.get(row.findingId);
       visible[i] = {
         ...row,
