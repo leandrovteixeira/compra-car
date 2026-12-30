@@ -36,3 +36,4 @@ export * from './canonical-identity-supabase-adapter';
 export * from './fipe-investigation';
 export * from './actionable-review-supabase';
 export * from './watcher-chain-supabase';
+export * from './autonomy-coverage-supabase';

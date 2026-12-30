@@ -1,3 +1,5 @@
+- QA · 30/12/2026: Catálogo expõe cobertura dos produtos ativos, incluindo ausência de MMV/MY e specs parciais, com intervenção no cadastro existente. Watcher mostra agenda local e bloqueio financeiro da análise. Política 701 e Revisões preservadas. docs/agents/AUTONOMY_COVERAGE_WEB_QA.md.
+
 - QA · 29/12/2026: restaura tabela original de Revisões e integra INVESTIGANDO/RESOLVIDO na mesma tabela, filtros e histórico. Gate universal preservado, sem alterações no banco, Planner ou agentes. docs/agents/REVIEW_TABLE_LIFECYCLE_QA.md.
 
 - QA ? 29/12/2026: fila, detalhe e investiga??es usam o contrato reconciliado atual em vez do motivo original ou do di?rio. Resumo com identidade, valor, vig?ncia, fonte e a??es; condi??es completas recolhidas. Integridade preservada. Relat?rio: docs/agents/RECONCILED_REVIEW_PROJECTION_QA.md.

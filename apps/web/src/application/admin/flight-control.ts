@@ -5,6 +5,7 @@ import { catalogCompletion } from '@compra-car/agents/catalog-completion';
 import {
   createBrandPlannerSupabaseAdapter,
   createFlightControlAdapter,
+  readAutonomyCoverage,
   type FlightPolicy,
 } from '@compra-car/adapter-supabase';
 import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
@@ -83,7 +84,10 @@ export async function readFlightCatalog(
   const client = createPrivilegedAdminClient();
   const adapter = createFlightControlAdapter(client);
   const planner = createBrandPlannerSupabaseAdapter(client);
-  const catalog = await adapter.readCatalog(page, filters, size);
+  const [catalog, coverage] = await Promise.all([
+    adapter.readCatalog(page, filters, size),
+    readAutonomyCoverage(client).catch(() => null),
+  ]);
   const settings = plannerProfile(policy);
   const items = await Promise.all(
     catalog.items.map(async (row) => {
@@ -154,7 +158,7 @@ export async function readFlightCatalog(
       return { ...row, receipts, completion };
     }),
   );
-  return { ...catalog, items };
+  return { ...catalog, items, ...(coverage ? { coverage } : {}) };
 }
 
 export type FlightCatalog = NonNullable<Awaited<ReturnType<typeof readFlightCatalog>>>;

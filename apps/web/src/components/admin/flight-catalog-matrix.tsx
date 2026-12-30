@@ -8,6 +8,7 @@ import type { FlightCatalog } from '@/application/admin/flight-control';
 import { AdminProductCombobox } from './admin-product-combobox';
 import { FlightReadDrawer } from './flight-read-drawer';
 import { FlightStatus, reviewsPath } from './flight-control-views';
+import { AutonomyCoverageTable } from './autonomy-coverage-table';
 
 const labels = {
   done: 'Atendido',
@@ -107,6 +108,14 @@ export function FlightCatalogMatrix({ data, page }: { data: FlightCatalog | null
   });
   return (
     <section className="space-y-3">
+      {data.coverage ? (
+        <AutonomyCoverageTable data={data.coverage} />
+      ) : (
+        <FlightStatus>
+          Cobertura dos produtos ativos indisponível. A matriz abaixo inclui somente identidades
+          MMV.
+        </FlightStatus>
+      )}
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <div className="min-w-0">
           <AdminProductCombobox
@@ -200,11 +209,16 @@ export function FlightCatalogMatrix({ data, page }: { data: FlightCatalog | null
                           )}
                           <p>
                             Preço público{' '}
-                            {item.price
-                              ? <>{item.price.currency_code + ' ' + item.price.amount}<MsrpNote value={item.msrp} /></>
-                              : item.priceVerified
-                                ? 'ausente no recorte QA'
-                                : 'indisponível'}
+                            {item.price ? (
+                              <>
+                                {item.price.currency_code + ' ' + item.price.amount}
+                                <MsrpNote value={item.msrp} />
+                              </>
+                            ) : item.priceVerified ? (
+                              'ausente no recorte QA'
+                            ) : (
+                              'indisponível'
+                            )}
                           </p>
                           <p>Revisões pendentes {item.pendingReviews ?? 'indisponíveis'}</p>
                           <p>

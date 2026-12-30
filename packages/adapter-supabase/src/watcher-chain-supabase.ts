@@ -12,6 +12,14 @@ export interface WatcherChainHealth {
   candidates: number;
   plannerHints: number;
   canonicalHandoffs: number;
+  schedule?: {
+    allowed: boolean;
+    autoRun: boolean;
+    frequency: number;
+    nextAt: string | null;
+    timezone: 'America/Sao_Paulo';
+  };
+  analysisAdmission?: string;
 }
 export async function readWatcherChainHealth(client: SupabaseClient): Promise<WatcherChainHealth> {
   assertLegacyServerRuntime();

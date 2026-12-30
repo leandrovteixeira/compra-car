@@ -1,3 +1,7 @@
+## QA · 30/12/2026 · Autonomia e cobertura
+
+Política 701: Watcher ON, autoRun OFF, 4x/dia em São Paulo; próxima janela da captura às 18h locais. Catálogo passa a ler os 52 produtos ativos das marcas habilitadas, incluindo oito sem MMV. Separar Spec preenchida, confirmada, pendente e parcial; jobs COMPLETED não comprovam avanço. RPC privado somente leitura no adapter. Saúde expõe bloqueio de integração financeira da IA Watcher. Não ativar seu orçamento legado US$1/dia. Docs: AUTONOMY_COVERAGE_WEB_QA.md. QA somente; nenhuma mudança em Revisões ou estado canônico.
+
 ## QA · 29/12/2026 · Tabela única de revisões
 
 Layout original restaurado. Investigações e decisões entram na mesma tabela por projeção somente leitura; estados INVESTIGATING/RESOLVED são exclusivos da UX, sem alterar estados canônicos. AGUARDANDO exige gate atual executável. Sem painel separado de investigação. Filtros, ordenação, paginação, dedupe e histórico preservados. Nenhuma migration ou mudança de Planner/Worker/política. Web 9e738980 publicado em QA, healthcheck OK e 24 guards aprovados. Relatório e recibo: docs/agents/REVIEW_TABLE_LIFECYCLE_QA.md. QA somente.

@@ -102,6 +102,26 @@ export function FlightOverviewV2({
                   ? new Date(agent.chain.lastFeedAt).toLocaleString('pt-BR')
                   : 'sem registro'}
                 .
+                {agent.chain.schedule ? (
+                  <>
+                    {' '}
+                    Agenda: {agent.chain.schedule.frequency}x/dia, São Paulo.
+                    {!agent.chain.schedule.autoRun ? ' Somente nas janelas programadas.' : ''}
+                    {agent.chain.schedule.nextAt ? (
+                      <>
+                        {' '}
+                        Próxima janela:{' '}
+                        {new Date(agent.chain.schedule.nextAt).toLocaleString('pt-BR', {
+                          timeZone: 'America/Sao_Paulo',
+                        })}
+                        .
+                      </>
+                    ) : null}
+                  </>
+                ) : null}
+                {agent.chain.analysisAdmission === 'BLOCKED_LEGACY_FINANCIAL_CONTRACT'
+                  ? ' Análise de notícias aguardando integração ao controle financeiro global.'
+                  : ''}
               </p>
             ) : null}
             <dl className="grid grid-cols-2 gap-2">
