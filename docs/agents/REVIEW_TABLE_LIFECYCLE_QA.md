@@ -24,4 +24,6 @@ PENDENTE: inspeção visual interativa, pois o helper de desktop desta sessão p
 
 ## Rollback
 
+Publicado em QA: Web `9e738980e21d152c94be376c769d5ff8e17e2118`, deployment `f48625c6-c54f-4bb9-b1e4-ae1a1114286e` SUCCESS, healthcheck OK. Cadeia de 24 comandos de guard/build aprovada. Fontes reais QA: um finding com decisão humana disponível, 46 investigações e 152 recibos históricos para 111 entidades de decisão. Recibos repetidos são consolidados somente na apresentação; registros originais permanecem intactos. Checkpoints de preservação de 01:14Z e 01:18Z confirmam os mesmos hashes de catálogo, publicações, FIPE, arquivo e política 696, com UNKNOWN16. Recibo e configuração anterior: `review-table-lifecycle-qa-receipt.json`.
+
 Reimplantar Web `0c99c3b964dbcb3d3bfa17c18e9db437a8e6b6a0`, restaurando seu SHA no startup guard e a configuração de build anterior registrada no recibo deste ajuste. Não há rollback de banco. Worker permanece `6df2dec86e3d913b5c7b0de2a77f38b210f64b54`.

@@ -1,6 +1,6 @@
 ## QA · 29/12/2026 · Tabela única de revisões
 
-Layout original restaurado. Investigações e decisões entram na mesma tabela por projeção somente leitura; estados INVESTIGATING/RESOLVED são exclusivos da UX, sem alterar estados canônicos. AGUARDANDO exige gate atual executável. Sem painel separado de investigação. Filtros, ordenação, paginação, dedupe e histórico preservados. Nenhuma migration ou mudança de Planner/Worker/política. Relatório: docs/agents/REVIEW_TABLE_LIFECYCLE_QA.md. QA somente.
+Layout original restaurado. Investigações e decisões entram na mesma tabela por projeção somente leitura; estados INVESTIGATING/RESOLVED são exclusivos da UX, sem alterar estados canônicos. AGUARDANDO exige gate atual executável. Sem painel separado de investigação. Filtros, ordenação, paginação, dedupe e histórico preservados. Nenhuma migration ou mudança de Planner/Worker/política. Web 9e738980 publicado em QA, healthcheck OK e 24 guards aprovados. Relatório e recibo: docs/agents/REVIEW_TABLE_LIFECYCLE_QA.md. QA somente.
 
 ## QA ? 29/12/2026 ? Proje??o reconciliada de revis?es
 
