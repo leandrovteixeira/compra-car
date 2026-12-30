@@ -2716,3 +2716,4 @@ em QA. Recibos finais e plano visual na branch de pipeline, sem aceite completo.
   reuso do produto 1173/MY2027 e replanejamento independente de Spec/Price, sem
   confirmar decisão do operador. Recibos em docs/agents/receipts/S28_FIPE_RECOVERY_QA.json.
 - QA · 29/12/2026: gate universal admite somente revisões com decisão de negócio executável; lacunas permanecem rastreáveis e voltam à investigação existente. Reavaliação após recibo concluído, um caso por chamada e checksums gerados preservam integridade e latência. Fonte/valor/MY/condições/vigência e safeguards financeiros preservados. Spec alias multimarcas condicionado à prova oficial aplicável. Relatório: docs/agents/UNIVERSAL_ACTIONABLE_REVIEW_QA.md.
+- QA · 30/12/2026: contratos privados de recuperação/saúde do Watcher e fachada incremental; recuperação histórica auditada, zero alteração em preços e política 696. docs/agents/WATCHER_RECOVERY_DATABASE_QA.md.
