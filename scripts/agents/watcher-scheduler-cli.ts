@@ -12,6 +12,22 @@ async function main() {
     return;
   }
   if (!env.SUPABASE_SERVER_KEY?.trim()) throw new Error('WATCHER_SCHEDULER_CREDENTIALS_MISSING');
+  if (env.WATCHER_SCHEDULER_CONTRACT === 'RECOVERY_V1') {
+    const client = createLegacySupabaseClient({ url: QA_URL, serverKey: env.SUPABASE_SERVER_KEY });
+    const { data, error } = await client.rpc('qa_watcher_schedule_tick');
+    if (error) throw Error('WATCHER_SCHEDULER_ENQUEUE_FAILED');
+    if (
+      !data ||
+      typeof data.status !== 'string' ||
+      !Number.isSafeInteger(data.inserted) ||
+      data.inserted < 0 ||
+      data.inserted > 4 ||
+      data.aiCalls !== 0
+    )
+      throw Error('WATCHER_SCHEDULER_RECEIPT_INVALID');
+    console.log(JSON.stringify({ ...data, enqueueEnabled: true, contract: 'RECOVERY_V1' }));
+    return;
+  }
   let window: string;
   try {
     window = watcherScheduleWindow(new Date());

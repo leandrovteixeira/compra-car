@@ -16,6 +16,7 @@ beforeEach(() => {
   vi.spyOn(console, 'log').mockImplementation(() => {});
   vi.spyOn(console, 'error').mockImplementation(() => {});
   rpc.mockReset().mockResolvedValue({ data: [], error: null });
+  vi.stubEnv('WATCHER_SCHEDULER_CONTRACT', 'LEGACY');
 });
 afterEach(() => {
   process.exitCode = undefined;
@@ -25,6 +26,22 @@ afterEach(() => {
 });
 
 describe('Watcher scheduler CLI', () => {
+  it('uses bounded recovery admission outside legacy clock slots and exposes a disabled policy', async () => {
+    vi.stubEnv('WATCHER_SCHEDULER_CONTRACT', 'RECOVERY_V1');
+    vi.setSystemTime(new Date('2026-12-30T17:00:00Z'));
+    rpc.mockResolvedValue({
+      data: { status: 'BLOCKED_AGENT_DISABLED', inserted: 0, aiCalls: 0 },
+      error: null,
+    });
+    await import('../watcher-scheduler-cli');
+    await vi.waitFor(() => expect(console.log).toHaveBeenCalledOnce());
+    expect(rpc).toHaveBeenCalledWith('qa_watcher_schedule_tick');
+    expect(JSON.parse(vi.mocked(console.log).mock.calls[0]![0])).toMatchObject({
+      status: 'BLOCKED_AGENT_DISABLED',
+      enqueueEnabled: true,
+      aiCalls: 0,
+    });
+  });
   it('exits normally when SQL denies admission, with the same behavior after restart', async () => {
     for (let restart = 0; restart < 2; restart++) {
       vi.resetModules();

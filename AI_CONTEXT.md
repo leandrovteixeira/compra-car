@@ -2708,3 +2708,6 @@ valuation, Apply, UI, persistência, Supabase e migrations permanecem **PENDENTE
 - Local execution is optional for coding/debugging and is not a third persistent environment.
 - If the target environment cannot be proven, fail closed instead of assuming.
 - Canonical reference: `docs/architecture/decisions/ADR-020-ONLINE-QA-AND-PRODUCTION-ENVIRONMENTS.md`.
+## QA · 30/12/2026 · Watcher Scheduler Recovery
+
+Contrato RECOVERY_V1 usa admissão limitada/deduplicada e recibo de estado atual, mantendo caminho legado. WATCHER=false na política 696 explica o bloqueio; não ativar AI nem contornar controle. Flag enqueue=true confirmada por logs. 19 testes e typecheck dirigidos passaram. Relatório: docs/agents/WATCHER_RECOVERY_SCHEDULER_QA.md.

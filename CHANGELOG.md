@@ -2410,3 +2410,4 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 # Unreleased
 
 - Adiciona o núcleo determinístico e somente leitura do dry-run da matriz de veículos/specs, com transpose por código, parsing conservador, matching normalizado, relatório e testes.
+- QA · 30/12/2026: Scheduler Watcher com contrato de recuperação limitada, dedupe e bloqueio observável; compatibilidade legada, finanças e política 696 preservadas. docs/agents/WATCHER_RECOVERY_SCHEDULER_QA.md.
