@@ -91,3 +91,18 @@ Finanças da captura: zero reservas e US$0 de custo novo desde 18:44 UTC, 16 UNK
 Web e Worker divergentes foram comparados antes da edição; alterações em worktrees isoladas e branches fix/qa-autonomy-coverage-web e fix/qa-autonomy-coverage-audit. Não se mescla toda a árvore divergente para publicar uma correção. Scheduler e Consumer preservam binários/configuração; usam o novo contrato SQL. Nenhuma rota nova de dispatch, novo Worker isolado ou job pago manual.
 
 PENDENTE operacional: coleta natural das 18h locais, integração financeira da IA Watcher, ingestão/análise/candidato/handoff real, evidências faltantes dos 52 produtos, MY inédito e enriquecimento comprovado nas cinco marcas. Não solicitar aprovação por job para contornar esses bloqueios.
+## Recibos finais de release — 19:31 UTC
+
+Worker 03702f24755a9ed9878d1b919cfbc25b611233a1: deployment 285e91d1-d8af-4355-bd4e-2223b910ad3c SUCCESS. Boot real com modo SUPERVISED/gate=true/providerAttempts=0; polling após o boot aproximadamente 1,9–2,1s, claimedJobs=0. AUTHORIZATION_REQUIRED no recibo de boot é a negativa esperada da sonda DEPLOYMENT_WORKER sem job; não comprova exigência de aprovação humana por produto. Nenhum 57014 na amostra pós-boot; não extrapolar para todas as janelas.
+
+Web 07ac5427f750c586ac86377d63cf149419652ff6: deployment ff031db2-fb51-44f3-a90c-8e4f05fb27ac SUCCESS. Boot QA_FLIGHT_START revision=701 mode=SUPERVISED paused=false; Next ready em 473ms; GET /api/health retornou status=ok. Mantidos os guardas anteriores e acrescentados os testes novos ao build de QA.
+
+36 comandos do guarda atual do Worker passaram. 25 guardas locais da Web passaram; pnpm typecheck final passou nos nove pacotes e pnpm build final passou. Lint dirigido dos arquivos alterados passou, inclusive transporte FIPE; arquivos novos/documentos verificados por Prettier passaram. As falhas dos três checks globais descritas acima continuam registradas, sem serem mascaradas.
+
+Consumer real às 19:31:01 UTC: IDLE, compatível com a negativa de agenda fora da janela. RSS público consultado somente para disponibilidade a partir do ambiente local: HTTP200, application/rss+xml, 13.725 caracteres e 20 itens. Não houve ingestão, claim nem IA nessa verificação; ela não comprova conectividade a partir do container Railway.
+
+Comparação final às 19:30 UTC: todos os hashes protegidos iguais aos anteriores (produtos, MMVs, MYs, FIPE, specs, preços publicados, arquivo e política); 16 UNKNOWN. Zero reservas novas e custo novo zero desde 18:44 UTC. Supabase não apresentou issue crítica nas verificações completas de segurança, performance e saúde.
+
+Recibos estruturados: [autonomy-release-qa-receipt.json](autonomy-release-qa-receipt.json). As branches receberam um commit posterior somente de documentação; os SHAs de binários acima são os efetivamente implantados. Fonte configurada anteriormente e seu rollback foram preservados; deploys foram explícitos por SHA. O start da Web exige o SHA deste release, que deve ser ajustado de forma coordenada em qualquer rollout futuro.
+
+Permanece sem aceite integral: análise Watcher com financeiro global, próxima coleta natural às 21 UTC e cadeia externa com enriquecimento nas cinco marcas. As correções não fabricam esses resultados nem habilitam publicação.
