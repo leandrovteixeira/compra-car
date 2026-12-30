@@ -13,7 +13,7 @@ do $guard$ begin
  if md5(pg_get_functiondef('public.qa_watcher_chain_health()'::regprocedure))<>'fd9f8a70cc36b2e43ccc115432a0c3c8' then raise exception 'ROLLBACK_DEFINITION_CHANGED qa_watcher_chain_health';end if;
  if md5(pg_get_functiondef('public.qa_watcher_schedule_contract()'::regprocedure))<>'8b20dbcc3f9552812e6c37d43424cfba' then raise exception 'ROLLBACK_DEFINITION_CHANGED qa_watcher_schedule_contract';end if;
  if md5(pg_get_functiondef('public.qa_watcher_schedule_tick()'::regprocedure))<>'f2fb47a1a108abc645d4c57cb17c4b28' then raise exception 'ROLLBACK_DEFINITION_CHANGED qa_watcher_schedule_tick';end if;
- if md5(pg_get_functiondef('public.watcher_ai_claim_revision()'::regprocedure))<>'a413c4f1c44dfce5ab46e8f9c80b1ecc' then raise exception 'ROLLBACK_DEFINITION_CHANGED watcher_ai_claim_revision';end if;
+ if md5(pg_get_functiondef('public.watcher_ai_claim_revision()'::regprocedure))<>'d86332f0b06896d0af3e5e91072db7ed' then raise exception 'ROLLBACK_DEFINITION_CHANGED watcher_ai_claim_revision';end if;
  if md5(pg_get_functiondef('public.watcher_claim_schedule_job()'::regprocedure))<>'3972ed496077ee15627625c9904fa959' then raise exception 'ROLLBACK_DEFINITION_CHANGED watcher_claim_schedule_job';end if;
  if md5(pg_get_functiondef('public.qa_autonomy_coverage()'::regprocedure))<>'83559dd6dfa6c62c4794c1f6b2af7f5d' then raise exception 'ROLLBACK_DEFINITION_CHANGED qa_autonomy_coverage';end if;
 end $guard$;

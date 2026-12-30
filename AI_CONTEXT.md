@@ -1,5 +1,7 @@
 ## QA · 30/12/2026 · Auditoria de autonomia e cobertura
 
+Fechamento adicional: migration 20261230193532 faz watcher_ai_claim_revision recusar claims sem adaptador financeiro global compatível, inclusive em janela aberta. Não depender apenas da flag OFF do serviço. Coleta RSS independente; zero histórico/finanças reescritos. Regressão SQL e rollback atualizado passaram. Recibo autonomy-watcher-financial-guard-qa.json. Integração financeira continua PENDENTE, sem bypass ou aprovação manual por job.
+
 Política 701 preservada. Watcher ON/autoRun=false/4x usa janelas São Paulo, não os horários UTC antigos. Oito jobs admitidos antes da correção permanecem históricos e aguardam janela atual. IA Watcher ainda bloqueada por contrato financeiro legado incompatível; não ativar US$1/dia nem disparar job pago manual. Migrations compartilhadas de agenda, dirty/checkpoint, dependência Price/Spec, cooldown FIPE e projeção de cobertura aplicadas só QA. 52 ativos, oito sem MMV, 26 MMV sem FIPE, 35 sem MY total (27 com MMV), 20 sem preço publicado/21 sem vigente, 46 sem registro Spec. Quatro coberturas CONFIRMED são parciais; duas PENDING_REVIEW. Jobs concluídos não são êxito. SQL real com rollback e rollback guardado passaram; cadeia externa completa ainda PENDENTE. Relatório, recibos e próximos passos: docs/agents/AUTONOMY_COVERAGE_QA.md. Production/Legacy preservados.
 
 ## QA ? 29/12/2026 ? Proje??o atual de revis?es

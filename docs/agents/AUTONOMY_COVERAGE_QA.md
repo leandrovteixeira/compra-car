@@ -106,3 +106,10 @@ Comparação final às 19:30 UTC: todos os hashes protegidos iguais aos anterior
 Recibos estruturados: [autonomy-release-qa-receipt.json](autonomy-release-qa-receipt.json). As branches receberam um commit posterior somente de documentação; os SHAs de binários acima são os efetivamente implantados. Fonte configurada anteriormente e seu rollback foram preservados; deploys foram explícitos por SHA. O start da Web exige o SHA deste release, que deve ser ajustado de forma coordenada em qualquer rollout futuro.
 
 Permanece sem aceite integral: análise Watcher com financeiro global, próxima coleta natural às 21 UTC e cadeia externa com enriquecimento nas cinco marcas. As correções não fabricam esses resultados nem habilitam publicação.
+## Fechamento do acesso financeiro legado
+
+Migration adicional 20261230193532_qa_watcher_ai_financial_fail_closed aplicada somente em QA. O claim de IA Watcher agora recusa execução mesmo dentro de uma janela válida: o adaptador antigo não faz reserva atômica sob o orçamento global. A proteção não depende apenas de WATCHER_AI_AUTOMATION_ENABLED=false no serviço. Nenhum job/análise/decisão/reserva anterior foi alterado; a coleta RSS mantém sua autorização independente.
+
+O teste SQL final comprovou janela admitida para coleta e zero claims/novos jobs de IA sem preflight global. Regressão das cinco marcas, pausa FIPE e ensaio do rollback atualizado passaram novamente com rollback. Hashes protegidos continuam idênticos. A função publica diagnóstico interno WATCHER_AI_BLOCKED_GLOBAL_FINANCIAL_ADAPTER_REQUIRED; a UX já apresenta o motivo em linguagem administrativa. Não há pedido de aprovação por job como substituto da implementação financeira.
+
+Recibo: [autonomy-watcher-financial-guard-qa.json](autonomy-watcher-financial-guard-qa.json). Continua PENDENTE a integração financeira que permitirá investigações autorizadas. Esta recusa explícita não equivale à recuperação da análise nem ao aceite completo de autonomia.

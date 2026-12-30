@@ -28,6 +28,9 @@ begin
  update public.qa_s28e_windows set last_at=now(),scanned_at=now() where agent='WATCHER';
  c:=public.qa_watcher_schedule_contract();
  if c->>'allowed'<>'true' or c->>'status'<>'ELIGIBLE_SCHEDULE_WINDOW' then raise exception 'WATCHER_WINDOW_NOT_ADMITTED';end if;
+ select count(*) into n from public.watcher_ai_revision_jobs;
+ if exists(select from public.watcher_ai_claim_revision()) or (select count(*) from public.watcher_ai_revision_jobs)<>n
+ then raise exception 'WATCHER_LEGACY_FINANCIAL_PREFLIGHT_BYPASSED';end if;
  c:=public.qa_watcher_schedule_tick();
  if (c->>'inserted')::int not between 0 and 1
  or (public.qa_watcher_schedule_tick()->>'inserted')::int<>0 then raise exception 'WATCHER_WINDOW_REPLAY';end if;
