@@ -36,6 +36,7 @@ export async function executeFlightReview(
   transport: typeof fetch = fetch,
   agent:
     | 'BRAND_CONNECTOR'
+    | 'WATCHER'
     | 'PRODUCT_YEAR'
     | 'MMV_DISCOVERY'
     | 'SPEC_INTELLIGENCE'

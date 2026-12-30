@@ -1,5 +1,9 @@
 import type { createLegacySupabaseClient } from './client';
 type WorkerDb = ReturnType<typeof createLegacySupabaseClient>;
+export async function registerWatcherWorker(db: WorkerDb, boot: string, commit: string) {
+  const { error } = await db.rpc('qa_watcher_register_worker', { p_boot: boot, p_commit: commit });
+  if (error) throw Error('WATCHER_WORKER_REGISTRATION_FAILED');
+}
 export {
   assertRuntimeClaim,
   recordRuntimeFailure,

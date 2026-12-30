@@ -17,7 +17,7 @@ import { runPriceCli } from './run-price';
 import { validatePriceExecutionMode } from './price-source-first-envelope';
 import { runFordSpecDocumentJob } from './ford-spec-document-job';
 import {runJeepSpecSourceJob} from './jeep-spec-source-job';
-import { flightLedger, pollFlightWorker } from '@compra-car/adapter-supabase';
+import { flightLedger, pollFlightWorker, registerWatcherWorker } from '@compra-car/adapter-supabase';
 import { executeFlightReview } from './s28-flight-paid';
 import { assertRuntimeClaim, recordRuntimeFailure, registerRuntimeWorker } from '@compra-car/adapter-supabase';
 import { classifyRuntimeFailure } from '@compra-car/core/agents';
@@ -223,7 +223,7 @@ async function execute(job: JobRow) {
   if (job.input.provider === 'flight-paid') {
     const agent = job.job_type;
     if (!job.claimed_at || (agent !== 'MMV_DISCOVERY' && agent !== 'SPEC_INTELLIGENCE' &&
-        agent !== 'PRICE_INTELLIGENCE' && agent !== 'BRAND_CONNECTOR' && agent !== 'PRODUCT_YEAR'))
+        agent !== 'PRICE_INTELLIGENCE' && agent !== 'BRAND_CONNECTOR' && agent !== 'PRODUCT_YEAR' && agent !== 'WATCHER'))
       throw Error('COST_INVALID_SCOPE');
     const runId = await executeFlightReview(flightLedger(client, job.id, job.claimed_at), env, fetch, agent);
     log(runId ? 'Flight review run ' + runId : 'Flight review failed, see worker diagnostic');
@@ -967,6 +967,9 @@ for (;;) {
   try {
     if (Date.now() - runtimeHeartbeatAt > 60000) {
       await registerRuntimeWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
+      if (env.OPENAI_WATCHER_API_KEY?.trim()) {
+        await registerWatcherWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
+      }
       runtimeHeartbeatAt = Date.now();
     }
     if (recoveryPending) {

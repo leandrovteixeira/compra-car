@@ -2,6 +2,7 @@ import {createLegacySupabaseClient} from '@compra-car/adapter-supabase';
 import {createWatcherQaExecutor,assertWatcherQaTarget,WATCHER_QA_URL} from '@compra-car/adapter-supabase/watcher-qa';
 import {createWatcherFeedTransport,nodeWatcherFeedNetwork} from './watcher-feed-transport';
 import {runWatcherIncremental} from './watcher-incremental';
+import { drainWatcherSchedule } from './watcher-schedule-drain';
 
 type Job={id:string;source_id:string;status:string;window_utc:string};
 async function main(){
@@ -10,10 +11,13 @@ async function main(){
  const env=process.env;
  assertWatcherQaTarget(env);
  const client=createLegacySupabaseClient({url:WATCHER_QA_URL,serverKey:env.SUPABASE_SERVER_KEY!});
- const {data,error}=await client.rpc('watcher_claim_schedule_job');
- if(error)throw new Error('WATCHER_CONSUMER_CLAIM_FAILED');
- const job=(Array.isArray(data)?data[0]:data) as Job|undefined;
- if(!job){console.log(JSON.stringify({status:'IDLE'}));return;}
+ const processed = await drainWatcherSchedule<Job>({
+ claim: async () => {
+  const {data,error}=await client.rpc('watcher_claim_schedule_job');
+  if(error)throw new Error('WATCHER_CONSUMER_CLAIM_FAILED');
+  return ((Array.isArray(data)?data[0]:data) as Job|undefined) ?? null;
+ },
+ consume: async (job) => {
  if(job.source_id!=='motor1-br-pilot'||job.status!=='RUNNING')throw new Error('WATCHER_CONSUMER_INVALID_JOB');
  let success=false,code:string|null=null;
  try{
@@ -35,6 +39,9 @@ async function main(){
  });
  if(finished.error||finished.data!==true)throw new Error('WATCHER_CONSUMER_FINISH_FAILED');
  if(!success)throw new Error(code??'WATCHER_CONSUMER_FAILED');
+ },
+ });
+ console.log(JSON.stringify({status:processed?'DRAINED':'IDLE',processed,maximumJobs:4,providerCalls:0}));
 }
 main().catch(err=>{console.error(err instanceof Error&&/^WATCHER_[A-Z_]+$/.test(err.message)?
  err.message:'WATCHER_CONSUMER_BLOCKED');process.exitCode=1;});
