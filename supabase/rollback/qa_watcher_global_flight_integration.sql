@@ -4,7 +4,7 @@ begin;
 select pg_advisory_xact_lock(hashtextextended('qa_s28e_claim',0));
 do $guard$ begin
  if exists(select from public.agent_jobs where job_type='WATCHER' and status='RUNNING') then raise exception 'DRAIN_WATCHER_BEFORE_ROLLBACK';end if;
- if md5(pg_get_functiondef('public.qa_runtime_planning_policy(qa_execution_policy_revisions)'::regprocedure))<>'73a281078b0bfef083f0a5f6bf1dff59' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_runtime_planning_policy';end if;
+ if md5(pg_get_functiondef('public.qa_runtime_planning_policy(qa_execution_policy_revisions)'::regprocedure))<>'072a6ad045b277db02bb8cb7b27d71ce' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_runtime_planning_policy';end if;
  if md5(pg_get_functiondef('public.qa_s28_flight_checkpoint(uuid,timestamp with time zone,jsonb)'::regprocedure))<>'5ffe60a192d1b71ce866b00dc3bd25a3' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_s28_flight_checkpoint';end if;
  if md5(pg_get_functiondef('public.qa_s28_flight_finish(uuid,timestamp with time zone,jsonb)'::regprocedure))<>'2ab33b5b4dca0ed9bfcf03f85e34b94e' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_s28_flight_finish';end if;
  if md5(pg_get_functiondef('public.qa_s28_flight_match(qa_execution_policy_revisions,agent_jobs,boolean)'::regprocedure))<>'f50b9426a09d8f2fcac4be26f828b4c4' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_s28_flight_match';end if;

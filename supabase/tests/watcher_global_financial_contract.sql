@@ -12,6 +12,8 @@ begin
  perform public.qa_runtime_register_worker(boot,repeat('a',40));
  perform public.qa_watcher_register_worker(boot,repeat('a',40));
  if not public.qa_runtime_worker_ready('WATCHER_FLIGHT_V1') then raise exception 'CAPABILITY_REQUIRED';end if;
+ -- Establish the negative fixture explicitly, even when this regression runs during a real window.
+ update public.qa_s28e_windows set last_at=now()-interval '2 hours',scanned_at=now()-interval '2 hours' where agent='WATCHER';
  perform public.qa_watcher_flight_plan(p);
  if exists(select from public.agent_jobs where job_type='WATCHER' and created_at>=now()) then raise exception 'OUTSIDE_WINDOW_ADMISSION';end if;
  update public.qa_s28e_windows set last_at=now(),scanned_at=now() where agent='WATCHER';
