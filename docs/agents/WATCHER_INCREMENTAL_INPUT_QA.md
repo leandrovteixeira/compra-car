@@ -16,6 +16,8 @@ Watcher: migration `20261230172146_qa_watcher_recovery_contract` adiciona saúde
 
 A recuperação histórica reaproveitou análises concluídas sobre revisões atuais, com nomes e trechos literais, mercado BR e ausência de incerteza. Resultado real: 42 propostas OBSERVED, 50 evidências MENTION, zero identidades canônicas e zero chamadas pagas. O replay criou zero propostas/evidências adicionais. Eventuais versões comerciais ficam como propostas na evidência, nunca como MMVs inventados. Tudo depende de validação humana. Candidatos reconhecidos reutilizam identidades existentes por meio do contrato canônico.
 
+As migrations complementares 20261230174823 e 20261230175314 ligam conclusões futuras de análise à mesma recuperação. Erro de projeção preserva a análise concluída e registra pendência observável, ordenada pelo recibo mais recente. O teste de ciclo admitido passou integralmente em transação revertida, com uma política de fixture sem efeito fora da transação. Não houve ativação real de WATCHER, HTTP nem execução paga nesse teste.
+
 Saúde do Watcher considera freshness da coleta e análise, notícias, revisões, propostas e vínculos encaminhados. Com WATCHER=false, mostra bloqueio e condição de recuperação, sem sinal verde por heartbeat antigo.
 
 ## Pendências explícitas
@@ -31,6 +33,8 @@ A migration `20261230173454_qa_incremental_identity_entry` expõe somente a fach
 Web: typecheck 9/9 e build passaram, assim como os 25 comandos da cadeia completa de guards. Adapter canônico: quatro testes. Backlog global: lint com 55 avisos preexistentes; core com 1145 testes aprovados e nove falhas fora do escopo (incluindo timeouts); formatador com 218 arquivos fora do padrão. Lint dirigido encontrou apenas quatro avisos preexistentes de img nos componentes reutilizados, zero erros. Formatação dos arquivos alterados passou. Scheduler: typecheck e build globais passaram; core com 1324 aprovados/oito falhas e formatação com 233 arquivos de backlog. Não são declarados como sucesso os checks globais que falharam.
 
 ## Validação e rollback
+
+Publicado em QA: Web `fffffa398140ce2cff788bf030447d00f276573b`, deployment `4640ba9a-008c-41d6-ae91-9cdbd4c4c770` SUCCESS e healthcheck OK; Scheduler `54471b2cfa40ef15d537f0d94cc99acc9bdb9454`, deployment `c79bf095-ac4b-49ac-b706-0a58c9f7da30` SUCCESS. Execução natural em 30/12 às 17:50:35UTC registrou BLOCKED_AGENT_DISABLED, inserted=0 e aiCalls=0. A retomada real de coleta/AI não é declarada concluída enquanto a política mantiver WATCHER=false. Arcfox preservado integralmente e zero novas reservas/despesa no intervalo financeiro auditado. Recibo: `watcher-incremental-qa-receipt.json`.
 
 SQL real em QA com rollback: MM, MMV sem MY, idempotência, dedupe, produto privado posterior, sinal de reconciliação e preservação de preço/política. Web dirigido: 38 testes de cadastro/seletor/compatibilidade e 13 de saúde/entrada/escopo passaram; adapter canônico: três testes; Scheduler: 19 testes. Typecheck do monorepo passou 9/9. Comandos globais lint/test/format/build executados; falhas preexistentes e recibos finais serão registrados no recibo deste marco.
 

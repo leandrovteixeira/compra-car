@@ -1,0 +1,216 @@
+{
+  "scope": "QA_ONLY",
+  "web": {
+    "commit": "fffffa398140ce2cff788bf030447d00f276573b",
+    "deployment": "4640ba9a-008c-41d6-ae91-9cdbd4c4c770",
+    "status": "SUCCESS",
+    "health": "ok"
+  },
+  "scheduler": {
+    "commit": "54471b2cfa40ef15d537f0d94cc99acc9bdb9454",
+    "deployment": "c79bf095-ac4b-49ac-b706-0a58c9f7da30",
+    "status": "SUCCESS",
+    "pollCron": "*/5 * * * *",
+    "sourceWindowsUTC": [
+      11,
+      23
+    ],
+    "enqueueEnabled": true,
+    "realExecutionAt": "2026-12-30T17:50:35.989Z",
+    "realExecutionStatus": "BLOCKED_AGENT_DISABLED",
+    "inserted": 0,
+    "aiCalls": 0
+  },
+  "unchangedServices": {
+    "agentWorker": "6df2dec86e3d913b5c7b0de2a77f38b210f64b54",
+    "watcherConsumer": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+    "watcherAi": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86"
+  },
+  "migrations": [
+    "20261230172146",
+    "20261230173454",
+    "20261230174823",
+    "20261230175314"
+  ],
+  "rootCause": {
+    "enqueueFlagIsRootCause": false,
+    "policyDisabled": true,
+    "legacyFlightWindowMissing": true,
+    "legacyAiForcedOff": true,
+    "historicalAnalysisNotMaterialized": true
+  },
+  "historicalRecovery": {
+    "status": "RECOVERED_REVIEW_ONLY",
+    "aiCalls": 0,
+    "canonicalWrites": 0,
+    "evidenceAttached": 50,
+    "candidatesCreated": 42
+  },
+  "replay": {
+    "status": "RECOVERED_REVIEW_ONLY",
+    "aiCalls": 0,
+    "canonicalWrites": 0,
+    "evidenceAttached": 0,
+    "candidatesCreated": 0
+  },
+  "missedWindows": {
+    "missing_windows": 33,
+    "first_missing": "2026-12-12 23:00:00+00",
+    "last_missing": "2026-12-30 11:00:00+00"
+  },
+  "sourceCountsBefore": {
+    "ai": [
+      {
+        "count": 309,
+        "state": "COMPLETED"
+      },
+      {
+        "count": 39,
+        "state": "FAILED"
+      }
+    ],
+    "jobs": [
+      {
+        "count": 97,
+        "status": "COMPLETED",
+        "last_window": "2026-12-14T11:00:00+00:00",
+        "last_created": "2026-12-14T11:03:21.484906+00:00"
+      }
+    ],
+    "models": 23,
+    "articles": 374,
+    "products": [
+      {
+        "id": 1296,
+        "brand": "BAIC",
+        "model": "Arcfox T1",
+        "mmv_id": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+        "segment": null,
+        "version": "PRO",
+        "is_active": true,
+        "is_public": false,
+        "created_at": "2026-12-23T14:36:30.898945",
+        "model_year": 2027,
+        "updated_at": "2026-12-23T14:36:30.898945",
+        "production_year": null,
+        "renavam_reference": null
+      },
+      {
+        "id": 1297,
+        "brand": "BAIC",
+        "model": "Arcfox T1",
+        "mmv_id": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+        "segment": null,
+        "version": "MAX",
+        "is_active": true,
+        "is_public": false,
+        "created_at": "2026-12-23T14:36:37.568374",
+        "model_year": 2027,
+        "updated_at": "2026-12-23T14:36:37.568374",
+        "production_year": null,
+        "renavam_reference": null
+      }
+    ],
+    "revisions": 381,
+    "candidates": 0,
+    "intelligence": 0
+  },
+  "preservation": {
+    "at": "2026-12-30T17:54:06.310572+00:00",
+    "policy": "de17754455b34d9d036713fbc6553e49",
+    "products": "559547b0f1f696ae42ff59ba05f2103f",
+    "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+    "unknownCount": 16,
+    "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+    "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+    "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+    "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+    "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+  },
+  "finance": {
+    "at": "2026-12-30 17:42:12.346466+00",
+    "new_reservations": 0,
+    "actual_usd": "0",
+    "unknown_count": 16,
+    "send_checks": null
+  },
+  "arcfoxUnchanged": true,
+  "arcfox": [
+    {
+      "productId": 1296,
+      "isActive": true,
+      "isPublic": false,
+      "priceId": 2808,
+      "amount": 129900,
+      "status": "published",
+      "startsOn": "2026-12-23",
+      "endsOn": "2026-12-31",
+      "lockVersion": 2
+    },
+    {
+      "productId": 1297,
+      "isActive": true,
+      "isPublic": false,
+      "priceId": 2809,
+      "amount": 139900,
+      "status": "published",
+      "startsOn": "2026-12-23",
+      "endsOn": "2026-12-31",
+      "lockVersion": 2
+    }
+  ],
+  "policyPreserved": {
+    "version": 696,
+    "mode": "SUPERVISED",
+    "dayUsd": 0.1,
+    "monthUsd": 10,
+    "globalSlots": 1,
+    "agentDayUsd": 0.1,
+    "watcher": false
+  },
+  "validation": {
+    "sqlRealRollback": "PASS",
+    "incrementalServiceRole": "PASS",
+    "watcherHealthServiceRole": "PASS",
+    "admittedCycleAndProjectionFailureRollback": "PASS",
+    "rollbackRehearsal": "PASS",
+    "webTargetedTests": 38,
+    "watcherAndScopeTargetedTests": 13,
+    "canonicalAdapterTests": 4,
+    "schedulerTests": 19,
+    "typecheck": "9/9",
+    "webBuild": "PASS",
+    "schedulerBuild": "PASS",
+    "webGuardChain": 25,
+    "globalFailures": "Pre-existing lint/format/core failures documented",
+    "visual": "PENDING_HELPER_UNAVAILABLE"
+  },
+  "pending": [
+    "User decision on preserving 696 versus restricted Watcher activation",
+    "Real missed-window collection and paid-AI admission/execution remain blocked while Watcher OFF",
+    "Current RSS does not reconstruct absent historical news"
+  ],
+  "noAutomaticIdentityOrVehiclePublication": true,
+  "finalControlAudit": {
+    "at": "2026-12-30 17:57:54.371821+00",
+    "new_reservations": 0,
+    "actual_usd": "0",
+    "unknown_count": 16,
+    "policy_version": 696,
+    "watcher_enabled": false,
+    "schedule_jobs": 97,
+    "candidates": 42,
+    "leaked_test_models": 0
+  },
+  "finalRollback": "PASS_WITH_HANDOFF_AND_RECEIPT_ORDER",
+  "realNaturalSchedulerLog": {
+    "at": "2026-12-30T17:50:35.989Z",
+    "status": "BLOCKED_AGENT_DISABLED",
+    "enqueueEnabled": true,
+    "inserted": 0,
+    "aiCalls": 0,
+    "policyVersion": 696
+  },
+  "financialIntervalStart": "2026-12-30T17:00:00Z",
+  "productionAndLegacyUntouched": true
+}
