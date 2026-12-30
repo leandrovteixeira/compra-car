@@ -1,7 +1,29 @@
 import { describe, expect, it, vi } from 'vitest';
-import { readFipeJson } from '../fipe-agent-pilot';
+import { fipeRetryAfter, readFipeJson } from '../fipe-agent-pilot';
+import { classifyRuntimeFailure } from '@compra-car/core/agents';
 
 describe('bounded FIPE transport', () => {
+  it('persists Retry-After for shared job backoff without another HTTP call', async () => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(null, { status: 429, headers: { 'retry-after': '7200' } }));
+    const error = await readFipeJson('/cars/brands', { count: 0, max: 25 }, fetcher).catch(
+      (failure: unknown) => failure,
+    );
+    expect(classifyRuntimeFailure(error)).toMatchObject({
+      code: 'FIPE_RATE_LIMITED',
+      failureClass: 'SOURCE_UNAVAILABLE',
+      recovery: 'SHARED_SOURCE_COOLDOWN',
+      retryAfterMs: 7200000,
+    });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(fipeRetryAfter(null)).toBe(3600000);
+    expect(fipeRetryAfter('0')).toBe(60000);
+    expect(fipeRetryAfter('999999')).toBe(86400000);
+    expect(
+      fipeRetryAfter('Wed, 30 Dec 2026 20:00:00 GMT', Date.parse('2026-12-30T19:00:00Z')),
+    ).toBe(3600000);
+  });
   it('retries one transient GET and accounts for both attempts', async () => {
     const fetcher = vi
       .fn<typeof fetch>()

@@ -115,13 +115,20 @@ export function fipeVersionEvidence(version:string,label:string,fuel=''):{
   partial:descriptorMatches&&transmissionMatches&&engineMatches&&trimMatches};
 }
 class FipeReadError extends Error {
-  constructor(code: string, readonly retryable = false) {
+  constructor(code: string, readonly retryable = false, readonly retryAfterMs?: number) {
     super(code);
   }
 }
 
 const transientHttp = new Set([502, 503, 504]);
 const transientNetwork = new Set(['ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT']);
+
+export function fipeRetryAfter(value: string | null, now = Date.now()): number {
+  const delay = value && /^\d+$/u.test(value.trim())
+    ? Number(value) * 1000
+    : value ? Date.parse(value) - now : NaN;
+  return Number.isFinite(delay) ? Math.min(86400000, Math.max(60000, delay)) : 3600000;
+}
 
 async function readOnce(path: string, transport: typeof fetch) {
   const signal = AbortSignal.timeout(15000);
@@ -141,6 +148,7 @@ async function readOnce(path: string, transport: typeof fetch) {
     throw new FipeReadError(
       response.status === 429 ? 'FIPE_RATE_LIMITED' : 'FIPE_HTTP_' + response.status,
       transientHttp.has(response.status),
+      response.status === 429 ? fipeRetryAfter(response.headers.get('retry-after')) : undefined,
     );
   }
   try {

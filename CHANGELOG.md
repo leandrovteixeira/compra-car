@@ -1,3 +1,5 @@
+- QA · 30/12/2026: agenda Watcher compartilhada respeita política 701, autoRun e quatro janelas locais; sinal de alteração e checkpoints cobrem MM/preço/Spec/snapshot. Remove pré-requisito FIPE artificial de Price/Spec, classifica 429 com cooldown compartilhado e expõe cobertura somente leitura dos 52 produtos. Validações, história e finanças preservadas; lacunas/aceite externo pendentes documentados em docs/agents/AUTONOMY_COVERAGE_QA.md.
+
 - QA ? 29/12/2026: proje??o de investiga??es usa contrato reconciliado ao vivo; di?rio somente hist?rico. Auditoria de todas as entidades eleg?veis e SQL com rollback, fun??es de integridade intactas. docs/agents/LIVE_REVIEW_PROJECTION_QA.md.
 
 - QA · 29/12/2026: Price recupera aplicabilidade de MY em evidências oficiais complementares, mantém o finding e permite confirmação inline e rejeição sem MY. Worker2312f27/Web b7dd9dd em QA; H6 1165 recuperado para MY2027 sem publicação automática. Admissão limitada por ciclo elimina timeout observado, mantendo controles financeiros. SQL operacional/rollback validados; recibos em docs/agents/PRICE_MY_APPLICABILITY_QA.md.

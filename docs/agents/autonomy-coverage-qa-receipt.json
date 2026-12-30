@@ -1,0 +1,2621 @@
+{
+  "scope": "QA_ONLY",
+  "policyVersion": 701,
+  "observedAt": "2026-12-30T19:15:20.749702+00:00",
+  "total": 52,
+  "claim": "Coverage facts and current contracts; no new enrichment inferred from completed jobs.",
+  "baseline": [
+    {
+      "brand": "BAIC",
+      "active": 2,
+      "no_mmv": 0,
+      "no_fipe": 0,
+      "no_my": 0,
+      "no_published_price": 0
+    },
+    {
+      "brand": "GWM",
+      "active": 10,
+      "no_mmv": 2,
+      "no_fipe": 7,
+      "no_my": 9,
+      "no_published_price": 5
+    },
+    {
+      "brand": "JEEP",
+      "active": 22,
+      "no_mmv": 6,
+      "no_fipe": 13,
+      "no_my": 19,
+      "no_published_price": 6
+    },
+    {
+      "brand": "KIA",
+      "active": 2,
+      "no_mmv": 0,
+      "no_fipe": 0,
+      "no_my": 0,
+      "no_published_price": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "active": 16,
+      "no_mmv": 0,
+      "no_fipe": 6,
+      "no_my": 7,
+      "no_published_price": 9
+    }
+  ],
+  "specBaseline": [
+    {
+      "brand": "BAIC",
+      "active": 2,
+      "coverage_records": 2,
+      "no_coverage_record": 0,
+      "statuses": [
+        "CONFIRMED"
+      ],
+      "has_spec_values": 2
+    },
+    {
+      "brand": "GWM",
+      "active": 10,
+      "coverage_records": 0,
+      "no_coverage_record": 10,
+      "statuses": [
+        null
+      ],
+      "has_spec_values": 10
+    },
+    {
+      "brand": "JEEP",
+      "active": 22,
+      "coverage_records": 2,
+      "no_coverage_record": 20,
+      "statuses": [
+        "PENDING_REVIEW",
+        null
+      ],
+      "has_spec_values": 21
+    },
+    {
+      "brand": "KIA",
+      "active": 2,
+      "coverage_records": 2,
+      "no_coverage_record": 0,
+      "statuses": [
+        "CONFIRMED"
+      ],
+      "has_spec_values": 2
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "active": 16,
+      "coverage_records": 0,
+      "no_coverage_record": 16,
+      "statuses": [
+        null
+      ],
+      "has_spec_values": 16
+    }
+  ],
+  "products": [
+    {
+      "id": 1297,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "BAIC",
+      "model": "Arcfox T1",
+      "version": "MAX",
+      "model_year": 2027,
+      "spec_values": 33,
+      "current_price": true,
+      "spec_coverage": {
+        "reason": "PARTIAL_OFFICIAL_VERSION_FEATURES",
+        "status": "CONFIRMED",
+        "pending": 0,
+        "confirmed": 33,
+        "inherited": 0
+      },
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1297/edit",
+      "nextSteps": [
+        "COMPLETAR_COBERTURA_SPEC_PARCIAL"
+      ]
+    },
+    {
+      "id": 1296,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "BAIC",
+      "model": "Arcfox T1",
+      "version": "PRO",
+      "model_year": 2027,
+      "spec_values": 33,
+      "current_price": true,
+      "spec_coverage": {
+        "reason": "PARTIAL_OFFICIAL_VERSION_FEATURES",
+        "status": "CONFIRMED",
+        "pending": 0,
+        "confirmed": 33,
+        "inherited": 0
+      },
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1296/edit",
+      "nextSteps": [
+        "COMPLETAR_COBERTURA_SPEC_PARCIAL"
+      ]
+    },
+    {
+      "id": 1166,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H6",
+      "version": "19 1.5 TGDI PHEV DHT",
+      "model_year": 2027,
+      "spec_values": 171,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1166/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1165,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H6",
+      "version": "2 1.5 TGDI HEV DHT",
+      "model_year": 2027,
+      "spec_values": 168,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1165/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1172,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H6",
+      "version": "35 1.5 TGDI PHEV DHT",
+      "model_year": 2027,
+      "spec_values": 176,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1172/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1109,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H6",
+      "version": "GT 1.5 TGDI PHEV DHT",
+      "model_year": 2026,
+      "spec_values": 178,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1109/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1168,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H6",
+      "version": "One 1.5 TGDI HEV DHT",
+      "model_year": 2027,
+      "spec_values": 165,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1168/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1167,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Haval H9",
+      "version": "Exclusive 2.4 TD AT",
+      "model_year": 2027,
+      "spec_values": 158,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1167/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1123,
+      "mm": true,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Ora 03",
+      "version": "EV58",
+      "model_year": 2027,
+      "spec_values": 145,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "REVIEW_REQUIRED",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "9c503ab5-33c1-43cb-a51f-db6973e3fbc7",
+        "reason": "OFFICIAL_EVIDENCE_DOES_NOT_ESTABLISH_LEGACY_TRIM",
+        "outcome": "REVIEW_REQUIRED",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1123/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1173,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "GWM",
+      "model": "Ora 5",
+      "version": "BEV58",
+      "model_year": 2027,
+      "spec_values": 151,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1173/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1203,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Tank",
+      "version": "300HT",
+      "model_year": 2027,
+      "spec_values": 178,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "a4a7b664-ac68-44b0-991e-d61c05716fb7",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1203/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1213,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "GWM",
+      "model": "Wey 07",
+      "version": "PHEV AWD",
+      "model_year": 2027,
+      "spec_values": 51,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1213/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1132,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Commander",
+      "version": "Blackhawk Hurricane 2.0 TGDI AT 4x4",
+      "model_year": 2027,
+      "spec_values": 157,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1132/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1129,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Commander",
+      "version": "Limited 1.3 TGDI AT MHEV",
+      "model_year": 2027,
+      "spec_values": 158,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1129/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1128,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Commander",
+      "version": "Longitude 1.3 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 142,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1128/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1130,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Commander",
+      "version": "Overland 1.3 TGDI AT MHEV",
+      "model_year": 2027,
+      "spec_values": 163,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1130/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 964,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Commander",
+      "version": "Overland Hurricane 2.0 TGDI AT 4x4",
+      "model_year": 2025,
+      "spec_values": 156,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/964/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1063,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Blackhawk 2.0 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 157,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1063/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1240,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "BLACKHAWK HURRICANE FLEX 2027",
+      "model_year": 2027,
+      "spec_values": 42,
+      "current_price": false,
+      "spec_coverage": {
+        "reason": "VERIFIED_RASTER_ALL_PAGE_REGIONS",
+        "status": "PENDING_REVIEW",
+        "pending": 28,
+        "confirmed": 42,
+        "inherited": 0
+      },
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1240/edit",
+      "nextSteps": [
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "CONCLUIR_REVISAO_DE_SPEC_COM_EVIDENCIA"
+      ]
+    },
+    {
+      "id": 616,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Limited 1.3 TGDI AT",
+      "model_year": 2025,
+      "spec_values": 151,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/616/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1061,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Longitude 1.3 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 143,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1061/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1239,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": true,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "LONGITUDE FLEX 2027",
+      "model_year": 2027,
+      "spec_values": 3,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1239/edit",
+      "nextSteps": [
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1354,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "LONGITUDE NIGHT EAGLE MHEV 2027",
+      "model_year": 2027,
+      "spec_values": 0,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1354/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 901,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Overland 2.0 TGDI AT",
+      "model_year": 2025,
+      "spec_values": 149,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/901/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1062,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Serie S 1.3 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 159,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1062/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1241,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "SERIE S MHEV 2027",
+      "model_year": 2027,
+      "spec_values": 43,
+      "current_price": false,
+      "spec_coverage": {
+        "reason": "VERIFIED_RASTER_ALL_PAGE_REGIONS",
+        "status": "PENDING_REVIEW",
+        "pending": 25,
+        "confirmed": 43,
+        "inherited": 0
+      },
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1241/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "CONCLUIR_REVISAO_DE_SPEC_COM_EVIDENCIA"
+      ]
+    },
+    {
+      "id": 1060,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "Sport 1.3 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 128,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1060/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1238,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": true,
+      "brand": "Jeep",
+      "model": "Compass",
+      "version": "SPORT FLEX 2027",
+      "model_year": 2027,
+      "spec_values": 2,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1238/edit",
+      "nextSteps": [
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1124,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Altitude 1.3 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 120,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "8ca08e94-c8d1-488b-a82c-3614582b4371",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1124/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1125,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Longitude 1.3 TGDI AT MHEV",
+      "model_year": 2027,
+      "spec_values": 130,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "be49c2ed-abff-4936-8268-86900c7842ce",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1125/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1126,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Sahara 1.3 TGDI AT MHEV",
+      "model_year": 2027,
+      "spec_values": 141,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "f8aa4840-354d-437a-9a48-cf21aa0a4de5",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1126/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1054,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Sport 1.3 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 107,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "9d8452cd-01cc-471e-9366-5120d75928c7",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1054/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1058,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Trailhawk 1.3 TGDI AT 4x4",
+      "model_year": 2026,
+      "spec_values": 128,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "e427dab5-bc85-4e86-ac02-30c1fda49c82",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1058/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1127,
+      "mm": false,
+      "my": false,
+      "mmv": false,
+      "fipe": false,
+      "brand": "Jeep",
+      "model": "Renegade",
+      "version": "Willys 1.3 TGDI AT 4x4",
+      "model_year": 2027,
+      "spec_values": 135,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "AWAITING_SOURCE",
+      "identity_retry_at": "2026-12-30T21:00:00+00:00",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": "2026-12-30T21:00:00+00:00",
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": {
+        "jobId": "3bf95214-a46e-4c3e-a14f-d2dff4b3d79e",
+        "reason": "NO_OFFICIAL_IDENTITY_EVIDENCE",
+        "outcome": "AWAITING_SOURCE",
+        "nextAt": "2026-12-30T21:00:00+00:00"
+      },
+      "manualUrl": "/admin/products/1127/edit",
+      "nextSteps": [
+        "VINCULAR_OU_CANONICALIZAR_MMV_COM_EVIDENCIA",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1234,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "Kia",
+      "model": "Niro",
+      "version": "EX",
+      "model_year": 2027,
+      "spec_values": 86,
+      "current_price": true,
+      "spec_coverage": {
+        "reason": "PARTIAL_OFFICIAL_VERSION_FEATURES",
+        "status": "CONFIRMED",
+        "pending": 0,
+        "confirmed": 86,
+        "inherited": 0
+      },
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1234/edit",
+      "nextSteps": [
+        "COMPLETAR_COBERTURA_SPEC_PARCIAL"
+      ]
+    },
+    {
+      "id": 1233,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "Kia",
+      "model": "Niro",
+      "version": "SX PRESTIGE",
+      "model_year": 2027,
+      "spec_values": 92,
+      "current_price": true,
+      "spec_coverage": {
+        "reason": "PARTIAL_OFFICIAL_VERSION_FEATURES",
+        "status": "CONFIRMED",
+        "pending": 0,
+        "confirmed": 92,
+        "inherited": 0
+      },
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1233/edit",
+      "nextSteps": [
+        "COMPLETAR_COBERTURA_SPEC_PARCIAL"
+      ]
+    },
+    {
+      "id": 1221,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Nivus",
+      "version": "Comfortline 1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 116,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1221/edit",
+      "nextSteps": [
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1223,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Nivus",
+      "version": "GTS 1.4 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 131,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1223/edit",
+      "nextSteps": [
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1222,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Nivus",
+      "version": "Highline 1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 123,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1222/edit",
+      "nextSteps": [
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1220,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Nivus",
+      "version": "Sense 1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 105,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1220/edit",
+      "nextSteps": [
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1209,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "T-Cross",
+      "version": "1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 113,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1209/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1210,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "T-Cross",
+      "version": "Comfortline 1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 126,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1210/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1212,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "T-Cross",
+      "version": "Extreme 1.4 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 127,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1212/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1211,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "T-Cross",
+      "version": "Highline 1.4 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 127,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1211/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1208,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "T-Cross",
+      "version": "Sense 1.0 TGDI AT",
+      "model_year": 2027,
+      "spec_values": 103,
+      "current_price": false,
+      "spec_coverage": null,
+      "published_price": false,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1208/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "INVESTIGAR_FONTE_COMERCIAL_PRESERVANDO_MY_E_VIGENCIA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1082,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Taos",
+      "version": "Comfortline 1.4 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 132,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1082/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1083,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Taos",
+      "version": "Highline 1.4 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 137,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1083/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1073,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Tera",
+      "version": "1.0 MPI MT",
+      "model_year": 2026,
+      "spec_values": 93,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1073/edit",
+      "nextSteps": [
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1074,
+      "mm": true,
+      "my": false,
+      "mmv": true,
+      "fipe": false,
+      "brand": "VW",
+      "model": "Tera",
+      "version": "1.0 TGDI MT",
+      "model_year": 2026,
+      "spec_values": 98,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": "EXACT_MATCH",
+      "identity_retry_at": "infinity",
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "IDENTITY_OR_MY_REQUIRED",
+        "reason": "IDENTITY_OR_MY_REQUIRED",
+        "recovery": "CANONICAL_MMV_AND_MY_CONFIRMATION"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1074/edit",
+      "nextSteps": [
+        "FIPE_SECONDARY_DISCOVERY_OR_OPERATOR_REFERENCE",
+        "CONFIRMAR_MY_COM_FONTE_OFICIAL_OU_FIPE_VALIDADA",
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1075,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Tera",
+      "version": "Comfort 1.0 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 104,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1075/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1076,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Tera",
+      "version": "High 1.0 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 115,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1076/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    },
+    {
+      "id": 1143,
+      "mm": true,
+      "my": true,
+      "mmv": true,
+      "fipe": true,
+      "brand": "VW",
+      "model": "Tiguan",
+      "version": "R-Line 2.0 TGDI AT",
+      "model_year": 2026,
+      "spec_values": 166,
+      "current_price": true,
+      "spec_coverage": null,
+      "published_price": true,
+      "identity_outcome": null,
+      "identity_retry_at": null,
+      "scheduled_reassessment_at": "2026-12-30T21:00:00+00:00",
+      "identityRetryAt": null,
+      "specContract": {
+        "state": "AWAITING_SOURCE",
+        "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+        "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+      },
+      "identityReceipt": null,
+      "manualUrl": "/admin/products/1143/edit",
+      "nextSteps": [
+        "VALIDAR_COBERTURA_SPEC_EM_FONTE_APLICAVEL"
+      ]
+    }
+  ],
+  "sevenDayAgentActivity": [
+    {
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "BAIC",
+      "jobs": 75,
+      "completed_jobs": 72,
+      "addressed_mmv": 2,
+      "completed_run_receipts": 72,
+      "outcomes": null,
+      "failures": [
+        "FIPE_RATE_LIMITED"
+      ]
+    },
+    {
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "BAIC",
+      "jobs": 52,
+      "completed_jobs": 52,
+      "addressed_mmv": 2,
+      "completed_run_receipts": 52,
+      "outcomes": [
+        "RESOLVED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRODUCT_YEAR",
+      "brand": "BAIC",
+      "jobs": 1,
+      "completed_jobs": 1,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 1,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SOURCE_MONITOR",
+      "brand": "BAIC",
+      "jobs": 32,
+      "completed_jobs": 32,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 0,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "BAIC",
+      "jobs": 5,
+      "completed_jobs": 5,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 5,
+      "outcomes": [
+        "SOURCE_OUTCOME_RECORDED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "BRAND_CONNECTOR",
+      "brand": "GWM",
+      "jobs": 1,
+      "completed_jobs": 1,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 1,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "jobs": 47,
+      "completed_jobs": 31,
+      "addressed_mmv": 8,
+      "completed_run_receipts": 31,
+      "outcomes": null,
+      "failures": [
+        "FIPE_RATE_LIMITED"
+      ]
+    },
+    {
+      "job_type": "MMV_DISCOVERY",
+      "brand": "GWM",
+      "jobs": 26,
+      "completed_jobs": 26,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 26,
+      "outcomes": [
+        "AWAITING_SOURCE",
+        "REVIEW_REQUIRED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "jobs": 1,
+      "completed_jobs": 1,
+      "addressed_mmv": 1,
+      "completed_run_receipts": 1,
+      "outcomes": [
+        "BLOCKED_SOURCE"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "jobs": 8,
+      "completed_jobs": 8,
+      "addressed_mmv": 8,
+      "completed_run_receipts": 8,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SOURCE_MONITOR",
+      "brand": "GWM",
+      "jobs": 33,
+      "completed_jobs": 32,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 0,
+      "outcomes": null,
+      "failures": [
+        "AGENT_JOB_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "GWM",
+      "jobs": 15,
+      "completed_jobs": 15,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 15,
+      "outcomes": [
+        "SOURCE_OUTCOME_RECORDED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "JEEP",
+      "jobs": 117,
+      "completed_jobs": 95,
+      "addressed_mmv": 14,
+      "completed_run_receipts": 95,
+      "outcomes": null,
+      "failures": [
+        "FIPE_RATE_LIMITED"
+      ]
+    },
+    {
+      "job_type": "MMV_DISCOVERY",
+      "brand": "JEEP",
+      "jobs": 31,
+      "completed_jobs": 31,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 31,
+      "outcomes": [
+        "AWAITING_SOURCE",
+        "REVIEW_REQUIRED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "jobs": 3,
+      "completed_jobs": 3,
+      "addressed_mmv": 1,
+      "completed_run_receipts": 3,
+      "outcomes": [
+        "BLOCKED_SOURCE"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRODUCT_YEAR",
+      "brand": "JEEP",
+      "jobs": 15,
+      "completed_jobs": 15,
+      "addressed_mmv": 14,
+      "completed_run_receipts": 12,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SOURCE_MONITOR",
+      "brand": "JEEP",
+      "jobs": 33,
+      "completed_jobs": 32,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 0,
+      "outcomes": null,
+      "failures": [
+        "AGENT_JOB_EXECUTION_FAILED"
+      ]
+    },
+    {
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "JEEP",
+      "jobs": 18,
+      "completed_jobs": 18,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 18,
+      "outcomes": [
+        "SOURCE_OUTCOME_RECORDED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "jobs": 56,
+      "completed_jobs": 56,
+      "addressed_mmv": 2,
+      "completed_run_receipts": 56,
+      "outcomes": [
+        "RESOLVED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "SOURCE_MONITOR",
+      "brand": "KIA",
+      "jobs": 30,
+      "completed_jobs": 30,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 0,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "KIA",
+      "jobs": 8,
+      "completed_jobs": 8,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 8,
+      "outcomes": [
+        "SOURCE_OUTCOME_RECORDED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "FIPE_DISCOVERY",
+      "brand": "VOLKSWAGEN",
+      "jobs": 31,
+      "completed_jobs": 15,
+      "addressed_mmv": 7,
+      "completed_run_receipts": 15,
+      "outcomes": null,
+      "failures": [
+        "FIPE_RATE_LIMITED"
+      ]
+    },
+    {
+      "job_type": "MMV_DISCOVERY",
+      "brand": "VOLKSWAGEN",
+      "jobs": 21,
+      "completed_jobs": 21,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 21,
+      "outcomes": [
+        "AWAITING_SOURCE",
+        "REVIEW_REQUIRED"
+      ],
+      "failures": null
+    },
+    {
+      "job_type": "PRODUCT_YEAR",
+      "brand": "VOLKSWAGEN",
+      "jobs": 6,
+      "completed_jobs": 6,
+      "addressed_mmv": 6,
+      "completed_run_receipts": 6,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SOURCE_MONITOR",
+      "brand": "VOLKSWAGEN",
+      "jobs": 31,
+      "completed_jobs": 31,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 0,
+      "outcomes": null,
+      "failures": null
+    },
+    {
+      "job_type": "SPEC_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "jobs": 15,
+      "completed_jobs": 15,
+      "addressed_mmv": 0,
+      "completed_run_receipts": 15,
+      "outcomes": [
+        "SOURCE_OUTCOME_RECORDED"
+      ],
+      "failures": null
+    }
+  ],
+  "liveFindingContracts": [
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "8582c183-a1be-47a6-a966-c12ff185a7ea",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "3b691601-f1e5-40ae-9d20-b8c1e48a76be",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "5430b750-8333-45ca-bec9-daf24072a45f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "DECIDED",
+      "reason": "DECISION_RETAINED",
+      "recovery": null
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "fff7e3cb-7900-412c-b1e1-5425d04c9cd1",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "6fa51b3d-7c6b-4791-abb4-f4ac3111f2e3",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "7085eecd-7bfd-44b1-a5f5-e6d0bf69f68b",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "76eb3fd1-0d21-461b-8b55-fd1041f2bdc3",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "425eaa64-e342-4b0b-9232-f631b268bf9c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "NO_VERIFIED_PRICE_SEGMENT",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "91b07509-3bb1-4fdd-aa6c-eb1e9b29667c",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "638efc1a-6f46-4d37-a1c6-ea2055656dae",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "b2a63137-8bac-4274-9582-0be5d16bce7a",
+      "agent": "MMV_DISCOVERY",
+      "brand": "GWM",
+      "status": "HUMAN",
+      "reason": "COMMERCIAL_IDENTITY_OPTIONS",
+      "recovery": null
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "86cf5d3e-1619-4ed2-8118-95e1b833133f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "DECIDED",
+      "reason": "DECISION_RETAINED",
+      "recovery": null
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "8d74afb5-292f-4d1f-9562-eb1850c0472c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "9318c37b-35f1-4bc9-9728-47de75a5db32",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "DECIDED",
+      "reason": "DECISION_RETAINED",
+      "recovery": null
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "e77b2a92-1666-4056-85f1-b909fdc66e89",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "status": "INVESTIGATING",
+      "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "0474e197-e189-497e-be37-10c5c6a4cd3f",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "d636c5ab-c52e-477d-bc4b-b485dca6529b",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "DECIDED",
+      "reason": "DECISION_RETAINED",
+      "recovery": null
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "f634ff4c-ae3b-46d3-8acf-855c6c664518",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "9c41948a-57e2-4bbf-b5f2-2d587526f0f7",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "eeeb2072-d5fd-4cdc-928c-573bcf4d4d47",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "174e5b06-8a1b-41d5-8070-227ca40c15b1",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "4e199e9d-e0a1-4b23-b58e-dfbb34ea2517",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "f0553f1d-4520-47fd-a1ba-0ed883fecb50",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "eb5ed02c-f6f0-4962-9744-1411476ec54e",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "473d67f6-9b79-41e2-8aa6-321f5780d015",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "4d34492d-db84-4bfe-b8fc-535c4a58a623",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "087b0211-9c16-400b-9f83-d21bc0598d1a",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "1ad2ae9a-cbf2-40dc-b0d5-dc1f04b7b35c",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "f0c62708-981d-4737-9515-2f8e9f572fe7",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "537e29ba-710b-4c0e-8154-edc72fc9ca78",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "adf05247-fab1-47b4-9aff-258a9bd7199a",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "6d3a9db4-78c6-4bff-8d1d-7db171ce3438",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "b7800206-2d11-4159-8e4c-3c23643df805",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "6e8a26d0-dfad-4a93-ac4a-0d36f52f9e96",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "92098116-ff25-4021-9f9f-556e76a54ff7",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "e62041d9-291e-48bf-8fc3-d703b64fe3cd",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "1319c3c7-2fb5-44c3-8846-2974676f6e85",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Jeep",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "a0f8eb94-812c-40c6-b294-5e08a3b1a8b4",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "53f179ed-58f7-4827-ab43-5a5345740b23",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "aa987123-62be-4200-8057-43cb658bb965",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "de103479-b5a9-44b2-aa5e-07d6cba4945a",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "KIA",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "c6355903-35bc-4818-9e1b-018f9f4e8a1d",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "a704148f-2238-456d-8a55-2c9e93efca27",
+      "agent": "PRODUCT_YEAR",
+      "brand": "Volkswagen",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "a905549d-3f00-4c3a-bcc0-ec131dc08296",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "217e00f5-9925-4b92-8deb-5a4e2fd0ca36",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "96d735a2-0e5c-494d-a569-f7d5409d2aca",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "0dae5904-fcf4-404e-a245-cb0b9ce0a788",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "a41b6165-9742-4bbf-afc4-da192613cb82",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "cafa736a-146d-4f4b-a9c5-33d2ae22c1ad",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "faf50339-c9bb-4543-a44f-41e11535a460",
+      "agent": "PRICE_INTELLIGENCE",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "bab7e58a-b5ac-477e-8364-af7b35d99df8",
+      "agent": "PRODUCT_YEAR",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "165ab9df-5b0b-460e-934f-ad14c5504004",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "de91fd90-9b53-4d8a-b0bb-5499a1d81b6f",
+      "agent": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "status": "INVESTIGATING",
+      "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    },
+    {
+      "entity_kind": "FINDING",
+      "entity_id": "6ff3f479-4588-4861-8601-35a98167ebfe",
+      "agent": "PRODUCT_YEAR",
+      "brand": "VW",
+      "status": "INVESTIGATING",
+      "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+      "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER"
+    }
+  ],
+  "financial": {
+    "since": "2026-12-30T18:44:00Z",
+    "policy": {
+      "hash": "c704e2d3a7b96dcb102e15304db660e8",
+      "mode": "SUPERVISED",
+      "dayUsd": 0.1,
+      "version": 701,
+      "monthUsd": 10,
+      "brandSlots": 1,
+      "agentDayUsd": 0.1,
+      "globalSlots": 1
+    },
+    "unknown": 16,
+    "budgetGate": {
+      "enabled": true,
+      "singleton": true,
+      "pilot_brand": "FLIGHT_CONTROL"
+    },
+    "newActualUsd": 0,
+    "newReservations": 0,
+    "unknownExposureUsd": 18.451894
+  },
+  "protectedBefore": {
+    "at": "2026-12-30T18:55:49.307079+00:00",
+    "policy": "c704e2d3a7b96dcb102e15304db660e8",
+    "products": "559547b0f1f696ae42ff59ba05f2103f",
+    "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+    "unknownCount": 16,
+    "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+    "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+    "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+    "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+    "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+  },
+  "scheduler": [
+    {
+      "at": "2026-12-30 19:00:19.111",
+      "status": "WAITING_SCHEDULE",
+      "inserted": 0,
+      "autoRun": false,
+      "frequency": 4,
+      "nextAt": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0
+    },
+    {
+      "at": "2026-12-30 18:55:57.913",
+      "status": "WAITING_SCHEDULE",
+      "inserted": 0,
+      "autoRun": false,
+      "frequency": 4,
+      "nextAt": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0
+    }
+  ]
+}

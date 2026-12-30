@@ -3,6 +3,7 @@ import { classifyRuntimeFailure, runtimeRetry } from '../src/agents/runtime-job-
 describe('shared runtime failure and retry contract', () => {
   it.each([
     ['SOURCE_HTTP_503', 'SOURCE_UNAVAILABLE'],
+    ['FIPE_RATE_LIMITED', 'SOURCE_UNAVAILABLE'],
     ['COMMERCIAL_BODY_LIMIT', 'EXTRACTION_INCOMPLETE'],
     ['SPEC_SOURCE_NOT_APPLICABLE', 'INSUFFICIENT_EVIDENCE'],
     ['FIPE_IDENTITY_AMBIGUOUS', 'AMBIGUOUS_IDENTITY'],

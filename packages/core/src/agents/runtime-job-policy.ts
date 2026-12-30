@@ -46,6 +46,13 @@ export function classifyRuntimeFailure(error: unknown): RuntimeFailure {
   ) {
     failureClass = 'TIMEOUT';
     recovery = 'BOUNDED_BACKOFF';
+  } else if (code === 'FIPE_RATE_LIMITED') {
+    failureClass = 'SOURCE_UNAVAILABLE';
+    recovery = 'SHARED_SOURCE_COOLDOWN';
+    const requested = e && 'retryAfterMs' in e ? Number(e.retryAfterMs) : NaN;
+    retryAfterMs = Number.isFinite(requested)
+      ? Math.min(86400000, Math.max(60000, requested))
+      : 3600000;
   } else if (/AMBIGUOUS|IDENTITY|CANONICAL_TARGET/u.test(code)) {
     failureClass = 'AMBIGUOUS_IDENTITY';
     recovery = 'IDENTITY_REVIEW_OR_CANONICAL_CHANGE';
