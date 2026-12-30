@@ -18,6 +18,7 @@ do $guard$ begin
  if md5(pg_get_functiondef('public.qa_watcher_version_handoff(qa_execution_policy_revisions)'::regprocedure))<>'dafa6633f008e37c068a48008d5cf450' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_watcher_version_handoff';end if;
  if md5(pg_get_functiondef('public.watcher_ai_complete_revision(uuid,jsonb,jsonb,integer,integer,integer,numeric)'::regprocedure))<>'5a4d63d90694c0ba67fdb6da6022ad3e' then raise exception 'ROLLBACK_PARALLEL_CHANGE watcher_ai_complete_revision';end if;
  if md5(pg_get_functiondef('public.watcher_ai_fail_revision(uuid,text)'::regprocedure))<>'fcf2b7c1217516f3e5e46ac5c4cee22e' then raise exception 'ROLLBACK_PARALLEL_CHANGE watcher_ai_fail_revision';end if;
+ if md5(pg_get_functiondef('public.qa_watcher_schedule_tick()'::regprocedure))<>'4c2b4145f663eb5602d36ea91e8932fe' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_watcher_schedule_tick';end if;
 end $guard$;
 CREATE OR REPLACE FUNCTION public.qa_runtime_planning_policy(p qa_execution_policy_revisions)
  RETURNS qa_execution_policy_revisions
@@ -413,4 +414,23 @@ begin
    where id=j.id;
  end loop;
 end $function$;
+CREATE OR REPLACE FUNCTION public.qa_watcher_schedule_tick()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare c jsonb;v jsonb;n integer:=0;
+begin
+ perform pg_advisory_xact_lock(28301230);
+ c:=public.qa_watcher_schedule_contract();
+ if c->>'allowed'='true' and c->>'admissionWindow' is not null then
+  with added as(insert into public.watcher_schedule_jobs(source_id,window_utc)
+   values('motor1-br-pilot',(c->>'admissionWindow')::timestamptz) on conflict(source_id,window_utc) do nothing returning id)
+  select count(*) into n from added;
+ end if;
+ v:=public.qa_watcher_chain_health()||c||jsonb_build_object('status',case when c->>'allowed'='true' then 'ADMITTED' else c->>'status' end,'inserted',n,'aiCalls',0,'coverage','CURRENT_FEED_ONLY');
+ insert into public.qa_watcher_scheduler_receipts(policy_version,status,receipt) values((c->>'policyVersion')::bigint,v->>'status',v);
+ return v;
+end $function$
+;
 commit;

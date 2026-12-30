@@ -21,6 +21,7 @@ begin
   exit when j.id is not null;
  end loop;
  if j.id is null then raise exception 'NO_ELIGIBLE_FIXTURE %',(select jsonb_agg(to_jsonb(s)) from public.qa_watcher_flight_state s);end if;
+ if exists(select from public.qa_s28_flight_poll()) then raise exception 'RSS_PRIORITY_BYPASSED';end if;
  rev:=(j.input->>'watcherRevisionId')::uuid;
  c:=public.qa_s28j_resolve(j);
  if c is null or (c->>'usd')::numeric>0.005 then raise exception 'INVALID_MAXIMUM_COST';end if;
@@ -42,12 +43,19 @@ begin
  if public.qa_s28_gate_openai_send('WATCHER',j.id,'BR:'||j.brand,j.input->>'hash',false)<>'ALLOWED' then raise exception 'GATE_DENIED_VALID_RESERVATION';end if;
  if public.qa_s28_gate_openai_send('WATCHER',j.id,'BR:'||j.brand,j.input->>'hash',false)<>'ALREADY_ATTEMPTED' then raise exception 'SEND_REPLAY_ALLOWED';end if;
  -- A synthetic measured receipt is never an operational execution claim; rollback removes it.
- rid:=public.qa_s28_flight_finish(j.id,boot,jsonb_build_object('diagnostic',jsonb_build_object('clientRequestId',j.id,'attempted',true),
-  'receipt',jsonb_build_object('id','resp_qa_fixture_usage','model','gpt-4.1-mini-2025-04-14','input',100,'output',20,'cached',0,'assessment','{"events":[]}')));
+ c:=jsonb_build_object('diagnostic',jsonb_build_object('clientRequestId',j.id,'attempted',true),
+  'receipt',jsonb_build_object('id','resp_qa_fixture_usage','model','gpt-4.1-mini-2025-04-14','input',100,'output',20,'cached',0,'assessment','{"events":[]}'));
+ perform public.qa_s28_flight_checkpoint(j.id,boot,c);
+ perform public.qa_s28_flight_checkpoint(j.id,boot,c);
+ rid:=public.qa_s28_flight_finish(j.id,boot,c);
  if rid is null or not exists(select from public.agent_runs where id=rid and summary->>'state'='VERIFIED_NO_ACTIONABLE_EVENT') then raise exception 'NO_VERIFIED_OUTCOME';end if;
  if not exists(select from public.agent_spend_reservations where id=reservation and status='COMPLETED' and actual_cost_usd=0.000072) then raise exception 'ACTUAL_SPEND_NOT_RECONCILED';end if;
  if not exists(select from public.watcher_ai_revision_jobs where revision_id=rev and state='COMPLETED' and estimated_cost_usd=0.000072) then raise exception 'WATCHER_RECEIPT_NOT_SETTLED';end if;
  if public.qa_s28_flight_finish(j.id,boot,null) is distinct from rid then raise exception 'SETTLEMENT_REPLAY_FAILED';end if;
+ -- Evidence rejection is an investigation gap, never a verified absence or paid replay.
+ update public.watcher_ai_revision_jobs set state='RUNNING' where worker_job_id=j.id;
+ c:=public.qa_watcher_apply_flight(j,rid,'{"events":[{"category":"NEW_MODEL","brand":null,"model":null,"version":null,"market":"UNKNOWN","evidence":"fabricated evidence not in the source","uncertain":true}]}',100,20,0.000072);
+ if c->>'state'<>'INSUFFICIENT_LITERAL_EVIDENCE' or not exists(select from public.qa_watcher_flight_state where job_id=j.id and state='INVESTIGATING' and retry_at is null) then raise exception 'REJECTED_EVIDENCE_MISREPORTED_AS_SUCCESS';end if;
  -- The unchanged source cannot cause another paid analysis.
  select count(*) into n from public.agent_jobs where job_type='WATCHER' and input->>'watcherRevisionId'=rev::text;
  perform public.qa_watcher_flight_plan(p);
