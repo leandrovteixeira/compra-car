@@ -1,0 +1,4933 @@
+{
+  "environment": "QA",
+  "window": {
+    "scheduled": "2026-12-30T21:00:00Z",
+    "timezone": "America/Sao_Paulo",
+    "baseline": "2026-12-30 20:59:05.651618+00",
+    "capturedThrough": "2026-12-30 22:01:09.831989+00",
+    "manualDispatches": 0,
+    "closed": true
+  },
+  "policy": {
+    "mode": "SUPERVISED",
+    "dayUsd": 0.1,
+    "paused": false,
+    "version": 701,
+    "monthUsd": 10,
+    "brandSlots": 1,
+    "fipeLimits": {
+      "maxAttempts": 1,
+      "retryDelayMs": 60000,
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "maximumExposureUsd": 0
+    },
+    "agentDayUsd": 0.1,
+    "globalSlots": 1,
+    "brandControls": {
+      "GWM": {
+        "enabled": true
+      },
+      "KIA": {
+        "enabled": true
+      },
+      "BAIC": {
+        "enabled": true
+      },
+      "FORD": {
+        "enabled": false
+      },
+      "JEEP": {
+        "enabled": true
+      },
+      "VOLKSWAGEN": {
+        "enabled": true
+      }
+    },
+    "agentSchedules": {
+      "WATCHER": {
+        "hour": 0,
+        "autoRun": false,
+        "frequency": 4
+      },
+      "PRODUCT_YEAR": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      },
+      "MMV_DISCOVERY": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      },
+      "FIPE_DISCOVERY": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      },
+      "BRAND_CONNECTOR": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      },
+      "SPEC_INTELLIGENCE": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      },
+      "PRICE_INTELLIGENCE": {
+        "hour": 0,
+        "autoRun": true,
+        "frequency": 4
+      }
+    }
+  },
+  "policyHash": "c704e2d3a7b96dcb102e15304db660e8",
+  "statistics": {
+    "observedAt": "2026-12-30 22:01:09.831989+00",
+    "before": [
+      {
+        "brand": "BAIC",
+        "total": 2,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 0,
+        "noMY": 0,
+        "noPublishedPrice": 0,
+        "noCurrentPrice": 0,
+        "noSpecRecord": 0
+      },
+      {
+        "brand": "GWM",
+        "total": 10,
+        "noMM": 1,
+        "noMMV": 2,
+        "noFipeAmongLinked": 7,
+        "noMY": 9,
+        "noPublishedPrice": 5,
+        "noCurrentPrice": 5,
+        "noSpecRecord": 10
+      },
+      {
+        "brand": "Jeep",
+        "total": 22,
+        "noMM": 6,
+        "noMMV": 6,
+        "noFipeAmongLinked": 13,
+        "noMY": 19,
+        "noPublishedPrice": 6,
+        "noCurrentPrice": 7,
+        "noSpecRecord": 20
+      },
+      {
+        "brand": "Kia",
+        "total": 2,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 0,
+        "noMY": 0,
+        "noPublishedPrice": 0,
+        "noCurrentPrice": 0,
+        "noSpecRecord": 0
+      },
+      {
+        "brand": "VW",
+        "total": 16,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 6,
+        "noMY": 7,
+        "noPublishedPrice": 9,
+        "noCurrentPrice": 9,
+        "noSpecRecord": 16
+      }
+    ],
+    "after": [
+      {
+        "brand": "BAIC",
+        "total": 2,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 0,
+        "noMY": 0,
+        "noPublishedPrice": 0,
+        "noCurrentPrice": 0,
+        "noSpecRecord": 0
+      },
+      {
+        "brand": "GWM",
+        "total": 10,
+        "noMM": 1,
+        "noMMV": 2,
+        "noFipeAmongLinked": 7,
+        "noMY": 9,
+        "noPublishedPrice": 5,
+        "noCurrentPrice": 5,
+        "noSpecRecord": 10
+      },
+      {
+        "brand": "Jeep",
+        "total": 22,
+        "noMM": 6,
+        "noMMV": 6,
+        "noFipeAmongLinked": 13,
+        "noMY": 19,
+        "noPublishedPrice": 6,
+        "noCurrentPrice": 7,
+        "noSpecRecord": 20
+      },
+      {
+        "brand": "Kia",
+        "total": 2,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 0,
+        "noMY": 0,
+        "noPublishedPrice": 0,
+        "noCurrentPrice": 0,
+        "noSpecRecord": 0
+      },
+      {
+        "brand": "VW",
+        "total": 16,
+        "noMM": 0,
+        "noMMV": 0,
+        "noFipeAmongLinked": 6,
+        "noMY": 7,
+        "noPublishedPrice": 9,
+        "noCurrentPrice": 9,
+        "noSpecRecord": 16
+      }
+    ],
+    "advancedProducts": [],
+    "newFindings": [
+      {
+        "at": "2026-12-30T21:13:30.557+00:00",
+        "id": "0fbae15d-f348-4f39-b80f-abd0c5c155c7",
+        "type": "NEW_VERSION",
+        "agent": "MMV_DISCOVERY",
+        "brand": "GWM",
+        "subject": {
+          "brand": "GWM",
+          "model": "HAVAL H6",
+          "officialVersionLabel": "PHEV34"
+        }
+      }
+    ],
+    "newDecisions": 0,
+    "byAgent": [
+      {
+        "agent": "FIPE_DISCOVERY",
+        "jobs": 31,
+        "completed": 15,
+        "failed": 16,
+        "productIds": [],
+        "mmvIds": [
+          "1c1ab753-6d5e-4268-b34b-2370fa760629",
+          "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+          "adcd0a65-ea37-4119-b85e-5e88dcf61504",
+          "09877a14-30a2-4be7-8a9d-afc7d36a9322",
+          "b89ead85-60b5-4736-9b34-f8b9466fd217",
+          "9796b372-9591-4f8f-b9e3-6c1c5d666b0c",
+          "3a53e4ce-4827-494e-a906-cdbff4fba597",
+          "1636435a-c31a-440d-ae96-2cd4d7e38a0d",
+          "aa55292b-5986-4101-96f8-d268a0deec67",
+          "b70feb77-0089-4338-b380-5cbca8fc6072",
+          "d41064cd-de52-41cd-a789-df26068286ca",
+          "f0835f21-c073-45ef-957a-a0c3a46703c6",
+          "f4038088-b4c6-4b35-9221-99ccc40eea6e",
+          "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+          "242f6ef8-d3dc-4960-b5a8-81a589e7140d",
+          "5a2b37f8-67f4-4cb5-90b8-807b1ae581cb",
+          "964ad65a-a265-4c6c-86a7-143974c22e60",
+          "cf7601cb-0504-4801-8af9-e654d1281594",
+          "dbe29bed-c801-4b99-a942-e36848ab2c49",
+          "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+          "0bc6c5eb-bf98-4675-bd5b-c6f8536544bb",
+          "1a5a6659-0aff-4e91-91d1-6ec5054e22f0",
+          "62a1a49b-db78-4e4d-8336-c942a5d26115",
+          "95d8030a-74b4-4388-9e02-deaf470f4bab",
+          "d65fcec9-ed5a-4c4d-953c-56a799ec5ae7",
+          "d6d1970a-7c97-4d6b-bdcd-563ed9f2a4d4",
+          "2f131602-5799-4846-9ed6-206d8f9fe382",
+          "12f82574-39aa-4954-b59f-4fd1ca1c7df4",
+          "82aeeba8-01de-4cde-b774-c8211b9291f8",
+          "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+          "0cbefe81-7ff9-4b54-9117-8189ebed364f"
+        ]
+      },
+      {
+        "agent": "SPEC_INTELLIGENCE",
+        "jobs": 5,
+        "completed": 5,
+        "failed": 0,
+        "productIds": [
+          "1354",
+          "1240",
+          "1241",
+          "1233",
+          "1234",
+          "1075",
+          "1076",
+          "1082",
+          "1083",
+          "1143",
+          "1220",
+          "1221",
+          "1222",
+          "1223"
+        ],
+        "mmvIds": []
+      },
+      {
+        "agent": "PRICE_INTELLIGENCE",
+        "jobs": 12,
+        "completed": 12,
+        "failed": 0,
+        "productIds": [
+          "1233",
+          "1234",
+          "1296",
+          "1297",
+          "1241",
+          "1354",
+          "1220",
+          "1221",
+          "1222",
+          "1223"
+        ],
+        "mmvIds": [
+          "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+          "14964f81-910d-4aa6-95af-1e6db5d059f7",
+          "82aeeba8-01de-4cde-b774-c8211b9291f8",
+          "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+          "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+          "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+          "eb4d8989-b144-47d7-88e6-1a22333becf1",
+          "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+          "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+          "fbd6edd9-7f59-4549-a1eb-b1edab623b33"
+        ]
+      },
+      {
+        "agent": "SOURCE_MONITOR",
+        "jobs": 7,
+        "completed": 7,
+        "failed": 0,
+        "productIds": [],
+        "mmvIds": []
+      },
+      {
+        "agent": "BRAND_CONNECTOR",
+        "jobs": 1,
+        "completed": 1,
+        "failed": 0,
+        "productIds": [],
+        "mmvIds": []
+      },
+      {
+        "agent": "MMV_DISCOVERY",
+        "jobs": 1,
+        "completed": 1,
+        "failed": 0,
+        "productIds": [],
+        "mmvIds": []
+      },
+      {
+        "agent": "WATCHER",
+        "jobs": 9,
+        "completed": 9,
+        "failed": 0,
+        "productIds": [],
+        "mmvIds": []
+      }
+    ],
+    "ownerStates": {
+      "RESOLVED": 155,
+      "INVESTIGATING": 152,
+      "WAITING_HUMAN": 1,
+      "PARTIAL": 4
+    },
+    "eligiblePriceProducts": [1240, 1354, 1241, 1221, 1223, 1222, 1220],
+    "priceStateCounts": {
+      "BLOCKED_DEPENDENCY:CANONICAL_MODEL_YEAR_REQUIRED": 12,
+      "BLOCKED_DEPENDENCY:CANONICAL_MMV_REQUIRED": 2,
+      "BLOCKED_SOURCE:PRICE_NOT_FOUND_IN_OFFICIAL_EVIDENCE": 5,
+      "BLOCKED_SOURCE:INSUFFICIENT_OFFICIAL_EVIDENCE": 2
+    },
+    "liveReviewCounts": {
+      "INVESTIGATING": 49,
+      "DECIDED": 5,
+      "HUMAN": 2
+    }
+  },
+  "brandAgentMatrix": [
+    {
+      "brand": "BAIC",
+      "agent": "FIPE_DISCOVERY",
+      "jobs": 3,
+      "completed": 3,
+      "failed": 0,
+      "activeProductIds": [1296, 1297],
+      "completedProductIds": [1296, 1297],
+      "requests": 4,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "BAIC",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [1296, 1297],
+      "completedProductIds": [1296, 1297],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "BAIC",
+      "agent": "SOURCE_MONITOR",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "BAIC",
+      "agent": "WATCHER",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "GWM",
+      "agent": "BRAND_CONNECTOR",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "GWM",
+      "agent": "FIPE_DISCOVERY",
+      "jobs": 8,
+      "completed": 6,
+      "failed": 2,
+      "activeProductIds": [1167, 1213, 1172, 1168, 1166, 1173, 1109, 1165],
+      "completedProductIds": [1172, 1168, 1166, 1173, 1109, 1165],
+      "requests": 124,
+      "valuationObservations": 72
+    },
+    {
+      "brand": "GWM",
+      "agent": "MMV_DISCOVERY",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "GWM",
+      "agent": "SOURCE_MONITOR",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "GWM",
+      "agent": "WATCHER",
+      "jobs": 4,
+      "completed": 4,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "JEEP",
+      "agent": "FIPE_DISCOVERY",
+      "jobs": 14,
+      "completed": 0,
+      "failed": 14,
+      "activeProductIds": [
+        1240, 1354, 1062, 1128, 901, 616, 1063, 1132, 1129, 1061, 964, 1130, 1060, 1241
+      ],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "JEEP",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [1241, 1354],
+      "completedProductIds": [1241, 1354],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "JEEP",
+      "agent": "SOURCE_MONITOR",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "JEEP",
+      "agent": "SPEC_INTELLIGENCE",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [1240, 1241, 1354],
+      "completedProductIds": [1240, 1241, 1354],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "JEEP",
+      "agent": "WATCHER",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "KIA",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobs": 4,
+      "completed": 4,
+      "failed": 0,
+      "activeProductIds": [1233, 1234],
+      "completedProductIds": [1233, 1234],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "KIA",
+      "agent": "SOURCE_MONITOR",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "KIA",
+      "agent": "SPEC_INTELLIGENCE",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [1233, 1234],
+      "completedProductIds": [1233, 1234],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "agent": "FIPE_DISCOVERY",
+      "jobs": 6,
+      "completed": 6,
+      "failed": 0,
+      "activeProductIds": [1210, 1212, 1209, 1211, 1074, 1208],
+      "completedProductIds": [1210, 1212, 1209, 1211, 1074, 1208],
+      "requests": 149,
+      "valuationObservations": 98
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobs": 4,
+      "completed": 4,
+      "failed": 0,
+      "activeProductIds": [1220, 1221, 1222, 1223],
+      "completedProductIds": [1220, 1221, 1222, 1223],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "agent": "SOURCE_MONITOR",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "agent": "SPEC_INTELLIGENCE",
+      "jobs": 1,
+      "completed": 1,
+      "failed": 0,
+      "activeProductIds": [1075, 1076, 1082, 1083, 1143, 1220, 1221, 1222, 1223],
+      "completedProductIds": [1075, 1076, 1082, 1083, 1143, 1220, 1221, 1222, 1223],
+      "requests": 0,
+      "valuationObservations": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "agent": "WATCHER",
+      "jobs": 2,
+      "completed": 2,
+      "failed": 0,
+      "activeProductIds": [],
+      "completedProductIds": [],
+      "requests": 0,
+      "valuationObservations": 0
+    }
+  ],
+  "watcher": {
+    "status": "ANALYSIS_BACKLOG",
+    "analyses": 318,
+    "articles": 395,
+    "revision": "WATCHER_CHAIN_V1",
+    "schedule": {
+      "hour": 0,
+      "nextAt": "2026-12-31T03:00:00+00:00",
+      "status": "WAITING_SCHEDULE",
+      "allowed": false,
+      "autoRun": false,
+      "revision": "WATCHER_SCHEDULE_V2",
+      "timezone": "America/Sao_Paulo",
+      "frequency": 4,
+      "policyVersion": 701,
+      "admissionWindow": null
+    },
+    "lastJobAt": "2026-12-30T21:00:00.831412+00:00",
+    "revisions": 402,
+    "candidates": 42,
+    "lastFeedAt": "2026-12-30T21:10:08.043+00:00",
+    "pendingJobs": 0,
+    "agentEnabled": true,
+    "plannerHints": 0,
+    "policyVersion": 701,
+    "lastAnalysisAt": "2026-12-30T21:21:21.505421+00:00",
+    "analysisRecovery": "SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION",
+    "lastCollectionAt": "2026-12-30T21:10:11.536489+00:00",
+    "analysisAdmission": "INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT",
+    "canonicalHandoffs": 0,
+    "recoveryCondition": "SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS",
+    "historicalCoverage": "CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE"
+  },
+  "rssJobs": [
+    {
+      "id": "7c036522-7fe0-4a30-bcf4-40de65cf3aef",
+      "status": "QUEUED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": null,
+      "created_at": "2026-12-30T21:00:00.831412+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-30T21:00:00+00:00",
+      "completed_at": null
+    },
+    {
+      "id": "b0da2786-3989-4c96-a026-2cad66101921",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:00:10.975533+00:00",
+      "created_at": "2026-12-30T18:40:43.613795+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-12T23:00:00+00:00",
+      "completed_at": "2026-12-30T21:00:15.417602+00:00"
+    },
+    {
+      "id": "b80c596d-4fb1-4b01-8fa9-c9c8f14b91b3",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:00:15.790779+00:00",
+      "created_at": "2026-12-30T18:40:43.613795+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-14T23:00:00+00:00",
+      "completed_at": "2026-12-30T21:00:19.651181+00:00"
+    },
+    {
+      "id": "dd5b40d2-8fa3-4e51-82b2-32b106ccdbb7",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:00:19.805089+00:00",
+      "created_at": "2026-12-30T18:40:43.613795+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-15T11:00:00+00:00",
+      "completed_at": "2026-12-30T21:00:23.327545+00:00"
+    },
+    {
+      "id": "18c636c0-b74d-48d7-9730-72d25b1b23ac",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:00:23.497642+00:00",
+      "created_at": "2026-12-30T18:40:43.613795+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-15T23:00:00+00:00",
+      "completed_at": "2026-12-30T21:00:26.954808+00:00"
+    },
+    {
+      "id": "fc653e22-052f-40d4-bb72-553f5d7c01d0",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:05:27.744975+00:00",
+      "created_at": "2026-12-30T18:45:43.643479+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-16T11:00:00+00:00",
+      "completed_at": "2026-12-30T21:05:31.074979+00:00"
+    },
+    {
+      "id": "aaff0ac7-5c7b-4ee7-a52b-a913e7f3d59d",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:05:31.302304+00:00",
+      "created_at": "2026-12-30T18:45:43.643479+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-16T23:00:00+00:00",
+      "completed_at": "2026-12-30T21:05:34.324304+00:00"
+    },
+    {
+      "id": "ea8668cb-ddf1-4c93-a636-21fe36094965",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:05:34.46247+00:00",
+      "created_at": "2026-12-30T18:45:43.643479+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-17T11:00:00+00:00",
+      "completed_at": "2026-12-30T21:05:37.651112+00:00"
+    },
+    {
+      "id": "971d7052-bba7-4946-b0e6-e8154f8c0add",
+      "status": "COMPLETED",
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:05:37.79579+00:00",
+      "created_at": "2026-12-30T18:45:43.643479+00:00",
+      "error_code": null,
+      "window_utc": "2026-12-17T23:00:00+00:00",
+      "completed_at": "2026-12-30T21:05:40.756277+00:00"
+    }
+  ],
+  "ingestionReceipts": [
+    {
+      "at": "2026-12-30T21:10:08.043+00:00",
+      "id": "5b267ccc-3c31-4923-b7ca-34a0d6246871",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:05:37.874+00:00",
+      "id": "9fa55ae4-0fde-4e0c-8551-4e8729860e53",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:05:34.525+00:00",
+      "id": "0e63ce8b-019b-4345-b99b-a5dd764b7674",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:05:31.371+00:00",
+      "id": "28ba45a8-d564-4182-b8e4-c5a0ca36be24",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "NEW": 1,
+        "UNCHANGED": 19
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:05:27.828+00:00",
+      "id": "cc447d60-c350-4f16-98c0-3988fd7a9d61",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:00:23.565+00:00",
+      "id": "621c8f3c-3c0d-47a4-ac5c-1b91f0a990e5",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:00:19.871+00:00",
+      "id": "3afa7bbe-2137-45ed-a503-d66a9df032b8",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:00:15.858+00:00",
+      "id": "58ef208e-ccd3-4063-adad-51fea0c7b6b3",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "UNCHANGED": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    },
+    {
+      "at": "2026-12-30T21:00:11.071+00:00",
+      "id": "8531d6c7-3ad9-4b40-92f5-d23e56852f19",
+      "status": "COMMITTED",
+      "failures": [],
+      "decisions": {
+        "NEW": 20
+      },
+      "diagnostics": [],
+      "checkpointAdvanced": true
+    }
+  ],
+  "schedulerReceipts": [
+    {
+      "at": "2026-12-30T21:18:30.297762+00:00",
+      "id": 121,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:19:40.591186+00:00",
+      "id": 123,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:20:04.159454+00:00",
+      "id": 125,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:07:30.20514+00:00",
+      "id": 115,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:11:01.612072+00:00",
+      "id": 118,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:15:49.259762+00:00",
+      "id": 120,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:19:28.658767+00:00",
+      "id": 122,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:19:51.456039+00:00",
+      "id": 124,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:20:15.815726+00:00",
+      "id": 126,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:20:47.94811+00:00",
+      "id": 128,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:21:21.505421+00:00",
+      "id": 130,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:20:25.035651+00:00",
+      "id": 127,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:20:59.091248+00:00",
+      "id": 129,
+      "status": "CANDIDATE_RECOVERY_COMPLETED",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": null
+    },
+    {
+      "at": "2026-12-30T21:25:39.737975+00:00",
+      "id": 131,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:30:53.843775+00:00",
+      "id": 132,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:35:22.720978+00:00",
+      "id": 133,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:40:08.968847+00:00",
+      "id": 136,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:45:50.846391+00:00",
+      "id": 137,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:50:09.827931+00:00",
+      "id": 138,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T21:55:22.302479+00:00",
+      "id": 139,
+      "status": "ADMITTED",
+      "window": "2026-12-30T21:00:00+00:00",
+      "aiCalls": 0,
+      "inserted": 0
+    },
+    {
+      "at": "2026-12-30T22:00:32.871231+00:00",
+      "id": 140,
+      "status": "WAITING_SCHEDULE",
+      "window": null,
+      "aiCalls": 0,
+      "inserted": 0
+    }
+  ],
+  "watcherAnalyses": [
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [
+        {
+          "brand": "VW",
+          "model": "Up",
+          "market": "FOREIGN",
+          "version": null,
+          "category": "MARKET_ENTRY",
+          "evidence": "VW confirma volta do Up para enfrentar BYD Dolphin Mini",
+          "uncertain": false
+        }
+      ],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:18:26.851376+00:00",
+      "finished_at": "2026-12-30T21:18:30.297762+00:00",
+      "revision_id": "8fbf4b3e-8bde-4871-9e4d-a2f3da56791d",
+      "failure_code": null,
+      "input_tokens": 221,
+      "output_tokens": 49,
+      "worker_job_id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000167
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:19:25.796347+00:00",
+      "finished_at": "2026-12-30T21:19:28.658767+00:00",
+      "revision_id": "96d400df-ef17-4654-976e-540f223ea2a8",
+      "failure_code": null,
+      "input_tokens": 232,
+      "output_tokens": 5,
+      "worker_job_id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000101
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:19:37.585268+00:00",
+      "finished_at": "2026-12-30T21:19:40.591186+00:00",
+      "revision_id": "9ba908d1-aae9-4a05-a4a9-06c52af709f6",
+      "failure_code": null,
+      "input_tokens": 225,
+      "output_tokens": 5,
+      "worker_job_id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000098
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:19:49.258121+00:00",
+      "finished_at": "2026-12-30T21:19:51.456039+00:00",
+      "revision_id": "a40e6a5c-d3a1-4f56-8743-eca55df4b17d",
+      "failure_code": null,
+      "input_tokens": 216,
+      "output_tokens": 8,
+      "worker_job_id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.0001
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [
+        {
+          "brand": "GWM",
+          "model": null,
+          "market": "BR",
+          "version": null,
+          "category": "INDUSTRIAL",
+          "evidence": "20 carros de origem chinesa já ganharam produção no Brasil",
+          "uncertain": false
+        },
+        {
+          "brand": "GWM",
+          "model": null,
+          "market": "BR",
+          "version": null,
+          "category": "INDUSTRIAL",
+          "evidence": "novos projetos ampliarão a presença industrial em 2027",
+          "uncertain": true
+        }
+      ],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:20:00.241246+00:00",
+      "finished_at": "2026-12-30T21:20:04.159454+00:00",
+      "revision_id": "c58e1671-6519-4ffa-8685-9f539d0c9cd4",
+      "failure_code": null,
+      "input_tokens": 225,
+      "output_tokens": 144,
+      "worker_job_id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000321
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:20:13.424941+00:00",
+      "finished_at": "2026-12-30T21:20:15.815726+00:00",
+      "revision_id": "4d30b9f6-ebb4-4cfa-b2df-69f76109bd1b",
+      "failure_code": null,
+      "input_tokens": 230,
+      "output_tokens": 5,
+      "worker_job_id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.0001
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:20:45.500733+00:00",
+      "finished_at": "2026-12-30T21:20:47.94811+00:00",
+      "revision_id": "19ae40eb-858c-4a9f-9ae9-457a0c59aa76",
+      "failure_code": null,
+      "input_tokens": 223,
+      "output_tokens": 5,
+      "worker_job_id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000098
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:20:56.078761+00:00",
+      "finished_at": "2026-12-30T21:20:59.091248+00:00",
+      "revision_id": "719780c0-8ad8-4d36-a44c-aca693c622ac",
+      "failure_code": null,
+      "input_tokens": 221,
+      "output_tokens": 5,
+      "worker_job_id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000097
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "state": "COMPLETED",
+      "events": [],
+      "launches": [],
+      "source_id": "motor1-br-pilot",
+      "claimed_at": "2026-12-30T21:21:18.889961+00:00",
+      "finished_at": "2026-12-30T21:21:21.505421+00:00",
+      "revision_id": "c4cea656-7b0a-4982-b320-21f8e2d81bab",
+      "failure_code": null,
+      "input_tokens": 220,
+      "output_tokens": 8,
+      "worker_job_id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "rejected_claims": 0,
+      "estimated_cost_usd": 0.000101
+    }
+  ],
+  "legacyFailedAnalyses": [
+    {
+      "failure_code": "WATCHER_AI_EVIDENCE_INVALID",
+      "count": 23
+    },
+    {
+      "failure_code": "WATCHER_AI_UNCLASSIFIED_FAILURE",
+      "count": 10
+    },
+    {
+      "failure_code": "WATCHER_AI_INVALID_OUTPUT",
+      "count": 5
+    },
+    {
+      "failure_code": "WATCHER_AI_AUTH_REJECTED",
+      "count": 1
+    }
+  ],
+  "reviews": [
+    {
+      "id": "5430b750-8333-45ca-bec9-daf24072a45f",
+      "kind": "FINDING",
+      "stored": "DECIDED",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "96d735a2-0e5c-494d-a569-f7d5409d2aca",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "6fa51b3d-7c6b-4791-abb4-f4ac3111f2e3",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "7085eecd-7bfd-44b1-a5f5-e6d0bf69f68b",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "fff7e3cb-7900-412c-b1e1-5425d04c9cd1",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "8582c183-a1be-47a6-a966-c12ff185a7ea",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "3b691601-f1e5-40ae-9d20-b8c1e48a76be",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "0474e197-e189-497e-be37-10c5c6a4cd3f",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "76eb3fd1-0d21-461b-8b55-fd1041f2bdc3",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "86cf5d3e-1619-4ed2-8118-95e1b833133f",
+      "kind": "FINDING",
+      "stored": "DECIDED",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "b2a63137-8bac-4274-9582-0be5d16bce7a",
+      "kind": "FINDING",
+      "stored": "HUMAN",
+      "current": {
+        "agent": "MMV_DISCOVERY",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_OPTIONS",
+        "status": "HUMAN",
+        "actions": ["RESOLVE_MMV", "REJECT"],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "d636c5ab-c52e-477d-bc4b-b485dca6529b",
+      "kind": "FINDING",
+      "stored": "DECIDED",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "9318c37b-35f1-4bc9-9728-47de75a5db32",
+      "kind": "FINDING",
+      "stored": "DECIDED",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "e77b2a92-1666-4056-85f1-b909fdc66e89",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "Volkswagen",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "638efc1a-6f46-4d37-a1c6-ea2055656dae",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "eb5ed02c-f6f0-4962-9744-1411476ec54e",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "4d34492d-db84-4bfe-b8fc-535c4a58a623",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "9c41948a-57e2-4bbf-b5f2-2d587526f0f7",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "174e5b06-8a1b-41d5-8070-227ca40c15b1",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "4e199e9d-e0a1-4b23-b58e-dfbb34ea2517",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "eeeb2072-d5fd-4cdc-928c-573bcf4d4d47",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "c0179d3e-d7f3-4863-ae77-f3ee7676e8d8",
+      "kind": "FIPE",
+      "stored": "DECIDED",
+      "current": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "Volkswagen",
+        "reason": "DECISION_RETAINED",
+        "status": "DECIDED",
+        "actions": [],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "f0553f1d-4520-47fd-a1ba-0ed883fecb50",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "473d67f6-9b79-41e2-8aa6-321f5780d015",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "f634ff4c-ae3b-46d3-8acf-855c6c664518",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "1ad2ae9a-cbf2-40dc-b0d5-dc1f04b7b35c",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "537e29ba-710b-4c0e-8154-edc72fc9ca78",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "6d3a9db4-78c6-4bff-8d1d-7db171ce3438",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "f0c62708-981d-4737-9515-2f8e9f572fe7",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "087b0211-9c16-400b-9f83-d21bc0598d1a",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "adf05247-fab1-47b4-9aff-258a9bd7199a",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "e62041d9-291e-48bf-8fc3-d703b64fe3cd",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "GWM",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "a0f8eb94-812c-40c6-b294-5e08a3b1a8b4",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "aa987123-62be-4200-8057-43cb658bb965",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "b7800206-2d11-4159-8e4c-3c23643df805",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "1319c3c7-2fb5-44c3-8846-2974676f6e85",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "de103479-b5a9-44b2-aa5e-07d6cba4945a",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "53f179ed-58f7-4827-ab43-5a5345740b23",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "KIA",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "92098116-ff25-4021-9f9f-556e76a54ff7",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Jeep",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "6e8a26d0-dfad-4a93-ac4a-0d36f52f9e96",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "0fbae15d-f348-4f39-b80f-abd0c5c155c7",
+      "kind": "FINDING",
+      "stored": "HUMAN",
+      "current": {
+        "agent": "MMV_DISCOVERY",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_OPTIONS",
+        "status": "HUMAN",
+        "actions": ["RESOLVE_MMV", "REJECT"],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "a704148f-2238-456d-8a55-2c9e93efca27",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "Volkswagen",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "a905549d-3f00-4c3a-bcc0-ec131dc08296",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "c6355903-35bc-4818-9e1b-018f9f4e8a1d",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "JEEP",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "cafa736a-146d-4f4b-a9c5-33d2ae22c1ad",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "bab7e58a-b5ac-477e-8364-af7b35d99df8",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "217e00f5-9925-4b92-8deb-5a4e2fd0ca36",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "faf50339-c9bb-4543-a44f-41e11535a460",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "91b07509-3bb1-4fdd-aa6c-eb1e9b29667c",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "de91fd90-9b53-4d8a-b0bb-5499a1d81b6f",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "FIPE_DISCOVERY",
+        "brand": "GWM",
+        "reason": "FIPE_CANDIDATE_OWNS_REVIEW",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "425eaa64-e342-4b0b-9232-f631b268bf9c",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "NO_VERIFIED_PRICE_SEGMENT",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "a41b6165-9742-4bbf-afc4-da192613cb82",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "165ab9df-5b0b-460e-934f-ad14c5504004",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "6ff3f479-4588-4861-8601-35a98167ebfe",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "VW",
+        "reason": "LITERAL_MODEL_YEAR_OR_IDENTITY_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "0dae5904-fcf4-404e-a245-cb0b9ce0a788",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    },
+    {
+      "id": "8d74afb5-292f-4d1f-9562-eb1850c0472c",
+      "kind": "FINDING",
+      "stored": "INVESTIGATING",
+      "current": {
+        "agent": "PRICE_INTELLIGENCE",
+        "brand": "GWM",
+        "reason": "COMMERCIAL_IDENTITY_EVIDENCE_REQUIRED",
+        "status": "INVESTIGATING",
+        "actions": [],
+        "recovery": "NEW_VERIFIED_SOURCE_OR_CANONICAL_EVIDENCE_THEN_EXISTING_PLANNER",
+        "revision": "ACTIONABLE_REVIEW_V1"
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "name": "qa_watcher_global_flight_integration",
+      "version": "20261230201314"
+    },
+    {
+      "name": "qa_watcher_source_fingerprint_contract",
+      "version": "20261230201509"
+    },
+    {
+      "name": "qa_autonomy_gap_owner_projection",
+      "version": "20261230202053"
+    },
+    {
+      "name": "qa_watcher_literal_market_and_handoff",
+      "version": "20261230202732"
+    },
+    {
+      "name": "qa_watcher_bounded_queue_recovery",
+      "version": "20261230203342"
+    },
+    {
+      "name": "qa_watcher_partial_evidence_outcome",
+      "version": "20261230204855"
+    },
+    {
+      "name": "qa_watcher_scheduler_clock_sync",
+      "version": "20261230205135"
+    },
+    {
+      "name": "qa_watcher_scheduler_definer_boundary",
+      "version": "20261230210351"
+    },
+    {
+      "name": "qa_runtime_projection_execution_boundary",
+      "version": "20261230211201"
+    },
+    {
+      "name": "qa_price_investigation_canonical_scope",
+      "version": "20261230212638"
+    },
+    {
+      "name": "qa_review_terminal_cache_reconciliation",
+      "version": "20261230213453"
+    }
+  ],
+  "concurrency": {
+    "observed_at": "2026-12-30 21:51:38.745983+00",
+    "concurrent_interval_pairs": 0
+  },
+  "performance": {
+    "range": {
+      "start": "2026-12-30T21:00:00Z",
+      "end": "2026-12-30T22:01:00Z"
+    },
+    "polls": 485,
+    "maximumMs": 6301,
+    "p95Ms": 4927,
+    "claimOrTimeoutErrors": 0
+  },
+  "jobs": [
+    {
+      "id": "88849598-bf87-4b4b-9696-54b2870fe98b",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "1c1ab753-6d5e-4268-b34b-2370fa760629",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:00:00.831412+00:00",
+      "createdAt": "2026-12-30T21:00:00.831412+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:00:07.103059+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "43eb79b2-8d59-4748-a552-677c024f77e1",
+      "type": "SPEC_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "mmvId": null,
+      "runId": "43f76771-36cf-4d90-88b2-213d37e7a233",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "targets": 3,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "products": {
+          "1240": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1241": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1354": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          }
+        },
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 1,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": ["1354", "1240", "1241"]
+      },
+      "provider": "runtime-spec-source",
+      "claimedAt": "2026-12-30T21:10:13.17937+00:00",
+      "createdAt": "2026-12-30T21:10:13.17937+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:21.380457+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "fcb418b7-366f-467e-94e4-7d512c96d0ca",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:21.505001+00:00",
+      "createdAt": "2026-12-30T21:10:21.505001+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:27.019877+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "0f0c5511-9ae4-4c37-b7c8-fb7dd1ff4721",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "adcd0a65-ea37-4119-b85e-5e88dcf61504",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:27.17322+00:00",
+      "createdAt": "2026-12-30T21:10:27.17322+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:32.134991+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "c5749a77-10a0-4dcf-8e0e-97e901433eda",
+      "type": "SPEC_INTELLIGENCE",
+      "brand": "KIA",
+      "error": null,
+      "mmvId": null,
+      "runId": "b58f77ac-e12e-498a-a804-5fa9f62ab312",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "targets": 2,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "products": {
+          "1233": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1234": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          }
+        },
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 1,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": ["1233", "1234"]
+      },
+      "provider": "runtime-spec-source",
+      "claimedAt": "2026-12-30T21:10:32.272496+00:00",
+      "createdAt": "2026-12-30T21:10:32.272496+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:40.892614+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "6ff90f88-8802-4f86-8076-30e4776aaae3",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "runId": "42e1229d-0ff7-45c8-92df-cbb219c37eea",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "6ff90f88-8802-4f86-8076-30e4776aaae3",
+        "run": "42e1229d-0ff7-45c8-92df-cbb219c37eea",
+        "state": "RESOLVED",
+        "amount": 219990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7110ce61-5a01-4ab2-8606-cec0b5f695ad",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:10:41.035584+00:00",
+      "createdAt": "2026-12-30T21:10:41.035584+00:00",
+      "productId": "1233",
+      "completedAt": "2026-12-30T21:10:41.035584+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "6dd5fac0-fb2c-4111-b84c-0dec25d1d891",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "09877a14-30a2-4be7-8a9d-afc7d36a9322",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:41.035584+00:00",
+      "createdAt": "2026-12-30T21:10:41.035584+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:46.500681+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "d67f72eb-dd07-4213-9205-78c3a150be4d",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "runId": "884f5c0b-2ef1-473a-aa4e-bfd7fafb0fbc",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "d67f72eb-dd07-4213-9205-78c3a150be4d",
+        "run": "884f5c0b-2ef1-473a-aa4e-bfd7fafb0fbc",
+        "state": "RESOLVED",
+        "amount": 194990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "7110ce61-5a01-4ab2-8606-cec0b5f695ad",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:10:46.648781+00:00",
+      "createdAt": "2026-12-30T21:10:46.648781+00:00",
+      "productId": "1234",
+      "completedAt": "2026-12-30T21:10:46.648781+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "d81697f2-8a5c-42a6-befb-c4fbf9510da9",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "b89ead85-60b5-4736-9b34-f8b9466fd217",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:46.648781+00:00",
+      "createdAt": "2026-12-30T21:10:46.648781+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:52.016445+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "6359aa17-20ee-41df-af9a-0f0224b373e1",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "9796b372-9591-4f8f-b9e3-6c1c5d666b0c",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:52.18096+00:00",
+      "createdAt": "2026-12-30T21:10:52.18096+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:10:57.216061+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "98263931-9a19-4d67-a924-5afa6b496a2f",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "3a53e4ce-4827-494e-a906-cdbff4fba597",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:10:57.354929+00:00",
+      "createdAt": "2026-12-30T21:10:57.354929+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:02.404771+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "44f139ae-0a4e-4a94-b7e4-1a8843c6667f",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "1636435a-c31a-440d-ae96-2cd4d7e38a0d",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:02.549067+00:00",
+      "createdAt": "2026-12-30T21:11:02.549067+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:07.470412+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "2dd9a951-5385-4976-b96b-8302203fa7f7",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "aa55292b-5986-4101-96f8-d268a0deec67",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:08.061128+00:00",
+      "createdAt": "2026-12-30T21:11:08.061128+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:12.812728+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "5c55b0f6-f8e5-42da-979a-6a0a555b646f",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "b70feb77-0089-4338-b380-5cbca8fc6072",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:12.942978+00:00",
+      "createdAt": "2026-12-30T21:11:12.942978+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:17.840757+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "539a99e3-fc60-49c4-9b05-bc0c86f4db4a",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "d41064cd-de52-41cd-a789-df26068286ca",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:17.981282+00:00",
+      "createdAt": "2026-12-30T21:11:17.981282+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:22.291194+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "7ce55e18-60e0-425a-b70d-186682a54412",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "f0835f21-c073-45ef-957a-a0c3a46703c6",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:22.435728+00:00",
+      "createdAt": "2026-12-30T21:11:22.435728+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:27.055306+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "bbaecd8d-75f3-47d0-af3b-70eb9bd3f9fe",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "f4038088-b4c6-4b35-9221-99ccc40eea6e",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:27.197016+00:00",
+      "createdAt": "2026-12-30T21:11:27.197016+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:31.798769+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "1d2d044f-8489-4a24-9995-1e5db2b6389a",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Jeep",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:31.93792+00:00",
+      "createdAt": "2026-12-30T21:11:31.93792+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:37.086737+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "5a4ee639-6715-469d-bef4-1c75a39b77de",
+      "type": "SOURCE_MONITOR",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:37.240278+00:00",
+      "createdAt": "2026-12-30T21:11:37.240278+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:49.837017+00:00",
+      "sourceReceipt": {
+        "status": "PERSISTED",
+        "changed": 1,
+        "checked": 3,
+        "receipts": [
+          {
+            "sourceUrl": "https://www.baicauto.com.br/",
+            "snapshotId": "e7a996de-43c4-4ddb-bff2-e2568b4337fe",
+            "httpStatus": 200,
+            "contentSha256": "6092b04a6aa7ae142168d204aa2fc235597666960e14424fb88f30fef03e64cb",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+            "snapshotId": "14556669-e130-47eb-83ea-0e0873d9ed52",
+            "httpStatus": 200,
+            "contentSha256": "5bde0f76605f80fa4fb3f587066d200c23615178b3fa1ec90e590aeb1083609e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.baicauto.com.br/veiculos/arcfox-t5",
+            "snapshotId": "5b63572d-89f4-4db1-98f8-83fb0ea0de54",
+            "httpStatus": 200,
+            "contentSha256": "6de19c05f7f8aa75ed678b02044ce79777f2d3c03028b518f26453a2baff5342",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          }
+        ],
+        "baselined": 0,
+        "downstream": "SEMANTIC_EVENTS_AWAITING_ORCHESTRATOR",
+        "unavailable": 0,
+        "providerCalls": 0,
+        "downstreamJobs": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "58ac593b-f99d-41a1-9de6-d236e197b1a5",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "242f6ef8-d3dc-4960-b5a8-81a589e7140d",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:49.971661+00:00",
+      "createdAt": "2026-12-30T21:11:49.971661+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:11:55.334064+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "f1a242d6-3fd5-4402-8b37-fc85115084e6",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+      "runId": "446d7b21-0123-47fc-89a2-cd13ce48b28f",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "f1a242d6-3fd5-4402-8b37-fc85115084e6",
+        "run": "446d7b21-0123-47fc-89a2-cd13ce48b28f",
+        "state": "RESOLVED",
+        "amount": 129900,
+        "source": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "price-heading:1870/column:PRO",
+        "snapshot": "14556669-e130-47eb-83ea-0e0873d9ed52",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:11:49.971661+00:00",
+      "createdAt": "2026-12-30T21:11:49.971661+00:00",
+      "productId": "1296",
+      "completedAt": "2026-12-30T21:11:49.971661+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "e7c433c5-a219-416c-b941-b0c301615bde",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": {
+        "code": "RUNTIME_INFRASTRUCTURE_FAILURE"
+      },
+      "mmvId": "5a2b37f8-67f4-4cb5-90b8-807b1ae581cb",
+      "runId": null,
+      "status": "FAILED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:11:55.481858+00:00",
+      "createdAt": "2026-12-30T21:11:55.481858+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:12:00.218856+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "c1c17f7c-dbc8-48d4-b5ca-1f2e0317e014",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+      "runId": "356862b7-34cd-482c-8e73-68aefdcff6d4",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "c1c17f7c-dbc8-48d4-b5ca-1f2e0317e014",
+        "run": "356862b7-34cd-482c-8e73-68aefdcff6d4",
+        "state": "RESOLVED",
+        "amount": 139900,
+        "source": "https://www.baicauto.com.br/veiculos/arcfox-t1",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "price-heading:1888/column:MAX",
+        "snapshot": "14556669-e130-47eb-83ea-0e0873d9ed52",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:11:55.481858+00:00",
+      "createdAt": "2026-12-30T21:11:55.481858+00:00",
+      "productId": "1297",
+      "completedAt": "2026-12-30T21:11:55.481858+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "b4af8195-0b0a-4c49-9624-ecd58b7e5a26",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "964ad65a-a265-4c6c-86a7-143974c22e60",
+      "runId": "d20262a1-2ed5-4f7f-bb31-874c3c190913",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 23,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 13
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:12:00.368296+00:00",
+      "createdAt": "2026-12-30T21:12:00.368296+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:12:23.03775+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "d79718e3-e844-4aac-b50b-0b4289fc4a6b",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "cf7601cb-0504-4801-8af9-e654d1281594",
+      "runId": "757176ee-b0f8-420b-b67d-13c4f73e1238",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 14
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:12:23.634795+00:00",
+      "createdAt": "2026-12-30T21:12:23.634795+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:12:34.638009+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "6662d7b6-c642-462c-9327-faf40b000e0b",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "dbe29bed-c801-4b99-a942-e36848ab2c49",
+      "runId": "ef53bdea-0f35-4409-960e-15ca59f9f03a",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 15
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:12:34.76929+00:00",
+      "createdAt": "2026-12-30T21:12:34.76929+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:12:58.072343+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "dde84455-8780-497f-9a98-00fc166948f6",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+      "runId": "a4848676-844b-486d-be90-52c6f9fe08dd",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 1,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:12:58.19981+00:00",
+      "createdAt": "2026-12-30T21:12:58.19981+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:13:03.88832+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "33881efb-1a3f-4c1f-93e9-b9ff5eb283ed",
+      "type": "SOURCE_MONITOR",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:13:04.019668+00:00",
+      "createdAt": "2026-12-30T21:13:04.019668+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:13:22.572773+00:00",
+      "sourceReceipt": {
+        "status": "PERSISTED",
+        "changed": 4,
+        "checked": 8,
+        "receipts": [
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/media-center",
+            "snapshotId": "f2329a5b-ef36-41c0-a1b7-5841527c21d3",
+            "httpStatus": 200,
+            "contentSha256": "ec600b34dea2216b743ed60cda9d56987d77f4ed39f0d1aefb2673addc020a67",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/saiba-mais/aviso-legal",
+            "snapshotId": "bd065ab6-d38e-451a-a9a5-14696e811236",
+            "httpStatus": 200,
+            "contentSha256": "37a90c93a16685affe758d27e36d5035f5683c0facaefa0525f44caa893b91f7",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/haval-h7",
+            "snapshotId": "f80e4776-4264-48ec-9010-8d78a355f7d2",
+            "httpStatus": 200,
+            "contentSha256": "be5777c23867b209138ff850f385d21c827d040596b2f6ef1e4c16ffac7c741e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/tank-300",
+            "snapshotId": "4300d805-9dca-4347-ac7d-550c6a912303",
+            "httpStatus": 200,
+            "contentSha256": "3b7c87c002e52d6d2845bd9b44b0b267257d9f490403d8eda16f33dff45a199e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/poer-p30-exclusive",
+            "snapshotId": "4c07e475-7f8b-4379-a57f-d95c257c3449",
+            "httpStatus": 200,
+            "contentSha256": "a47086ab6f3b2dc9c0299546ebfec599ee075bbe9e1e62b421ba518f4151e643",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/ora5",
+            "snapshotId": "edc5b377-69de-46cb-953e-395cd44a37a7",
+            "httpStatus": 200,
+            "contentSha256": "aff0214dae3ec7565824098317f4f3b8d22c57358c0b82d374a9147fe123de51",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos/wey-07",
+            "snapshotId": "036ab736-4ae5-4bef-b2c5-61adff66c082",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.gwmmotors.com.br/pt/modelos",
+            "snapshotId": "f008c5d9-b28b-4528-b6b9-d4ac19c699bb",
+            "httpStatus": 200,
+            "contentSha256": "724525ddd16c501148e0ef4d091ac424b134c23951e3fc1e481e177230c8ed2e",
+            "evidenceState": "CONTENT_CHANGED",
+            "code": null
+          }
+        ],
+        "baselined": 0,
+        "downstream": "SEMANTIC_EVENTS_AWAITING_ORCHESTRATOR",
+        "unavailable": 0,
+        "providerCalls": 0,
+        "downstreamJobs": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "4377379a-38f1-4928-91a3-7c61174b4433",
+      "type": "BRAND_CONNECTOR",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "4377379a-38f1-4928-91a3-7c61174b4433",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0
+      },
+      "provider": "semantic-evidence",
+      "claimedAt": "2026-12-30T21:13:22.708523+00:00",
+      "createdAt": "2026-12-30T21:13:22.708523+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:13:27.271206+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "97e6f480-fbb1-43ec-b186-7e1756e94060",
+      "type": "MMV_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "97e6f480-fbb1-43ec-b186-7e1756e94060",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0
+      },
+      "provider": "semantic-evidence",
+      "claimedAt": "2026-12-30T21:13:27.879737+00:00",
+      "createdAt": "2026-12-30T21:13:27.879737+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:13:33.60726+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "924409a3-e406-4db5-99f0-f030baec0be2",
+      "type": "SOURCE_MONITOR",
+      "brand": "Jeep",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:13:33.90134+00:00",
+      "createdAt": "2026-12-30T21:13:33.90134+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:13:58.329565+00:00",
+      "sourceReceipt": {
+        "status": "PERSISTED",
+        "changed": 0,
+        "checked": 22,
+        "receipts": [
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/chegou-o-novo-jeep-avenger-inovador-tecnologico-e-sofisticado-modelo-representa-a-essencia-da-marca-para-conquistar-novos-territorios-no-brasil",
+            "snapshotId": "654c089b-c5a6-4bf3-b557-0e39eedc1abe",
+            "httpStatus": 200,
+            "contentSha256": "d92510e12616d98e45c3357b864473b9475dad6136d8526662a8dae590b5f0c0",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press",
+            "snapshotId": "1097d972-0a11-4dde-a8ec-6b4cba9d18ba",
+            "httpStatus": 200,
+            "contentSha256": "405b85db0c62386821f9967468c85a119a9806d57bcfb8b8d0d36e0b079a60f6",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/com-novas-opcoes-de-motores-jeep-commander-2027-chega-com-muita-tecnologia-performance-e-capacidade-off-road",
+            "snapshotId": "9cc38db3-412a-4487-bbac-d5bbfffc8793",
+            "httpStatus": 200,
+            "contentSha256": "2074754b0d4fb7fe1bbb3ffa56599ae6f30bc4cac1eef5e3e7615929626c5ace",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/com-mais-de-500-mil-unidades-vendidas-no-brasil-jeep-compass-chega-mais-competitivo-na-linha-2026",
+            "snapshotId": "cdb4e849-fe1d-4fc8-90a3-2fc011686ddd",
+            "httpStatus": 200,
+            "contentSha256": "7482d88c3b4e43a123cf6c75c97b0ee4477c21c62911d600ed5f06363f076b60",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/avenger/monte.html",
+            "snapshotId": "040b6417-7f5f-4119-b641-b8eed4e26b2f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/commander/monte.html",
+            "snapshotId": "52417346-8e26-4d07-869b-810dc577bf41",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/compass/monte.html",
+            "snapshotId": "7172f77e-51ff-4686-ad1e-fd151a264282",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/renegade/monte.html",
+            "snapshotId": "7383a494-2e8a-4eeb-8fcf-18d8d50813bb",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/gladiator/monte.html",
+            "snapshotId": "c1ab83bb-c760-4a7f-8dd0-bc225a003d6d",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/wrangler/monte.html",
+            "snapshotId": "58134bf9-11c7-45e1-9521-8c150c19952e",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/jeep-apresenta-serie-especial-85-anos-no-festival-interlagos-e-celebra-importante-momento-da-marca-com-a-chegada-do-jeep-avenger",
+            "snapshotId": "a9a0b170-7cba-4a03-8798-4cc9c5501666",
+            "httpStatus": 200,
+            "contentSha256": "93eed6d4afdf3014574ab08e92e6d93562bcac7e1c66fdf31206d2ea0aafb4bb",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/avenger.html",
+            "snapshotId": "36219fd2-53d7-4ad3-ae5c-437084931a41",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/commander.html",
+            "snapshotId": "972b04bf-8845-44d8-9eee-26cb8c49fb4b",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/compass.html",
+            "snapshotId": "859a89d4-b9e3-4d2d-ae65-39ddd1d2338e",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/gladiator.html",
+            "snapshotId": "0d77bca6-bd6c-49cf-bc98-9feea2fd3b0d",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/renegade.html",
+            "snapshotId": "b6350daf-d8d4-4944-be78-079fd1812b9f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/wrangler.html",
+            "snapshotId": "fd555c06-1fc5-40f6-b1ad-41296f846283",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/",
+            "snapshotId": "b12acb7a-67c9-4a4b-8fe2-eaa5431f8e66",
+            "httpStatus": 200,
+            "contentSha256": "e66e5e57357b3e8d1c9c2cbc11dbec42788ec1045fa0225b47f020ab96e99f24",
+            "evidenceState": "CONTENT_CHANGED",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep",
+            "snapshotId": "3ca2e8cd-abd5-4a21-8b5d-58ae51be8e08",
+            "httpStatus": 200,
+            "contentSha256": "300b29412eec1745569bd960bbb222db3c237d0f1bbf89e43cdc7901fe83e831",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.jeep.com.br/motores-jeep.html",
+            "snapshotId": "bd63e266-94e9-477f-93e0-55f79e7b740f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/historia-aventura-e-autenticidade-jeep-inicia-vendas-da-serie-especial-85-anos-para-avenger-e-renegade",
+            "snapshotId": "a0e8a754-23b0-42eb-8651-7285633eb2e0",
+            "httpStatus": 200,
+            "contentSha256": "fe5e547d82b69dc3822d4e88fd8fc62fbbe7e99b53e79e24939078ef7cc27a95",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.media.stellantis.com/br-pt/jeep/press/a-evolucao-do-icone-novo-jeep-renegade-chega-com-interior-completamente-novo-novas-tecnologias-motorizacao-hibrida-mhev-e-reducao-de-preco",
+            "snapshotId": "d8a258c4-e918-4a63-a750-df8d466a9fb7",
+            "httpStatus": 200,
+            "contentSha256": "39946ca1e93a1613269d3314539382c81a7a1999664a3c41ce934bd3e5886353",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          }
+        ],
+        "baselined": 0,
+        "downstream": "NO_CONFIRMED_CHANGE",
+        "unavailable": 0,
+        "providerCalls": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "901a7cff-d6b5-40e3-9ec3-4531b2f67d3d",
+      "type": "SPEC_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "mmvId": null,
+      "runId": "e79ac763-c344-420a-b9f0-7d4de84d4caa",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "targets": 3,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "products": {
+          "1240": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1241": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1354": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          }
+        },
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 1,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": ["1354", "1240", "1241"]
+      },
+      "provider": "runtime-spec-source",
+      "claimedAt": "2026-12-30T21:13:58.466207+00:00",
+      "createdAt": "2026-12-30T21:13:58.466207+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:14:05.389527+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "b5c35cbd-4dfe-4f01-8731-7978d9780199",
+      "type": "FIPE_DISCOVERY",
+      "brand": "VW",
+      "error": null,
+      "mmvId": "0bc6c5eb-bf98-4675-bd5b-c6f8536544bb",
+      "runId": "ff686ea1-49c9-400e-84a7-7d17d9dee558",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 18
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:14:05.532261+00:00",
+      "createdAt": "2026-12-30T21:14:05.532261+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:14:20.137096+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "c071e52d-1471-4261-b646-b29963380984",
+      "type": "FIPE_DISCOVERY",
+      "brand": "VW",
+      "error": null,
+      "mmvId": "1a5a6659-0aff-4e91-91d1-6ec5054e22f0",
+      "runId": "32ed56ab-bf1e-41b2-9acd-ae81d15d84dd",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 17
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:14:20.255956+00:00",
+      "createdAt": "2026-12-30T21:14:20.255956+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:14:37.223725+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "02a744cb-7a74-42e0-8caa-a85e55ca463e",
+      "type": "FIPE_DISCOVERY",
+      "brand": "VW",
+      "error": null,
+      "mmvId": "62a1a49b-db78-4e4d-8336-c942a5d26115",
+      "runId": "787916dc-5947-4a0b-9e4f-dd3d70d2e5ea",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 18
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:14:37.67498+00:00",
+      "createdAt": "2026-12-30T21:14:37.67498+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:14:46.353708+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "c400a5ff-deb0-4afe-8a07-8406a7eeecce",
+      "type": "FIPE_DISCOVERY",
+      "brand": "VW",
+      "error": null,
+      "mmvId": "95d8030a-74b4-4388-9e02-deaf470f4bab",
+      "runId": "5fdaf447-91c2-4214-9c1d-b9a374cf21d1",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 17
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:14:46.492139+00:00",
+      "createdAt": "2026-12-30T21:14:46.492139+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:14:55.542835+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "499587dc-2121-4227-ac48-19b3e60419ef",
+      "type": "FIPE_DISCOVERY",
+      "brand": "Volkswagen",
+      "error": null,
+      "mmvId": "d65fcec9-ed5a-4c4d-953c-56a799ec5ae7",
+      "runId": "6470ff3d-badb-46fa-9cfb-8cca9e26a820",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 24,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 10
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:14:55.689586+00:00",
+      "createdAt": "2026-12-30T21:14:55.689586+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:15:18.645559+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "1a96b695-7466-4f0b-8116-984501eb328a",
+      "type": "FIPE_DISCOVERY",
+      "brand": "VW",
+      "error": null,
+      "mmvId": "d6d1970a-7c97-4d6b-bdcd-563ed9f2a4d4",
+      "runId": "13100f31-560d-4611-9fdc-069ad53f3165",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 18
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:15:18.790236+00:00",
+      "createdAt": "2026-12-30T21:15:18.790236+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:15:37.569951+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "86379dfd-de35-4169-b7d0-13b3a7739a8a",
+      "type": "SOURCE_MONITOR",
+      "brand": "Kia",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:15:38.203139+00:00",
+      "createdAt": "2026-12-30T21:15:38.203139+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:16:15.381661+00:00",
+      "sourceReceipt": {
+        "status": "PERSISTED",
+        "changed": 0,
+        "checked": 32,
+        "receipts": [
+          {
+            "sourceUrl": "https://www.kia.com.br/carnival",
+            "snapshotId": "c5b8cc25-19fe-4556-a451-d28ee59f98db",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/niro",
+            "snapshotId": "428b4dd7-29fb-4794-919e-bce37962dd42",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/Kia-ficha-tecnica-sorento.pdf",
+            "snapshotId": "35dad705-a8c2-4738-af18-97692b6df3e5",
+            "httpStatus": 404,
+            "contentSha256": "0d63d9d81f176cd9f42c4de5d256bd9cbf2019d5c8ebd3dfe25ef823bfeb3efc",
+            "evidenceState": "UNUSABLE_EVIDENCE",
+            "code": "SOURCE_HTTP_ERROR"
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/bongo/",
+            "snapshotId": "ac367d8b-29b1-47b7-85c5-b5f801aef3e3",
+            "httpStatus": 200,
+            "contentSha256": "e512e234bc63f5d032914b766149341c81658f84ed888c6ca953b8d41578f80a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/areaimprensa",
+            "snapshotId": "e9c67111-95fc-40d6-b2a1-cdd273230eda",
+            "httpStatus": 200,
+            "contentSha256": "f02cd9ecf12e5235a4244c3a6ded3b9c966e2e3e5b855e1aff43bf3b19f1ab55",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/",
+            "snapshotId": "d9889515-1c99-440e-adc7-27152997d87e",
+            "httpStatus": 200,
+            "contentSha256": "b7e727b8b53b4dd61879099db074de996bb2fb999f63370b81716554f0a75af7",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/etiquetagemveicular",
+            "snapshotId": "e8350736-082c-43d5-bfc9-80b000b9ad17",
+            "httpStatus": 200,
+            "contentSha256": "61dd0d1076c97baa72f8aece226da36e68cedd10fab5a8ceb378efea00b768d3",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/kianews",
+            "snapshotId": "1db0e8a1-bc78-43ce-a235-3bcb8a530f63",
+            "httpStatus": 200,
+            "contentSha256": "5db9bd9576ea46220b6006fd85cffa1e2a081b0b40c7c393d12f6d6073a152ba",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/stonic",
+            "snapshotId": "f20a700d-3d86-4782-9e55-9db77df863a3",
+            "httpStatus": 200,
+            "contentSha256": "859549a4f915c0fee0115d9024f3ede9f6fd2c624f887b1b7b7d5feb0f5e0359",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Itens%20de%20S%C3%A9rie/itens-de-serie-ev5.pdf",
+            "snapshotId": "8d404b69-280f-4316-a282-365927c198d4",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/ficha-tecnica-ev5.pdf",
+            "snapshotId": "3f87e188-6850-4c04-bc1d-26fb57d89305",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Itens%20de%20S%C3%A9rie/itens-de-serie-ev9.pdf",
+            "snapshotId": "2586437c-8ceb-4706-8dd8-647e296e9702",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/ficha-tecnica-sportage-hibrido.pdf",
+            "snapshotId": "3e2ec98d-f633-495b-98ab-e9d396ef429b",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Itens%20de%20S%C3%A9rie/itens-de-serie-sportage-hibrido.pdf",
+            "snapshotId": "b7766d83-0e9d-424b-8f32-afc2666dc698",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/ficha-tecnica-stonic.pdf",
+            "snapshotId": "ede33d85-3e77-4d12-a831-fd54982d6151",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Itens%20de%20S%C3%A9rie/itens-de-serie-tasman.pdf",
+            "snapshotId": "286823ab-e872-4ed5-9eeb-69576d7d14f8",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://kiasiteblob.kia.com.br/site/Fichas%20T%C3%A9cnicas/ficha-tecnica-tasman.pdf",
+            "snapshotId": "981df5d7-7d09-4ea0-8fb0-a233eaf2126f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/tasman",
+            "snapshotId": "82fc01fe-201c-403d-acb1-12d82c633ed6",
+            "httpStatus": 200,
+            "contentSha256": "ee9a3e9e9dd171811e3a2040b0edfee38cd7a9ca4af92ddce1c9534232eb406d",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/privacidade",
+            "snapshotId": "c9529f1a-3728-4876-ad6f-07d3bc4b9b5d",
+            "httpStatus": 200,
+            "contentSha256": "28615b19d88877da0ca3b8c1d5a26d30d602133e2b1222b3d5022a0261c814e2",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/ev5",
+            "snapshotId": "18e54d0d-c558-4329-a725-218e98ee715b",
+            "httpStatus": 200,
+            "contentSha256": "265dce8b6eacccf463312414d759cef9dccb1718bfb11bdd21e37360eef8287e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/sorento",
+            "snapshotId": "f7ab4460-64c3-46ef-9cf1-f70d8b15f2a8",
+            "httpStatus": 200,
+            "contentSha256": "897d0c731c55b364f852669010b5aeab268f1be5a167ec9443ad1be93a31c58a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/ev9",
+            "snapshotId": "21efad53-9c35-4187-a0aa-299410a48820",
+            "httpStatus": 200,
+            "contentSha256": "3a11d8c237d6e765d57a566d2d3cf560f6fb000643b166ddd56e53d5a87196d9",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/ev5/especificacoes",
+            "snapshotId": "cf68b0cc-709b-49bd-9538-bf4464f0451a",
+            "httpStatus": 200,
+            "contentSha256": "ad1e0051a930893438a98b12a5db1aa2e8716e279a40e09996aeb0cf24bea12e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/sportage",
+            "snapshotId": "a4a8968d-7e3b-4e0c-9d40-a417ebd28d2b",
+            "httpStatus": 200,
+            "contentSha256": "ffff40d5b736505fcf075a1f41b4dfe9375a633d7fa57d34aaacf4aeda48b664",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/stonic/especificacoes",
+            "snapshotId": "0f76a940-738d-4d68-a822-b526882d9aae",
+            "httpStatus": 200,
+            "contentSha256": "62169938ebe062394baa6d2d37e9023955fe132664a6cbfce9ddf0415e024b32",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/niro/especificacoes",
+            "snapshotId": "dcbf09db-bf94-4086-bbd7-d0c897387dcd",
+            "httpStatus": 200,
+            "contentSha256": "33eab3ef904ad396679b53f88a0a86c0043a38f3b654de2a266051f45793ed20",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/sorento/especificacoes/",
+            "snapshotId": "8c9bc540-6cb0-47ca-81e8-e3c0c0b9bd53",
+            "httpStatus": 200,
+            "contentSha256": "e716751927b09749f26399d3835285611e81923d205396b93268da5237212e17",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/ev9/especificacoes",
+            "snapshotId": "bf753192-dd15-4fc6-8325-236b2697bc39",
+            "httpStatus": 200,
+            "contentSha256": "79fcd3f907707deecd07975285de350494b4f8b99bcb11d0ffcf02aa1ba8b873",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/bongo/especificacoes",
+            "snapshotId": "31dc8761-4a9c-4bad-a62c-fc7be84a7890",
+            "httpStatus": 200,
+            "contentSha256": "14a31be3f266c3ea00637a98b586886c36d97dadf9d4021862b92bf1a22b50c8",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/tasman/especificacoes",
+            "snapshotId": "4243dc97-41ac-4757-9f69-d540fb037efb",
+            "httpStatus": 200,
+            "contentSha256": "f36cf9972130a4586b8aa86772c7199d72dfbc68bf72bcb33497516f6c5c4b44",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/sportage/especificacoes",
+            "snapshotId": "876cac28-9135-4cab-a294-9a67b6c9bee1",
+            "httpStatus": 200,
+            "contentSha256": "e324171503a58e9a5d245ac6e12e9b46a8dfb43be5151d54a9903a1e2863e7ba",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.kia.com.br/carnival/especificacoes",
+            "snapshotId": "71921f9b-9b4e-451b-8de7-8f5ef6b15962",
+            "httpStatus": 200,
+            "contentSha256": "c169f79ab978e13c58455427daa2a78bbf3cfa219f31816db84618a04e79d03c",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          }
+        ],
+        "baselined": 0,
+        "downstream": "NO_CONFIRMED_CHANGE",
+        "unavailable": 1,
+        "providerCalls": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "f6ec58b8-e7ed-4c1a-a470-82a8b942c846",
+      "type": "SPEC_INTELLIGENCE",
+      "brand": "KIA",
+      "error": null,
+      "mmvId": null,
+      "runId": "0c328f53-010d-4949-9fc6-3a0c538d5235",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "targets": 2,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "products": {
+          "1233": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1234": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          }
+        },
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 1,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": ["1233", "1234"]
+      },
+      "provider": "runtime-spec-source",
+      "claimedAt": "2026-12-30T21:16:15.519659+00:00",
+      "createdAt": "2026-12-30T21:16:15.519659+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:16:22.895091+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "7047fbbe-c919-4e98-9f94-eaabba7ebe8e",
+      "type": "SOURCE_MONITOR",
+      "brand": "Volkswagen",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": null,
+      "claimedAt": "2026-12-30T21:16:23.033709+00:00",
+      "createdAt": "2026-12-30T21:16:23.033709+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:17:00.287486+00:00",
+      "sourceReceipt": {
+        "status": "PERSISTED",
+        "changed": 0,
+        "checked": 33,
+        "receipts": [
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/amarok.html/",
+            "snapshotId": "409f55b1-f896-444e-b0c8-d84ed153d2a7",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/id-4.app",
+            "snapshotId": "415578ef-e16b-4343-9f96-8c1a4a1e737a",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros.html/__app/polo-track.app",
+            "snapshotId": "d4da65ee-996e-4c49-80eb-8fb0a0b6f5f9",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/t-cross--carline-.app",
+            "snapshotId": "2c29182a-6878-4744-bcd2-9a183a56b911",
+            "httpStatus": 200,
+            "contentSha256": "9452b218621df964731689a796276246fb462e33e88bd4e0301c073ce8d67017",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/tiguan.app",
+            "snapshotId": "df6deae8-cd09-4738-8461-113e0abeaa8d",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/jetta.app",
+            "snapshotId": "2f24b171-e427-495d-ad91-b72f1015dc18",
+            "httpStatus": 200,
+            "contentSha256": "12437e99d00416f74dae2c6b0c0baf0803961650bcec8dd50666f07abf14643e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros.html/__app/amarok.app",
+            "snapshotId": "e4bf1e4c-a628-4d0b-8495-cb611f49419b",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros.html/__app/taos.app",
+            "snapshotId": "d5fb988a-bfad-4289-b6fd-8b86f295e8e7",
+            "httpStatus": 200,
+            "contentSha256": "82df3a1981c19f28d4791b732be0f06797d80ca4f4c75cfd3c2d050d612c511e",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/golf.html",
+            "snapshotId": "6403076b-b953-420e-abaa-b05bc87c2d7a",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/ID4.html",
+            "snapshotId": "62ffa6e8-7fda-4d9e-8a43-a0554111b7a4",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/volkswagen/informacoes-legais/politica-de-privacidade.html",
+            "snapshotId": "9892af99-e3f3-4e71-9b6a-c85fe695d8ff",
+            "httpStatus": 200,
+            "contentSha256": "b2838f0269ee597ab96a6912af64dc22a4f064d0cb911d1bdcb484b3c7179318",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/Jetta.html",
+            "snapshotId": "82b23988-33bc-4eb1-bbb6-1a0f3d0fd468",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/saveiro.app",
+            "snapshotId": "2956c58c-0b6b-4896-9550-d5b3ea4ec700",
+            "httpStatus": 200,
+            "contentSha256": "27e8164c86401f0105de14c4c6b1fdd4fad098b35888c0004973d835c514c85d",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/nivus.app",
+            "snapshotId": "07ef3618-d634-4a96-96e8-2d70088dba78",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/virtus.app",
+            "snapshotId": "45062600-ff2d-4906-aff3-4702cfff0160",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/tera.app",
+            "snapshotId": "cec2490b-619e-469d-acfa-a9f89b50702b",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/nivus.html",
+            "snapshotId": "b5c1fc52-2343-47bf-9851-27fad66ae72f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html",
+            "snapshotId": "acff3dbc-cbcb-413d-9e1f-401cbb835322",
+            "httpStatus": 200,
+            "contentSha256": "9070631e95b0b692ee0a49b6586d95657e2550b092fd7ab381d713e5940cdb06",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros.html",
+            "snapshotId": "395da814-508b-4b24-baa9-e481a1fd2139",
+            "httpStatus": 200,
+            "contentSha256": "7cd51798d0acd9dbddd5a16a92084b4f4667fdce95a2241dcdd09d25827c7a86",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vwnews.com.br/news/2859",
+            "snapshotId": "18dbe955-dd90-4efa-b170-c7065a80d4ad",
+            "httpStatus": 200,
+            "contentSha256": "dd949c881e2333a3126f3fb04bac300854e1326fa4ca34ba1c2b67da2e16681a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vwnews.com.br/",
+            "snapshotId": "33b2f531-9423-4561-8e38-df4a30732559",
+            "httpStatus": 200,
+            "contentSha256": "dd949c881e2333a3126f3fb04bac300854e1326fa4ca34ba1c2b67da2e16681a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/volkswagen/informacoes-legais.html",
+            "snapshotId": "cfd39753-51b2-460c-a606-4d774180fa6f",
+            "httpStatus": 200,
+            "contentSha256": "255379e136700c57cb76a7d74161d2551816bf6edaf3082cc9ee2e77eda75fef",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vwnews.com.br/news/2894",
+            "snapshotId": "795d6ca0-c8bc-4941-84e9-da001b743ed9",
+            "httpStatus": 200,
+            "contentSha256": "dd949c881e2333a3126f3fb04bac300854e1326fa4ca34ba1c2b67da2e16681a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://vwnews.com.br/news/2390",
+            "snapshotId": "6823fda5-5670-4ed4-8610-21a56bd28772",
+            "httpStatus": 200,
+            "contentSha256": "dd949c881e2333a3126f3fb04bac300854e1326fa4ca34ba1c2b67da2e16681a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/polo.html",
+            "snapshotId": "6fe33a7d-0af2-402c-bf90-534923aad827",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vwnews.com.br/news/3028",
+            "snapshotId": "1f3ce147-a051-42c0-ad94-c5bf49ee869c",
+            "httpStatus": 200,
+            "contentSha256": "dd949c881e2333a3126f3fb04bac300854e1326fa4ca34ba1c2b67da2e16681a",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/configurador.html/__app/virtus/novo-virtus-exclusive-at.app",
+            "snapshotId": "270110b0-066a-4a02-a96c-9c0ef1666571",
+            "httpStatus": 200,
+            "contentSha256": "26db0fb44c647994fbab2bf3bc18c2b269a648ec043887ddd33f87490dd67eff",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/Saveiro.html",
+            "snapshotId": "8ff31205-d497-424b-aea1-8f8c4a822847",
+            "httpStatus": 200,
+            "contentSha256": "209ab144ead47a5dfce470304fa64e592272024f8b4f8bc13e7f49b2f99b2995",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/t-cross.html",
+            "snapshotId": "4db85d76-5a0b-4480-9001-eb8e2ac5ff26",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/taos.html",
+            "snapshotId": "5e4539d4-6f39-40c1-af2e-4de5443e741f",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/tera.html",
+            "snapshotId": "d828fa27-7f8e-4491-a91a-0908634b1be6",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/tiguan.html",
+            "snapshotId": "2a84c3e8-b150-49b7-9626-7e1d62a3f3c6",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          },
+          {
+            "sourceUrl": "https://www.vw.com.br/pt/carros/virtus.html",
+            "snapshotId": "fc5e518f-ee98-4305-afba-baae2733ec94",
+            "httpStatus": 304,
+            "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "evidenceState": "KNOWN_EVIDENCE",
+            "code": null
+          }
+        ],
+        "baselined": 0,
+        "downstream": "NO_CONFIRMED_CHANGE",
+        "unavailable": 0,
+        "providerCalls": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "f3f2853d-180d-49c8-956d-21ab1d255871",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "mmvId": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "runId": "3d579e13-28e3-4996-9418-cf6aa7929704",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "f3f2853d-180d-49c8-956d-21ab1d255871",
+        "run": "3d579e13-28e3-4996-9418-cf6aa7929704",
+        "state": "RESOLVED",
+        "amount": 219990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:7dc171ae-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "53f7a67c-9bb5-4072-b8d0-ea8000f76638",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:16:23.033709+00:00",
+      "createdAt": "2026-12-30T21:16:23.033709+00:00",
+      "productId": "1233",
+      "completedAt": "2026-12-30T21:16:23.033709+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "78a22689-8206-4a5a-ad1e-8d8b0b7b7cdb",
+      "type": "SPEC_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": null,
+      "runId": "20cbc8df-f479-4438-8067-e28d133c4ff7",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "targets": 9,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "products": {
+          "1075": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1076": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1082": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1083": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1143": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1220": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1221": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1222": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          },
+          "1223": {
+            "state": "AWAITING_SOURCE",
+            "reason": "NO_VERIFIED_TRIM_MY_SNAPSHOT",
+            "recovery": "NEW_OFFICIAL_SOURCE_OR_SCHEDULED_SOURCE_REFRESH"
+          }
+        },
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 3,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": [
+          "1075",
+          "1076",
+          "1082",
+          "1083",
+          "1143",
+          "1220",
+          "1221",
+          "1222",
+          "1223"
+        ]
+      },
+      "provider": "runtime-spec-source",
+      "claimedAt": "2026-12-30T21:17:00.721919+00:00",
+      "createdAt": "2026-12-30T21:17:00.721919+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:17:09.908046+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "a587c39b-3f74-4bc8-8697-38ede638393a",
+      "type": "SOURCE_MONITOR",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": "commercial-source",
+      "claimedAt": "2026-12-30T21:17:17.345847+00:00",
+      "createdAt": "2026-12-30T21:17:10.082767+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:17:32.172976+00:00",
+      "sourceReceipt": {
+        "runId": "cc37091a-8229-4ec5-8eff-90836cc5e1ed",
+        "costUsd": 0,
+        "outcome": "PRICE_CANDIDATE",
+        "coverage": {
+          "retry": "NEW_URL_CONTENT_IDENTITY_OR_SCHEDULED_REFRESH",
+          "bounded": true,
+          "visited": 16,
+          "strategies": ["ROBOTS", "HTML", "JSON_LD", "EMBEDDED_JSON", "PDF"],
+          "pendingUrls": 28
+        },
+        "evidence": 16,
+        "findings": 0,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": null,
+            "code": "BODY_LIMIT"
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": null,
+            "code": "SOURCE_OR_EXTRACTION_FAILED"
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": null,
+            "code": "BODY_LIMIT"
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": null,
+            "code": "BODY_LIMIT"
+          },
+          {
+            "httpStatus": null,
+            "code": "BODY_LIMIT"
+          },
+          {
+            "httpStatus": null,
+            "code": "BODY_LIMIT"
+          }
+        ],
+        "revision": "COMMERCIAL_SOURCE_V1",
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "durationMs": 13581,
+        "consolidated": true,
+        "requestCount": 17,
+        "providerCalls": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "2555e488-3bb1-4491-b620-cd510b378a97",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "Kia",
+      "error": null,
+      "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "runId": "def5792f-d9ee-4912-ab11-eb79a22cbb29",
+      "status": "COMPLETED",
+      "summary": {
+        "job": "2555e488-3bb1-4491-b620-cd510b378a97",
+        "run": "def5792f-d9ee-4912-ab11-eb79a22cbb29",
+        "state": "RESOLVED",
+        "amount": 194990,
+        "source": "https://www.kia.com.br/niro",
+        "aiCalls": 0,
+        "costUsd": 0,
+        "locator": "tabpanel:ce6e5905-7e75-f111-ab0f-7ced8da89312",
+        "snapshot": "53f7a67c-9bb5-4072-b8d0-ea8000f76638",
+        "published": false,
+        "observationOnly": true
+      },
+      "provider": "official-panel",
+      "claimedAt": "2026-12-30T21:17:10.082767+00:00",
+      "createdAt": "2026-12-30T21:17:10.082767+00:00",
+      "productId": "1234",
+      "completedAt": "2026-12-30T21:17:10.082767+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "1347ba3b-04f7-44a6-8f18-ba7455324e91",
+      "type": "SOURCE_MONITOR",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": null,
+      "runId": null,
+      "status": "COMPLETED",
+      "summary": null,
+      "provider": "commercial-source",
+      "claimedAt": "2026-12-30T21:17:50.567628+00:00",
+      "createdAt": "2026-12-30T21:17:43.988364+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:18:17.102824+00:00",
+      "sourceReceipt": {
+        "runId": "6fe190ec-aa73-4b97-8cd4-26ca3178066f",
+        "costUsd": 0,
+        "outcome": "NO_EVIDENCE_AFTER_SUPPORTED_STRATEGIES",
+        "coverage": {
+          "retry": "NEW_URL_CONTENT_IDENTITY_OR_SCHEDULED_REFRESH",
+          "bounded": true,
+          "visited": 16,
+          "strategies": ["ROBOTS", "HTML", "JSON_LD", "EMBEDDED_JSON", "PUBLIC_JSON", "PDF"],
+          "pendingUrls": 206
+        },
+        "evidence": 10,
+        "findings": 0,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 404,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": null,
+            "code": "SOURCE_OR_EXTRACTION_FAILED"
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 200,
+            "code": null
+          },
+          {
+            "httpStatus": 404,
+            "code": "HTTP_ERROR"
+          },
+          {
+            "httpStatus": 404,
+            "code": "HTTP_ERROR"
+          }
+        ],
+        "revision": "COMMERCIAL_SOURCE_V1",
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "durationMs": 25368,
+        "consolidated": true,
+        "requestCount": 20,
+        "providerCalls": 0
+      },
+      "watcherRevisionId": null
+    },
+    {
+      "id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "type": "WATCHER",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": null,
+      "runId": "359c802f-b306-46c1-ad04-515be34e4ab7",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_LITERAL_EVENTS",
+        "events": 1,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "8fbf4b3e-8bde-4871-9e4d-a2f3da56791d"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:18:25.369529+00:00",
+      "createdAt": "2026-12-30T21:18:18.091188+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:18:30.309279+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "8fbf4b3e-8bde-4871-9e4d-a2f3da56791d"
+    },
+    {
+      "id": "1f148faa-4b1b-4cd7-843d-1a74d8600bd9",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "2f131602-5799-4846-9ed6-206d8f9fe382",
+      "runId": "68f639d4-b785-45e3-bd48-eade0f28d44f",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 15
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:18:30.50262+00:00",
+      "createdAt": "2026-12-30T21:18:30.50262+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:18:44.865281+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "5e5c1d3c-1818-48b9-a0c5-dd06ec08b7a3",
+      "type": "FIPE_DISCOVERY",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": "12f82574-39aa-4954-b59f-4fd1ca1c7df4",
+      "runId": "63ae86ed-31c2-4c09-a499-83c09319ee63",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 25,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 15
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:18:44.997078+00:00",
+      "createdAt": "2026-12-30T21:18:44.997078+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:18:54.979036+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "9ae7d716-9b3a-48cc-9b69-3209ba2a206c",
+      "type": "FIPE_DISCOVERY",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": "82aeeba8-01de-4cde-b774-c8211b9291f8",
+      "runId": "6bb08a17-b671-4bdc-bc23-4f759b3b5db2",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 1,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:18:55.124563+00:00",
+      "createdAt": "2026-12-30T21:18:55.124563+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:01.728225+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "d3228091-7e1a-4dbc-9a15-c9f3f951cc44",
+      "type": "FIPE_DISCOVERY",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": "ee6a822d-4ad1-45b8-bf68-832198b081bf",
+      "runId": "9e4094de-f3e7-4d25-8dca-ec611c5cc76c",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 1,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:19:01.864081+00:00",
+      "createdAt": "2026-12-30T21:19:01.864081+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:09.225663+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "e739e0ac-fcc9-4a26-9629-3f59bed07986",
+      "type": "FIPE_DISCOVERY",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": "0cbefe81-7ff9-4b54-9117-8189ebed364f",
+      "runId": "f79b12f3-c2ca-410d-9247-4e86984163be",
+      "status": "COMPLETED",
+      "summary": {
+        "aiCalls": 0,
+        "targets": 1,
+        "requests": 2,
+        "requestRetries": 0,
+        "candidatesObserved": 0,
+        "valuationsObserved": 0
+      },
+      "provider": null,
+      "claimedAt": "2026-12-30T21:19:09.355185+00:00",
+      "createdAt": "2026-12-30T21:19:09.355185+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:16.538964+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "a4f7763c-5593-428d-9927-c52ddea62ed2",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "96d400df-ef17-4654-976e-540f223ea2a8"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:19:24.256595+00:00",
+      "createdAt": "2026-12-30T21:19:16.688747+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:28.668627+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "96d400df-ef17-4654-976e-540f223ea2a8"
+    },
+    {
+      "id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "type": "WATCHER",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": null,
+      "runId": "40218084-e5b9-4434-856f-24baf419284c",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "9ba908d1-aae9-4a05-a4a9-06c52af709f6"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:19:35.960215+00:00",
+      "createdAt": "2026-12-30T21:19:28.858951+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:40.596391+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "9ba908d1-aae9-4a05-a4a9-06c52af709f6"
+    },
+    {
+      "id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "type": "WATCHER",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": null,
+      "runId": "ef72a074-3e74-49cc-b1e8-091aa71805a9",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "a40e6a5c-d3a1-4f56-8743-eca55df4b17d"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:19:47.580526+00:00",
+      "createdAt": "2026-12-30T21:19:40.772037+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:19:51.460514+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "a40e6a5c-d3a1-4f56-8743-eca55df4b17d"
+    },
+    {
+      "id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "03436750-4933-4274-8f7f-afcb85957147",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_LITERAL_EVENTS",
+        "events": 2,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "c58e1671-6519-4ffa-8685-9f539d0c9cd4"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:19:58.491217+00:00",
+      "createdAt": "2026-12-30T21:19:51.64036+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:20:04.163455+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "c58e1671-6519-4ffa-8685-9f539d0c9cd4"
+    },
+    {
+      "id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "9db59ae5-fbeb-4aec-841d-0f4e353d26e7",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "4d30b9f6-ebb4-4cfa-b2df-69f76109bd1b"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:20:11.625964+00:00",
+      "createdAt": "2026-12-30T21:20:04.342575+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:20:15.819734+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "4d30b9f6-ebb4-4cfa-b2df-69f76109bd1b"
+    },
+    {
+      "id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "mmvId": null,
+      "runId": "434f3681-be3b-49e9-9ea6-8a377cc2d4f1",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "19ae40eb-858c-4a9f-9ae9-457a0c59aa76"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:20:43.587043+00:00",
+      "createdAt": "2026-12-30T21:20:37.650196+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:20:47.952545+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "19ae40eb-858c-4a9f-9ae9-457a0c59aa76"
+    },
+    {
+      "id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "type": "WATCHER",
+      "brand": "JEEP",
+      "error": null,
+      "mmvId": null,
+      "runId": "715159c1-b4b9-4274-bb21-dbfeab607a5c",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "719780c0-8ad8-4d36-a44c-aca693c622ac"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:20:54.07645+00:00",
+      "createdAt": "2026-12-30T21:20:48.135208+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:20:59.095245+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "719780c0-8ad8-4d36-a44c-aca693c622ac"
+    },
+    {
+      "id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "type": "WATCHER",
+      "brand": "BAIC",
+      "error": null,
+      "mmvId": null,
+      "runId": "539ecd8b-4716-44d7-abbb-75736f29814b",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "VERIFIED_NO_ACTIONABLE_EVENT",
+        "events": 0,
+        "reviewOnly": true,
+        "rejectedClaims": 0,
+        "canonicalUpdates": 0,
+        "watcherRevisionId": "c4cea656-7b0a-4982-b320-21f8e2d81bab"
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:21:16.824858+00:00",
+      "createdAt": "2026-12-30T21:21:10.892698+00:00",
+      "productId": null,
+      "completedAt": "2026-12-30T21:21:21.509379+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": "c4cea656-7b0a-4982-b320-21f8e2d81bab"
+    },
+    {
+      "id": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "mmvId": "b2a5d794-0095-4248-bdab-5bc532ccb3ed",
+      "runId": "1826d251-7485-472d-a34e-cec5a473c909",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "PRICE_NOT_FOUND_IN_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:27:29.112908+00:00",
+      "createdAt": "2026-12-30T21:27:21.523699+00:00",
+      "productId": "1241",
+      "completedAt": "2026-12-30T21:27:41.810394+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "mmvId": "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+      "runId": "0468e26c-532a-47f5-a585-8d7c5e981f43",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "PRICE_NOT_FOUND_IN_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:29:08.379908+00:00",
+      "createdAt": "2026-12-30T21:29:01.220406+00:00",
+      "productId": "1354",
+      "completedAt": "2026-12-30T21:29:18.543528+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "runId": "bcdc1014-cecd-4a27-bd60-47cda39d154e",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "PRICE_NOT_FOUND_IN_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:30:02.441038+00:00",
+      "createdAt": "2026-12-30T21:29:54.027055+00:00",
+      "productId": "1220",
+      "completedAt": "2026-12-30T21:30:16.059678+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": "ff0bfca0-6b52-4cdd-a170-d91858712db8",
+      "runId": "1eff5bb1-0eac-4e95-aa6a-a4d57b650306",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "INSUFFICIENT_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:30:46.752896+00:00",
+      "createdAt": "2026-12-30T21:30:38.759356+00:00",
+      "productId": "1221",
+      "completedAt": "2026-12-30T21:31:00.61031+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+      "runId": "2d3487f6-14ca-41ee-abc5-44d51ab800db",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "PRICE_NOT_FOUND_IN_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:31:32.312914+00:00",
+      "createdAt": "2026-12-30T21:31:24.208247+00:00",
+      "productId": "1222",
+      "completedAt": "2026-12-30T21:31:47.029237+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    },
+    {
+      "id": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "mmvId": "fbd6edd9-7f59-4549-a1eb-b1edab623b33",
+      "runId": "54eca8a1-f297-43eb-92e5-175fbddca954",
+      "status": "COMPLETED",
+      "summary": {
+        "state": "BLOCKED_SOURCE",
+        "reason": "INSUFFICIENT_OFFICIAL_EVIDENCE",
+        "published": false,
+        "reviewOnly": true,
+        "findingCreated": false
+      },
+      "provider": "flight-paid",
+      "claimedAt": "2026-12-30T21:32:17.581403+00:00",
+      "createdAt": "2026-12-30T21:32:09.475284+00:00",
+      "productId": "1223",
+      "completedAt": "2026-12-30T21:32:31.911275+00:00",
+      "sourceReceipt": null,
+      "watcherRevisionId": null
+    }
+  ],
+  "preservationBefore": {
+    "at": "2026-12-30T19:36:25.153646+00:00",
+    "policy": "c704e2d3a7b96dcb102e15304db660e8",
+    "products": "559547b0f1f696ae42ff59ba05f2103f",
+    "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+    "unknownCount": 16,
+    "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+    "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+    "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+    "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+    "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+  },
+  "preservationAfter": {
+    "at": "2026-12-30T22:01:22.194734+00:00",
+    "policy": "c704e2d3a7b96dcb102e15304db660e8",
+    "products": "559547b0f1f696ae42ff59ba05f2103f",
+    "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+    "unknownCount": 16,
+    "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+    "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+    "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+    "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+    "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+  },
+  "activeJobs": null,
+  "invalidFingerprints": 0,
+  "closingCronReceipts": [
+    {
+      "timestamp": "2026-12-30 22:00:43.090",
+      "receipt": {
+        "status": "IDLE",
+        "processed": 0,
+        "maximumJobs": 4,
+        "providerCalls": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-30 22:00:34.012",
+      "receipt": {
+        "hour": 0,
+        "nextAt": "2026-12-31T03:00:00+00:00",
+        "status": "WAITING_SCHEDULE",
+        "aiCalls": 0,
+        "allowed": false,
+        "autoRun": false,
+        "analyses": 318,
+        "articles": 395,
+        "coverage": "CURRENT_FEED_ONLY",
+        "inserted": 0,
+        "revision": "WATCHER_SCHEDULE_V2",
+        "schedule": {
+          "hour": 0,
+          "nextAt": "2026-12-31T03:00:00+00:00",
+          "status": "WAITING_SCHEDULE",
+          "allowed": false,
+          "autoRun": false,
+          "revision": "WATCHER_SCHEDULE_V2",
+          "timezone": "America/Sao_Paulo",
+          "frequency": 4,
+          "policyVersion": 701,
+          "admissionWindow": null
+        },
+        "timezone": "America/Sao_Paulo",
+        "frequency": 4,
+        "lastJobAt": "2026-12-30T21:00:00.831412+00:00",
+        "revisions": 402,
+        "candidates": 42,
+        "lastFeedAt": "2026-12-30T21:10:08.043+00:00",
+        "pendingJobs": 0,
+        "agentEnabled": true,
+        "plannerHints": 0,
+        "policyVersion": 701,
+        "lastAnalysisAt": "2026-12-30T21:21:21.505421+00:00",
+        "admissionWindow": null,
+        "analysisRecovery": "SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION",
+        "lastCollectionAt": "2026-12-30T21:10:11.536489+00:00",
+        "analysisAdmission": "INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT",
+        "canonicalHandoffs": 0,
+        "recoveryCondition": "SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS",
+        "historicalCoverage": "CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE",
+        "enqueueEnabled": true,
+        "contract": "RECOVERY_V1"
+      }
+    }
+  ]
+}

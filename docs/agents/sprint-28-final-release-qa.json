@@ -1,0 +1,108 @@
+{
+  "environment": "QA",
+  "projectId": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "environmentId": "5a264f14-4d5b-465d-a327-32607dcb698e",
+  "supabaseProjectId": "shfsjyjxmgwnlexmdkcs",
+  "implementationBranch": "fix/qa-s28-final-acceptance",
+  "implementationCodeCommit": "911d1fb7",
+  "services": {
+    "worker": {
+      "serviceId": "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "live": "live",
+      "latestDeploymentId": "69f7a968-82fd-41d4-aabe-c462fc98806c",
+      "effectiveCommit": "2b3416fc0da1c542c7be019289dea5a29e7a15af",
+      "status": "SUCCESS",
+      "configuredSource": {
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28-canonical-identity-worker",
+        "commitSha": "87701bb097c28c45a42e1d0093ff793d87f4d12f"
+      },
+      "cron": null,
+      "stagedChanges": []
+    },
+    "consumer": {
+      "serviceId": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+      "live": "live",
+      "latestDeploymentId": "27a04855-31b1-4152-9316-f9ce4deaf922",
+      "effectiveCommit": "088acc7ad4f4e78a6d0d8b22c3a1a7e07ec5555c",
+      "status": "SUCCESS",
+      "configuredSource": {
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "sprint-24-watcher-local",
+        "checkSuites": false
+      },
+      "cron": "*/5 * * * *",
+      "stagedChanges": []
+    },
+    "scheduler": {
+      "serviceId": "2435a693-9892-44aa-8ee6-c162514a82a4",
+      "live": "live",
+      "latestDeploymentId": "398686d6-4e6b-4011-9895-71bcfd075537",
+      "effectiveCommit": "54471b2cfa40ef15d537f0d94cc99acc9bdb9454",
+      "status": "SUCCESS",
+      "configuredSource": {
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28g-watcher-scheduler",
+        "commitSha": "6e013db44b512987d8befcd81d232ea1a3832823"
+      },
+      "cron": "*/5 * * * *",
+      "stagedChanges": []
+    },
+    "web": {
+      "serviceId": "65d95a1e-4920-4169-843f-c66aac945a38",
+      "live": "live",
+      "latestDeploymentId": "ff031db2-fb51-44f3-a90c-8e4f05fb27ac",
+      "effectiveCommit": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "status": "SUCCESS",
+      "configuredSource": {
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/qa-resolved-mmv-inbox",
+        "commitSha": "6534f7b6ca014acabf41b7a2761e023cb503bdfd"
+      },
+      "cron": null,
+      "stagedChanges": []
+    }
+  },
+  "rollback": {
+    "workerCommit": "03702f24755a9ed9878d1b919cfbc25b611233a1",
+    "workerDeploymentId": "285e91d1-d8af-4355-bd4e-2223b910ad3c",
+    "consumerCommit": "62d12fd4a5db4b3e840f6f6e7b219acd2f4ac9c9",
+    "consumerDeploymentId": "9a6bd8e9-eeb7-403b-a577-1815f9cc9271",
+    "sql": "supabase/rollback/qa_watcher_global_flight_integration.sql",
+    "rehearsal": "PASSED_IN_ROLLED_BACK_TRANSACTION",
+    "preserves": "Additive schema, all financial/operational rows, decisions and catalog"
+  },
+  "notes": [
+    "Effective deployed SHAs are authoritative. Configured source branches were preserved to avoid overwriting parallel work.",
+    "Manual deploys by SHA were used for the QA release; no Production or Legacy service was changed.",
+    "No staged Railway changes remain."
+  ],
+  "validation": {
+    "sqlRollback": {
+      "watcherFinancial": "PASS",
+      "serviceBoundary": "PASS",
+      "canonicalPriceScope": "PASS",
+      "terminalProjection": "PASS",
+      "fullRollbackRehearsal": "PASS",
+      "externalProviderCalls": 0
+    },
+    "directedWatcherTests": {
+      "passed": 9
+    },
+    "agentPlatformTests": {
+      "passed": 39
+    },
+    "workerRailwayGuards": "PASS",
+    "global": {
+      "typecheck": "PASS (9 packages)",
+      "build": "PASS",
+      "lint": "FAIL (7 pre-existing errors)",
+      "test": "1698 PASS, 10 pre-existing failures",
+      "format": "FAIL (401 pre-existing files)"
+    },
+    "newReportsPrettier": "PASS",
+    "visualWeb": "PENDING: computer helper unavailable",
+    "secretsPatternScan": "0 matches",
+    "legacyGitDiff": "EMPTY"
+  }
+}

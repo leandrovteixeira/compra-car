@@ -1,0 +1,1228 @@
+{
+  "environment": "QA",
+  "observedAt": "2026-12-30 22:01:15.916114+00",
+  "policyVersion": 701,
+  "policyHash": "c704e2d3a7b96dcb102e15304db660e8",
+  "baseline": {
+    "unknown": 16,
+    "actualUsd": 2.6992,
+    "reservations": 69
+  },
+  "totals": {
+    "unknown": 16,
+    "actualUsd": 2.702029,
+    "newPending": 0,
+    "reservations": 84,
+    "oldRowsReconciledDuringTask": 0
+  },
+  "newSpendUsd": 0.002829,
+  "byAgent": [
+    {
+      "agent": "PRICE_INTELLIGENCE",
+      "calls": 6,
+      "costUsd": 0.001646
+    },
+    {
+      "agent": "WATCHER",
+      "calls": 9,
+      "costUsd": 0.001183
+    }
+  ],
+  "reservations": [
+    {
+      "id": "ec82dbdb-994a-478c-a559-5c6b9f6c911e",
+      "agent": "WATCHER",
+      "jobId": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000101,
+      "budgetKey": "qa:BR:BAIC:WATCHER",
+      "createdAt": "2026-12-30T21:21:19.443262+00:00",
+      "maximumUsd": 0.002108,
+      "completedAt": "2026-12-30T21:21:21.505421+00:00",
+      "reconciledAt": "2026-12-30T21:21:21.505421+00:00"
+    },
+    {
+      "id": "601702b2-675e-4625-8465-c2b808d7e406",
+      "agent": "WATCHER",
+      "jobId": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000167,
+      "budgetKey": "qa:BR:VOLKSWAGEN:WATCHER",
+      "createdAt": "2026-12-30T21:18:27.241463+00:00",
+      "maximumUsd": 0.002111,
+      "completedAt": "2026-12-30T21:18:30.297762+00:00",
+      "reconciledAt": "2026-12-30T21:18:30.297762+00:00"
+    },
+    {
+      "id": "c8be5cfa-ae58-4e47-808c-4fd857d0105f",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000248,
+      "budgetKey": "qa:BR:JEEP:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:27:38.080462+00:00",
+      "maximumUsd": 0.002626,
+      "completedAt": "2026-12-30T21:27:41.800575+00:00",
+      "reconciledAt": "2026-12-30T21:27:41.800575+00:00"
+    },
+    {
+      "id": "b0886a71-9394-4db7-8876-47603b5d78af",
+      "agent": "WATCHER",
+      "jobId": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000101,
+      "budgetKey": "qa:BR:GWM:WATCHER",
+      "createdAt": "2026-12-30T21:19:26.202699+00:00",
+      "maximumUsd": 0.002112,
+      "completedAt": "2026-12-30T21:19:28.658767+00:00",
+      "reconciledAt": "2026-12-30T21:19:28.658767+00:00"
+    },
+    {
+      "id": "6ebef37f-bcc2-4eda-859f-d794f2ab8fe5",
+      "agent": "WATCHER",
+      "jobId": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000098,
+      "budgetKey": "qa:BR:BAIC:WATCHER",
+      "createdAt": "2026-12-30T21:19:38.011111+00:00",
+      "maximumUsd": 0.002113,
+      "completedAt": "2026-12-30T21:19:40.591186+00:00",
+      "reconciledAt": "2026-12-30T21:19:40.591186+00:00"
+    },
+    {
+      "id": "092579fc-abdb-40c5-969a-ae44cedc48e1",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000291,
+      "budgetKey": "qa:BR:VOLKSWAGEN:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:32:28.232557+00:00",
+      "maximumUsd": 0.002608,
+      "completedAt": "2026-12-30T21:32:31.906729+00:00",
+      "reconciledAt": "2026-12-30T21:32:31.906729+00:00"
+    },
+    {
+      "id": "81142bac-ab55-458e-94d8-7f91c2447f57",
+      "agent": "WATCHER",
+      "jobId": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.0001,
+      "budgetKey": "qa:BR:VOLKSWAGEN:WATCHER",
+      "createdAt": "2026-12-30T21:19:49.707583+00:00",
+      "maximumUsd": 0.002098,
+      "completedAt": "2026-12-30T21:19:51.456039+00:00",
+      "reconciledAt": "2026-12-30T21:19:51.456039+00:00"
+    },
+    {
+      "id": "a5b9b1c6-30a1-4f67-8307-a4469d281563",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000252,
+      "budgetKey": "qa:BR:JEEP:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:29:15.321406+00:00",
+      "maximumUsd": 0.002637,
+      "completedAt": "2026-12-30T21:29:18.539531+00:00",
+      "reconciledAt": "2026-12-30T21:29:18.539531+00:00"
+    },
+    {
+      "id": "c03ddd16-6d36-4b4e-a888-c29c83d6df0d",
+      "agent": "WATCHER",
+      "jobId": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000321,
+      "budgetKey": "qa:BR:GWM:WATCHER",
+      "createdAt": "2026-12-30T21:20:00.714055+00:00",
+      "maximumUsd": 0.002125,
+      "completedAt": "2026-12-30T21:20:04.159454+00:00",
+      "reconciledAt": "2026-12-30T21:20:04.159454+00:00"
+    },
+    {
+      "id": "1b1b1f10-2f00-493f-a0fd-2129a92158d6",
+      "agent": "WATCHER",
+      "jobId": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.0001,
+      "budgetKey": "qa:BR:GWM:WATCHER",
+      "createdAt": "2026-12-30T21:20:13.919803+00:00",
+      "maximumUsd": 0.002118,
+      "completedAt": "2026-12-30T21:20:15.815726+00:00",
+      "reconciledAt": "2026-12-30T21:20:15.815726+00:00"
+    },
+    {
+      "id": "ad7d14e3-3ebc-41a7-b0f4-1b5a20edfc3c",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000281,
+      "budgetKey": "qa:BR:VOLKSWAGEN:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:30:12.272683+00:00",
+      "maximumUsd": 0.002609,
+      "completedAt": "2026-12-30T21:30:16.054839+00:00",
+      "reconciledAt": "2026-12-30T21:30:16.054839+00:00"
+    },
+    {
+      "id": "a59eacb4-179c-470e-af6e-02ba41f71c4d",
+      "agent": "WATCHER",
+      "jobId": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000098,
+      "budgetKey": "qa:BR:GWM:WATCHER",
+      "createdAt": "2026-12-30T21:20:46.029777+00:00",
+      "maximumUsd": 0.002102,
+      "completedAt": "2026-12-30T21:20:47.94811+00:00",
+      "reconciledAt": "2026-12-30T21:20:47.94811+00:00"
+    },
+    {
+      "id": "f05cfcc8-cc93-412b-ab16-3f28e2206bb6",
+      "agent": "WATCHER",
+      "jobId": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000097,
+      "budgetKey": "qa:BR:JEEP:WATCHER",
+      "createdAt": "2026-12-30T21:20:56.613786+00:00",
+      "maximumUsd": 0.00211,
+      "completedAt": "2026-12-30T21:20:59.091248+00:00",
+      "reconciledAt": "2026-12-30T21:20:59.091248+00:00"
+    },
+    {
+      "id": "46712a21-b3dc-43e5-bdcb-c88f05eb119d",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.00029,
+      "budgetKey": "qa:BR:VOLKSWAGEN:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:30:56.988644+00:00",
+      "maximumUsd": 0.002614,
+      "completedAt": "2026-12-30T21:31:00.603974+00:00",
+      "reconciledAt": "2026-12-30T21:31:00.603974+00:00"
+    },
+    {
+      "id": "a8e5cac8-3aba-47ff-a5ad-e4cd2da2d57a",
+      "agent": "PRICE_INTELLIGENCE",
+      "jobId": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "source": "PROVIDER_USAGE",
+      "status": "COMPLETED",
+      "actualUsd": 0.000284,
+      "budgetKey": "qa:BR:VOLKSWAGEN:PRICE_INTELLIGENCE",
+      "createdAt": "2026-12-30T21:31:42.640413+00:00",
+      "maximumUsd": 0.002612,
+      "completedAt": "2026-12-30T21:31:47.019684+00:00",
+      "reconciledAt": "2026-12-30T21:31:47.019684+00:00"
+    }
+  ],
+  "authorizations": [
+    {
+      "job_id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "maximum_usd": 0.002111,
+      "attempted_at": "2026-12-30T21:18:26.851376+00:00",
+      "request_hash": "6ae54eb0cb0b26aacb8d57977f7e2246db9c01756a5f15bb4bb5209889fbe4aa",
+      "policy_version": 701,
+      "reservation_id": "601702b2-675e-4625-8465-c2b808d7e406"
+    },
+    {
+      "job_id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "maximum_usd": 0.002112,
+      "attempted_at": "2026-12-30T21:19:25.796347+00:00",
+      "request_hash": "35b0a97df2333de809910eb4e33c3007cff094582e96bcc506f09bb1d4a20fe6",
+      "policy_version": 701,
+      "reservation_id": "b0886a71-9394-4db7-8876-47603b5d78af"
+    },
+    {
+      "job_id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "maximum_usd": 0.002113,
+      "attempted_at": "2026-12-30T21:19:37.585268+00:00",
+      "request_hash": "df1d55908824473b1a19f6b4d47b38357e35e8bbc6174b274133477d21b15b63",
+      "policy_version": 701,
+      "reservation_id": "6ebef37f-bcc2-4eda-859f-d794f2ab8fe5"
+    },
+    {
+      "job_id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "maximum_usd": 0.002098,
+      "attempted_at": "2026-12-30T21:19:49.258121+00:00",
+      "request_hash": "80caa9465526ba94a38d32b67c9e546f69f1a10b40cac0edd1188a2e48f2e8ca",
+      "policy_version": 701,
+      "reservation_id": "81142bac-ab55-458e-94d8-7f91c2447f57"
+    },
+    {
+      "job_id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "maximum_usd": 0.002125,
+      "attempted_at": "2026-12-30T21:20:00.241246+00:00",
+      "request_hash": "43c28502d908ab00a3a05b3b130fb279e10d4aae77057a6a1a7c3d7139ad7312",
+      "policy_version": 701,
+      "reservation_id": "c03ddd16-6d36-4b4e-a888-c29c83d6df0d"
+    },
+    {
+      "job_id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "maximum_usd": 0.002118,
+      "attempted_at": "2026-12-30T21:20:13.424941+00:00",
+      "request_hash": "ffc2e13444848171df5747926f76f8f2be4d5a0ae6993452e0bb92142725300b",
+      "policy_version": 701,
+      "reservation_id": "1b1b1f10-2f00-493f-a0fd-2129a92158d6"
+    },
+    {
+      "job_id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "maximum_usd": 0.002102,
+      "attempted_at": "2026-12-30T21:20:45.500733+00:00",
+      "request_hash": "3ad7f1225ead61438ee5c7dcd54215f50c2d66aa679c64ba5c14c0153c9def27",
+      "policy_version": 701,
+      "reservation_id": "a59eacb4-179c-470e-af6e-02ba41f71c4d"
+    },
+    {
+      "job_id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "maximum_usd": 0.00211,
+      "attempted_at": "2026-12-30T21:20:56.078761+00:00",
+      "request_hash": "2e218ca2ca0f45263abab1a06c9a49200ce3b68df714a610c90671de2cfb8db8",
+      "policy_version": 701,
+      "reservation_id": "f05cfcc8-cc93-412b-ab16-3f28e2206bb6"
+    },
+    {
+      "job_id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "maximum_usd": 0.002108,
+      "attempted_at": "2026-12-30T21:21:18.889961+00:00",
+      "request_hash": "cb6f8c02bb0ae74871919b19c8fd826255ed03b0bbae2c0fb51d519a343de3fe",
+      "policy_version": 701,
+      "reservation_id": "ec82dbdb-994a-478c-a559-5c6b9f6c911e"
+    },
+    {
+      "job_id": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "maximum_usd": 0.002626,
+      "attempted_at": "2026-12-30T21:27:35.692195+00:00",
+      "request_hash": "6b6eb9b5aa4d9ff2ca6358aa6832521ac96a2a93a2358134098475dfe7d6fcbf",
+      "policy_version": 701,
+      "reservation_id": "c8be5cfa-ae58-4e47-808c-4fd857d0105f"
+    },
+    {
+      "job_id": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "maximum_usd": 0.002637,
+      "attempted_at": "2026-12-30T21:29:13.62513+00:00",
+      "request_hash": "b8a7bf4fd5a425db4a0f495dda1f3514a00d71ad94687446239ca91febd246d3",
+      "policy_version": 701,
+      "reservation_id": "a5b9b1c6-30a1-4f67-8307-a4469d281563"
+    },
+    {
+      "job_id": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "maximum_usd": 0.002609,
+      "attempted_at": "2026-12-30T21:30:09.914902+00:00",
+      "request_hash": "443849e4cfe10fecea3b4b23663d3981ad6e65954dc0163f00841790cc7d0563",
+      "policy_version": 701,
+      "reservation_id": "ad7d14e3-3ebc-41a7-b0f4-1b5a20edfc3c"
+    },
+    {
+      "job_id": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "maximum_usd": 0.002614,
+      "attempted_at": "2026-12-30T21:30:54.407387+00:00",
+      "request_hash": "631f1f7a3796ba5194ae883b7712d925737e49a184732ecc133347782e2ee458",
+      "policy_version": 701,
+      "reservation_id": "46712a21-b3dc-43e5-bdcb-c88f05eb119d"
+    },
+    {
+      "job_id": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "maximum_usd": 0.002612,
+      "attempted_at": "2026-12-30T21:31:40.08628+00:00",
+      "request_hash": "3dbdcb9843ea6152ffc7c69aefc8146a16f69a199b9b2586f7008598a7fc040e",
+      "policy_version": 701,
+      "reservation_id": "a8e5cac8-3aba-47ff-a5ad-e4cd2da2d57a"
+    },
+    {
+      "job_id": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "maximum_usd": 0.002608,
+      "attempted_at": "2026-12-30T21:32:25.633211+00:00",
+      "request_hash": "dbf559487a89c9b674d75061e0ee1f330b3e60e44b3138b426dd3c94039d2971",
+      "policy_version": 701,
+      "reservation_id": "092579fc-abdb-40c5-969a-ae44cedc48e1"
+    }
+  ],
+  "sendDecisions": [
+    {
+      "id": 162,
+      "agent": "WATCHER",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:18:27.409984+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 164,
+      "agent": "WATCHER",
+      "scope": "BR:BAIC",
+      "job_id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:19:38.144674+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 166,
+      "agent": "WATCHER",
+      "scope": "BR:GWM",
+      "job_id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:20:00.869704+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 169,
+      "agent": "WATCHER",
+      "scope": "BR:JEEP",
+      "job_id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:20:56.748539+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 171,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:JEEP",
+      "job_id": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:27:38.224366+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 172,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:JEEP",
+      "job_id": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:29:15.466537+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 173,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:30:12.583705+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 174,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:30:57.145761+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 176,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:32:28.358569+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 163,
+      "agent": "WATCHER",
+      "scope": "BR:GWM",
+      "job_id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:19:26.333402+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 165,
+      "agent": "WATCHER",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:19:49.848688+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 167,
+      "agent": "WATCHER",
+      "scope": "BR:GWM",
+      "job_id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:20:14.06132+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 168,
+      "agent": "WATCHER",
+      "scope": "BR:GWM",
+      "job_id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:20:46.185914+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 170,
+      "agent": "WATCHER",
+      "scope": "BR:BAIC",
+      "job_id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:21:19.587594+00:00",
+      "policy_version": 701
+    },
+    {
+      "id": 175,
+      "agent": "PRICE_INTELLIGENCE",
+      "scope": "BR:VOLKSWAGEN",
+      "job_id": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "result": "ALLOWED",
+      "created_at": "2026-12-30T21:31:42.805359+00:00",
+      "policy_version": 701
+    }
+  ],
+  "usage": [
+    {
+      "id": "6749315c-45a3-4eb8-9299-d44056f84b35",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "54eca8a1-f297-43eb-92e5-175fbddca954",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:32:31.906729+00:00",
+      "input_tokens": 686,
+      "total_tokens": 696,
+      "output_tokens": 10,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000291
+    },
+    {
+      "id": "bec6502e-3e1a-491a-b7b7-dbefe55b3e79",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "2d3487f6-14ca-41ee-abc5-44d51ab800db",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:31:47.019684+00:00",
+      "input_tokens": 692,
+      "total_tokens": 696,
+      "output_tokens": 4,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000284
+    },
+    {
+      "id": "33e57e2a-f8aa-4fb1-8ee5-2f232be167de",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "1eff5bb1-0eac-4e95-aa6a-a4d57b650306",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:31:00.603974+00:00",
+      "input_tokens": 685,
+      "total_tokens": 695,
+      "output_tokens": 10,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.00029
+    },
+    {
+      "id": "daaf0379-26d3-4c33-a38d-c3982f2ae2e6",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "bcdc1014-cecd-4a27-bd60-47cda39d154e",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:30:16.054839+00:00",
+      "input_tokens": 685,
+      "total_tokens": 689,
+      "output_tokens": 4,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000281
+    },
+    {
+      "id": "c78efc42-ce84-4b02-a82c-36b557124cf3",
+      "brand": "JEEP",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "0468e26c-532a-47f5-a585-8d7c5e981f43",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:29:18.539531+00:00",
+      "input_tokens": 612,
+      "total_tokens": 616,
+      "output_tokens": 4,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000252
+    },
+    {
+      "id": "3dfaffd1-7fd1-427e-8f05-897dfa9eccce",
+      "brand": "JEEP",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "1826d251-7485-472d-a34e-cec5a473c909",
+      "provider": "openai",
+      "agent_type": "PRICE_INTELLIGENCE",
+      "created_at": "2026-12-30T21:27:41.800575+00:00",
+      "input_tokens": 603,
+      "total_tokens": 607,
+      "output_tokens": 4,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000248
+    },
+    {
+      "id": "67a55057-a86c-4dcb-a6e3-83a2a55ac0f3",
+      "brand": "BAIC",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "539ecd8b-4716-44d7-abbb-75736f29814b",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:21:21.505421+00:00",
+      "input_tokens": 220,
+      "total_tokens": 228,
+      "output_tokens": 8,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000101
+    },
+    {
+      "id": "346292ef-bae1-4bd9-81b7-362aca90cc55",
+      "brand": "JEEP",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "715159c1-b4b9-4274-bb21-dbfeab607a5c",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:20:59.091248+00:00",
+      "input_tokens": 221,
+      "total_tokens": 226,
+      "output_tokens": 5,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000097
+    },
+    {
+      "id": "57a2e7aa-0728-4c09-9d2f-08e3d58e14b5",
+      "brand": "GWM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "434f3681-be3b-49e9-9ea6-8a377cc2d4f1",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:20:47.94811+00:00",
+      "input_tokens": 223,
+      "total_tokens": 228,
+      "output_tokens": 5,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000098
+    },
+    {
+      "id": "fdd806bf-e8ff-4939-a421-86ae182e2bc1",
+      "brand": "GWM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "9db59ae5-fbeb-4aec-841d-0f4e353d26e7",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:20:15.815726+00:00",
+      "input_tokens": 230,
+      "total_tokens": 235,
+      "output_tokens": 5,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.0001
+    },
+    {
+      "id": "bd57a2e6-6c6c-4ff9-9051-be0f274bd076",
+      "brand": "GWM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "03436750-4933-4274-8f7f-afcb85957147",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:20:04.159454+00:00",
+      "input_tokens": 225,
+      "total_tokens": 369,
+      "output_tokens": 144,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000321
+    },
+    {
+      "id": "c244e52c-edff-4e57-8f84-6df2f7678e4a",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "ef72a074-3e74-49cc-b1e8-091aa71805a9",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:19:51.456039+00:00",
+      "input_tokens": 216,
+      "total_tokens": 224,
+      "output_tokens": 8,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.0001
+    },
+    {
+      "id": "6cb6c9b3-f828-4177-ac85-1d8c9615746a",
+      "brand": "BAIC",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "40218084-e5b9-4434-856f-24baf419284c",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:19:40.591186+00:00",
+      "input_tokens": 225,
+      "total_tokens": 230,
+      "output_tokens": 5,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000098
+    },
+    {
+      "id": "9309a6ec-7bb7-4cfd-b163-3e9d1366aa05",
+      "brand": "GWM",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "a4f7763c-5593-428d-9927-c52ddea62ed2",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:19:28.658767+00:00",
+      "input_tokens": 232,
+      "total_tokens": 237,
+      "output_tokens": 5,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000101
+    },
+    {
+      "id": "ba74c9a7-d45e-48c6-abcd-454cbb63dd21",
+      "brand": "VOLKSWAGEN",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "job_id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "market": "BR",
+      "reason": "EVIDENCE_REVIEW",
+      "run_id": "359c802f-b306-46c1-ad04-515be34e4ab7",
+      "provider": "openai",
+      "agent_type": "WATCHER",
+      "created_at": "2026-12-30T21:18:30.297762+00:00",
+      "input_tokens": 221,
+      "total_tokens": 270,
+      "output_tokens": 49,
+      "intended_run_id": null,
+      "web_search_count": 0,
+      "estimated_cost_usd": 0.000167
+    }
+  ],
+  "executions": [
+    {
+      "id": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+      "run": "359c802f-b306-46c1-ad04-515be34e4ab7",
+      "hash": "6ae54eb0cb0b26aacb8d57977f7e2246db9c01756a5f15bb4bb5209889fbe4aa",
+      "type": "WATCHER",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_b235d1e097af47509a3f13619b0c8c30",
+          "responseId": "resp_0ed6f35c5850e9c6016b35752482d887d092ac32e1e68a902b",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "16ac7a92-b143-4722-bf87-74c52fe0553c",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0ed6f35c5850e9c6016b35752482d887d092ac32e1e68a902b",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 221,
+          "output": 49,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002111
+    },
+    {
+      "id": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "run": "a4f7763c-5593-428d-9927-c52ddea62ed2",
+      "hash": "35b0a97df2333de809910eb4e33c3007cff094582e96bcc506f09bb1d4a20fe6",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_9adb92ea72c0401fa1d5a041de847c68",
+          "responseId": "resp_0394ffff01e93e76016b35755f609887d0a5305d0bb7135075",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "22a1ea83-9046-45d7-969a-ded9d93f3699",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0394ffff01e93e76016b35755f609887d0a5305d0bb7135075",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 232,
+          "output": 5,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002112
+    },
+    {
+      "id": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+      "run": "40218084-e5b9-4434-856f-24baf419284c",
+      "hash": "df1d55908824473b1a19f6b4d47b38357e35e8bbc6174b274133477d21b15b63",
+      "type": "WATCHER",
+      "brand": "BAIC",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_b6155ebf10094e07b903710da13a9b9b",
+          "responseId": "resp_0cb32d5b5fc3b4b9016b35756b63f087d1b76230117398fc4b",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "c0cb7b0b-b776-4c2c-bf45-5aab4d51a83a",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0cb32d5b5fc3b4b9016b35756b63f087d1b76230117398fc4b",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 225,
+          "output": 5,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002113
+    },
+    {
+      "id": "54f3406a-39a0-4618-be04-ea8e8404b223",
+      "run": "ef72a074-3e74-49cc-b1e8-091aa71805a9",
+      "hash": "80caa9465526ba94a38d32b67c9e546f69f1a10b40cac0edd1188a2e48f2e8ca",
+      "type": "WATCHER",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_994f078f175f42fe936a9bd00fe29466",
+          "responseId": "resp_048a56638e36ee65016b35757675ec87d1bd5025db47162323",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "54f3406a-39a0-4618-be04-ea8e8404b223",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_048a56638e36ee65016b35757675ec87d1bd5025db47162323",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 216,
+          "output": 8,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002098
+    },
+    {
+      "id": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+      "run": "03436750-4933-4274-8f7f-afcb85957147",
+      "hash": "43c28502d908ab00a3a05b3b130fb279e10d4aae77057a6a1a7c3d7139ad7312",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_1ecbbb365eeb487e9613e1ae62e03a71",
+          "responseId": "resp_0653831b06818ca9016b3575817e5487d0ab05cecbb3804c21",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "e9078aa4-177e-4017-9b53-53c18e15ffa2",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0653831b06818ca9016b3575817e5487d0ab05cecbb3804c21",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 225,
+          "output": 144,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002125
+    },
+    {
+      "id": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+      "run": "9db59ae5-fbeb-4aec-841d-0f4e353d26e7",
+      "hash": "ffc2e13444848171df5747926f76f8f2be4d5a0ae6993452e0bb92142725300b",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_32aa6aaa925e45508d8328eeb34cd2da",
+          "responseId": "resp_0a6005eabeca792b016b35758ea9ac87d093ab243b32e46876",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "829786a1-8602-44ed-8aa8-df22b1ac5689",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0a6005eabeca792b016b35758ea9ac87d093ab243b32e46876",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 230,
+          "output": 5,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002118
+    },
+    {
+      "id": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+      "run": "434f3681-be3b-49e9-9ea6-8a377cc2d4f1",
+      "hash": "3ad7f1225ead61438ee5c7dcd54215f50c2d66aa679c64ba5c14c0153c9def27",
+      "type": "WATCHER",
+      "brand": "GWM",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_fde35eed62f14eb2814b03b0a864ddb8",
+          "responseId": "resp_07489304b231381e016b3575af1a1c87d29f774e31f8acc3d3",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "6312f97c-c3f8-40a2-8876-eafb5cd35374",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_07489304b231381e016b3575af1a1c87d29f774e31f8acc3d3",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 223,
+          "output": 5,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002102
+    },
+    {
+      "id": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+      "run": "715159c1-b4b9-4274-bb21-dbfeab607a5c",
+      "hash": "2e218ca2ca0f45263abab1a06c9a49200ce3b68df714a610c90671de2cfb8db8",
+      "type": "WATCHER",
+      "brand": "JEEP",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_edd172996bcd4f3f98e459b687e3345f",
+          "responseId": "resp_0dc9664454963e56016b3575b9786087d0a8f5eed45cd4cd51",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "d27c7434-042a-42c9-a7af-cc4f280d314c",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0dc9664454963e56016b3575b9786087d0a8f5eed45cd4cd51",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 221,
+          "output": 5,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.00211
+    },
+    {
+      "id": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+      "run": "539ecd8b-4716-44d7-abbb-75736f29814b",
+      "hash": "cb6f8c02bb0ae74871919b19c8fd826255ed03b0bbae2c0fb51d519a343de3fe",
+      "type": "WATCHER",
+      "brand": "BAIC",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_1f48c59b4f8b4c2aaf91893cf425b9ea",
+          "responseId": "resp_0777d287bd72dd13016b3575d043d487d0b99c3fa831e6f77c",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "6a60eba3-644c-49b6-800e-4e5eb033e1d3",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0777d287bd72dd13016b3575d043d487d0b99c3fa831e6f77c",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 220,
+          "output": 8,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002108
+    },
+    {
+      "id": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+      "run": "1826d251-7485-472d-a34e-cec5a473c909",
+      "hash": "6b6eb9b5aa4d9ff2ca6358aa6832521ac96a2a93a2358134098475dfe7d6fcbf",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_5fad3deb3b7c4b0899cacc80f8a7331f",
+          "responseId": "resp_0c02048b8f78a217016b35774cff3887d0ac4468d03f48aac2",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "57f93e68-27c3-4638-82c9-fef8ca4a7438",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0c02048b8f78a217016b35774cff3887d0ac4468d03f48aac2",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 603,
+          "output": 4,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002626
+    },
+    {
+      "id": "a305aca9-141a-4ab2-9961-666a1971056e",
+      "run": "0468e26c-532a-47f5-a585-8d7c5e981f43",
+      "hash": "b8a7bf4fd5a425db4a0f495dda1f3514a00d71ad94687446239ca91febd246d3",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "JEEP",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_aa992beca6284d5c927bfa2b95a362fd",
+          "responseId": "resp_0e00dccb6428723f016b3577adb66487d09df41623617f411b",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "a305aca9-141a-4ab2-9961-666a1971056e",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0e00dccb6428723f016b3577adb66487d09df41623617f411b",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 612,
+          "output": 4,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002637
+    },
+    {
+      "id": "f26d2d3b-202f-43b3-9748-798938b52683",
+      "run": "bcdc1014-cecd-4a27-bd60-47cda39d154e",
+      "hash": "443849e4cfe10fecea3b4b23663d3981ad6e65954dc0163f00841790cc7d0563",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_c160ab198d8d49b19588dd57181a3ed5",
+          "responseId": "resp_00ce4bfa0e8a7339016b3577e7011887d095ba7ae63d6674dd",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "f26d2d3b-202f-43b3-9748-798938b52683",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_00ce4bfa0e8a7339016b3577e7011887d095ba7ae63d6674dd",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 685,
+          "output": 4,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002609
+    },
+    {
+      "id": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+      "run": "1eff5bb1-0eac-4e95-aa6a-a4d57b650306",
+      "hash": "631f1f7a3796ba5194ae883b7712d925737e49a184732ecc133347782e2ee458",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_a323e34f1c0c41b3a82ca30695e87cab",
+          "responseId": "resp_0722ae3194c9a792016b357813a29487d09c4da1fe4d980d06",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "491c1c68-d4b0-4a32-acc3-de6c8a932470",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0722ae3194c9a792016b357813a29487d09c4da1fe4d980d06",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 685,
+          "output": 10,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002614
+    },
+    {
+      "id": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+      "run": "2d3487f6-14ca-41ee-abc5-44d51ab800db",
+      "hash": "3dbdcb9843ea6152ffc7c69aefc8146a16f69a199b9b2586f7008598a7fc040e",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_22a554d032a94f7bb34129cfaeb204ca",
+          "responseId": "resp_08fa0d0f87321164016b357841febc87d0914b500506d31906",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "0a9df19d-15a8-4597-b09e-5b1b418a20ea",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_08fa0d0f87321164016b357841febc87d0914b500506d31906",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 692,
+          "output": 4,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002612
+    },
+    {
+      "id": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+      "run": "54eca8a1-f297-43eb-92e5-175fbddca954",
+      "hash": "dbf559487a89c9b674d75061e0ee1f330b3e60e44b3138b426dd3c94039d2971",
+      "type": "PRICE_INTELLIGENCE",
+      "brand": "VOLKSWAGEN",
+      "error": null,
+      "status": "COMPLETED",
+      "outcome": {
+        "diagnostic": {
+          "code": "USAGE_CONFIRMED",
+          "http": 200,
+          "stage": "USAGE",
+          "attempted": true,
+          "requestId": "req_a3fbc702c9bd4f5cbe4b3828751142f1",
+          "responseId": "resp_0b31b9001bd6388b016b35786f056087d09d355950c3c82968",
+          "providerCode": null,
+          "providerType": null,
+          "clientRequestId": "b94fd36a-083a-438d-a4d4-82b0f76579c3",
+          "incompleteReason": null
+        },
+        "receipt": {
+          "id": "resp_0b31b9001bd6388b016b35786f056087d09d355950c3c82968",
+          "model": "gpt-4.1-mini-2025-04-14",
+          "input": 686,
+          "output": 10,
+          "cached": 0
+        }
+      },
+      "maximumUsd": 0.002608
+    }
+  ],
+  "scope": "Token usage is real provider usage; USD is reconciled at the existing model rate. No synthetic receipt is included.",
+  "windowClosedWithoutAdditionalReservations": true
+}
