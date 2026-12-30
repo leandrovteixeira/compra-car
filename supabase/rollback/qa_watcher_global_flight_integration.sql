@@ -18,7 +18,7 @@ do $guard$ begin
  if md5(pg_get_functiondef('public.qa_watcher_version_handoff(qa_execution_policy_revisions)'::regprocedure))<>'dafa6633f008e37c068a48008d5cf450' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_watcher_version_handoff';end if;
  if md5(pg_get_functiondef('public.watcher_ai_complete_revision(uuid,jsonb,jsonb,integer,integer,integer,numeric)'::regprocedure))<>'5a4d63d90694c0ba67fdb6da6022ad3e' then raise exception 'ROLLBACK_PARALLEL_CHANGE watcher_ai_complete_revision';end if;
  if md5(pg_get_functiondef('public.watcher_ai_fail_revision(uuid,text)'::regprocedure))<>'fcf2b7c1217516f3e5e46ac5c4cee22e' then raise exception 'ROLLBACK_PARALLEL_CHANGE watcher_ai_fail_revision';end if;
- if md5(pg_get_functiondef('public.qa_watcher_schedule_tick()'::regprocedure))<>'4c2b4145f663eb5602d36ea91e8932fe' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_watcher_schedule_tick';end if;
+ if md5(pg_get_functiondef('public.qa_watcher_schedule_tick()'::regprocedure))<>'cc82012cf5d236efb0a02bf19d40fc83' then raise exception 'ROLLBACK_PARALLEL_CHANGE qa_watcher_schedule_tick';end if;
 end $guard$;
 CREATE OR REPLACE FUNCTION public.qa_runtime_planning_policy(p qa_execution_policy_revisions)
  RETURNS qa_execution_policy_revisions
