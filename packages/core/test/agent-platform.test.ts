@@ -93,11 +93,13 @@ describe('Agent Platform domain and persistence', () => {
   it('declares the current specialists plus legacy MODEL_YEAR, four run states and three decisions', () => {
     expect(AGENT_TYPES).toEqual([
       'BRAND_CONNECTOR',
+      'FIPE_DISCOVERY',
       'MMV_DISCOVERY',
       'MODEL_YEAR',
       'PRODUCT_YEAR',
       'SPEC_INTELLIGENCE',
       'PRICE_INTELLIGENCE',
+      'WATCHER',
     ]);
     expect(AGENT_RUN_STATUSES).toEqual(['RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED']);
     expect(AGENT_REVIEW_DECISIONS).toEqual(['ACCEPT', 'REJECT', 'DEFER']);

@@ -6,6 +6,7 @@ export const AGENT_TYPES = [
   'PRODUCT_YEAR',
   'SPEC_INTELLIGENCE',
   'PRICE_INTELLIGENCE',
+  'WATCHER',
 ] as const;
 export const AGENT_RUN_STATUSES = ['RUNNING', 'COMPLETED', 'FAILED', 'CANCELLED'] as const;
 export const AGENT_FINDING_TYPES = [
