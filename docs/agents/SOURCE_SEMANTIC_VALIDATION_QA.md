@@ -8,6 +8,8 @@ Migration 20261231180711 adds service-only read/verification functions, a generi
 
 Single-identity article/section/tab panels bind sibling MY/period paragraphs to their heading. Mixed-identity periods remain unverified; conditions are never borrowed between versions. Scope aggregation and nesting are bounded, and scope text is not duplicated across persisted section records.
 
-Validation before deployment: 36 core regression tests, seven handoff tests, seven isolated Postgres scenarios and Worker typecheck passed. Global repository checks retain baseline failures; operational QA receipts and the complete multibrand audit are recorded in the task's QA workspace. No manual paid job is used for validation.
+Structured MY remains attached to the exact identity, including otherwise undated duplicate mentions. Conflicting scoped year observations require further evidence.
+
+Validation before deployment: 37 core regression tests, seven handoff tests, seven isolated Postgres scenarios and Worker typecheck passed. Global repository checks retain baseline failures; operational QA receipts and the complete multibrand audit are recorded in the task's QA workspace. No manual paid job is used for validation.
 
 Rollback: restore the previous Worker deployment while retaining the database source guard. Removing the guard restores the original defect and requires separate authorization. No decision or catalog rollback is part of this fix.

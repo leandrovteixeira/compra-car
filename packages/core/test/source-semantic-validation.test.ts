@@ -45,6 +45,20 @@ const assess = (context: string, e?: SourceSemanticEvidence) =>
     evidence: e,
   });
 describe('shared source semantic validation', () => {
+  it('keeps an explicitly old structured model year attached to otherwise undated primary text', () => {
+    const html =
+      '<main><h1>Model A</h1><p>Model A PHEV34</p></main><script type="application/ld+json">' +
+      JSON.stringify({
+        '@type': 'Vehicle',
+        brand: 'Example',
+        model: 'Model A',
+        vehicleConfiguration: 'PHEV34',
+        vehicleModelDate: '2024',
+      }) +
+      '</script>';
+    const d = extract(html);
+    expect(assessSourceVehicle(d, d.vehicles[0]!, at).temporalStatus).toBe('HISTORICAL');
+  });
   it('binds year and expiry in sibling paragraphs only within one commercial identity scope', () => {
     const d = extract(
       '<main><h1>Model A</h1><article><h2>Model A PHEV34</h2><p>MY2024/2025. Válidos até 31/12/2024.</p></article><article><h2>Model A PHEV35</h2><p>MY2027. Válidos até 31/12/2026.</p></article></main>',

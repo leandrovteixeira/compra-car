@@ -308,7 +308,27 @@ export function extractSourceDocument(input: {
         /\b(?:MY\s*20\d{2}|modelo\s+20\d{2}|v[aá]lid[oa]s?\s+at[eé])|\d{2}\/\d{2}\/20\d{2}/iu.test(
           s.scopeText ?? '',
         );
-      const context = s.scopeText && !competing ? s.scopeText : s.text;
+      const scopedText = s.scopeText && !competing ? s.scopeText : s.text;
+      const explicitYears = [
+        ...new Set(
+          unique
+            .filter(
+              (other) =>
+                semanticTextKey(other.model + ' ' + other.version) ===
+                  semanticTextKey(vehicle.model + ' ' + vehicle.version) &&
+                other.modelYear !== null,
+            )
+            .map((other) => other.modelYear!),
+        ),
+      ].sort();
+      const visibleYears = [
+        ...scopedText.matchAll(/\b(?:MY\s*|modelo\s+)(20\d{2})(?:\s*\/\s*(20\d{2}))?/giu),
+      ].flatMap((m) => (m[2] ? [Number(m[1]), Number(m[2])] : [Number(m[1])]));
+      const conflictingYears =
+        visibleYears.length > 0 && explicitYears.some((year) => !visibleYears.includes(year));
+      const context = explicitYears.length
+        ? `${scopedText} [explicit source model year: ${explicitYears.map((year) => 'MY' + year).join(', ')}]`
+        : scopedText;
       const headingMatches =
         segmented.pageHeading &&
         (' ' + semanticTextKey(segmented.pageHeading) + ' ').includes(
@@ -316,12 +336,13 @@ export function extractSourceDocument(input: {
         );
       const evidence: SourceSemanticEvidence = {
         version: SOURCE_SEMANTIC_VALIDATION,
-        sectionId: context === s.scopeText ? s.scopeId! : s.id,
-        role: unboundTemporal
-          ? 'UNSCOPED'
-          : s.role === 'UNSCOPED' && headingMatches
-            ? 'MAIN'
-            : s.role,
+        sectionId: scopedText === s.scopeText ? s.scopeId! : s.id,
+        role:
+          unboundTemporal || conflictingYears
+            ? 'UNSCOPED'
+            : s.role === 'UNSCOPED' && headingMatches
+              ? 'MAIN'
+              : s.role,
         context,
         contextDigest: semanticDigest(context),
         pageHeading: segmented.pageHeading,
