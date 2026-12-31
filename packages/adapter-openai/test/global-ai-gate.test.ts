@@ -16,6 +16,33 @@ const qa = {
 const url = 'https://api.openai.com/v1/responses';
 
 describe('QA OpenAI transport gate', () => {
+  it('carries the frozen authority epoch to the last gate and never sends after denial', async () => {
+    let providerSends = 0;
+    const send: typeof fetch = async (input, init) => {
+      if (String(input).includes('/rpc/')) {
+        expect(new Headers(init?.headers).get('x-bootsy-epoch')).toBe('7');
+        expect(new Headers(init?.headers).get('x-bootsy-authority')).toBe('V1');
+        return Response.json('PLANNER_AUTHORITY_STALE');
+      }
+      providerSends++;
+      return Response.json({});
+    };
+    await expect(
+      withOpenAiScope(
+        {
+          agent: 'PRICE_INTELLIGENCE',
+          jobId: 'job',
+          authority: {
+            protocol: 'PLANNER_AUTHORITY_V1',
+            authority: 'V1',
+            epoch: 7,
+          },
+        },
+        () => guardedOpenAiFetch('PRICE_INTELLIGENCE', send, qa)(url, { method: 'POST' }),
+      ),
+    ).rejects.toThrow('DENIED');
+    expect(providerSends).toBe(0);
+  });
   it('records safe shared transport failures for services outside the Worker context', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     try {

@@ -42,6 +42,8 @@ import {runLeapmotorConfiguratorSpecQa} from './leapmotor-configurator-spec-job'
 import {runInboxSemanticReplay27} from './spec-inbox-semantic-replay';
 import { monitorBrandSources } from './source-monitor';
 import { investigateCommercialSources } from './commercial-source-job';
+import { investigateEntitySources } from './entity-source-research-job';
+import { registerEntitySourceResearch } from '@compra-car/adapter-supabase/entity-source-research';
 import { refreshCommercialPriceProofs } from '@compra-car/adapter-supabase/commercial-source';
 import { commercialPdfText } from './commercial-pdf-text';
 import { completeAndReassessCommercial, reassessCommercialReviews } from './commercial-review-postflight';
@@ -217,6 +219,14 @@ async function execute(job: JobRow) {
     await complete(job.id, result.runId);
     await journal('SUCCESS', result.runId);
     log('Verified Spec source investigation: ' + JSON.stringify(result.result));
+    return;
+  }
+
+  if (job.input.provider === 'entity-source-research') {
+    if (!job.claimed_at) throw Error('SOURCE_RESEARCH_CLAIM_REQUIRED');
+    const result = await investigateEntitySources(client, job.id, job.claimed_at);
+    await completeWithoutRun(job.id);
+    log('Entity source research: ' + JSON.stringify(result));
     return;
   }
 
@@ -967,6 +977,7 @@ for (;;) {
   try {
     if (Date.now() - runtimeHeartbeatAt > 60000) {
       await registerRuntimeWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
+      await registerEntitySourceResearch(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
       if (env.OPENAI_WATCHER_API_KEY?.trim()) {
         await registerWatcherWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
       }

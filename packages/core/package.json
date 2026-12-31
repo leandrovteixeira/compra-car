@@ -30,7 +30,9 @@
     "./spec-extraction-learning": "./src/agents/spec-extraction-learning.ts",
     "./spec-extraction-review": "./src/agents/spec-extraction-review.ts",
     "./agent-platform": "./src/agent-platform/index.ts",
-    "./agent-platform/testing": "./src/agent-platform/testing.ts"
+    "./agent-platform/testing": "./src/agent-platform/testing.ts",
+    "./planner-authority": "./src/agents/planner-authority.ts",
+    "./entity-source-research": "./src/agents/entity-source-research.ts"
   },
   "types": "./src/index.ts",
   "scripts": {

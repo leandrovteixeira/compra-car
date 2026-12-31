@@ -94,6 +94,7 @@ export async function monitorBrandSources(
     watcherModel?: string;
     maximumEntries?: number;
     technicalPriority?: boolean;
+    researchModel?: string;
     onObservation?: (receipt: SourceMonitorResult['receipts'][number]) => Promise<void>;
   } = {},
 ): Promise<SourceMonitorResult> {
@@ -168,6 +169,12 @@ export async function monitorBrandSources(
           Number(['TECHNICAL_SHEET', 'MODEL_PAGE', 'CONFIGURATOR'].includes(b.type)) -
           Number(['TECHNICAL_SHEET', 'MODEL_PAGE', 'CONFIGURATOR'].includes(a.type)),
       );
+    if (options.researchModel) {
+      const words = options.researchModel.toLowerCase().match(/[a-z0-9]+/gu) ?? [];
+      const score = (url: string) => words.filter(w => url.toLowerCase().includes(w)).length;
+      // Scheduling hint only; URL tokens never establish commercial identity/MY.
+      entries.sort((a, b) => score(b.url) - score(a.url));
+    }
     entries.splice(options.maximumEntries);
   }
   const knownModels = entries.some((e) => ['MODEL_PAGE', 'MEDIA_CENTER'].includes(e.type))

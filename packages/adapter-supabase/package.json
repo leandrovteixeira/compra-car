@@ -16,7 +16,8 @@
     "./watcher": "./src/watcher-supabase-adapter.ts",
     "./watcher-qa": "./src/watcher-qa-safety.ts",
     "./watcher-qa-management": "./src/watcher-qa-management.ts",
-    "./watcher-intelligence-context": "./src/watcher-intelligence-context-reader.ts"
+    "./watcher-intelligence-context": "./src/watcher-intelligence-context-reader.ts",
+    "./entity-source-research": "./src/entity-source-research.ts"
   },
   "types": "./src/index.ts",
   "scripts": {
