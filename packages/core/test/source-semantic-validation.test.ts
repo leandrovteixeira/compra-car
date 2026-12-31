@@ -45,6 +45,33 @@ const assess = (context: string, e?: SourceSemanticEvidence) =>
     evidence: e,
   });
 describe('shared source semantic validation', () => {
+  it('binds year and expiry in sibling paragraphs only within one commercial identity scope', () => {
+    const d = extract(
+      '<main><h1>Model A</h1><article><h2>Model A PHEV34</h2><p>MY2024/2025. Válidos até 31/12/2024.</p></article><article><h2>Model A PHEV35</h2><p>MY2027. Válidos até 31/12/2026.</p></article></main>',
+    );
+    expect(
+      assessSourceVehicle(
+        d,
+        d.vehicles.find((v) => v.version === 'PHEV34')!,
+        at,
+      ).temporalStatus,
+    ).toBe('EXPIRED');
+    expect(
+      assessSourceVehicle(
+        d,
+        d.vehicles.find((v) => v.version === 'PHEV35')!,
+        at,
+      ).eligibleForNewIdentity,
+    ).toBe(true);
+  });
+  it('does not borrow a common multi-version period when its identity binding is ambiguous', () => {
+    const d = extract(
+      '<main><h1>Model A</h1><section><h2>Model A PHEV34</h2><h2>Model A PHEV35</h2><p>MY2024/2025. Válidos até 31/12/2024.</p></section></main>',
+    );
+    expect(d.vehicles.every((v) => !assessSourceVehicle(d, v, at).eligibleForNewIdentity)).toBe(
+      true,
+    );
+  });
   it('separates a current main identity from a historical condition block and fake footer', () => {
     const d = extract(
       '<main><h1>Model A</h1><section>Model A PHEV35 MY2027</section><div class="legal">Model A PHEV34 MY2024/2025. Válidos até 31/12/2024.</div><div class="footer">Model B PHEV19</div></main>',

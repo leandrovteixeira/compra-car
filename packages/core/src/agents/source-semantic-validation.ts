@@ -9,6 +9,8 @@ export interface SourceSection {
   readonly text: string;
   readonly digest: string;
   readonly heading: string | null;
+  readonly scopeId?: string;
+  readonly scopeText?: string;
 }
 export interface SourceSemanticEvidence {
   readonly version: typeof SOURCE_SEMANTIC_VALIDATION;
@@ -65,6 +67,10 @@ export function segmentOfficialSource(html: string): {
     parts: string[];
     id: string;
     heading: boolean;
+    scope?: Node;
+    scopeParts?: string[];
+    scopeLength?: number;
+    scopeText?: string;
   };
   const clean = html
     .replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/giu, ' ')
@@ -97,6 +103,12 @@ export function segmentOfficialSource(html: string): {
     const text = token[0];
     if (!text.startsWith('<')) {
       stack.at(-1)!.parts.push(text);
+      if (stack.at(-1)!.role !== 'FOOTER')
+        for (const ancestor of stack)
+          if (ancestor.scopeParts) {
+            ancestor.scopeLength = (ancestor.scopeLength ?? 0) + text.length;
+            if (ancestor.scopeLength <= 8000) ancestor.scopeParts.push(text);
+          }
       continue;
     }
     const close = /^<\/([a-z\d]+)/iu.exec(text);
@@ -135,9 +147,16 @@ export function segmentOfficialSource(html: string): {
       parts: [],
       id: 'section:' + nodes.length,
       heading: /^h[1-6]$/u.test(tag),
+      scope: parent.scope,
     };
+    if (tag === 'article' || tag === 'section' || /\btabpanel\b/u.test(attributes)) {
+      node.scope = node;
+      node.scopeParts = [];
+      node.scopeLength = 0;
+    }
     nodes.push(node);
     stack.push(node);
+    if (stack.length > 128) return { sections: [], pageHeading: null, publishedAt: null };
     if (nodes.length > 30000) break;
   }
   const sections: SourceSection[] = [];
@@ -161,6 +180,15 @@ export function segmentOfficialSource(html: string): {
       text,
       digest: semanticDigest(text),
       heading: n.heading ? text : null,
+      ...(n.scope?.scopeParts
+        ? {
+            scopeId: n.scope.id,
+            scopeText:
+              (n.scope.scopeLength ?? 0) <= 8000
+                ? (n.scope.scopeText ??= semanticPlainText(n.scope.scopeParts.join(' ')))
+                : undefined,
+          }
+        : {}),
     });
   }
   const published =

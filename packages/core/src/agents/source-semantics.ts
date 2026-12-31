@@ -295,6 +295,20 @@ export function extractSourceDocument(input: {
       (' ' + semanticTextKey(s.text) + ' ').includes(needle),
     );
     const contexts = candidates.map((s) => {
+      const scopeKey = ' ' + semanticTextKey(s.scopeText ?? '') + ' ';
+      const competing = unique.some(
+        (other) =>
+          other !== vehicle &&
+          semanticTextKey(other.model + ' ' + other.version) !==
+            semanticTextKey(vehicle.model + ' ' + vehicle.version) &&
+          scopeKey.includes(' ' + semanticTextKey(other.model + ' ' + other.version) + ' '),
+      );
+      const unboundTemporal =
+        competing &&
+        /\b(?:MY\s*20\d{2}|modelo\s+20\d{2}|v[aá]lid[oa]s?\s+at[eé])|\d{2}\/\d{2}\/20\d{2}/iu.test(
+          s.scopeText ?? '',
+        );
+      const context = s.scopeText && !competing ? s.scopeText : s.text;
       const headingMatches =
         segmented.pageHeading &&
         (' ' + semanticTextKey(segmented.pageHeading) + ' ').includes(
@@ -302,10 +316,14 @@ export function extractSourceDocument(input: {
         );
       const evidence: SourceSemanticEvidence = {
         version: SOURCE_SEMANTIC_VALIDATION,
-        sectionId: s.id,
-        role: s.role === 'UNSCOPED' && headingMatches ? 'MAIN' : s.role,
-        context: s.text,
-        contextDigest: s.digest,
+        sectionId: context === s.scopeText ? s.scopeId! : s.id,
+        role: unboundTemporal
+          ? 'UNSCOPED'
+          : s.role === 'UNSCOPED' && headingMatches
+            ? 'MAIN'
+            : s.role,
+        context,
+        contextDigest: semanticDigest(context),
         pageHeading: segmented.pageHeading,
         publishedAt: segmented.publishedAt,
         sourceType: input.sourceType,
@@ -343,7 +361,10 @@ export function extractSourceDocument(input: {
     text,
     vehicles: scoped,
     validationVersion: SOURCE_SEMANTIC_VALIDATION,
-    sections: segmented.sections,
+    sections: segmented.sections.map(({ scopeText, ...section }) => {
+      void scopeText;
+      return section;
+    }),
     fingerprint: digest(
       JSON.stringify([
         SOURCE_SEMANTICS_REVISION,
