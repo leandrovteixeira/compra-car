@@ -208,4 +208,3 @@ select compatible_snapshot||jsonb_build_object('m41',jsonb_build_object(
 $read$;
 revoke all on function public.qa_planner_v2_m3_snapshot() from public,anon,authenticated;
 grant execute on function public.qa_planner_v2_m3_snapshot() to service_role;
-

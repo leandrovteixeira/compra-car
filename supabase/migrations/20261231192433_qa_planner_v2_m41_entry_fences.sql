@@ -116,4 +116,3 @@ begin
    values(r.signature,md5(d),md5(pg_get_functiondef(r.signature::regprocedure)),d,a);
  end loop;
 end $patch$;
-

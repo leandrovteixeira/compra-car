@@ -27,4 +27,3 @@ do $restore$ declare r bootsy_authority.root_fences;d text;begin
   active:= new.status');
  execute d;
 end $restore$;
-
