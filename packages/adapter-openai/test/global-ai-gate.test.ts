@@ -16,6 +16,16 @@ const qa = {
 const url = 'https://api.openai.com/v1/responses';
 
 describe('QA OpenAI transport gate', () => {
+  it('pins deployment authority at transport creation instead of adopting a later epoch', async () => {
+    const env = { ...qa, BOOTSY_PLANNER_AUTHORITY: 'V1', BOOTSY_PLANNER_EPOCH: '1' };
+    const send: typeof fetch = async (_input, init) => {
+      expect(new Headers(init?.headers).get('x-bootsy-epoch')).toBe('1');
+      return Response.json('AUTHORIZATION_REQUIRED');
+    };
+    const transport = guardedOpenAiFetch('PRICE_INTELLIGENCE', send, env);
+    env.BOOTSY_PLANNER_EPOCH = '2';
+    await expect(transport(url, { method: 'POST' })).rejects.toThrow('DENIED');
+  });
   it('carries the frozen authority epoch to the last gate and never sends after denial', async () => {
     let providerSends = 0;
     const send: typeof fetch = async (input, init) => {

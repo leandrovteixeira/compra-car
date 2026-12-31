@@ -6,6 +6,8 @@ Pesquisa determinística `ENTITY_SOURCE_RESEARCH_V1` no Worker e Source Monitor 
 
 O cliente QA e o último gate OpenAI transportam o contrato `PLANNER_AUTHORITY_V1`. Chamadores antigos pertencem exclusivamente à V1/epoch 1. As migrations QA protegem gravações operacionais e exposição financeira, preservando settlement e UNKNOWN. V1 continua ativa; nenhuma configuração da política 701 é alterada.
 
-Validação local do pacote: typecheck de core, adapter-supabase, adapter-openai e agents; sete testes core, 12 do transporte com mocks e dois do handler. Migrations previamente testadas em Postgres 17 isolado sem rede. Publicação QA e heartbeat devem ser conferidos no relatório M4.1 completo antes do aceite.
+Validação local do pacote: typecheck de core, adapter-supabase, adapter-openai e agents; oito testes core, 13 do transporte com mocks e dois do handler. Vinte cenários Postgres isolados e regressões com rollback em QA. Novas capabilities rejeitam flags de permits legados; checkpoint financeiro conserva as validações originais e admite somente recibo imutável, sem conceder claim/reserva/send.
+
+BOOTSY_PLANNER_AUTHORITY e BOOTSY_PLANNER_EPOCH são configuração explícita de implantação, fixada no boot. Ausência de ambos significa V1/1; valores parciais/inválidos são recusados. Nenhum cliente consulta/adota o epoch atual automaticamente. As variáveis não foram alteradas em QA e a constraint M4.1 continua proibindo V2. Publicação e heartbeat devem ser conferidos no relatório completo.
 
 Rollback do Worker: retornar ao SHA base conservando a autoridade V1/epoch 1 e os fences do banco. Não apagar auditoria, reduzir epoch, repetir sends nem liberar UNKNOWN. Transição DRAINING/V2 exige M4.2 aprovada e outra migration; a constraint atual só admite V1.

@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
-  legacyPlannerAuthorityToken,
+  configuredPlannerAuthority,
   plannerAuthorityHeaders,
   type PlannerAuthorityToken,
 } from '@compra-car/core/planner-authority';
@@ -8,6 +8,7 @@ import {
 import { LegacyAdapterConfigurationError, LegacyAdapterServerOnlyError } from './errors';
 
 export type LegacySupabaseClient = SupabaseClient;
+let qaBootAuthority: PlannerAuthorityToken | undefined;
 
 export interface LegacySupabaseClientConfig {
   readonly url: string;
@@ -41,7 +42,13 @@ export function createLegacySupabaseClient(config: LegacySupabaseClientConfig): 
     ...(url.replace(/\/$/u, '') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co'
       ? {
           global: {
-            headers: plannerAuthorityHeaders(config.authority ?? legacyPlannerAuthorityToken()),
+            headers: plannerAuthorityHeaders(
+              config.authority ??
+                (qaBootAuthority ??= configuredPlannerAuthority(
+                  process.env.BOOTSY_PLANNER_AUTHORITY,
+                  process.env.BOOTSY_PLANNER_EPOCH,
+                )),
+            ),
           },
         }
       : {}),

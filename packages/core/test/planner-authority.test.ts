@@ -4,11 +4,23 @@ import {
   compareAndSwapPlannerAuthority,
   legacyPlannerAuthorityToken,
   plannerAuthorityHeaders,
+  configuredPlannerAuthority,
   type PlannerAuthorityState,
 } from '../src/agents/planner-authority';
 
 const initial: PlannerAuthorityState = { authority: 'V1', epoch: 1, revision: 1, phase: 'M4_1' };
 describe('global authority contract', () => {
+  it('accepts explicit boot configuration but never guesses a new epoch', () => {
+    expect(configuredPlannerAuthority()).toEqual(legacyPlannerAuthorityToken());
+    expect(configuredPlannerAuthority('V2', '3')).toMatchObject({ authority: 'V2', epoch: 3 });
+    for (const [a, e] of [
+      ['V1', undefined],
+      [undefined, '2'],
+      ['V1', '2.5'],
+      ['V2', '9007199254740992'],
+    ])
+      expect(() => configuredPlannerAuthority(a, e)).toThrow();
+  });
   it('pins legacy callers to V1 epoch one', () => {
     assertPlannerAuthority(initial, legacyPlannerAuthorityToken());
     const rotated = compareAndSwapPlannerAuthority(initial, initial, 'V1');

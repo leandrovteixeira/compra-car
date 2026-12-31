@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import OpenAI from 'openai';
 import {
   legacyPlannerAuthorityToken,
+  configuredPlannerAuthority,
   plannerAuthorityHeaders,
   type PlannerAuthorityToken,
 } from '@compra-car/core/planner-authority';
@@ -25,6 +26,10 @@ export function guardedOpenAiFetch(
   send: typeof fetch = fetch,
   env: NodeJS.ProcessEnv = process.env,
 ): typeof fetch {
+  const bootAuthority =
+    env.APP_ENV === 'qa'
+      ? configuredPlannerAuthority(env.BOOTSY_PLANNER_AUTHORITY, env.BOOTSY_PLANNER_EPOCH)
+      : legacyPlannerAuthorityToken();
   return async (input, init) => {
     const project = 'https://shfsjyjxmgwnlexmdkcs.supabase.co';
     const configured = env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL;
@@ -76,7 +81,7 @@ export function guardedOpenAiFetch(
           apikey: key,
           Authorization: 'Bearer ' + key,
           'Content-Type': 'application/json',
-          ...plannerAuthorityHeaders(scope?.authority ?? legacyPlannerAuthorityToken()),
+          ...plannerAuthorityHeaders(scope?.authority ?? bootAuthority),
         },
         body: JSON.stringify({
           p_agent: scope?.agent ?? agent,

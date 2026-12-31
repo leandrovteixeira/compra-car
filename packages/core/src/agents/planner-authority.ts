@@ -33,6 +33,22 @@ export function plannerAuthorityHeaders(token: PlannerAuthorityToken): Record<st
 export function legacyPlannerAuthorityToken(): PlannerAuthorityToken {
   return { protocol: PLANNER_AUTHORITY_PROTOCOL, authority: 'V1', epoch: 1 };
 }
+/** Deployment configuration only. Never discover/adopt the latest database epoch. */
+export function configuredPlannerAuthority(
+  authority?: string,
+  epoch?: string,
+): PlannerAuthorityToken {
+  if (authority === undefined && epoch === undefined) return legacyPlannerAuthorityToken();
+  if (!['V1', 'V2'].includes(authority ?? '') || !/^[1-9][0-9]{0,15}$/u.test(epoch ?? ''))
+    throw Error('PLANNER_AUTHORITY_CONFIGURATION_INVALID');
+  const token: PlannerAuthorityToken = {
+    protocol: PLANNER_AUTHORITY_PROTOCOL,
+    authority: authority as 'V1' | 'V2',
+    epoch: Number(epoch),
+  };
+  validatePlannerAuthorityToken(token);
+  return token;
+}
 export function assertPlannerAuthority(
   state: PlannerAuthorityState,
   token: PlannerAuthorityToken,
