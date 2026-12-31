@@ -1,3 +1,5 @@
+- QA · 31/12/2026: validação compartilhada de contexto e temporalidade impede NEW_VERSION por menção histórica, campanha expirada ou rodapé. Reconciliação inclui catálogo inativo; histórico e decisões preservados, sem fusões de versões. Worker existente e migration QA 20261231180711; política 701 e M3 preservados. docs/agents/SOURCE_SEMANTIC_VALIDATION_QA.md.
+
 - QA · 30/12/2026: agenda Watcher compartilhada respeita política 701, autoRun e quatro janelas locais; sinal de alteração e checkpoints cobrem MM/preço/Spec/snapshot. Remove pré-requisito FIPE artificial de Price/Spec, classifica 429 com cooldown compartilhado e expõe cobertura somente leitura dos 52 produtos. Validações, história e finanças preservadas; lacunas/aceite externo pendentes documentados em docs/agents/AUTONOMY_COVERAGE_QA.md.
 
 - QA ? 29/12/2026: proje??o de investiga??es usa contrato reconciliado ao vivo; di?rio somente hist?rico. Auditoria de todas as entidades eleg?veis e SQL com rollback, fun??es de integridade intactas. docs/agents/LIVE_REVIEW_PROJECTION_QA.md.

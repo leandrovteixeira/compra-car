@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SemanticJobContext } from '@compra-car/adapter-supabase/source-semantic-handoff';
 import type { CanonicalMmv } from '@compra-car/core/agents';
 import type { AgentRunBundle } from '@compra-car/core/agent-platform';
+import { semanticDigest, SOURCE_SEMANTIC_VALIDATION } from '@compra-car/core/agents';
 
 const state = vi.hoisted(() => ({
   context: null as unknown as SemanticJobContext,
@@ -18,6 +19,9 @@ vi.mock('@compra-car/adapter-supabase/source-semantic-handoff', () => ({
     }
     async knownFindings() {
       return state.known;
+    }
+    async identityHistory() {
+      return [];
     }
     async preserve(_: unknown, bundle: AgentRunBundle) {
       state.context.job.input.semanticBundle = bundle;
@@ -73,6 +77,17 @@ beforeEach(() => {
             modelYear: 2027,
             locator: 'tabpanel:ex',
             excerpt: 'Kia Niro EX Ano 2026 Modelo 2027',
+            semanticEvidence: {
+              version: SOURCE_SEMANTIC_VALIDATION,
+              sectionId: 'section:1',
+              role: 'MAIN',
+              context: 'Niro EX Ano 2026 Modelo 2027',
+              contextDigest: semanticDigest('Niro EX Ano 2026 Modelo 2027'),
+              pageHeading: 'Niro',
+              publishedAt: null,
+              sourceType: 'MODEL_PAGE',
+              observedAt: date,
+            },
           },
         ],
       },

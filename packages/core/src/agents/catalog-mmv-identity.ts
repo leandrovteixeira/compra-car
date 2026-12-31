@@ -8,6 +8,7 @@ import {
 } from './legacy-product-version-parser';
 
 export interface CatalogMmvIdentity {
+  readonly catalogStatus?: 'ACTIVE' | 'INACTIVE';
   readonly id: string;
   readonly brand: string;
   readonly model: string;
@@ -77,6 +78,7 @@ export function projectCanonicalMmvIdentities(
     void _product;
     return {
       id: mmv.id,
+      catalogStatus: mmv.status,
       brand: mmv.brand,
       model: mmv.model,
       canonicalVersionLabel: mmv.officialVersionLabel ?? '',

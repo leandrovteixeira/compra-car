@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AgentRunBundle } from '@compra-car/core/agent-platform';
 import type { SourceDocument } from '@compra-car/core/agents';
+import type { CommercialIdentityHistory } from '@compra-car/core/agents';
 
 export type SemanticJobContext = {
   job: {
@@ -25,6 +26,17 @@ export type SemanticJobContext = {
 };
 export class SourceSemanticHandoffAdapter {
   constructor(private readonly db: SupabaseClient) {}
+  async identityHistory(
+    brand: string,
+    market: string,
+  ): Promise<readonly CommercialIdentityHistory[]> {
+    const { data, error } = await this.db.rpc('qa_source_identity_history', {
+      p_brand: brand,
+      p_market: market,
+    });
+    if (error || !Array.isArray(data)) throw Error('SOURCE_IDENTITY_HISTORY_READ_FAILED');
+    return data as CommercialIdentityHistory[];
+  }
   async context(id: string, claimed: string): Promise<SemanticJobContext> {
     const { data, error } = await this.db.rpc('qa_s28g_context', { p_job: id, p_claimed: claimed });
     if (error || !data?.job || !data?.evidence) throw Error('SEMANTIC_JOB_CONTEXT_FAILED');

@@ -27,7 +27,7 @@ import {
   productResearchMaxWaitMs,
 } from '@compra-car/adapter-openai';
 import { LocalProductReportWriter, redactSecrets } from './report-writer';
-import { requireAgentOpenAiApiKey,agentOpenAiSecrets } from './agent-openai-credentials';
+import { requireAgentOpenAiApiKey, agentOpenAiSecrets } from './agent-openai-credentials';
 import { LocalCurrentDiscoveryReportWriter } from './current-discovery-report-writer';
 import { loadAgentEnvironment } from './agent-environment';
 import { safeAgentFailure } from './agent-diagnostics';
@@ -104,11 +104,18 @@ export async function runNewProductCheckCli(
   persistence?: Pick<AgentPlatformRepository, 'persistRunBundle'>,
 ): Promise<number> {
   try {
-    const { scope, provider, persistFindings, discoveryOnly, marketReconcile, marketModel, shadowConnectorRunId } =
-      parseAgentArguments(args);
+    const {
+      scope,
+      provider,
+      persistFindings,
+      discoveryOnly,
+      marketReconcile,
+      marketModel,
+      shadowConnectorRunId,
+    } = parseAgentArguments(args);
     env = await loadAgentEnvironment(repositoryRoot, env);
     if (provider === 'openai') {
-      requireAgentOpenAiApiKey(env,'MMV_DISCOVERY');
+      requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY');
       if (!env.OPENAI_AGENT_MODEL?.trim()) throw new Error('OPENAI_AGENT_MODEL_REQUIRED');
     }
     if (
@@ -123,20 +130,34 @@ export async function runNewProductCheckCli(
       ? await (async () => {
           if (env.APP_ENV !== 'qa') throw new Error('MMV_SHADOW_QA_ONLY');
           const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
-          const db=createLegacySupabaseClient({
-            url:env.SUPABASE_URL!,serverKey:env.SUPABASE_SERVER_KEY!,
+          const db = createLegacySupabaseClient({
+            url: env.SUPABASE_URL!,
+            serverKey: env.SUPABASE_SERVER_KEY!,
           });
-          const {data:run,error:runError}=await db.from('agent_runs')
-            .select('brand,market,agent_type,status').eq('id',shadowConnectorRunId).single();
-          const {data:findings,error:findingError}=await db.from('agent_findings')
-            .select('finding_type,proposal').eq('run_id',shadowConnectorRunId).limit(2);
-          if(runError || findingError || !run || run.agent_type !== 'BRAND_CONNECTOR' ||
-             run.status !== 'COMPLETED' || run.brand !== scope.brand ||
-             run.market !== scope.country || findings?.length !== 1 ||
-             !['NEW_BRAND_CONNECTOR','CONNECTOR_DRIFT'].includes(findings[0]!.finding_type))
+          const { data: run, error: runError } = await db
+            .from('agent_runs')
+            .select('brand,market,agent_type,status')
+            .eq('id', shadowConnectorRunId)
+            .single();
+          const { data: findings, error: findingError } = await db
+            .from('agent_findings')
+            .select('finding_type,proposal')
+            .eq('run_id', shadowConnectorRunId)
+            .limit(2);
+          if (
+            runError ||
+            findingError ||
+            !run ||
+            run.agent_type !== 'BRAND_CONNECTOR' ||
+            run.status !== 'COMPLETED' ||
+            run.brand !== scope.brand ||
+            run.market !== scope.country ||
+            findings?.length !== 1 ||
+            !['NEW_BRAND_CONNECTOR', 'CONNECTOR_DRIFT'].includes(findings[0]!.finding_type)
+          )
             throw new Error('MMV_SHADOW_PARENT_INVALID');
-          const proposal=validateConnectorDefinition(findings[0]!.proposal);
-          if(proposal.brand !== scope.brand || proposal.market !== scope.country)
+          const proposal = validateConnectorDefinition(findings[0]!.proposal);
+          if (proposal.brand !== scope.brand || proposal.market !== scope.country)
             throw new Error('MMV_SHADOW_SCOPE_MISMATCH');
           return connectorOfficialSource(proposal);
         })()
@@ -162,12 +183,13 @@ export async function runNewProductCheckCli(
       ? {
           resolve: async () => shadowConnector,
           resolveAlternates: async () => [shadowConnector],
-        } : connectorResolver;
+        }
+      : connectorResolver;
     const research =
       provider === 'fixture'
         ? new FixtureProductResearchProvider()
         : new OpenAIProductResearchProvider({
-            apiKey: requireAgentOpenAiApiKey(env,'MMV_DISCOVERY'),
+            apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
             model: env.OPENAI_AGENT_MODEL!,
             maxWaitMs: productResearchMaxWaitMs(env.OPENAI_AGENT_MAX_WAIT_MS),
             prompt: await readFile(
@@ -185,7 +207,7 @@ export async function runNewProductCheckCli(
     const ambiguityAdjudicator =
       provider === 'openai'
         ? new OpenAIMmvAmbiguityAdjudicator({
-            apiKey: requireAgentOpenAiApiKey(env,'MMV_DISCOVERY'),
+            apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
             model: env.OPENAI_ADJUDICATION_MODEL?.trim() || 'gpt-5.6',
             onUsage: (usage) => adjudicationUsage.push(usage),
           })
@@ -239,10 +261,8 @@ export async function runNewProductCheckCli(
       provider === 'fixture'
         ? undefined
         : await (async () => {
-            const {
-              CanonicalMmvSupabaseAdapter,
-              createLegacySupabaseClient,
-            } = await import('@compra-car/adapter-supabase');
+            const { CanonicalMmvSupabaseAdapter, createLegacySupabaseClient } =
+              await import('@compra-car/adapter-supabase');
             const repository = new CanonicalMmvSupabaseAdapter(
               createLegacySupabaseClient({
                 url: env.SUPABASE_URL!,
@@ -253,7 +273,6 @@ export async function runNewProductCheckCli(
               repository.listCanonicalMmvs({
                 market: 'BR',
                 brand: scope.brand,
-                status: 'ACTIVE',
               });
           })();
     const result = await new NewProductCheckAgent({
@@ -301,11 +320,10 @@ export async function runNewProductCheckCli(
       log('Fixture benchmark: ' + JSON.stringify(benchmark));
     }
     let marketReconciliationByModel:
-      | Readonly<Record<string, readonly MmvMarketObservation[]>>
-      | undefined;
+      Readonly<Record<string, readonly MmvMarketObservation[]>> | undefined;
     if (marketReconcile) {
       const lookup = new OpenAIMmvMarketLookupProvider({
-        apiKey: requireAgentOpenAiApiKey(env,'MMV_DISCOVERY'),
+        apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
         model: env.OPENAI_AGENT_MODEL!,
         prompt: await readFile(
           resolve(repositoryRoot, 'docs/agents/prompts/mmv-market-reconciliation-v1.md'),

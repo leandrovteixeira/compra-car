@@ -159,7 +159,11 @@ export interface MatchedProductCandidate {
 }
 export interface RejectedProductCandidate {
   readonly candidateIndex: number;
-  readonly reason: 'INVALID_CANDIDATE' | 'OUT_OF_SCOPE' | 'NO_OFFICIAL_EVIDENCE';
+  readonly reason:
+    | 'INVALID_CANDIDATE'
+    | 'OUT_OF_SCOPE'
+    | 'NO_OFFICIAL_EVIDENCE'
+    | 'HISTORICAL_OR_EXPIRED_EVIDENCE';
 }
 export interface NewProductCheckResult {
   readonly schemaVersion: '20E.1';

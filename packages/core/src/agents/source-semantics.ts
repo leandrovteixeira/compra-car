@@ -1,4 +1,13 @@
 import { createHash } from 'node:crypto';
+import {
+  segmentOfficialSource,
+  semanticTextKey,
+  semanticDigest,
+  SOURCE_SEMANTIC_VALIDATION,
+  assessSourceApplicability,
+  type SourceSemanticEvidence,
+  type SourceSection,
+} from './source-semantic-validation';
 
 export const SOURCE_SEMANTICS_REVISION = '28G.1';
 export type SourceVehicle = Readonly<{
@@ -7,6 +16,7 @@ export type SourceVehicle = Readonly<{
   modelYear: number | null;
   locator: string;
   excerpt: string;
+  semanticEvidence?: SourceSemanticEvidence;
   rows?: readonly (readonly [string, string])[];
   offer?: Readonly<{ amount: number; terms: string }>;
 }>;
@@ -15,6 +25,8 @@ export type SourceDocument = Readonly<{
   text: string;
   vehicles: readonly SourceVehicle[];
   fingerprint: string;
+  validationVersion?: typeof SOURCE_SEMANTIC_VALIDATION;
+  sections?: readonly SourceSection[];
 }>;
 export type SourceDecision = Readonly<{
   state: 'BASELINE' | 'RELEVANT' | 'IRRELEVANT' | 'UNKNOWN';
@@ -126,6 +138,7 @@ export function extractSourceDocument(input: {
   url: string;
   sourceType: string;
   knownModels?: readonly string[];
+  observedAt?: string;
 }): SourceDocument | null {
   if (Buffer.byteLength(input.html) > 3_000_000) return null;
   const region =
@@ -133,6 +146,7 @@ export function extractSourceDocument(input: {
     /<article\b[^>]*>([\s\S]*?)<\/article>/iu.exec(input.html)?.[1] ??
     input.html;
   const text = sourceText(region);
+  const segmented = segmentOfficialSource(input.html);
   if (!text || text.length > 300_000) return null;
   const vehicles: SourceVehicle[] = [];
   const url = new URL(input.url);
@@ -275,15 +289,73 @@ export function extractSourceDocument(input: {
       vehicles.map((v) => [JSON.stringify([v.model, v.version, v.modelYear]), v]),
     ).values(),
   ];
+  const scoped = unique.map((vehicle) => {
+    const needle = ' ' + semanticTextKey(vehicle.model + ' ' + vehicle.version) + ' ';
+    const candidates = segmented.sections.filter((s) =>
+      (' ' + semanticTextKey(s.text) + ' ').includes(needle),
+    );
+    const contexts = candidates.map((s) => {
+      const headingMatches =
+        segmented.pageHeading &&
+        (' ' + semanticTextKey(segmented.pageHeading) + ' ').includes(
+          ' ' + semanticTextKey(vehicle.model) + ' ',
+        );
+      const evidence: SourceSemanticEvidence = {
+        version: SOURCE_SEMANTIC_VALIDATION,
+        sectionId: s.id,
+        role: s.role === 'UNSCOPED' && headingMatches ? 'MAIN' : s.role,
+        context: s.text,
+        contextDigest: s.digest,
+        pageHeading: segmented.pageHeading,
+        publishedAt: segmented.publishedAt,
+        sourceType: input.sourceType,
+        observedAt: input.observedAt ?? null,
+      };
+      return evidence;
+    });
+    const selected =
+      contexts.find((e) =>
+        input.observedAt
+          ? assessSourceApplicability({
+              context: e.context,
+              model: vehicle.model,
+              version: vehicle.version,
+              evaluatedAt: input.observedAt,
+              evidence: e,
+            }).eligibleForNewIdentity
+          : e.role === 'MAIN',
+      ) ?? contexts[0];
+    const semanticEvidence: SourceSemanticEvidence = selected ?? {
+      version: SOURCE_SEMANTIC_VALIDATION,
+      sectionId: 'unverified',
+      role: 'UNSCOPED',
+      context: vehicle.excerpt,
+      contextDigest: semanticDigest(vehicle.excerpt),
+      pageHeading: segmented.pageHeading,
+      publishedAt: segmented.publishedAt,
+      sourceType: input.sourceType,
+      observedAt: input.observedAt ?? null,
+    };
+    return { ...versionDetails(region, vehicle), semanticEvidence };
+  });
   return {
     revision: SOURCE_SEMANTICS_REVISION,
     text,
-    vehicles: unique.map((v) => versionDetails(region, v)),
+    vehicles: scoped,
+    validationVersion: SOURCE_SEMANTIC_VALIDATION,
+    sections: segmented.sections,
     fingerprint: digest(
       JSON.stringify([
         SOURCE_SEMANTICS_REVISION,
+        SOURCE_SEMANTIC_VALIDATION,
         text,
-        unique.map((v) => [v.model, v.version, v.modelYear]),
+        scoped.map((v) => [
+          v.model,
+          v.version,
+          v.modelYear,
+          v.semanticEvidence.contextDigest,
+          v.semanticEvidence.role,
+        ]),
       ]),
     ),
   };

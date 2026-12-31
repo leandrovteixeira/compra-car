@@ -6,6 +6,11 @@ import {
 } from '@compra-car/adapter-supabase';
 import { SourceSemanticHandoffAdapter } from '@compra-car/adapter-supabase/source-semantic-handoff';
 import type { AgentObject, AgentRunBundle } from '@compra-car/core/agent-platform';
+import {
+  assessSourceVehicle,
+  reconcileSourceIdentity,
+  SOURCE_SEMANTIC_VALIDATION,
+} from '@compra-car/core/agents';
 
 const key = (value: string) =>
   value
@@ -25,6 +30,8 @@ export async function runSourceSemanticHandoff(
   const adapter = new SourceSemanticHandoffAdapter(db),
     context = await adapter.context(id, claimed);
   let bundle = context.job.input.semanticBundle as AgentRunBundle | undefined;
+  if (bundle && bundle.run.input.sourceSemanticValidation !== SOURCE_SEMANTIC_VALIDATION)
+    throw Error('SEMANTIC_RECEIPT_REVALIDATION_REQUIRED');
   if (
     bundle &&
     (bundle.run.id !== context.job.id ||
@@ -34,9 +41,18 @@ export async function runSourceSemanticHandoff(
       bundle.run.input.evidenceVersion !== context.evidence.document.fingerprint)
   )
     throw Error('SEMANTIC_FROZEN_SCOPE_MISMATCH');
+  const history = await adapter.identityHistory(context.job.brand, context.job.market);
   if (!bundle) {
     const { job, evidence } = context,
       now = new Date().toISOString();
+    const assessments = evidence.document.vehicles.map((vehicle) => ({
+      vehicle,
+      applicability: assessSourceVehicle(evidence.document, vehicle, now),
+      history: reconcileSourceIdentity(vehicle.model, vehicle.version, history),
+    }));
+    const eligible = assessments.filter(
+      (a) => a.applicability.eligibleForNewIdentity && a.history.state !== 'KNOWN_HISTORICAL',
+    );
     const canonical =
       job.job_type === 'MMV_DISCOVERY'
         ? await new CanonicalMmvSupabaseAdapter(db).listCanonicalMmvs({
@@ -45,7 +61,7 @@ export async function runSourceSemanticHandoff(
             status: 'ACTIVE',
           })
         : [];
-    const proposed = evidence.document.vehicles.map((vehicle) => {
+    const proposed = eligible.map(({ vehicle }) => {
       const model = canonical.filter(
         (m) => key(m.brand) === key(job.brand) && key(m.model) === key(vehicle.model),
       );
@@ -80,7 +96,9 @@ export async function runSourceSemanticHandoff(
             key(p.vehicle.version),
             null,
           ]);
-        const ambiguous = p.exact.length > 1;
+        const historicalMatch = assessments.find((a) => a.vehicle === p.vehicle)!.history;
+        const ambiguous =
+          p.exact.length > 1 || (p.exact.length === 0 && historicalMatch.state === 'KNOWN_CURRENT');
         const reasonCode = ambiguous
           ? 'AMBIGUOUS_IDENTITY'
           : p.model.length
@@ -127,6 +145,10 @@ export async function runSourceSemanticHandoff(
                   identities: [identity],
                 },
             payload: {
+              semanticValidation: SOURCE_SEMANTIC_VALIDATION,
+              catalogHistory: historicalMatch as unknown as AgentObject,
+              semanticApplicability: assessments.find((a) => a.vehicle === p.vehicle)!
+                .applicability as unknown as AgentObject,
               reasonCode,
               sourceEventId: evidence.eventId,
               sourceSnapshotId: evidence.snapshotId,
@@ -152,7 +174,11 @@ export async function runSourceSemanticHandoff(
               title: 'Identidade literal oficial',
               excerpt: p.vehicle.excerpt.slice(0, 1000),
               evidenceFingerprint: hash([p.fingerprint, evidence.contentSha256, p.vehicle.locator]),
-              metadata: { sourceSnapshotId: evidence.snapshotId, revision: '28G.1' },
+              metadata: {
+                sourceSnapshotId: evidence.snapshotId,
+                revision: '28G.1',
+                semanticValidation: SOURCE_SEMANTIC_VALIDATION,
+              },
               capturedAt: evidence.observedAt,
               createdAt: now,
             },
@@ -177,6 +203,14 @@ export async function runSourceSemanticHandoff(
         sourceCommitSha: null,
         error: null,
         input: {
+          sourceSemanticValidation: SOURCE_SEMANTIC_VALIDATION,
+          semanticAssessments: assessments.map((a) => ({
+            model: a.vehicle.model,
+            version: a.vehicle.version,
+            locator: a.vehicle.locator,
+            applicability: a.applicability,
+            history: a.history,
+          })) as unknown as AgentObject[],
           sourceEventId: evidence.eventId,
           sourceSnapshotId: evidence.snapshotId,
           evidenceVersion: evidence.document.fingerprint,
@@ -209,6 +243,9 @@ export async function runSourceSemanticHandoff(
           aiCalls: 0,
           estimatedCostUsd: 0,
           literalVariants: proposed.length,
+          sourceMentions: assessments.length,
+          rejectedHistoricalOrUnverified: assessments.length - eligible.length,
+          semanticValidation: SOURCE_SEMANTIC_VALIDATION,
           matchedMmvs:
             job.job_type === 'MMV_DISCOVERY'
               ? proposed.filter((p) => p.exact.length === 1).map((p) => p.exact[0]!.id)
@@ -216,8 +253,9 @@ export async function runSourceSemanticHandoff(
           reusedFindings: known.size,
           totalFindings: findings.length,
           reviewRequired: findings.length,
-          destination:
-            job.job_type === 'BRAND_CONNECTOR'
+          destination: !eligible.length
+            ? 'SOURCE_APPLICABILITY_NOT_CONFIRMED'
+            : job.job_type === 'BRAND_CONNECTOR'
               ? 'MMV_HANDOFF_READY'
               : findings.length
                 ? 'MMV_REVIEW_REQUIRED'
@@ -227,6 +265,24 @@ export async function runSourceSemanticHandoff(
       findings,
     };
     await adapter.preserve(context, bundle);
+  }
+  for (const item of bundle.findings) {
+    if (!['NEW_MODEL', 'NEW_VERSION'].includes(item.finding.findingType)) continue;
+    const subject = item.finding.subject;
+    const matched = context.evidence.document.vehicles.filter(
+      (v) =>
+        key(v.model) === key(String(subject.model)) &&
+        key(v.version) === key(String(subject.officialVersionLabel)),
+    );
+    if (
+      !matched.some(
+        (v) =>
+          assessSourceVehicle(context.evidence.document, v, new Date().toISOString())
+            .eligibleForNewIdentity &&
+          reconcileSourceIdentity(v.model, v.version, history).state !== 'KNOWN_HISTORICAL',
+      )
+    )
+      throw Error('SEMANTIC_RECEIPT_REVALIDATION_REQUIRED');
   }
   await new AgentPlatformSupabaseAdapter(db).persistRunBundle(bundle);
   return bundle.run.id;

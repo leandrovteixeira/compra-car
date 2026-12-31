@@ -280,6 +280,7 @@ export async function monitorBrandSources(
         url: entry.url,
         sourceType: entry.type,
         knownModels,
+        observedAt: new Date().toISOString(),
       });
     }
     if (

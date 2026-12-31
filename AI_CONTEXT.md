@@ -1,3 +1,7 @@
+## QA · 31/12/2026 · Validação semântica de fontes
+
+Fonte histórica não comprova novidade comercial. SOURCE_SEMANTIC_VALIDATION_V1 delimita seções, valida temporalidade, exige contexto primário e reconcilia MMVs/produtos inclusive inativos. Migration 20261231180711 adiciona pré-requisito genérico de fonte à emissão e revisão; decisões preservadas. Política 701, catálogo, finanças e M3 sem alterações. Sem fusão PHEV34/PHEV35. Ver docs/agents/SOURCE_SEMANTIC_VALIDATION_QA.md.
+
 ## QA · 30/12/2026 · Auditoria de autonomia e cobertura
 
 Fechamento adicional: migration 20261230193532 faz watcher_ai_claim_revision recusar claims sem adaptador financeiro global compatível, inclusive em janela aberta. Não depender apenas da flag OFF do serviço. Coleta RSS independente; zero histórico/finanças reescritos. Regressão SQL e rollback atualizado passaram. Recibo autonomy-watcher-financial-guard-qa.json. Integração financeira continua PENDENTE, sem bypass ou aprovação manual por job.

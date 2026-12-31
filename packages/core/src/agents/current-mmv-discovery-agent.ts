@@ -7,6 +7,7 @@ import { isOfficialProductCandidate } from './official-product-candidate-validat
 import { aggregateBodyModelProposals, proposeBodyModelResolution } from './mmv-body-model-resolver';
 import { officialBrandSource, officialEvidenceUrl } from './official-product-sources';
 import { isResolvedOfficialVariant } from './product-candidate-matcher';
+import { assessSourceApplicability } from './source-semantic-validation';
 import type {
   AgentMarketScope,
   CurrentMmvDiscoverySnapshot,
@@ -89,6 +90,22 @@ export class CurrentMmvDiscoveryAgent {
       }
       if (!evidence.length) {
         rejectedCandidates.push({ candidateIndex, reason: 'NO_OFFICIAL_EVIDENCE' });
+        return;
+      }
+      if (
+        evidence.every((item) => {
+          const assessment = assessSourceApplicability({
+            context: [item.title, item.excerpt].filter(Boolean).join(' '),
+            model: raw.model,
+            version: raw.officialVersionLabel ?? raw.trim ?? '',
+            evaluatedAt: startedAt,
+          });
+          return (
+            assessment.temporalStatus === 'HISTORICAL' || assessment.temporalStatus === 'EXPIRED'
+          );
+        })
+      ) {
+        rejectedCandidates.push({ candidateIndex, reason: 'HISTORICAL_OR_EXPIRED_EVIDENCE' });
         return;
       }
 

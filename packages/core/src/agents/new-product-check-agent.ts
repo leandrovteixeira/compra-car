@@ -4,6 +4,7 @@ import { projectCatalogMmvIdentities, projectCanonicalMmvIdentities } from './ca
 import type { BrandConnectorResolver } from './brand-connector-resolver';
 import { CurrentMmvDiscoveryAgent } from './current-mmv-discovery-agent';
 import { sameVehicleBrand } from './vehicle-brand-normalization';
+import { vehicleTextComparisonKey as key } from '../admin/vehicle-text-normalization';
 import { ProductCandidateMatcher } from './product-candidate-matcher';
 import { aggregateProductFindings } from './product-finding-aggregation';
 import type {
@@ -49,8 +50,8 @@ export class NewProductCheckAgent {
     const legacyIdentities = projectCatalogMmvIdentities(catalog);
     const canonicalIdentities = this.dependencies.canonicalMmvs
       ? projectCanonicalMmvIdentities(
-          (await this.dependencies.canonicalMmvs()).filter(
-            (mmv) => sameVehicleBrand(mmv.brand, discovery.brand) && mmv.status === 'ACTIVE',
+          (await this.dependencies.canonicalMmvs()).filter((mmv) =>
+            sameVehicleBrand(mmv.brand, discovery.brand),
           ),
         )
       : [];
@@ -66,7 +67,12 @@ export class NewProductCheckAgent {
         canonical.normalizedModel,
         canonical.normalizedVersion,
       ].join('|');
-      const legacy = legacyIdentities.find((item) => [item.normalizedBrand, item.normalizedModel, item.normalizedVersion].join('|') === core);
+      const legacy = legacyIdentities.find(
+        (item) =>
+          [item.normalizedBrand, item.normalizedModel, item.normalizedVersion].join('|') === core,
+      );
+      if (byCore.get(core)?.catalogStatus === 'ACTIVE' && canonical.catalogStatus === 'INACTIVE')
+        continue;
       byCore.set(core, legacy ? { ...canonical, productRows: legacy.productRows } : canonical);
     }
     const identities = [...byCore.values()];
@@ -74,6 +80,25 @@ export class NewProductCheckAgent {
     const matches = [];
     for (const candidate of discovery.candidates) {
       let match = matcher.matchIdentities(normalizedScope, candidate, identities);
+      if ('finding' in match && ['NEW_MODEL', 'NEW_VERSION'].includes(match.finding.type)) {
+        const prior = legacyIdentities.filter(
+          (i) =>
+            i.normalizedModel === key(candidate.model) &&
+            i.normalizedVersion === key(candidate.officialVersionLabel ?? candidate.trim ?? ''),
+        );
+        if (prior.length)
+          match = {
+            finding: {
+              ...match.finding,
+              type: 'AMBIGUOUS',
+              reasonCode: 'AMBIGUOUS_IDENTITY',
+              reason:
+                'Known catalog occurrence requires a canonical link or reintroduction review; history does not prove a new identity.',
+              matchedProductIds: prior.flatMap((i) => i.productRows.map((p) => p.id)),
+              matchedProducts: prior.flatMap((i) => i.productRows),
+            },
+          };
+      }
       if (
         'finding' in match &&
         match.finding.type === 'AMBIGUOUS' &&
@@ -92,7 +117,9 @@ export class NewProductCheckAgent {
       matches.push(match);
     }
 
-    const matchedCandidates = matches.flatMap((match) => ('matched' in match ? [match.matched] : []));
+    const matchedCandidates = matches.flatMap((match) =>
+      'matched' in match ? [match.matched] : [],
+    );
     const generationChangeProposals = this.dependencies.generationAssessmentProvider
       ? projectMmvGenerationReviewProposals({
           matches: matchedCandidates,

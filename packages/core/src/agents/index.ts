@@ -129,6 +129,7 @@ export * from './ford-spec-document';
 
 export * from './ford-configurator';
 export * from './source-semantics';
+export * from './source-semantic-validation';
 export * from './fipe-discovery-match';
 export * from './commercial-source-intelligence';
 export * from './commercial-price-proof';

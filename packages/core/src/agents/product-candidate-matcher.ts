@@ -210,6 +210,24 @@ export class ProductCandidateMatcher {
         'Taxonomy does not establish a distinct base model or resolved variant.',
       );
     }
+    const historical = models.filter(
+      (m) =>
+        key(m.canonicalVersionLabel) ===
+        key(candidate.officialVersionLabel ?? candidate.trim ?? ''),
+    );
+    if (
+      historical.length &&
+      historical.every(
+        (m) =>
+          m.catalogStatus === 'INACTIVE' ||
+          (!m.catalogStatus && m.productRows.length > 0 && m.productRows.every((p) => !p.isActive)),
+      )
+    )
+      return finding(
+        'AMBIGUOUS',
+        'Existing historical identity requires current applicability or reintroduction review.',
+        historical,
+      );
     // Variant uncertainty does not negate an explicitly identified absent base model.
     if (!models.length)
       return finding(
