@@ -5,6 +5,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./planner-v2-readiness": "./src/planner-v2-readiness.ts",
     "./planner-v2-shadow-runtime": "./src/planner-v2-continuous-shadow.ts",
     "./commercial-source": "./src/commercial-source-supabase.ts",
     "./source-monitor": "./src/source-monitor-supabase-adapter.ts",

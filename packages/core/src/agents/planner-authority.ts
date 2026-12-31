@@ -6,6 +6,40 @@ export interface PlannerAuthorityToken {
   readonly authority: Exclude<PlannerAuthority, 'DRAINING'>;
   readonly epoch: number;
 }
+
+export interface PlannerExecutionContext {
+  readonly jobId: string;
+  readonly leaseToken: string;
+  readonly boot: string;
+  readonly commit: string;
+}
+let executionReader: (() => PlannerExecutionContext | undefined) | undefined;
+/** Installed by the existing server Worker; async isolation is provided by its runtime. */
+export function installPlannerExecutionReader(reader: () => PlannerExecutionContext | undefined) {
+  const previous = executionReader;
+  executionReader = reader;
+  return () => {
+    executionReader = previous;
+  };
+}
+export function plannerExecutionHeaders(): Record<string, string> {
+  const c = executionReader?.();
+  if (!c) return {};
+  const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/iu;
+  if (
+    !uuid.test(c.jobId) ||
+    !uuid.test(c.leaseToken) ||
+    !/^[a-f0-9]{40}$/u.test(c.commit) ||
+    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[.]\d{3}Z$/u.test(c.boot)
+  )
+    throw Error('PLANNER_EXECUTION_CONTEXT_INVALID');
+  return {
+    'x-bootsy-job': c.jobId,
+    'x-bootsy-lease': c.leaseToken,
+    'x-bootsy-worker-boot': c.boot,
+    'x-bootsy-worker-commit': c.commit,
+  };
+}
 export interface PlannerAuthorityState {
   readonly authority: PlannerAuthority;
   readonly epoch: number;

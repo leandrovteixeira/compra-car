@@ -3,6 +3,7 @@ import { planPlannerV2, plannerEntityKey, type PlannerTarget } from '@compra-car
 import { plannerCanonicalJson } from '@compra-car/core/planner-v2-events';
 import { normalizePlannerV2M2 } from './planner-v2-m2-compatibility';
 import { normalizePlannerV2M41 } from './planner-v2-m41-compatibility';
+import { normalizePlannerV2M42A1 } from './planner-v2-m42a1-compatibility';
 import { assertLegacyServerRuntime } from './client';
 import type {
   PlannerV2LedgerDecision,
@@ -101,9 +102,11 @@ export function preparePlannerM3Frame(input: unknown): PlannerM3Frame {
     snapshot: { products: Row[] };
   };
   const { snapshot } =
-    input && typeof input === 'object' && 'm41' in input
-      ? normalizePlannerV2M41(input)
-      : normalizePlannerV2M2(input);
+    input && typeof input === 'object' && 'm42a1' in input
+      ? normalizePlannerV2M42A1(input)
+      : input && typeof input === 'object' && 'm41' in input
+        ? normalizePlannerV2M41(input)
+        : normalizePlannerV2M2(input);
   if (
     raw.m3?.version !== 'PLANNER_V2_M3_READ_V1' ||
     raw.m3.capturedAt !== snapshot.capturedAt ||

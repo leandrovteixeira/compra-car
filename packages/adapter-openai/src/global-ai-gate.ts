@@ -5,6 +5,7 @@ import {
   legacyPlannerAuthorityToken,
   configuredPlannerAuthority,
   plannerAuthorityHeaders,
+  plannerExecutionHeaders,
   type PlannerAuthorityToken,
 } from '@compra-car/core/planner-authority';
 import { currentAgentDiagnostics, AgentExecutionDiagnostics } from './price-execution-diagnostics';
@@ -82,6 +83,7 @@ export function guardedOpenAiFetch(
           Authorization: 'Bearer ' + key,
           'Content-Type': 'application/json',
           ...plannerAuthorityHeaders(scope?.authority ?? bootAuthority),
+          ...plannerExecutionHeaders(),
         },
         body: JSON.stringify({
           p_agent: scope?.agent ?? agent,

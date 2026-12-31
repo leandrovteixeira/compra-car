@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   configuredPlannerAuthority,
   plannerAuthorityHeaders,
+  plannerExecutionHeaders,
   type PlannerAuthorityToken,
 } from '@compra-car/core/planner-authority';
 
@@ -42,6 +43,15 @@ export function createLegacySupabaseClient(config: LegacySupabaseClientConfig): 
     ...(url.replace(/\/$/u, '') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co'
       ? {
           global: {
+            fetch: (input, init) => {
+              const headers = new Headers(input instanceof Request ? input.headers : undefined);
+              new Headers(init?.headers).forEach((value, key) => headers.set(key, value));
+              const target = new URL(input instanceof Request ? input.url : String(input));
+              if (target.origin === 'https://shfsjyjxmgwnlexmdkcs.supabase.co')
+                for (const [key, value] of Object.entries(plannerExecutionHeaders()))
+                  headers.set(key, value);
+              return fetch(input, { ...init, headers });
+            },
             headers: plannerAuthorityHeaders(
               config.authority ??
                 (qaBootAuthority ??= configuredPlannerAuthority(

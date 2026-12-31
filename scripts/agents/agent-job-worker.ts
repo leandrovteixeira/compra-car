@@ -1,4 +1,7 @@
 import { resolve } from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { configuredPlannerAuthority, installPlannerExecutionReader, type PlannerExecutionContext } from '@compra-car/core/planner-authority';
+import { PlannerV2ReadinessAdapter } from '@compra-car/adapter-supabase/planner-v2-readiness';
 import { PlannerContinuousShadow } from '@compra-car/adapter-supabase/planner-v2-shadow-runtime';
 import { randomUUID } from 'node:crypto';
 import type {AgentRunBundle} from '@compra-car/core/agent-platform';
@@ -142,15 +145,29 @@ if (!env.SUPABASE_SERVER_KEY?.trim()) throw new Error('SUPABASE_AGENT_CONFIG_REQ
 // Individual agent CLIs validate only their own credential at dispatch.
 // PRICE in deterministic mode and MY reusing an MMV run require no OpenAI key.
 
+const plannerToken=configuredPlannerAuthority(env.BOOTSY_PLANNER_AUTHORITY,env.BOOTSY_PLANNER_EPOCH);
+if(plannerToken.authority==='V2'&&env.SUPABASE_URL.replace(/\/$/u,'')!=='https://shfsjyjxmgwnlexmdkcs.supabase.co') throw Error('PLANNER_V2_QA_ONLY');
+const executionScopes=new AsyncLocalStorage<PlannerExecutionContext>();
+installPlannerExecutionReader(()=>executionScopes.getStore());
+const leases=new Map<string,PlannerExecutionContext>();
 const client = createLegacySupabaseClient({
   url: env.SUPABASE_URL,
   serverKey: env.SUPABASE_SERVER_KEY,
 });
+const plannerV2=new PlannerV2ReadinessAdapter(client);
 
 const repositoryRoot = resolve(process.cwd(), '../..');
 const sleep = (ms: number) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 
 async function claim(): Promise<JobRow | null> {
+  if(plannerToken.authority==='V2'){
+    const result=await plannerV2.claim({boot:workerBoot,commit:env.RAILWAY_GIT_COMMIT_SHA??''});
+    if(!result.job) return null;
+    if(result.epoch!==plannerToken.epoch||typeof result.leaseToken!=='string')throw Error('PLANNER_V2_LEASE_INVALID');
+    const job=result.job as JobRow;
+    leases.set(job.id,{jobId:job.id,leaseToken:result.leaseToken,boot:workerBoot,commit:env.RAILWAY_GIT_COMMIT_SHA??''});
+    return job;
+  }
   const pollStartedAt = Date.now();
   const data = await pollFlightWorker(client);
   const rows = Array.isArray(data) ? data : data ? [data] : [];
@@ -162,6 +179,8 @@ async function claim(): Promise<JobRow | null> {
 }
 
 async function complete(jobId: string, runId: string) {
+  const lease=leases.get(jobId);
+  if(lease){await plannerV2.finishRun(jobId,lease.leaseToken,lease,runId);return;}
   const diagnostic = currentPriceDiagnostics();
   if (diagnostic) {
     diagnostic.stage('COMPLETE_JOB');
@@ -176,13 +195,17 @@ async function complete(jobId: string, runId: string) {
 }
 
 async function completeWithoutRun(jobId: string) {
+  const lease=leases.get(jobId);
+  if(lease){await plannerV2.finish(jobId,lease.leaseToken,lease);return;}
   const { error } = await client.rpc('complete_agent_job_without_run', {
     p_job_id: jobId,
   });
   if (error) throw new Error('AGENT_JOB_COMPLETE_FAILED');
 }
 
-async function fail(jobId: string, code: string) {
+async function fail(jobId: string, code: string): Promise<void> {
+  const lease=leases.get(jobId);
+  if(lease&&!executionScopes.getStore())return executionScopes.run(lease,()=>fail(jobId,code));
   const { error } = await client.rpc('fail_agent_job', {
     p_job_id: jobId,
     p_error: currentPriceDiagnostics()
@@ -970,7 +993,7 @@ async function execute(job: JobRow) {
 
 const workerBoot = new Date().toISOString();
 // QA metadata reconciliation only. Operational claims remain on the existing V1 path.
-if (env.SUPABASE_URL.replace(/\/$/u,'') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co') {
+if (plannerToken.authority==='V1' && env.SUPABASE_URL.replace(/\/$/u,'') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co') {
   const shadow = new PlannerContinuousShadow(client,{boot:workerBoot,commit:env.RAILWAY_GIT_COMMIT_SHA??''},
     receipt=>console.info('[agent-worker] PLANNER_SHADOW',JSON.stringify(receipt)));
   const timer=setInterval(()=>{void shadow.tick().catch(()=>console.error('[agent-worker] SHADOW_RECONCILIATION_RETRY_REQUIRED'));},2000);
@@ -984,14 +1007,18 @@ let lastCommercialReassessment = 0;
 for (;;) {
   try {
     if (Date.now() - runtimeHeartbeatAt > 60000) {
+      if(plannerToken.authority==='V2'){
+        await plannerV2.register({boot:workerBoot,commit:env.RAILWAY_GIT_COMMIT_SHA??''},Boolean(env.OPENAI_WATCHER_API_KEY?.trim()));
+      } else {
       await registerRuntimeWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
       await registerEntitySourceResearch(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
       if (env.OPENAI_WATCHER_API_KEY?.trim()) {
         await registerWatcherWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
       }
+      }
       runtimeHeartbeatAt = Date.now();
     }
-    if (recoveryPending) {
+    if (recoveryPending && plannerToken.authority==='V1') {
       const result = await recoverQaBrand(client, workerBoot);
       if (result.status === 'WAITING') {
         await sleep(2000);
@@ -1002,7 +1029,7 @@ for (;;) {
     }
     const job = await claim();
     if (!job) {
-      if (Date.now() - lastCommercialReassessment > 60000) {
+      if (plannerToken.authority==='V1' && Date.now() - lastCommercialReassessment > 60000) {
         lastCommercialReassessment = Date.now();
         console.log('[commercial-review-retry]', JSON.stringify(await reassessCommercialReviews(
           () => refreshCommercialPriceProofs(client, null, commercialPdfText),
@@ -1016,12 +1043,23 @@ for (;;) {
       'PRODUCT_YEAR','SPEC_INTELLIGENCE','GENERATION_CLASSIFIER'].includes(job.job_type)
       ? new PriceExecutionDiagnostics(job.id, randomUUID(),job.job_type) : null;
     try {
-      const work = () => withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},()=>execute(job));
+      const work = () => withOpenAiScope({agent:job.job_type,jobId:job.id,target:job.market+':'+job.brand},async()=>{
+        const lease=leases.get(job.id);
+        if(!lease)return execute(job);
+        return executionScopes.run(lease,async()=>{
+          const timer=setInterval(()=>{void plannerV2.renew(job.id,lease.leaseToken,lease).catch(()=>console.error('[agent-worker] PLANNER_V2_LEASE_RENEWAL_FAILED',job.id));},30000);
+          try{return await execute(job);}finally{clearInterval(timer);}
+        });
+      });
       await (priceDiagnostics ? withPriceDiagnostics(priceDiagnostics, work) : work());
     } catch (error) {
       const runtimeFailure = classifyRuntimeFailure(error);
       if (job.claimed_at) {
-        try { await recordRuntimeFailure(client, job.id, job.claimed_at, runtimeFailure); }
+        try {
+          const lease=leases.get(job.id);
+          const record=()=>recordRuntimeFailure(client,job.id,job.claimed_at!,runtimeFailure);
+          await (lease?executionScopes.run(lease,record):record());
+        }
         catch { console.error('[agent-worker] runtime failure receipt unavailable', job.id); }
       }
       if (job.input.provider==='flight-paid') {
@@ -1100,6 +1138,8 @@ for (;;) {
       } catch (failError) {
         console.error('[agent-worker] could not mark failed', job.id, failError);
       }
+    } finally {
+      leases.delete(job.id);
     }
   } catch (error) {
     console.error('[agent-worker] loop error', error);
