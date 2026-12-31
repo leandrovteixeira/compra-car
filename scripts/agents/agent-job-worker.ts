@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+import { PlannerContinuousShadow } from '@compra-car/adapter-supabase/planner-v2-shadow-runtime';
 import { randomUUID } from 'node:crypto';
 import type {AgentRunBundle} from '@compra-car/core/agent-platform';
 import { createLegacySupabaseClient, recoverQaBrand, reconcileVolkswagenJob } from '@compra-car/adapter-supabase';
@@ -968,6 +969,13 @@ async function execute(job: JobRow) {
 }
 
 const workerBoot = new Date().toISOString();
+// QA metadata reconciliation only. Operational claims remain on the existing V1 path.
+if (env.SUPABASE_URL.replace(/\/$/u,'') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co') {
+  const shadow = new PlannerContinuousShadow(client,{boot:workerBoot,commit:env.RAILWAY_GIT_COMMIT_SHA??''},
+    receipt=>console.info('[agent-worker] PLANNER_SHADOW',JSON.stringify(receipt)));
+  const timer=setInterval(()=>{void shadow.tick().catch(()=>console.error('[agent-worker] SHADOW_RECONCILIATION_RETRY_REQUIRED'));},2000);
+  timer.unref();
+}
 let runtimeHeartbeatAt = 0;
 let recoveryPending = true;
 console.log('[agent-worker] started');

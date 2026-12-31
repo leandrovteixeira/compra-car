@@ -5,6 +5,8 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./planner-v2": "./src/agents/planner-v2.ts",
+    "./planner-v2-events": "./src/agents/planner-v2-events.ts",
     ".": "./src/index.ts",
     "./commercial-letter-payload-validator": "./src/services/commercial-letter-payload-validator.ts",
     "./commercial-document-map-planner": "./src/import/commercial-document-map-planner.ts",
