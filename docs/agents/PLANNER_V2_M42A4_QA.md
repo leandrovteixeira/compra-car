@@ -1,8 +1,8 @@
 # Planner V2 — M4.2A.4: integração operacional
 
-Certificação em andamento. Nenhum resultado parcial autoriza M4.2B.
+**NO-GO para M4.2B.** As provas operacionais abaixo são parciais; o marco ainda não fecha todos os critérios de aceite. Nenhum resultado SQL ou de CI substitui a execução dos nove contratos nos binários finais e a homologação completa do rollback.
 
-QA permanece V1/epoch 1/revision 1. As quatro migrations novas são candidatas locais, não aplicadas no QA. Guarda operacional fechada; nenhuma publicação, troca de autoridade, reserva ou send V2 no QA. Production e Legacy preservados.
+QA permanece V1/epoch 1/revision 1. As cinco migrations novas são candidatas locais, não aplicadas no QA. Guarda operacional fechada; nenhuma publicação, troca de autoridade, reserva ou send V2 no QA. Production e Legacy preservados.
 
 Referências: [M4.2A.3](PLANNER_V2_M42A3_QA.md), [proposta M4.2B](PLANNER_V2_M42B_EXECUTION_PROPOSAL.md), [arquitetura](../architecture/PLANNER_V2_ARCHITECTURE.md).
 
@@ -10,11 +10,11 @@ Referências: [M4.2A.3](PLANNER_V2_M42A3_QA.md), [proposta M4.2B](PLANNER_V2_M42
 
 | Critério | Evidência já obtida | Condição ainda a certificar |
 | --- | --- | --- |
-| C1 controlador | Dez jobs Price/Spec em MM sem produto/MY nas cinco marcas, admitidos e executados por dois processos do Worker existente via PostgREST; dez outcomes SOURCE_UNAVAILABLE, sem cobertura falsa, reconciliados em WAITING_EVIDENCE. Watcher integrado passou por reserva, Gate, send único, checkpoint e settlement no mesmo Worker. | Execução dos demais contratos nativos nos binários finais. Os 40 casos SQL não substituem essa prova. |
+| C1 controlador — NO-GO | Doze jobs Price/Spec em MM sem produto/MY nas cinco marcas, admitidos e executados por dois processos do Worker existente via PostgREST; outcomes SOURCE_UNAVAILABLE, sem cobertura falsa, reconciliados em WAITING_EVIDENCE. Watcher integrado passou por reserva, Gate, send único, checkpoint e settlement no mesmo Worker. | Execução dos demais contratos nativos nos binários finais. Os 40 casos SQL não substituem essa prova. |
 | C2 reconciliação | Interrupção real de ambos os processos durante STAGING, lease vencido por relógio de teste explícito, retomada e convergência. QA natural: 41 eventos pendentes no início, zero na leitura posterior, sem divergência. | Snapshot operacional do ensaio é estrutural e declarado; validar universo completo com os candidatos finais. |
-| C3 serviços e fatos | Fato manual FIPE persistido em DRAINING, referência atribuída e não verificada, replay deduplicado e jobId nulo; Watcher com cinco escopos estáveis e evidência secundária. | Caminhos positivos completos Web, Scheduler e Consumer nos candidatos; AI legado deve permanecer PAUSED e rejeitar ativação. |
+| C3 serviços e fatos — PARCIAL | Web Next real com GoTrue e TLS interno: criação de MM, replay e FactChange único. Scheduler real enfileira uma janela controlada, replay não duplica; Consumer real ingere RSS e persiste revisão com ACLs observadas. AI legado permanece PAUSED e rejeita ativação. Fato manual FIPE persiste sob DRAINING sem job. | A ação HTTP demonstrada é cadastro MM; o server action FIPE e todas as classes de decisão/publicação não receberam prova HTTP completa. A janela é controlada, não natural de QA. |
 | C4 rollback | CAS privado administrativo real: quatro transições isoladas até V1/epoch 5, CAS obsoleto rejeitado, service_role/authenticated/anon sem permissão. | Certificar cinco imagens finais e retorno funcional V1 nos cinco serviços, sem stubs de planejamento. |
-| C5 CI | 3.963 testes passaram, 19 skips históricos preservados; lint/typecheck passaram. | Build final e comparação do passivo de formatação. A regra continua habilitada. |
+| C5 CI — PASS funcional, dívida aceita | 3.966 testes passaram, 19 skips históricos preservados; lint, typecheck e build passaram. SQL completo com cinco migrations candidatas passou em banco descartável. | `format:check` continua com exit 1: exatamente os mesmos 362 arquivos históricos, sem acréscimos e sem alterações nesses arquivos. Regra e ignores intactos. |
 
 ## Causas raiz e correções compartilhadas
 
@@ -32,6 +32,8 @@ Watcher usa a mesma fila, Worker, Gate, budget e financeiro. Cinco escopos está
 
 O contrato PRODUCT ativo já estava corrigido pela M4.1 (`is_active`); não é reaplicado como hotfix novo.
 
+Outro bloqueio compartilhado estava na seleção de capability: a investigação genérica ZERO_PROVIDER ganhava prioridade, enquanto o inspetor examinava apenas obrigações já pagas. Price/Spec podiam permanecer no caminho genérico mesmo havendo capacidade nativa. A quinta migration permite inspeção limitada de um escopo canônico antes da seleção; o adapter só prefere o executor nativo pago quando existe prova oficial atual, com capability, facts revision e request hash exatos. Spec usa a classe financeira do contrato registrado, sem ser tratado como gratuito por um adapter antigo. Essa prova autoriza investigação, nunca aplicação ou publicação. Sem prova atual, a pesquisa genérica continua disponível. O teste SQL do handoff usa candidato explícito de fixture e não certifica o extrator nativo completo.
+
 A prova HTTP com GoTrue real encontrou outra causa raiz compartilhada: `createAdminUserSupabaseClient` criava um cliente sem o fencing usado no cliente operacional. Auth, profile, grant e leitura de produtos retornaram 200; o cadastro falhou com `PLANNER_AUTHORITY_STALE`. O cliente administrativo agora reutiliza `createLegacySupabaseClient`, mantendo a validação administrativa e o pin explícito imutável, sem consulta/adaptação do epoch. As imagens 742e3102 anteriores a essa correção não estão homologadas para corte nem rollback do Web.
 
 ## Provas e limites
@@ -41,6 +43,8 @@ A prova HTTP com GoTrue real encontrou outra causa raiz compartilhada: `createAd
 - [Quarenta casos transacionais](receipts/planner-v2-m42a4-execution-postgres.json): corpos financeiros reais, origem/usage declarados como fixtures; rollback por caso. Não certificam sozinhos todos os executores.
 - [Retry e cancelamento](receipts/planner-v2-m42a4-recovery.json), [CAS](receipts/planner-v2-m42a4-cas.json), [entrada manual](receipts/planner-v2-m42a4-manual.json), [Watcher](receipts/planner-v2-m42a4-watcher.json).
 - [Auditoria somente leitura no QA](receipts/planner-v2-m42a4-qa-readonly.json): política, autoridade, catálogo e hash financeiro iguais ao início da M4.2A.4; 16 UNKNOWN, zero bindings/leases/dispatch receipts V2. O Worker implantado continua bf2d805e; candidato local não foi publicado.
+- [Leitura final de QA às 17:58:55 UTC](receipts/planner-v2-m42a4-qa-final-readonly.json): zero eventos pendentes, zero drift de projeção/roots, 598 obrigações shadow, 88 reservas históricas e 16 UNKNOWN. Mesmos hashes financeiros, de política e produtos do início deste marco. Ciclos contínuos do Worker V1 estão registrados no recibo.
+- [CI e logs completos](receipts/planner-v2-m42a4-ci.json) e [dívida de formatação por arquivo/hash](receipts/planner-v2-m42a4-format-audit.json). Logs são preservados no pacote de evidências, não apenas referenciados por arquivos temporários.
 
 ## Pacote e implantação condicionada
 

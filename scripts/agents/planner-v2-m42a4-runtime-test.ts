@@ -49,14 +49,20 @@ try {
     'POSTGRES_PASSWORD=local_disposable_only',
     'postgres:17',
   ]);
-  for (let n = 0; n < 40; n++) {
+  let postgresReady = false;
+  for (let n = 0; n < 120; n++) {
     try {
+      const startup = await docker(['logs', container]);
+      if (!startup.includes('PostgreSQL init process complete; ready for start up.'))
+        throw Error('DISPOSABLE_POSTGRES_STILL_INITIALIZING');
       await sql('select 1');
+      postgresReady = true;
       break;
     } catch {
-      await new Promise((r) => setTimeout(r, 100));
+      await new Promise((r) => setTimeout(r, 250));
     }
   }
+  assert.ok(postgresReady, 'DISPOSABLE_POSTGRES_FINAL_SERVER_NOT_READY');
   await sql('create role anon;create role authenticated;create role service_role bypassrls;');
   await sql(dump);
   if (process.env.M42A4_ACTUAL_SOURCES_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {

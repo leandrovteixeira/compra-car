@@ -3,6 +3,7 @@
 **/.turbo
 .git
 .worktrees
+.local-reports
 Legacy
 **/.env*
 **/*.log

@@ -1,6 +1,6 @@
 # Planner V2 — proposta de execução M4.2B
 
-M4.2A.4 em certificação: [matriz operacional e limites](PLANNER_V2_M42A4_QA.md). As correções e provas novas não autorizam corte. O pacote só poderá receber GO após fechamento operacional de C1–C5; não basta o PASS dos quarenta casos SQL. Nenhuma autoridade foi alterada no QA.
+M4.2A.4: **NO-GO mantido**. [Matriz operacional e limites](PLANNER_V2_M42A4_QA.md). Há provas positivas isoladas de Web, Scheduler, Consumer, Watcher integrado, Worker concorrente, crash e settlement durante drenagem. Ainda faltam execução dos nove contratos com extratores/adapters reais nos candidatos finais e rollback funcional completo dos cinco serviços. Os 3.966 testes e quarenta casos SQL não substituem essas provas. O pacote é de revisão, não autorização nem pacote certificado de corte. QA continua V1/epoch 1/revisão 1; nenhuma autoridade foi alterada.
 
 Atualização M4.2A.3: **NO-GO mantido; pacote ainda não executável para aprovação.** O candidato liga o ciclo ao Worker e versiona o leitor/reconciliador, mas a demonstração dos cinco binários, Watcher pré-candidato, intenções manuais duráveis, projeção de negativas de admissão e rollback com CAS real continuam pendentes. CI funcional passa, dívida de formatação permanece explícita. [Matriz e recibos atuais](PLANNER_V2_M42A3_QA.md). As condições históricas abaixo descrevem a baseline M4.2A.2; não representam ausência das correções candidatas nem certificação delas. Nenhum DRAINING/cutover autorizado ou executado.
 

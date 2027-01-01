@@ -74,6 +74,17 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
     ),
     /PLANNER_AUTHORITY_STALE/u,
   );
+  // Admission requires the real compatible V1 heartbeat. A stopped V2 worker is not that proof.
+  const worker = 'bootsy-m44-rollback-' + randomUUID().slice(0, 8);
+  await start(worker, 'V1', 4);
+  let registered = false;
+  for (let n = 0; n < 60; n++) {
+    registered =
+      (await sql("select public.qa_runtime_worker_ready('ENTITY_SOURCE_RESEARCH_V1')")) === 't';
+    if (registered) break;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  assert.ok(registered, 'ROLLBACK_REAL_WORKER_CAPABILITY_NOT_REGISTERED');
   const job = randomUUID();
   await sql(`begin;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"4"}',true);
   insert into public.agent_jobs(id,job_type,status,market,brand,input,created_by,created_at,updated_at)
@@ -81,8 +92,6 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
    from public.agent_jobs where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED' order by created_at limit 1;
   commit;`);
   assert.equal(await sql(`select count(*) from public.agent_jobs where id='${job}'`), '1');
-  const worker = 'bootsy-m44-rollback-' + randomUUID().slice(0, 8);
-  await start(worker, 'V1', 4);
   let outcome: Record<string, unknown> = {};
   for (let n = 0; n < 90; n++) {
     outcome = JSON.parse(

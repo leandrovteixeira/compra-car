@@ -78,7 +78,12 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
     "set check_function_bodies=off;select set_config('m44.installed_count','0',false);",
   ];
   for (const [i, d] of sources.functions.entries()) {
-    const replacement = `oid_value is null or pg_get_functiondef(oid_value) like '%UNEXERCISED_LEGACY_PATH_%'`;
+    // The financial fixture predates this shared admission wrapper. Restore its observed body;
+    // retain the current contract/preflight implementations and every original closed permit.
+    const replacement =
+      d.name === 'qa_s28_job_start_allowed'
+        ? 'true'
+        : `oid_value is null or pg_get_functiondef(oid_value) like '%UNEXERCISED_LEGACY_PATH_%'`;
     // The V1 spy is removed explicitly by the rollback rehearsal, never implicitly here.
     if (d.name === 'claim_next_agent_job') continue;
     definitions.push(`do $install$ declare oid_value regprocedure:=to_regprocedure(${literal('public.' + d.signature)});begin
