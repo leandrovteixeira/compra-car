@@ -1,0 +1,129 @@
+{
+  "version": "M42B_RAILWAY_PREFLIGHT_V1",
+  "project": "Compra Car QA",
+  "projectId": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+  "environmentId": "5a264f14-4d5b-465d-a327-32607dcb698e",
+  "environmentInternalName": "production",
+  "note": "This environment belongs to Compra Car QA; no Production project was accessed.",
+  "staged": null,
+  "services": [
+    {
+      "id": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86",
+      "name": "watcher-ai-worker",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "qa/s28-global-ai-gate-watcher-reconciled"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "5daf4f35-b245-40b3-9d81-8ff9169be639",
+        "status": "SUCCESS",
+        "createdAt": "2026-12-31T23:27:17.301Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+      "name": "watcher-consumer",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "sprint-24-watcher-local"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": "*/5 * * * *",
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "915be362-75a1-48de-9de6-5215a26308af",
+        "status": "SUCCESS",
+        "createdAt": "2026-12-31T21:40:09.763Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "65d95a1e-4920-4169-843f-c66aac945a38",
+      "name": "@compra-car/web",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/qa-resolved-mmv-inbox"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "ff031db2-fb51-44f3-a90c-8e4f05fb27ac",
+        "status": "SUCCESS",
+        "createdAt": "2026-12-30T19:28:13.289Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "2435a693-9892-44aa-8ee6-c162514a82a4",
+      "name": "watcher-scheduler",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28g-watcher-scheduler"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": "*/5 * * * *",
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "398686d6-4e6b-4011-9895-71bcfd075537",
+        "status": "SUCCESS",
+        "createdAt": "2026-12-30T21:05:26.924Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "name": "agent-worker",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28-canonical-identity-worker"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "01d4180a-a362-4460-a621-c319d749e5de",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-01T00:31:26.265Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    }
+  ],
+  "variableNamesOnly": true,
+  "configMutations": 0,
+  "deploymentMutations": 0
+}

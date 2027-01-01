@@ -1,0 +1,167 @@
+{
+  "version": "M42B_PREFLIGHT_QA_RECEIPT_V1",
+  "decision": "NO_GO_ABORTED_BEFORE_INSTALLATION",
+  "projectId": "shfsjyjxmgwnlexmdkcs",
+  "before": {
+    "cycle": {
+      "id": "a42874b9-4645-4b97-ade2-f57bdcf0c25e",
+      "phase": "APPLYING",
+      "next_at": "2027-01-01T23:11:50.092699+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-01T23:11:50.092699+00:00",
+      "updated_at": "2027-01-01T23:14:42.711675+00:00",
+      "lease_until": "2027-01-01T23:16:12.711674+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-01T23:14:43.610528+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 599,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "checks": {
+    "jobs": {
+      "queued": 0,
+      "running": 0
+    },
+    "reviews": [
+      {
+        "count": 49,
+        "status": "INVESTIGATING"
+      },
+      {
+        "count": 6,
+        "status": "DECIDED"
+      },
+      {
+        "count": 1,
+        "status": "HUMAN"
+      }
+    ],
+    "unknown": {
+      "hash": "c424211f9ee695fd4d52010971dc4717",
+      "count": 16,
+      "maximumUsd": 18.451894
+    },
+    "handoffs": {
+      "hash": "7cc5a3780b73acda08aa820cca9716a2",
+      "total": 7,
+      "enabled": 0
+    },
+    "guardHash": "aa2550aa103ddfb5b358548255ba07f4",
+    "capturedAt": "2027-01-01T23:16:53.526113+00:00",
+    "watcherJobs": {
+      "queued": 0,
+      "running": 0
+    },
+    "pendingCases": 41,
+    "privateSchemaUsage": [
+      {
+        "role": "anon",
+        "planner": false,
+        "authority": false
+      },
+      {
+        "role": "authenticated",
+        "planner": false,
+        "authority": false
+      },
+      {
+        "role": "service_role",
+        "planner": false,
+        "authority": false
+      }
+    ],
+    "pendingReservations": 0,
+    "candidateVersionsApplied": [],
+    "drainBlockingAuthorizations": 0
+  },
+  "after": {
+    "cycle": {
+      "id": "a1ffd930-0891-4d2c-9753-afe41aca1edd",
+      "phase": "APPLYING",
+      "next_at": "2027-01-01T23:20:30.830787+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-01T23:20:30.830787+00:00",
+      "updated_at": "2027-01-01T23:22:50.856427+00:00",
+      "lease_until": "2027-01-01T23:24:20.856426+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-01T23:22:52.465199+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 599,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "invariants": {
+    "authorityUnchanged": true,
+    "policyUnchanged": true,
+    "financialUnchanged": true,
+    "catalogUnchanged": true,
+    "unknownPreserved": true,
+    "zeroV2Bindings": true,
+    "zeroV2Leases": true,
+    "zeroV2DispatchReceipts": true
+  },
+  "operations": {
+    "qaWrites": 0,
+    "migrationsApplied": 0,
+    "deployments": 0,
+    "casTransitions": 0,
+    "guardChanges": 0,
+    "paidArtificialCalls": 0,
+    "rollbackExecuted": false,
+    "rollbackRequired": false
+  },
+  "window": {
+    "v2WindowObserved": false,
+    "canonicalV2Progression": null,
+    "reason": "Cutover aborted before installation; no operational V2 acceptance can be claimed."
+  },
+  "uncompletedGates": [
+    "Complete public RPC ACL certification for cutover",
+    "Final cutover-frame certification",
+    "Individual legacy exposure/review disposition certification"
+  ],
+  "blockingGate": "CERTIFIED_IMAGE_REMOTE_DELIVERY_NOT_VERIFIED"
+}

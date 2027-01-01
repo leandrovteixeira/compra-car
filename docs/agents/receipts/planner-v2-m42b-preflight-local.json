@@ -1,0 +1,187 @@
+{
+  "version": "M42B_LOCAL_PACKAGE_PREFLIGHT_V1",
+  "checkedAt": "2027-01-01T23:24:03.098Z",
+  "approvedPackageSourceSha": "9c3f535fbabb7381e60062f771c727119558b7dd",
+  "candidateImageSourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "manifestSha256": "6839619272dd5de87ffdf6f230dda3b9c096cb87780a377fc141aca700f49805",
+  "migrations": [
+    {
+      "path": "supabase/migrations/20270101005801_qa_planner_v2_m42a3_integration.sql",
+      "sha256": "e202884f8beff18c55d0d717513d5ee47752f5d791a4080360a266c931a35531",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101010127_qa_planner_v2_m42a3_my_independence.sql",
+      "sha256": "12ab293b3aa9718e56b7f8edafee822083e9dd1abacf1b482d5479e58bfd0f85",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101013238_qa_planner_v2_m42a3_fact_boundaries.sql",
+      "sha256": "0966d3e257a2237cedf8b68405d3563ce6746bb7dfca4cb071ab6e35f9ac5f6f",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101023019_qa_planner_v2_m42a3_admitted_recovery.sql",
+      "sha256": "27f5096d705135923833a481c697341da033a146ebe188847fafc9c5f618a675",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101145204_qa_planner_v2_m42a4_operational_recovery.sql",
+      "sha256": "06130f86ad624d7b4f0065f467c1356f8f5d50cb20e6760672e3078c1e197e4d",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101150153_qa_planner_v2_m42a4_release_cas.sql",
+      "sha256": "6ef04b65c95c3a5fe9f5fcc95489a45bb60c4d7b303dc005b8dc375314650a97",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101151845_qa_planner_v2_m42a4_manual_facts.sql",
+      "sha256": "f2bf26dff6ad137f77552e6d3e58d2069776b5b02100a05582eed942a9e11e00",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101154203_qa_planner_v2_m42a4_watcher_ledger.sql",
+      "sha256": "0355ed7483896aca5f32667b425a57840dfd810676091a8f57746c4fb792bcf5",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101171245_qa_planner_v2_m42a4_native_handoff.sql",
+      "sha256": "8c3566966141e95101caa4d43e85b454bc6d60b70f5aa5d902bb209a49c30624",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101193818_qa_planner_v2_m42a4_execution_outcome_contract.sql",
+      "sha256": "bb4cad5189f5d1ee31d56d399eeb91fd6a7e68b75ea0fa9ebc26705d3f82bfeb",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101202044_qa_planner_v2_m42a4_preparation_denials.sql",
+      "sha256": "1a288576408edc5109f0e27b4693698189aeaa67e82f5b37d4b3c77c6be52ac1",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101202817_qa_planner_v2_m42a4_canonical_native_scopes.sql",
+      "sha256": "c922b32ff38a83ba076e664e8c2e1bf2540f61c508bc3215c33f6a6d71ee2b7c",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101204058_qa_planner_v2_m42a4_fipe_rpc_transaction.sql",
+      "sha256": "2fd992b6a20e35080e6984b82ef490b433f50f401b11c360f05d777cdbe583dc",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101205834_qa_planner_v2_m42a4_identity_card_scope.sql",
+      "sha256": "ec38ce94a466351136b0ffafa019e5c4b6d0686b7474de4feb4c5b362ee09d59",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101211504_qa_planner_v2_m42a4_fipe_context_readiness.sql",
+      "sha256": "67afcd6689370b0d3a83eb92daad76f07816c3862f6c0c9d829b7cc30c05a880",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101212626_qa_planner_v2_m42a4_canonical_brand_gate.sql",
+      "sha256": "a65bf31ae4e42716ee29fe8d1ccd857bfd05732513dd5a4df0a638b2a219b665",
+      "matches": true
+    },
+    {
+      "path": "supabase/migrations/20270101220108_qa_planner_v2_m42a4_shared_review_projection.sql",
+      "sha256": "cd307b0e2334bef61bf9e9c347edb719aa515a014711b77e0926fea2b428c684",
+      "matches": true
+    }
+  ],
+  "archives": [
+    {
+      "name": "source.tgz",
+      "sha256": "0be4bc8688039b8ecb4bb7a2a656fc3c41c6e0310a418ab9fd0f2cdd04831d96",
+      "matches": true
+    },
+    {
+      "name": "fixtures.tgz",
+      "sha256": "03978a6c9cff6a02443b0ed97a6729dd6ef1d51cc1d63e168189cdf9163f727f",
+      "matches": true
+    },
+    {
+      "name": "evidence.tgz",
+      "sha256": "8e868b7d7fb1e84b0c6cd711f6420e9571216bd06c13a4cf2ee40335f3b32c49",
+      "matches": true
+    }
+  ],
+  "images": [
+    {
+      "service": "web",
+      "tag": "bootsy-m42a4-web:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "id": "sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+      "repoDigests": [
+        "bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214"
+      ],
+      "matches": true
+    },
+    {
+      "service": "worker",
+      "tag": "bootsy-m42a4-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "id": "sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+      "repoDigests": [
+        "bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9"
+      ],
+      "matches": true
+    },
+    {
+      "service": "scheduler",
+      "tag": "bootsy-m42a4-scheduler:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "id": "sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+      "repoDigests": [
+        "bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21"
+      ],
+      "matches": true
+    },
+    {
+      "service": "consumer",
+      "tag": "bootsy-m42a4-consumer:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "id": "sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+      "repoDigests": [
+        "bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4"
+      ],
+      "matches": true
+    },
+    {
+      "service": "ai-worker",
+      "tag": "bootsy-m42a4-ai-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "id": "sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+      "repoDigests": [
+        "bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158"
+      ],
+      "matches": true
+    }
+  ],
+  "distribution": {
+    "status": "NOT_CERTIFIED",
+    "dockerConfigRegistryNames": [],
+    "dockerDesktopCredentialRegistryNames": [],
+    "githubCli": {
+      "authenticated": true,
+      "verifiedWithAuthorizedNetwork": true,
+      "scopes": [
+        "gist",
+        "read:org",
+        "repo",
+        "workflow"
+      ],
+      "writePackagesScopePresent": false,
+      "initialSandboxFailureWasFalseNegative": true,
+      "secretValuesRecorded": false
+    },
+    "workerRemoteProbe": {
+      "command": "docker manifest inspect docker.io/library/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+      "referenceKind": "DEFAULT_REGISTRY_INFERRED_FROM_LOCAL_TAG_NOT_AN_APPROVED_REMOTE_URI",
+      "exitCode": 1,
+      "errors": [
+        "denied: requested access to the resource is denied",
+        "unauthorized: authentication required"
+      ],
+      "proves": "Remote manifest/pull access was not established; does not prove whether a private repository exists."
+    }
+  },
+  "qaMutations": 0
+}

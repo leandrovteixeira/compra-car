@@ -1,5 +1,7 @@
 # Planner V2 ? pacote de decis?o M4.2B
 
+Estado da tentativa M4.2B autorizada condicionalmente: **NO-GO no preflight de distribuicao remota das imagens**. Nenhuma instalacao, migration, deploy ou CAS realizado. QA permanece V1/1; [recibos e condicao de retomada](PLANNER_V2_M42B_QA.md). O texto de preparacao abaixo preserva o pacote e a sequencia apresentados antes desta autorizacao.
+
 **Prepara??o M4.2A.4 certificada; GO para decis?o, sem autoriza??o nem execu??o de corte.** [Matriz C1?C5 e provas](PLANNER_V2_M42A4_QA.md). A [proposta anterior](PLANNER_V2_M42B_PROPOSAL_BEFORE_M42A4.md) preserva os impedimentos hist?ricos agora encerrados por evid?ncia operacional.
 
 QA continua V1/epoch 1/revision 1, guarda fechada e pol?tica 701. Nenhuma das 17 migrations candidatas ou cinco imagens foi aplicada/publicada. Production e Legacy fora do escopo. Imagens exatas: `4bf9c21c42080ddec88eabc926fcd93369ed74db`; digests no [invent?rio](receipts/planner-v2-m42a4-images.json).

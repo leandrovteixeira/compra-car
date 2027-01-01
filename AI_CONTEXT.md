@@ -1,3 +1,7 @@
+## QA - 01/01/2027 - Planner V2 M4.2B: NO-GO antes da instalacao
+
+Cutover autorizado condicionalmente, abortado no preflight: cinco imagens locais conferem, mas distribuicao/pull remoto por digest e rollback no Railway nao certificados. Docker sem registries/credenciais cadastrados; probe remoto negado. GitHub CLI valido quando verificado fora do sandbox, sem write:packages. Nenhuma correcao improvisada, migration, deploy ou CAS. QA V1/1/rev1, politica 701, 16 UNKNOWN, sete handoffs OFF e hashes financeiros/catalogo intactos. Nao houve janela V2; ver docs/agents/PLANNER_V2_M42B_QA.md.
+
 ## QA · 01/01/2027 · Planner V2 M4.2A.4 — NO-GO, provas operacionais parciais
 
 M4.2A.4 conclu?da na prepara??o: C1?C5 certificados em isolamento; 48 jobs/48 outcomes, nove contratos, revis?o humana, cinco imagens imut?veis SHA 4bf9c21c, CAS 1?2?3?4?5 e rollback funcional dos cinco servi?os com pilha completa. CI: 3.981 PASS/19 skips, lint/typecheck/build PASS; d?vida exata de 362 arquivos sem nova falha, regra mantida. QA somente leitura: V1/1/rev1, pol?tica 701, finan?as/cat?logo e 16 UNKNOWN/sete handoffs intactos; zero execu??o/reserva/send V2. Pacote M4.2B pronto para decis?o, n?o autorizado/executado. Ver docs/agents/PLANNER_V2_M42A4_QA.md.
