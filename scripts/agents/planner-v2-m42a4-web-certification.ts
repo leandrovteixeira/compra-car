@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,12 +21,33 @@ export async function certifyM44Web(
 ) {
   const auth = 'bootsy-m44-auth-' + randomUUID().slice(0, 8),
     web = 'bootsy-m44-web-' + randomUUID().slice(0, 8);
-  const gateway='bootsy-m44-gateway-'+randomUUID().slice(0,8);
-  const tls=await mkdtemp(fileURLToPath(new URL('../../.tmp-m44-tls-',import.meta.url)));
-  const cert=path.join(tls,'cert.pem'),key=path.join(tls,'key.pem');
-  execFileSync(process.platform==='win32'?'C:\\Program Files\\Git\\usr\\bin\\openssl.exe':'openssl',
-   ['req','-x509','-newkey','rsa:2048','-nodes','-keyout',key,'-out',cert,'-days','1',
-    '-subj','/CN=shfsjyjxmgwnlexmdkcs.supabase.co','-addext','subjectAltName=DNS:shfsjyjxmgwnlexmdkcs.supabase.co'],{stdio:'ignore'});
+  const gateway = 'bootsy-m44-gateway-' + randomUUID().slice(0, 8);
+  const scratch = fileURLToPath(new URL('../../.local-reports/m42a4/', import.meta.url));
+  await mkdir(scratch, { recursive: true });
+  const tls = await mkdtemp(path.join(scratch, 'tls-'));
+  const cert = path.join(tls, 'cert.pem'),
+    key = path.join(tls, 'key.pem');
+  execFileSync(
+    process.platform === 'win32' ? 'C:\\Program Files\\Git\\usr\\bin\\openssl.exe' : 'openssl',
+    [
+      'req',
+      '-x509',
+      '-newkey',
+      'rsa:2048',
+      '-nodes',
+      '-keyout',
+      key,
+      '-out',
+      cert,
+      '-days',
+      '1',
+      '-subj',
+      '/CN=shfsjyjxmgwnlexmdkcs.supabase.co',
+      '-addext',
+      'subjectAltName=DNS:shfsjyjxmgwnlexmdkcs.supabase.co',
+    ],
+    { stdio: 'ignore' },
+  );
   const probe = async (script: string, env: Record<string, string> = {}) =>
     docker([
       'run',
@@ -101,13 +122,14 @@ export async function certifyM44Web(
   const session = JSON.parse(
     await probe(
       `(async()=>{const h={'Content-Type':'application/json',Authorization:'Bearer '+process.env.KEY};
-  const u=await fetch('http://auth:9999/admin/users',{method:'POST',headers:h,body:JSON.stringify({email:process.env.EMAIL,password:process.env.PASSWORD,email_confirm:true})});
+  const u=await fetch('http://auth:9999/admin/users',{method:'POST',headers:h,body:JSON.stringify({email:process.env.EMAIL,password:process.env.PASSWORD,email_confirm:true,role:'authenticated'})});
   if(!u.ok)throw Error('CREATE_USER_'+u.status);const r=await fetch('http://auth:9999/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:process.env.EMAIL,password:process.env.PASSWORD})});
   if(!r.ok)throw Error('LOGIN_'+r.status);console.log(JSON.stringify(await r.json()));})().catch(e=>{console.error(e.message);process.exitCode=1})`,
       { KEY: serviceJwt, EMAIL: email, PASSWORD: password },
     ),
   );
   assert.match(session.user.id, /^[a-f0-9-]{36}$/u);
+  assert.equal(session.user.role, 'authenticated', 'GOTRUE_FIXTURE_ROLE_INVALID');
   await sql(
     await readFile(
       new URL('./test/fixtures/planner-v2-m42a4-auth-read.sql', import.meta.url),
@@ -118,24 +140,50 @@ export async function certifyM44Web(
   insert into public.account_access_grants(user_id,access_tier) values('${session.user.id}','admin');
   insert into public.products(id,brand,model,version,model_year,is_active) values(199999,'GWM','Existing Web fixture','Original',2027,true);
   notify pgrst,'reload schema';`);
-  const gatewayScript=`const https=require('node:https'),http=require('node:http'),fs=require('node:fs');
+  const gatewayScript = `const https=require('node:https'),http=require('node:http'),fs=require('node:fs');
    https.createServer({cert:fs.readFileSync('/cert.pem'),key:fs.readFileSync('/key.pem')},(req,res)=>{
     let target;if(req.url.startsWith('/auth/v1/'))target='http://auth:9999'+req.url.slice('/auth/v1'.length);
     else if(req.url.startsWith('/rest/v1/'))target='http://rest:3000'+req.url.slice('/rest/v1'.length);
     else{res.writeHead(404);res.end();return;}const proxy=http.request(target,{method:req.method,headers:req.headers},up=>{
+      console.log(JSON.stringify({path:req.url.split('?')[0],status:up.statusCode}));
+      let error='';if(up.statusCode>=400){up.on('data',b=>error+=b);up.on('end',()=>console.log(JSON.stringify({error:error.slice(0,1000)})));}
       res.writeHead(up.statusCode,up.headers);up.pipe(res);});proxy.on('error',()=>{res.writeHead(502);res.end();});req.pipe(proxy);
    }).listen(443,'0.0.0.0');`;
-  await docker(['run','-d','--pull','never','--name',gateway,'--network',network,'--network-alias','shfsjyjxmgwnlexmdkcs.supabase.co',
-   '--mount','type=bind,source='+cert+',target=/cert.pem,readonly','--mount','type=bind,source='+key+',target=/key.pem,readonly',
-   '--entrypoint','node',image,'-e',gatewayScript]);tracked.push(gateway);
   await docker([
-    'run', '-d', '--pull', 'never', '--name', web,
+    'run',
+    '-d',
+    '--pull',
+    'never',
+    '--name',
+    gateway,
+    '--network',
+    network,
+    '--network-alias',
+    'shfsjyjxmgwnlexmdkcs.supabase.co',
+    '--mount',
+    'type=bind,source=' + cert + ',target=/cert.pem,readonly',
+    '--mount',
+    'type=bind,source=' + key + ',target=/key.pem,readonly',
+    '--entrypoint',
+    'node',
+    image,
+    '-e',
+    gatewayScript,
+  ]);
+  tracked.push(gateway);
+  await docker([
+    'run',
+    '-d',
+    '--pull',
+    'never',
+    '--name',
+    web,
     '--network',
     network,
     '--network-alias',
     'web',
     '--mount',
-    'type=bind,source='+cert+',target=/m44-cert.pem,readonly',
+    'type=bind,source=' + cert + ',target=/m44-cert.pem,readonly',
     '-e',
     'APP_ENV=qa',
     '-e',
@@ -193,7 +241,11 @@ export async function certifyM44Web(
       { COOKIE: cookie, COMMAND: command },
     ),
   );
-  assert.equal(result.first.status, 200, JSON.stringify(result));
+  assert.equal(
+    result.first.status,
+    200,
+    JSON.stringify({ result, trace: await docker(['logs', gateway]) }),
+  );
   assert.equal(result.replay.body.receipt.replayed, true, JSON.stringify(result));
   assert.equal(result.first.body.receipt.identityLevel, 'MM');
   const id = result.first.body.receipt.modelId;
@@ -207,7 +259,7 @@ export async function certifyM44Web(
     version: 'M44_NEXT_HTTP_V1',
     imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', image]),
     auth: 'REAL_GOTRUE_V2_194',
-    transport:'INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH',
+    transport: 'INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH',
     role: 'authenticated plus server-side service_role',
     authority: 'V2/2_ISOLATED',
     route: '/api/admin/identities',

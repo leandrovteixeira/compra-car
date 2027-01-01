@@ -75,6 +75,11 @@ export async function certifyM44Intake(
       ) +
       ',target=/m44-isolated-fetch.mjs,readonly',
   ];
+  const serviceImages: Record<string, string> = {
+    'watcher-scheduler-cli.ts': process.env.M42A4_SCHEDULER_IMAGE ?? image,
+    'watcher-schedule-consumer-cli.ts': process.env.M42A4_CONSUMER_IMAGE ?? image,
+    'watcher-ai-automation-cli.ts': process.env.M42A4_AI_IMAGE ?? image,
+  };
   const run = (script: string, extra: string[] = [], args: string[] = []) =>
     docker([
       'run',
@@ -88,7 +93,7 @@ export async function certifyM44Intake(
       ...extra,
       '--entrypoint',
       'pnpm',
-      image,
+      serviceImages[script]!,
       '--filter',
       '@compra-car/agents',
       'exec',
@@ -156,6 +161,12 @@ export async function certifyM44Intake(
   assert.equal(after.completed, 1);
   return {
     version: 'M44_INTAKE_PROCESSES_V1',
+    imageIds: await Promise.all(
+      Object.entries(serviceImages).map(async ([entrypoint, tag]) => ({
+        entrypoint,
+        imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', tag]),
+      })),
+    ),
     authority: 'V2/2_ISOLATED',
     before,
     after,

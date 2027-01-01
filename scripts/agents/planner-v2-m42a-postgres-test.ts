@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
@@ -625,6 +625,34 @@ try {
     console.log(JSON.stringify(watcher));
   }
   if (process.env.M42A4_RUNTIME === '1') {
+    const cache = new URL('../../.local-reports/m42a4/', import.meta.url);
+    await mkdir(cache, { recursive: true });
+    const dump = await docker([
+      'exec',
+      container,
+      'pg_dump',
+      '-U',
+      'postgres',
+      '--no-owner',
+      'postgres',
+    ]);
+    await writeFile(new URL('isolated-fixture.sql', cache), dump);
+    await writeFile(
+      new URL('isolated-fixture.json', cache),
+      JSON.stringify(
+        {
+          version: 'M44_DISPOSABLE_FIXTURE_V1',
+          sha256: createHash('sha256').update(dump).digest('hex'),
+          isolatedOperationalGuard,
+          sourceSha: process.env.M42A4_SOURCE_SHA ?? null,
+          qaConnections: 0,
+          providerCalls: 0,
+          completedAt: new Date().toISOString(),
+        },
+        null,
+        2,
+      ),
+    );
     const { certifyM44Runtime } = await import('./planner-v2-m42a4-runtime-certification');
     const runtime = await certifyM44Runtime(sql, docker, container, isolatedOperationalGuard);
     await writeFile(

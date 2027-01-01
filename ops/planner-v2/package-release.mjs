@@ -6,7 +6,7 @@ import path from 'node:path';
 
 // Local review package only. No deployment, database connection, deletion or history rewrite.
 const root = process.cwd(),
-  out = path.resolve(root, '.tmp-m42a4-release');
+  out = path.resolve(root, '.local-reports/m42a4/release');
 if (path.relative(root, out).startsWith('..')) throw Error('PACKAGE_OUTSIDE_WORKSPACE');
 await mkdir(out, { recursive: true });
 const git = (args) =>
@@ -22,7 +22,11 @@ const digest = async (p) => {
 };
 const manifest = [];
 for (const p of [...source, ...evidence]) {
-  if (path.isAbsolute(p) || p.split('/').includes('..') || (/(^|\/)\.env(?:\.|$)/u.test(p) && !p.endsWith('.example')))
+  if (
+    path.isAbsolute(p) ||
+    p.split('/').includes('..') ||
+    (/(^|\/)\.env(?:\.|$)/u.test(p) && !p.endsWith('.example'))
+  )
     throw Error('PACKAGE_PATH_REJECTED');
   manifest.push({
     path: p,

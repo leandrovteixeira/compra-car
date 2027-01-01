@@ -32,6 +32,8 @@ Watcher usa a mesma fila, Worker, Gate, budget e financeiro. Cinco escopos está
 
 O contrato PRODUCT ativo já estava corrigido pela M4.1 (`is_active`); não é reaplicado como hotfix novo.
 
+A prova HTTP com GoTrue real encontrou outra causa raiz compartilhada: `createAdminUserSupabaseClient` criava um cliente sem o fencing usado no cliente operacional. Auth, profile, grant e leitura de produtos retornaram 200; o cadastro falhou com `PLANNER_AUTHORITY_STALE`. O cliente administrativo agora reutiliza `createLegacySupabaseClient`, mantendo a validação administrativa e o pin explícito imutável, sem consulta/adaptação do epoch. As imagens 742e3102 anteriores a essa correção não estão homologadas para corte nem rollback do Web.
+
 ## Provas e limites
 
 - [Worker, crash e Watcher integrado](receipts/planner-v2-m42a4-runtime.json): PostgreSQL 17 e PostgREST 14.14 em rede Docker interna; sem conexão ao QA. Os conectores e a agenda são fixtures explícitas.

@@ -1,0 +1,85 @@
+import { spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { certifyM44Runtime } from './planner-v2-m42a4-runtime-certification';
+
+// Replays only the generated disposable fixture, never a QA database export.
+if (process.env.M42A4_REPLAY !== 'ISOLATED_FIXTURE_ONLY')
+  throw Error('M44_REPLAY_EXPLICIT_OPT_IN_REQUIRED');
+const directory = new URL('../../.local-reports/m42a4/', import.meta.url);
+const metadata = JSON.parse(await readFile(new URL('isolated-fixture.json', directory), 'utf8'));
+const dump = await readFile(new URL('isolated-fixture.sql', directory), 'utf8');
+assert.equal(metadata.version, 'M44_DISPOSABLE_FIXTURE_V1');
+assert.equal(createHash('sha256').update(dump).digest('hex'), metadata.sha256);
+assert.equal(metadata.qaConnections, 0);
+const container = 'compra-car-m44-replay-' + randomUUID().slice(0, 8);
+const docker = (args: string[], input = '') =>
+  new Promise<string>((resolve, reject) => {
+    const p = spawn('docker', args, { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '',
+      err = '';
+    p.stdout.on('data', (b) => (out += b));
+    p.stderr.on('data', (b) => (err += b));
+    p.on('error', reject);
+    p.on('close', (c) =>
+      c === 0
+        ? resolve((out + (args[0] === 'logs' ? err : '')).trim())
+        : reject(Error(err.slice(0, 4000))),
+    );
+    p.stdin.on('error', () => {});
+    p.stdin.end(input);
+  });
+const sql = (q: string) =>
+  docker(
+    ['exec', '-i', container, 'psql', '-U', 'postgres', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1'],
+    q,
+  );
+try {
+  await docker([
+    'run',
+    '-d',
+    '--pull',
+    'never',
+    '--name',
+    container,
+    '--network',
+    'none',
+    '-e',
+    'POSTGRES_PASSWORD=local_disposable_only',
+    'postgres:17',
+  ]);
+  for (let n = 0; n < 40; n++) {
+    try {
+      await sql('select 1');
+      break;
+    } catch {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+  await sql('create role anon;create role authenticated;create role service_role;');
+  await sql(dump);
+  const result = await certifyM44Runtime(sql, docker, container, metadata.isolatedOperationalGuard);
+  await writeFile(
+    new URL('../../docs/agents/receipts/planner-v2-m42a4-runtime.json', import.meta.url),
+    JSON.stringify(
+      { ...result, fixtureReplay: { sha256: metadata.sha256, producedAt: metadata.completedAt } },
+      null,
+      2,
+    ) + '\n',
+  );
+  console.log(
+    JSON.stringify({
+      status: 'PASS',
+      fixtureSha256: metadata.sha256,
+      imageId: result.imageId,
+      jobs: result.jobs.length,
+    }),
+  );
+} finally {
+  try {
+    await docker(['rm', '-f', container]);
+  } catch {
+    /* owned disposable container only */
+  }
+}

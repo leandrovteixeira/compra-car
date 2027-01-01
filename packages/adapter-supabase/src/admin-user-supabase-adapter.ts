@@ -5,7 +5,8 @@ import {
   type AppRole,
   type UserStatus,
 } from '@compra-car/contracts';
-import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
+import { type SupabaseClient, type User } from '@supabase/supabase-js';
+import { createLegacySupabaseClient } from './client';
 
 import {
   AdminUserAdapterAuthRateLimitError,
@@ -59,17 +60,10 @@ export function createAdminUserSupabaseClient(
   config: AdminUserSupabaseClientConfig,
 ): SupabaseClient {
   assertServerRuntime();
-  return createClient(
-    requiredServerConfig(config.url, 'SUPABASE_URL'),
-    requiredServerConfig(config.serverKey, 'SUPABASE_SERVER_KEY'),
-    {
-      auth: {
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-        persistSession: false,
-      },
-    },
-  );
+  return createLegacySupabaseClient({
+    url: requiredServerConfig(config.url, 'SUPABASE_URL'),
+    serverKey: requiredServerConfig(config.serverKey, 'SUPABASE_SERVER_KEY'),
+  });
 }
 
 function mapProfileRows(rows: readonly AdminProfileRow[]): ReadonlyMap<string, AdminProfileRow> {
