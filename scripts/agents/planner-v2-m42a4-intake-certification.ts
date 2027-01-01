@@ -13,12 +13,22 @@ export async function certifyM44Intake(
   image: string,
   jwt: string,
   commit: string,
+  token: { authority: 'V1' | 'V2'; epoch: number } = { authority: 'V2', epoch: 2 },
+  freshArticle = true,
 ) {
-  await sql(
-    await readFile(
-      new URL('./test/fixtures/planner-v2-m42a4-batch-items.sql', import.meta.url),
-      'utf8',
+  if ((await sql("select to_regclass('public.watcher_batch_items') is null")) === 't')
+    await sql(
+      await readFile(
+        new URL('./test/fixtures/planner-v2-m42a4-batch-items.sql', import.meta.url),
+        'utf8',
+      ),
+    );
+  assert.equal(
+    await sql(
+      "select count(*) from pg_constraint where conrelid='public.watcher_batch_items'::regclass and conname in('watcher_batch_items_batch_id_fkey','watcher_batch_items_decision_check','watcher_batch_items_feed_item_id_fkey','watcher_batch_items_pkey','watcher_batch_items_revision_id_fkey')",
     ),
+    '5',
+    'WATCHER_BATCH_ITEM_INTEGRITY_DRIFT',
   );
   await sql(
     await readFile(
@@ -76,9 +86,9 @@ export async function certifyM44Intake(
     '-e',
     'SUPABASE_SERVER_KEY=' + jwt,
     '-e',
-    'BOOTSY_PLANNER_AUTHORITY=V2',
+    'BOOTSY_PLANNER_AUTHORITY=' + token.authority,
     '-e',
-    'BOOTSY_PLANNER_EPOCH=2',
+    'BOOTSY_PLANNER_EPOCH=' + token.epoch,
     '-e',
     'BOOTSY_PLANNER_REQUIRE_EXPLICIT=true',
     '-e',
@@ -126,7 +136,7 @@ export async function certifyM44Intake(
     ]);
   const before = JSON.parse(
     await sql(
-      "select jsonb_build_object('jobs',(select count(*) from public.watcher_schedule_jobs),'revisions',(select count(*) from public.watcher_article_revisions),'agentJobs',(select count(*) from public.agent_jobs))",
+      "select jsonb_build_object('jobs',(select count(*) from public.watcher_schedule_jobs),'revisions',(select count(*) from public.watcher_article_revisions),'agentJobs',(select count(*) from public.agent_jobs),'completed',(select count(*) from public.watcher_schedule_jobs where status='COMPLETED'))",
     ),
   );
   const scheduler = await run('watcher-scheduler-cli.ts', [
@@ -179,9 +189,9 @@ export async function certifyM44Intake(
     ),
   );
   assert.equal(after.jobs, before.jobs + 1);
-  assert.equal(after.revisions, before.revisions + 1);
+  assert.equal(after.revisions, before.revisions + (freshArticle ? 1 : 0));
   assert.equal(after.agentJobs, before.agentJobs);
-  assert.equal(after.completed, 1);
+  assert.equal(after.completed, before.completed + 1);
   return {
     version: 'M44_INTAKE_PROCESSES_V1',
     imageIds: await Promise.all(
@@ -190,7 +200,8 @@ export async function certifyM44Intake(
         imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', tag]),
       })),
     ),
-    authority: 'V2/2_ISOLATED',
+    authority: token.authority + '/' + token.epoch + '_ISOLATED',
+    freshArticle,
     before,
     after,
     scheduler,

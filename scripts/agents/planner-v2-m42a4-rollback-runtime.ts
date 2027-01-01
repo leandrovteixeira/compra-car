@@ -86,10 +86,22 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   }
   assert.ok(registered, 'ROLLBACK_REAL_WORKER_CAPABILITY_NOT_REGISTERED');
   const job = randomUUID();
+  const admission = JSON.parse(
+    await sql(`with proposed as (
+    select jsonb_populate_record(null::public.agent_jobs,to_jsonb(j)||jsonb_build_object('id','${job}','status','QUEUED','input',(j.input-'entityResearchReceipt')||jsonb_build_object('evidenceRevision','ISOLATED_ROLLBACK_ZERO_PROVIDER_COMPATIBILITY'))) as j
+    from public.agent_jobs j where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED'
+      and input#>>'{entityResearch,id}' in(select id::text from public.catalog_models where model like 'M44 Runtime %') order by created_at limit 1)
+    select public.qa_runtime_job_contract(p,proposed.j)||jsonb_build_object('scopeValid',bootsy_authority.entity_research_scope(proposed.j) is not null,
+     'workerReady',public.qa_runtime_worker_ready('ENTITY_SOURCE_RESEARCH_V1'),'actorMatches',(proposed.j).created_by=p.actor_id,
+     'revisionMatches',(proposed.j).input->>'revision'=p.version::text)
+     from public.qa_execution_policy_revisions p cross join proposed order by p.version desc limit 1`),
+  );
+  assert.equal(admission.allowed, true, 'ROLLBACK_ADMISSION_DENIED: ' + JSON.stringify(admission));
   await sql(`begin;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"4"}',true);
   insert into public.agent_jobs(id,job_type,status,market,brand,input,created_by,created_at,updated_at)
    select '${job}',job_type,'QUEUED',market,brand,(input-'entityResearchReceipt')||jsonb_build_object('evidenceRevision','ISOLATED_ROLLBACK_ZERO_PROVIDER_COMPATIBILITY'),created_by,clock_timestamp(),clock_timestamp()
-   from public.agent_jobs where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED' order by created_at limit 1;
+   from public.agent_jobs where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED'
+    and input#>>'{entityResearch,id}' in(select id::text from public.catalog_models where model like 'M44 Runtime %') order by created_at limit 1;
   commit;`);
   assert.equal(await sql(`select count(*) from public.agent_jobs where id='${job}'`), '1');
   let outcome: Record<string, unknown> = {};
@@ -122,6 +134,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
     legacyPlanner: 'REAL_CAPTURED_QA_ROOTS_NO_STUB',
     actualSources,
     jobId: job,
+    admission,
     outcome,
     financialHistoryUnchanged: true,
     qaConnections: 0,

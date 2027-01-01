@@ -379,6 +379,48 @@ export async function certifyM44Runtime(
       new URL('../../docs/agents/receipts/planner-v2-m42a4-worker-rollback.json', import.meta.url),
       JSON.stringify(rollback, null, 2) + '\n',
     );
+    for (const name of tracked.filter((n) => /^bootsy-m44-(web|auth|gateway)-/u.test(n)))
+      await docker(['kill', name]);
+    const rollbackWeb = await certifyM44Web(
+      sql,
+      docker,
+      network,
+      process.env.M42A4_WEB_IMAGE ?? image,
+      secret,
+      jwt,
+      commit,
+      tracked,
+      { authority: 'V1', epoch: 4 },
+    );
+    await sql(
+      "update public.qa_s28e_windows set last_at=clock_timestamp(),scanned_at=clock_timestamp(),next_at=clock_timestamp()+interval '6 hours' where agent='WATCHER' and brand='GWM'",
+    );
+    const rollbackIntake = await certifyM44Intake(
+      sql,
+      docker,
+      network,
+      image,
+      jwt,
+      commit,
+      { authority: 'V1', epoch: 4 },
+      false,
+    );
+    const rollbackServices = {
+      version: 'M44_FIVE_SERVICE_ROLLBACK_V1',
+      sourceSha: commit,
+      rollback,
+      web: rollbackWeb,
+      intake: rollbackIntake,
+      qaConnections: 0,
+      externalProviderCalls: 0,
+    };
+    await writeFile(
+      new URL(
+        '../../docs/agents/receipts/planner-v2-m42a4-services-rollback.json',
+        import.meta.url,
+      ),
+      JSON.stringify(rollbackServices, null, 2) + '\n',
+    );
     return {
       version: 'M44_EXISTING_WORKER_IMAGE_V1',
       isolated: true,
@@ -404,6 +446,7 @@ export async function certifyM44Runtime(
       web,
       intake,
       rollback,
+      rollbackServices,
       limitation:
         'Real Worker and Watcher wire/financial path; local simulated provider usage. Other paid contracts and remaining service images require separate evidence.',
     };

@@ -1,5 +1,9 @@
 # Planner V2 — M4.2A.4: integração operacional
 
+Atualiza??o operacional M4.2A.4: doze migrations candidatas, nenhuma aplicada em QA. Ensaios reais identificaram o guard futuro incompat?vel com transa??es somente leitura, cart?es de identidade fora do escopo, contexto FIPE sem revis?o sem?ntica e igualdade literal de marca. Corre??es locais preservam a guarda QA fechada, integridade, ACLs e controles financeiros. SQL isolado validou oito escopos can?nicos, sete cart?es, tr?s verifica??es de contexto e sete compara??es de marca. Os nove contratos e imagens finais continuam N?O certificados; M4.2B permanece NO-GO.
+
+Atualiza??o operacional M4.2A.4: doze migrations candidatas, nenhuma aplicada em QA. Ensaios reais identificaram o guard futuro incompat?vel com transa??es somente leitura, cart?es de identidade fora do escopo, contexto FIPE sem revis?o sem?ntica e igualdade literal de marca. Corre??es locais preservam a guarda QA fechada, integridade, ACLs e controles financeiros. SQL isolado validou oito escopos can?nicos, sete cart?es, tr?s verifica??es de contexto e sete compara??es de marca. Os nove contratos e imagens finais continuam N?O certificados; M4.2B permanece NO-GO.
+
 **NO-GO para M4.2B.** As provas operacionais abaixo são parciais; o marco ainda não fecha todos os critérios de aceite. Nenhum resultado SQL ou de CI substitui a execução dos nove contratos nos binários finais e a homologação completa do rollback.
 
 QA permanece V1/epoch 1/revision 1. As cinco migrations novas são candidatas locais, não aplicadas no QA. Guarda operacional fechada; nenhuma publicação, troca de autoridade, reserva ou send V2 no QA. Production e Legacy preservados.

@@ -31,6 +31,28 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
     functions: Definition[];
   };
   const privileges = await fixture('planner-v2-m42a4-native-function-acl.json');
+  const worker = await fixture('planner-v2-m42a4-worker-rpc-closure.json');
+  const failureRoots = await fixture('planner-v2-m42a4-fipe-failure-roots.json');
+  worker.functions.push(...failureRoots.functions);
+  const workerSchema = await fixture('planner-v2-m42a4-worker-schema.json');
+  schema.columns = [
+    ...new Map<string, Column>(
+      [...schema.columns, ...workerSchema.columns].map((c: Column) => [
+        c.table_name + '.' + c.column_name,
+        c,
+      ]),
+    ).values(),
+  ];
+  sources.functions = [
+    ...new Map<string, Definition>(
+      [...sources.functions, ...worker.functions].map((d: Definition) => [d.signature, d]),
+    ).values(),
+  ];
+  privileges.functions = [
+    ...new Map(
+      [...privileges.functions, ...worker.functions].map((d: Definition) => [d.signature, d]),
+    ).values(),
+  ];
   const protectedTables = new Set([
     'agent_jobs',
     'agent_spend_reservations',
@@ -46,6 +68,8 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
       (r: { table_name: string; column_name: string }) => r.table_name + '.' + r.column_name,
     ),
   );
+  for (const c of workerSchema.columns as (Column & { generated: string })[])
+    if (c.generated) generated.add(c.table_name + '.' + c.column_name);
   const byTable = new Map<string, Column[]>();
   for (const c of schema.columns)
     byTable.set(c.table_name, [...(byTable.get(c.table_name) ?? []), c]);
@@ -74,16 +98,46 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
     }
   }
   await sql(statements.join('\n'));
+  const constraints = await fixture('planner-v2-m42a4-worker-constraints.json');
+  const keys = await fixture('planner-v2-m42a4-worker-keys.json');
+  constraints.constraints = [
+    ...new Map(
+      [...constraints.constraints, ...keys.constraints].map(
+        (c: { table_name: string; name: string }) => [c.table_name + '.' + c.name, c],
+      ),
+    ).values(),
+  ].filter((c: { table_name: string }) => !protectedTables.has(c.table_name));
+  await sql(
+    (
+      constraints.constraints as {
+        table_name: string;
+        name: string;
+        kind: string;
+        definition: string;
+      }[]
+    )
+      .map(
+        (c) => `do $constraint$ begin
+    if not exists(select from pg_constraint where conrelid=to_regclass(${literal('public.' + c.table_name)}) and conname=${literal(c.name)})
+      ${c.kind === 'p' ? `and not exists(select from pg_constraint where conrelid=to_regclass(${literal('public.' + c.table_name)}) and contype='p')` : ''}
+    then alter table public.${identifier(c.table_name)} add constraint ${identifier(c.name)} ${c.definition};end if;end $constraint$;`,
+      )
+      .join('\n'),
+  );
   const definitions = [
     "set check_function_bodies=off;select set_config('m44.installed_count','0',false);",
   ];
   for (const [i, d] of sources.functions.entries()) {
     // The financial fixture predates this shared admission wrapper. Restore its observed body;
     // retain the current contract/preflight implementations and every original closed permit.
-    const replacement =
-      d.name === 'qa_s28_job_start_allowed'
-        ? 'true'
-        : `oid_value is null or pg_get_functiondef(oid_value) like '%UNEXERCISED_LEGACY_PATH_%'`;
+    const replacement = [
+      'qa_s28_job_start_allowed',
+      'qa_runtime_job_contract',
+      'qa_runtime_job_lane',
+      'qa_runtime_planning_policy',
+    ].includes(d.name)
+      ? 'true'
+      : `oid_value is null or pg_get_functiondef(oid_value) like '%UNEXERCISED_LEGACY_PATH_%'`;
     // The V1 spy is removed explicitly by the rollback rehearsal, never implicitly here.
     if (d.name === 'claim_next_agent_job') continue;
     definitions.push(`do $install$ declare oid_value regprocedure:=to_regprocedure(${literal('public.' + d.signature)});begin
@@ -92,7 +146,33 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
   }
   definitions.push("select current_setting('m44.installed_count');");
   const installed = Number((await sql(definitions.join('\n'))).trim().split(/\r?\n/u).at(-1));
+  await sql(`do $overload$ declare d text;begin
+    if to_regprocedure('public.qa_s28i_candidate(text,text,text)') is not null and to_regprocedure('public.qa_s28i_candidate(text,text,text,uuid)') is not null then
+      d:=pg_get_functiondef('public.qa_s28i_candidate(text,text,text)'::regprocedure);
+      if position('cert_source_fixture' in d)>0 then drop function public.qa_s28i_candidate(text,text,text);end if;
+    end if;end $overload$;`);
   for (const d of schema.extra.filter((x) => x.kind === 'FUNCTION')) await sql(d.definition);
+  const actualViews = await fixture('planner-v2-m42a4-worker-views.json');
+  // Restore the observed enum before its real period view; a text stand-in is not equivalent.
+  await sql(`do $type$ begin
+    if exists(select from information_schema.columns where table_schema='public' and table_name='product_public_prices' and column_name='status' and udt_name<>'pricing_workflow_status') then
+      alter table public.product_public_prices alter column status drop default;
+      alter table public.product_public_prices alter column status type public.pricing_workflow_status using status::text::public.pricing_workflow_status;
+      alter table public.product_public_prices alter column status set default 'draft'::public.pricing_workflow_status;
+    end if;end $type$;`);
+  for (const view of actualViews.views as {
+    name: string;
+    definition: string;
+    anon: boolean;
+    authenticated: boolean;
+    service_role: boolean;
+  }[]) {
+    if ((await sql(`select to_regclass(${literal('public.' + view.name)}) is null`)) !== 't')
+      continue;
+    await sql(`create view public.${identifier(view.name)} as ${view.definition}`);
+    for (const role of ['anon', 'authenticated', 'service_role'] as const)
+      if (view[role]) await sql(`grant select on public.${identifier(view.name)} to ${role}`);
+  }
   const grants: string[] = [];
   for (const p of privileges.functions as {
     signature: string;
@@ -109,6 +189,27 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
    end if;end $acl$;`);
   }
   await sql(grants.join('\n'));
+  // Direct FIPE run persistence uses these observed service-role privileges, not postgres.
+  const tableGrants: string[] = [];
+  for (const p of types.tableAcl as {
+    table_name: string;
+    can_select: boolean;
+    can_insert: boolean;
+    can_update: boolean;
+    can_delete: boolean;
+  }[]) {
+    const allowed = [
+      p.can_select && 'select',
+      p.can_insert && 'insert',
+      p.can_update && 'update',
+      p.can_delete && 'delete',
+    ].filter(Boolean);
+    if (allowed.length)
+      tableGrants.push(
+        `grant ${allowed.join(',')} on public.${identifier(p.table_name)} to service_role;`,
+      );
+  }
+  await sql(tableGrants.join('\n'));
   await sql("notify pgrst,'reload schema';");
   assert.equal(
     await sql(financialSql),

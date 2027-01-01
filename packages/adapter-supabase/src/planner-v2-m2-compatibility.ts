@@ -199,6 +199,19 @@ export function normalizePlannerV2M2(input: unknown): PlannerM2Compatibility {
             executable: true,
           }
         : null;
+    // Existing canonical decisions for MY/FIPE do not require a product or an already-applied MY.
+    // Advertise the human contract only after the current backend has supplied an executable review.
+    if (review && ['MY', 'FIPE'].includes(t.goal))
+      caps.push({
+        id: 'EXISTING_DOMAIN_REVIEW',
+        version: 'ACTIONABLE_REVIEW_V1',
+        goal: t.goal,
+        scopes: ['MMV', 'PRODUCT'],
+        available: true,
+        requiresProduct: false,
+        requiresCanonicalMy: false,
+        financialClass: 'ZERO_PROVIDER',
+      });
     const matched = attempts.filter(
       (a) =>
         a.job_type === agent &&

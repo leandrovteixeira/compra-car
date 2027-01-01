@@ -584,7 +584,7 @@ try {
     if (certification.failed) process.exitCode = 1;
   }
   const isolatedOperationalGuard =
-    process.env.M42A4_RUNTIME === '1'
+    process.env.M42A4_RUNTIME === '1' || process.env.M42A4_CERTIFICATION === '1'
       ? await sql(
           "select pg_get_functiondef('bootsy_planner_v2.assert_operational()'::regprocedure)",
         )
@@ -630,6 +630,39 @@ try {
       JSON.stringify(native, null, 2) + '\n',
     );
     console.log(JSON.stringify(native));
+    const { certifyM44Outcomes } = await import('./planner-v2-m42a4-outcome-certification');
+    const outcomes = await certifyM44Outcomes(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-outcomes.json', import.meta.url),
+      JSON.stringify(outcomes, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(outcomes));
+    const { certifyM44PreparationDenials } =
+      await import('./planner-v2-m42a4-preparation-certification');
+    // Explicit initial state for the next disposable group; real QA is never connected here.
+    await sql("update bootsy_authority.control set authority='V2',epoch=2,revision=2");
+    const preparation = await certifyM44PreparationDenials(sql, isolatedOperationalGuard);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-preparation.json', import.meta.url),
+      JSON.stringify(preparation, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(preparation));
+    const { certifyM44NativeScopes } = await import('./planner-v2-m42a4-scope-certification');
+    console.log(JSON.stringify(await certifyM44NativeScopes(sql)));
+    const { certifyM44FipeRpc } = await import('./planner-v2-m42a4-fipe-rpc-certification');
+    const fipeRpc = await certifyM44FipeRpc(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-fipe-rpc.json', import.meta.url),
+      JSON.stringify(fipeRpc, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(fipeRpc));
+    const { certifyM44IdentityScope } =
+      await import('./planner-v2-m42a4-identity-scope-certification');
+    console.log(JSON.stringify(await certifyM44IdentityScope(sql)));
+    const { certifyM44FipeContext } = await import('./planner-v2-m42a4-fipe-context-certification');
+    console.log(JSON.stringify(await certifyM44FipeContext(sql)));
+    const { certifyM44BrandGate } = await import('./planner-v2-m42a4-brand-gate-certification');
+    console.log(JSON.stringify(await certifyM44BrandGate(sql)));
   }
   if (process.env.M42A4_RUNTIME === '1') {
     const cache = new URL('../../.local-reports/m42a4/', import.meta.url);

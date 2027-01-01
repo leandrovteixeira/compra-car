@@ -152,6 +152,51 @@ export function normalizePlannerV2M42A1(input: unknown) {
     const e = evidence.find(
       (v) => v.goal_key === key && v.facts_revision === original.factsRevision,
     );
+    if (original.goal === 'FIPE' && original.entity.kind === 'MMV') {
+      const p = e?.proof ? row(e.proof) : null;
+      const ready =
+        e?.state === 'REQUEST_READY' &&
+        p?.version === 'PLANNER_EVIDENCE_V1' &&
+        p.verifier === 'CURRENT_CANONICAL_FIPE_CONTEXT_V1' &&
+        p.authority === 'UNKNOWN' &&
+        p.verdict === 'UNVERIFIED' &&
+        p.applicationAuthorized === false &&
+        p.purpose === 'INVESTIGATION_NOT_APPLICATION' &&
+        p.capability === 'existing-fipe@V1' &&
+        p.maximumProviderCalls === 0 &&
+        p.maximumUsd === 0 &&
+        p.snapshotDigest === null &&
+        typeof p.requestEvidenceVersion === 'string' &&
+        /^[a-f0-9]{32}$/u.test(p.requestEvidenceVersion) &&
+        p.entityKey === plannerEntityKey(original.entity) &&
+        p.validatedFactsRevision === original.factsRevision &&
+        Array.isArray(p.goals) &&
+        p.goals.includes('FIPE') &&
+        typeof e.candidate_hash === 'string' &&
+        /^[a-f0-9]{64}$/u.test(e.candidate_hash) &&
+        e.evidence_revision === 'FIPE_CONTEXT:' + e.candidate_hash &&
+        p.semanticRevision === e.evidence_revision &&
+        p.reference === 'canonical-fipe-context:' + e.candidate_hash;
+      if (ready) return { ...original, evidenceRevision: String(e!.evidence_revision) };
+      return {
+        ...original,
+        compatibilityBlockers: [
+          ...(original.compatibilityBlockers ?? []),
+          {
+            state: 'WAITING_EVIDENCE',
+            code: 'FIPE_CANONICAL_CONTEXT_PENDING',
+            recovery: {
+              on: 'FACT_CHANGE',
+              notBefore: null,
+              detail:
+                typeof e?.reason === 'string'
+                  ? e.reason
+                  : 'Inspect the current canonical discovery context; no official application is inferred.',
+            },
+          },
+        ],
+      };
+    }
     const t = nativeInvestigationTarget(original, contracts, e, now);
     const decision = decidePlannerV2(t, compatible.snapshot.capturedAt);
     if (!decision.capability || decision.financialClass !== 'PREFLIGHT_REQUIRED') return t;

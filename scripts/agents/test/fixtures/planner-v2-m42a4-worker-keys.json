@@ -1,0 +1,732 @@
+{
+  "version": "M44_WORKER_PRIMARY_UNIQUE_V1",
+  "capturedAt": "2027-01-01T18:41:39.562837+00:00",
+  "constraints": [
+    {
+      "kind": "p",
+      "name": "agent_ai_usage_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_ai_usage_events"
+    },
+    {
+      "kind": "p",
+      "name": "agent_decision_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_decision_events"
+    },
+    {
+      "kind": "p",
+      "name": "agent_dependency_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_dependency_events"
+    },
+    {
+      "kind": "p",
+      "name": "agent_dependency_nodes_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_dependency_nodes"
+    },
+    {
+      "kind": "p",
+      "name": "agent_evidence_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_evidence"
+    },
+    {
+      "kind": "p",
+      "name": "agent_findings_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_findings"
+    },
+    {
+      "kind": "p",
+      "name": "agent_fipe_mapping_candidates_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_fipe_mapping_candidates"
+    },
+    {
+      "kind": "p",
+      "name": "agent_fipe_model_year_candidates_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_fipe_model_year_candidates"
+    },
+    {
+      "kind": "p",
+      "name": "agent_fipe_valuation_history_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_fipe_valuation_history"
+    },
+    {
+      "kind": "p",
+      "name": "agent_jobs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_jobs"
+    },
+    {
+      "kind": "p",
+      "name": "agent_mmv_identity_reviews_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_mmv_identity_reviews"
+    },
+    {
+      "kind": "p",
+      "name": "agent_price_observations_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_price_observations"
+    },
+    {
+      "kind": "p",
+      "name": "agent_review_cases_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_review_cases"
+    },
+    {
+      "kind": "p",
+      "name": "agent_reviews_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_reviews"
+    },
+    {
+      "kind": "p",
+      "name": "agent_runs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_runs"
+    },
+    {
+      "kind": "p",
+      "name": "agent_source_change_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_source_change_events"
+    },
+    {
+      "kind": "p",
+      "name": "agent_source_snapshots_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_source_snapshots"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spec_coverage_pkey",
+      "definition": "PRIMARY KEY (product_id, model_year)",
+      "table_name": "agent_spec_coverage"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spec_documents_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_spec_documents"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spec_observations_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_spec_observations"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spec_selected_values_pkey",
+      "definition": "PRIMARY KEY (product_id, model_year, spec_id, measurement_method)",
+      "table_name": "agent_spec_selected_values"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spec_source_validities_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_spec_source_validities"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spend_budgets_pkey",
+      "definition": "PRIMARY KEY (budget_key)",
+      "table_name": "agent_spend_budgets"
+    },
+    {
+      "kind": "p",
+      "name": "agent_spend_reservations_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "agent_spend_reservations"
+    },
+    {
+      "kind": "p",
+      "name": "brand_aliases_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "brand_aliases"
+    },
+    {
+      "kind": "p",
+      "name": "brand_connector_targets_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "brand_connector_targets"
+    },
+    {
+      "kind": "p",
+      "name": "brand_connectors_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "brand_connectors"
+    },
+    {
+      "kind": "p",
+      "name": "brand_identities_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "brand_identities"
+    },
+    {
+      "kind": "p",
+      "name": "catalog_mmv_fipe_mappings_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "catalog_mmv_fipe_mappings"
+    },
+    {
+      "kind": "p",
+      "name": "catalog_mmv_model_years_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "catalog_mmv_model_years"
+    },
+    {
+      "kind": "p",
+      "name": "catalog_mmvs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "catalog_mmvs"
+    },
+    {
+      "kind": "p",
+      "name": "catalog_models_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "catalog_models"
+    },
+    {
+      "kind": "p",
+      "name": "mmv_aliases_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "mmv_aliases"
+    },
+    {
+      "kind": "p",
+      "name": "price_identity_reconciliation_cache_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "price_identity_reconciliation_cache"
+    },
+    {
+      "kind": "p",
+      "name": "product_fipe_map_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "product_fipe_map"
+    },
+    {
+      "kind": "p",
+      "name": "product_public_prices_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "product_public_prices"
+    },
+    {
+      "kind": "p",
+      "name": "product_specs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "product_specs"
+    },
+    {
+      "kind": "p",
+      "name": "products_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "products"
+    },
+    {
+      "kind": "p",
+      "name": "profiles_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "profiles"
+    },
+    {
+      "kind": "p",
+      "name": "qa_agent_spend_evidence_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "p",
+      "name": "qa_autonomy_gap_owners_pkey",
+      "definition": "PRIMARY KEY (product_id)",
+      "table_name": "qa_autonomy_gap_owners"
+    },
+    {
+      "kind": "p",
+      "name": "qa_budget_overage_evidence_pkey",
+      "definition": "PRIMARY KEY (reservation_id)",
+      "table_name": "qa_budget_overage_evidence"
+    },
+    {
+      "kind": "p",
+      "name": "qa_budget_policy_pkey",
+      "definition": "PRIMARY KEY (singleton)",
+      "table_name": "qa_budget_policy"
+    },
+    {
+      "kind": "p",
+      "name": "qa_canonical_identity_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_canonical_identity_events"
+    },
+    {
+      "kind": "p",
+      "name": "qa_canonical_model_aliases_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_canonical_model_aliases"
+    },
+    {
+      "kind": "p",
+      "name": "qa_canonical_model_checks_pkey",
+      "definition": "PRIMARY KEY (model_id)",
+      "table_name": "qa_canonical_model_checks"
+    },
+    {
+      "kind": "p",
+      "name": "qa_canonical_run_progress_pkey",
+      "definition": "PRIMARY KEY (run_id)",
+      "table_name": "qa_canonical_run_progress"
+    },
+    {
+      "kind": "p",
+      "name": "qa_commercial_artifacts_pkey",
+      "definition": "PRIMARY KEY (sha256)",
+      "table_name": "qa_commercial_artifacts"
+    },
+    {
+      "kind": "p",
+      "name": "qa_commercial_evidence_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_commercial_evidence"
+    },
+    {
+      "kind": "p",
+      "name": "qa_commercial_price_proofs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_commercial_price_proofs"
+    },
+    {
+      "kind": "p",
+      "name": "qa_execution_policy_revisions_pkey",
+      "definition": "PRIMARY KEY (version)",
+      "table_name": "qa_execution_policy_revisions"
+    },
+    {
+      "kind": "p",
+      "name": "qa_financial_baseline_pkey",
+      "definition": "PRIMARY KEY (singleton)",
+      "table_name": "qa_financial_baseline"
+    },
+    {
+      "kind": "p",
+      "name": "qa_legacy_mmv_dependency_checks_pkey",
+      "definition": "PRIMARY KEY (mmv_id)",
+      "table_name": "qa_legacy_mmv_dependency_checks"
+    },
+    {
+      "kind": "p",
+      "name": "qa_legacy_mmv_dirty_brands_pkey",
+      "definition": "PRIMARY KEY (brand)",
+      "table_name": "qa_legacy_mmv_dirty_brands"
+    },
+    {
+      "kind": "p",
+      "name": "qa_legacy_mmv_reconciliations_pkey",
+      "definition": "PRIMARY KEY (product_id)",
+      "table_name": "qa_legacy_mmv_reconciliations"
+    },
+    {
+      "kind": "p",
+      "name": "qa_mmv_resolution_decisions_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_mmv_resolution_decisions"
+    },
+    {
+      "kind": "p",
+      "name": "qa_openai_send_decisions_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_openai_send_decisions"
+    },
+    {
+      "kind": "p",
+      "name": "qa_price_chain_state_pkey",
+      "definition": "PRIMARY KEY (product_id)",
+      "table_name": "qa_price_chain_state"
+    },
+    {
+      "kind": "p",
+      "name": "qa_price_my_state_pkey",
+      "definition": "PRIMARY KEY (finding_id)",
+      "table_name": "qa_price_my_state"
+    },
+    {
+      "kind": "p",
+      "name": "qa_review_archive_batches_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_review_archive_batches"
+    },
+    {
+      "kind": "p",
+      "name": "qa_review_archive_entries_pkey",
+      "definition": "PRIMARY KEY (batch_id, entity_kind, entity_id)",
+      "table_name": "qa_review_archive_entries"
+    },
+    {
+      "kind": "p",
+      "name": "qa_review_assessment_contexts_pkey",
+      "definition": "PRIMARY KEY (finding_id)",
+      "table_name": "qa_review_assessment_contexts"
+    },
+    {
+      "kind": "p",
+      "name": "qa_review_readiness_pkey",
+      "definition": "PRIMARY KEY (entity_kind, entity_id)",
+      "table_name": "qa_review_readiness"
+    },
+    {
+      "kind": "p",
+      "name": "qa_review_readiness_events_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_review_readiness_events"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_identity_exclusions_pkey",
+      "definition": "PRIMARY KEY (mmv_id, fipe_code)",
+      "table_name": "qa_runtime_identity_exclusions"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_job_state_pkey",
+      "definition": "PRIMARY KEY (job_id)",
+      "table_name": "qa_runtime_job_state"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_preflight_cursor_pkey",
+      "definition": "PRIMARY KEY (stage, brand)",
+      "table_name": "qa_runtime_preflight_cursor"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_target_state_pkey",
+      "definition": "PRIMARY KEY (stage, product_id)",
+      "table_name": "qa_runtime_target_state"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_worker_capabilities_pkey",
+      "definition": "PRIMARY KEY (boot_at)",
+      "table_name": "qa_runtime_worker_capabilities"
+    },
+    {
+      "kind": "p",
+      "name": "qa_s28e_windows_pkey",
+      "definition": "PRIMARY KEY (agent, brand)",
+      "table_name": "qa_s28e_windows"
+    },
+    {
+      "kind": "p",
+      "name": "qa_supervised_price_permits_pkey",
+      "definition": "PRIMARY KEY (job_id)",
+      "table_name": "qa_supervised_price_permits"
+    },
+    {
+      "kind": "p",
+      "name": "qa_watcher_flight_state_pkey",
+      "definition": "PRIMARY KEY (revision_id)",
+      "table_name": "qa_watcher_flight_state"
+    },
+    {
+      "kind": "p",
+      "name": "equipments_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "specs"
+    },
+    {
+      "kind": "p",
+      "name": "watcher_ai_revision_jobs_pkey",
+      "definition": "PRIMARY KEY (revision_id)",
+      "table_name": "watcher_ai_revision_jobs"
+    },
+    {
+      "kind": "p",
+      "name": "watcher_article_revisions_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "watcher_article_revisions"
+    },
+    {
+      "kind": "p",
+      "name": "watcher_feed_items_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "watcher_feed_items"
+    },
+    {
+      "kind": "p",
+      "name": "watcher_schedule_jobs_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "watcher_schedule_jobs"
+    },
+    {
+      "kind": "u",
+      "name": "agent_decision_events_case_id_prior_case_revision_key",
+      "definition": "UNIQUE (case_id, prior_case_revision)",
+      "table_name": "agent_decision_events"
+    },
+    {
+      "kind": "u",
+      "name": "agent_decision_events_idempotency_key_key",
+      "definition": "UNIQUE (idempotency_key)",
+      "table_name": "agent_decision_events"
+    },
+    {
+      "kind": "u",
+      "name": "agent_dependency_events_event_key_key",
+      "definition": "UNIQUE (event_key)",
+      "table_name": "agent_dependency_events"
+    },
+    {
+      "kind": "u",
+      "name": "agent_dependency_nodes_node_key_key",
+      "definition": "UNIQUE (node_key)",
+      "table_name": "agent_dependency_nodes"
+    },
+    {
+      "kind": "u",
+      "name": "agent_evidence_finding_fingerprint_key",
+      "definition": "UNIQUE (finding_id, evidence_fingerprint)",
+      "table_name": "agent_evidence"
+    },
+    {
+      "kind": "u",
+      "name": "agent_findings_run_fingerprint_key",
+      "definition": "UNIQUE (run_id, fingerprint)",
+      "table_name": "agent_findings"
+    },
+    {
+      "kind": "u",
+      "name": "agent_fipe_mapping_candidates_mmv_id_fipe_code_provider_key",
+      "definition": "UNIQUE (mmv_id, fipe_code, provider)",
+      "table_name": "agent_fipe_mapping_candidates"
+    },
+    {
+      "kind": "u",
+      "name": "agent_fipe_model_year_candidates_mmv_id_model_year_key",
+      "definition": "UNIQUE (mmv_id, model_year)",
+      "table_name": "agent_fipe_model_year_candidates"
+    },
+    {
+      "kind": "u",
+      "name": "agent_fipe_valuation_month_unique",
+      "definition": "UNIQUE (fipe_code, model_year, fuel_code, reference_year, reference_month, source_provider)",
+      "table_name": "agent_fipe_valuation_history"
+    },
+    {
+      "kind": "u",
+      "name": "agent_price_observations_run_id_product_id_source_url_key",
+      "definition": "UNIQUE (run_id, product_id, source_url)",
+      "table_name": "agent_price_observations"
+    },
+    {
+      "kind": "u",
+      "name": "agent_review_cases_scope_key_key",
+      "definition": "UNIQUE (scope_key)",
+      "table_name": "agent_review_cases"
+    },
+    {
+      "kind": "u",
+      "name": "agent_source_snapshots_market_source_url_observed_at_key",
+      "definition": "UNIQUE (market, source_url, observed_at)",
+      "table_name": "agent_source_snapshots"
+    },
+    {
+      "kind": "u",
+      "name": "agent_spec_documents_source_document_key_content_sha256_key",
+      "definition": "UNIQUE (source_document_key, content_sha256)",
+      "table_name": "agent_spec_documents"
+    },
+    {
+      "kind": "u",
+      "name": "agent_spec_observations_id_product_id_model_year_spec_id_key",
+      "definition": "UNIQUE (id, product_id, model_year, spec_id)",
+      "table_name": "agent_spec_observations"
+    },
+    {
+      "kind": "u",
+      "name": "agent_spec_observations_product_id_model_year_spec_id_sourc_key",
+      "definition": "UNIQUE (product_id, model_year, spec_id, source_document_id, source_locator)",
+      "table_name": "agent_spec_observations"
+    },
+    {
+      "kind": "u",
+      "name": "agent_spec_source_validities_mmv_id_source_document_id_sect_key",
+      "definition": "UNIQUE (mmv_id, source_document_id, section_scope, valid_from_my)",
+      "table_name": "agent_spec_source_validities"
+    },
+    {
+      "kind": "u",
+      "name": "brand_aliases_market_alias_key_key",
+      "definition": "UNIQUE (market, alias_key)",
+      "table_name": "brand_aliases"
+    },
+    {
+      "kind": "u",
+      "name": "brand_connector_targets_market_brand_key_key",
+      "definition": "UNIQUE (market, brand_key)",
+      "table_name": "brand_connector_targets"
+    },
+    {
+      "kind": "u",
+      "name": "brand_connectors_target_id_version_key",
+      "definition": "UNIQUE (target_id, version)",
+      "table_name": "brand_connectors"
+    },
+    {
+      "kind": "u",
+      "name": "brand_identities_market_canonical_key_key",
+      "definition": "UNIQUE (market, canonical_key)",
+      "table_name": "brand_identities"
+    },
+    {
+      "kind": "u",
+      "name": "catalog_mmv_fipe_mappings_mmv_id_fipe_code_key",
+      "definition": "UNIQUE (mmv_id, fipe_code)",
+      "table_name": "catalog_mmv_fipe_mappings"
+    },
+    {
+      "kind": "u",
+      "name": "catalog_mmv_model_years_identity",
+      "definition": "UNIQUE NULLS NOT DISTINCT (mmv_id, production_year, model_year)",
+      "table_name": "catalog_mmv_model_years"
+    },
+    {
+      "kind": "u",
+      "name": "catalog_mmvs_market_identity_key",
+      "definition": "UNIQUE (market, identity_key)",
+      "table_name": "catalog_mmvs"
+    },
+    {
+      "kind": "u",
+      "name": "price_identity_reconciliation_market_brand_model_model_year_key",
+      "definition": "UNIQUE (market, brand, model, model_year, observed_key)",
+      "table_name": "price_identity_reconciliation_cache"
+    },
+    {
+      "kind": "u",
+      "name": "product_fipe_map_product_id_codigo_fipe_ano_modelo_key",
+      "definition": "UNIQUE (product_id, codigo_fipe, ano_modelo)",
+      "table_name": "product_fipe_map"
+    },
+    {
+      "kind": "u",
+      "name": "product_public_prices_product_starts_on_key",
+      "definition": "UNIQUE (product_id, starts_on)",
+      "table_name": "product_public_prices"
+    },
+    {
+      "kind": "u",
+      "name": "product_specs_product_id_equipment_id_key",
+      "definition": "UNIQUE (product_id, equipment_id)",
+      "table_name": "product_specs"
+    },
+    {
+      "kind": "u",
+      "name": "qa_agent_spend_evidence_reservation_id_key",
+      "definition": "UNIQUE (reservation_id)",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "u",
+      "name": "qa_budget_overage_evidence_external_reference_key",
+      "definition": "UNIQUE (external_reference)",
+      "table_name": "qa_budget_overage_evidence"
+    },
+    {
+      "kind": "u",
+      "name": "qa_canonical_identity_events_command_id_key",
+      "definition": "UNIQUE (command_id)",
+      "table_name": "qa_canonical_identity_events"
+    },
+    {
+      "kind": "u",
+      "name": "qa_canonical_model_aliases_model_id_alias_key",
+      "definition": "UNIQUE (model_id, alias)",
+      "table_name": "qa_canonical_model_aliases"
+    },
+    {
+      "kind": "u",
+      "name": "qa_commercial_evidence_brand_fingerprint_key",
+      "definition": "UNIQUE (brand, fingerprint)",
+      "table_name": "qa_commercial_evidence"
+    },
+    {
+      "kind": "u",
+      "name": "qa_commercial_price_proofs_evidence_id_input_hash_key",
+      "definition": "UNIQUE (evidence_id, input_hash)",
+      "table_name": "qa_commercial_price_proofs"
+    },
+    {
+      "kind": "u",
+      "name": "qa_financial_baseline_cut_key_key",
+      "definition": "UNIQUE (cut_key)",
+      "table_name": "qa_financial_baseline"
+    },
+    {
+      "kind": "u",
+      "name": "qa_mmv_resolution_decisions_finding_id_scope_key_key",
+      "definition": "UNIQUE (finding_id, scope_key)",
+      "table_name": "qa_mmv_resolution_decisions"
+    },
+    {
+      "kind": "u",
+      "name": "qa_mmv_resolution_decisions_idempotency_key_key",
+      "definition": "UNIQUE (idempotency_key)",
+      "table_name": "qa_mmv_resolution_decisions"
+    },
+    {
+      "kind": "u",
+      "name": "qa_review_archive_batches_idempotency_key_key",
+      "definition": "UNIQUE (idempotency_key)",
+      "table_name": "qa_review_archive_batches"
+    },
+    {
+      "kind": "u",
+      "name": "uq_equipments_code",
+      "definition": "UNIQUE (code)",
+      "table_name": "specs"
+    },
+    {
+      "kind": "u",
+      "name": "uq_equipments_structure",
+      "definition": "UNIQUE (group_name, equipment_group, spec_set, detail)",
+      "table_name": "specs"
+    },
+    {
+      "kind": "u",
+      "name": "watcher_ai_revision_jobs_worker_job_id_key",
+      "definition": "UNIQUE (worker_job_id)",
+      "table_name": "watcher_ai_revision_jobs"
+    },
+    {
+      "kind": "u",
+      "name": "watcher_article_revisions_feed_item_id_evidence_fingerprint_key",
+      "definition": "UNIQUE (feed_item_id, evidence_fingerprint)",
+      "table_name": "watcher_article_revisions"
+    },
+    {
+      "kind": "u",
+      "name": "watcher_article_revisions_id_feed_item_id_article_id_key",
+      "definition": "UNIQUE (id, feed_item_id, article_id)",
+      "table_name": "watcher_article_revisions"
+    },
+    {
+      "kind": "u",
+      "name": "watcher_feed_items_source_id_item_key_key",
+      "definition": "UNIQUE (source_id, item_key)",
+      "table_name": "watcher_feed_items"
+    },
+    {
+      "kind": "u",
+      "name": "watcher_schedule_jobs_source_id_window_utc_key",
+      "definition": "UNIQUE (source_id, window_utc)",
+      "table_name": "watcher_schedule_jobs"
+    }
+  ]
+}

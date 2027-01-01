@@ -82,6 +82,101 @@ const proof = {
   validUntil: '2027-01-01T22:00:00Z',
 };
 describe('execution evidence read contract', () => {
+  it('versions FIPE canonical context without asserting official evidence or coverage', () => {
+    const t: PlannerTarget = {
+      ...structuredClone(target),
+      goal: 'FIPE',
+      capabilities: [
+        {
+          id: 'existing-fipe',
+          version: 'V1',
+          goal: 'FIPE',
+          scopes: ['MMV'],
+          available: true,
+          requiresProduct: false,
+          requiresCanonicalMy: false,
+          financialClass: 'ZERO_PROVIDER',
+        },
+      ],
+    };
+    const hash = 'd'.repeat(64),
+      revision = 'FIPE_CONTEXT:' + hash;
+    const p = {
+      version: 'PLANNER_EVIDENCE_V1',
+      semanticRevision: revision,
+      entityKey: plannerEntityKey(t.entity),
+      goals: ['FIPE'],
+      validatedFactsRevision: t.factsRevision,
+      reference: 'canonical-fipe-context:' + hash,
+      authority: 'UNKNOWN',
+      verdict: 'UNVERIFIED',
+      verifier: 'CURRENT_CANONICAL_FIPE_CONTEXT_V1',
+      snapshotDigest: null,
+      purpose: 'INVESTIGATION_NOT_APPLICATION',
+      applicationAuthorized: false,
+      capability: 'existing-fipe@V1',
+      maximumProviderCalls: 0,
+      maximumUsd: 0,
+      requestEvidenceVersion: 'c'.repeat(32),
+    };
+    const make = (proof: unknown, attempts: PlannerTarget['attempts'] = []) => ({
+      snapshot: { capturedAt: at, targets: [{ ...t, attempts }] },
+      m42a1: {
+        version: 'PLANNER_V2_M42A1_READ_V1',
+        contracts: {},
+        executionEvidence: proof
+          ? [
+              {
+                goal_key: JSON.stringify([plannerEntityKey(t.entity), 'FIPE']),
+                facts_revision: t.factsRevision,
+                evidence_revision: revision,
+                candidate_hash: hash,
+                state: 'REQUEST_READY',
+                proof,
+              },
+            ]
+          : [],
+      },
+    });
+    expect(
+      decidePlannerV2(normalizePlannerV2M42A1(make(null)).snapshot.targets[0]!, at).state,
+    ).toBe('WAITING_EVIDENCE');
+    const ready = normalizePlannerV2M42A1(make(p)).snapshot.targets[0]!;
+    expect(decidePlannerV2(ready, at).state).toBe('READY');
+    expect(ready.evidenceRevision).toBe(revision);
+    expect(ready.evidence).toEqual([]);
+    expect(ready.coverage).toEqual(t.coverage);
+    const attempt = {
+      id: 'old-context',
+      status: 'COMPLETED' as const,
+      outcome: 'INSUFFICIENT_EVIDENCE' as const,
+      evidenceRevision: 'FIPE_CONTEXT:' + 'a'.repeat(64),
+      paidSendRecorded: false,
+      unknownReservation: false,
+      retryAt: null,
+      leaseValidUntil: null,
+    };
+    expect(
+      decidePlannerV2(normalizePlannerV2M42A1(make(p, [attempt])).snapshot.targets[0]!, at).state,
+    ).toBe('READY');
+    expect(
+      decidePlannerV2(
+        normalizePlannerV2M42A1(make(p, [{ ...attempt, evidenceRevision: revision }])).snapshot
+          .targets[0]!,
+        at,
+      ).state,
+    ).toBe('WAITING_EVIDENCE');
+    for (const change of [
+      { authority: 'OFFICIAL' },
+      { applicationAuthorized: true },
+      { maximumUsd: 1 },
+      { requestEvidenceVersion: null },
+    ])
+      expect(
+        decidePlannerV2(normalizePlannerV2M42A1(make({ ...p, ...change })).snapshot.targets[0]!, at)
+          .state,
+      ).toBe('WAITING_EVIDENCE');
+  });
   it('keeps missing, stale, cross-entity and forged application evidence non-ready', () => {
     for (const p of [
       undefined,

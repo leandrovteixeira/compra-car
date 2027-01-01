@@ -9,7 +9,10 @@ import {
 const quote = (s: string) => "'" + s.replaceAll("'", "''") + "'";
 const json = (v: unknown) => quote(JSON.stringify(v)) + '::jsonb';
 /** Declared domain fixture. The child uses real normalization, ledger, admission, claim and source adapters. */
-export async function seedM44Runtime(sql: (q: string) => Promise<string>) {
+export async function seedM44Runtime(
+  sql: (q: string) => Promise<string>,
+  options: { native?: boolean } = {},
+) {
   const baseline = JSON.parse(
     await readFile(
       new URL('../../docs/agents/receipts/planner-v2-m2-compatible-qa.json', import.meta.url),
@@ -38,6 +41,7 @@ export async function seedM44Runtime(sql: (q: string) => Promise<string>) {
   const headers = `select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V2","x-bootsy-epoch":"2"}',true);`;
   const statements: string[] = [];
   for (const brand of raw.brands as string[]) {
+    if (options.native && brand === 'BAIC') continue;
     const id = randomUUID(),
       target = randomUUID(),
       connector = randomUUID();
@@ -75,6 +79,7 @@ export async function seedM44Runtime(sql: (q: string) => Promise<string>) {
     update bootsy_authority.control set authority='V2',epoch=2,revision=2;
     update public.qa_execution_policy_revisions set profiles=jsonb_set(profiles,'{agentSchedules}',${json(schedules)}),
       actor_id=(select id from public.profiles where role='admin' and status='active' limit 1);
+    ${options.native ? `update public.qa_execution_policy_revisions set profiles=jsonb_set(profiles,'{agentControls}',${json(raw.policy.agents)});` : ''}
     ${statements.join('\n')}
     alter table public.agent_source_snapshots alter column observed_at set default clock_timestamp();
     alter table public.qa_runtime_worker_capabilities alter column last_seen_at set default now();

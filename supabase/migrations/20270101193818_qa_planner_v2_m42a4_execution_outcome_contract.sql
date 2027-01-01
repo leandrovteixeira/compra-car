@@ -12,7 +12,8 @@ begin
  if e->>'paidSeen'='true' and e->>'paidConfirmed' is distinct from 'true' then
   return r||jsonb_build_object('reason','FINANCIAL_RECEIPT_NOT_CONFIRMED','recovery','FINANCIAL_RECONCILIATION');end if;
  if e->>'status'='FAILED' then
-  c:=e#>>'{failure,class}';
+  c:=case when e#>>'{failure,version}'='RUNTIME_FAILURE_V1' then e#>>'{failure,failureClass}' end;
+  if c='EXTRACTION_INCOMPLETE' then c:='INSUFFICIENT_EVIDENCE';end if;
   if c in('BLOCKED_BUDGET','SOURCE_UNAVAILABLE','INSUFFICIENT_EVIDENCE','AMBIGUOUS_IDENTITY','TIMEOUT','INFRASTRUCTURE_FAILURE') then
    return r||jsonb_build_object('verified',true,'outcome',c,'reason',c,'recovery',case c when 'BLOCKED_BUDGET' then 'BUDGET_AVAILABLE' when 'INSUFFICIENT_EVIDENCE' then 'NEW_EVIDENCE' else 'EXISTING_CLASSIFIED_RETRY' end);
   end if;return r;end if;

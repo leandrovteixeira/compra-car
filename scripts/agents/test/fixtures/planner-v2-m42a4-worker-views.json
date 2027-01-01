@@ -1,0 +1,38 @@
+{
+  "views": [
+    {
+      "anon": false,
+      "name": "agent_fipe_unmapped_mmvs",
+      "depth": 0,
+      "definition": " SELECT m.id AS mmv_id,\n    m.market,\n    m.brand,\n    m.model,\n    m.official_version_label,\n    m.status,\n    count(map.id) FILTER (WHERE map.status = 'CONFIRMED'::text)::integer AS confirmed_fipe_codes\n   FROM catalog_mmvs m\n     LEFT JOIN catalog_mmv_fipe_mappings map ON map.mmv_id = m.id\n  WHERE m.status = 'ACTIVE'::text\n  GROUP BY m.id, m.market, m.brand, m.model, m.official_version_label, m.status\n HAVING count(map.id) FILTER (WHERE map.status = 'CONFIRMED'::text) = 0;",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "vw_product_public_price_periods",
+      "depth": 1,
+      "definition": " WITH timeline AS (\n         SELECT p_1.id,\n            p_1.product_id,\n            p_1.amount,\n            p_1.currency_code,\n            p_1.starts_on,\n            p_1.status,\n            p_1.source_type,\n            p_1.source_import_row_id,\n            p_1.source_snapshot,\n            p_1.reviewed_at,\n            p_1.reviewed_by,\n            p_1.published_at,\n            p_1.published_by,\n            p_1.created_at,\n            p_1.created_by,\n            p_1.updated_at,\n            p_1.updated_by,\n            p_1.lock_version,\n            p_1.price_type,\n            p_1.ends_on,\n            p_1.source_reference,\n            p_1.legacy_source_id,\n            lead(p_1.starts_on) OVER (PARTITION BY p_1.product_id ORDER BY p_1.starts_on, p_1.id) AS next_starts_on\n           FROM product_public_prices p_1\n          WHERE p_1.price_type = 'msrp'::text AND (p_1.status = 'published'::pricing_workflow_status OR (p_1.status = ANY (ARRAY['archived'::pricing_workflow_status, 'rejected'::pricing_workflow_status])) AND p_1.published_at IS NOT NULL)\n        )\n SELECT id,\n    product_id,\n    amount,\n    currency_code,\n    starts_on,\n    next_starts_on,\n    LEAST(ends_on, next_starts_on - 1) AS ends_on,\n    published_at,\n    COALESCE(source_snapshot ->> 'sourceUrl'::text, source_reference) AS source,\n    source_snapshot #>> '{panel,commercialTerms}'::text[] AS commercial_terms,\n    source_snapshot #>> '{panel,manufacturerStartsOn}'::text[] AS manufacturer_starts_on,\n    ends_on AS recorded_ends_on\n   FROM timeline p\n  WHERE status = 'published'::pricing_workflow_status AND amount > 0::numeric;",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "agent_my_launch_eligibility",
+      "depth": 0,
+      "definition": " SELECT id AS mmv_id,\n    brand,\n    model,\n    official_version_label,\n        CASE\n            WHEN (EXISTS ( SELECT 1\n               FROM catalog_mmv_model_years y\n              WHERE y.mmv_id = m.id)) THEN 'HAS_CANONICAL_MY'::text\n            WHEN (EXISTS ( SELECT 1\n               FROM agent_fipe_model_year_candidates y\n              WHERE y.mmv_id = m.id AND (y.decision = ANY (ARRAY['PENDING'::text, 'ACCEPT'::text, 'DEFER'::text])))) THEN 'FIPE_MY_PENDING'::text\n            WHEN (EXISTS ( SELECT 1\n               FROM catalog_mmv_fipe_mappings f\n                 JOIN agent_fipe_valuation_history v ON v.fipe_code = f.fipe_code\n              WHERE f.mmv_id = m.id AND f.status = 'CONFIRMED'::text AND v.model_year >= 2001 AND v.model_year <= 2100)) THEN 'FIPE_MY_AVAILABLE'::text\n            WHEN (EXISTS ( SELECT 1\n               FROM agent_fipe_mapping_candidates c\n              WHERE c.mmv_id = m.id AND (c.decision = ANY (ARRAY['PENDING'::text, 'ACCEPT'::text, 'DEFER'::text])))) THEN 'FIPE_MAPPING_PENDING'::text\n            ELSE 'ELIGIBLE'::text\n        END AS eligibility\n   FROM catalog_mmvs m\n  WHERE status = 'ACTIVE'::text AND official_version_label IS NOT NULL;",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "vw_current_product_public_prices",
+      "depth": 0,
+      "definition": " SELECT p.id,\n    p.product_id,\n    p.amount,\n    p.currency_code,\n    p.starts_on,\n    p.next_starts_on,\n    p.ends_on,\n    p.published_at,\n    p.source,\n    p.commercial_terms,\n    p.manufacturer_starts_on,\n    p.recorded_ends_on,\n    ( SELECT max(o.observed_at) AS max\n           FROM agent_price_observations o\n             JOIN agent_runs r ON r.id = o.run_id AND r.status = 'COMPLETED'::text AND r.agent_type = 'PRICE_INTELLIGENCE'::text\n          WHERE o.product_id = p.product_id AND o.source_url = p.source AND o.amount_brl = p.amount AND o.market = 'BR'::text AND r.provider = 'official-panel'::text AND (r.input ->> 'productId'::text) = o.product_id::text AND o.observed_at >= COALESCE(( SELECT pp.published_at\n                   FROM product_public_prices pp\n                  WHERE pp.product_id = p.product_id AND pp.starts_on < p.starts_on AND pp.published_at IS NOT NULL\n                  ORDER BY pp.starts_on DESC\n                 LIMIT 1), '-infinity'::timestamp with time zone)) AS last_observed_at,\n    status.price_status,\n    status.price_status = 'CURRENT'::text AS is_current,\n    status.price_status = 'LAST_KNOWN'::text AS is_last_known\n   FROM vw_product_public_price_periods p\n     CROSS JOIN LATERAL ( SELECT qa_s28k_msrp_status((now() AT TIME ZONE 'America/Sao_Paulo'::text)::date, p.starts_on, p.ends_on, p.next_starts_on) AS price_status) status\n  WHERE status.price_status <> 'UNAVAILABLE'::text;",
+      "service_role": true,
+      "authenticated": false
+    }
+  ],
+  "version": "M44_ACTUAL_QA_WORKER_VIEWS_V1",
+  "capturedAt": "2027-01-01T18:36:47.246754+00:00"
+}

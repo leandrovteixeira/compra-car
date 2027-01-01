@@ -42,6 +42,27 @@ export async function certifyM44Outcomes(sql: (q: string) => Promise<string>) {
     },
     { name: 'scope mismatch', input: { ...base, runScopeValid: false }, verified: false },
     {
+      name: 'typed infrastructure failure',
+      input: {
+        ...base,
+        status: 'FAILED',
+        paidSeen: false,
+        failure: { version: 'RUNTIME_FAILURE_V1', failureClass: 'INFRASTRUCTURE_FAILURE' },
+      },
+      verified: true,
+      outcome: 'INFRASTRUCTURE_FAILURE',
+    },
+    {
+      name: 'untyped failure not trusted',
+      input: {
+        ...base,
+        status: 'FAILED',
+        paidSeen: false,
+        failure: { failureClass: 'INFRASTRUCTURE_FAILURE' },
+      },
+      verified: false,
+    },
+    {
       name: 'unwritten review',
       input: { ...base, summary: { state: 'AWAITING_REVIEW' } },
       verified: false,

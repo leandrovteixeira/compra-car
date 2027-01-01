@@ -12,6 +12,27 @@ await mkdir(out, { recursive: true });
 const git = (args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).trim();
 const sha = git(['rev-parse', 'HEAD']);
+const reviewBase = git(['rev-parse', '1ec7268c']);
+if (git(['diff', '--name-only', reviewBase, 'HEAD', '--', 'Legacy']))
+  throw Error('PROTECTED_LEGACY_DIFF');
+const reviewDiff = path.join(out, 'source.patch');
+await writeFile(
+  reviewDiff,
+  execFileSync(
+    'git',
+    [
+      'diff',
+      '--binary',
+      reviewBase,
+      'HEAD',
+      '--',
+      '.',
+      ':(exclude)docs/agents/receipts',
+      ':(exclude)Legacy',
+    ],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  ),
+);
 const paths = git(['ls-files', '-z']).split('\0').filter(Boolean);
 const evidence = paths.filter((p) => p.startsWith('docs/agents/receipts/'));
 const source = paths.filter((p) => !evidence.includes(p) && !/^Legacy(?:\/|$)/iu.test(p));
@@ -51,6 +72,7 @@ await writeFile(
       sourceSha: sha,
       sourceDirty: git(['status', '--porcelain']).length > 0,
       legacyIncluded: false,
+      reviewDiff: { baseSha: reviewBase, path: 'source.patch', sha256: await digest(reviewDiff) },
       files: manifest,
       archives: await Promise.all(
         ['source', 'evidence'].map(async (name) => ({

@@ -1,0 +1,95 @@
+{
+  "version": "M44_WORKER_ADDITIONAL_CONSTRAINTS_V1",
+  "constraints": [
+    {
+      "kind": "p",
+      "name": "qa_agent_spend_evidence_pkey",
+      "definition": "PRIMARY KEY (id)",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "p",
+      "name": "qa_autonomy_gap_owners_pkey",
+      "definition": "PRIMARY KEY (product_id)",
+      "table_name": "qa_autonomy_gap_owners"
+    },
+    {
+      "kind": "p",
+      "name": "qa_runtime_preflight_cursor_pkey",
+      "definition": "PRIMARY KEY (stage, brand)",
+      "table_name": "qa_runtime_preflight_cursor"
+    },
+    {
+      "kind": "p",
+      "name": "qa_watcher_flight_state_pkey",
+      "definition": "PRIMARY KEY (revision_id)",
+      "table_name": "qa_watcher_flight_state"
+    },
+    {
+      "kind": "u",
+      "name": "qa_agent_spend_evidence_reservation_id_key",
+      "definition": "UNIQUE (reservation_id)",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_agent_spend_evidence_confirmed_cost_usd_check",
+      "definition": "CHECK ((confirmed_cost_usd >= (0)::numeric))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_agent_spend_evidence_evidence_kind_check",
+      "definition": "CHECK ((evidence_kind = ANY (ARRAY['PROVIDER_USAGE'::text, 'OPERATOR_CONFIRMED_OPENAI_USAGE'::text, 'PROVIDER_NO_CHARGE'::text, 'PROVEN_NOT_SENT'::text])))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_spend_evidence_operator_attestation",
+      "definition": "CHECK (((evidence_kind <> 'OPERATOR_CONFIRMED_OPENAI_USAGE'::text) OR (attested_by IS NOT NULL)))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_spend_evidence_reference_nonblank",
+      "definition": "CHECK (((length(btrim(external_reference)) >= 8) AND (length(btrim(external_reference)) <= 512)))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_spend_evidence_uri_required",
+      "definition": "CHECK (((evidence_kind <> ALL (ARRAY['PROVIDER_USAGE'::text, 'PROVIDER_NO_CHARGE'::text])) OR (length(btrim(COALESCE(evidence_uri, ''::text))) >= 12)))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "c",
+      "name": "qa_spend_evidence_zero_proof",
+      "definition": "CHECK ((((evidence_kind = ANY (ARRAY['PROVIDER_NO_CHARGE'::text, 'PROVEN_NOT_SENT'::text])) AND (confirmed_cost_usd = (0)::numeric)) OR (evidence_kind = ANY (ARRAY['PROVIDER_USAGE'::text, 'OPERATOR_CONFIRMED_OPENAI_USAGE'::text]))))",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "f",
+      "name": "qa_agent_spend_evidence_reservation_id_fkey",
+      "definition": "FOREIGN KEY (reservation_id) REFERENCES agent_spend_reservations(id)",
+      "table_name": "qa_agent_spend_evidence"
+    },
+    {
+      "kind": "f",
+      "name": "qa_autonomy_gap_owners_product_id_fkey",
+      "definition": "FOREIGN KEY (product_id) REFERENCES products(id)",
+      "table_name": "qa_autonomy_gap_owners"
+    },
+    {
+      "kind": "f",
+      "name": "qa_watcher_flight_state_job_id_fkey",
+      "definition": "FOREIGN KEY (job_id) REFERENCES agent_jobs(id)",
+      "table_name": "qa_watcher_flight_state"
+    },
+    {
+      "kind": "f",
+      "name": "qa_watcher_flight_state_revision_id_fkey",
+      "definition": "FOREIGN KEY (revision_id) REFERENCES watcher_article_revisions(id)",
+      "table_name": "qa_watcher_flight_state"
+    }
+  ]
+}

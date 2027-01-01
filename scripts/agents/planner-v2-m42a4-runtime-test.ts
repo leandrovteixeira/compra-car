@@ -65,7 +65,102 @@ try {
   assert.ok(postgresReady, 'DISPOSABLE_POSTGRES_FINAL_SERVER_NOT_READY');
   await sql('create role anon;create role authenticated;create role service_role bypassrls;');
   await sql(dump);
-  if (process.env.M42A4_ACTUAL_SOURCES_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+  if (process.env.M42A4_PREPARATION_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { seedM44Runtime } = await import('./planner-v2-m42a4-runtime-fixture');
+    await seedM44Runtime(sql);
+    await sql(metadata.isolatedOperationalGuard);
+    const { certifyM44PreparationDenials } =
+      await import('./planner-v2-m42a4-preparation-certification');
+    const preparation = await certifyM44PreparationDenials(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-preparation.json', import.meta.url),
+      JSON.stringify(preparation, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(preparation));
+  } else if (process.env.M42A4_NATIVE_RUNTIME === 'EXPLICIT_ISOLATED_REHEARSAL') {
+    const { certifyM44NativeRuntime } = await import('./planner-v2-m42a4-native-runtime');
+    const native = await certifyM44NativeRuntime(
+      sql,
+      docker,
+      container,
+      metadata.isolatedOperationalGuard,
+    );
+    console.log(JSON.stringify({ version: native.version, certified: native.certified }));
+  } else if (process.env.M42A4_OUTCOME_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { loadM44ActualSources } = await import('./planner-v2-m42a4-actual-sources');
+    await loadM44ActualSources(sql, 'MISSING_COMPATIBILITY');
+    const { certifyM44Outcomes } = await import('./planner-v2-m42a4-outcome-certification');
+    console.log(JSON.stringify(await certifyM44Outcomes(sql)));
+  } else if (process.env.M42A4_NATIVE_SOURCES_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { certifyM44NativeHandoff } = await import('./planner-v2-m42a4-native-certification');
+    await certifyM44NativeHandoff(sql);
+    const { seedM44NativeSources } = await import('./planner-v2-m42a4-native-source-fixture');
+    const native = await seedM44NativeSources(sql);
+    const { certifyM44NativeScopes } = await import('./planner-v2-m42a4-scope-certification');
+    console.log(JSON.stringify(await certifyM44NativeScopes(sql, true)));
+    const { certifyM44IdentityScope } =
+      await import('./planner-v2-m42a4-identity-scope-certification');
+    console.log(JSON.stringify(await certifyM44IdentityScope(sql, true)));
+    const { certifyM44FipeContext } = await import('./planner-v2-m42a4-fipe-context-certification');
+    console.log(JSON.stringify(await certifyM44FipeContext(sql, true)));
+    const { certifyM44BrandGate } = await import('./planner-v2-m42a4-brand-gate-certification');
+    console.log(JSON.stringify(await certifyM44BrandGate(sql)));
+    if (process.env.M42A4_NATIVE_READER === 'REAL_MVCC_READERS') {
+      const { restoreM44NativeReaders } = await import('./planner-v2-m42a4-native-source-fixture');
+      const reader = await restoreM44NativeReaders(sql);
+      const snapshot = await sql(
+        'begin;set local statement_timeout=\'8s\';update bootsy_authority.control set authority=\'V1\',epoch=1,revision=1;select set_config(\'request.headers\',\'{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"1"}\',true);select public.qa_planner_v2_m3_snapshot();rollback;',
+      );
+      await writeFile(
+        new URL('../../.local-reports/m42a4/native-reader-probe.txt', import.meta.url),
+        snapshot,
+      );
+      console.log(JSON.stringify(reader));
+    }
+    await writeFile(
+      new URL(
+        '../../docs/agents/receipts/planner-v2-m42a4-native-source-fixture.json',
+        import.meta.url,
+      ),
+      JSON.stringify(native, null, 2) + '\n',
+    );
+    console.log(
+      JSON.stringify({
+        version: native.version,
+        brandOptions: native.sourceResults.brandOptions,
+        mmvOptions: native.sourceResults.mmvOptions,
+        yearOptions: native.sourceResults.yearOptions?.length,
+        fipeEligibility: native.sourceResults.fipe?.eligibility,
+        priceWire: !!native.sourceResults.price?.wire,
+        specWire: !!native.sourceResults.spec?.wire,
+        fipeProbesBeforeYear: native.sourceResults.fipeProbesBeforeYear,
+      }),
+    );
+  } else if (process.env.M42A4_V1_POLL_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { loadM44ActualSources } = await import('./planner-v2-m42a4-actual-sources');
+    await loadM44ActualSources(sql, 'MISSING_COMPATIBILITY');
+    await sql(
+      "do $spy$ begin if position('V1_PLANNER_CALLED' in pg_get_functiondef('public.claim_next_agent_job()'::regprocedure))=0 then raise exception 'V1_POLL_PROBE_EXPECTED_ONLY_THE_KNOWN_SPY';end if;drop function public.claim_next_agent_job();end $spy$;",
+    );
+    await sql(
+      await readFile(
+        new URL('./test/fixtures/planner-v2-m42a4-v1-runtime-originals.sql', import.meta.url),
+        'utf8',
+      ),
+    );
+    await sql(
+      `begin;set local statement_timeout='8s';update bootsy_authority.control set authority='V1',epoch=1,revision=1;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"1"}',true);select * from public.claim_next_agent_job();rollback;`,
+    );
+    console.log(
+      JSON.stringify({
+        version: 'M44_V1_POLL_STRUCTURAL_PROBE_V1',
+        isolated: true,
+        qaConnections: 0,
+        providerCalls: 0,
+        rolledBack: true,
+      }),
+    );
+  } else if (process.env.M42A4_ACTUAL_SOURCES_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
     const { loadM44ActualSources } = await import('./planner-v2-m42a4-actual-sources');
     console.log(JSON.stringify(await loadM44ActualSources(sql, 'MISSING_COMPATIBILITY')));
   } else if (process.env.M42A4_NATIVE_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {

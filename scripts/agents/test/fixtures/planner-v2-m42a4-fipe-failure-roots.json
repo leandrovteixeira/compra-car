@@ -1,0 +1,33 @@
+{
+  "version": "M44_READONLY_QA_FIPE_FAILURE_ROOTS_V1",
+  "functions": [
+    {
+      "anon": false,
+      "name": "fail_agent_job",
+      "signature": "fail_agent_job(uuid,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.fail_agent_job(p_job_id uuid, p_error jsonb)\n RETURNS agent_jobs\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\ndeclare\n  result public.agent_jobs;\nbegin\n  update public.agent_jobs\n  set status='FAILED',\n      completed_at=now(),\n      error=coalesce(p_error,'{}'::jsonb),\n      updated_at=now()\n  where id=p_job_id and status='RUNNING'\n  returning * into result;\n  if result.id is null then raise exception 'AGENT_JOB_NOT_RUNNING'; end if;\n  return result;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_runtime_record_failure",
+      "signature": "qa_runtime_record_failure(uuid,timestamp with time zone,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.qa_runtime_record_failure(p_job uuid, p_claimed timestamp with time zone, p_failure jsonb)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare j public.agent_jobs;begin\n select * into strict j from public.agent_jobs where id=p_job and claimed_at=p_claimed for update;\n if p_failure->>'version' is distinct from 'RUNTIME_FAILURE_V1'\n  or p_failure->>'failureClass' not in ('SOURCE_UNAVAILABLE','EXTRACTION_INCOMPLETE','INSUFFICIENT_EVIDENCE',\n   'AMBIGUOUS_IDENTITY','BLOCKED_BUDGET','TIMEOUT','INFRASTRUCTURE_FAILURE')\n  or p_failure->>'code' !~ '^[A-Z][A-Z0-9_]{2,100}$' or length(p_failure::text)>1200\n then raise exception 'RUNTIME_FAILURE_INVALID';end if;\n insert into public.qa_runtime_job_state(job_id,contract,retry_at) values(j.id,p_failure,\n  case when p_failure->>'retryAfterMs' ~ '^[0-9]{1,9}$' then now()+interval '1 millisecond'*greatest(60000,(p_failure->>'retryAfterMs')::int) end)\n on conflict(job_id) do update set contract=excluded.contract,checked_at=now(),retry_at=excluded.retry_at;\n -- A receipt is appended without rewriting historical failures or financial outcome.\n update public.agent_jobs set input=input||jsonb_build_object('runtimeFailure',p_failure) where id=j.id;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_s28b_can_start_fipe",
+      "signature": "qa_s28b_can_start_fipe(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.qa_s28b_can_start_fipe(p_job uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n  select exists(select from public.agent_jobs manual\n cross join (select * from public.qa_execution_policy_revisions order by version desc limit 1) pol\n where manual.id=p_job and manual.status='RUNNING' and public.qa_operator_fipe_allowed(pol,manual)) or exists (\n    select 1 from public.agent_jobs j\n    cross join lateral public.qa_s28b_fipe_proposal((j.input->>'mmvId')::uuid) evidence\n    cross join (select * from public.qa_execution_policy_revisions order by version desc limit 1) p\n    where j.id=p_job and j.job_type='FIPE_DISCOVERY' and j.status='RUNNING'\n      and j.market='BR' and j.input#>>'{s28Planner,origin}'='S28B_BRAND_PLANNER'\n      and public.qa_s28_job_start_allowed(p,j)\n      and ((p.mode in ('SUPERVISED','AUTONOMOUS') and not p.paused) or public.qa_s28_fipe_pilot_current(p) or public.qa_s28_fipe_batch_ready(p))\n      and (not public.qa_s28_fipe_pilot_current(p) or public.qa_s28_fipe_batch_ready(p) or j.input#>>'{s28Planner,policyRevision}'=p.version::text)\n      and evidence->>'brand'=j.brand\n      and evidence->>'evidenceVersion'=j.input#>>'{s28Planner,evidenceVersion}'\n      and nullif(btrim(evidence#>>'{target,model}'),'') is not null\n      and nullif(btrim(evidence#>>'{target,version}'),'') is not null\n      and evidence->>'eligibility'='ELIGIBLE' and evidence->>'reviewBlocked'='false'\n  );\n$function$\n",
+      "volatility": "s",
+      "service_role": true,
+      "authenticated": false
+    }
+  ],
+  "capturedAt": "2027-01-01T20:39:22.597844+00:00"
+}
