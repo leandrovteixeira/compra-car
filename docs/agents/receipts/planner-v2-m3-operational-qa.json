@@ -1,0 +1,943 @@
+{
+  "version": "PLANNER_V2_M3_QA_RECEIPT_V1",
+  "project": "shfsjyjxmgwnlexmdkcs",
+  "before": {
+    "jobs": 1237,
+    "time": "2026-12-31T16:00:46.02552+00:00",
+    "outbox": 639,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions"
+    ]
+  },
+  "after": {
+    "jobs": 1237,
+    "time": "2026-12-31T16:30:42.444764+00:00",
+    "outbox": 644,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions",
+      "ledger_control",
+      "ledger_frames",
+      "ledger_stage",
+      "obligations",
+      "ledger_evaluations",
+      "ledger_projections",
+      "ledger_history",
+      "ledger_event_receipts",
+      "ledger_scope_exemptions"
+    ]
+  },
+  "audit": {
+    "time": "2026-12-31T16:30:40.534311+00:00",
+    "brands": [
+      {
+        "open": 16,
+        "brand": "*",
+        "satisfied": 0,
+        "obligations": 16
+      },
+      {
+        "open": 19,
+        "brand": "BAIC",
+        "satisfied": 12,
+        "obligations": 31
+      },
+      {
+        "open": 120,
+        "brand": "GWM",
+        "satisfied": 26,
+        "obligations": 146
+      },
+      {
+        "open": 149,
+        "brand": "JEEP",
+        "satisfied": 56,
+        "obligations": 205
+      },
+      {
+        "open": 14,
+        "brand": "KIA",
+        "satisfied": 12,
+        "obligations": 26
+      },
+      {
+        "open": 95,
+        "brand": "VOLKSWAGEN",
+        "satisfied": 67,
+        "obligations": 162
+      }
+    ],
+    "frames": [
+      {
+        "id": "8bb4dbe4-2ea3-46cc-a928-5e929ea05c60",
+        "digest": "d0db798a012f906d44bf16541793e84663232fe46532edc89252746b71aa8e1f",
+        "status": "STAGING",
+        "expected": 5026,
+        "processed": 0,
+        "capturedAt": "2026-12-31T16:13:21.294594+00:00",
+        "completedAt": null,
+        "blockedReason": "UTF8_TRANSFER_MISMATCH: 16 history items; manifest seal rejected; no obligations applied"
+      },
+      {
+        "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+        "digest": "d0db798a012f906d44bf16541793e84663232fe46532edc89252746b71aa8e1f",
+        "status": "COMPLETE",
+        "expected": 5026,
+        "processed": 5026,
+        "capturedAt": "2026-12-31T16:13:21.294594+00:00",
+        "completedAt": "2026-12-31T16:26:30.999638+00:00",
+        "blockedReason": null
+      },
+      {
+        "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+        "digest": "72008ed22f92be1bbd06861173a695f4b6164e74e48d03d5426cc893e14b1484",
+        "status": "COMPLETE",
+        "expected": 5026,
+        "processed": 5026,
+        "capturedAt": "2026-12-31T16:26:53.583569+00:00",
+        "completedAt": "2026-12-31T16:29:51.240538+00:00",
+        "blockedReason": null
+      }
+    ],
+    "states": {
+      "READY": 114,
+      "SATISFIED": 173,
+      "RETRY_WAIT": 30,
+      "WAITING_HUMAN": 1,
+      "WAITING_POLICY": 7,
+      "WAITING_EVIDENCE": 24,
+      "WAITING_CAPABILITY": 113,
+      "WAITING_DEPENDENCY": 108,
+      "RECONCILIATION_REQUIRED": 16
+    },
+    "control": {
+      "mode": "SHADOW",
+      "paused": false,
+      "authority": "V1",
+      "singleton": true,
+      "execution_authorized": false
+    },
+    "history": 4274,
+    "obligations": 586,
+    "projections": 752,
+    "ledgerIdHash": "378142b82fa06effaec41f7036f4ed22",
+    "eventReceipts": 644,
+    "historyByKind": {
+      "JOB": 1111,
+      "REVIEW": 56,
+      "FINDING": 943,
+      "HANDOFF": 7,
+      "EVIDENCE": 1996,
+      "RESERVATION": 86,
+      "CASE_DECISION": 41,
+      "REVIEW_DECISION": 34
+    },
+    "pendingEvents": 0,
+    "duplicateGoals": 0,
+    "historyOrphans": 0,
+    "projectionOrphans": 0,
+    "historyCorrelation": {
+      "EXACT_REFERENCE": 1843,
+      "UNMAPPED_HISTORICAL_REFERENCE": 2431
+    },
+    "openWithoutRecovery": 0,
+    "satisfiedWithoutProof": 0,
+    "capabilityProjectionWaits": 174,
+    "unblockedIncompleteFrames": 0
+  },
+  "originalFunctionsCompared": 540,
+  "originalFunctionsChanged": [],
+  "firstFrame": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+  "secondFrame": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+  "firstEventsConsumed": [
+    {
+      "pending": 544,
+      "consumed": 100,
+      "frontierPending": 539
+    },
+    {
+      "pending": 444,
+      "consumed": 100,
+      "frontierPending": 439
+    },
+    {
+      "pending": 344,
+      "consumed": 100,
+      "frontierPending": 339
+    },
+    {
+      "pending": 244,
+      "consumed": 100,
+      "frontierPending": 239
+    },
+    {
+      "pending": 144,
+      "consumed": 100,
+      "frontierPending": 139
+    },
+    {
+      "pending": 44,
+      "consumed": 100,
+      "frontierPending": 39
+    },
+    {
+      "pending": 5,
+      "consumed": 39,
+      "frontierPending": 0
+    }
+  ],
+  "secondEventsConsumed": {
+    "pending": 0,
+    "consumed": 5,
+    "frontierPending": 0
+  },
+  "firstApply": [
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"cf7601cb-0504-4801-8af9-e654d1281594\\\"]\",\"MY\"]",
+      "status": "SEALED",
+      "processed": 100
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1213\\\"]\",\"MM\"]",
+      "status": "SEALED",
+      "processed": 200
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV_MY\\\",\\\"b2a5d794-0095-4248-bdab-5bc532ccb3ed:2027\\\"]\",\"SPEC\"]",
+      "status": "SEALED",
+      "processed": 300
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1129\\\"]\",\"PRICE_RESEARCH\"]",
+      "status": "SEALED",
+      "processed": 400
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"KIA\\\",\\\"MMV_MY\\\",\\\"9670764e-ea37-46e0-a24d-9d20da73d9f9:2027\\\"]\",\"PRICE\"]",
+      "status": "SEALED",
+      "processed": 500
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV_MY\\\",\\\"b5d139dd-a7f7-4441-b957-fcd22eb28d37:2026\\\"]\",\"PRICE\"]",
+      "status": "SEALED",
+      "processed": 600
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1210\\\"]\",\"PRICE_RESEARCH\"]",
+      "status": "SEALED",
+      "processed": 700
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:009946e1-ddc4-400b-93b3-0ec8f61ccb1a",
+      "status": "SEALED",
+      "processed": 800
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:0f80029d-0ecc-4024-b292-c7ea70761eb9",
+      "status": "SEALED",
+      "processed": 900
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:1b4495b0-915e-4625-819d-4ba79d79f32d",
+      "status": "SEALED",
+      "processed": 1000
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:277c8ccb-1cca-4669-a312-c02ed3a83c87",
+      "status": "SEALED",
+      "processed": 1100
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:35441fb1-ee79-454e-99e9-4bd693fd46da",
+      "status": "SEALED",
+      "processed": 1200
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:416618ec-3709-406a-ac64-2b66ef37ec05",
+      "status": "SEALED",
+      "processed": 1300
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:4e286f4a-0214-4bc3-940e-a31a291876d1",
+      "status": "SEALED",
+      "processed": 1400
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:5b3da11e-e52f-43d1-98b6-1cf56ef86017",
+      "status": "SEALED",
+      "processed": 1500
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:66256de6-98ce-4e5b-9d5b-af0df4759c54",
+      "status": "SEALED",
+      "processed": 1600
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:718022e4-89a7-42e1-b0a0-45194a4f2853",
+      "status": "SEALED",
+      "processed": 1700
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:7faf5f87-4594-4011-8616-d8dc29deb4fc",
+      "status": "SEALED",
+      "processed": 1800
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:8af1554c-0e52-4782-a89e-24ed62f5a401",
+      "status": "SEALED",
+      "processed": 1900
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:97c6fca5-930a-4865-b261-d5acf7a14fa2",
+      "status": "SEALED",
+      "processed": 2000
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:a3ed9698-7f60-40cd-b06e-f9901dcb9369",
+      "status": "SEALED",
+      "processed": 2100
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:b1c6a32d-035b-4244-8c7b-37c150f9a77e",
+      "status": "SEALED",
+      "processed": 2200
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:bd2f8096-2c0c-491e-8d22-4161815c76ae",
+      "status": "SEALED",
+      "processed": 2300
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:ca40b4a4-7550-42e9-900a-c95791bd4675",
+      "status": "SEALED",
+      "processed": 2400
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:d6976f91-44e4-4db2-add7-1d9987a05168",
+      "status": "SEALED",
+      "processed": 2500
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:e572363f-c66e-4f3a-aa8c-d15d3a543f76",
+      "status": "SEALED",
+      "processed": 2600
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:f390e309-6e13-43b8-bacc-2bd859b0865a",
+      "status": "SEALED",
+      "processed": 2700
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:032362db-3f06-48f3-8e2a-f147c9878f6b",
+      "status": "SEALED",
+      "processed": 2800
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:1fa18cbc-7c45-420b-8ba0-3270aa84e283",
+      "status": "SEALED",
+      "processed": 2900
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:3b6d505c-a696-4f8d-bbf1-d7e4342f8bf7",
+      "status": "SEALED",
+      "processed": 3000
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:55441d93-87ec-422f-8a25-254e7a497b45",
+      "status": "SEALED",
+      "processed": 3100
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:6d3a9db4-78c6-4bff-8d1d-7db171ce3438",
+      "status": "SEALED",
+      "processed": 3200
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:89ef0595-d923-42fb-ae4c-d26e7743ff8f",
+      "status": "SEALED",
+      "processed": 3300
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:a495c265-31b2-4a5f-aa46-53c54f5bc112",
+      "status": "SEALED",
+      "processed": 3400
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:be926bf9-0f90-49a6-bc94-ce356ccfc3b7",
+      "status": "SEALED",
+      "processed": 3500
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:de91fd90-9b53-4d8a-b0bb-5499a1d81b6f",
+      "status": "SEALED",
+      "processed": 3600
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:FINDING:f7185e95-2c95-460e-8e32-5cb808010d36",
+      "status": "SEALED",
+      "processed": 3700
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:0dde3421-d577-4cae-9dc1-c7f9c1475789",
+      "status": "SEALED",
+      "processed": 3800
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "status": "SEALED",
+      "processed": 3900
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:39d51682-85ee-4c90-aa9d-5423257050d2",
+      "status": "SEALED",
+      "processed": 4000
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:533c99b8-414b-4d6f-8b01-bcd8e603825f",
+      "status": "SEALED",
+      "processed": 4100
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:67da688c-3a73-4c3d-a6f3-3020335df0a3",
+      "status": "SEALED",
+      "processed": 4200
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:7f51f038-f733-4a6b-aae8-37f4e45002ea",
+      "status": "SEALED",
+      "processed": 4300
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:9679fbe0-8bb0-42c3-9de7-5035936f971b",
+      "status": "SEALED",
+      "processed": 4400
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:aeaa00d8-aa6a-4b47-8540-fde4b38a04f6",
+      "status": "SEALED",
+      "processed": 4500
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:c5ec24fb-2397-4caa-82e6-e18533d448c5",
+      "status": "SEALED",
+      "processed": 4600
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:d907bf41-21bf-4b98-a315-8182ea0b41d0",
+      "status": "SEALED",
+      "processed": 4700
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:JOB:f2c06b3e-6c50-49e7-8adb-159dee997fb3",
+      "status": "SEALED",
+      "processed": 4800
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:RESERVATION:a59eacb4-179c-470e-af6e-02ba41f71c4d",
+      "status": "SEALED",
+      "processed": 4900
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 100,
+      "cursor": "1:REVIEW_DECISION:4ee86dd9-98df-4af7-80c6-95057ff4edef",
+      "status": "SEALED",
+      "processed": 5000
+    },
+    {
+      "id": "459b2c59-fd20-4f92-90c7-26db2e5f8595",
+      "batch": 26,
+      "cursor": "1:REVIEW_DECISION:fe913d20-6088-42f9-b8b8-aeddc994473f",
+      "status": "COMPLETE",
+      "processed": 5026
+    }
+  ],
+  "secondApply": [
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"cf7601cb-0504-4801-8af9-e654d1281594\\\"]\",\"MY\"]",
+      "status": "SEALED",
+      "processed": 100
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1213\\\"]\",\"MM\"]",
+      "status": "SEALED",
+      "processed": 200
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV_MY\\\",\\\"b2a5d794-0095-4248-bdab-5bc532ccb3ed:2027\\\"]\",\"SPEC\"]",
+      "status": "SEALED",
+      "processed": 300
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1129\\\"]\",\"PRICE_RESEARCH\"]",
+      "status": "SEALED",
+      "processed": 400
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"KIA\\\",\\\"MMV_MY\\\",\\\"9670764e-ea37-46e0-a24d-9d20da73d9f9:2027\\\"]\",\"PRICE\"]",
+      "status": "SEALED",
+      "processed": 500
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV_MY\\\",\\\"b5d139dd-a7f7-4441-b957-fcd22eb28d37:2026\\\"]\",\"PRICE\"]",
+      "status": "SEALED",
+      "processed": 600
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "0:[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1210\\\"]\",\"PRICE_RESEARCH\"]",
+      "status": "SEALED",
+      "processed": 700
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:009946e1-ddc4-400b-93b3-0ec8f61ccb1a",
+      "status": "SEALED",
+      "processed": 800
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:0f80029d-0ecc-4024-b292-c7ea70761eb9",
+      "status": "SEALED",
+      "processed": 900
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:1b4495b0-915e-4625-819d-4ba79d79f32d",
+      "status": "SEALED",
+      "processed": 1000
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:277c8ccb-1cca-4669-a312-c02ed3a83c87",
+      "status": "SEALED",
+      "processed": 1100
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:35441fb1-ee79-454e-99e9-4bd693fd46da",
+      "status": "SEALED",
+      "processed": 1200
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:416618ec-3709-406a-ac64-2b66ef37ec05",
+      "status": "SEALED",
+      "processed": 1300
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:4e286f4a-0214-4bc3-940e-a31a291876d1",
+      "status": "SEALED",
+      "processed": 1400
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:5b3da11e-e52f-43d1-98b6-1cf56ef86017",
+      "status": "SEALED",
+      "processed": 1500
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:66256de6-98ce-4e5b-9d5b-af0df4759c54",
+      "status": "SEALED",
+      "processed": 1600
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:718022e4-89a7-42e1-b0a0-45194a4f2853",
+      "status": "SEALED",
+      "processed": 1700
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:7faf5f87-4594-4011-8616-d8dc29deb4fc",
+      "status": "SEALED",
+      "processed": 1800
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:8af1554c-0e52-4782-a89e-24ed62f5a401",
+      "status": "SEALED",
+      "processed": 1900
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:97c6fca5-930a-4865-b261-d5acf7a14fa2",
+      "status": "SEALED",
+      "processed": 2000
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:a3ed9698-7f60-40cd-b06e-f9901dcb9369",
+      "status": "SEALED",
+      "processed": 2100
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:b1c6a32d-035b-4244-8c7b-37c150f9a77e",
+      "status": "SEALED",
+      "processed": 2200
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:bd2f8096-2c0c-491e-8d22-4161815c76ae",
+      "status": "SEALED",
+      "processed": 2300
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:ca40b4a4-7550-42e9-900a-c95791bd4675",
+      "status": "SEALED",
+      "processed": 2400
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:d6976f91-44e4-4db2-add7-1d9987a05168",
+      "status": "SEALED",
+      "processed": 2500
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:e572363f-c66e-4f3a-aa8c-d15d3a543f76",
+      "status": "SEALED",
+      "processed": 2600
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:EVIDENCE:f390e309-6e13-43b8-bacc-2bd859b0865a",
+      "status": "SEALED",
+      "processed": 2700
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:032362db-3f06-48f3-8e2a-f147c9878f6b",
+      "status": "SEALED",
+      "processed": 2800
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:1fa18cbc-7c45-420b-8ba0-3270aa84e283",
+      "status": "SEALED",
+      "processed": 2900
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:3b6d505c-a696-4f8d-bbf1-d7e4342f8bf7",
+      "status": "SEALED",
+      "processed": 3000
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:55441d93-87ec-422f-8a25-254e7a497b45",
+      "status": "SEALED",
+      "processed": 3100
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:6d3a9db4-78c6-4bff-8d1d-7db171ce3438",
+      "status": "SEALED",
+      "processed": 3200
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:89ef0595-d923-42fb-ae4c-d26e7743ff8f",
+      "status": "SEALED",
+      "processed": 3300
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:a495c265-31b2-4a5f-aa46-53c54f5bc112",
+      "status": "SEALED",
+      "processed": 3400
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:be926bf9-0f90-49a6-bc94-ce356ccfc3b7",
+      "status": "SEALED",
+      "processed": 3500
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:de91fd90-9b53-4d8a-b0bb-5499a1d81b6f",
+      "status": "SEALED",
+      "processed": 3600
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:FINDING:f7185e95-2c95-460e-8e32-5cb808010d36",
+      "status": "SEALED",
+      "processed": 3700
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:0dde3421-d577-4cae-9dc1-c7f9c1475789",
+      "status": "SEALED",
+      "processed": 3800
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:22a1ea83-9046-45d7-969a-ded9d93f3699",
+      "status": "SEALED",
+      "processed": 3900
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:39d51682-85ee-4c90-aa9d-5423257050d2",
+      "status": "SEALED",
+      "processed": 4000
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:533c99b8-414b-4d6f-8b01-bcd8e603825f",
+      "status": "SEALED",
+      "processed": 4100
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:67da688c-3a73-4c3d-a6f3-3020335df0a3",
+      "status": "SEALED",
+      "processed": 4200
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:7f51f038-f733-4a6b-aae8-37f4e45002ea",
+      "status": "SEALED",
+      "processed": 4300
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:9679fbe0-8bb0-42c3-9de7-5035936f971b",
+      "status": "SEALED",
+      "processed": 4400
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:aeaa00d8-aa6a-4b47-8540-fde4b38a04f6",
+      "status": "SEALED",
+      "processed": 4500
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:c5ec24fb-2397-4caa-82e6-e18533d448c5",
+      "status": "SEALED",
+      "processed": 4600
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:d907bf41-21bf-4b98-a315-8182ea0b41d0",
+      "status": "SEALED",
+      "processed": 4700
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:JOB:f2c06b3e-6c50-49e7-8adb-159dee997fb3",
+      "status": "SEALED",
+      "processed": 4800
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:RESERVATION:a59eacb4-179c-470e-af6e-02ba41f71c4d",
+      "status": "SEALED",
+      "processed": 4900
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 100,
+      "cursor": "1:REVIEW_DECISION:4ee86dd9-98df-4af7-80c6-95057ff4edef",
+      "status": "SEALED",
+      "processed": 5000
+    },
+    {
+      "id": "50b9ff6d-c5cf-4245-bf02-9de2d4067b84",
+      "batch": 26,
+      "cursor": "1:REVIEW_DECISION:fe913d20-6088-42f9-b8b8-aeddc994473f",
+      "status": "COMPLETE",
+      "processed": 5026
+    }
+  ],
+  "integrityRecovery": {
+    "quarantined": "8bb4dbe4-2ea3-46cc-a928-5e929ea05c60",
+    "itemsRefused": 16,
+    "itemsReusedByExactHash": 5010,
+    "correctedTransfer": "Node UTF-8; original manifest and domain validators unchanged"
+  }
+}

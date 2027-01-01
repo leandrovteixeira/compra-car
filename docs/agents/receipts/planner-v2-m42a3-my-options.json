@@ -1,0 +1,35 @@
+{
+  "version": "M42A3_MY_OPTIONS_V1",
+  "isolated": true,
+  "sourceProducer": "REAL_SQL",
+  "historyFixture": "EMPTY_PRIOR_REUSE_SOURCES",
+  "results": [
+    {
+      "brand": "BAIC",
+      "cases": 4,
+      "providerCalls": 0
+    },
+    {
+      "brand": "GWM",
+      "cases": 4,
+      "providerCalls": 0
+    },
+    {
+      "brand": "JEEP",
+      "cases": 4,
+      "providerCalls": 0
+    },
+    {
+      "brand": "KIA",
+      "cases": 4,
+      "providerCalls": 0
+    },
+    {
+      "brand": "VOLKSWAGEN",
+      "cases": 4,
+      "providerCalls": 0
+    }
+  ],
+  "passed": 20,
+  "actualProviderCalls": 0
+}

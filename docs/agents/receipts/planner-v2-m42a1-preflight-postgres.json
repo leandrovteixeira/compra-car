@@ -1,0 +1,18 @@
+{
+  "version": "M42A1_PREFLIGHT_ISOLATED_V1",
+  "isolated": true,
+  "network": "none",
+  "tests": [
+    "one bounded phase per RPC; full claim never shares a deadline with paid planning",
+    "all four preflight phases retain durable fair progress",
+    "failed/rolled-back poll does not commit a phantom checkpoint",
+    "router itself creates no job, reservation or send and does not bypass financial validators",
+    "real service role may acquire metadata lease; a second Worker cannot steal it",
+    "shadow step requires exact token and does not grant private-schema access",
+    "crashed metadata consumer resumes the same captured frame with a new lease",
+    "failed cycles retain diagnostic receipt and schedule bounded recovery"
+  ],
+  "limits": [
+    "Phase work is a timing fixture; real role and natural QA receipts are required for acceptance."
+  ]
+}

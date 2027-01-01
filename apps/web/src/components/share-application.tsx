@@ -1,7 +1,7 @@
 'use client';
+import { APP_NAME } from '@/config/app-identity';
 
 import { useState } from 'react';
-import { APP_NAME } from '@/config/app-identity';
 
 /** Shares the origin only: never sends the current route, query or user tokens. */
 export function ShareApplication() {

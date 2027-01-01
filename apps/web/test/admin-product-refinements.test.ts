@@ -45,6 +45,7 @@ describe('administrative product filters', () => {
         search: 'Toyota Corolla XRX',
         active: 'false',
         public: 'true',
+        specifications: '',
       },
       hasFilters: true,
     });
@@ -53,7 +54,7 @@ describe('administrative product filters', () => {
   it('ignores empty and invalid URL filters', () => {
     expect(parseAdminProductFilters({ search: ' ', active: 'invalid' })).toEqual({
       filters: {},
-      values: { search: '', active: '', public: '' },
+      values: { search: '', active: '', public: '', specifications: '' },
       hasFilters: false,
     });
   });
@@ -72,8 +73,8 @@ describe('administrative product filters', () => {
     expect(filters).toContain('name="public"');
     expect(filters).toContain('Limpar');
     expect(filters).not.toContain('Filtrar');
-    expect(page.indexOf("await requireRole('admin')")).toBeLessThan(
-      page.indexOf('loadAdminProducts(parsed.filters'),
+    expect(page.indexOf("await requireFeatureWrite23C('vehicle-administration')")).toBeLessThan(
+      page.indexOf('loadAdminProducts('),
     );
     expect(filters).not.toContain('supabase');
     expect(list).toContain('Editar');
@@ -94,11 +95,14 @@ describe('administrative product filters', () => {
     expect(form.indexOf('name="brand"')).toBeLessThan(form.indexOf('name="model"'));
     expect(form.indexOf('name="model"')).toBeLessThan(form.indexOf('name="version"'));
     expect(form.indexOf('name="isActive"')).toBeLessThan(form.indexOf('name="isPublic"'));
-    expect(newPage).toContain('<AdminProductForm');
+    expect(newPage).toContain("redirect('/admin/products?new=1')");
+    expect(newPage.indexOf("await requireFeatureWrite23C('vehicle-administration')")).toBeLessThan(
+      newPage.indexOf('redirect('),
+    );
     expect(editPage).toContain('<AdminProductForm');
-    expect(newPage).toContain('compact');
+    expect(source('../src/components/admin/admin-product-list.tsx')).toContain('initialNew');
     expect(editPage).toContain('compact');
-    expect(newPage).toContain('<div className="mt-5">');
+    expect(newPage).toContain('/admin/products?new=1');
     expect(editPage).toContain('<div className="mt-5">');
   });
 
@@ -129,7 +133,7 @@ describe('administrative product filters', () => {
     const page = source('../src/app/admin/products/page.tsx');
     const list = source('../src/components/admin/admin-product-list.tsx');
 
-    expect(shell).toContain('<ApplicationTopbar');
+    expect(shell).toContain('<AdminSidebar');
     expect(topbar).toContain('sticky top-0 z-40');
     expect(page).toContain('admin-catalog-page-header');
     expect(page).toContain('admin-catalog-toolbar');
@@ -137,8 +141,10 @@ describe('administrative product filters', () => {
     expect(page).toContain('admin-catalog-results');
     expect(list).toContain('admin-catalog-table-header');
     expect(list).toContain('admin-catalog-table-frame');
-    expect(list).toContain('admin-catalog-table-scroll overflow-x-auto');
-    expect(shell).toContain('lg:pt-0');
+    expect(list).toContain(
+      'admin-catalog-table-scroll min-w-0 w-full overflow-auto [scrollbar-gutter:stable]',
+    );
+    expect(shell).toContain('lg:flex lg:items-start');
     expect(css).toContain('grid-template-rows: auto auto minmax(0, 1fr)');
     expect(css).toContain('height: calc(100dvh - var(--admin-topbar-height))');
     expect(css).toContain('.admin-catalog-table-scroll');
@@ -159,6 +165,6 @@ describe('administrative product filters', () => {
     expect(list).not.toContain('productionYear');
     expect(list).toContain('Editar');
     expect(list).toContain('Duplicar');
-    expect(list).toContain('Especificações');
+    expect(list).toContain('title="Abrir ficha técnica"');
   });
 });

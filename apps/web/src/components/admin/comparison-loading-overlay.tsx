@@ -1,3 +1,4 @@
+import Image from 'next/image';
 export function ComparisonLoadingOverlay() {
   return (
     <div
@@ -11,6 +12,15 @@ export function ComparisonLoadingOverlay() {
           <div
             aria-hidden="true"
             className="absolute inset-0 animate-spin rounded-2xl border-2 border-[#9ABCC8] border-t-[#EF7732]"
+          />
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/icon_logo_official_whiteBG.svg"
+            alt=""
+            className="size-14 object-contain"
           />
         </div>
         <p className="text-sm font-medium text-[#1A1D21]">Carregando</p>

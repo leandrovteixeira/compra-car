@@ -29,14 +29,23 @@ export function AdminNav() {
                 </span>
                 <ul className="ml-3 grid gap-1 border-l border-border pl-2">
                   {item.children.map((child) => (
-                    <li key={child.href}>
-                      <Link
-                        href={child.href!}
-                        aria-current={activeHref === child.href ? 'page' : undefined}
-                        className={`block rounded-md px-2 py-2 text-[0.8125rem] focus-visible:outline-focus ${activeHref === child.href ? 'bg-selection font-semibold text-text-primary' : 'text-text-secondary hover:bg-surface-muted'}`}
-                      >
-                        {child.label}
-                      </Link>
+                    <li key={child.href ?? child.label}>
+                      {child.status === 'active' && child.href ? (
+                        <Link
+                          href={child.href}
+                          aria-current={activeHref === child.href ? 'page' : undefined}
+                          className={`block rounded-md px-2 py-2 text-[0.8125rem] focus-visible:outline-focus ${activeHref === child.href ? 'bg-selection font-semibold text-text-primary' : 'text-text-secondary hover:bg-surface-muted'}`}
+                        >
+                          {child.label}
+                        </Link>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="block px-2 py-2 text-[0.8125rem] text-text-muted"
+                        >
+                          {child.label} <span>Em breve</span>
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>

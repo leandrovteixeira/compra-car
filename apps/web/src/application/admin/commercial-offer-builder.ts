@@ -108,3 +108,7 @@ export async function executePolicyCombinationBatchCreation(
     };
   }
 }
+/** Display only; never changes the canonical commercial period. */
+export function formatCommercialOfferDate(value: string | null): string {
+  return value ? value.replace(/^(\d{4})-(\d{2})-(\d{2})$/u, '$3/$2/$1') : 'aberta';
+}

@@ -1,0 +1,31 @@
+{
+  "version": "PLANNER_V2_M41_POSTGRES_V1",
+  "isolated": true,
+  "paidCalls": 0,
+  "tests": [
+    "authority guard preserves original FOUND and ROW_COUNT",
+    "five brands support model and variant research without products or MY",
+    "legacy producer pinned V1/1, shared job fence",
+    "existing private active product and source opportunity use their real scope",
+    "legacy batch and pilot flags never inherit the new research contract",
+    "two workers cannot claim one job twice",
+    "producer replay preserves one job and one fence",
+    "source lease is fenced without treating freshness observations as work",
+    "rollback during reservation leaves no exposure or authorization",
+    "crash after reservation retains UNKNOWN, not zero",
+    "V2 authority prohibited by physical constraint",
+    "concurrent CAS has one winner",
+    "old producer rejected at all operational write boundaries",
+    "new producer cannot silently adopt an old execution or send",
+    "real claim and Consumer roots reject stale callers before inline work",
+    "stale source consumer cannot renew its lease",
+    "financial settlement survives epoch change without clearing UNKNOWN",
+    "terminal completion grants no new claim",
+    "rollback of authority transaction restores V1 epoch without erasing receipts",
+    "private CAS cannot be invoked by a service client",
+    "current protocol can create work, stale clients stay rejected",
+    "complete entity context/checkpoint contract preserves immutable scope"
+  ],
+  "migrationSha256": "5a7962517bc2a37438aac4efbfe8b0f86166ae46c9ff3e4c3b600be19a2a10c6",
+  "completedAt": "2026-12-31T20:23:02.717Z"
+}

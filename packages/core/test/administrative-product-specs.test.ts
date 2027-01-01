@@ -164,7 +164,7 @@ describe('administrative product specs', () => {
     expect(result.groups.find((group) => group.name === 'Dimensions')?.filled).toBe(1);
     expect(result.groups.flatMap((group) => group.fields)).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ kind: 'numeric', specId: '1', value: '4424' }),
+        expect.objectContaining({ kind: 'numeric', specId: '1', value: '4.424' }),
         expect.objectContaining({ kind: 'binary', specId: '4', present: true }),
         expect.objectContaining({
           kind: 'scale',

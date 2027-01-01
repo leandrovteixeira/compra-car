@@ -3,7 +3,7 @@ export const PLANNER_AUTHORITY_PROTOCOL = 'PLANNER_AUTHORITY_V1' as const;
 export type PlannerAuthority = 'V1' | 'DRAINING' | 'V2';
 export interface PlannerAuthorityToken {
   readonly protocol: typeof PLANNER_AUTHORITY_PROTOCOL;
-  readonly authority: Exclude<PlannerAuthority, 'DRAINING'>;
+  readonly authority: PlannerAuthority;
   readonly epoch: number;
 }
 
@@ -49,7 +49,7 @@ export interface PlannerAuthorityState {
 export function validatePlannerAuthorityToken(value: PlannerAuthorityToken): void {
   if (
     value.protocol !== PLANNER_AUTHORITY_PROTOCOL ||
-    !['V1', 'V2'].includes(value.authority) ||
+    !['V1', 'V2', 'DRAINING'].includes(value.authority) ||
     !Number.isSafeInteger(value.epoch) ||
     value.epoch < 1
   )
@@ -71,13 +71,19 @@ export function legacyPlannerAuthorityToken(): PlannerAuthorityToken {
 export function configuredPlannerAuthority(
   authority?: string,
   epoch?: string,
+  requireExplicit = false,
 ): PlannerAuthorityToken {
+  if (requireExplicit && (authority === undefined || epoch === undefined))
+    throw Error('PLANNER_AUTHORITY_CONFIGURATION_REQUIRED');
   if (authority === undefined && epoch === undefined) return legacyPlannerAuthorityToken();
-  if (!['V1', 'V2'].includes(authority ?? '') || !/^[1-9][0-9]{0,15}$/u.test(epoch ?? ''))
+  if (
+    !['V1', 'V2', 'DRAINING'].includes(authority ?? '') ||
+    !/^[1-9][0-9]{0,15}$/u.test(epoch ?? '')
+  )
     throw Error('PLANNER_AUTHORITY_CONFIGURATION_INVALID');
   const token: PlannerAuthorityToken = {
     protocol: PLANNER_AUTHORITY_PROTOCOL,
-    authority: authority as 'V1' | 'V2',
+    authority: authority as PlannerAuthority,
     epoch: Number(epoch),
   };
   validatePlannerAuthorityToken(token);

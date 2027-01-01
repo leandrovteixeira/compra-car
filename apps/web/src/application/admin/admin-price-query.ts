@@ -7,6 +7,7 @@ export interface AdminPriceQuery {
 }
 
 export type AdminPriceStatusFilter =
+  | 'reference'
   | 'current'
   | 'future'
   | 'expired'
@@ -42,6 +43,7 @@ export function parseAdminPriceSort(query: AdminPriceQuery) {
 }
 
 const STATUSES: readonly AdminPriceStatusFilter[] = [
+  'reference',
   'current',
   'expired',
   'future',
@@ -53,6 +55,6 @@ export function parseAdminPriceFilters(query: AdminPriceQuery): AdminPriceFilter
   const statusValue = first(query.status);
   return {
     search: first(query.search)?.trim() ?? '',
-    status: STATUSES.find((candidate) => candidate === statusValue) ?? 'current',
+    status: STATUSES.find((candidate) => candidate === statusValue) ?? 'reference',
   };
 }

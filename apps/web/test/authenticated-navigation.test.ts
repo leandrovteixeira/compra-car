@@ -30,13 +30,19 @@ describe('authenticated navigation', () => {
 
     expect(navigation.areaLabel).toBe('Área do vendedor');
     expect(navigation.roleLabel).toBe('Vendedor');
-    expect(navigation.localLinks).toEqual([{ href: '/invite-requests', label: 'Convidar alguém' }]);
+    expect(navigation.localLinks).toEqual([
+      { href: '/ver-modelo', label: 'Ver Modelo' },
+      { href: '/', label: 'Comparar Modelos' },
+    ]);
   });
 
   it('shows the admin link in the seller area for an active admin', () => {
     const navigation = getAuthenticatedNavigationModel(adminProfile, 'seller');
 
-    expect(navigation.localLinks).toEqual([{ href: '/invite-requests', label: 'Convidar alguém' }]);
+    expect(navigation.localLinks).toEqual([
+      { href: '/ver-modelo', label: 'Ver Modelo' },
+      { href: '/', label: 'Comparar Modelos' },
+    ]);
     expect(navigation.roleLabel).toBe('Administrador');
   });
 
@@ -55,7 +61,10 @@ describe('authenticated navigation', () => {
 
     expect(
       getAuthenticatedNavigationModel(profileWithUntrustedMetadata, 'seller').localLinks,
-    ).toEqual([{ href: '/invite-requests', label: 'Convidar alguém' }]);
+    ).toEqual([
+      { href: '/ver-modelo', label: 'Ver Modelo' },
+      { href: '/', label: 'Comparar Modelos' },
+    ]);
   });
 
   it('uses the shared component in both layouts and binds the existing logout action', () => {
@@ -81,7 +90,9 @@ describe('authenticated navigation', () => {
     expect(logoutControlSource).toContain("import { logout } from '../app/actions/auth'");
     expect(logoutControlSource).toContain('action={logout}');
     expect(logoutControlSource).toContain('Sair');
-    expect(sellerLayoutSource).toContain('<AppAuthenticatedNavigation area="seller"');
+    expect(sellerLayoutSource).toContain('<AdminSidebar');
+    expect(sellerLayoutSource).toContain('getAccountTier()');
+    expect(sellerLayoutSource).toContain('logoutAction={logout}');
     expect(adminLayoutSource).toContain('profile={profile}');
   });
 
@@ -100,9 +111,9 @@ describe('authenticated navigation', () => {
     expect(switcher).toContain('getAvailableContexts(profile)');
     expect(switcher).toContain("aria-current={context.area === area ? 'page' : undefined}");
     expect(topbar).toContain('<BrandSlot');
-    expect(topbar).toContain('<ContextSwitcher');
+    expect(topbar).toContain('ml-auto');
     expect(topbar).toContain('<UserMenu');
-    expect(userMenu).toContain('Menu do usuário');
+    expect(userMenu).toContain('getAccountMenuItems');
     expect(userMenu).toContain('<LogoutControl');
   });
 
@@ -112,15 +123,17 @@ describe('authenticated navigation', () => {
     const brand = source('../src/components/brand-slot.tsx');
     const switcher = source('../src/components/context-switcher.tsx');
 
-    expect(topbar).toContain('grid-cols-[auto_minmax(0,1fr)_auto_auto]');
-    expect(topbar).toContain('min-[23rem]:gap-1.5');
-    expect(topbar).toContain('shrink-0 justify-self-end');
-    expect(brand).toContain('className="sm:hidden"');
+    expect(topbar).toContain('flex h-full w-full max-w-[100rem]');
+    expect(topbar).toContain('gap-2 px-3 sm:gap-4');
+    expect(topbar).toContain('ml-auto');
+    expect(brand).toContain('touch-target inline-flex h-8 shrink-0');
     expect(switcher).toContain('shrink-0');
     expect(switcher).toContain('min-[23rem]:px-2');
-    expect(navigation).toContain('aria-label="Mais"');
-    expect(navigation).toContain('min-[28rem]:hidden');
-    expect(navigation).toContain('relative shrink-0 sm:hidden');
+    expect(navigation).toContain('<ApplicationTopbar');
+    const sidebar = source('../src/components/admin/admin-sidebar.tsx');
+    expect(sidebar).toContain('<MobileNavigation');
+    expect(sidebar).toContain('getSidebarNavigation(tier)');
+    expect(sidebar).toContain('<UserMenu');
     expect(navigation).not.toMatch(/<summary[^>]*absolute/s);
   });
 });

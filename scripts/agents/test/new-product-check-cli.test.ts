@@ -45,7 +45,13 @@ describe('CLI and local reports', () => {
     const files = await readdir(directory);
     expect(files).toHaveLength(2);
     const json = JSON.parse(
-      await readFile(join(directory, files.find((file) => file.endsWith('.json'))!), 'utf8'),
+      await readFile(
+        join(
+          directory,
+          files.find((file) => file.endsWith('.json'))!,
+        ),
+        'utf8',
+      ),
     );
     expect(json.schemaVersion).toBe('20C.1');
     expect(json.candidates).toHaveLength(21);
@@ -188,27 +194,27 @@ describe('CLI and local reports', () => {
     expect(json.matchedCandidates).toHaveLength(13);
     const match = json.matchedCandidates.find(
       (m: { candidate: { officialVersionLabel: string } }) =>
-        m.candidate.officialVersionLabel === 'COMMANDER LONGITUDE T270 7L',
+        m.candidate.officialVersionLabel === 'LONGITUDE T270 7L',
     );
     expect(match.matchedMmvIdentities).toHaveLength(1);
     expect(match.matchedMmvIdentities[0].productRows).toHaveLength(4);
     expect(match.matchedMmvIdentities[0].productRows.map((p: { id: string }) => p.id)).toEqual([
       '960',
-      '996',
       '1064',
+      '996',
       '1128',
     ]);
     expect(match.candidate.modelYear).toBe(2027);
     expect(result.findings.every((f) => f.type === 'NEW_MODEL')).toBe(true);
-    const block = md.split('### Jeep Commander COMMANDER LONGITUDE T270 7L')[1]!.split('### ')[0]!;
+    const block = md.split('### Jeep Commander LONGITUDE T270 7L')[1]!.split('### ')[0]!;
     expect(block).toContain('MMV correspondences:');
     expect(block).toContain('Jeep Commander / Longitude 1.3 TGDI AT');
     expect(block).toContain('Associated product rows');
     for (const text of [
-      '960 / 2025/2025',
-      '996 / 2025/2026',
-      '1064 / 2026/2026',
-      '1128 / 2026/2027',
+      '960 / 2025 / Active: true / Public: false',
+      '996 / 2026 / Active: true / Public: false',
+      '1064 / 2026 / Active: true / Public: false',
+      '1128 / 2027 / Active: true / Public: false',
     ])
       expect(block).toContain(text);
     expect(block).not.toContain('unresolved identities');
@@ -298,13 +304,7 @@ describe('CLI and local reports', () => {
       marketModel: null,
     });
     expect(() =>
-      parseAgentArguments([
-        '--brand',
-        'Kia',
-        '--provider',
-        'fixture',
-        '--market-reconcile',
-      ]),
+      parseAgentArguments(['--brand', 'Kia', '--provider', 'fixture', '--market-reconcile']),
     ).toThrow();
     expect(
       parseAgentArguments([
@@ -318,14 +318,7 @@ describe('CLI and local reports', () => {
       ]),
     ).toMatchObject({ marketReconcile: true, marketModel: 'Niro' });
     expect(() =>
-      parseAgentArguments([
-        '--brand',
-        'Kia',
-        '--provider',
-        'openai',
-        '--market-model',
-        'Niro',
-      ]),
+      parseAgentArguments(['--brand', 'Kia', '--provider', 'openai', '--market-model', 'Niro']),
     ).toThrow();
   });
 

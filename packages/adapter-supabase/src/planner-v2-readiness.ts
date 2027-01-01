@@ -30,6 +30,12 @@ export class PlannerV2ReadinessAdapter {
   materialize(obligation: string, revision: number) {
     return this.call('qa_planner_v2_materialize', { p_id: obligation, p_revision: revision });
   }
+  async ready(): Promise<readonly { id: string; revision: number }[]> {
+    const receipt = await this.call('qa_planner_v2_next_ready', {});
+    if (!Array.isArray(receipt.targets) || receipt.targets.length > 1)
+      throw Error('V2_READY_RECEIPT_INVALID');
+    return receipt.targets as { id: string; revision: number }[];
+  }
   claim(worker: PlannerV2WorkerIdentity) {
     return this.call('qa_planner_v2_claim', { p_boot: worker.boot, p_commit: worker.commit });
   }

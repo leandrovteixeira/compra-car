@@ -12,32 +12,31 @@ describe('admin foundation', () => {
   it('keeps server-side admin authorization at the persistent layout boundary', () => {
     const layout = source('../src/app/admin/layout.tsx');
 
-    expect(layout).toContain("await requireRole('admin')");
+    expect(layout).toContain('await requireActiveProfile()');
+    expect(layout).toContain('await getAccountTier()');
     expect(layout).toContain('<AdminShell');
     expect(layout).not.toContain('user_metadata');
   });
 
   it('publishes active admin modules from one navigation definition', () => {
-    expect(adminNavigationItems.filter((item) => item.status === 'active')).toEqual([
-      { href: '/admin', label: 'Visão geral', status: 'active' },
-      { href: '/admin/products', label: 'Veículos', status: 'active' },
-      { href: '/admin/prices', label: 'Preços públicos', status: 'active' },
-      { href: '/admin/prices/input', label: 'Criar preços', status: 'active' },
-      { href: '/admin/prices/policies/input', label: 'Criar políticas', status: 'active' },
-      {
-        label: 'Importações',
-        status: 'active',
-        children: [
-          { href: '/admin/imports', label: 'Cartas comerciais', status: 'active' },
-          {
-            href: '/admin/imports/structured-policies',
-            label: 'Políticas estruturadas (Excel)',
-            status: 'active',
-          },
-        ],
-      },
-      { href: '/admin/agents', label: 'Agentes', status: 'active' },
-      { href: '/admin/users', label: 'Usuários', status: 'active' },
+    const leaves = adminNavigationItems.flatMap((item) => item.children ?? [item]);
+    expect(leaves.filter((item) => item.status === 'active').map((item) => item.href)).toEqual([
+      '/admin',
+      '/admin/products',
+      '/admin/ver-ficha-tecnica',
+      '/admin/comparar-modelos',
+      '/admin/comparar-especificacoes',
+      '/admin/prices',
+      '/admin/prices/list',
+      '/admin/prices/input',
+      '/admin/prices/policies/input',
+      '/admin/prices/policies/current',
+      '/admin/news',
+      '/admin/agents',
+      '/admin/agents/inbox',
+      '/admin/agents/flight-control',
+      '/admin/users',
+      '/admin/imports',
     ]);
   });
 
@@ -47,7 +46,7 @@ describe('admin foundation', () => {
       .map((item) => item.label);
     const navigation = source('../src/components/admin/admin-nav.tsx');
 
-    expect(plannedLabels).toEqual(['Equipamentos', 'Categorias', 'Marcas', 'Configurações']);
+    expect(plannedLabels).toEqual(['Educação', 'Chat', 'Conta']);
     expect(navigation).toContain('aria-disabled="true"');
     expect(navigation).toContain('Em breve');
   });
@@ -65,8 +64,10 @@ describe('admin foundation', () => {
   it('keeps the sidebar contextual and moves account controls to the shared topbar', () => {
     const shell = source('../src/components/admin/admin-shell.tsx');
 
-    expect(shell).toContain('<ApplicationTopbar');
-    expect(shell).toContain('<AdminNav');
+    expect(shell).toContain('<AdminSidebar');
+    expect(source('../src/components/admin/admin-sidebar.tsx')).toContain(
+      'getSidebarNavigation(tier)',
+    );
     expect(shell).not.toContain('Painel administrativo');
     expect(shell).not.toContain('AdminAccount');
     expect(shell).not.toContain('overflow-y-auto');
@@ -75,13 +76,14 @@ describe('admin foundation', () => {
   it('loads products only after explicit admin authorization and links to creation', () => {
     const page = source('../src/app/admin/products/page.tsx');
 
-    expect(page.indexOf("await requireRole('admin')")).toBeLessThan(
-      page.indexOf('await loadAdminProducts(parsed.filters'),
+    expect(page.indexOf("await requireFeatureWrite23C('vehicle-administration')")).toBeLessThan(
+      page.indexOf('loadAdminProducts('),
     );
-    expect(page).toContain('title="Veículos"');
-    expect(page).toContain('Novo veículo');
-    expect(page).toContain('href="/admin/products/new"');
-    expect(page).toContain('<AdminProductList products={result.data}');
+    expect(page).toContain('title="Cadastro de Modelos"');
+    expect(source('../src/components/admin/admin-product-list.tsx')).toContain('NOVO VEÍCULO');
+    expect(page).toContain("params.new === '1'");
+    expect(page).toContain('<AdminProductList');
+    expect(page).toContain('products={result.data}');
     expect(page).toContain('Nenhum veículo cadastrado');
     expect(page).toContain('<AdminProductError');
     expect(page).not.toContain("'use client'");
@@ -102,20 +104,22 @@ describe('admin foundation', () => {
     const page = source('../src/app/admin/products/new/page.tsx');
     const form = source('../src/components/admin/admin-product-form.tsx');
 
-    expect(page).toContain("await requireRole('admin')");
-    expect(page).toContain('<AdminProductForm');
+    expect(page).toContain("await requireFeatureWrite23C('vehicle-administration')");
+    expect(page).toContain("redirect('/admin/products?new=1')");
+    expect(page.indexOf("await requireFeatureWrite23C('vehicle-administration')")).toBeLessThan(
+      page.indexOf('redirect('),
+    );
     for (const field of [
       'name="brand"',
       'name="model"',
       'name="version"',
       'name="modelYear"',
-      'name="productionYear"',
       'name="isActive"',
       'name="isPublic"',
     ]) {
       expect(form).toContain(field);
     }
-    expect(form).toContain('href="/admin/products"');
+    expect(form).not.toContain('name="productionYear"');
     expect(form).toContain('Veículo cadastrado com sucesso.');
     expect(form).toContain('Cadastrar equipamentos');
     expect(form).toContain('Editar veículo');

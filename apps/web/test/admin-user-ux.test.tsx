@@ -67,7 +67,7 @@ describe('admin user UX', () => {
 
     expect(list).toContain("if (user.profileState !== 'valid')");
     expect(list.indexOf('adminUserProfileStateLabel(user.profileState)')).toBeLessThan(
-      list.indexOf('adminUserRoleLabel(user.role)'),
+      list.indexOf('accessTierLabel(user)'),
     );
     expect(warning).toBe(profileState === 'missing' ? 'Perfil ausente' : 'Perfil inválido');
   });

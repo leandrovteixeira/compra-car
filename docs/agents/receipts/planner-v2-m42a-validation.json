@@ -1,0 +1,32 @@
+{
+  "version": "PLANNER_V2_M42A_VALIDATION_V1",
+  "node": "24.18.0",
+  "declaredNode": "22.x",
+  "pnpm": "10.34.5",
+  "postgresM42A": {"passed": 17, "isolated": true, "providerCalls": 0},
+  "postgresM41Regression": {"passed": 22, "isolated": true, "providerCalls": 0},
+  "adapterTests": {"passed": 2},
+  "typecheck": {"passed": true, "tasks": 9},
+  "build": {"passed": true, "tasks": 1},
+  "lint": {"passed": false, "existingErrors": 7, "scope": "core baseline"},
+  "test": {"passed": false, "existingFailures": 9, "corePassed": 1746, "coreTotal": 1755, "remainingPackagesSkippedByTurboFailure": true},
+  "formatCheck": {"passed": false, "existingFiles": 399, "temporarySnapshotRemoved": true},
+  "scopedLint": {"passed": true},
+  "scopedFormat": {"passed": true},
+  "gitDiffCheck": {"passed": true},
+  "legacyChanges": 0,
+  "newOperationalV2Jobs": 0,
+  "newOperationalV2Reservations": 0,
+  "newOperationalV2Sends": 0,
+  "qaReadinessRollback": "PASS_IN_TRANSACTION_THEN_ROLLED_BACK",
+  "productionModified": false,
+  "cutoverExecuted": false,
+  "m42bVerdict": "NO_GO",
+  "limits": [
+    "Paid builders and other execution contracts are not certified by zero-provider tests.",
+    "Existing V1 execution leases are not automatically adopted.",
+    "V2 adapter is prepared; no service imports it at runtime.",
+    "Real V1 PAID_PREFLIGHT timeout 57014 observed at 2026-12-31T22:00:19.392Z.",
+    "Consumer Railway verifier remains ACTIVE without first result; actual completed job is independent evidence."
+  ]
+}

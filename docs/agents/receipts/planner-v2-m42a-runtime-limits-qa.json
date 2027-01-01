@@ -1,0 +1,1615 @@
+{
+  "version": "M42A_RUNTIME_LIMITS_V1",
+  "webHealth": {
+    "url": "https://compra-carqa.up.railway.app/api/health",
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "workerLogs": {
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production"
+    },
+    "range": {
+      "start": "2026-12-31T21:58:20.000Z",
+      "end": "2026-12-31T22:12:14.741Z"
+    },
+    "resultType": "rows",
+    "warnings": [],
+    "rows": {
+      "columns": [
+        {
+          "name": "timestamp",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "2026-12-31 22:00:19.392",
+          "[agent-worker] loop error Error: AGENT_JOB_CLAIM_FAILED sqlstate=57014 stage=PAID_PREFLIGHT reason=STATEMENT_TIMEOUT durationMs=8177"
+        ]
+      ],
+      "olderCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI1YTI2NGYxNC00ZDViLTQ2NWQtYTMyNy0zMjYwN2RjYjY5OGUiLCJ0IjoiMjAyNi0xMi0zMSAyMjowMDoxOS4zOTIiLCJrIjoiMjM0ODI2OTgxMTIifQ",
+      "newerCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI1YTI2NGYxNC00ZDViLTQ2NWQtYTMyNy0zMjYwN2RjYjY5OGUiLCJ0IjoiMjAyNi0xMi0zMSAyMjowMDoxOS4zOTIiLCJrIjoiMjM0ODI2OTgxMTIifQ",
+      "hasMore": {
+        "older": false,
+        "newer": false
+      }
+    }
+  },
+  "consumerVerifier": {
+    "id": "5b962e94-99c2-4434-9e1f-97a0d3b63509",
+    "status": "ACTIVE_NO_FIRST_RESULT",
+    "passed": false
+  },
+  "securityAdvisorsScoped": [
+    {
+      "name": "rls_enabled_no_policy",
+      "title": "RLS Enabled No Policy",
+      "level": "INFO",
+      "facing": "EXTERNAL",
+      "categories": [
+        "SECURITY"
+      ],
+      "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+      "count": 172,
+      "findings": [
+        {
+          "detail": "Table \\`bootsy_authority.control\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "control",
+            "type": "table",
+            "schema": "bootsy_authority"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_authority.execution_fences\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "execution_fences",
+            "type": "table",
+            "schema": "bootsy_authority"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_authority.root_fences\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "root_fences",
+            "type": "table",
+            "schema": "bootsy_authority"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_authority.transitions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "transitions",
+            "type": "table",
+            "schema": "bootsy_authority"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.compatibility_revisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "compatibility_revisions",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.dispatch_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "dispatch_receipts",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.entity_clock\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "entity_clock",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.job_bindings\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "job_bindings",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.job_leases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "job_leases",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_control\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_control",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_evaluations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_evaluations",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_event_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_event_receipts",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_frames\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_frames",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_history\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_history",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_projections\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_projections",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_scope_exemptions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_scope_exemptions",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.ledger_stage\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "ledger_stage",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.obligations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "obligations",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.outbox\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "outbox",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.shadow_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "shadow_receipts",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.source_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "source_state",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`bootsy_planner_v2.sources\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "sources",
+            "type": "table",
+            "schema": "bootsy_planner_v2"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.account_access_audit\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "account_access_audit",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_ai_usage_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_ai_usage_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_cost_policies\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_cost_policies",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_decision_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_decision_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_dependency_edges\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_dependency_edges",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_dependency_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_dependency_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_dependency_nodes\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_dependency_nodes",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_engineering_run_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_engineering_run_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_evidence\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_evidence",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_finding_semantic_hints\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_finding_semantic_hints",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_findings\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_findings",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_fipe_mapping_candidates\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_fipe_mapping_candidates",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_fipe_model_year_candidates\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_fipe_model_year_candidates",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_fipe_valuation_history\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_fipe_valuation_history",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_handoff_observations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_handoff_observations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_handoff_tasks\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_handoff_tasks",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_jobs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_jobs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_mmv_identity_reviews\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_mmv_identity_reviews",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_mmv_launch_watch\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_mmv_launch_watch",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_my_benchmark_results\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_my_benchmark_results",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_operator_mmv_links\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_operator_mmv_links",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_operator_spec_value_bindings\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_operator_spec_value_bindings",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_pbev_source_observations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_pbev_source_observations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_price_observations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_price_observations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_review_cases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_review_cases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_reviews\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_reviews",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_runs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_runs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_source_change_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_source_change_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_source_snapshots\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_source_snapshots",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_alias_auto_applications\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_alias_auto_applications",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_carryover_applications\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_carryover_applications",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_coverage\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_coverage",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_documents\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_documents",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_observations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_observations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_selected_values\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_selected_values",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_source_validities\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_source_validities",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_source_validity_decisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_source_validity_decisions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spec_validity_changes\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spec_validity_changes",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spend_budgets\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spend_budgets",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.agent_spend_reservations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "agent_spend_reservations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.brand_aliases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "brand_aliases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.brand_connector_targets\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "brand_connector_targets",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.brand_connectors\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "brand_connectors",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.brand_identities\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "brand_identities",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.catalog_mmv_fipe_mappings\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "catalog_mmv_fipe_mappings",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.catalog_mmv_model_years\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "catalog_mmv_model_years",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.catalog_mmvs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "catalog_mmvs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.catalog_models\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "catalog_models",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_offer_policies\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_offer_policies",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_offers\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_offers",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_policies\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_policies",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_policy_accumulator_items\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_policy_accumulator_items",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_policy_accumulator_values\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_policy_accumulator_values",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_policy_accumulators\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_policy_accumulators",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.commercial_policy_applications\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "commercial_policy_applications",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.financial_parameter_sets\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "financial_parameter_sets",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.fipe_reference_months\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "fipe_reference_months",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.fipe_reference_values\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "fipe_reference_values",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.fipe_vehicle_models\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "fipe_vehicle_models",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.mmv_aliases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "mmv_aliases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.price_identity_reconciliation_cache\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "price_identity_reconciliation_cache",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.price_offer_import_rows\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "price_offer_import_rows",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.price_offer_imports\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "price_offer_imports",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.price_offers_staging\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "price_offers_staging",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_audit_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_audit_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_batches\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_batches",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_documents\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_documents",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_processing_artifact_dependencies\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_processing_artifact_dependencies",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_processing_artifacts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_processing_artifacts",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_processing_jobs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_processing_jobs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_row_outputs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_row_outputs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_row_reviews\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_row_reviews",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.pricing_import_rows\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "pricing_import_rows",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_fipe_map\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_fipe_map",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_fipe_values\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_fipe_values",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_price_offers\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_price_offers",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_public_prices\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_public_prices",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_specs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_specs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.product_specs_matrix_staging\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "product_specs_matrix_staging",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.products\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "products",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.products_active_backup\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "products_active_backup",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_agent_spend_evidence\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_agent_spend_evidence",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_budget_admission_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_budget_admission_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_budget_overage_evidence\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_budget_overage_evidence",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_budget_policy\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_budget_policy",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_canonical_identity_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_canonical_identity_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_canonical_model_aliases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_canonical_model_aliases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_canonical_model_checks\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_canonical_model_checks",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_canonical_run_progress\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_canonical_run_progress",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_commercial_artifacts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_commercial_artifacts",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_commercial_evidence\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_commercial_evidence",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_commercial_price_proofs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_commercial_price_proofs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_execution_authorizations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_execution_authorizations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_execution_policy_revisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_execution_policy_revisions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_financial_baseline\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_financial_baseline",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_legacy_mmv_dependency_checks\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_legacy_mmv_dependency_checks",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_legacy_mmv_dirty_brands\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_legacy_mmv_dirty_brands",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_legacy_mmv_reconciliations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_legacy_mmv_reconciliations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_mmv_resolution_decisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_mmv_resolution_decisions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_openai_agent_key_registry\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_openai_agent_key_registry",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_openai_cost_daily\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_openai_cost_daily",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_openai_send_decisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_openai_send_decisions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_openai_usage_minute\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_openai_usage_minute",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_price_chain_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_price_chain_state",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_price_my_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_price_my_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_price_my_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_price_my_state",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_review_archive_batches\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_review_archive_batches",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_review_archive_entries\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_review_archive_entries",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_review_assessment_contexts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_review_assessment_contexts",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_review_readiness\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_review_readiness",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_review_readiness_events\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_review_readiness_events",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_runtime_identity_exclusions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_runtime_identity_exclusions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_runtime_job_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_runtime_job_state",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_runtime_preflight_cursor\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_runtime_preflight_cursor",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_runtime_target_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_runtime_target_state",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_runtime_worker_capabilities\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_runtime_worker_capabilities",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_s28e_windows\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_s28e_windows",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_supervised_price_permits\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_supervised_price_permits",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.qa_watcher_scheduler_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "qa_watcher_scheduler_receipts",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.registrations\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "registrations",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.registrations_staging\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "registrations_staging",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_constraint_groups\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_constraint_groups",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_constraint_members\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_constraint_members",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_extraction_rules\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_extraction_rules",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_field_aliases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_field_aliases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_scale_families\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_scale_families",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_scale_family_options\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_scale_family_options",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.spec_scale_option_aliases\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "spec_scale_option_aliases",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.specs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "specs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.specs_category_staging\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "specs_category_staging",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.specs_import_staging\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "specs_import_staging",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.unit_conversions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "unit_conversions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_ai_revision_jobs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_ai_revision_jobs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_article_images\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_article_images",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_article_revisions\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_article_revisions",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_articles\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_articles",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_batch_items\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_batch_items",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_batches\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_batches",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_candidate_evidence\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_candidate_evidence",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_candidates\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_candidates",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_feed_items\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_feed_items",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_hints\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_hints",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_intelligence_candidates\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_intelligence_candidates",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_intelligence_receipts\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_intelligence_receipts",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_intelligence_reviews\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_intelligence_reviews",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_intelligence_units\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_intelligence_units",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_media_pilot_20261103\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_media_pilot_20261103",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_schedule_jobs\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_schedule_jobs",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_source_state\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_source_state",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        },
+        {
+          "detail": "Table \\`public.watcher_sources\\` has RLS enabled, but no policies exist",
+          "metadata": {
+            "name": "watcher_sources",
+            "type": "table",
+            "schema": "public"
+          },
+          "observed_at": "2026-12-31T22:05:34.035Z"
+        }
+      ]
+    }
+  ]
+}

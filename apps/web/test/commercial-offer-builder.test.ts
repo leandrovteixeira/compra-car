@@ -8,10 +8,10 @@ describe('commercial offer builder UI', () => {
     const page = source('../src/app/admin/prices/offers/page.tsx');
     const action = source('../src/app/admin/prices/offers/actions.ts');
     const service = source('../src/server/commercial-offer-builder-service.ts');
-    expect(page).toContain("await requireRole('admin')");
+    expect(page).toContain("await requireFeatureWrite23C('price-administration')");
     expect(page).not.toContain('supabase');
     expect(action).toContain("'use server'");
-    expect(service).toContain("requireRole('admin')");
+    expect(service).toContain("requireFeatureIdentity23C('price-administration', 'write')");
     expect(service).toContain('randomUUID');
   });
   it('renders the deterministic matrix and submits one atomic batch', () => {
@@ -22,7 +22,7 @@ describe('commercial offer builder UI', () => {
     expect(ui).toContain('Conflito');
     expect(ui).toContain('Salvar ofertas');
     expect(ui).toContain('periodEnd, periodKind');
-    expect(ui).toContain("draft.validTo ?? 'aberta'");
+    expect(ui).toContain('formatDateBR(draft.validTo)');
     expect(ui).toContain('min-w-[64rem]');
     expect(ui).toContain('align-middle');
     expect(ui).toContain('data-offer-kind="existing"');

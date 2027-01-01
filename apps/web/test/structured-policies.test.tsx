@@ -21,7 +21,7 @@ const { guard, persist, catalogRead } = vi.hoisted(() => ({
     throw new Error('Persistence forbidden');
   }),
 }));
-vi.mock('@/auth/authorization', () => ({ requireRole: guard }));
+vi.mock('@/auth/account-tier-server', () => ({ requireFeatureWrite23C: guard }));
 vi.mock('@compra-car/adapter-supabase', () => ({
   LegacySupabaseAdapter: class {
     listCommercialResolutionProducts = catalogRead;
@@ -194,9 +194,11 @@ describe('structured policies upload and preview', () => {
 
   it('renders both submenu children and preserves the PDF destination', () => {
     const html = renderToStaticMarkup(createElement(AdminNav));
-    expect(html).toContain('Cartas comerciais');
+    expect(html).toContain('Importações');
     expect(html).toContain('href="/admin/imports"');
-    expect(html).toContain('Políticas estruturadas (Excel)');
+    expect(html).not.toContain('href="undefined"');
+    expect(html).toContain('Análise de TPVA');
+    expect(html).toContain('aria-disabled="true"');
     expect(html).toContain('aria-current="page"');
     const pdf = readFileSync(new URL('../src/app/admin/imports/page.tsx', import.meta.url), 'utf8');
     expect(pdf).toContain('loadAdminImportBatches(query)');
@@ -205,7 +207,7 @@ describe('structured policies upload and preview', () => {
 
   it('renders the guarded initial upload without empty preview or publication action', async () => {
     const html = renderToStaticMarkup(await StructuredPoliciesPage());
-    expect(guard).toHaveBeenCalledWith('admin');
+    expect(guard).toHaveBeenCalledWith('settings');
     expect(html).toContain('type="file"');
     expect(html).toContain('Validar estrutura');
     expect(html).not.toContain('<table');

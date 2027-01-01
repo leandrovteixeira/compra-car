@@ -137,20 +137,24 @@ describe('admin manual price batch', () => {
   });
 
   it('keeps the protected server-rendered route and interactive accessible responsive grid', () => {
-    const page = source('../src/app/admin/prices/input/page.tsx');
+    const page =
+      source('../src/app/admin/prices/input/page.tsx') +
+      source('../src/components/admin/admin-navigation.ts');
     const action = source('../src/app/admin/prices/input/actions.ts');
     const grid = source('../src/components/admin/admin-price-batch-grid.tsx');
-    const listPage = source('../src/app/admin/prices/page.tsx');
+    const listPage =
+      source('../src/app/admin/prices/page.tsx') +
+      source('../src/components/admin/admin-navigation.ts');
     const adapter = source(
       '../../../packages/adapter-supabase/src/manual-price-batch-supabase-adapter.ts',
     );
 
-    expect(page).toContain("await requireRole('admin')");
+    expect(page).toContain("await requireFeatureWrite23C('price-administration')");
     expect(page).toContain('<AdminPriceBatchGrid');
-    expect(page).toContain('href="/admin/prices"');
+    expect(page).toContain("href: '/admin/prices'");
     expect(page).not.toContain('supabase');
     expect(action).toContain("'use server'");
-    expect(listPage).toContain('href="/admin/prices/input"');
+    expect(listPage).toContain("href: '/admin/prices/input'");
     expect(grid).toContain("'use client'");
     expect(grid).toContain('rows: [EMPTY_MANUAL_PRICE_BATCH_ROW]');
     expect(grid).toContain('next.push(newEmptyRow');
@@ -162,7 +166,8 @@ describe('admin manual price batch', () => {
     expect(grid).not.toContain('admin-table-header');
     expect(grid).toContain('aria-live="polite"');
     expect(grid).toContain('Salvar preços');
-    expect(action).toContain('JSON.parse(JSON.stringify(result))');
+    expect(action).toContain('return {');
+    expect(action).toContain('batchId:String(payload.batchId)');
     expect(grid).toContain('type="date"');
     expect(grid).toContain('inputMode="decimal"');
     expect(grid).toContain('formatPtBrMoneyInput');

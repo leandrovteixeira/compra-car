@@ -152,7 +152,7 @@ describe('administrative product editing', () => {
     expect(page).toContain('initialValues={values}');
     expect(page).toContain('mode="edit"');
     expect(form).toContain("'Salvar alterações'");
-    expect(form).toContain('disabled={pending}');
+    expect(form).toContain('disabled={pending || !canonicalReady}');
     expect(form).toContain('role="status"');
     expect(form).toContain('href={`/admin/products/${productId}/edit`}');
     expect(list).toContain("start(product, 'edit')");

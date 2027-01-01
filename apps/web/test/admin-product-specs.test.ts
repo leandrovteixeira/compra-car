@@ -160,22 +160,23 @@ describe('admin product specs UI state', () => {
     const edit = source('../src/app/admin/products/[id]/edit/page.tsx');
     const form = source('../src/components/admin/admin-product-form.tsx');
 
-    expect(page).toContain("await requireRole('admin')");
+    expect(page).toContain("await requireFeatureWrite23C('vehicle-administration')");
     expect(page).toContain('if (!vehicle) notFound()');
-    expect(page).toContain('title="Especificações e equipamentos"');
+    expect(page).toContain('<AdminProductSpecsEditor');
+    expect(editor).toContain('Especificação');
     expect(editor).toContain('placeholder="Buscar especificações..."');
-    expect(page).toContain('sticky');
+    expect(editor).toContain('sticky');
     expect(editor).toContain('bg-[#DCE8ED]');
     expect(editor).toContain('bg-[#EAF1F4]');
     expect(editor).toContain('bg-[#F8FAFB]');
-    expect(editor).toContain('grid-cols-[minmax(15rem,1fr)_minmax(15rem,24rem)_14rem]');
+    expect(editor).toContain('grid-cols-[minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)]');
     expect(editor).toContain('<AdminSpecDropdown');
     expect(editor).toContain("value: 'unknown', label: 'Não informado'");
-    expect(editor).toContain("value: 'present', label: 'Presente'");
-    expect(editor).toContain("value: 'absent', label: 'Ausente'");
+    expect(editor).toContain("value: 'available', label: 'Disponível'");
+    expect(editor).toMatch(/value:\s*'not_available',\s*label:\s*'Indisponível'/);
     expect(editor).toContain('field.options.map((option)');
     expect(editor).toContain('formatNumericForDisplay');
-    expect(editor).toContain("field.kind === 'numeric' ? field.unit : '—'");
+    expect(editor).toContain("field.kind === 'numeric' ? displayUnit(field.unit) : '—'");
     expect(editor).toContain('Descartar');
     expect(editor).not.toContain('window.alert');
     expect(list).toContain('href={`/admin/products/${product.id}/specs`}');
@@ -185,8 +186,8 @@ describe('admin product specs UI state', () => {
 
   it('uses a single editable value column with a passive unit label', () => {
     const editor = source('../src/components/admin/admin-product-specs-editor.tsx');
-    expect(editor).toContain('minmax(15rem,1fr)_minmax(15rem,24rem)_14rem');
-    expect(editor).toContain("field.kind === 'numeric' ? field.unit : '—'");
+    expect(editor).toContain('minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)');
+    expect(editor).toContain("field.kind === 'numeric' ? displayUnit(field.unit) : '—'");
   });
 
   it('preserves local state on save failure and replaces it only on success', () => {

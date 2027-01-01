@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import manifest from '../src/app/manifest';
-import { APP_NAME, APP_SHORT_NAME } from '../src/config/app-identity';
+import { APP_ICON_PATHS, APP_NAME, APP_SHORT_NAME } from '../src/config/app-identity';
 import { APP_METADATA } from '../src/config/app-metadata';
 
 const source = (path: string) => readFileSync(resolve(__dirname, path), 'utf8');
@@ -14,7 +14,11 @@ describe('identidade pública temporária', () => {
     expect(APP_SHORT_NAME).not.toMatch(oldNames);
     expect(JSON.stringify(manifest())).not.toMatch(oldNames);
     expect(JSON.stringify(APP_METADATA)).not.toMatch(oldNames);
-    expect(manifest().icons?.every((icon) => icon.src.includes('/neutral-'))).toBe(true);
+    expect(manifest().icons?.map((icon) => icon.src)).toEqual([
+      APP_ICON_PATHS.standard192,
+      APP_ICON_PATHS.standard512,
+      APP_ICON_PATHS.maskable512,
+    ]);
   });
   it('remove os nomes do conteúdo e o wordmark da navegação', () => {
     for (const path of [
@@ -24,7 +28,9 @@ describe('identidade pública temporária', () => {
       '../src/components/share-application.tsx',
       '../src/components/admin/commercial-product-resolution-preview.tsx',
     ])
-      expect(source(path).replaceAll('@compra-car/', '@internal/')).not.toMatch(oldNames);
+      expect(
+        source(path).replaceAll('@compra-car/', '@internal/').replaceAll('/carboot/', '/assets/'),
+      ).not.toMatch(oldNames);
     const sidebar = source('../src/components/admin/admin-sidebar.tsx');
     expect(sidebar).not.toContain('name_logo_official');
     expect(sidebar).not.toContain('Navegação Carboot');

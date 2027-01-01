@@ -1,0 +1,44 @@
+{
+  "kind": "REAL_QA_READ_PROJECTION",
+  "result": "PASS",
+  "startedAt": "2026-12-28T17:46:49.807Z",
+  "completedAt": "2026-12-28T17:46:52.159Z",
+  "writes": 0,
+  "pendingRows": 0,
+  "sessions": [
+    [
+      {
+        "finding_id": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+        "scope_key": "product:1173",
+        "status": "APPROVED"
+      },
+      {
+        "finding_id": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "scope_key": "product:1173",
+        "status": "APPROVED"
+      }
+    ],
+    [
+      {
+        "finding_id": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+        "scope_key": "product:1173",
+        "status": "APPROVED"
+      },
+      {
+        "finding_id": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "scope_key": "product:1173",
+        "status": "APPROVED"
+      }
+    ]
+  ],
+  "product": {
+    "id": 1173,
+    "brand": "GWM",
+    "model": "Ora 5",
+    "version": "BEV58",
+    "model_year": 2027,
+    "mmv_id": "5295d751-b3a7-49f8-9f7b-e0a019bddf34"
+  },
+  "authenticatedVisualInspection": "PENDENTE",
+  "note": "Reads the real operator-applied decision; never replays LINK or creates an MMV."
+}

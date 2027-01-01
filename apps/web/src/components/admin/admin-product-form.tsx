@@ -1,4 +1,5 @@
 'use client';
+import { FipeManualLookup } from './fipe-manual-lookup';
 
 import type {
   AdministrativeVehicleActionStateDto,
@@ -8,6 +9,7 @@ import Link from 'next/link';
 import { useActionState, useEffect, useRef, useState } from 'react';
 
 import { createModelYearOptions } from '@/application/admin/vehicle-year-options';
+import { AdminCanonicalIdentity } from './admin-canonical-identity';
 
 const emptyValues: AdministrativeVehicleFormValuesDto = {
   brand: '',
@@ -95,6 +97,7 @@ function SuccessDialog({
 }
 
 interface ProductFieldsProps {
+  readonly productId?: string;
   readonly action: (formData: FormData) => void;
   readonly currentYear: number;
   readonly mode: AdminProductFormMode;
@@ -102,7 +105,21 @@ interface ProductFieldsProps {
   readonly state: AdministrativeVehicleActionStateDto;
 }
 
-function ProductFields({ action, currentYear, mode, pending, state }: ProductFieldsProps) {
+function ProductFields({
+  action,
+  currentYear,
+  mode,
+  pending,
+  state,
+  productId,
+}: ProductFieldsProps) {
+  const canonicalQa = process.env.NEXT_PUBLIC_APP_ENV === 'qa';
+  const [canonicalReady, setCanonicalReady] = useState(!canonicalQa);
+  const [identity, setIdentity] = useState({
+    brand: state.values.brand,
+    model: state.values.model,
+    version: state.values.version,
+  });
   const [isActive, setIsActive] = useState(state.values.isActive);
   const [isPublic, setIsPublic] = useState(state.values.isPublic);
   const [modelYear, setModelYear] = useState(state.values.modelYear);
@@ -144,7 +161,8 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
               aria-describedby={state.fieldErrors.brand ? 'brand-error' : undefined}
               aria-invalid={Boolean(state.fieldErrors.brand)}
               className={inputClass}
-              defaultValue={state.values.brand}
+              value={identity.brand}
+              onChange={(e) => setIdentity((v) => ({ ...v, brand: e.target.value }))}
               name="brand"
               required
             />
@@ -158,7 +176,8 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
               aria-describedby={state.fieldErrors.model ? 'model-error' : undefined}
               aria-invalid={Boolean(state.fieldErrors.model)}
               className={inputClass}
-              defaultValue={state.values.model}
+              value={identity.model}
+              onChange={(e) => setIdentity((v) => ({ ...v, model: e.target.value }))}
               name="model"
               required
             />
@@ -172,7 +191,8 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
               aria-describedby={state.fieldErrors.version ? 'version-error' : undefined}
               aria-invalid={Boolean(state.fieldErrors.version)}
               className={inputClass}
-              defaultValue={state.values.version}
+              value={identity.version}
+              onChange={(e) => setIdentity((v) => ({ ...v, version: e.target.value }))}
               name="version"
               required
             />
@@ -230,6 +250,15 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
           </label>
         </div>
         <FieldError messages={state.fieldErrors.isPublic} />
+        {canonicalQa ? (
+          <AdminCanonicalIdentity
+            identity={identity}
+            initialIdentity={state.values}
+            productId={mode === 'edit' ? productId : undefined}
+            onPick={setIdentity}
+            onReady={setCanonicalReady}
+          />
+        ) : null}
 
         <div className="mt-5 flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
           <Link className="ui-button ui-button--ghost ui-button--action" href="/admin/products">
@@ -237,7 +266,7 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
           </Link>
           <button
             className="ui-button ui-button--primary ui-button--commit"
-            disabled={pending}
+            disabled={pending || !canonicalReady}
             type="submit"
           >
             {pending
@@ -255,6 +284,7 @@ function ProductFields({ action, currentYear, mode, pending, state }: ProductFie
 }
 
 interface AdminProductFormProps {
+  readonly productId?: string;
   readonly action: AdminProductFormAction;
   readonly currentYear: number;
   readonly initialValues?: AdministrativeVehicleFormValuesDto;
@@ -262,6 +292,7 @@ interface AdminProductFormProps {
 }
 
 export function AdminProductForm({
+  productId,
   action: formAction,
   currentYear,
   initialValues = emptyValues,
@@ -286,6 +317,7 @@ export function AdminProductForm({
   return (
     <>
       <ProductFields
+        productId={productId}
         action={action}
         currentYear={currentYear}
         key={stateKey}
@@ -296,6 +328,7 @@ export function AdminProductForm({
       {mode !== 'edit' && state.status === 'success' ? (
         <SuccessDialog mode={mode} productId={state.id} />
       ) : null}
+      {mode === 'edit' && productId ? <FipeManualLookup productId={productId} /> : null}
     </>
   );
 }

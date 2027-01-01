@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import type { ManualPriceBatchProductOptionDto } from '@compra-car/contracts';
 import type { CSSProperties } from 'react';
@@ -7,16 +8,22 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { matchesVehicleSearch, normalizeVehicleSearch } from '@/application/catalog/vehicle-search';
 import { buttonClassName, fieldClassName, labelClassName } from '@compra-car/ui';
+import { adminVehicleOptions } from '@/application/admin/admin-vehicle-options';
 
 interface AdminProductComboboxProps {
+  readonly brand?: string;
   readonly disabled?: boolean;
   readonly error?: boolean;
   readonly errorDescriptionId?: string;
   readonly label: string;
   readonly hideLabel?: boolean;
   readonly onChange: (productId: string) => void;
+  readonly onQueryChange?: (query: string) => void;
   readonly options: readonly ManualPriceBatchProductOptionDto[];
   readonly value: string;
+  readonly remoteResults?: boolean;
+  readonly clearLabel?: string;
+  readonly emptyMessage?: string;
 }
 
 function optionLabel(option: ManualPriceBatchProductOptionDto): string {
@@ -29,32 +36,43 @@ function optionLabel(option: ManualPriceBatchProductOptionDto): string {
 }
 
 export function AdminProductCombobox({
+  brand = '',
   disabled = false,
   error = false,
   errorDescriptionId,
   label,
   hideLabel = false,
   onChange,
+  onQueryChange,
   options,
   value,
+  remoteResults = false,
+  clearLabel = 'Limpar veículo',
+  emptyMessage = 'Nenhum veículo encontrado.',
 }: AdminProductComboboxProps) {
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-  const selected = options.find((option) => option.id === value);
+  const scoped = useMemo(() => adminVehicleOptions(options, brand), [options, brand]);
+  const selected = scoped.find((option) => option.id === value);
   const [query, setQuery] = useState(selected ? optionLabel(selected) : '');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
 
   useEffect(() => {
+    if (onQueryChange && !selected) return;
     setQuery(selected ? optionLabel(selected) : '');
-  }, [selected]);
+  }, [selected, onQueryChange]);
 
   const filtered = useMemo(() => {
-    if (!normalizeVehicleSearch(query) || (selected && query === optionLabel(selected)))
-      return options;
-    return options.filter((option) => matchesVehicleSearch(optionLabel(option), query));
-  }, [options, query, selected]);
+    if (
+      remoteResults ||
+      !normalizeVehicleSearch(query) ||
+      (selected && query === optionLabel(selected))
+    )
+      return scoped;
+    return scoped.filter((option) => matchesVehicleSearch(optionLabel(option), query));
+  }, [scoped, query, selected, remoteResults]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,6 +97,7 @@ export function AdminProductCombobox({
 
   function choose(option: ManualPriceBatchProductOptionDto) {
     onChange(option.id);
+    onQueryChange?.(optionLabel(option));
     setQuery(optionLabel(option));
     setOpen(false);
   }
@@ -88,7 +107,17 @@ export function AdminProductCombobox({
       <label className={hideLabel ? 'sr-only' : labelClassName} htmlFor={`${listboxId}-input`}>
         {label}
       </label>
-      <div className={hideLabel ? 'relative' : 'relative mt-1'}><img src="/carboot/search.svg" alt="" aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain" />
+      <div className={hideLabel ? 'relative' : 'relative mt-1'}>
+        <Image
+          unoptimized
+          loading="eager"
+          width={16}
+          height={16}
+          src="/carboot/search.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain"
+        />
         <input
           autoComplete="off"
           autoCapitalize="off"
@@ -110,6 +139,7 @@ export function AdminProductCombobox({
           onBlur={() => setTimeout(() => setOpen(false), 100)}
           onChange={(event) => {
             setQuery(event.target.value);
+            onQueryChange?.(event.target.value);
             if (value) onChange('');
             setActiveIndex(0);
             setOpen(true);
@@ -129,6 +159,7 @@ export function AdminProductCombobox({
             } else if (event.key === 'Escape') {
               setOpen(false);
               setQuery(selected ? optionLabel(selected) : '');
+              onQueryChange?.(selected ? optionLabel(selected) : '');
             }
           }}
           placeholder="Buscar marca, modelo ou versão"
@@ -138,17 +169,27 @@ export function AdminProductCombobox({
         />
         {query ? (
           <button
-            aria-label="Limpar veículo"
+            aria-label={clearLabel}
             className={`${buttonClassName({ size: 'micro', variant: 'ghost' })} absolute inset-y-0 right-0 min-h-0 min-w-9 px-0 text-text-muted`}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               onChange('');
               setQuery('');
+              onQueryChange?.('');
               setOpen(true);
             }}
             type="button"
           >
-            <img src="/carboot/close.svg" alt="" aria-hidden="true" className="mx-auto size-4 object-contain" />
+            <Image
+              unoptimized
+              loading="eager"
+              width={16}
+              height={16}
+              src="/carboot/close.svg"
+              alt=""
+              aria-hidden="true"
+              className="mx-auto size-4 object-contain"
+            />
           </button>
         ) : null}
       </div>
@@ -176,9 +217,7 @@ export function AdminProductCombobox({
                   </li>
                 ))
               ) : (
-                <li className="px-2.5 py-1.5 text-sm text-text-muted">
-                  Nenhum veículo encontrado.
-                </li>
+                <li className="px-2.5 py-1.5 text-sm text-text-muted">{emptyMessage}</li>
               )}
             </ul>,
             document.body,

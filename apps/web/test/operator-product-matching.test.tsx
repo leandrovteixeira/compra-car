@@ -13,7 +13,7 @@ const { guard, read, writes } = vi.hoisted(() => ({
     throw new Error('No writes');
   }),
 }));
-vi.mock('@/auth/authorization', () => ({ requireRole: guard }));
+vi.mock('@/auth/account-tier-server', () => ({ requireFeatureWrite23C: guard }));
 vi.mock('@compra-car/adapter-supabase', () => ({
   LegacySupabaseAdapter: class {
     listOperatorMatchingProducts = read;
@@ -39,7 +39,7 @@ describe('operator matching Web boundary', () => {
   });
   it('loads real fallback identities through the Admin-only read action', async () => {
     expect(await loadOperatorMatchingCatalog()).toEqual({ ok: true, products: [real] });
-    expect(guard).toHaveBeenCalledWith('admin');
+    expect(guard).toHaveBeenCalledWith('settings');
     expect(read).toHaveBeenCalledTimes(1);
     expect(writes).not.toHaveBeenCalled();
   });

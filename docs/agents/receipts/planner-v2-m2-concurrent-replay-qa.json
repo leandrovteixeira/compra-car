@@ -1,0 +1,18 @@
+{
+  "version": "PLANNER_V2_M2_QA_CONCURRENT_REPLAY_V1",
+  "consumer": "s28-m2-replay-concurrency",
+  "eventId": "f96bfed4-6d26-463e-9a41-94e340c5cf15",
+  "historicalReplay": true,
+  "responses": [
+    {
+      "digest": "3eda1558a2bcfadb96ef2f7092fcece00fb879d31178951aaf491cb3e1dc12ed",
+      "status": "ALREADY_CONSUMED",
+      "eventId": "f96bfed4-6d26-463e-9a41-94e340c5cf15"
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "f96bfed4-6d26-463e-9a41-94e340c5cf15",
+      "entityRevision": 1
+    }
+  ]
+}

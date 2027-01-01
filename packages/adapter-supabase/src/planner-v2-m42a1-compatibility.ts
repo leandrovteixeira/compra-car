@@ -5,6 +5,7 @@ import {
   type PlannerTarget,
 } from '@compra-car/core/planner-v2';
 import { normalizePlannerV2M41 } from './planner-v2-m41-compatibility';
+import { reconcilePlannerExecutionState } from './planner-v2-execution-state';
 
 type Row = Record<string, unknown>;
 function row(value: unknown): Row {
@@ -73,5 +74,10 @@ export function normalizePlannerV2M42A1(input: unknown) {
       evidence: [...t.evidence, proof as unknown as PlannerEvidenceEnvelope],
     };
   });
-  return { ...compatible, snapshot: { ...compatible.snapshot, targets } };
+  const execution = row(input).m43;
+  const reconciled =
+    execution === undefined
+      ? targets
+      : reconcilePlannerExecutionState(targets, execution, row(row(row(input).m41).authority));
+  return { ...compatible, snapshot: { ...compatible.snapshot, targets: reconciled } };
 }

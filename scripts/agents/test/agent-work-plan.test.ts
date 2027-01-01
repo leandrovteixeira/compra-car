@@ -26,7 +26,7 @@ const facts: PlannerScope['facts'] = {
 const limit = {
   maxAttempts: 2,
   retryDelayMs: 30_000,
-  maximumExposureUsd: 0.1,
+  maximumExposureUsd: 0.01,
   maxInputTokens: 500,
   maxOutputTokens: 50,
 };
@@ -34,10 +34,10 @@ const policy: PlannerPolicy = {
   version: 1,
   mode: 'SHADOW',
   paused: false,
-  month_usd: 100,
-  day_usd: 3,
-  agent_day_usd: 1,
-  global_slots: 3,
+  month_usd: 10,
+  day_usd: 0.1,
+  agent_day_usd: 0.1,
+  global_slots: 1,
   brand_slots: 1,
   profiles: {
     brandPlanner: {
@@ -45,6 +45,7 @@ const policy: PlannerPolicy = {
       agePromotionMs: 86_400_000,
       priorityByStage: {
         WATCHER: 'P3',
+        GENERATION_CLASSIFIER: 'P2',
         BRAND_CONNECTOR: 'P2',
         MMV_DISCOVERY: 'P2',
         FIPE_DISCOVERY: 'P1',
@@ -87,12 +88,21 @@ describe('brand work planning in SHADOW', () => {
     const input = snapshot();
     const plan = planBrandWork({
       ...input,
-      policy: { ...input.policy, profiles: { ...input.policy.profiles, agentControls: { PRICE_INTELLIGENCE: false } } },
+      policy: {
+        ...input.policy,
+        profiles: { ...input.policy.profiles, agentControls: { PRICE_INTELLIGENCE: false } },
+      },
     });
-    expect(plan.brands[0]?.jobs).toEqual(expect.arrayContaining([
-      expect.objectContaining({ agent: 'PRICE_INTELLIGENCE', state: 'BLOCKED', reason: 'AGENT_ADMISSION_DISABLED' }),
-      expect.objectContaining({ agent: 'SPEC_INTELLIGENCE', state: 'READY' }),
-    ]));
+    expect(plan.brands[0]?.jobs).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          agent: 'PRICE_INTELLIGENCE',
+          state: 'BLOCKED',
+          reason: 'AGENT_ADMISSION_DISABLED',
+        }),
+        expect.objectContaining({ agent: 'SPEC_INTELLIGENCE', state: 'READY' }),
+      ]),
+    );
   });
 
   it('hands scoped candidates to the existing dispatcher in simulation', async () => {
@@ -219,7 +229,7 @@ describe('brand work planning in SHADOW', () => {
     });
   });
 
-  it('waits for reviews, resolves FIPE before MY and links proposed dependencies', () => {
+  it('waits for mandatory reviews and keeps FIPE and MY independent', () => {
     const input = snapshot([
       {
         target: null,
@@ -257,9 +267,8 @@ describe('brand work planning in SHADOW', () => {
       dependsOnPlanKeys: [find('WATCHER')!.idempotencyKey],
     });
     expect(find('PRODUCT_YEAR')).toMatchObject({
-      state: 'BLOCKED',
-      reason: 'FIPE_FIRST_NOT_RESOLVED',
-      dependsOnPlanKeys: [find('FIPE_DISCOVERY')!.idempotencyKey],
+      state: 'READY',
+      dependsOnPlanKeys: [],
     });
     expect(find('PRICE_INTELLIGENCE')?.state).toBe('WAITING_REVIEW');
     const backfill = snapshot([

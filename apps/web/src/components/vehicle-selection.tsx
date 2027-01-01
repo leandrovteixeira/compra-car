@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import type { CatalogVehicleDto } from '@compra-car/contracts';
 import { useRouter } from 'next/navigation';
@@ -113,18 +114,20 @@ export function VehicleSelection({ limit = 3 }: { readonly limit?: number }) {
             {query ? (
               <button
                 aria-label="Limpar busca"
-                className="absolute right-0 top-0 grid min-h-11 min-w-11 place-items-center focus-visible:outline-2 focus-visible:outline-focus"
+                className="absolute right-0 top-0 grid min-h-11 min-w-11 place-items-center text-lg text-text-muted hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus"
                 onClick={() => {
                   setQuery('');
                   searchRef.current?.focus();
                 }}
                 type="button"
               >
-                <img
+                <Image
+                  unoptimized
+                  width={16}
+                  height={16}
                   src="/carboot/close.svg"
                   alt=""
                   aria-hidden="true"
-                  className="size-[18px] object-contain"
                 />
               </button>
             ) : null}

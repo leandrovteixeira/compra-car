@@ -26,8 +26,14 @@ describe('seller MVP access boundaries', () => {
     expect(canAccessArea(profile('seller', 'disabled'), 'seller')).toBe(false);
   });
 
-  it('keeps the /admin layout behind the admin role guard', () => {
+  it('requires an active profile and verifies feature grants before catalog access', () => {
     const layout = readFileSync(resolve(__dirname, '../src/app/admin/layout.tsx'), 'utf8');
-    expect(layout).toContain("requireRole('admin')");
+    expect(layout).toContain('requireActiveProfile()');
+    expect(layout).toContain('getAccountTier()');
+    const catalog = readFileSync(resolve(__dirname, '../src/app/admin/products/page.tsx'), 'utf8');
+    expect(catalog).toContain("await requireFeatureWrite23C('vehicle-administration')");
+    expect(catalog.indexOf('requireFeatureWrite23C(')).toBeLessThan(
+      catalog.indexOf('loadAdminProducts('),
+    );
   });
 });

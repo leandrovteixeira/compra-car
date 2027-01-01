@@ -1,0 +1,144 @@
+-- Real QA table shape, defaults and role ACLs; only fixture rows are used.
+do $e$ begin if not exists(select from pg_type where typname='app_role') then create type public.app_role as enum('admin','seller','public');end if;end $e$;
+do $e$ begin if not exists(select from pg_type where typname='user_status') then create type public.user_status as enum('pending','active','disabled');end if;end $e$;
+create schema if not exists auth;
+CREATE OR REPLACE FUNCTION auth.uid()
+ RETURNS uuid
+ LANGUAGE sql
+ STABLE
+AS $function$
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.sub', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+  )::uuid
+$function$
+;
+grant usage on schema auth to authenticated,service_role;
+create table if not exists public.profiles(id uuid,full_name text,role app_role default 'seller'::app_role,status user_status default 'pending'::user_status,invited_by uuid,disabled_by uuid,invited_at timestamp with time zone,accepted_at timestamp with time zone,disabled_at timestamp with time zone,created_at timestamp with time zone default now(),updated_at timestamp with time zone default now(),password_recovery_requested_at timestamp with time zone,phone text,company text,job_title text);
+create table if not exists public.qa_legacy_mmv_dirty_brands(brand text,changed_at timestamp with time zone default clock_timestamp());
+create table if not exists public.qa_watcher_scheduler_receipts(id bigint,observed_at timestamp with time zone default now(),policy_version bigint,status text,receipt jsonb);
+alter table public.profiles add column if not exists id uuid;
+alter table public.profiles add column if not exists full_name text;
+alter table public.profiles add column if not exists role app_role default 'seller'::app_role;
+alter table public.profiles add column if not exists status user_status default 'pending'::user_status;
+alter table public.profiles add column if not exists invited_by uuid;
+alter table public.profiles add column if not exists disabled_by uuid;
+alter table public.profiles add column if not exists invited_at timestamp with time zone;
+alter table public.profiles add column if not exists accepted_at timestamp with time zone;
+alter table public.profiles add column if not exists disabled_at timestamp with time zone;
+alter table public.profiles add column if not exists created_at timestamp with time zone default now();
+alter table public.profiles add column if not exists updated_at timestamp with time zone default now();
+alter table public.profiles add column if not exists password_recovery_requested_at timestamp with time zone;
+alter table public.profiles add column if not exists phone text;
+alter table public.profiles add column if not exists company text;
+alter table public.profiles add column if not exists job_title text;
+alter table public.profiles alter column role drop default;
+alter table public.profiles alter column status drop default;
+alter table public.profiles alter column role type public.app_role using role::text::public.app_role;
+alter table public.profiles alter column status type public.user_status using status::text::public.user_status;
+alter table public.profiles alter column role set default 'seller'::public.app_role;
+alter table public.profiles alter column status set default 'pending'::public.user_status;
+alter table public.qa_watcher_scheduler_receipts alter column id set not null;
+alter table public.qa_watcher_scheduler_receipts alter column id add generated always as identity;
+alter table public.catalog_mmvs alter column "id" set default gen_random_uuid();
+alter table public.catalog_mmvs alter column "market" set default 'BR'::text;
+alter table public.catalog_mmvs alter column "status" set default 'ACTIVE'::text;
+alter table public.catalog_mmvs alter column "visibility" set default 'PRIVATE'::text;
+alter table public.catalog_mmvs alter column "created_at" set default now();
+alter table public.catalog_mmvs alter column "updated_at" set default now();
+alter table public.catalog_models alter column "id" set default gen_random_uuid();
+alter table public.catalog_models alter column "market" set default 'BR'::text;
+alter table public.catalog_models alter column "status" set default 'ACTIVE'::text;
+alter table public.catalog_models alter column "created_at" set default clock_timestamp();
+alter table public.qa_canonical_identity_events alter column "id" set default gen_random_uuid();
+alter table public.qa_canonical_identity_events alter column "created_at" set default clock_timestamp();
+alter table public.watcher_schedule_jobs alter column "id" set default gen_random_uuid();
+alter table public.watcher_schedule_jobs alter column "status" set default 'QUEUED'::text;
+alter table public.watcher_schedule_jobs alter column "created_at" set default now();
+alter table public.watcher_source_state alter column "state_version" set default 0;
+alter table public.watcher_source_state alter column "consecutive_failures" set default 0;
+alter table public.watcher_sources alter column "config_version" set default 1;
+alter table public.watcher_sources alter column "created_at" set default clock_timestamp();
+alter table public.watcher_sources alter column "updated_at" set default clock_timestamp();
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_body_style_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_body_style_check" CHECK (((body_style IS NULL) OR ((length(btrim(body_style)) >= 1) AND (length(btrim(body_style)) <= 200))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_brand_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_brand_check" CHECK (((length(btrim(brand)) >= 1) AND (length(btrim(brand)) <= 120)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_engine_displacement_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_engine_displacement_check" CHECK (((engine_displacement IS NULL) OR ((engine_displacement > (0)::numeric) AND (engine_displacement <= (20)::numeric))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_identity_key_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_identity_key_check" CHECK (((length(btrim(identity_key)) >= 1) AND (length(btrim(identity_key)) <= 2000)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_market_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_market_check" CHECK ((market ~ '^[A-Z]{2}$'::text));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='u' and conname='catalog_mmvs_market_identity_key') then alter table public.catalog_mmvs add constraint "catalog_mmvs_market_identity_key" UNIQUE (market, identity_key);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_model_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_model_check" CHECK (((length(btrim(model)) >= 1) AND (length(btrim(model)) <= 200)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_official_version_label_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_official_version_label_check" CHECK (((official_version_label IS NULL) OR ((length(btrim(official_version_label)) >= 1) AND (length(btrim(official_version_label)) <= 200))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='p' and conname='catalog_mmvs_pkey') then alter table public.catalog_mmvs add constraint "catalog_mmvs_pkey" PRIMARY KEY (id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_powertrain_label_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_powertrain_label_check" CHECK (((powertrain_label IS NULL) OR ((length(btrim(powertrain_label)) >= 1) AND (length(btrim(powertrain_label)) <= 200))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_propulsion_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_propulsion_check" CHECK (((propulsion IS NULL) OR (propulsion = ANY (ARRAY['ICE'::text, 'MHEV'::text, 'HEV'::text, 'PHEV'::text, 'BEV'::text]))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_public_requires_active') then alter table public.catalog_mmvs add constraint "catalog_mmvs_public_requires_active" CHECK (((visibility <> 'PUBLIC'::text) OR (status = 'ACTIVE'::text)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_status_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_status_check" CHECK ((status = ANY (ARRAY['ACTIVE'::text, 'INACTIVE'::text])));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_mmvs'::regclass and contype='c' and conname='catalog_mmvs_visibility_check') then alter table public.catalog_mmvs add constraint "catalog_mmvs_visibility_check" CHECK ((visibility = ANY (ARRAY['PRIVATE'::text, 'PUBLIC'::text])));end if;end $c$;
+alter table public.catalog_mmvs enable row level security;
+revoke all on public.catalog_mmvs from public,anon,authenticated,service_role;
+grant insert,select,update on public.catalog_mmvs to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_models'::regclass and contype='c' and conname='catalog_models_brand_check') then alter table public.catalog_models add constraint "catalog_models_brand_check" CHECK (((length(btrim(brand)) >= 1) AND (length(btrim(brand)) <= 120)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_models'::regclass and contype='c' and conname='catalog_models_market_check') then alter table public.catalog_models add constraint "catalog_models_market_check" CHECK ((market = 'BR'::text));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_models'::regclass and contype='c' and conname='catalog_models_model_check') then alter table public.catalog_models add constraint "catalog_models_model_check" CHECK (((length(btrim(model)) >= 1) AND (length(btrim(model)) <= 200)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_models'::regclass and contype='p' and conname='catalog_models_pkey') then alter table public.catalog_models add constraint "catalog_models_pkey" PRIMARY KEY (id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.catalog_models'::regclass and contype='c' and conname='catalog_models_status_check') then alter table public.catalog_models add constraint "catalog_models_status_check" CHECK ((status = ANY (ARRAY['ACTIVE'::text, 'INACTIVE'::text])));end if;end $c$;
+alter table public.catalog_models enable row level security;
+revoke all on public.catalog_models from public,anon,authenticated,service_role;
+grant select on public.catalog_models to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_company_length_23c') then alter table public.profiles add constraint "profiles_company_length_23c" CHECK (((company IS NULL) OR (length(company) <= 160)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_disabled_fields_consistent') then alter table public.profiles add constraint "profiles_disabled_fields_consistent" CHECK (((disabled_by IS NULL) = (disabled_at IS NULL)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_disabled_fields_match_status') then alter table public.profiles add constraint "profiles_disabled_fields_match_status" CHECK (((status = 'disabled'::user_status) OR ((disabled_by IS NULL) AND (disabled_at IS NULL))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_full_name_not_blank') then alter table public.profiles add constraint "profiles_full_name_not_blank" CHECK (((full_name IS NULL) OR (btrim(full_name) <> ''::text)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_job_title_length_23c') then alter table public.profiles add constraint "profiles_job_title_length_23c" CHECK (((job_title IS NULL) OR (length(job_title) <= 120)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='c' and conname='profiles_phone_length_23c') then alter table public.profiles add constraint "profiles_phone_length_23c" CHECK (((phone IS NULL) OR (length(phone) <= 40)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.profiles'::regclass and contype='p' and conname='profiles_pkey') then alter table public.profiles add constraint "profiles_pkey" PRIMARY KEY (id);end if;end $c$;
+alter table public.profiles enable row level security;
+revoke all on public.profiles from public,anon,authenticated,service_role;
+grant insert,select,update,delete on public.profiles to service_role;
+grant select on public.profiles to authenticated;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.qa_canonical_identity_events'::regclass and contype='u' and conname='qa_canonical_identity_events_command_id_key') then alter table public.qa_canonical_identity_events add constraint "qa_canonical_identity_events_command_id_key" UNIQUE (command_id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.qa_canonical_identity_events'::regclass and contype='c' and conname='qa_canonical_identity_events_identity_level_check') then alter table public.qa_canonical_identity_events add constraint "qa_canonical_identity_events_identity_level_check" CHECK ((identity_level = ANY (ARRAY['MM'::text, 'MMV'::text])));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.qa_canonical_identity_events'::regclass and contype='p' and conname='qa_canonical_identity_events_pkey') then alter table public.qa_canonical_identity_events add constraint "qa_canonical_identity_events_pkey" PRIMARY KEY (id);end if;end $c$;
+alter table public.qa_canonical_identity_events enable row level security;
+revoke all on public.qa_canonical_identity_events from public,anon,authenticated,service_role;
+grant select on public.qa_canonical_identity_events to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.qa_legacy_mmv_dirty_brands'::regclass and contype='p' and conname='qa_legacy_mmv_dirty_brands_pkey') then alter table public.qa_legacy_mmv_dirty_brands add constraint "qa_legacy_mmv_dirty_brands_pkey" PRIMARY KEY (brand);end if;end $c$;
+alter table public.qa_legacy_mmv_dirty_brands enable row level security;
+revoke all on public.qa_legacy_mmv_dirty_brands from public,anon,authenticated,service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.qa_watcher_scheduler_receipts'::regclass and contype='p' and conname='qa_watcher_scheduler_receipts_pkey') then alter table public.qa_watcher_scheduler_receipts add constraint "qa_watcher_scheduler_receipts_pkey" PRIMARY KEY (id);end if;end $c$;
+alter table public.qa_watcher_scheduler_receipts enable row level security;
+revoke all on public.qa_watcher_scheduler_receipts from public,anon,authenticated,service_role;
+grant insert,select,update,delete,truncate,references,trigger,maintain on public.qa_watcher_scheduler_receipts to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_schedule_jobs'::regclass and contype='p' and conname='watcher_schedule_jobs_pkey') then alter table public.watcher_schedule_jobs add constraint "watcher_schedule_jobs_pkey" PRIMARY KEY (id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_schedule_jobs'::regclass and contype='c' and conname='watcher_schedule_jobs_source_id_check') then alter table public.watcher_schedule_jobs add constraint "watcher_schedule_jobs_source_id_check" CHECK ((source_id = 'motor1-br-pilot'::text));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_schedule_jobs'::regclass and contype='u' and conname='watcher_schedule_jobs_source_id_window_utc_key') then alter table public.watcher_schedule_jobs add constraint "watcher_schedule_jobs_source_id_window_utc_key" UNIQUE (source_id, window_utc);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_schedule_jobs'::regclass and contype='c' and conname='watcher_schedule_jobs_status_check') then alter table public.watcher_schedule_jobs add constraint "watcher_schedule_jobs_status_check" CHECK ((status = ANY (ARRAY['QUEUED'::text, 'RUNNING'::text, 'COMPLETED'::text, 'FAILED'::text])));end if;end $c$;
+alter table public.watcher_schedule_jobs enable row level security;
+revoke all on public.watcher_schedule_jobs from public,anon,authenticated,service_role;
+grant insert,select,update,delete,truncate,references,trigger,maintain on public.watcher_schedule_jobs to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_check') then alter table public.watcher_source_state add constraint "watcher_source_state_check" CHECK ((((lease_token IS NULL) AND (lease_owner IS NULL) AND (lease_expires_at IS NULL)) OR ((lease_token IS NOT NULL) AND (lease_owner IS NOT NULL) AND (lease_expires_at IS NOT NULL))));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_check1') then alter table public.watcher_source_state add constraint "watcher_source_state_check1" CHECK (((last_successful_observed_at IS NULL) OR (last_successful_observed_at <= last_attempt_at)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_consecutive_failures_check') then alter table public.watcher_source_state add constraint "watcher_source_state_consecutive_failures_check" CHECK ((consecutive_failures >= 0));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_etag_check') then alter table public.watcher_source_state add constraint "watcher_source_state_etag_check" CHECK (((etag IS NULL) OR watcher_text_ok(etag, 1024)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_last_failure_code_check') then alter table public.watcher_source_state add constraint "watcher_source_state_last_failure_code_check" CHECK ((last_failure_code = ANY (ARRAY['TIMEOUT'::text, 'UNAVAILABLE'::text, 'LIMIT_EXCEEDED'::text, 'INVALID_FEED'::text, 'INVALID_ITEM'::text, 'CONFLICT'::text, 'PERSISTENCE_FAILED'::text, 'LEASE_EXPIRED'::text])));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_last_modified_check') then alter table public.watcher_source_state add constraint "watcher_source_state_last_modified_check" CHECK (((last_modified IS NULL) OR watcher_text_ok(last_modified, 128)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_lease_owner_check') then alter table public.watcher_source_state add constraint "watcher_source_state_lease_owner_check" CHECK (((lease_owner IS NULL) OR watcher_text_ok(lease_owner, 200)));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='p' and conname='watcher_source_state_pkey') then alter table public.watcher_source_state add constraint "watcher_source_state_pkey" PRIMARY KEY (source_id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_source_state'::regclass and contype='c' and conname='watcher_source_state_state_version_check') then alter table public.watcher_source_state add constraint "watcher_source_state_state_version_check" CHECK ((state_version >= 0));end if;end $c$;
+alter table public.watcher_source_state enable row level security;
+revoke all on public.watcher_source_state from public,anon,authenticated,service_role;
+grant insert,select on public.watcher_source_state to service_role;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='c' and conname='watcher_sources_check') then alter table public.watcher_sources add constraint "watcher_sources_check" CHECK (COALESCE((watcher_exact_object(definition, ARRAY['id'::text, 'feedUrl'::text, 'editorialMarket'::text, 'language'::text, 'sourceRank'::text, 'enabled'::text]) AND watcher_strings_ok(definition, ARRAY['id'::text, 'feedUrl'::text, 'editorialMarket'::text, 'language'::text], ARRAY[]::text[]) AND (jsonb_typeof((definition -> 'sourceRank'::text)) = 'number'::text) AND ((definition ->> 'id'::text) = id) AND ((definition ->> 'feedUrl'::text) = feed_url) AND ((definition ->> 'editorialMarket'::text) = ANY (ARRAY['BR'::text, 'GLOBAL'::text])) AND watcher_text_ok((definition ->> 'language'::text), 35) AND ((((definition ->> 'sourceRank'::text))::bigint >= 0) AND (((definition ->> 'sourceRank'::text))::bigint <= '9007199254740991'::bigint)) AND (jsonb_typeof((definition -> 'enabled'::text)) = 'boolean'::text)), false));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='c' and conname='watcher_sources_config_version_check') then alter table public.watcher_sources add constraint "watcher_sources_config_version_check" CHECK ((config_version > 0));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='c' and conname='watcher_sources_feed_url_check') then alter table public.watcher_sources add constraint "watcher_sources_feed_url_check" CHECK (watcher_url_ok(feed_url));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='u' and conname='watcher_sources_feed_url_key') then alter table public.watcher_sources add constraint "watcher_sources_feed_url_key" UNIQUE (feed_url);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='c' and conname='watcher_sources_id_check') then alter table public.watcher_sources add constraint "watcher_sources_id_check" CHECK (watcher_text_ok(id, 200));end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='p' and conname='watcher_sources_pkey') then alter table public.watcher_sources add constraint "watcher_sources_pkey" PRIMARY KEY (id);end if;end $c$;
+do $c$ begin if not exists(select from pg_constraint where conrelid='public.watcher_sources'::regclass and contype='c' and conname='watcher_sources_settings_check') then alter table public.watcher_sources add constraint "watcher_sources_settings_check" CHECK (COALESCE((watcher_exact_object(settings, ARRAY['requestUrl'::text, 'allowedHosts'::text, 'allowedArticleHosts'::text, 'allowRelativeUrls'::text, 'pollIntervalSeconds'::text]) AND watcher_strings_ok(settings, ARRAY['requestUrl'::text], ARRAY[]::text[]) AND (jsonb_typeof((settings -> 'pollIntervalSeconds'::text)) = 'number'::text) AND watcher_url_ok((settings ->> 'requestUrl'::text)) AND watcher_hosts_ok((settings -> 'allowedHosts'::text)) AND watcher_hosts_ok((settings -> 'allowedArticleHosts'::text)) AND (jsonb_typeof((settings -> 'allowRelativeUrls'::text)) = 'boolean'::text) AND ((((settings ->> 'pollIntervalSeconds'::text))::integer >= 60) AND (((settings ->> 'pollIntervalSeconds'::text))::integer <= 86400))), false));end if;end $c$;
+alter table public.watcher_sources enable row level security;
+revoke all on public.watcher_sources from public,anon,authenticated,service_role;
+grant insert,select on public.watcher_sources to service_role;
+alter role service_role bypassrls;
+grant usage,select on sequence public.qa_watcher_scheduler_receipts_id_seq to service_role;
+

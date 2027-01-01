@@ -345,10 +345,10 @@ describe('admin Import Engine', () => {
     const addFormSource = source('../src/components/admin/admin-import-documents-form.tsx');
     const fileInputSource = source('../src/components/admin/admin-import-file-input.tsx');
     const navigation = source('../src/components/admin/admin-navigation.ts');
-    expect(list).toContain("await requireRole('admin')");
-    expect(create).toContain("await requireRole('admin')");
-    expect(details).toContain("await requireRole('admin')");
-    expect(addDocuments).toContain("await requireRole('admin')");
+    expect(list).toContain("await requireFeatureWrite23C('settings')");
+    expect(create).toContain("await requireFeatureWrite23C('settings')");
+    expect(details).toContain("await requireFeatureWrite23C('settings')");
+    expect(addDocuments).toContain("await requireFeatureWrite23C('settings')");
     expect(list + create + details + addDocuments + formSource).not.toContain('createClient');
     expect(formSource).toContain('multiple');
     expect(formSource).toContain('onDrop');

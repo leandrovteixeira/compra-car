@@ -1,4 +1,5 @@
 'use client';
+import { APP_NAME } from '@/config/app-identity';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { buttonClassName } from '@compra-car/ui';
@@ -213,7 +214,7 @@ function OperatorResolutionTable({
                 'MVS/código',
                 'Confidence',
                 'Resolução',
-                'Produto na plataforma',
+                `Produto ${APP_NAME}`,
               ].map((label) => (
                 <th key={label} scope="col" className="px-3 py-2 font-semibold whitespace-nowrap">
                   {label}

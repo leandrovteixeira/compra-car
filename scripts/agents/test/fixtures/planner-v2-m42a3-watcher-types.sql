@@ -1,0 +1,2 @@
+-- Actual composite shape required by the existing receipt function.
+create table if not exists public.watcher_batches(id uuid,source_id text,source_snapshot jsonb,config_version bigint,payload_hash text,observed_at timestamp with time zone,status text,checkpoint_advanced boolean,state_version bigint,failures jsonb,diagnostics jsonb,blocked_reason text,committed_at timestamp with time zone default clock_timestamp());

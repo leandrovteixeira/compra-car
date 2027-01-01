@@ -1,4 +1,5 @@
-export type ReviewOperationalState = 'ACTIVE' | 'ARCHIVED' | 'EXCLUDED' | 'SUPPRESSED' | 'RESOLVED';
+export type ReviewOperationalState =
+  'ACTIVE' | 'ARCHIVED' | 'EXCLUDED' | 'SUPPRESSED' | 'RESOLVED' | 'INVESTIGATING';
 export interface ReviewArchiveState {
   readonly state: ReviewOperationalState;
   readonly reason: string;

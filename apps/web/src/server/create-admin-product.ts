@@ -8,11 +8,12 @@ import {
   executeAdminProductCreation as executeCreation,
   type CreateAdminProductDependencies,
 } from '@/application/admin/create-admin-product';
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { loadExistingCatalogBrands } from '@/server/admin-catalog-brands';
+import { canonicalAdminProductRepository } from './canonical-admin-product';
 
 const defaultDependencies: CreateAdminProductDependencies = {
-  authorize: () => requireRole('admin'),
+  authorize: () => requireFeatureIdentity23C('vehicle-administration', 'write'),
   createRepository: () => new LegacySupabaseAdapter(),
   revalidate: revalidatePath,
 };
@@ -35,6 +36,14 @@ export async function executeAdminProductCreation(
       },
       fieldErrors: { brand: ['Selecione uma marca já cadastrada.'] },
     };
+  }
+  if (process.env.APP_ENV === 'qa') {
+    const session = await requireFeatureIdentity23C('vehicle-administration', 'write');
+    return executeCreation(formData, {
+      ...defaultDependencies,
+      authorize: async () => session,
+      createRepository: () => canonicalAdminProductRepository(session.profile.id, formData),
+    });
   }
   return executeCreation(formData, defaultDependencies);
 }

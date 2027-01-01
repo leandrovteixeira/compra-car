@@ -1,7 +1,9 @@
 'use client';
+import Image from 'next/image';
+import type { MsrpReference } from '@compra-car/core';
+import { MsrpNote } from '@/components/msrp-note';
 
 import { useState } from 'react';
-import { ComparisonScrollRegion } from '@/components/comparison-scroll-region';
 
 export interface TechnicalCategory {
   readonly name: string;
@@ -16,6 +18,7 @@ export interface TechnicalVersion {
   readonly version: string;
   readonly modelYear: number;
   readonly price: string;
+  readonly msrp?: MsrpReference;
 }
 export function TechnicalSpecCategoryTable({
   categories,
@@ -33,97 +36,86 @@ export function TechnicalSpecCategoryTable({
       return next;
     });
   return (
-    <div className="min-w-0">
-      <p className="mb-2 text-xs text-[#61747B] sm:hidden">Deslize para consultar as versões</p>
-      <div className="technical-sheet-table-scroll min-w-0 border border-[#D6DEE3] bg-white">
-        <ComparisonScrollRegion>
-          <table className="cc-technical-table w-max min-w-full table-fixed border-separate border-spacing-0 text-sm">
-            <colgroup>
-              <col className="w-[8.25rem] min-[769px]:w-64" />
-              {versions.map((version) => (
-                <col key={version.id} className="w-[7.5rem] min-[769px]:w-56" />
-              ))}
-            </colgroup>
-            <thead className="bg-[#DCE8ED] text-[#1A1D21]">
-              <tr>
+    <div className="technical-sheet-table-scroll max-h-[calc(100dvh-15rem)] overflow-auto rounded-lg border border-[#D6DEE3] bg-white">
+      <table className="w-full min-w-[900px] table-fixed border-collapse text-sm">
+        <thead className="sticky top-0 z-20 bg-[#DCE8ED] text-[#1A1D21]">
+          <tr>
+            <th className="sticky left-0 w-64 bg-[#DCE8ED] px-4 py-4 text-left">Especificação</th>
+            {versions.map((version) => (
+              <th key={version.id} className="min-w-44 px-3 py-4 text-center">
+                <div className="font-semibold">{version.version}</div>
+                <div className="mt-1 text-xs font-normal">{version.modelYear}</div>
+                <div className="mt-2 text-sm">{version.price}</div>
+                <MsrpNote value={version.msrp} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {categories.map((category) => {
+          const isCollapsed = collapsed.has(category.name);
+          return (
+            <tbody key={category.name}>
+              <tr className="bg-[#EAF1F4]">
                 <th
-                  scope="col"
-                  className="sticky left-0 z-30 w-[8.25rem] min-w-[8.25rem] max-w-[8.25rem] border-r border-[#D6DEE3] bg-[#DCE8ED] px-2.5 py-3 text-left text-xs min-[769px]:w-64 min-[769px]:min-w-64 min-[769px]:max-w-64 min-[769px]:px-4"
+                  colSpan={versions.length + 1}
+                  className="sticky left-0 border-b border-[#D6DEE3] p-0 text-left cc-type-data !font-semibold text-[#1A1D21]"
                 >
-                  Especificação
-                </th>
-                {versions.map((version) => (
-                  <th
-                    scope="col"
-                    key={version.id}
-                    className="w-[7.5rem] min-w-[7.5rem] max-w-[7.5rem] border-r border-[#D6DEE3] bg-[#DCE8ED] px-2 py-3 text-center text-xs min-[769px]:w-56 min-[769px]:min-w-56 min-[769px]:max-w-56"
+                  <button
+                    type="button"
+                    aria-expanded={!isCollapsed}
+                    onClick={() => toggle(category.name)}
+                    className="flex min-h-9 w-full items-center justify-between gap-3 px-4 py-2 text-left hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9ABCC8]"
                   >
-                    <div className="font-semibold">{version.version}</div>
-                    <div className="mt-1 text-xs font-normal">{version.modelYear}</div>
-                    <div className="mt-2 text-sm">{version.price}</div>
-                  </th>
-                ))}
+                    <span>{category.name}</span>
+                    <Image
+                      unoptimized
+                      loading="eager"
+                      width={16}
+                      height={16}
+                      src="/carboot/arrow.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className={`size-4 shrink-0 object-contain transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
+                    />
+                  </button>
+                </th>
               </tr>
-            </thead>
-            {categories.map((category) => {
-              const isCollapsed = collapsed.has(category.name);
-              return (
-                <tbody key={category.name}>
-                  <tr className="bg-[#EAF1F4]">
+              {!isCollapsed &&
+                category.rows.map((row, index) => (
+                  <tr key={row.id} className={index % 2 ? 'bg-[#F8FAFB]' : 'bg-white'}>
                     <th
-                      colSpan={versions.length + 1}
-                      className="border-b border-[#D6DEE3] p-0 text-left cc-type-data !font-semibold text-[#1A1D21]"
+                      scope="row"
+                      className={`sticky left-0 border-b border-[#E5EBEE] px-4 py-3 text-left text-xs font-medium ${index % 2 ? 'bg-[#F8FAFB]' : 'bg-white'}`}
                     >
-                      <button
-                        type="button"
-                        aria-expanded={!isCollapsed}
-                        onClick={() => toggle(category.name)}
-                        className="sticky left-0 flex min-h-9 w-[calc(100vw-2.5rem)] max-w-full items-center justify-between gap-3 px-2.5 py-2 text-left min-[769px]:w-auto min-[769px]:px-4 hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9ABCC8]"
-                      >
-                        <span>{category.name}</span>
-                        <img
-                          src="/carboot/arrow.svg"
-                          alt=""
-                          aria-hidden="true"
-                          className={`size-4 shrink-0 object-contain transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
-                        />
-                      </button>
+                      {row.label}
                     </th>
-                  </tr>
-                  {!isCollapsed &&
-                    category.rows.map((row, index) => (
-                      <tr key={row.id} className={index % 2 ? 'bg-[#F8FAFB]' : 'bg-white'}>
-                        <th
-                          scope="row"
-                          className={`sticky left-0 z-20 w-[8.25rem] min-w-[8.25rem] max-w-[8.25rem] border-b border-r border-[#E5EBEE] px-2.5 py-3 text-left text-xs font-medium min-[769px]:w-64 min-[769px]:min-w-64 min-[769px]:max-w-64 min-[769px]:px-4 ${index % 2 ? 'bg-[#F8FAFB]' : 'bg-white'}`}
-                        >
-                          {row.label}
-                        </th>
-                        {row.values.map((value, index) => (
-                          <td
-                            key={versions[index]?.id ?? index}
-                            className="w-[7.5rem] min-w-[7.5rem] max-w-[7.5rem] border-b border-r border-[#E5EBEE] px-2 py-3 text-center text-xs min-[769px]:w-56 min-[769px]:min-w-56 min-[769px]:max-w-56"
-                          >
-                            {value === 'spec_available' || value === 'spec_not_available' ? (
-                              <img
-                                src={`/carboot/${value}.svg`}
-                                alt={value === 'spec_available' ? 'Disponível' : 'Indisponível'}
-                                title={value === 'spec_available' ? 'Disponível' : 'Indisponível'}
-                                className="mx-auto size-5 object-contain"
-                              />
-                            ) : (
-                              value
-                            )}
-                          </td>
-                        ))}
-                      </tr>
+                    {row.values.map((value, index) => (
+                      <td
+                        key={versions[index]?.id ?? index}
+                        className="border-b border-[#E5EBEE] px-3 py-3 text-center text-xs"
+                      >
+                        {value === 'spec_available' || value === 'spec_not_available' ? (
+                          <Image
+                            unoptimized
+                            loading="eager"
+                            width={16}
+                            height={16}
+                            src={`/carboot/${value}.svg`}
+                            alt={value === 'spec_available' ? 'Disponível' : 'Indisponível'}
+                            title={value === 'spec_available' ? 'Disponível' : 'Indisponível'}
+                            className="mx-auto size-5 object-contain"
+                          />
+                        ) : (
+                          value
+                        )}
+                      </td>
                     ))}
-                </tbody>
-              );
-            })}
-          </table>
-        </ComparisonScrollRegion>
-      </div>
+                  </tr>
+                ))}
+            </tbody>
+          );
+        })}
+      </table>
     </div>
   );
 }

@@ -9,6 +9,10 @@ const phases = ['NEW', 'STAGING', 'APPLYING', 'CONSUMING', 'COMPLETE'];
 export class PlannerContinuousShadow {
   private cycle: Cycle | undefined;
   private busy = false;
+  private completed = false;
+  get complete(): boolean {
+    return this.completed;
+  }
   constructor(
     private readonly db: LegacySupabaseClient,
     private readonly worker: { boot: string; commit: string },
@@ -29,6 +33,7 @@ export class PlannerContinuousShadow {
   async tick(): Promise<void> {
     if (this.busy) return;
     this.busy = true;
+    this.completed = false;
     try {
       if (!this.cycle) {
         const r = await this.rpc('qa_planner_v2_shadow_acquire', {
@@ -87,7 +92,10 @@ export class PlannerContinuousShadow {
         this.observe({ id: c.id, phase: r.phase, receipt: r.receipt, executionAuthorized: false });
       c.phase = String(r.phase);
       c.staged = Number(r.staged);
-      if (c.phase === 'COMPLETE') this.cycle = undefined;
+      if (c.phase === 'COMPLETE') {
+        this.completed = true;
+        this.cycle = undefined;
+      }
     } catch (error) {
       const c = this.cycle;
       const code =

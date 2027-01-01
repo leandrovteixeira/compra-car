@@ -1,4 +1,6 @@
 'use client';
+import Image from 'next/image';
+import { binarySpecOption, binarySpecValue } from '@/application/admin/administrative-spec-binary';
 
 import type {
   AdministrativeProductSpecsModel,
@@ -28,8 +30,13 @@ interface AdminProductSpecsEditorProps {
 function displayUnit(unit: string | null): string {
   if (!unit) return '—';
   const labels: Readonly<Record<string, string>> = {
-    inch: 'polegadas', inches: 'polegadas', in: 'polegadas',
-    years: 'anos', year: 'ano', unit: 'unidade', units: 'unidades',
+    inch: 'polegadas',
+    inches: 'polegadas',
+    in: 'polegadas',
+    years: 'anos',
+    year: 'ano',
+    unit: 'unidade',
+    units: 'unidades',
   };
   return labels[unit.trim().toLowerCase()] ?? unit;
 }
@@ -99,7 +106,16 @@ export function AdminProductSpecsEditor({
       <div className="sticky top-0 z-30 border-b border-[#D6DEE3] bg-[#F6F7F8] px-0 py-3">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <label className="relative min-w-0 flex-[1_1_auto]">
-            <img src="/carboot/search.svg" alt="" aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain"/>
+            <Image
+              unoptimized
+              loading="eager"
+              width={16}
+              height={16}
+              src="/carboot/search.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 object-contain"
+            />
             <span className="sr-only">Buscar especificações</span>
             <input
               className="ui-field !h-10 !min-h-10 !pl-10 text-[0.8125rem]"
@@ -118,7 +134,8 @@ export function AdminProductSpecsEditor({
               : 'Nenhuma alteração pendente'}
           </p>
           <button
-            aria-label="Descartar alterações" title="Descartar alterações"
+            aria-label="Descartar alterações"
+            title="Descartar alterações"
             className="flex size-10 shrink-0 items-center justify-center rounded-md hover:bg-[#EAF1F4] disabled:opacity-50"
             disabled={!changed || pending}
             onClick={() => {
@@ -127,7 +144,16 @@ export function AdminProductSpecsEditor({
             }}
             type="button"
           >
-            <img src="/carboot/close.svg" alt="" aria-hidden="true" className="size-4 object-contain" />
+            <Image
+              unoptimized
+              loading="eager"
+              width={16}
+              height={16}
+              src="/carboot/close.svg"
+              alt=""
+              aria-hidden="true"
+              className="size-4 object-contain"
+            />
           </button>
           <button
             className="cc-btn cc-btn--m cc-btn--primary !min-w-[112px]"
@@ -148,8 +174,15 @@ export function AdminProductSpecsEditor({
         ) : null}
       </div>
 
-      <div data-spec-scroll-frame className="w-full min-w-0 max-h-[calc(100dvh-17rem)] overflow-y-scroll overflow-x-hidden [scrollbar-gutter:stable]">
-        <div className="sticky top-0 z-20 grid h-11 grid-cols-[minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)] items-center gap-3 bg-[#DCE8ED] px-4 text-xs font-semibold uppercase text-[#1A1D21]"><span>Especificação</span><span className="text-center">Valor</span><span className="text-center">Unidade</span></div>
+      <div
+        data-spec-scroll-frame
+        className="w-full min-w-0 max-h-[calc(100dvh-17rem)] overflow-y-scroll overflow-x-hidden [scrollbar-gutter:stable]"
+      >
+        <div className="sticky top-0 z-20 grid h-11 grid-cols-[minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)] items-center gap-3 bg-[#DCE8ED] px-4 text-xs font-semibold uppercase text-[#1A1D21]">
+          <span>Especificação</span>
+          <span className="text-center">Valor</span>
+          <span className="text-center">Unidade</span>
+        </div>
         {groups.map((group) => {
           const groupCounts = counts.byGroup[group.name]!;
           return (
@@ -179,18 +212,63 @@ export function AdminProductSpecsEditor({
                         </div>
                         <div className="contents">
                           {field.kind === 'numeric' ? (
-                            <input aria-label={field.label} className="min-h-8 min-w-0 rounded-md border border-[#D6DEE3] bg-white px-2 text-right text-[0.8125rem] tabular-nums focus:border-[#9ABCC8] focus:outline-none" inputMode="decimal" value={field.value} onChange={(event) => update(field, { ...field, value: event.target.value })} onBlur={(event) => update(field, { ...field, value: formatNumericForDisplay(event.target.value) })} />
+                            <input
+                              aria-label={field.label}
+                              className="min-h-8 min-w-0 rounded-md border border-[#D6DEE3] bg-white px-2 text-right text-[0.8125rem] tabular-nums focus:border-[#9ABCC8] focus:outline-none"
+                              inputMode="decimal"
+                              value={field.value}
+                              onChange={(event) =>
+                                update(field, { ...field, value: event.target.value })
+                              }
+                              onBlur={(event) =>
+                                update(field, {
+                                  ...field,
+                                  value: formatNumericForDisplay(event.target.value),
+                                })
+                              }
+                            />
                           ) : field.kind === 'binary' ? (
-                            <AdminSpecDropdown label={field.label}
-                              value={field.present === true ? 'available' : 'not_available'}
-                              options={[{ value: 'available', label: 'Disponível', icon: 'spec_available' }, { value: 'optional', label: 'Opcional (em breve)', icon: 'spec_optional', disabled: true }, { value: 'not_available', label: 'Indisponível', icon: 'spec_not_available' }]}
-                              onChange={(v) => update(field, { ...field, present: v === 'available' })}/>
+                            <AdminSpecDropdown
+                              label={field.label}
+                              value={binarySpecOption(field.present)}
+                              options={[
+                                { value: 'unknown', label: 'Não informado' },
+                                { value: 'available', label: 'Disponível', icon: 'spec_available' },
+                                {
+                                  value: 'optional',
+                                  label: 'Opcional (em breve)',
+                                  icon: 'spec_optional',
+                                  disabled: true,
+                                },
+                                {
+                                  value: 'not_available',
+                                  label: 'Indisponível',
+                                  icon: 'spec_not_available',
+                                },
+                              ]}
+                              onChange={(v) =>
+                                update(field, { ...field, present: binarySpecValue(v) })
+                              }
+                            />
                           ) : (
-                            <AdminSpecDropdown label={field.label} value={field.selectedSpecId ?? ''}
-                              options={[{ value: '', label: 'Indisponível' }, ...field.options.map((option) => ({ value: option.specId, label: option.label }))]}
-                              onChange={(v) => update(field, { ...field, selectedSpecId: v || null })}/>
+                            <AdminSpecDropdown
+                              label={field.label}
+                              value={field.selectedSpecId ?? ''}
+                              options={[
+                                { value: '', label: 'Indisponível' },
+                                ...field.options.map((option) => ({
+                                  value: option.specId,
+                                  label: option.label,
+                                })),
+                              ]}
+                              onChange={(v) =>
+                                update(field, { ...field, selectedSpecId: v || null })
+                              }
+                            />
                           )}
-                          <span className="text-center text-xs text-[#61747B]">{field.kind === 'numeric' ? displayUnit(field.unit) : '—'}</span>
+                          <span className="text-center text-xs text-[#61747B]">
+                            {field.kind === 'numeric' ? displayUnit(field.unit) : '—'}
+                          </span>
                         </div>
                       </div>
                     </div>

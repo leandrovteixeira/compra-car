@@ -1,13 +1,13 @@
 'use server';
 import { revalidatePath } from 'next/cache';
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
 
 export type IdentityDecisionState = { status: 'idle'|'success'|'error'; message: string };
 export async function reviewMmvIdentityAction(
   _state: IdentityDecisionState, data: FormData,
 ): Promise<IdentityDecisionState> {
-  const { profile } = await requireRole('admin');
+  const { profile } = await requireFeatureIdentity23C('agents', 'write');
   const findingId = data.get('findingId');
   const identityKey = data.get('identityKey');
   const fingerprint = data.get('fingerprint');
@@ -33,7 +33,7 @@ export async function reviewMmvIdentityAction(
   const identities = Array.isArray(finding.proposal.identities) ? finding.proposal.identities : [];
   if (identities.filter((item: {identityKey?: unknown})=>item?.identityKey===identityKey).length!==1)
     return {status:'error',message:'Identidade não encontrada ou duplicada neste finding.'};
-  const {data:result,error:writeError}=await client.rpc('s26_decide_mmv_identity',{
+  const {error:writeError}=await client.rpc('s26_decide_mmv_identity',{
     p_finding:findingId,p_identity_key:identityKey,p_fingerprint:fingerprint,
     p_decision:decision,p_actor:profile.id,
   });

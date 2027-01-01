@@ -1,3 +1,4 @@
+import { APP_NAME } from '@/config/app-identity';
 import Link from 'next/link';
 
 import type { AccountTier } from '@/auth/entitlements-23c';
@@ -11,9 +12,12 @@ export function PublicNavigation({ tier }: { readonly tier: AccountTier }) {
     <header className="sticky top-0 z-40 border-b border-border bg-surface-elevated">
       <div className="mx-auto flex min-h-[var(--app-topbar-height)] w-full max-w-[100rem] flex-wrap items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="mr-auto text-sm font-bold tracking-[.14em] text-text-primary">
-          Início
+          {APP_NAME}
         </Link>
-        <nav aria-label="Explorar veículos" className="flex flex-wrap items-center gap-2 text-sm">
+        <nav
+          aria-label={`Explorar ${APP_NAME}`}
+          className="flex flex-wrap items-center gap-2 text-sm"
+        >
           <Link
             href="/ver-modelo"
             className="rounded-md px-3 py-2 text-text-secondary hover:bg-surface-muted"

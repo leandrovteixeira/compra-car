@@ -1,0 +1,31 @@
+{
+  "version": "PLANNER_V2_M2_ACK_V1",
+  "consumer": "s28-m2-qa",
+  "receipts": [
+    {
+      "status": "CONSUMED",
+      "eventId": "f4f1bbf4-f598-427d-ba96-77b41444edf6",
+      "entityRevision": 2
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "dd826773-7a87-4939-b7ab-70141bde794f",
+      "entityRevision": 2
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "e6634a47-4761-4831-9fb8-078da171fc3e",
+      "entityRevision": 2
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "470f72f0-6825-48f8-a600-f1003effe30b",
+      "entityRevision": 2
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "f29d53a4-eed9-4a9e-93a1-d869ed124744",
+      "entityRevision": 2
+    }
+  ]
+}

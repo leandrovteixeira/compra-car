@@ -1,0 +1,15 @@
+{
+  "leases": 0,
+  "unknown": 16,
+  "bindings": 0,
+  "receipts": 0,
+  "authority": {
+    "epoch": 1,
+    "revision": 1,
+    "authority": "V1"
+  },
+  "rootDrift": 0,
+  "capturedAt": "2026-12-31T22:13:56.854873+00:00",
+  "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+  "reservations": 86
+}

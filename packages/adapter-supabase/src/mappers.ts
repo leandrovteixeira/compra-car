@@ -45,21 +45,6 @@ function localized(
   return primary?.trim() || requiredText(fallback, field, id);
 }
 
-/** Scale options are separate comparison rows, so their labels must identify the option. */
-function comparisonSpecLabel(row: LegacySpecRow): string {
-  const label = localized(
-    row.display_pt,
-    row.detail_pt?.trim() || row.detail,
-    'specs.detail',
-    row.id,
-  );
-  if (row.code === 'EX_0003') return 'Largura dos pneus (mm)';
-  if (row.type !== 'scale') return label;
-  const detail = localized(row.detail_pt, row.detail, 'specs.detail', row.id);
-  if (detail === label) return label;
-  return `${label} — ${detail === '-' ? 'Não disponível' : detail}`;
-}
-
 export function mapLegacySpecToComparisonItem(row: LegacySpecRow): ComparisonItem {
   if (row.type !== 'binary' && row.type !== 'scale' && row.type !== 'numeric') {
     throw new UnknownLegacySpecTypeError(row.type, row.id);
@@ -88,7 +73,7 @@ export function mapLegacySpecToComparisonItem(row: LegacySpecRow): ComparisonIte
       row.id,
     ),
     specSet: localized(row.spec_set_pt, row.spec_set, 'specs.spec_set', row.id),
-    label: comparisonSpecLabel(row),
+    label: localized(row.display_pt, row.detail_pt?.trim() || row.detail, 'specs.detail', row.id),
     unit: row.type === 'numeric' && row.unit?.trim() ? row.unit.trim() : null,
     valueDirection,
     sortOrder: row.display_order == null ? null : Number(row.display_order),

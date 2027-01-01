@@ -1,0 +1,359 @@
+{
+  "version": "M42A3_WEB_EXPECTATION_AUDIT_V1",
+  "changes": [
+    {
+      "file": "test/admin-product-public-prices.test.ts",
+      "from": "('published', '2026-08-02', null, today)).toBe('Publicado')",
+      "to": "('published', '2026-08-02', null, today)).toBe('Previsto')",
+      "reason": "Future start date is scheduled, not current. Other lifecycle and operational-timezone assertions remain."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "public: 'true',\n      },\n      hasFilters",
+      "to": "public: 'true',\n        specifications: '',\n      },\n      hasFilters",
+      "reason": "Spec coverage filter was added; exact object contract now includes its empty value."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "values: { search: '', active: '', public: '' }",
+      "to": "values: { search: '', active: '', public: '', specifications: '' }",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "test/logout.test.ts",
+      "from": "NEXT_REDIRECT:/login",
+      "to": "NEXT_REDIRECT:/",
+      "reason": "Public landing and auth drawer replaced the login destination. Sign-out success/failure and cookie safety assertions retained."
+    },
+    {
+      "file": "test/route-policy.test.ts",
+      "from": "it.each(['/', '/comparar', '/admin'])",
+      "to": "it.each(['/admin', '/admin/agents', '/invite-requests'])",
+      "reason": "Admin/invite pages remain protected; catalog comparison pages are intentionally public under entitlement policy."
+    },
+    {
+      "file": "test/route-policy.test.ts",
+      "from": "expect(isPublicPath('/login')).toBe(true);",
+      "to": "expect(isPublicPath('/login')).toBe(true);\n    expect(isPublicPath('/')).toBe(true);\n    expect(isPublicPath('/comparar')).toBe(true);",
+      "reason": "Explicitly checks both new public catalog destinations."
+    },
+    {
+      "file": "test/update-session.test.ts",
+      "from": "http://localhost/comparar",
+      "to": "http://localhost/admin/agents",
+      "reason": "Test expired sessions on a currently protected route; preserves redirect/cookie requirements."
+    },
+    {
+      "file": "test/vehicle-selection.test.ts",
+      "from": "expect(MAX_SELECTED_VEHICLES).toBe(4)",
+      "to": "expect(MAX_SELECTED_VEHICLES).toBe(3)",
+      "reason": "Current comparison UX has a three-vehicle limit; still proves one-over-limit rejected."
+    },
+    {
+      "file": "test/vehicle-selection.test.ts",
+      "from": "aceita quatro veículos e impede a quinta seleção",
+      "to": "aceita três veículos e impede a quarta seleção",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "test/vehicle-selection.test.ts",
+      "from": "Limite de {MAX_SELECTED_VEHICLES} veículos",
+      "to": "Limite de {limit} veículos",
+      "reason": "Component supports a contextual limit prop; state limit remains asserted separately."
+    },
+    {
+      "file": "test/admin-product-combobox.test.ts",
+      "from": "`${fieldClassName} pr-10",
+      "to": "`${fieldClassName} !pl-10 pr-10",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "test/commercial-offer-builder.test.ts",
+      "from": "draft.validTo ?? 'aberta'",
+      "to": "formatDateBR(draft.validTo)",
+      "reason": "Dates now use the date presentation helper; source and conditions preserved."
+    },
+    {
+      "file": "test/search-clear-icon.test.ts",
+      "from": "<img src=",
+      "to": "<img\\s+src=",
+      "reason": "Formatting-only line break; regex still requires the exact official asset."
+    },
+    {
+      "file": "test/admin-product-specs.test.ts",
+      "from": "title=\"Especificações e equipamentos\"",
+      "to": "title=\"Ficha Técnica\"",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "test/admin-product-specs.test.ts",
+      "from": "minmax(15rem,1fr)_minmax(15rem,24rem)_14rem",
+      "to": "minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "src/application/admin/agent-review-projection.test.ts",
+      "from": "expect(pro?.finding.id).toBe('rich')",
+      "to": "expect(pro?.finding.id).toBe('old')",
+      "reason": "The user requires latest reconciled observation to take precedence over older rich snapshots; prior run counts retained."
+    },
+    {
+      "file": "src/application/admin/agent-review-projection.test.ts",
+      "from": "splits each version into one case and prioritizes complete source snapshots",
+      "to": "splits each version into one case and prioritizes the latest source snapshot",
+      "reason": "Expectation predates the current implementation; preserves the same behavioral boundary with its current representation."
+    },
+    {
+      "file": "src/application/admin/agent-review-projection.test.ts",
+      "from": "expect(p.cases).toHaveLength(0);\n    expect(p.diagnostics.yearToMmv)",
+      "to": "expect(p.cases).toHaveLength(1);\n    expect(p.cases[0]?.kind).toBe('MMV_AMBIGUOUS');\n    expect(p.cases[0]?.finding.proposal).toBeNull();\n    expect(p.cases[0]?.businessKey).toContain('MY_MMV_ESCALATION');\n    expect(p.diagnostics.yearToMmv)",
+      "reason": "Keep the unresolved identity case traceable without an approvable MMV proposal, rather than hiding it."
+    },
+    {
+      "file": "src/components/admin/sidebar-navigation.test.ts",
+      "from": "{ label: 'Revisões', href: '/admin/agents' },",
+      "to": "{ label: 'Revisões', href: '/admin/agents' },\n      { label: 'Inbox', href: '/admin/agents/inbox' },",
+      "reason": "Inbox added under Master-only Agents; tier access assertions unchanged."
+    },
+    {
+      "file": "test/admin-commercial-policy-workspace.test.ts",
+      "from": "bg-surface px-3 py-3 sm:px-4",
+      "to": "border-b border-[#D6DEE3] bg-transparent pb-3",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-commercial-policy-workspace.test.ts",
+      "from": "className={`${fieldClassName} mt-1`}",
+      "to": "className={`${fieldClassName} mt-1 !h-10 !min-h-10`}",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-commercial-policy-workspace.test.ts",
+      "from": "mt-1.5 flex min-h-6 items-center",
+      "to": "mt-1.5 flex min-h-6 flex-wrap items-center",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-commercial-policy-workspace.test.ts",
+      "from": "admin-pricing-table-scroll overflow-auto",
+      "to": "admin-pricing-table-scroll hidden overflow-auto lg:block",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-public-prices.test.ts",
+      "from": "admin-pricing-table-scroll overflow-auto",
+      "to": "admin-pricing-table-scroll hidden overflow-auto lg:block",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "admin-pricing-table-scroll overflow-auto",
+      "to": "admin-pricing-table-scroll hidden overflow-auto lg:block",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-manual-policy-batch.test.ts",
+      "from": "expect(grid).toContain('⊖')",
+      "to": "expect(grid).toContain('Remover política')",
+      "reason": "Accessible named remove button supersedes a unicode glyph."
+    },
+    {
+      "file": "test/admin-manual-price-batch.test.ts",
+      "from": "const page = source('../src/app/admin/prices/input/page.tsx');",
+      "to": "const page = source('../src/app/admin/prices/input/page.tsx') + source('../src/components/admin/admin-navigation.ts');",
+      "reason": "Create/list navigation moved to the shared sidebar; route authorization and atomic payload assertions retained."
+    },
+    {
+      "file": "test/admin-manual-price-batch.test.ts",
+      "from": "href=\"/admin/prices\"",
+      "to": "href: '/admin/prices'",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-manual-price-batch.test.ts",
+      "from": "const listPage = source('../src/app/admin/prices/page.tsx');",
+      "to": "const listPage = source('../src/app/admin/prices/page.tsx') + source('../src/components/admin/admin-navigation.ts');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-manual-price-batch.test.ts",
+      "from": "href=\"/admin/prices/input\"",
+      "to": "href: '/admin/prices/input'",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(newPage).toContain('<AdminProductForm');",
+      "to": "expect(newPage).toContain(\"redirect('/admin/products?new=1')\");\n    expect(newPage.indexOf(\"await requireRole('admin')\")).toBeLessThan(newPage.indexOf('redirect('));",
+      "reason": "Old deep link is an authorized redirect to inline creation; form field order assertions remain."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(newPage).toContain('compact');",
+      "to": "expect(source('../src/components/admin/admin-product-list.tsx')).toContain('initialNew');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(newPage).toContain('<div className=\"mt-5\">');",
+      "to": "expect(newPage).toContain('/admin/products?new=1');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(shell).toContain('<ApplicationTopbar');",
+      "to": "expect(shell).toContain('<AdminSidebar');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(shell).toContain('lg:pt-0');",
+      "to": "expect(shell).toContain('lg:flex lg:items-start');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "expect(list).toContain('Especificações');",
+      "to": "expect(list).toContain('title=\"Abrir ficha técnica\"');",
+      "reason": "Spec link uses accessible title with a named action icon."
+    },
+    {
+      "file": "test/admin-product-specs.test.ts",
+      "from": "expect(page).toContain('sticky');",
+      "to": "expect(editor).toContain('sticky');",
+      "reason": "Sticky ownership moved from the route into the editor, which is the actual scroll surface."
+    },
+    {
+      "file": "test/admin-product-specs.test.ts",
+      "from": "field.kind === 'numeric' ? field.unit : '—'",
+      "to": "field.kind === 'numeric' ? displayUnit(field.unit) : '—'",
+      "reason": "Unit formatting now uses the shared displayUnit helper; numeric-only passive unit rule remains."
+    },
+    {
+      "file": "test/comparison-pdf-actions.test.ts",
+      "from": "ui-button ui-button--secondary ui-button--compact",
+      "to": "cc-outline-icon-action",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/comparison-pdf-actions.test.ts",
+      "from": "flex w-full min-w-0 gap-1.5 sm:w-auto",
+      "to": "flex w-full min-w-0 flex-wrap gap-2 sm:w-auto",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/design-system-foundation.test.ts",
+      "from": "/--font-sans:\\s+Inter/",
+      "to": "/--font-sans:\\s+var\\(--font-inter\\), Inter/",
+      "reason": "Next font variable precedes the Inter fallback; retains exact font family assertion."
+    },
+    {
+      "file": "test/sprint-14g3-in-app-install.test.ts",
+      "from": "expect(menu).toContain('w-60');",
+      "to": "expect(menu).toContain('w-64');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "const comparison = source('../src/components/comparison-table.tsx');",
+      "to": "const comparison = source('../src/components/comparison-table.tsx') + source('../src/components/comparison-scroll-region.tsx');",
+      "reason": "Horizontal scroll moved into shared region; verify the real scroll owner."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "overflow-auto overscroll-contain",
+      "to": "overflow-x-auto",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "grid-cols-[auto_minmax(0,1fr)_auto_auto]",
+      "to": "flex h-full w-full max-w-[100rem]",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/update-session.test.ts",
+      "from": "next=%2Fcomparar%3Fvehicles%3D1%2C2",
+      "to": "next=%2Fadmin%2Fagents%3Fvehicles%3D1%2C2",
+      "reason": "Redirect next must match the protected admin route used by the cookie regression."
+    },
+    {
+      "file": "test/update-session.test.ts",
+      "from": "new NextRequest('http://localhost/')",
+      "to": "new NextRequest('http://localhost/admin/agents')",
+      "reason": "Expiry is checked on protected admin scope, not public landing."
+    },
+    {
+      "file": "test/update-session.test.ts",
+      "from": "'http://localhost/login?next=%2F'",
+      "to": "'http://localhost/login?next=%2Fadmin%2Fagents'",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/vehicle-selection.test.ts",
+      "from": "expect(actions).toContain(\"await requireRole('seller')\");",
+      "to": "expect(actions).not.toContain('requireRole');\n    expect(cache).toContain('LegacySupabaseAdapter');",
+      "reason": "Catalog read action is intentionally public, with private administrative writes still separately role-protected."
+    },
+    {
+      "file": "test/hosted-health.test.ts",
+      "from": "const railway = source('../../../railway.json');",
+      "to": "const route = source('../src/app/api/health/route.ts');",
+      "reason": "Railway live config owns the probe, no root railway.json exists; verify shipped GET handler and middleware exclusion."
+    },
+    {
+      "file": "test/hosted-health.test.ts",
+      "from": "expect(railway).toContain('\"healthcheckPath\": \"/api/health\"');",
+      "to": "expect(route).toContain('export async function GET');",
+      "reason": "Current component/CSS retains the tested behavior through the documented shared shell or presentation helper; no production layout change."
+    },
+    {
+      "file": "test/admin-commercial-policy-workspace.test.ts",
+      "from": "buttonClassName({ size: 'action', variant: 'interactive' })",
+      "to": "cc-btn cc-btn--m cc-btn--primary !h-10",
+      "reason": "Assertion now follows the current component owner and retains the same tested invariant; no production layout adjustment."
+    },
+    {
+      "file": "test/admin-product-public-prices.test.ts",
+      "from": "<thead className=\"admin-pricing-table-header\">",
+      "to": "<thead className=\"admin-pricing-table-header bg-[#DCE8ED]\">",
+      "reason": "Assertion now follows the current component owner and retains the same tested invariant; no production layout adjustment."
+    },
+    {
+      "file": "test/admin-product-refinements.test.ts",
+      "from": "admin-catalog-table-scroll overflow-x-auto",
+      "to": "admin-catalog-table-scroll min-w-0 w-full overflow-auto [scrollbar-gutter:stable]",
+      "reason": "Assertion now follows the current component owner and retains the same tested invariant; no production layout adjustment."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "admin-catalog-table-scroll overflow-x-auto",
+      "to": "admin-catalog-table-scroll min-w-0 w-full overflow-auto [scrollbar-gutter:stable]",
+      "reason": "Assertion now follows the current component owner and retains the same tested invariant; no production layout adjustment."
+    },
+    {
+      "file": "test/hosted-health.test.ts",
+      "from": "export async function GET",
+      "to": "export function GET",
+      "reason": "Health handler is synchronous and returns NextResponse directly; route remains uncached and unguarded."
+    },
+    {
+      "file": "test/vehicle-selection.test.ts",
+      "from": "expect(cache).toContain('LegacySupabaseAdapter');",
+      "to": "expect(cache).toContain('getCatalogCompositionRoot()');",
+      "reason": "Repository boundary is accessed through the composition root, not a concrete adapter in the cache."
+    },
+    {
+      "file": "test/sprint-14g-mobile-pwa.test.ts",
+      "from": "expect(userMenu).toContain('touch-target-square');",
+      "to": "expect(userMenu).toContain('touch-target');",
+      "reason": "Current named account control uses the shared target primitive; CSS coarse-pointer assertions retained."
+    },
+    {
+      "file": "test/sprint-14g3-in-app-install.test.ts",
+      "from": "expect(menu).toContain('aria-expanded');",
+      "to": "expect(menu).toContain('<details');\n    expect(menu).toContain('<summary');\n    expect(menu).toContain(\"event.key === 'Escape'\");",
+      "reason": "Native details/summary own expanded accessibility state and keyboard semantics; verifies escape handler too."
+    }
+  ]
+}

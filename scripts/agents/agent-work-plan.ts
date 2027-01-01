@@ -33,7 +33,21 @@ export type PlannerPolicy = Readonly<{
   agent_day_usd: number;
   global_slots: number;
   brand_slots: number;
-  profiles: Readonly<{ brandPlanner: PlannerSettings; agentControls?: Readonly<Record<string, boolean>> }>;
+  profiles: Readonly<{
+    brandPlanner: PlannerSettings;
+    agentControls?: Readonly<Record<string, boolean>>;
+    brandControls?: Readonly<
+      Record<
+        string,
+        Readonly<{
+          enabled: boolean;
+          /** Deprecated historical metadata; never used for authorization. */
+          mode?: 'DISABLED' | 'SHADOW' | 'WATCH' | 'SUPERVISED' | 'AUTONOMOUS';
+          agents?: Readonly<Record<string, boolean>>;
+        }>
+      >
+    >;
+  }>;
 }>;
 
 type Limits = Readonly<{
@@ -68,6 +82,9 @@ export type PlannerSignal = Readonly<{
   integrityBlocker?: boolean;
   impact?: number;
   review?: 'WAITING' | 'REJECTED' | 'POSTPONED';
+  /** New discovery only. Existing dependency work never inherits backpressure. */
+  discoveryCycle?: boolean;
+  configurationRevision?: string;
 }>;
 
 export type PlannerScope = Readonly<{
@@ -140,6 +157,7 @@ export type AgentWorkPlan = Readonly<{
   state: 'READY' | 'WAITING_REVIEW' | 'BLOCKED' | 'IN_PROGRESS' | 'UNCHANGED';
   reason: string;
   capacityPreview: Capacity;
+  discoveryCycle?: boolean;
 }>;
 
 export type ShadowBrandPlan = Readonly<{
@@ -158,9 +176,9 @@ const dependencies: Partial<Record<Stage, readonly Stage[]>> = {
   BRAND_CONNECTOR: ['WATCHER'],
   MMV_DISCOVERY: ['BRAND_CONNECTOR'],
   FIPE_DISCOVERY: ['MMV_DISCOVERY'],
-  PRODUCT_YEAR: ['MMV_DISCOVERY', 'FIPE_DISCOVERY'],
-  PRICE_INTELLIGENCE: ['MMV_DISCOVERY', 'FIPE_DISCOVERY', 'PRODUCT_YEAR'],
-  SPEC_INTELLIGENCE: ['MMV_DISCOVERY', 'FIPE_DISCOVERY', 'PRODUCT_YEAR'],
+  PRODUCT_YEAR: ['MMV_DISCOVERY'],
+  PRICE_INTELLIGENCE: ['MMV_DISCOVERY', 'PRODUCT_YEAR'],
+  SPEC_INTELLIGENCE: ['MMV_DISCOVERY', 'PRODUCT_YEAR'],
 };
 
 const normalize = (s: string) => s.trim().replace(/\s+/gu, ' ').toUpperCase();
@@ -207,6 +225,8 @@ function evidenceSatisfies(stage: Stage, facts: Facts): boolean {
       return facts.brandSourceApproved;
     case 'MMV_DISCOVERY':
       return facts.mmvCanonical;
+    case 'GENERATION_CLASSIFIER':
+      return false;
     case 'FIPE_DISCOVERY':
       return facts.fipeStatus === 'CONFIRMED' || facts.fipeStatus === 'UNAVAILABLE';
     case 'PRODUCT_YEAR':
@@ -265,15 +285,17 @@ function policyLimits(policy: PlannerPolicy) {
     policy.version < 1 ||
     !['DISABLED', 'SHADOW', 'SUPERVISED', 'AUTONOMOUS'].includes(policy.mode) ||
     typeof policy.paused !== 'boolean' ||
-    !bounded(policy.month_usd, 100) ||
-    !bounded(policy.day_usd, 3) ||
-    !bounded(policy.agent_day_usd, 1) ||
-    ![1, 2, 3].includes(policy.global_slots) ||
+    !bounded(policy.month_usd, 10) ||
+    !bounded(policy.day_usd, 1) ||
+    !bounded(policy.agent_day_usd, 0.5) ||
+    policy.global_slots !== 1 ||
     policy.brand_slots !== 1 ||
     !cfg ||
     !bounded(cfg.agePromotionMs, Number.MAX_SAFE_INTEGER) ||
     !cfg.enabledStages.every((stage) => S27_ORCHESTRATION_STAGES.includes(stage)) ||
-    !S27_ORCHESTRATION_STAGES.every((stage) => priorities.includes(cfg.priorityByStage[stage]))
+    !S27_ORCHESTRATION_STAGES.every((stage) =>
+      priorities.includes(cfg.priorityByStage[stage] ?? 'P2'),
+    )
   )
     throw new Error('PLANNER_INVALID_POLICY');
   for (const limit of Object.values(cfg.limitsByStage)) {
@@ -311,8 +333,8 @@ function calculateCapacity(
   return entries.map((entry) => {
     const preview = (): Capacity => {
       if (!entry.requiresPaidReservation) return 'UNPAID';
-      if (entry.state !== 'READY') return 'WAITING';
       if (policy.paused || policy.mode === 'DISABLED') return 'PAUSED';
+      if (entry.state !== 'READY') return 'WAITING';
       const budget = brands.get(entry.brand)?.budgets[entry.agent];
       const cap = entry.limits?.maximumExposureUsd;
       if (!cap || !entry.limits?.maxInputTokens || !entry.limits.maxOutputTokens)
@@ -399,10 +421,18 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
           throw new Error('PLANNER_INVALID_GAP');
         const stage = gap.stage;
         const firstSeen = timestamp(gap.firstSeenAt);
-        const priority = gap.integrityBlocker ? 'P0' : cfg.priorityByStage[stage];
+        const priority = gap.integrityBlocker ? 'P0' : (cfg.priorityByStage[stage] ?? 'P2');
         const promotion = Math.floor(Math.max(0, now - firstSeen) / cfg.agePromotionMs);
         const key = createHash('sha256')
-          .update(JSON.stringify(['s28b', 'BR', scopeId, gap.evidenceVersion]))
+          .update(
+            JSON.stringify([
+              's28b',
+              'BR',
+              scopeId,
+              gap.evidenceVersion,
+              ...(gap.configurationRevision ? [gap.configurationRevision] : []),
+            ]),
+          )
           .digest('hex');
         const scopedJobs = knownJobs.get(scopeId) ?? [];
         const unscopedJobs = knownJobs.get(JSON.stringify([brand, stage, 'unscoped'])) ?? [];
@@ -423,7 +453,9 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
             brand,
             productId: scope.target?.productId ?? null,
             activeJobs: [],
-            enabledStages: cfg.enabledStages,
+            enabledStages: S27_ORCHESTRATION_STAGES.filter(
+              (s) => snapshot.policy.profiles.agentControls?.[s] !== false,
+            ),
             paidBudgets: brandSnapshot.budgets,
           },
           stage,
@@ -459,6 +491,29 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
         )
           [state, reason] = ['BLOCKED', 'CANONICAL_MMV_MY_REQUIRED'];
 
+        const brandControl = snapshot.policy.profiles.brandControls?.[brand];
+        if (state === 'READY' && snapshot.policy.mode !== 'SHADOW') {
+          if (snapshot.policy.paused) [state, reason] = ['BLOCKED', 'GLOBAL_PAUSED'];
+          else if (snapshot.policy.mode === 'DISABLED')
+            [state, reason] = ['BLOCKED', 'GLOBAL_DISABLED'];
+          else if (!brandControl?.enabled) [state, reason] = ['BLOCKED', 'BRAND_DISABLED'];
+        }
+        const backlog =
+          snapshot.jobs.filter(
+            (j) => normalize(j.brand) === brand && ['QUEUED', 'RUNNING'].includes(j.status),
+          ).length +
+          brandSnapshot.scopes.reduce(
+            (total, s) => total + s.gaps.filter((g) => g.review === 'WAITING').length,
+            0,
+          );
+        if (
+          state === 'READY' &&
+          gap.discoveryCycle &&
+          ['WATCHER', 'BRAND_CONNECTOR', 'MMV_DISCOVERY'].includes(stage) &&
+          backlog >= 20
+        )
+          [state, reason] = ['BLOCKED', 'BRAND_DISCOVERY_BACKPRESSURE'];
+
         candidates.set(scopeId, {
           facts: scope.facts,
           entry: {
@@ -473,6 +528,7 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
             dependsOnJobIds: active.map((job) => job.id).sort(byText),
             dependsOnPlanKeys: [],
             evidenceVersion: gap.evidenceVersion,
+            ...(gap.discoveryCycle ? { discoveryCycle: true } : {}),
             ...(gap.handoffRef ? { handoffRef: gap.handoffRef } : {}),
             idempotencyKey: key,
             requiresPaidReservation: decision.requiresPaidReservation,
@@ -490,13 +546,7 @@ export function planBrandWork(snapshot: PlannerSnapshot): ShadowBrandPlan {
     const pending = (dependencies[entry.agent] ?? []).flatMap((stage) => {
       const upstream = candidates.get(jobScope(entry.brand, stage, entry.target))?.entry;
       if (upstream?.state === 'WAITING_REVIEW') return [upstream];
-      if (
-        evidenceSatisfies(stage, facts) ||
-        (stage === 'FIPE_DISCOVERY' &&
-          entry.agent !== 'PRODUCT_YEAR' &&
-          facts.hasCanonicalModelYear)
-      )
-        return [];
+      if (evidenceSatisfies(stage, facts)) return [];
       return upstream && upstream.state !== 'UNCHANGED' ? [upstream] : [];
     });
     if (!pending.length || entry.state === 'UNCHANGED' || entry.state === 'IN_PROGRESS')

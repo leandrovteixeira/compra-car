@@ -1,0 +1,102 @@
+{
+  "version": "PLANNER_V2_M1_VALIDATION_V1",
+  "baseHead": "56fa2036fe549963b8339e4e2446da8c70b44459",
+  "node": "v24.18.0",
+  "pnpm": "10.34.5",
+  "commands": [
+    {
+      "status": "BASELINE_FAILURE",
+      "exitCode": 1,
+      "command": "pnpm lint",
+      "logSha256": "3c2a1cbb5546f7124135c4c47b0fb2517da985714467a4713524423a1bb0c188",
+      "file": "lint.log"
+    },
+    {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "pnpm typecheck",
+      "logSha256": "0f94fc21a9af7f27b77dff53ecda2bfc838d70897d164183a15489bae3df30d2",
+      "file": "typecheck.log"
+    },
+    {
+      "status": "BASELINE_FAILURE",
+      "exitCode": 1,
+      "command": "pnpm test",
+      "logSha256": "bc4df96dbada7238c8176988f242c544633065486e82f1fd62b4dc483ef6b37f",
+      "file": "test.log"
+    },
+    {
+      "status": "BASELINE_FAILURE",
+      "exitCode": 1,
+      "command": "pnpm format:check",
+      "logSha256": "cbc5bf25178060aee8e034a845859b0f9158da3d0824995b7395bc03af6c46c3",
+      "file": "format.log"
+    },
+    {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "pnpm build",
+      "logSha256": "1d734e7b93d34fac41010bda4adb06b734931a808b22d7c1834991179e1f5a3d",
+      "file": "build.log"
+    },
+    {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "eslint M1 files --max-warnings=0",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file": "m1-lint.log"
+    },
+    {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "prettier --ignore-path .gitignore --check M1 files",
+      "logSha256": "fbdd37869c73ce85afb11ffefa058e0181874c073fdfee7d7a4b5086b7ea3b1b",
+      "file": "m1-format.log"
+    }
+  ],
+  "newTests": {
+    "passed": 38,
+    "core": 24,
+    "failed": 0,
+    "adapter": 14
+  },
+  "baseline": {
+    "identicalFailureNames": true,
+    "lintErrors": 7,
+    "method": "git archive HEAD packages/core, extracted into ignored tmp directory; existing local dependencies reused via junction; no M1 files in baseline",
+    "globalFormatWarnings": 401,
+    "baselineFailingTestFiles": [
+      "administrative-product-specs.test.ts",
+      "engineering-brand-agent-replay.test.ts",
+      "mmv-body-version-classification.test.ts",
+      "mmv-discovery-identity.test.ts",
+      "mmv-platform-mapper.test.ts",
+      "mmv-product-reconciliation.test.ts",
+      "new-product-check-agent.test.ts",
+      "price-agent.test.ts",
+      "product-reconciliation.test.ts"
+    ],
+    "baselineTestLogSha256": "3772c4235011b7957fd70b9cb7b6bf7cc45a91cdec677a6c002d4dc9ccc00061",
+    "baselineLintLogSha256": "b07105040d930181863a0c50cd8ca0de902c27a472ca6fd3309a5c2b39e8abf4",
+    "baselineSelectedTestsPassed": 246,
+    "baselineSelectedTestsFailed": 9,
+    "head": "56fa2036fe549963b8339e4e2446da8c70b44459",
+    "failingTestFiles": [
+      "administrative-product-specs.test.ts",
+      "engineering-brand-agent-replay.test.ts",
+      "mmv-body-version-classification.test.ts",
+      "mmv-discovery-identity.test.ts",
+      "mmv-platform-mapper.test.ts",
+      "mmv-product-reconciliation.test.ts",
+      "new-product-check-agent.test.ts",
+      "price-agent.test.ts",
+      "product-reconciliation.test.ts"
+    ]
+  },
+  "limitations": [
+    "Global turbo test stops after the pre-existing core failure; other package suites are not claimed complete.",
+    "Repository requests Node 22.x; local environment is Node 24.18.0.",
+    "M1 has no deploy, ledger/outbox, operational claims, sends, jobs, reservations or findings.",
+    "No operational liveness or future ledger migration is claimed by these pure/shadow tests."
+  ]
+}

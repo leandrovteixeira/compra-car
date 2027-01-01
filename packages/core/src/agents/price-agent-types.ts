@@ -1,6 +1,7 @@
 import type { AgentFindingBundle, AgentReview, AgentRun } from '../agent-platform/types';
 import type { ProductPublicPrice } from '../entities/product-public-price';
 import type { BrandConnector } from './brand-connector-types';
+import type { SourceFirstPriceCandidate } from './source-first-price-reconciliation';
 
 export type PriceSourceKind =
   | 'OFFICIAL_PRICE_LIST'
@@ -104,7 +105,7 @@ export interface PriceCompactMatchDecision {
 
 export interface PriceCompactMatchProvider {
   match(
-    candidates: readonly import('./source-first-price-reconciliation').SourceFirstPriceCandidate[],
+    candidates: readonly SourceFirstPriceCandidate[],
     targets: readonly PriceTarget[],
     connector: BrandConnector,
     budgetUsd: number,
@@ -120,7 +121,7 @@ export interface PriceResearchResult {
   readonly mappings?: readonly PriceIdentityMapping[];
   readonly usage?: readonly PriceAiUsage[];
   /** Unverified source-first offers retained for QA and later compact identity matching. */
-  readonly sourceFirstCandidates?: readonly import('./source-first-price-reconciliation').SourceFirstPriceCandidate[];
+  readonly sourceFirstCandidates?: readonly SourceFirstPriceCandidate[];
   readonly compactMatchDecisions?: readonly PriceCompactMatchDecision[];
   readonly diagnostics?: readonly {
     readonly target: string;
@@ -163,5 +164,7 @@ export interface PriceCatalogReader {
 
 export interface PricePriorAgentCache {
   readonly run: AgentRun;
-  readonly findings: readonly (AgentFindingBundle & { readonly latestReview: AgentReview | null })[];
+  readonly findings: readonly (AgentFindingBundle & {
+    readonly latestReview: AgentReview | null;
+  })[];
 }

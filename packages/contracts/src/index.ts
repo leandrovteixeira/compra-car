@@ -1,4 +1,5 @@
 import type {
+  MsrpReference,
   AdministrativeVehicleFieldErrors,
   AdministrativeVehicleStatusPatch,
   AvailableVehicleFilters,
@@ -34,6 +35,7 @@ export type {
 export type {
   AdministrativeVehicle,
   AdministrativeVehicleField,
+  MsrpReference,
   AdministrativeVehicleFieldErrors,
   AdministrativeVehicleFilters,
   AdministrativeVehicleInput,
@@ -182,6 +184,7 @@ export type ImportDocumentsActionStateDto =
     };
 
 export interface ProductPublicPriceListItemDto {
+  readonly msrp?: MsrpReference;
   readonly id: string;
   readonly product: ProductPublicPriceProduct;
   readonly money: ProductPublicPriceMoney;
@@ -507,7 +510,7 @@ export type CatalogActionResultDto<T> =
   | { readonly ok: true; readonly data: T }
   | { readonly ok: false; readonly error: CatalogActionErrorDto };
 
-export const APP_ROLES = ['seller', 'admin'] as const;
+export const APP_ROLES = ['public', 'seller', 'admin'] as const;
 export const USER_STATUSES = ['pending', 'active', 'disabled'] as const;
 
 export type AppRole = (typeof APP_ROLES)[number];
@@ -522,11 +525,15 @@ export interface AuthProfile {
 
 export type AdminUserProfileState = 'invalid' | 'missing' | 'valid';
 
+export type AccountAccessTierDto = 'public' | 'corporate' | 'admin' | 'master';
+
 export interface AdminUserDto {
   readonly id: string;
   readonly email: string | null;
   readonly fullName: string | null;
   readonly role: AppRole | null;
+  readonly accessTier?: AccountAccessTierDto | null;
+  readonly organizationName?: string | null;
   readonly status: UserStatus | null;
   readonly profileState: AdminUserProfileState;
   readonly passwordRecoveryRequestedAt: string | null;
@@ -608,4 +615,15 @@ export type {
   ReviewArchiveHistoryItem,
   ReviewOperationalState,
 } from '@compra-car/core/agent-platform';
+export type {
+  MmvResolutionIdentity,
+  MmvResolutionEvidence,
+  MmvResolutionContext,
+  MmvMatchKind,
+  MmvResolutionMatch,
+  MmvResolutionSearch,
+  MmvResolutionCommand,
+  MmvResolutionReceipt,
+} from './mmv-resolution';
+
 export type * from './planner-v2';

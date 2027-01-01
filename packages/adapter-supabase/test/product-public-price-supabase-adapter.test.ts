@@ -28,6 +28,7 @@ function client(result: { data: unknown; error: unknown; count: number | null })
   const query = {
     select: vi.fn(() => query),
     order: vi.fn(() => query),
+    in: vi.fn(async () => result),
     range: vi.fn(async () => result),
   };
   return { supabase: { from: vi.fn(() => query) } as unknown as SupabaseClient, query };
@@ -189,7 +190,7 @@ describe('ProductPublicPrice Supabase adapter', () => {
   });
 
   it('lists a page with exact count and deterministic range', async () => {
-    const target = client({ data: [row()], error: null, count: 1 });
+    const target = client({ data: [{ ...row(), price_status: 'LAST_KNOWN' }], error: null, count: 1 });
     await expect(
       new ProductPublicPriceSupabaseAdapter(target.supabase).listProductPublicPrices({
         limit: 25,
@@ -197,7 +198,15 @@ describe('ProductPublicPrice Supabase adapter', () => {
         sort: 'updatedAt',
         direction: 'desc',
       }),
-    ).resolves.toEqual({ items: [mapProductPublicPriceRow(row())], total: 1 });
+    ).resolves.toEqual({
+      items: [
+        {
+          ...mapProductPublicPriceRow(row()),
+          msrp: expect.objectContaining({ isLastKnown: true, isCurrent: false }),
+        },
+      ],
+      total: 1,
+    });
     expect(target.supabase.from).toHaveBeenCalledWith('product_public_prices');
     expect(target.query.select).toHaveBeenCalledWith(expect.stringContaining('product:products!'), {
       count: 'exact',

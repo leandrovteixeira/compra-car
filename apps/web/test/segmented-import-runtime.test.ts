@@ -343,12 +343,12 @@ describe('segmented import runtime', () => {
       'A value explicitly labeled PREÇO CLIENTE is promotional_price',
     );
     expect(requests[1]?.instructions).toContain('Preserve AND/OR literally');
-    expect(requests[1]?.instructions).toContain('productionYear and modelYear form an atomic pair');
+    expect(requests[1]?.instructions).toContain('Extract only explicit modelYear (MY)');
     expect(requests[1]?.instructions).toContain(
-      'If only one side is known, omit both structured fields',
+      'Ignore manufacturing years and never infer an unknown modelYear',
     );
     expect(requests[1]?.instructions).toContain(
-      'PY/MY may be inherited from a table or section header',
+      'Preserve rawYearText and provenance for ambiguous model-year evidence',
     );
     expect(requests[1]?.instructions).toContain('Commercial knowledge calibration v11');
     expect(requests[1]?.instructions).toContain('only for VAREJO');
@@ -424,7 +424,7 @@ describe('segmented import runtime', () => {
     });
     const rows = first.payloads as Record<string, any>[];
     expect(new Set(rows.map((row) => JSON.stringify(row.mmv))).size).toBe(4);
-    expect(rows.every((row) => row.mmv.productionYear.value === '2025')).toBe(true);
+    expect(rows.every((row) => !('productionYear' in row.mmv))).toBe(true);
     expect(rows.every((row) => row.mmv.modelYear.value === '2026')).toBe(true);
     expect(rows.every((row) => row.commercialPeriod.competence === '2026-08')).toBe(true);
     for (const row of rows) {

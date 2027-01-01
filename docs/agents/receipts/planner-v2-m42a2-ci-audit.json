@@ -1,0 +1,116 @@
+{
+  "version": "PLANNER_V2_M42A2_CI_AUDIT_V1",
+  "capturedAt": "2027-01-01T00:43:59.303Z",
+  "checks": {
+    "lint": {
+      "pass": false,
+      "remainingPackage": "web",
+      "reason": "MAX_WARNINGS_ZERO",
+      "warnings": 52
+    },
+    "test": {
+      "pass": false,
+      "totals": [
+        {
+          "package": "core",
+          "result": "1758 passed (1758)"
+        },
+        {
+          "package": "pricing-dry-run",
+          "result": "71 passed (71)"
+        },
+        {
+          "package": "adapter-openai",
+          "result": "198 passed (198)"
+        },
+        {
+          "package": "adapter-supabase",
+          "result": "320 passed | 3 skipped (323)"
+        },
+        {
+          "package": "agents",
+          "result": "538 passed (538)"
+        },
+        {
+          "package": "web",
+          "result": "52 failed | 702 passed | 16 skipped (770)"
+        }
+      ],
+      "webFailures": [
+        "test/admin-commercial-policy-workspace.test.ts > commercial period workspace > uses one vehicle selector and protects unsaved changes",
+        "test/admin-commercial-policy-workspace.test.ts > commercial period workspace > anchors the pricing ledger header to its own results scrollport",
+        "test/admin-foundation.test.ts > admin foundation > publishes active admin modules from one navigation definition",
+        "test/admin-foundation.test.ts > admin foundation > marks future modules as unavailable",
+        "test/admin-foundation.test.ts > admin foundation > keeps the sidebar contextual and moves account controls to the shared topbar",
+        "test/admin-foundation.test.ts > admin foundation > loads products only after explicit admin authorization and links to creation",
+        "test/admin-foundation.test.ts > admin foundation > protects the creation route and exposes the reusable seven-field form",
+        "test/admin-manual-policy-batch.test.ts > admin manual policy batch > renders all current types, dynamic fields and batch safeguards",
+        "test/admin-manual-price-batch.test.ts > admin manual price batch > keeps the protected server-rendered route and interactive accessible responsive grid",
+        "test/admin-product-combobox.test.ts > admin product combobox search > uses the same compact field primitive as adjacent pricing inputs",
+        "test/admin-product-public-prices.test.ts > admin ProductPublicPrice read slice > presents published price lifecycle on the São Paulo operational date",
+        "test/admin-product-public-prices.test.ts > admin ProductPublicPrice read slice > uses the existing admin boundary and exposes server-side write controls",
+        "test/admin-product-refinements.test.ts > administrative product filters > trims unified search, parses booleans and combines filters",
+        "test/admin-product-refinements.test.ts > administrative product filters > ignores empty and invalid URL filters",
+        "test/admin-product-refinements.test.ts > administrative product filters > uses the shared compact form geometry for new and edit screens",
+        "test/admin-product-refinements.test.ts > administrative product filters > uses a structural desktop workspace with one table scrollport",
+        "test/admin-product-refinements.test.ts > administrative product filters > keeps every supplied row in the table mapping",
+        "test/admin-product-specs.test.ts > admin product specs UI state > implements the protected route, hierarchy, search, sticky actions and navigation",
+        "test/admin-product-specs.test.ts > admin product specs UI state > uses a single editable value column with a passive unit label",
+        "test/agent-platform.test.tsx > Agents Admin presentation > renders escaped evidence, safe external links and no executable proposal action",
+        "test/agent-platform.test.tsx > Agents Admin presentation > adds navigation only to Admin and retains guards on the server",
+        "test/authenticated-navigation.test.ts > authenticated navigation > shows the seller area without an admin link for an active seller",
+        "test/authenticated-navigation.test.ts > authenticated navigation > shows the admin link in the seller area for an active admin",
+        "test/authenticated-navigation.test.ts > authenticated navigation > ignores user metadata when deciding whether to show the admin link",
+        "test/authenticated-navigation.test.ts > authenticated navigation > uses the shared component in both layouts and binds the existing logout action",
+        "test/authenticated-navigation.test.ts > authenticated navigation > keeps context authorization in the trusted profile and exposes shared shell controls",
+        "test/authenticated-navigation.test.ts > authenticated navigation > uses an explicit narrow-width grid without positioning Mais over the context switcher",
+        "test/catalog-visibility.test.ts > seller publication and generation boundaries > Ver Modelo uses Public for options, selected product and peer scores, keeping current prices",
+        "test/catalog-visibility.test.ts > seller publication and generation boundaries > Ver Modelo filters current prices before choosing the latest public generation",
+        "test/commercial-offer-builder.test.ts > commercial offer builder UI > renders the deterministic matrix and submits one atomic batch",
+        "test/comparison-pdf-actions.test.ts > URLs das ações do PDF > usa a densidade compacta compartilhada sem perder o reflow mobile",
+        "test/design-system-foundation.test.ts > Sprint 14A.1 design-system foundation > centralizes the light-first palette, typography and density tokens",
+        "test/hosted-health.test.ts > hosted health check > keeps the Railway probe outside authenticated middleware",
+        "test/logout.test.ts > logout > redireciona para login somente após logout bem-sucedido",
+        "test/logout.test.ts > logout > trata sessão já inexistente como logout idempotente",
+        "test/route-policy.test.ts > route policy > exige autenticação em /",
+        "test/route-policy.test.ts > route policy > exige autenticação em /comparar",
+        "test/search-clear-icon.test.ts > official Elementos Close icon in searchbars > uses the official icon in the custom clear button without a double native X",
+        "test/segmented-import-runtime.test.ts > segmented import runtime > runs all stages with one source open and replays without provider calls",
+        "test/sprint-14g-mobile-pwa.test.ts > Sprint 14G mobile and installable web app foundation > keeps horizontal overflow local and provides rational mobile reflow",
+        "test/sprint-14g-mobile-pwa.test.ts > Sprint 14G mobile and installable web app foundation > raises custom controls for coarse pointers and protects mobile fields and dialogs",
+        "test/sprint-14g3-in-app-install.test.ts > Sprint 14G.3 in-app install option > keeps the menu compact, keyboard-accessible and mobile-safe",
+        "test/structured-policies.test.tsx > structured policies upload and preview > renders both submenu children and preserves the PDF destination",
+        "test/update-session.test.ts > updateSession > preserva cookies removidos no redirect de usuário não autenticado",
+        "test/update-session.test.ts > updateSession > volta a bloquear a rota protegida depois que a sessão deixa de existir",
+        "test/vehicle-selection.test.ts > seleção direta e limites da comparação > aceita quatro veículos e impede a quinta seleção",
+        "test/vehicle-selection.test.ts > estrutura responsiva da experiência do vendedor > renderiza selected list, Principal, remoção acessível e estados de limite",
+        "test/vehicle-selection.test.ts > estrutura responsiva da experiência do vendedor > usa a action autorizada e cacheada para um catálogo público unificado",
+        "src/application/admin/agent-review-projection.test.ts > Sprint 26 human review inbox projection > splits each version into one case and prioritizes complete source snapshots",
+        "src/application/admin/agent-review-projection.test.ts > Sprint 26 human review inbox projection > does not treat Tasman BASIC / GL / PGL-PRO or the model name as one version",
+        "src/application/admin/agent-review-projection.test.ts > Sprint 26 human review inbox projection > does not ask operator of Model Year to create MMV",
+        "src/components/admin/sidebar-navigation.test.ts > shared desktop and mobile navigation by account tier > keeps both Agents destinations exclusive to Master"
+      ]
+    },
+    "typecheck": {
+      "pass": true
+    },
+    "format": {
+      "pass": false,
+      "files": 399
+    },
+    "build": {
+      "pass": true
+    },
+    "isolatedExecution": {
+      "pass": true,
+      "passed": 34,
+      "failed": 0,
+      "providerCalls": 0
+    }
+  },
+  "limitations": [
+    "The nine initial core failures were removed by the documented risk audit, not skipped.",
+    "Web failures were exposed after earlier packages could finish. No complete earlier Web baseline is asserted.",
+    "No test was skipped or lint rule disabled by this milestone. Existing skipped integrations remain recorded."
+  ]
+}

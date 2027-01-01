@@ -12,12 +12,11 @@ import {
   FixtureProductResearchProvider,
   BuiltInBrandConnectorResolver,
   OperationalBrandConnectorResolver,
-  validateConnectorDefinition,
-  connectorOfficialSource,
   connectorText,
   productCheckFixture,
   benchmarkProductFixture,
   type MmvMarketObservation,
+  type MmvGenerationAssessment,
   canonicalVehicleBrand,
 } from '@compra-car/core/agents';
 import {
@@ -27,8 +26,12 @@ import {
   productResearchMaxWaitMs,
 } from '@compra-car/adapter-openai';
 import { LocalProductReportWriter, redactSecrets } from './report-writer';
-import { requireAgentOpenAiApiKey, agentOpenAiSecrets } from './agent-openai-credentials';
 import { LocalCurrentDiscoveryReportWriter } from './current-discovery-report-writer';
+import {
+  agentOpenAiApiKey,
+  requireAgentOpenAiApiKey,
+  agentOpenAiSecrets,
+} from './agent-openai-credentials';
 import { loadAgentEnvironment } from './agent-environment';
 import { safeAgentFailure } from './agent-diagnostics';
 import { recordAiUsage } from './ai-usage';
@@ -39,6 +42,7 @@ export function parseAgentArguments(args: readonly string[]) {
   let persistFindings = false;
   let discoveryOnly = false;
   let marketReconcile = false;
+  let generationEvidencePath: string | null = null;
   let shadowConnectorRunId: string | null = null;
   for (let index = 0; index < values.length; index += 1) {
     const name = values[index];
@@ -52,17 +56,24 @@ export function parseAgentArguments(args: readonly string[]) {
       persistFindings = true;
       continue;
     }
-    if (name === '--shadow-connector-run-id') {
-      if (shadowConnectorRunId) throw new Error('INVALID_AGENT_ARGUMENTS');
-      shadowConnectorRunId = values[++index] ?? null;
-      continue;
-    }
     if (name === '--market-reconcile') {
       if (marketReconcile) throw new Error('INVALID_AGENT_ARGUMENTS');
       marketReconcile = true;
       continue;
     }
+    if (name === '--shadow-connector-run-id') {
+      if (shadowConnectorRunId) throw Error('INVALID_AGENT_ARGUMENTS');
+      shadowConnectorRunId = values[++index] ?? null;
+      if (!shadowConnectorRunId) throw Error('INVALID_AGENT_ARGUMENTS');
+      continue;
+    }
     const value = values[++index];
+    if (name === '--generation-evidence') {
+      if (!value || value.startsWith('--') || generationEvidencePath !== null)
+        throw new Error('INVALID_AGENT_ARGUMENTS');
+      generationEvidencePath = value;
+      continue;
+    }
     if (
       !['--brand', '--provider', '--market-model'].includes(name ?? '') ||
       !value ||
@@ -79,10 +90,11 @@ export function parseAgentArguments(args: readonly string[]) {
     !brand ||
     (provider !== 'fixture' && provider !== 'openai') ||
     (discoveryOnly && persistFindings) ||
+    (discoveryOnly && generationEvidencePath !== null) ||
     (marketReconcile && provider !== 'openai') ||
     (marketModel !== null && !marketReconcile) ||
-    (shadowConnectorRunId !== null && !/^[0-9a-f-]{36}$/iu.test(shadowConnectorRunId)) ||
-    (shadowConnectorRunId !== null && provider !== 'openai')
+    (shadowConnectorRunId !== null &&
+      (!/^[a-f0-9-]{36}$/iu.test(shadowConnectorRunId) || provider !== 'openai'))
   )
     throw new Error('INVALID_AGENT_ARGUMENTS');
   return {
@@ -92,6 +104,7 @@ export function parseAgentArguments(args: readonly string[]) {
     discoveryOnly,
     marketReconcile,
     marketModel,
+    generationEvidencePath,
     shadowConnectorRunId,
   };
 }
@@ -111,12 +124,13 @@ export async function runNewProductCheckCli(
       discoveryOnly,
       marketReconcile,
       marketModel,
+      generationEvidencePath,
       shadowConnectorRunId,
     } = parseAgentArguments(args);
     env = await loadAgentEnvironment(repositoryRoot, env);
     if (provider === 'openai') {
       requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY');
-      if (!env.OPENAI_AGENT_MODEL?.trim()) throw new Error('OPENAI_AGENT_MODEL_REQUIRED');
+      if (!env.OPENAI_AGENT_MODEL?.trim()) throw new Error('OPENAI_AGENT_CONFIG_REQUIRED');
     }
     if (
       (provider === 'openai' || (persistFindings && !persistence)) &&
@@ -124,44 +138,23 @@ export async function runNewProductCheckCli(
     ) {
       throw new Error('SUPABASE_AGENT_CONFIG_REQUIRED');
     }
+    if (
+      env.APP_ENV === 'qa' &&
+      generationEvidencePath !== null &&
+      (provider === 'openai' || (persistFindings && !persistence))
+    ) {
+      const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
+      const client = createLegacySupabaseClient({
+        url: env.SUPABASE_URL!,
+        serverKey: env.SUPABASE_SERVER_KEY!,
+      });
+      const { data, error } = await client.rpc('qa_s28_read_agent_control', {
+        p_agent: 'GENERATION_CLASSIFIER',
+      });
+      if (error || data !== true) throw new Error('GENERATION_AGENT_ADMISSION_DISABLED');
+    }
     const secrets = [...agentOpenAiSecrets(env), env.SUPABASE_SERVER_KEY ?? ''];
     const reports = new LocalProductReportWriter(repositoryRoot, secrets);
-    const shadowConnector = shadowConnectorRunId
-      ? await (async () => {
-          if (env.APP_ENV !== 'qa') throw new Error('MMV_SHADOW_QA_ONLY');
-          const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
-          const db = createLegacySupabaseClient({
-            url: env.SUPABASE_URL!,
-            serverKey: env.SUPABASE_SERVER_KEY!,
-          });
-          const { data: run, error: runError } = await db
-            .from('agent_runs')
-            .select('brand,market,agent_type,status')
-            .eq('id', shadowConnectorRunId)
-            .single();
-          const { data: findings, error: findingError } = await db
-            .from('agent_findings')
-            .select('finding_type,proposal')
-            .eq('run_id', shadowConnectorRunId)
-            .limit(2);
-          if (
-            runError ||
-            findingError ||
-            !run ||
-            run.agent_type !== 'BRAND_CONNECTOR' ||
-            run.status !== 'COMPLETED' ||
-            run.brand !== scope.brand ||
-            run.market !== scope.country ||
-            findings?.length !== 1 ||
-            !['NEW_BRAND_CONNECTOR', 'CONNECTOR_DRIFT'].includes(findings[0]!.finding_type)
-          )
-            throw new Error('MMV_SHADOW_PARENT_INVALID');
-          const proposal = validateConnectorDefinition(findings[0]!.proposal);
-          if (proposal.brand !== scope.brand || proposal.market !== scope.country)
-            throw new Error('MMV_SHADOW_SCOPE_MISMATCH');
-          return connectorOfficialSource(proposal);
-        })()
-      : null;
     const connectorResolver =
       provider === 'fixture'
         ? new BuiltInBrandConnectorResolver()
@@ -179,17 +172,34 @@ export async function runNewProductCheckCli(
               new BuiltInBrandConnectorResolver(),
             );
           })();
+    const shadowConnector = shadowConnectorRunId
+      ? await (async () => {
+          if (
+            env.APP_ENV !== 'qa' ||
+            env.SUPABASE_URL !== 'https://shfsjyjxmgwnlexmdkcs.supabase.co'
+          )
+            throw Error('MMV_SHADOW_QA_ONLY');
+          const { createLegacySupabaseClient } = await import('@compra-car/adapter-supabase');
+          const { readMmvShadowConnector } =
+            await import('@compra-car/adapter-supabase/mmv-shadow-context');
+          return readMmvShadowConnector(
+            createLegacySupabaseClient({
+              url: env.SUPABASE_URL,
+              serverKey: env.SUPABASE_SERVER_KEY!,
+            }),
+            shadowConnectorRunId,
+            scope,
+          );
+        })()
+      : null;
     const effectiveResolver = shadowConnector
-      ? {
-          resolve: async () => shadowConnector,
-          resolveAlternates: async () => [shadowConnector],
-        }
+      ? { resolve: async () => shadowConnector, resolveAlternates: async () => [shadowConnector] }
       : connectorResolver;
     const research =
       provider === 'fixture'
         ? new FixtureProductResearchProvider()
         : new OpenAIProductResearchProvider({
-            apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
+            apiKey: agentOpenAiApiKey(env, 'MMV_DISCOVERY')!,
             model: env.OPENAI_AGENT_MODEL!,
             maxWaitMs: productResearchMaxWaitMs(env.OPENAI_AGENT_MAX_WAIT_MS),
             prompt: await readFile(
@@ -207,7 +217,7 @@ export async function runNewProductCheckCli(
     const ambiguityAdjudicator =
       provider === 'openai'
         ? new OpenAIMmvAmbiguityAdjudicator({
-            apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
+            apiKey: agentOpenAiApiKey(env, 'MMV_DISCOVERY')!,
             model: env.OPENAI_ADJUDICATION_MODEL?.trim() || 'gpt-5.6',
             onUsage: (usage) => adjudicationUsage.push(usage),
           })
@@ -273,8 +283,22 @@ export async function runNewProductCheckCli(
               repository.listCanonicalMmvs({
                 market: 'BR',
                 brand: scope.brand,
+                status: 'ACTIVE',
               });
           })();
+    const generationAssessmentProvider =
+      generationEvidencePath === null
+        ? undefined
+        : {
+            assess: async () => {
+              const raw = JSON.parse(
+                await readFile(resolve(repositoryRoot, generationEvidencePath), 'utf8'),
+              ) as unknown;
+              if (!Array.isArray(raw) || raw.length > 50)
+                throw new Error('MMV_GENERATION_EVIDENCE_INPUT_INVALID');
+              return raw as readonly MmvGenerationAssessment[];
+            },
+          };
     const result = await new NewProductCheckAgent({
       research,
       catalog,
@@ -282,6 +306,7 @@ export async function runNewProductCheckCli(
       connectorResolver: effectiveResolver,
       canonicalMmvs,
       ambiguityAdjudicator,
+      generationAssessmentProvider,
     }).run(scope, runId);
     log(
       'Provider: ' +
@@ -323,7 +348,7 @@ export async function runNewProductCheckCli(
       Readonly<Record<string, readonly MmvMarketObservation[]>> | undefined;
     if (marketReconcile) {
       const lookup = new OpenAIMmvMarketLookupProvider({
-        apiKey: requireAgentOpenAiApiKey(env, 'MMV_DISCOVERY'),
+        apiKey: agentOpenAiApiKey(env, 'MMV_DISCOVERY')!,
         model: env.OPENAI_AGENT_MODEL!,
         prompt: await readFile(
           resolve(repositoryRoot, 'docs/agents/prompts/mmv-market-reconciliation-v1.md'),

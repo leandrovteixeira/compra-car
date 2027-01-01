@@ -1,0 +1,66 @@
+{
+  "version": "M42A3_CI_V1",
+  "executionNode": "22.24.0",
+  "hostPnpmShimNode": "24.18.0",
+  "boundedWorkers": 2,
+  "checks": [
+    {
+      "command": "test",
+      "result": "PASS",
+      "logSha256": "c80453762389c9e3145b04b52428f9d2529406d6eda0b18cb051db5e999fb81b",
+      "completedAt": "2027-01-01T03:12:05.508Z",
+      "summary": [
+        "@compra-car/core:test:       Tests  1780 passed (1780)",
+        "@compra-car/pricing-dry-run:test:       Tests  71 passed (71)",
+        "@compra-car/adapter-openai:test:       Tests  224 passed (224)",
+        "@compra-car/adapter-supabase:test:       Tests  352 passed | 3 skipped (355)",
+        "@compra-car/agents:test:       Tests  583 passed (583)",
+        "@compra-car/web:test:       Tests  941 passed | 16 skipped (957)",
+        "Tasks:    6 successful, 6 total"
+      ]
+    },
+    {
+      "command": "typecheck",
+      "result": "PASS",
+      "logSha256": "b556aaee1bb607bbb5f6843c175fa669a89e415b3581679fdecfb2ad68f50cbd",
+      "completedAt": "2027-01-01T03:09:20.892Z",
+      "summary": [
+        "Tasks:    9 successful, 9 total"
+      ]
+    },
+    {
+      "command": "lint",
+      "result": "PASS",
+      "logSha256": "2c8ec956b00166099e6669823f7199b65bd9286ae2d66c17488296ef83a64ca5",
+      "completedAt": "2027-01-01T03:08:59.427Z",
+      "summary": [
+        "Tasks:    9 successful, 9 total"
+      ]
+    },
+    {
+      "command": "build",
+      "result": "PASS",
+      "logSha256": "de3d8274e2912d4dba4913cb3a2bef4f470376a234aba2e0a90d99c752d9f86d",
+      "completedAt": "2027-01-01T03:05:38.665Z",
+      "summary": [
+        "Tasks:    1 successful, 1 total"
+      ]
+    },
+    {
+      "command": "format:check",
+      "result": "FAIL_HISTORICAL_DEBT",
+      "logSha256": "1ac8c27502f0a97cca890465ebedfac2e4f49872b8ec0723d802e1b16e9e072f",
+      "completedAt": "2027-01-01T03:13:39.459Z",
+      "summary": [
+        "[warn] Code style issues found in 362 files. Run Prettier with --write to fix."
+      ]
+    }
+  ],
+  "newOffenders": [],
+  "historicalFormattingFiles": 362,
+  "limitations": [
+    "No complete five-service binary certification.",
+    "No artificial paid calls.",
+    "19 pre-existing skipped tests remain."
+  ]
+}

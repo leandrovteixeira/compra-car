@@ -29,7 +29,11 @@ export function guardedOpenAiFetch(
 ): typeof fetch {
   const bootAuthority =
     env.APP_ENV === 'qa'
-      ? configuredPlannerAuthority(env.BOOTSY_PLANNER_AUTHORITY, env.BOOTSY_PLANNER_EPOCH)
+      ? configuredPlannerAuthority(
+          env.BOOTSY_PLANNER_AUTHORITY,
+          env.BOOTSY_PLANNER_EPOCH,
+          env.BOOTSY_PLANNER_REQUIRE_EXPLICIT === 'true',
+        )
       : legacyPlannerAuthorityToken();
   return async (input, init) => {
     const project = 'https://shfsjyjxmgwnlexmdkcs.supabase.co';

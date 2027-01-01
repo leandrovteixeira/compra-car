@@ -1,0 +1,209 @@
+{
+  "scope": "QA_ONLY",
+  "product": {
+    "id": 1173,
+    "brand": "GWM",
+    "model": "Ora 5",
+    "mmv_id": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+    "segment": null,
+    "version": "BEV58",
+    "is_active": true,
+    "is_public": true,
+    "created_at": "2026-09-21T18:04:40.963442",
+    "model_year": 2027,
+    "production_year": 2026,
+    "renavam_reference": null
+  },
+  "mmvId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+  "findings": [
+    {
+      "id": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+      "type": "AMBIGUOUS_MMV",
+      "createdAt": "2026-12-27T21:00:16.490303+00:00",
+      "fingerprint": "837c5267203a3502d1d77d9c2a55f6ea",
+      "productId": "1173",
+      "version": "BEV58",
+      "reasonCode": "LEGACY_PRODUCT_IDENTITY_GAP",
+      "state": {
+        "state": "RESOLVED",
+        "reason": "OPERATOR_MMV_RESOLUTION"
+      }
+    },
+    {
+      "id": "5e39b5e3-2564-4113-be94-308e571f1c0d",
+      "type": "NEW_PRICE",
+      "createdAt": "2026-11-01T19:56:15.333+00:00",
+      "fingerprint": "c031123232f261bac0e0452bb526ad517b8ba5ec79fddca36d0ebb9697fd3298",
+      "productId": "1173",
+      "state": {
+        "state": "ARCHIVED",
+        "reason": "QA_PILOT_BASELINE_RESET",
+        "batchId": "eea6481b-f2d1-477a-a4e7-826ca2431dac",
+        "archivedAt": "2026-12-26T01:08:39.041566+00:00"
+      }
+    },
+    {
+      "id": "43003708-0fac-45e5-8402-6c43d9d916aa",
+      "type": "AMBIGUOUS_MMV",
+      "createdAt": "2026-12-27T15:00:18.863973+00:00",
+      "fingerprint": "339b07427e6b0c010b4bc84113a48413",
+      "productId": "1173",
+      "version": "BEV",
+      "reasonCode": "LEGACY_PRODUCT_IDENTITY_GAP",
+      "state": {
+        "state": "ACTIVE",
+        "reason": "NEW_CONDITION"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "18e9a8e5-1d5e-4f60-b6ce-01af7e438ac9",
+      "action": "LINK",
+      "findingId": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+      "productId": 1173,
+      "mmvId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+      "createdAt": "2026-12-28T15:51:44.561112+00:00",
+      "caseId": "1ddcef6e-715b-4e11-a24d-80faf1441e49",
+      "eventId": "36205a6e-74fe-471b-b82a-6a29b756eac0"
+    }
+  ],
+  "protectedSnapshot": {
+    "specs": {
+      "count": 321,
+      "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+    },
+    "products": {
+      "count": 376,
+      "checksum": "7183b5dd5a9d3fee45ba7bcd4451b9c9"
+    },
+    "agent_jobs": {
+      "count": 649,
+      "checksum": "b55f8717e45d22733aad67c9fefed002"
+    },
+    "agent_runs": {
+      "count": 538,
+      "checksum": "0e650ab3f192f976ef597147bd1ff138"
+    },
+    "catalog_mmvs": {
+      "count": 43,
+      "checksum": "be96c0471589e5be7018426c0c405084"
+    },
+    "agent_reviews": {
+      "count": 43,
+      "checksum": "c19980565324e574ec7b46349bdeb566"
+    },
+    "product_specs": {
+      "count": 49638,
+      "checksum": "e9c48fb589e8065967d6ae2d46234264"
+    },
+    "agent_evidence": {
+      "count": 3001,
+      "checksum": "3915f6a93dfe98e55e536f3ce0ac4ade"
+    },
+    "agent_findings": {
+      "count": 1587,
+      "checksum": "518aafb236b4d82bf43f4446083f8e24"
+    },
+    "qa_s28e_windows": {
+      "count": 34,
+      "checksum": "63ff8ecb1b4b9981ae2a1807d9b97897"
+    },
+    "brand_connectors": {
+      "count": 10,
+      "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+    },
+    "product_fipe_map": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "qa_budget_policy": {
+      "count": 1,
+      "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+    },
+    "agent_review_cases": {
+      "count": 317,
+      "checksum": "c8f33df89554c583f5dd2896ec46d69f"
+    },
+    "agent_spec_coverage": {
+      "count": 15,
+      "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+    },
+    "agent_spend_budgets": {
+      "count": 30,
+      "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+    },
+    "agent_spec_documents": {
+      "count": 9,
+      "checksum": "8f8ede2601d1538041d60dbea45b080f"
+    },
+    "agent_ai_usage_events": {
+      "count": 101,
+      "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+    },
+    "agent_decision_events": {
+      "count": 15,
+      "checksum": "5f778700438c96198746bd9063256296"
+    },
+    "product_public_prices": {
+      "count": 830,
+      "checksum": "b47e83fdae40ce119834596edaaf9b80"
+    },
+    "agent_dependency_nodes": {
+      "count": 75,
+      "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+    },
+    "agent_source_snapshots": {
+      "count": 2742,
+      "checksum": "2ded2a13b3fccb2bbadae9b16b7e7d1e"
+    },
+    "agent_dependency_events": {
+      "count": 49,
+      "checksum": "f7fbe290b51115bb662f21d65362a30a"
+    },
+    "catalog_mmv_model_years": {
+      "count": 30,
+      "checksum": "2baa63bb136e4c3db10c8cf813595695"
+    },
+    "agent_spend_reservations": {
+      "count": 65,
+      "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+    },
+    "catalog_mmv_fipe_mappings": {
+      "count": 19,
+      "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+    },
+    "agent_mmv_identity_reviews": {
+      "count": 20,
+      "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+    },
+    "agent_source_change_events": {
+      "count": 157,
+      "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+    },
+    "agent_spec_validity_changes": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "agent_spec_source_validities": {
+      "count": 12,
+      "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+    },
+    "agent_fipe_mapping_candidates": {
+      "count": 51,
+      "checksum": "ef6cc876d1d2e089de72644087d21362"
+    },
+    "qa_execution_policy_revisions": {
+      "count": 253,
+      "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+    },
+    "agent_fipe_model_year_candidates": {
+      "count": 66,
+      "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+    },
+    "agent_spec_source_validity_decisions": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  }
+}

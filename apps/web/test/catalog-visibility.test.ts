@@ -96,7 +96,7 @@ vi.mock('@compra-car/adapter-supabase', async (importOriginal) => {
     },
   };
 });
-vi.mock('../src/auth/authorization', () => ({ requireRole: state.authorize }));
+vi.mock('../src/auth/account-tier-server', () => ({ requireFeatureIdentity23C: state.authorize }));
 vi.mock('next/cache', () => ({
   revalidatePath: state.revalidatePath,
   revalidateTag: state.revalidateTag,
@@ -220,6 +220,21 @@ describe('seller publication and generation boundaries', () => {
     expect((await getCachedVehicles('BYD', 'Dolphin')).map((p) => p.id)).toEqual(['1']);
   });
 
+  it('retains an expired MSRP and its source for public comparisons', async () => {
+    state.tables.vw_current_product_public_prices = [
+      {
+        product_id: 1,
+        amount: '129900',
+        price_status: 'LAST_KNOWN',
+        source: 'https://example.org',
+      },
+    ];
+    expect((await loadSellerModelScore(1, 5)).selected).toMatchObject({
+      price: 129900,
+      msrp: { isLastKnown: true, isCurrent: false, source: 'https://example.org' },
+    });
+  });
+
   it('Ver Modelo uses Public for options, selected product and peer scores, keeping current prices', async () => {
     const result = await loadSellerModelScore(2, 5);
     expect(result.options.map((p) => p.id)).toEqual([1, 2]);
@@ -229,9 +244,9 @@ describe('seller publication and generation boundaries', () => {
     for (const id of [3, 4]) expect((await loadSellerModelScore(id, 5)).selected).toBeNull();
     const query = state.calls.find((call) => call.table === 'products')!;
     expect(query.filters).toContainEqual(['is_public', true]);
-    expect(query.filters).not.toContainEqual(['is_active', true]);
+    expect(query.filters).toContainEqual(['is_active', true]);
     state.tables.vw_current_product_public_prices = [];
-    expect((await loadSellerModelScore(1, 5)).options).toEqual([]);
+    expect((await loadSellerModelScore(1, 5)).options.map((p) => p.id)).toEqual([1, 2]);
   });
 
   it('keeps public Dolphin GS 2026/2027 when the 2027/2028 generation is private in both seller screens', async () => {
@@ -244,13 +259,15 @@ describe('seller publication and generation boundaries', () => {
     expect((await loadSellerModelScore(1, 5)).options.map((p) => p.id)).toEqual([1]);
   });
 
-  it('Ver Modelo filters current prices before choosing the latest public generation', async () => {
+  it('Ver Modelo chooses the latest active public generation independently of price', async () => {
     state.tables.products = [
       product(1, { version: 'GS' }),
       product(2, { version: 'GS', production_year: 2027, model_year: 2028 }),
     ];
     state.tables.vw_current_product_public_prices = [{ product_id: 1, amount: 100000 }];
-    expect((await loadSellerModelScore(1, 5)).options.map((p) => p.id)).toEqual([1]);
+    const result = await loadSellerModelScore(1, 5);
+    expect(result.options.map((p) => p.id)).toEqual([2]);
+    expect(result.selected).toBeNull();
   });
 });
 
@@ -307,7 +324,7 @@ describe('admin status persistence and catalog invalidation', () => {
         ...persisted,
         updated_at: expect.any(String),
       });
-      expect(state.authorize).toHaveBeenCalledExactlyOnceWith('admin');
+      expect(state.authorize).toHaveBeenCalledExactlyOnceWith('vehicle-administration', 'write');
       expect(state.revalidatePath).toHaveBeenCalledExactlyOnceWith('/admin/products');
       expect(state.revalidateTag).toHaveBeenCalledTimes(
         'isPublic' in patch || patch.isActive === false ? 1 : 0,

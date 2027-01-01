@@ -1,0 +1,69 @@
+{
+  "version": "PLANNER_V2_M3_POSTGRES_TEST_V1",
+  "database": "17.10 (Debian 17.10-1.pgdg13+1)",
+  "isolation": "disposable Docker network none; no QA mutations; authority rehearsal is simulation only",
+  "tests": [
+    {
+      "name": "migration exposes metadata only; V1 authority and shadow are immutable",
+      "passed": true
+    },
+    {
+      "name": "frame begin and bounded staging replay are idempotent",
+      "passed": true
+    },
+    {
+      "name": "same ID with changed input is rejected",
+      "passed": true
+    },
+    {
+      "name": "seal requires exact immutable manifest and canonical owner",
+      "passed": true
+    },
+    {
+      "name": "a rejected UTF-8 import remains auditable and exact hashes alone permit reuse",
+      "passed": true
+    },
+    {
+      "name": "COMPLETED or a checkpoint cannot substitute satisfaction proof",
+      "passed": true
+    },
+    {
+      "name": "rollback does not advance cursor or partially create obligations",
+      "passed": true
+    },
+    {
+      "name": "concurrent retries process a cursor once with one stable obligation ID",
+      "passed": true
+    },
+    {
+      "name": "future cursor cannot skip unprocessed work and NULL/unbounded limits fail",
+      "passed": true
+    },
+    {
+      "name": "newer event frame wins over an older backfill still in progress",
+      "passed": true
+    },
+    {
+      "name": "pause rollback preserves all history and prevents further materialization",
+      "passed": true
+    },
+    {
+      "name": "anon/authenticated cannot write or read ledger; service only gets explicit RPCs",
+      "passed": true
+    },
+    {
+      "name": "events created during backfill survive until a frame includes their frontier",
+      "passed": true
+    },
+    {
+      "name": "scope removal gets an explicit exemption and re-entry reuses the original obligation",
+      "passed": true
+    },
+    {
+      "name": "isolated cutover/rollback fences stale actors under concurrent admission without sends",
+      "passed": true
+    }
+  ],
+  "financialRows": "0",
+  "jobs": "0"
+}

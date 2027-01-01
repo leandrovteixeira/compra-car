@@ -1,0 +1,79 @@
+{
+  "scope": "QA_ONLY_UX",
+  "webCommit": "9e738980e21d152c94be376c769d5ff8e17e2118",
+  "deployment": "f48625c6-c54f-4bb9-b1e4-ae1a1114286e",
+  "status": "SUCCESS",
+  "health": "ok",
+  "workerUnchanged": "6df2dec86e3d913b5c7b0de2a77f38b210f64b54",
+  "databaseMigrations": [],
+  "databaseChanges": false,
+  "plannerChanges": false,
+  "agentChanges": false,
+  "canonicalStateChanges": false,
+  "universalDecisionGatePreserved": true,
+  "investigationPanelRendered": false,
+  "presentationStatuses": [
+    "WAITING",
+    "INVESTIGATING",
+    "RESOLVED"
+  ],
+  "sourceAudit": {
+    "active": {
+      "actionable_findings": 1,
+      "actionable_cases": 0,
+      "actionable_fipe": 0
+    },
+    "lifecycle": {
+      "investigations": 46,
+      "decision_receipts": 152,
+      "unique_decision_entities": 111,
+      "at": "2026-12-30 01:18:17.787315+00"
+    }
+  },
+  "preservation": {
+    "unchanged": true,
+    "before": {
+      "at": "2026-12-30T01:14:10.885638+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    },
+    "after": {
+      "at": "2026-12-30T01:18:13.458919+00:00",
+      "policy": "de17754455b34d9d036713fbc6553e49",
+      "products": "559547b0f1f696ae42ff59ba05f2103f",
+      "catalog_mmvs": "23243313cc539f79bd4883f065674ee6",
+      "unknownCount": 16,
+      "product_specs": "e9c48fb589e8065967d6ae2d46234264",
+      "product_public_prices": "2a9f2abb6a66dcc9ef73e161ce13268b",
+      "catalog_mmv_model_years": "668b15fade39f851783229a570038d5e",
+      "catalog_mmv_fipe_mappings": "6b4eee554304408acfda3baaa9af4563",
+      "qa_review_archive_entries": "65197b6b0e27ab7ba05245af96323486"
+    }
+  },
+  "checks": {
+    "typecheck": "PASSED_9_OF_9",
+    "build": "PASSED",
+    "targetedTests": "23_PASSED",
+    "deploymentGuardChain": "24_STEPS_PASSED",
+    "changedFilesLint": "PASSED",
+    "changedFilesFormat": "PASSED",
+    "globalLint": "55_PREEXISTING_WARNINGS",
+    "globalTests": "1148_CORE_PASSED_6_PREEXISTING_FAILURES",
+    "globalFormat": "218_PREEXISTING_FILES"
+  },
+  "visualInspection": "PENDING_DESKTOP_HELPER_OS_ERROR_2",
+  "rollback": {
+    "commit": "0c99c3b964dbcb3d3bfa17c18e9db437a8e6b6a0",
+    "startCommand": "node scripts/agents/s28c-flight-policy-startup.mjs 0c99c3b964dbcb3d3bfa17c18e9db437a8e6b6a0 && exec pnpm --filter @compra-car/web start",
+    "buildCommand": "pnpm --filter @compra-car/web exec vitest run test/reconciled-review-detail.test.ts test/review-queue-summary.test.tsx && pnpm --filter @compra-car/core exec vitest run test/actionable-review.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/actionable-review.test.ts && pnpm --filter @compra-car/web exec vitest run test/review-investigations.test.tsx && pnpm --filter @compra-car/core exec vitest run test/price-my-review.test.ts && pnpm --filter @compra-car/web exec vitest run test/price-my-controls.test.tsx && pnpm --filter @compra-car/web exec vitest run test/resolved-mmv-inbox.test.ts test/review-inbox-refresh.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/mmv-operational-resolutions.test.ts && pnpm --filter @compra-car/core exec vitest run test/canonical-identity-pipeline.test.ts test/price-agent.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/canonical-identity-pipeline.test.ts && pnpm --filter @compra-car/web exec vitest run test/admin-product-combobox.test.ts test/mmv-resolution-route.test.ts test/mmv-resolution-controls.test.tsx test/mmv-resolution-search.test.ts src/application/admin/legacy-product-mmv-review.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/mmv-resolution.test.ts && pnpm --filter @compra-car/core exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/web exec vitest run test/review-archive-history.test.tsx && pnpm --filter @compra-car/core exec vitest run test/model-year-only.test.ts test/administrative-vehicle.test.ts test/administrative-product-duplication.test.ts test/model-year-agent.test.ts test/commercial-import-xlsx-parser.test.ts && pnpm --filter @compra-car/web exec vitest run test/model-year-only.test.tsx test/admin-product-creation.test.ts test/admin-product-editing.test.ts test/admin-product-duplication.test.ts test/admin-product-service.test.ts test/comparison-pdf-foundation.test.ts test/seller-product-eligibility.test.ts test/openai-extraction-prompt.test.ts test/commercial-letter-extraction-contract.test.ts && pnpm --filter @compra-car/web exec vitest run src/application/admin/agent-review-source-conflicts.test.ts && pnpm --filter @compra-car/web exec vitest run src/application/admin/flight-switch-actions.test.ts src/components/admin/flight-simple-policies.test.tsx src/application/admin/flight-operational-policy.test.ts src/components/admin/flight-control-views.test.tsx src/application/admin/flight-control.test.ts src/components/admin/flight-ux-s28c.test.tsx src/application/admin/reconciliation-review-projection.test.ts src/application/admin/reconciliation-decisions.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/reconciliation-context.test.ts test/spec-source-validity-review.test.ts && pnpm --filter @compra-car/agents exec vitest run test/s28c-volkswagen.test.ts && node --test scripts/agents/test/s28c-flight-policy-startup.test.mjs && pnpm --filter @compra-car/web build && test -s apps/web/.next/BUILD_ID",
+    "databaseRollbackRequired": false
+  },
+  "productionAndLegacyUntouched": true
+}

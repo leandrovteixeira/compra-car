@@ -101,15 +101,15 @@ describe('MMV current discovery identity', () => {
     ).toBe('Brightnight');
   });
 
-  it('refuses unresolved model-only observations', () => {
-    expect(() =>
+  it('projects an unnamed identity without inventing a commercial version', () => {
+    expect(
       projectMmvDiscoveryIdentity({
         ...base,
         taxonomy: 'MODEL',
         officialVersionLabel: null,
         trim: null,
       }),
-    ).toThrow('MMV_RESOLVED_VARIANT_REQUIRED');
+    ).toMatchObject({ officialVersionLabel: null, model: 'Commander' });
   });
 
   it('preserves the full discriminator as evidence even when not every field forms the key', () => {

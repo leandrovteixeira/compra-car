@@ -1,0 +1,511 @@
+[
+  {
+    "event_id": "0e0198cd-e081-43c3-bb5d-21091c00de33",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"*\", \"SOURCE_OPPORTUNITY\", \"qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"]",
+    "entity_ref": {
+      "id": "qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67",
+      "kind": "SOURCE_OPPORTUNITY",
+      "brand": "*",
+      "market": "BR"
+    },
+    "entity_revision": 1,
+    "previous_fact_version": "GENESIS",
+    "new_fact_version": "c32d3f8b038b152acd7ce52b53943393a1856fb5e6acebc6c2eb98156bc1458e",
+    "changed_dimensions": [
+      "RETRY"
+    ],
+    "source_table": "qa_runtime_job_state",
+    "source_key": "{\"job_id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "INSERT",
+    "previous_scope": null,
+    "current_scope": {
+      "id": "qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67",
+      "kind": "SOURCE_OPPORTUNITY",
+      "brand": "*",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": null,
+    "new_digest": "f19baa8cfd2039ccf71369e4fc25f20999e6c5b56073d4143719d8dcf8ea7102",
+    "transaction_id": "571427",
+    "correlation_id": "571427",
+    "actor_ref": null,
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:20.616518+00"
+  },
+  {
+    "event_id": "4c9d07b0-97cc-4448-bbff-3c756b2ecc7b",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 4,
+    "previous_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "new_fact_version": "2d0ab7e769c64aa35c857d45110d2245cb4841786f91af44c412f32524077984",
+    "changed_dimensions": [
+      "ATTEMPT"
+    ],
+    "source_table": "agent_jobs",
+    "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "INSERT",
+    "previous_scope": null,
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": null,
+    "new_digest": "f508702bde2244a2ca4f207e51e0a47ba8a30f5c8d7d04c7891105a3f3fcd082",
+    "transaction_id": "571427",
+    "correlation_id": "571427",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:20.616518+00"
+  },
+  {
+    "event_id": "afc54ddc-8d2f-4a97-8161-b2b2719c59dc",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 5,
+    "previous_fact_version": "2d0ab7e769c64aa35c857d45110d2245cb4841786f91af44c412f32524077984",
+    "new_fact_version": "71c418bc4e86f1b3b2b679ca1ec1b83adc329a75de573a95576cb34cce252bff",
+    "changed_dimensions": [
+      "ATTEMPT"
+    ],
+    "source_table": "agent_jobs",
+    "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "f508702bde2244a2ca4f207e51e0a47ba8a30f5c8d7d04c7891105a3f3fcd082",
+    "new_digest": "7847f2b38b54dc5d41fc7359b1278a52f21a4fd088e167ba744c511eb8dbca08",
+    "transaction_id": "571427",
+    "correlation_id": "571427",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:20.616518+00"
+  },
+  {
+    "event_id": "e8fa0cb3-bda5-4f1b-9aec-b15dd1943103",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 6,
+    "previous_fact_version": "71c418bc4e86f1b3b2b679ca1ec1b83adc329a75de573a95576cb34cce252bff",
+    "new_fact_version": "fba420e3cacd53255d6b3420d626e48440e7b2f0eb7ac8abd386b0e1558bbebe",
+    "changed_dimensions": [
+      "OUTCOME"
+    ],
+    "source_table": "agent_runs",
+    "source_key": "{\"id\": \"1f5f31be-c357-4810-9002-aff25fcdc298\"}",
+    "operation": "INSERT",
+    "previous_scope": null,
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": null,
+    "new_digest": "886cce751f7de369a6856fa84bd36688abf04675a6631362bebe13697b3cf36b",
+    "transaction_id": "571430",
+    "correlation_id": "571430",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:22.32057+00"
+  },
+  {
+    "event_id": "3dc6e311-10b6-4bd4-967d-190b2d3cbd7a",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 7,
+    "previous_fact_version": "fba420e3cacd53255d6b3420d626e48440e7b2f0eb7ac8abd386b0e1558bbebe",
+    "new_fact_version": "f7749572d5d56a5fdbc06e7c43480773010eb5a7e33928e9a87f75360b9f5400",
+    "changed_dimensions": [
+      "ATTEMPT"
+    ],
+    "source_table": "agent_jobs",
+    "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "7847f2b38b54dc5d41fc7359b1278a52f21a4fd088e167ba744c511eb8dbca08",
+    "new_digest": "78bf53ad6d27a4e4d72c4c06f312b803673ccf4573af89324a417514a9c20dab",
+    "transaction_id": "571430",
+    "correlation_id": "571430",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:22.32057+00"
+  },
+  {
+    "event_id": "57a782b9-5271-4538-887d-369b88af8b12",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 8,
+    "previous_fact_version": "f7749572d5d56a5fdbc06e7c43480773010eb5a7e33928e9a87f75360b9f5400",
+    "new_fact_version": "aeed9c226ab9f31162e0ccf4a33c10e4a4ecef4367c9c221df6a605782aed5fa",
+    "changed_dimensions": [
+      "OUTCOME"
+    ],
+    "source_table": "agent_runs",
+    "source_key": "{\"id\": \"1f5f31be-c357-4810-9002-aff25fcdc298\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "886cce751f7de369a6856fa84bd36688abf04675a6631362bebe13697b3cf36b",
+    "new_digest": "1a48829b89029f7ae08add1fd9e7b964b4e9227db1bfd9a669efd0874d6012d8",
+    "transaction_id": "571432",
+    "correlation_id": "571432",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:25.721537+00"
+  },
+  {
+    "event_id": "128198d4-d72c-46f9-904a-26a483a07df5",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 9,
+    "previous_fact_version": "aeed9c226ab9f31162e0ccf4a33c10e4a4ecef4367c9c221df6a605782aed5fa",
+    "new_fact_version": "52089a18c7fe76861bb17fd79716d766ac13184029ebbde3de589e1893684d1c",
+    "changed_dimensions": [
+      "OUTCOME"
+    ],
+    "source_table": "agent_runs",
+    "source_key": "{\"id\": \"1f5f31be-c357-4810-9002-aff25fcdc298\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "1a48829b89029f7ae08add1fd9e7b964b4e9227db1bfd9a669efd0874d6012d8",
+    "new_digest": "ffc47a13e1fd396606c0b3c355821438f090375192050e5734a23855f8c9aa67",
+    "transaction_id": "571434",
+    "correlation_id": "571434",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:26.450671+00"
+  },
+  {
+    "event_id": "365e3d9b-f2c1-4f8e-81fa-4b86d7036ec2",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 10,
+    "previous_fact_version": "52089a18c7fe76861bb17fd79716d766ac13184029ebbde3de589e1893684d1c",
+    "new_fact_version": "387407e12e9d2d583fa37b63d127fe9663ec3d420daee3ac7ab239883d71e09c",
+    "changed_dimensions": [
+      "OUTCOME"
+    ],
+    "source_table": "agent_runs",
+    "source_key": "{\"id\": \"1f5f31be-c357-4810-9002-aff25fcdc298\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "ffc47a13e1fd396606c0b3c355821438f090375192050e5734a23855f8c9aa67",
+    "new_digest": "c5c7edcae4534cf9df7fc7941a0150b293536e0ca89fe00e230a4bd2909083c1",
+    "transaction_id": "571436",
+    "correlation_id": "571436",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:27.43244+00"
+  },
+  {
+    "event_id": "f9bb1471-c8a6-40f0-ab85-17c2f6e7ce80",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 11,
+    "previous_fact_version": "387407e12e9d2d583fa37b63d127fe9663ec3d420daee3ac7ab239883d71e09c",
+    "new_fact_version": "06944942588a4c089bebc3e7d1ef48ff894933ff35443bd7dfc3241757b5097c",
+    "changed_dimensions": [
+      "OUTCOME"
+    ],
+    "source_table": "agent_runs",
+    "source_key": "{\"id\": \"1f5f31be-c357-4810-9002-aff25fcdc298\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "c5c7edcae4534cf9df7fc7941a0150b293536e0ca89fe00e230a4bd2909083c1",
+    "new_digest": "acb4f23e5251426fab5a55f54093e4a6112e87158170693bc640fb5890a95906",
+    "transaction_id": "571437",
+    "correlation_id": "571437",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:27.691334+00"
+  },
+  {
+    "event_id": "09e6af38-2d4c-4861-83e3-fe4e61a9ef4c",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 12,
+    "previous_fact_version": "06944942588a4c089bebc3e7d1ef48ff894933ff35443bd7dfc3241757b5097c",
+    "new_fact_version": "86bb4f798e8dcdde0d7480a145aa94d1a0213a6dcaefa89298f2e09a34d4efc0",
+    "changed_dimensions": [
+      "ATTEMPT"
+    ],
+    "source_table": "agent_jobs",
+    "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "78bf53ad6d27a4e4d72c4c06f312b803673ccf4573af89324a417514a9c20dab",
+    "new_digest": "cda08aeed8cfbf129fe192661c8215d7112ce4bf8480b899146e9410450ee8a8",
+    "transaction_id": "571438",
+    "correlation_id": "571438",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:28.269306+00"
+  },
+  {
+    "event_id": "09ce4cad-2899-44c6-8161-c46273bc1cf2",
+    "contract_version": "FACT_CHANGE_V1",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "entity_revision": 13,
+    "previous_fact_version": "86bb4f798e8dcdde0d7480a145aa94d1a0213a6dcaefa89298f2e09a34d4efc0",
+    "new_fact_version": "96ded41ca071eaf3ff4430b49d249396f68770832f0a3b58356898a9fa5f7288",
+    "changed_dimensions": [
+      "ATTEMPT"
+    ],
+    "source_table": "agent_jobs",
+    "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+    "operation": "UPDATE",
+    "previous_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "current_scope": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "mmvId": null,
+      "market": "BR",
+      "modelId": null,
+      "findingId": null,
+      "modelYear": null,
+      "reviewCaseId": null
+    },
+    "previous_digest": "cda08aeed8cfbf129fe192661c8215d7112ce4bf8480b899146e9410450ee8a8",
+    "new_digest": "08ed48f52fea051a1d8327b3c0eb5ab0a7521685a99510f848fc5d2765f03adb",
+    "transaction_id": "571439",
+    "correlation_id": "571439",
+    "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "occurred_at": "2026-12-31 14:29:28.407669+00"
+  }
+]

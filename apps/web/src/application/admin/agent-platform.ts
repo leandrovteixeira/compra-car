@@ -10,7 +10,7 @@ import {
   type AgentReviewDecision,
 } from '@compra-car/core/agent-platform';
 import { revalidatePath } from 'next/cache';
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
 export interface AgentAdminDependencies {
   readonly authorize: () => Promise<{ readonly profile: { readonly id: string } }>;
@@ -18,7 +18,7 @@ export interface AgentAdminDependencies {
   readonly revalidate: (path: string) => void;
 }
 const defaults: AgentAdminDependencies = {
-  authorize: () => requireRole('admin'),
+  authorize: () => requireFeatureIdentity23C('agents', 'write'),
   repository: () => new AgentPlatformSupabaseAdapter(createPrivilegedAdminClient()),
   revalidate: revalidatePath,
 };
@@ -69,6 +69,8 @@ export async function reviewAgentFinding(
     const repository = deps.repository();
     const detail = await repository.getFinding(id);
     if (!detail) throw new AgentPlatformError('NOT_FOUND');
+    if(['NEW_PRICE','PRICE_CHANGE'].includes(detail.finding.findingType))
+      return {status:'error',message:'Revise o preço na fila de Revisões, com identidade canônica e vigência. A revisão genérica não publica preços.'};
     runId = detail.run.id;
     await repository.addReview({
       findingId: id,

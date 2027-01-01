@@ -1,0 +1,155 @@
+{
+  "at": "2026-12-27T22:01:18.376653+00:00",
+  "scope": "QA_ONLY",
+  "archive": {
+    "at": "2026-12-27T22:01:18.376653+00:00",
+    "policyVersion": 696,
+    "archiveEntries": 1925,
+    "archiveChecksum": "134d32179e1ed3a1d66cf4f8105cf87e"
+  },
+  "acl": [
+    {
+      "anon": false,
+      "name": "qa_canonical_cached_gaps",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_finding_identities",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_identity_apply",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_identity_search",
+      "service": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_identity_tick",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_mmv_from_approved",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_mmv_parent_guard",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_model_ensure",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_observe_legacy_model",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_product_context",
+      "service": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_product_guard",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_product_save",
+      "service": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_run_dirty",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_watcher_evidence",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_watcher_model",
+      "service": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "name": "qa_canonical_watcher_rejection_guard",
+      "service": false,
+      "authenticated": false
+    }
+  ],
+  "advisors": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 136
+    },
+    {
+      "name": "extension_in_public",
+      "level": "WARN",
+      "count": 3
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 1
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 7
+    },
+    {
+      "name": "auth_otp_long_expiry",
+      "level": "WARN",
+      "count": 1
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1
+    }
+  ],
+  "notes": [
+    "All new canonical routines deny anon/authenticated; only three public service RPCs allow service_role.",
+    "RLS without client policies is intentional for server-only canonical tables.",
+    "Other advisor warnings are reported, not remediated by this scope."
+  ],
+  "workerStartup": [
+    [
+      "2026-12-27 21:55:14.183",
+      "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "66881fa8-21f7-4899-a3e3-41d2ca7736ff",
+      "b9d929bd-4ca9-477d-9e8f-a6b11e6d01ef",
+      "info",
+      "QA_GATE_POSTFLIGHT WORKER AUTHORIZATION_REQUIRED providerAttempts=0 mode=SUPERVISED gate=true mmvCredentialConfigured=true 87701bb097c28c45a42e1d0093ff793d87f4d12f"
+    ]
+  ]
+}

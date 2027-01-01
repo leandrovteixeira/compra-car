@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { ComparisonCellDto } from '@compra-car/contracts';
 
 import {
@@ -20,7 +21,16 @@ function AdvantageCheck() {
       role="img"
       title="Vantagem"
     >
-      <img src="/carboot/check_bold.svg" alt="" aria-hidden="true" className="size-4 object-contain" />
+      <Image
+        unoptimized
+        loading="eager"
+        width={16}
+        height={16}
+        src="/carboot/check_bold.svg"
+        alt=""
+        aria-hidden="true"
+        className="size-4 object-contain"
+      />
     </span>
   );
 }
@@ -32,7 +42,17 @@ export function ComparisonValueCell({ value, isAdvantage }: ComparisonValueCellP
     <div className={COMPARISON_CELL_GRID_CLASS}>
       <span className="min-w-0 justify-self-center truncate text-center">
         {presentation.showPresenceDot ? (
-          <img src="/carboot/spec_available.svg" className="size-4 object-contain" alt="Disponível" title="Disponível" data-presence-value="true" />
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/spec_available.svg"
+            className="size-4 object-contain"
+            alt="Disponível"
+            title="Disponível"
+            data-presence-value="true"
+          />
         ) : (
           presentation.displayValue
         )}

@@ -1,4 +1,4 @@
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureWrite23C } from '@/auth/account-tier-server';
 import Link from 'next/link';
 import {
   parseAdminProductFilters,
@@ -17,21 +17,34 @@ interface AdminProductsPageProps {
 }
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
-  await requireRole('admin');
+  await requireFeatureWrite23C('vehicle-administration');
   const params = await searchParams;
   const parsed = parseAdminProductFilters(params);
   const creating = params.new === '1';
   const [result, brands] = await Promise.all([
-    loadAdminProducts(parsed.filters, undefined, parsed.values.search, parsed.values.specifications),
+    loadAdminProducts(
+      parsed.filters,
+      undefined,
+      parsed.values.search,
+      parsed.values.specifications,
+    ),
     loadExistingCatalogBrands(),
   ]);
 
   return (
     <section className="admin-catalog-workspace">
       <div className="admin-catalog-page-header">
-        <CatalogPageHeading title="Cadastro de Modelos" description="Consulte e administre o catálogo de veículos." />
+        <CatalogPageHeading
+          title="Cadastro de Modelos"
+          description="Consulte e administre o catálogo de veículos."
+        />
       </div>
       <div className="admin-catalog-toolbar">
+        {process.env.APP_ENV === 'qa' ? (
+          <Link className="ui-button ui-button--secondary" href="/admin/products/identities">
+            Modelos e identidades
+          </Link>
+        ) : null}
         <AdminProductFilters values={parsed.values} />
       </div>
 
@@ -58,7 +71,24 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
             title={parsed.hasFilters ? 'Nenhum veículo encontrado.' : 'Nenhum veículo cadastrado'}
           />
         ) : (
-          <AdminProductList products={result.data} brands={brands} initialNew={creating} />
+          <AdminProductList
+            products={result.data}
+            brands={brands}
+            initialNew={creating}
+            initialIdentity={
+              creating && process.env.APP_ENV === 'qa'
+                ? {
+                    brand:
+                      typeof params.newBrand === 'string' && brands.includes(params.newBrand)
+                        ? params.newBrand
+                        : '',
+                    model: typeof params.newModel === 'string' ? params.newModel.slice(0, 200) : '',
+                    version:
+                      typeof params.newVersion === 'string' ? params.newVersion.slice(0, 200) : '',
+                  }
+                : undefined
+            }
+          />
         )}
       </div>
     </section>

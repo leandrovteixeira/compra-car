@@ -10,10 +10,10 @@ describe('admin manual policy batch', () => {
     const action = source('../src/app/admin/prices/policies/input/actions.ts');
     const service = source('../src/server/manual-policy-batch-service.ts');
     const application = source('../src/application/admin/manual-policy-batch.ts');
-    expect(page).toContain("await requireRole('admin')");
+    expect(page).toContain("await requireFeatureWrite23C('price-administration')");
     expect(page).not.toContain('supabase');
     expect(action).toContain("'use server'");
-    expect(service).toContain("requireRole('admin')");
+    expect(service).toContain("requireFeatureIdentity23C('price-administration', 'write')");
     expect(service).toContain('randomUUID');
     expect(application).toContain('{ correlationId, error }');
   });
@@ -37,7 +37,7 @@ describe('admin manual policy batch', () => {
     expect(grid).not.toContain('<span>Descrição</span>');
     expect(grid).toContain('DescriptionDialog');
     expect(grid).toContain('Adicionar descrição');
-    expect(grid).toContain('⊖');
+    expect(grid).toContain('Remover política');
     expect(grid).toContain('title="Remover política"');
     expect(grid).toContain("'invoice_discount'");
     expect(grid).not.toContain('MSRP publicado');

@@ -1,0 +1,43 @@
+﻿{
+    "commands":  [
+                     {
+                         "status":  "BASELINE_FAILURE",
+                         "command":  "pnpm lint",
+                         "logSha256":  "e4ef9a3622db274ec2b24a54da0f9b431c1d285c8f401b638c482934bbb7c6a0",
+                         "file":  "lint.log"
+                     },
+                     {
+                         "status":  "PASS",
+                         "command":  "pnpm typecheck",
+                         "logSha256":  "a47fff47ef689c2fe5a0ab947f03eb43ceab507395b5fb1a58195b4b76ded453",
+                         "file":  "typecheck.log"
+                     },
+                     {
+                         "status":  "BASELINE_FAILURE",
+                         "command":  "pnpm test",
+                         "logSha256":  "c6c07d6d740d477d144821ae7a4f8b5a7a0911c41a70eb7b3c95980aa4d5776e",
+                         "file":  "test.log"
+                     },
+                     {
+                         "status":  "BASELINE_FAILURE",
+                         "command":  "pnpm format:check",
+                         "logSha256":  "cbc5bf25178060aee8e034a845859b0f9158da3d0824995b7395bc03af6c46c3",
+                         "file":  "format.log"
+                     },
+                     {
+                         "status":  "PASS",
+                         "command":  "pnpm build",
+                         "logSha256":  "4544da2b6b151c08427da74a0652adf57be3fd32ba49d1338641d984cbd11079",
+                         "file":  "build.log"
+                     }
+                 ],
+    "gitDiffCheck":  "PASS",
+    "version":  "PLANNER_V2_M2_VALIDATION_V1",
+    "node":  "v24.18.0",
+    "relevantTypeScriptTests":  53,
+    "pnpm":  "10.34.5",
+    "scopedEslint":  "PASS",
+    "finalTypecheck":  "PASS: 9 tasks",
+    "scopedPrettier":  "PASS",
+    "isolatedPostgresTests":  21
+}

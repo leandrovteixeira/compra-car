@@ -1,0 +1,115 @@
+{
+  "version": "PLANNER_V2_M2_CLOSURE_V1",
+  "before": {
+    "jobs": 1221,
+    "time": "2026-12-31T13:47:07.918455+00:00",
+    "unknown": 16,
+    "newSchema": null,
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86
+  },
+  "after": {
+    "jobs": 1222,
+    "time": "2026-12-31T14:48:03.934671+00:00",
+    "outbox": 26,
+    "unknown": 16,
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "probeReceipts": 1,
+    "primaryPending": [],
+    "primaryReceipts": 26
+  },
+  "naturalV1Job": [
+    {
+      "id": "f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67",
+      "status": "COMPLETED",
+      "summary": {
+        "done": true,
+        "state": "SOURCE_OUTCOME_RECORDED",
+        "costUsd": 0,
+        "partial": false,
+        "targets": 1,
+        "version": "VERIFIED_SPEC_SOURCE_V1",
+        "findings": 0,
+        "recovery": "PER_TARGET_RECOVERY_OR_ELIGIBLE_SCHEDULED_REFRESH",
+        "financial": {
+          "decision": "ZERO_PROVIDER_NO_RESERVATION_REQUIRED",
+          "actualUsd": 0,
+          "policyRevision": 701
+        },
+        "published": false,
+        "reviewOnly": true,
+        "runtimeStep": 1,
+        "providerCalls": 0,
+        "pendingTargets": 0,
+        "runtimeProcessedIds": [
+          "1173"
+        ]
+      }
+    }
+  ],
+  "naturalEvents": 11,
+  "naturalShadowReceipts": [
+    {
+      "status": "CONSUMED",
+      "eventId": "0e0198cd-e081-43c3-bb5d-21091c00de33",
+      "entityRevision": 1
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "4c9d07b0-97cc-4448-bbff-3c756b2ecc7b",
+      "entityRevision": 4
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "afc54ddc-8d2f-4a97-8161-b2b2719c59dc",
+      "entityRevision": 5
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "e8fa0cb3-bda5-4f1b-9aec-b15dd1943103",
+      "entityRevision": 6
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "3dc6e311-10b6-4bd4-967d-190b2d3cbd7a",
+      "entityRevision": 7
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "57a782b9-5271-4538-887d-369b88af8b12",
+      "entityRevision": 8
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "128198d4-d72c-46f9-904a-26a483a07df5",
+      "entityRevision": 9
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "365e3d9b-f2c1-4f8e-81fa-4b86d7036ec2",
+      "entityRevision": 10
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "f9bb1471-c8a6-40f0-ab85-17c2f6e7ce80",
+      "entityRevision": 11
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "09e6af38-2d4c-4861-83e3-fe4e61a9ef4c",
+      "entityRevision": 12
+    },
+    {
+      "status": "CONSUMED",
+      "eventId": "09ce4cad-2899-44c6-8161-c46273bc1cf2",
+      "entityRevision": 13
+    }
+  ],
+  "originalFunctionAudit": 536,
+  "originalFunctionsChanged": []
+}

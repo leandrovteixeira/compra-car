@@ -85,6 +85,9 @@ export interface PlannerAttempt {
   readonly retryAt: string | null;
   /** Only a verified live lease/exact scope can imply execution in progress. */
   readonly leaseValidUntil: string | null;
+  /** Exact current-epoch immutable admission; it is not an execution lease or coverage proof. */
+  readonly admissionVerified?: boolean;
+  readonly admissionCancelled?: boolean;
 }
 export interface PlannerRecovery {
   readonly on:
@@ -426,7 +429,11 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
           'Reuse the measured receipt; do not resend unchanged evidence.',
         ),
       );
-    const failed = same.filter((a) => a.status === 'FAILED');
+    const failed = same.filter(
+      (a) =>
+        a.status === 'FAILED' &&
+        !(a.admissionCancelled === true && !a.paidSendRecorded && !a.unknownReservation),
+    );
     if (failed.length >= t.policy.maximumAttempts)
       blockers.push(
         block(
@@ -480,6 +487,7 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
       a.leaseValidUntil !== null &&
       timestamp(a.leaseValidUntil) > now,
   );
+  const admitted = attempts.some((a) => a.status === 'QUEUED' && a.admissionVerified === true);
   const priority: readonly PlannerObligationState[] = [
     'RECONCILIATION_REQUIRED',
     'WAITING_POLICY',
@@ -498,7 +506,7 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
         ? 'RECONCILIATION_REQUIRED'
         : live.some((a) => a.status === 'RUNNING')
           ? 'RUNNING'
-          : live.length
+          : live.length || admitted
             ? 'DISPATCHED'
             : (priority.find((s) => blockers.some((b) => b.state === s)) ?? 'READY');
   const recovery = satisfied
@@ -519,15 +527,24 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
               notBefore: live.map((a) => a.leaseValidUntil!).sort()[0],
             },
           ]
-        : blockers.length
-          ? ordered(blockers.map((b) => b.recovery))
-          : [
+        : admitted
+          ? [
               {
-                on: 'SCHEDULE_WINDOW' as const,
-                detail: 'V1 alone may admit this proposed work under its current controls.',
-                notBefore: evaluatedAt,
+                on: 'FACT_CHANGE' as const,
+                detail:
+                  'Resume the exact admitted job through the existing fenced claim; never admit a duplicate.',
+                notBefore: null,
               },
-            ];
+            ]
+          : blockers.length
+            ? ordered(blockers.map((b) => b.recovery))
+            : [
+                {
+                  on: 'SCHEDULE_WINDOW' as const,
+                  detail: 'V1 alone may admit this proposed work under its current controls.',
+                  notBefore: evaluatedAt,
+                },
+              ];
   const deadlines = recovery
     .flatMap((r) => (r.notBefore ? [r.notBefore] : []))
     .sort((a, b) => timestamp(a) - timestamp(b));

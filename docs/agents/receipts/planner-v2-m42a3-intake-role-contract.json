@@ -1,0 +1,103 @@
+{
+  "rls": [
+    {
+      "table": "catalog_models",
+      "enabled": true
+    },
+    {
+      "table": "watcher_schedule_jobs",
+      "enabled": true
+    },
+    {
+      "table": "watcher_source_state",
+      "enabled": true
+    },
+    {
+      "table": "watcher_sources",
+      "enabled": true
+    }
+  ],
+  "roles": [
+    {
+      "name": "authenticated",
+      "inherit": true,
+      "bypassRls": false,
+      "superuser": false
+    },
+    {
+      "name": "anon",
+      "inherit": true,
+      "bypassRls": false,
+      "superuser": false
+    },
+    {
+      "name": "service_role",
+      "inherit": true,
+      "bypassRls": true,
+      "superuser": false
+    }
+  ],
+  "grants": [
+    {
+      "role": "service_role",
+      "table": "catalog_models",
+      "privilege": "SELECT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "INSERT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "SELECT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "UPDATE"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "DELETE"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "REFERENCES"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_schedule_jobs",
+      "privilege": "TRIGGER"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_source_state",
+      "privilege": "INSERT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_source_state",
+      "privilege": "SELECT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_sources",
+      "privilege": "INSERT"
+    },
+    {
+      "role": "service_role",
+      "table": "watcher_sources",
+      "privilege": "SELECT"
+    }
+  ],
+  "policies": []
+}

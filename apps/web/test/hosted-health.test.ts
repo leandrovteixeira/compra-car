@@ -17,10 +17,10 @@ describe('hosted health check', () => {
   });
 
   it('keeps the Railway probe outside authenticated middleware', () => {
-    const railway = source('../../../railway.json');
+    const route = source('../src/app/api/health/route.ts');
     const middleware = source('../src/middleware.ts');
 
-    expect(railway).toContain('"healthcheckPath": "/api/health"');
+    expect(route).toContain('export function GET');
     expect(middleware).toContain('(?!api/health|');
   });
 });

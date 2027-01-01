@@ -6,6 +6,7 @@ export * from './errors';
 export * from './legacy-supabase-adapter';
 export * from './pricing-mappers';
 export * from './pricing-decimal';
+export * from './seller-score-coverage';
 export * from './product-public-price-supabase-adapter';
 export * from './commercial-pricing-supabase-adapter';
 export * from './manual-price-batch-supabase-adapter';
@@ -33,3 +34,24 @@ export * from './fipe-year-monitor';
 
 export * from './review-archive-supabase';
 export * from './fipe-investigation';
+
+export * from './msrp-reference';
+
+export * from './flight-control-supabase';
+
+export * from './spec-source-validity-review-supabase';
+
+export * from './price-finding-review-supabase';
+
+export {
+  MmvResolutionSupabaseAdapter,
+  MmvResolutionError,
+} from './mmv-resolution-supabase-adapter';
+
+export * from './canonical-identity-supabase-adapter';
+
+export * from './actionable-review-supabase';
+
+export * from './watcher-chain-supabase';
+
+export * from './autonomy-coverage-supabase';

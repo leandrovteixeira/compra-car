@@ -69,14 +69,14 @@ describe('seleção direta e limites da comparação', () => {
     expect(addSelectedVehicle(second, catalog[0]!)).toBe(second);
   });
 
-  it('aceita quatro veículos e impede a quinta seleção', () => {
+  it('aceita três veículos e impede a quarta seleção', () => {
     const selected = Array.from({ length: MAX_SELECTED_VEHICLES }, (_, index) =>
       vehicle(String(index + 1)),
     );
     const full = state(selected);
     const fifth = vehicle('5');
 
-    expect(MAX_SELECTED_VEHICLES).toBe(4);
+    expect(MAX_SELECTED_VEHICLES).toBe(3);
     expect(canAddSelectedVehicle(full, fifth)).toBe(false);
     expect(addSelectedVehicle(full, fifth)).toBe(full);
   });
@@ -130,7 +130,7 @@ describe('estrutura responsiva da experiência do vendedor', () => {
     expect(component).toContain('Ordem da comparação');
     expect(component).toContain('Principal');
     expect(component).toContain('aria-label={`Remover ${identity}`}');
-    expect(component).toContain('Limite de {MAX_SELECTED_VEHICLES} veículos atingido');
+    expect(component).toContain('Limite de {limit} veículos atingido');
   });
 
   it('preserva fonte móvel, touch targets, largura limitada e ausência de overflow global', () => {
@@ -149,7 +149,8 @@ describe('estrutura responsiva da experiência do vendedor', () => {
     const cache = source('../src/server/catalog-cache.ts');
     expect(component).toContain('getCatalogVehicles()');
     expect(actions).toContain('export async function getCatalogVehicles');
-    expect(actions).toContain("await requireRole('seller')");
+    expect(actions).not.toContain('requireRole');
+    expect(cache).toContain('getCatalogCompositionRoot()');
     expect(cache).toContain('getCachedCatalogVehicles');
     expect(cache).toContain('listAvailableVehicles.execute()');
   });

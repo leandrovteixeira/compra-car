@@ -1,4 +1,6 @@
 'use client';
+import Image from 'next/image';
+import { MsrpNote } from '@/components/msrp-note';
 import { useMemo, useState } from 'react';
 import { PriceMobileList, PriceSortButton } from './price-mobile-list';
 import {
@@ -18,7 +20,7 @@ import {
 
 export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPageDto['items'] }) {
   const [query, setQuery] = useState('');
-  const [status, setStatus] = useState('current');
+  const [status, setStatus] = useState('reference');
   const [sort, setSort] = useState<PriceSort | null>(null);
   const onSort = (field: PriceSortField) => setSort((current) => nextPriceSort(current, field));
   const today = operationalDateInSaoPaulo();
@@ -41,6 +43,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
         p.status === 'published' &&
         (!term || normalized.includes(term)) &&
         (status === 'all' ||
+          (status === 'reference' && (visual === 'Vigente' || p.msrp?.isLastKnown)) ||
           (status === 'current' && visual === 'Vigente') ||
           (status === 'future' && visual === 'Previsto') ||
           (status === 'expired' && visual === 'Expirado'))
@@ -60,7 +63,11 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
     <section className="min-h-0 flex-1 flex flex-col gap-3">
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.5rem] items-end gap-2 py-3 lg:flex">
         <label className="relative col-span-2 min-w-0 flex-1 lg:col-span-1">
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
             src="/carboot/search.svg"
             alt=""
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 size-4"
@@ -82,6 +89,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
+            <option value="reference">Referência</option>
             <option value="current">Vigente</option>
             <option value="future">Previsto</option>
             <option value="expired">Expirado</option>
@@ -94,10 +102,18 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
           className="grid size-10 shrink-0 place-items-center"
           onClick={() => {
             setQuery('');
-            setStatus('current');
+            setStatus('reference');
           }}
         >
-          <img src="/carboot/close.svg" alt="" className="size-4" />
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/close.svg"
+            alt=""
+            className="size-4"
+          />
         </button>
       </div>
       <PriceMobileList items={rows} today={today} sort={sort} onSort={onSort} />
@@ -130,6 +146,7 @@ export function ReadOnlyPriceList({ items }: { items: ProductPublicPriceListPage
                 </td>
                 <td className="p-3 text-center font-semibold">
                   {formatAdminPrice(p.money.amount, p.money.currencyCode)}
+                  <MsrpNote value={p.msrp} />
                 </td>
                 <td className="p-3 text-center">{formatAdminDate(p.startsOn)}</td>
                 <td className="p-3 text-center">{p.endsOn ? formatAdminDate(p.endsOn) : '—'}</td>

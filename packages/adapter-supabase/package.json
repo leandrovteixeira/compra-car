@@ -19,7 +19,10 @@
     "./watcher-qa": "./src/watcher-qa-safety.ts",
     "./watcher-qa-management": "./src/watcher-qa-management.ts",
     "./watcher-intelligence-context": "./src/watcher-intelligence-context-reader.ts",
-    "./entity-source-research": "./src/entity-source-research.ts"
+    "./entity-source-research": "./src/entity-source-research.ts",
+    "./planner-v2-worker-cycle": "./src/planner-v2-worker-cycle.ts",
+    "./planner-v2-shadow": "./src/planner-v2-shadow-entry.ts",
+    "./mmv-shadow-context": "./src/mmv-shadow-context.ts"
   },
   "types": "./src/index.ts",
   "scripts": {

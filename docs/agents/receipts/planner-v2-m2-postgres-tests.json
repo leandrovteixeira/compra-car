@@ -1,0 +1,94 @@
+{
+  "version": "PLANNER_V2_M2_POSTGRES_TEST_V1",
+  "database": "17.10 (Debian 17.10-1.pgdg13+1)",
+  "isolation": "disposable local container, no network, no QA data",
+  "tests": [
+    {
+      "name": "five brands and all domain entity roots capture transactionally",
+      "passed": true
+    },
+    {
+      "name": "rollback removes both mutation and event/clock revision",
+      "passed": true
+    },
+    {
+      "name": "timestamps and identical updates produce no events",
+      "passed": true
+    },
+    {
+      "name": "first repeated pre-existing source observation is not a new semantic event",
+      "passed": true
+    },
+    {
+      "name": "HTTP 304 and repeated semantic snapshot, including run/job transport IDs, are noise",
+      "passed": true
+    },
+    {
+      "name": "concurrent edits of different rows serialize entity revisions without gaps",
+      "passed": true
+    },
+    {
+      "name": "concurrent five-brand edits preserve isolation",
+      "passed": true
+    },
+    {
+      "name": "per-entity read returns only next pending revision; consumer failure does not lose delivery",
+      "passed": true
+    },
+    {
+      "name": "a later commit remains pending after another entity was already acknowledged",
+      "passed": true
+    },
+    {
+      "name": "out-of-order acknowledgement is rejected",
+      "passed": true
+    },
+    {
+      "name": "adulterated receipt and execution authorization are rejected",
+      "passed": true
+    },
+    {
+      "name": "concurrent replay creates exactly one immutable receipt",
+      "passed": true
+    },
+    {
+      "name": "acknowledgement rollback preserves pending event",
+      "passed": true
+    },
+    {
+      "name": "capture failure aborts the original mutation rather than losing its event",
+      "passed": true
+    },
+    {
+      "name": "anon/authenticated cannot read or forge events/receipts",
+      "passed": true
+    },
+    {
+      "name": "delete and relink retain previous scope without deleting event history",
+      "passed": true
+    },
+    {
+      "name": "rollback of capture activation preserves history and V1 tables",
+      "passed": true
+    },
+    {
+      "name": "compatibility changes are captured transactionally while activation timestamps are noise",
+      "passed": true
+    },
+    {
+      "name": "Spec dictionary changes are captured without creating commercial identities",
+      "passed": true
+    },
+    {
+      "name": "Watcher leases are noise but source failure and recovery are facts",
+      "passed": true
+    },
+    {
+      "name": "worker heartbeat and capability ordering do not create new capability facts",
+      "passed": true
+    }
+  ],
+  "events": 42,
+  "sourceTables": 88,
+  "financialRows": 0
+}

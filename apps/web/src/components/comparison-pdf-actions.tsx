@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -26,10 +27,40 @@ export function triggerComparisonPdfDownload(pdfUrl: string): void {
   anchor.remove();
 }
 
-function DownloadIcon() { return <img src="/carboot/download.svg" alt="" aria-hidden="true" className="size-4 object-contain" />; }
-function ShareIcon() { return <img src="/carboot/share.svg" alt="" aria-hidden="true" className="size-4 object-contain" />; }
+function DownloadIcon() {
+  return (
+    <Image
+      unoptimized
+      loading="eager"
+      width={16}
+      height={16}
+      src="/carboot/download.svg"
+      alt=""
+      aria-hidden="true"
+      className="size-4 object-contain"
+    />
+  );
+}
+function ShareIcon() {
+  return (
+    <Image
+      unoptimized
+      loading="eager"
+      width={16}
+      height={16}
+      src="/carboot/share.svg"
+      alt=""
+      aria-hidden="true"
+      className="size-4 object-contain"
+    />
+  );
+}
 
-export function ComparisonPdfActions({ pdfUrl, authenticated = true, returnTo = '/comparar' }: ComparisonPdfActionsProps) {
+export function ComparisonPdfActions({
+  pdfUrl,
+  authenticated = true,
+  returnTo = '/comparar',
+}: ComparisonPdfActionsProps) {
   const [isSharing, setIsSharing] = useState(false);
 
   async function sharePdf() {
@@ -47,7 +78,16 @@ export function ComparisonPdfActions({ pdfUrl, authenticated = true, returnTo = 
 
   if (!authenticated) {
     const url = returnTo + (returnTo.includes('?') ? '&' : '?') + 'auth=login';
-    return <div className="flex gap-2"><Link href={url} className={actionClassName}><DownloadIcon /> Baixar PDF</Link><Link href={url} className={actionClassName}><ShareIcon /> Compartilhar</Link></div>;
+    return (
+      <div className="flex gap-2">
+        <Link href={url} className={actionClassName}>
+          <DownloadIcon /> Baixar PDF
+        </Link>
+        <Link href={url} className={actionClassName}>
+          <ShareIcon /> Compartilhar
+        </Link>
+      </div>
+    );
   }
   return (
     <div className="flex w-full min-w-0 flex-wrap gap-2 sm:w-auto">

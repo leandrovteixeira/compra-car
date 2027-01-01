@@ -1,9 +1,8 @@
 'use client';
+import Image from 'next/image';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
-
-
 
 import type { AdminProductFilterValues } from '@/application/admin/admin-product-filters';
 
@@ -44,14 +43,23 @@ export function AdminProductFilters({ values }: AdminProductFiltersProps) {
   }, [navigate, search, values.search]);
 
   return (
-    <section
-      aria-label="Filtros do catálogo"
-      className="bg-transparent py-3"
-    >
+    <section aria-label="Filtros do catálogo" className="bg-transparent py-3">
       <div className="grid items-end gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(15rem,1fr)_8rem_8rem_8rem_3rem_auto]">
         <label className="relative sm:col-span-2 lg:col-span-1">
-          <img src="/carboot/search.svg" alt="" aria-hidden="true" className="pointer-events-none absolute left-3 bottom-[11px] size-[18px] object-contain"/>
-          <span aria-hidden="true" className="mb-1 block text-xs font-semibold invisible">Buscar</span><span className="sr-only">Buscar marca, modelo ou versão</span>
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/search.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 bottom-[11px] size-[18px] object-contain"
+          />
+          <span aria-hidden="true" className="mb-1 block text-xs font-semibold invisible">
+            Buscar
+          </span>
+          <span className="sr-only">Buscar marca, modelo ou versão</span>
           <input
             autoComplete="off"
             className={`${controlClass} !pl-10`}
@@ -90,24 +98,44 @@ export function AdminProductFilters({ values }: AdminProductFiltersProps) {
         </label>
         <label className="text-xs font-semibold text-text-secondary">
           Especificações
-          <select className={`${controlClass} mt-1`} value={values.specifications}
-            onChange={event => navigate({ specifications: event.target.value })}>
+          <select
+            className={`${controlClass} mt-1`}
+            value={values.specifications}
+            onChange={(event) => navigate({ specifications: event.target.value })}
+          >
             <option value="">Todas</option>
             <option value="not_started">Não iniciada</option>
             <option value="filled">Preenchida</option>
           </select>
         </label>
         <button
-          className="mx-auto flex size-10 items-center justify-center rounded-md hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]" aria-label="Limpar filtros" title="Limpar filtros"
+          className="mx-auto flex size-10 items-center justify-center rounded-md hover:bg-[#EAF1F4] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]"
+          aria-label="Limpar filtros"
+          title="Limpar filtros"
           onClick={() => {
             setSearch('');
             startTransition(() => router.replace(pathname, { scroll: false }));
           }}
           type="button"
         >
-          <img src="/carboot/close.svg" alt="" aria-hidden="true" className="size-4 object-contain"/>
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/close.svg"
+            alt=""
+            aria-hidden="true"
+            className="size-4 object-contain"
+          />
         </button>
-        <button type="button" onClick={() => navigate({ new: "1" })} className="cc-btn cc-btn--m cc-btn--primary !min-w-[112px]">Novo veículo</button>
+        <button
+          type="button"
+          onClick={() => navigate({ new: '1' })}
+          className="cc-btn cc-btn--m cc-btn--primary !min-w-[112px]"
+        >
+          Novo veículo
+        </button>
       </div>
       <p aria-live="polite" className="mt-1 min-h-4 text-xs text-text-muted">
         {pending ? 'Atualizando resultados…' : ''}

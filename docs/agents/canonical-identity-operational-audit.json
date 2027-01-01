@@ -1,0 +1,366 @@
+{
+  "at": "2026-12-27T21:57:30.571019+00:00",
+  "ora": {
+    "id": 1173,
+    "my": 2027,
+    "brand": "GWM",
+    "mmvId": null,
+    "model": "Ora 5",
+    "specs": 151,
+    "version": "BEV58",
+    "findingState": {
+      "state": "ACTIVE",
+      "reason": "NEW_CONDITION"
+    }
+  },
+  "kind": "OPERATIONAL_READ_ONLY_AUDIT",
+  "checks": [
+    {
+      "brand": "Jeep",
+      "model": "Commander",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "18ae1269-ccd8-4c9c-a335-531411ef565e",
+        "runId": "38bc1ff7-a4ee-4b06-8ce7-848aedeb2452",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "Volkswagen",
+      "model": "Tera",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "4e49e3ad-7b5b-4a44-b930-9fe95670a5a5",
+        "runId": "5e897809-67ab-4386-b659-e07f53de67be",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "GWM",
+      "model": "Haval H9",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "866bdd3e-7f63-4fc6-8b15-b92e6583446a",
+        "runId": "8ccf45c9-bd01-4b3e-8ea7-b231797b7b00",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "GWM",
+      "model": "Ora 03",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "193944ee-cde2-4311-a20f-123c68276093",
+        "runId": "1f36e31f-0359-4f83-9c16-61cf06798cb2",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "VW",
+      "model": "T-Cross",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "9a48396c-3192-422e-a5d1-c1867e5108e7",
+        "runId": "da499f7c-857f-4630-859a-a5f6e7ab0e86",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "GWM",
+      "model": "Wey 07",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "110dc5ab-0eff-481e-b9d6-1ea0b7ebcd35",
+        "runId": "0ef26682-bb06-45e4-886c-413b4b529b9a",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "GWM",
+      "model": "Ora 5",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "36bae510-4b3f-4360-bdd0-a87ee6b17c9b",
+        "runId": "a7b24eb3-59e7-4743-9fbf-e99823782e2f",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "Jeep",
+      "model": "Compass",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "03ac1afe-c287-4a9a-8904-f373d750ccd6",
+        "runId": "3b77bbd3-6a79-4f4e-9978-cab231a65b0f",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    },
+    {
+      "brand": "GWM",
+      "model": "HAVAL H6",
+      "nextAt": "2026-12-28T03:00:00+00:00",
+      "status": "AWAITING_SOURCE",
+      "receipt": {
+        "jobId": "1b4cd528-75dd-47ee-ab56-1d50841b823f",
+        "runId": "082998ec-0973-461b-8d5b-5a70a4531103",
+        "applied": 0,
+        "providerCalls": 0
+      },
+      "attempts": 0
+    }
+  ],
+  "counts": {
+    "active": 209,
+    "products": 376,
+    "unlinked": 179,
+    "enabledUnlinked": 34
+  },
+  "events": [
+    {
+      "at": "2026-12-27T21:55:19.283254+00:00",
+      "id": "09543e5e-ea86-4e9e-a997-802915c326e0",
+      "brand": "Jeep",
+      "level": "MM",
+      "mmvId": null,
+      "model": "Commander",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "964"
+    },
+    {
+      "at": "2026-12-27T21:55:28.716261+00:00",
+      "id": "429b09ea-e1ba-4d46-b29e-be7d324257b1",
+      "brand": "GWM",
+      "level": "MM",
+      "mmvId": null,
+      "model": "Ora 03",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "1123"
+    },
+    {
+      "at": "2026-12-27T21:55:34.916179+00:00",
+      "id": "a601d8e9-8aca-4f66-a3ed-952e411844b8",
+      "brand": "GWM",
+      "level": "MM",
+      "mmvId": null,
+      "model": "Haval H9",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "1167"
+    },
+    {
+      "at": "2026-12-27T21:55:56.458894+00:00",
+      "id": "0f67f5db-46aa-494c-aeac-213795059e2d",
+      "brand": "GWM",
+      "level": "MM",
+      "mmvId": null,
+      "model": "Ora 5",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "1173"
+    },
+    {
+      "at": "2026-12-27T21:55:56.476639+00:00",
+      "id": "f9253e04-80fc-4f12-b737-88d1ce2b2668",
+      "brand": "VW",
+      "level": "MM",
+      "mmvId": null,
+      "model": "T-Cross",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "1208"
+    },
+    {
+      "at": "2026-12-27T21:56:03.233169+00:00",
+      "id": "e9bc745d-aad4-45b0-83b6-17dd5a52852c",
+      "brand": "GWM",
+      "level": "MM",
+      "mmvId": null,
+      "model": "Wey 07",
+      "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+      "productId": "1213"
+    }
+  ],
+  "legacy": [
+    {
+      "n": 7,
+      "outcome": "AWAITING_SOURCE",
+      "first_evaluation": "2026-12-27T21:55:28.718438+00:00",
+      "latest_evaluation": "2026-12-27T21:56:10.901966+00:00"
+    },
+    {
+      "n": 27,
+      "outcome": "REVIEW_REQUIRED",
+      "first_evaluation": "2026-12-27T21:55:28.656861+00:00",
+      "latest_evaluation": "2026-12-27T21:56:16.81607+00:00"
+    }
+  ],
+  "acceptance": "PENDENTE",
+  "runProgress": [
+    {
+      "n": 29,
+      "attempts": 0
+    }
+  ],
+  "probeRemoved": true,
+  "canonicalMmvs": 42,
+  "canonicalModels": 23,
+  "protectedSnapshot": {
+    "specs": {
+      "count": 321,
+      "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+    },
+    "products": {
+      "count": 376,
+      "checksum": "4953e2dbb98395ee4d865a45ec9d5f1e"
+    },
+    "agent_jobs": {
+      "count": 591,
+      "checksum": "d1f20eac36c68cd85e296e89872b4de5"
+    },
+    "agent_runs": {
+      "count": 495,
+      "checksum": "68235e237d2a00aff217967e71ed7032"
+    },
+    "catalog_mmvs": {
+      "count": 42,
+      "checksum": "094dab9ad0349fabf36f1c9419b1be75"
+    },
+    "agent_reviews": {
+      "count": 43,
+      "checksum": "c19980565324e574ec7b46349bdeb566"
+    },
+    "product_specs": {
+      "count": 49638,
+      "checksum": "e9c48fb589e8065967d6ae2d46234264"
+    },
+    "agent_evidence": {
+      "count": 3001,
+      "checksum": "3915f6a93dfe98e55e536f3ce0ac4ade"
+    },
+    "agent_findings": {
+      "count": 1587,
+      "checksum": "518aafb236b4d82bf43f4446083f8e24"
+    },
+    "qa_s28e_windows": {
+      "count": 34,
+      "checksum": "9ce7ebd2e35f6069f79ba6dcda046ab4"
+    },
+    "brand_connectors": {
+      "count": 10,
+      "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+    },
+    "product_fipe_map": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "qa_budget_policy": {
+      "count": 1,
+      "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+    },
+    "agent_review_cases": {
+      "count": 316,
+      "checksum": "0cbf89270511f1603df92a474cd6935e"
+    },
+    "agent_spec_coverage": {
+      "count": 15,
+      "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+    },
+    "agent_spend_budgets": {
+      "count": 30,
+      "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+    },
+    "agent_spec_documents": {
+      "count": 9,
+      "checksum": "8f8ede2601d1538041d60dbea45b080f"
+    },
+    "agent_ai_usage_events": {
+      "count": 101,
+      "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+    },
+    "agent_decision_events": {
+      "count": 14,
+      "checksum": "fad81df6a0688eb29e9604c5654d007e"
+    },
+    "product_public_prices": {
+      "count": 830,
+      "checksum": "b47e83fdae40ce119834596edaaf9b80"
+    },
+    "agent_dependency_nodes": {
+      "count": 75,
+      "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+    },
+    "agent_source_snapshots": {
+      "count": 2448,
+      "checksum": "ed097ad79d95580a5350634d09b9a536"
+    },
+    "agent_dependency_events": {
+      "count": 49,
+      "checksum": "f7fbe290b51115bb662f21d65362a30a"
+    },
+    "catalog_mmv_model_years": {
+      "count": 30,
+      "checksum": "2baa63bb136e4c3db10c8cf813595695"
+    },
+    "agent_spend_reservations": {
+      "count": 65,
+      "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+    },
+    "catalog_mmv_fipe_mappings": {
+      "count": 19,
+      "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+    },
+    "agent_mmv_identity_reviews": {
+      "count": 20,
+      "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+    },
+    "agent_source_change_events": {
+      "count": 157,
+      "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+    },
+    "agent_spec_validity_changes": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "agent_spec_source_validities": {
+      "count": 12,
+      "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+    },
+    "agent_fipe_mapping_candidates": {
+      "count": 51,
+      "checksum": "ef6cc876d1d2e089de72644087d21362"
+    },
+    "qa_execution_policy_revisions": {
+      "count": 253,
+      "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+    },
+    "agent_fipe_model_year_candidates": {
+      "count": 66,
+      "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+    },
+    "agent_spec_source_validity_decisions": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "version": "PLANNER_V2_M42A2_REVIEW_DISPOSITIONS_V1",
+  "rows": [
+    {
+      "id": "02886693-8ac9-4d90-b958-763fdb7d09e5",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "0765f4e3-d5f3-426c-b745-1ff5f332096e",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "0a925289-70e0-4b43-9648-84906fe21316",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "26a4e159-1f71-4ac1-8078-7cc7eda0fa89",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "296dacfa-897a-4f17-b31d-6ceede597254",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "345a9c99-b81e-4ff6-839d-313cc64b1208",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "3de1c22e-941d-4ce7-8cb3-8bc376c60b9e",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "43c87196-234d-498a-a719-b0598eb2c4a1",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "59033bb8-cd5e-4f16-95ea-579a232d16cb",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "5eb9d516-a6ad-40af-bc02-df69ee9efc62",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "647d796b-4256-47ae-8c64-4ee87d19713b",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "66004f46-c60c-4098-b8b5-6ac0dabf648f",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "75e5396e-6831-46a5-b58b-82489559f2ca",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "82700754-b72b-4a35-99ad-7fb14dce4c82",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "88f8f14e-a527-47d9-9829-9cfb79e143e6",
+      "disposition": "HISTORICAL_SCOPE_EXEMPTION",
+      "basis": "OUTSIDE_CURRENT_FRAME_UNIVERSE_NOT_SATISFACTION"
+    },
+    {
+      "id": "9ac8d939-b11d-4f06-ace5-3e37a6eee32a",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "9d818715-66c4-4ef8-807d-1df5308e8df1",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "a85bf2b0-7765-4623-bec4-e5dd40e2c5f1",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "acacbf78-0e7d-4e64-b193-94aa7567dd12",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "d272d6c0-f8cf-4234-ad36-f0e72cd8fe7c",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "e1cb13d5-667e-4ee2-9cae-f4118c3d0d1e",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    },
+    {
+      "id": "f4ae13e6-6f38-431c-9d41-ca9c0c30ca0d",
+      "disposition": "CURRENT_FRAME",
+      "basis": null
+    }
+  ]
+}

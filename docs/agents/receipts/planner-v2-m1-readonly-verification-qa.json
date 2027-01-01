@@ -1,0 +1,56 @@
+{
+  "version": "PLANNER_V2_M1_READONLY_VERIFICATION_V1",
+  "projectId": "shfsjyjxmgwnlexmdkcs",
+  "beforeCapturedAt": "2026-12-31T01:43:50.005926+00:00",
+  "afterCapturedAt": "2026-12-31T01:46:26.817408+00:00",
+  "policyBefore": 701,
+  "policyAfter": 701,
+  "policyHashBefore": "f26160bda3d7b48fdaa3f23a174b2f32",
+  "policyHashAfter": "f26160bda3d7b48fdaa3f23a174b2f32",
+  "controlsBefore": {
+    "jobs": 1151,
+    "unknown": 16,
+    "catalogHash": "0d22be5c22b526d106ab659e521c7a24",
+    "reservations": 86,
+    "financialHistoryHash": "07eb3c323de5b8023a7c610703b945ee"
+  },
+  "controlsAfter": {
+    "jobs": 1151,
+    "unknown": 16,
+    "catalogHash": "0d22be5c22b526d106ab659e521c7a24",
+    "reservations": 86,
+    "financialHistoryHash": "07eb3c323de5b8023a7c610703b945ee"
+  },
+  "unchanged": {
+    "policy": true,
+    "financialHistory": true,
+    "catalogProducts": true,
+    "jobs": true,
+    "reservations": true,
+    "models": true,
+    "mmvs": true,
+    "years": true,
+    "fipe": true,
+    "prices": true,
+    "spec": true
+  },
+  "earlierObservation": {
+    "capturedAt": "2026-12-31T01:26:18.730997+00:00",
+    "jobs": 1150,
+    "reservations": 86,
+    "unknown": 16
+  },
+  "backgroundJobsObserved": [
+    {
+      "id": "413ecdc0-005a-42b8-b581-70084f011852",
+      "jobType": "SPEC_INTELLIGENCE",
+      "brand": "BAIC",
+      "provider": "runtime-spec-source",
+      "revision": "701",
+      "createdAt": "2026-12-31T01:38:07.895799+00:00",
+      "completedAt": "2026-12-31T01:38:16.675735+00:00",
+      "status": "COMPLETED"
+    }
+  ],
+  "note": "M1 executed static SELECT captures and offline replay only. Existing V1 operation was not paused; the observed background job predates the principal snapshot. No operational planning/financial/domain RPC was invoked."
+}

@@ -1,0 +1,443 @@
+{
+  "version": "PLANNER_V2_M42A1_OPERATIONAL_QA_V1",
+  "projectId": "shfsjyjxmgwnlexmdkcs",
+  "baseline": {
+    "jobs": 1298,
+    "time": "2026-12-31T22:29:17.706727+00:00",
+    "outbox": 1742,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions",
+      "ledger_control",
+      "ledger_frames",
+      "ledger_stage",
+      "obligations",
+      "ledger_evaluations",
+      "ledger_projections",
+      "ledger_history",
+      "ledger_event_receipts",
+      "ledger_scope_exemptions",
+      "job_bindings",
+      "job_leases",
+      "dispatch_receipts"
+    ]
+  },
+  "final": {
+    "cycle": {
+      "id": "af39bdd8-7599-469c-a8da-df43d615f66c",
+      "phase": "COMPLETE",
+      "next_at": "2027-01-01T00:01:04.434668+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2026-12-31T23:52:33.641355+00:00",
+      "updated_at": "2026-12-31T23:56:04.434668+00:00",
+      "lease_until": "2026-12-31T23:57:34.434666+00:00",
+      "worker_boot": "2026-12-31T23:49:20.195+00:00",
+      "worker_commit": "ed93858dd6cad37c2500ac03f31f3e9fbc16d1d9"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "evidence": [
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2026-12-31T23:44:37.875263+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"BRAND\\\",\\\"BAIC\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2026-12-31T23:39:37.875263+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e6522dd610aa52f9b11a16421abd59f6c91d24f02206db440d9a5c10de6fa94",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2026-12-31T23:48:15.964062+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"b3f90ce2-1a2c-48b8-8d2a-7f3fa5c7150c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:43:15.964062+00:00",
+        "candidate_hash": null,
+        "facts_revision": "5d8e84dce38c62215af41199aa72c0ac8b61a1da734c13ba5755044d02767f1b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2026-12-31T23:57:32.3528+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"ff9bdcdd-2cd5-4536-a82d-1ea324d23fc5\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:52:32.3528+00:00",
+        "candidate_hash": null,
+        "facts_revision": "63943c22fa853cfc9469f066b45b70295146421d55ee443d7a3dcff0083cb509",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:06.439511+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MMV\\\",\\\"0cbefe81-7ff9-4b54-9117-8189ebed364f\\\"]\",\"MY\"]",
+        "checked_at": "2026-12-31T23:56:06.439511+00:00",
+        "candidate_hash": null,
+        "facts_revision": "d00b87599803af777e73afff52712410b5d6932b797ebd021a7b0e8b115f1c47",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:08.467827+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"BRAND\\\",\\\"GWM\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2026-12-31T23:56:08.467827+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a3d3638474a8f50166cdb26e2fd605ef184345e247260ce661ae2a27ccf69291",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:10.42713+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"53bcf5f6-fb10-4879-a125-5da07057c9d8\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:10.42713+00:00",
+        "candidate_hash": null,
+        "facts_revision": "9bd89923e7c5084f7ca07fc78c524ecd539cc9b98d5ac09ddca66dd6142d7eb5",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:12.443186+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"785b0322-ce51-4a20-afb1-7ede176dae38\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:12.443186+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2e1d0c0860a0aff8591ee3ce409001e2d4dd72d08ae81635a3c75ce096a8f291",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:14.416702+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"914ac86e-caa9-4b9c-b622-a614f434439f\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:14.416702+00:00",
+        "candidate_hash": null,
+        "facts_revision": "912b56ab290b82062584c60038394a67f7323929efb932c4cc73a1291660212e",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:16.628781+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"a91d78f7-3078-4463-9f23-d4c0236c317c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:16.628781+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e17585381c3a6aec1e45867284253f1b5e14b46a64219a60573fdc7c0fa0a2c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:18.425136+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"d91b7a96-41af-4cae-9e77-8af66c541847\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:18.425136+00:00",
+        "candidate_hash": null,
+        "facts_revision": "c94b412693c45204e0e97203e1edc527320741dc05ffa14610148a754c18a9fc",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:20.418216+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"e66bff12-b388-4584-b570-312bddf82383\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2026-12-31T23:56:20.418216+00:00",
+        "candidate_hash": null,
+        "facts_revision": "6c8d6c35405c563cad03c3c7cba2f17c130214a6ec2bfba92eca09b82c4dc37a",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T00:01:22.621575+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"12f82574-39aa-4954-b59f-4fd1ca1c7df4\\\"]\",\"MY\"]",
+        "checked_at": "2026-12-31T23:56:22.621575+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ebdb829e02d853aba188d826838bf16f1ae1eb8008f721a183812ba174cf1800",
+        "evidence_revision": null
+      }
+    ],
+    "receipts": [
+      {
+        "id": "af39bdd8-7599-469c-a8da-df43d615f66c",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 3,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:52:32.338332+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:52:33.641355+00:00",
+        "worker_boot": "2026-12-31T23:49:20.195+00:00",
+        "completed_at": "2026-12-31T23:56:04.43403+00:00",
+        "worker_commit": "ed93858dd6cad37c2500ac03f31f3e9fbc16d1d9"
+      },
+      {
+        "id": "3cda4388-81c4-46f0-88b4-4e7e93a8d258",
+        "summary": {
+          "epoch": 1,
+          "pending": 3,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:43:15.947608+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:43:17.791369+00:00",
+        "worker_boot": "2026-12-31T23:49:20.195+00:00",
+        "completed_at": "2026-12-31T23:52:30.345833+00:00",
+        "worker_commit": "ed93858dd6cad37c2500ac03f31f3e9fbc16d1d9"
+      },
+      {
+        "id": "1f5de02c-9533-4bc0-81eb-20f72231e9bb",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:39:37.853527+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:39:39.225609+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:43:13.914643+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "be5fdbf4-9f98-4633-a3b0-37c66c179bd5",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:32:43.665812+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:32:44.880928+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:36:19.790675+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "c37da2ca-da78-4b1b-949b-03792c3501a0",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:24:07.501144+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:24:08.725831+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:27:43.65192+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "0440e270-da9c-453f-aa58-87ea0f14ed05",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:15:35.324941+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:15:36.582751+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:19:07.412077+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "84856027-c8ef-4f32-bd2b-ada478729cd1",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T23:07:03.096318+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T23:07:04.367206+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:10:35.196693+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "e41f2533-6108-4fcc-8df4-9678a7c322e0",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T22:58:30.912524+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T22:58:32.48709+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T23:02:03.023361+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      },
+      {
+        "id": "cbfe91a3-ff51-4f21-bf9b-209eeb5952db",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 87,
+          "authority": "V1",
+          "snapshotAt": "2026-12-31T22:49:38.881879+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2026-12-31T22:49:40.221394+00:00",
+        "worker_boot": "2026-12-31T22:49:36.635+00:00",
+        "completed_at": "2026-12-31T22:53:30.874294+00:00",
+        "worker_commit": "4e2400b3bdc1e25e9ced5b0b46400ccdc716db7d"
+      }
+    ],
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2026-12-31T23:56:22.637601+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 586,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 86,
+    "authenticator": [
+      "session_preload_libraries=supautils, safeupdate",
+      "statement_timeout=8s",
+      "lock_timeout=8s",
+      "pgrst.db_pre_request=public.qa_planner_api_pre_request"
+    ],
+    "financialHash": "07eb3c323de5b8023a7c610703b945ee",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "paidPhasesQaRollback": [
+    {
+      "role": "service_role",
+      "rows": 0,
+      "deadline": "8s",
+      "paidPhase": 0,
+      "durationMs": 116.743
+    },
+    {
+      "role": "service_role",
+      "rows": 0,
+      "deadline": "8s",
+      "paidPhase": 1,
+      "durationMs": 203.215
+    },
+    {
+      "role": "service_role",
+      "rows": 0,
+      "deadline": "8s",
+      "paidPhase": 2,
+      "durationMs": 243.416
+    },
+    {
+      "role": "service_role",
+      "rows": 0,
+      "deadline": "8s",
+      "paidPhase": 3,
+      "durationMs": 72.778
+    }
+  ],
+  "worker": {
+    "commit": "ed93858dd6cad37c2500ac03f31f3e9fbc16d1d9",
+    "deploymentId": "47e3662f-459b-4027-ad60-4fa12462d9da",
+    "status": "SUCCESS",
+    "verifier": "00b9c4ac-37c6-4ed6-8390-29a5200b7e03",
+    "verifierStatus": "VERIFIED",
+    "observedSeconds": 120,
+    "matchingFailures": 0,
+    "logLines": 28
+  },
+  "legacyAi": {
+    "commit": "25448a1558325e7d65d12bab3ee3e133e2c59415",
+    "deploymentId": "5daf4f35-b245-40b3-9d81-8ff9169be639",
+    "status": "SUCCESS",
+    "automationEnabled": false,
+    "verifier": "86095c32-40d3-4fe3-9b1d-8d9320ae600d",
+    "verifierStatus": "VERIFIED",
+    "providerAttempts": 0
+  },
+  "securityAdvisorSummary": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 176,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "name": "extension_in_public",
+      "level": "WARN",
+      "count": 3,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public"
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 2,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 9,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_otp_long_expiry",
+      "level": "WARN",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/platform/going-into-prod#security"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "noCutover": true,
+  "operationalV2": false,
+  "limitations": [
+    "Financial QA receipts are rollback fixtures, no paid provider call.",
+    "Production/Legacy untouched; CI baseline remains non-green.",
+    "Asynchronous frontier; events after a captured frame are processed by the following cycle.",
+    "Read-only API fence corrected after initial HTTP 405; failed deployment not accepted as healthy."
+  ]
+}

@@ -326,7 +326,7 @@ describe('validated evidence and structured deduplication', () => {
     expect(result.matchedCandidates).toHaveLength(1);
     expect(result.matchedCandidates[0]?.candidate.evidence).toHaveLength(1);
   });
-  it('deduplicates structured identity and repeated evidence without changing the official label', async () => {
+  it('deduplicates canonical whitespace without mutating the captured official label', async () => {
     const c = candidate({
       officialVersionLabel: '  xR  ',
       evidence: [...base.evidence, { ...base.evidence[0]!, url: base.evidence[0]!.url + '#a' }],
@@ -343,9 +343,10 @@ describe('validated evidence and structured deduplication', () => {
     ]);
     expect(result.acceptedCandidates).toBe(1);
     expect(result.matchedCandidates[0]?.candidate).toMatchObject({
-      officialVersionLabel: '  xR  ',
+      officialVersionLabel: 'xR',
       engineDisplacement: 2,
     });
+    expect(c.officialVersionLabel).toBe('  xR  ');
     expect(result.matchedCandidates[0]?.candidate.evidence).toHaveLength(1);
   });
   it('merges one sparse observation into a unique richer official identity', async () => {

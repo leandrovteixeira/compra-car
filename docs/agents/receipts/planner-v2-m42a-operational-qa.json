@@ -1,0 +1,860 @@
+{
+  "version": "PLANNER_V2_M42A_QA_OPERATIONAL_V1",
+  "before": {
+    "jobs": 1245,
+    "time": "2026-12-31T21:40:03.33277+00:00",
+    "outbox": 866,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions",
+      "ledger_control",
+      "ledger_frames",
+      "ledger_stage",
+      "obligations",
+      "ledger_evaluations",
+      "ledger_projections",
+      "ledger_history",
+      "ledger_event_receipts",
+      "ledger_scope_exemptions"
+    ]
+  },
+  "after": {
+    "jobs": 1298,
+    "time": "2026-12-31T22:01:48.354873+00:00",
+    "outbox": 1742,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions",
+      "ledger_control",
+      "ledger_frames",
+      "ledger_stage",
+      "obligations",
+      "ledger_evaluations",
+      "ledger_projections",
+      "ledger_history",
+      "ledger_event_receipts",
+      "ledger_scope_exemptions",
+      "job_bindings",
+      "job_leases",
+      "dispatch_receipts"
+    ]
+  },
+  "services": [
+    {
+      "service": "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "deployment": "4968b5fc-e678-46a8-b9ba-b711fecd3f11",
+      "status": "SUCCESS",
+      "sha": "3a3a020cf121a3e7381c645aa7a22ecd771f19ac",
+      "createdAt": "2026-12-31T19:53:20.969Z"
+    },
+    {
+      "service": "65d95a1e-4920-4169-843f-c66aac945a38",
+      "deployment": "ff031db2-fb51-44f3-a90c-8e4f05fb27ac",
+      "status": "SUCCESS",
+      "sha": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "createdAt": "2026-12-30T19:28:13.289Z"
+    },
+    {
+      "service": "2435a693-9892-44aa-8ee6-c162514a82a4",
+      "deployment": "398686d6-4e6b-4011-9895-71bcfd075537",
+      "status": "SUCCESS",
+      "sha": "54471b2cfa40ef15d537f0d94cc99acc9bdb9454",
+      "createdAt": "2026-12-30T21:05:26.924Z"
+    },
+    {
+      "service": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+      "deployment": "915be362-75a1-48de-9de6-5215a26308af",
+      "status": "SUCCESS",
+      "sha": "088acc7ad4f4e78a6d0d8b22c3a1a7e07ec5555c",
+      "createdAt": "2026-12-31T21:40:09.763Z"
+    },
+    {
+      "service": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86",
+      "deployment": "47f6fd3a-c15f-428d-beb7-6d27af567660",
+      "status": "SUCCESS",
+      "sha": "25448a1558325e7d65d12bab3ee3e133e2c59415",
+      "createdAt": "2026-12-09T12:50:21.495Z"
+    }
+  ],
+  "denial": [
+    {
+      "receipt": {
+        "V1Epoch": 1,
+        "V2Claim": "DENIED_BEFORE_MUTATION",
+        "V2Materialize": "DENIED_BEFORE_MUTATION",
+        "privateSchemaUsage": false
+      }
+    }
+  ],
+  "installed": [
+    {
+      "receipt": {
+        "leases": 0,
+        "workers": [
+          {
+            "boot_at": "2026-12-31T19:54:48.996+00:00",
+            "commit_sha": "3a3a020cf121a3e7381c645aa7a22ecd771f19ac",
+            "disabled_at": null,
+            "capabilities": [
+              "RUNTIME_ADMISSION_V1",
+              "RUNTIME_SPEC_V1",
+              "RUNTIME_FAILURE_V1",
+              "ENTITY_SOURCE_RESEARCH_V1",
+              "WATCHER_FLIGHT_V1"
+            ],
+            "last_seen_at": "2026-12-31T21:58:24.391454+00:00"
+          },
+          {
+            "boot_at": "2026-12-31T19:18:05.477+00:00",
+            "commit_sha": "d5c5d5c32c3916c81816ee8def386a9a324228c4",
+            "disabled_at": null,
+            "capabilities": [
+              "RUNTIME_ADMISSION_V1",
+              "RUNTIME_SPEC_V1",
+              "RUNTIME_FAILURE_V1",
+              "ENTITY_SOURCE_RESEARCH_V1",
+              "WATCHER_FLIGHT_V1"
+            ],
+            "last_seen_at": "2026-12-31T19:54:30.791595+00:00"
+          },
+          {
+            "boot_at": "2026-12-31T18:34:53.077+00:00",
+            "commit_sha": "7644df116adf1f8c0b3d1f097964de872b977943",
+            "disabled_at": null,
+            "capabilities": [
+              "RUNTIME_ADMISSION_V1",
+              "RUNTIME_SPEC_V1",
+              "RUNTIME_FAILURE_V1",
+              "WATCHER_FLIGHT_V1"
+            ],
+            "last_seen_at": "2026-12-31T19:17:44.144635+00:00"
+          }
+        ],
+        "bindings": 0,
+        "receipts": 0,
+        "authority": {
+          "epoch": 1,
+          "protocol": "PLANNER_AUTHORITY_V1",
+          "revision": 1,
+          "authority": "V1",
+          "singleton": true,
+          "changed_at": "2026-12-31T19:01:22.417871+00:00"
+        },
+        "migration": {
+          "name": "qa_planner_v2_m42a_readiness",
+          "version": "20261231215820"
+        },
+        "rootDrift": 0
+      }
+    }
+  ],
+  "rollback": [
+    {
+      "receipt": {
+        "epoch": 1,
+        "authority": "V1",
+        "transaction": "ROLLBACK",
+        "v2ClaimRevoked": true,
+        "invokerBridgePreserved": true
+      }
+    }
+  ],
+  "operational": {
+    "roots": [
+      {
+        "hash": "1dd8b8e7b0701044a2b4f05d49c83d01",
+        "drift": false,
+        "signature": "agent_spend_reserve_remaining(text,text,numeric)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d6725153eda8790af466348f243fb7d2",
+        "drift": false,
+        "signature": "agent_spend_reserve(text,text,numeric)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "f5ba23f6499bbddce17c27308f5fbd02",
+        "drift": false,
+        "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5e1f400d837a17f793b2276ebc4bb32a",
+        "drift": false,
+        "signature": "apply_catalog_mmvs(uuid,uuid,jsonb,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "2e8494436741a518799a3ac6f7eda0f2",
+        "drift": false,
+        "signature": "claim_next_agent_job()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "bda9353823cc5bc84b4b601514438161",
+        "drift": false,
+        "signature": "enqueue_brand_connector_job(text,text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "b88ce6db3bdb24ccc59f2b5f57383cdc",
+        "drift": false,
+        "signature": "enqueue_mmv_discovery_job(text,boolean,text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "80a5a74c32d801bebb8806d2dd6448da",
+        "drift": false,
+        "signature": "enqueue_price_agent_ai_job(text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5b887b60064cba4f2aa58e5ba55a1e13",
+        "drift": false,
+        "signature": "enqueue_price_agent_job(text,uuid,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "cc93344f1600907f92a22ea0ef9eb90e",
+        "drift": false,
+        "signature": "enqueue_price_intelligence_job(text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "ac0cc4b0ae47409297223e0c34791b0b",
+        "drift": false,
+        "signature": "enqueue_source_monitor_job(text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "c792833ebcfa7cfe5224ac6641ec96f1",
+        "drift": false,
+        "signature": "qa_actionable_prev_reconcile(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "2163aa3dd890be78e6a92b3e5240758c",
+        "drift": false,
+        "signature": "qa_actionable_prev_source_context(uuid,timestamp with time zone)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "0871a206dbc1a798402f07efea151de0",
+        "drift": false,
+        "signature": "qa_actionable_prev_source_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "e465f9b2210176ca8efc77a70649156f",
+        "drift": false,
+        "signature": "qa_agent_spend_admit_job(uuid,text,text,numeric)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "ca9ddca1d06e6c0c56f4c942f08172e3",
+        "drift": false,
+        "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "ec848cc72c6b84fd5344afec4dc9dc12",
+        "drift": false,
+        "signature": "qa_canonical_identity_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "8a7ed6a6c78fb7bc40a46860d7e72463",
+        "drift": false,
+        "signature": "qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "6674e2512f144d84d9ebb43973332fa3",
+        "drift": false,
+        "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "47c28261dd981e5b7958eb8073e80e2e",
+        "drift": false,
+        "signature": "qa_enqueue_due_mmv_launch_checks(integer)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5ab34574698fc6a5e28971cb289e50cd",
+        "drift": false,
+        "signature": "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d69bbf579d0e22b64ff837116a60eeef",
+        "drift": false,
+        "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "db53c3dad971f05195cecbb278087203",
+        "drift": false,
+        "signature": "qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "4c347a98b83a3db603a7a0730487cd7f",
+        "drift": false,
+        "signature": "qa_my_prev_other_admission(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5987c4b86b815e3546cc6062c8b26b01",
+        "drift": false,
+        "signature": "qa_my_prev_price_admission(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d0442ae59b38ff0cf958ad3652633e90",
+        "drift": false,
+        "signature": "qa_my_prev_price_preflight(qa_execution_policy_revisions,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "6f83c61b20f2b3535706b18554fb1b3f",
+        "drift": false,
+        "signature": "qa_my_prev_spec_preflight(qa_execution_policy_revisions,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "cb4f89e5eba1cb167514e543b9a361b0",
+        "drift": false,
+        "signature": "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "1e3efd9ff3e858bcd1c72d2a64e77731",
+        "drift": false,
+        "signature": "qa_price_my_next_admission(qa_execution_policy_revisions,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "fcf32d9c267b9579518ce0c659e3b1ec",
+        "drift": false,
+        "signature": "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "3280eb689e49b5eb72fe50450110a464",
+        "drift": false,
+        "signature": "qa_request_fipe_investigation(bigint,text,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "9a48dc9c731160b3730d83f7ae0f53b9",
+        "drift": false,
+        "signature": "qa_request_fipe_with_reference(bigint,text,uuid,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "1271c7c1b9df76d842e4e25668e75810",
+        "drift": false,
+        "signature": "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "781ec4022ce79b7d4f0e3a225dec3237",
+        "drift": false,
+        "signature": "qa_review_readiness_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5a45264ea4a972659cf31401b8da9854",
+        "drift": false,
+        "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "f58e679251bee057b965c64974575351",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "107912ed6aface9bf20365fa5da1d78d",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d6e2f9f37c6e76a0f6d539f528b65575",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "0d6e78c7a9a8bbd95b50a8fe0a13c8f9",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "912bcaa563fd3e94ec7dd9731a480d2b",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "0ed7b5cc59922bc75f2f81787f2a80ba",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_s28h_hour(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "414d1e0714db11ea542ae31161b8bab6",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "68827c0caf0491654e597a0fe6ba579f",
+        "drift": false,
+        "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "34ccda4ecedcd66564af7558ca2d6ce6",
+        "drift": false,
+        "signature": "qa_runtime_prev_claim_next_agent_job()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d5d52f6791ba9ded390073a5a9a25ee9",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "264601b7be2cbfbe8f2e3fc72eb2cc23",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "b4de1ce18e35e6f28cb2f609c15ad422",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "7fe415d896295447cb53c9221b93bb7e",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d1e38555d6005f70d79aac024223cb5d",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5545e712f7ee59e4b83582f05d80581b",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "88ea315239276a8a90f16e7e5e1594dd",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "8f6b2c5cd15f63f304a802dc3b7b48ec",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "355e0f9f33d2a21a18cee3ad8ca8eb05",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28h_hour(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "2daf34f9b6dd170f3ec057ccf17efca0",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "f25e7c2e457566ce5a6a3ee93887334f",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28j_expand(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "6d3665842bfaa7e9768971daddb9ecd7",
+        "drift": false,
+        "signature": "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "2eed131a5a3069260ab5270a0badd03a",
+        "drift": false,
+        "signature": "qa_runtime_recover_stale()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "1a34201bcad30337e5b03c925994a679",
+        "drift": false,
+        "signature": "qa_runtime_spec_context(uuid,timestamp with time zone)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "6103984b5badef8324801abc9585dfb6",
+        "drift": false,
+        "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "60109d0feccf5b8becfa4dec9859eb13",
+        "drift": false,
+        "signature": "qa_runtime_spec_preflight(qa_execution_policy_revisions,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "d76f8d403709b716ae922add3282f799",
+        "drift": false,
+        "signature": "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "e32ff093d2ece3348eecead51dcc1974",
+        "drift": false,
+        "signature": "qa_s28_advance_price_batch(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "af294c492436efd61a6ebf5ff69cbec2",
+        "drift": false,
+        "signature": "qa_s28_authorize_request(uuid,bigint,text,numeric)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5ffe60a192d1b71ce866b00dc3bd25a3",
+        "drift": false,
+        "signature": "qa_s28_flight_checkpoint(uuid,timestamp with time zone,jsonb)",
+        "disposition": "APPEND_ONLY_SETTLEMENT"
+      },
+      {
+        "hash": "11a0321261698b063deb73fed6fdc697",
+        "drift": false,
+        "signature": "qa_s28_flight_poll()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "8fa45868040464126123de9b4fe3f0f5",
+        "drift": false,
+        "signature": "qa_s28_flight_reserve(uuid,timestamp with time zone)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "bbca90f48ac33ef34d660238b75fec7b",
+        "drift": false,
+        "signature": "qa_s28_gate_openai_send(text,uuid,text,text,boolean)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "75d321f40ae53876f5a69fa7af0d2cb6",
+        "drift": false,
+        "signature": "qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "9086cb9a1206f098c5729c83d30dc8c7",
+        "drift": false,
+        "signature": "qa_s28_permit_price(uuid,bigint,uuid,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "66cf92d1501e69c681e73a1a06ad3462",
+        "drift": false,
+        "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "a92ed17fec4e8ffb3554ad7f2ce04306",
+        "drift": false,
+        "signature": "qa_s28b_reassess_completed_job(uuid)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "73058a6b144a87aaee0acf2bd986880f",
+        "drift": false,
+        "signature": "qa_s28e_ford_price(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "35b276c740bd85a92033ac223514759e",
+        "drift": false,
+        "signature": "qa_s28e_recover_brand(timestamp with time zone)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "dec4fa03717132b0746740f7e39d7d4c",
+        "drift": false,
+        "signature": "qa_s28e_tick(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "4e12e4e5f586dfd87aec4df4c1ab495b",
+        "drift": false,
+        "signature": "qa_s28e_verified_specs(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "686081b014165243f89d276c9f18ecd2",
+        "drift": false,
+        "signature": "qa_s28f_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "5db2c94c093f1e0bea6fd0d833519e89",
+        "drift": false,
+        "signature": "qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "27fcfb6f6c917befa917aed2a0a4d1ec",
+        "drift": false,
+        "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "ad82f62901efdcdaca90c8ccd40d8114",
+        "drift": false,
+        "signature": "qa_s28h_fallback(qa_execution_policy_revisions,products,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "6c4ac324842e4f9531568a959eaa3e97",
+        "drift": false,
+        "signature": "qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "c24b22cbc4f93d87e269cd7e73a79075",
+        "drift": false,
+        "signature": "qa_s28h_hour(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "9b94ee152f4915ec948943d3feeffab2",
+        "drift": false,
+        "signature": "qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "625322c03fa60cdd40b07ca2ba21f74b",
+        "drift": false,
+        "signature": "qa_s28j_expand(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "f63e2c34d94e3a4ef5bd92d40e74b2cc",
+        "drift": false,
+        "signature": "qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "4a7468386a63a3c1239acbaade184dae",
+        "drift": false,
+        "signature": "qa_watcher_flight_plan(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "03e7e9200be302170b9d0de9ea0ad0a2",
+        "drift": false,
+        "signature": "qa_watcher_schedule_tick()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "1993bb29002ac2c58218494879a0a372",
+        "drift": false,
+        "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "967bb682c3a692258ebe8f82ae82a170",
+        "drift": false,
+        "signature": "s26_complete_matching_mmv_handoffs()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "1aa7ea05cef41a687e537c8089faafbd",
+        "drift": false,
+        "signature": "s26_enqueue_model_year_handoffs()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "3612ceeb907a019a1030d73879d1c107",
+        "drift": false,
+        "signature": "s27e_enqueue_approved_alias_finding()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "f427f3c1c5b48b7fc6d7d2a5414ee031",
+        "drift": false,
+        "signature": "s27f_enqueue_source_validity_approved()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "845bbbac8ebaf954e7bac61398d66c69",
+        "drift": false,
+        "signature": "watcher_claim_schedule_job()",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "969a3e92cbf1beea3d431fa29c2ff3e4",
+        "drift": false,
+        "signature": "watcher_claim_source(text,text,integer)",
+        "disposition": "ENTRY_FENCED"
+      },
+      {
+        "hash": "9e2f49a7eef19019e512776377a0e890",
+        "drift": false,
+        "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+        "disposition": "ENTRY_FENCED"
+      }
+    ],
+    "watcher": [
+      {
+        "id": "c0526076-0ab9-40b1-aa92-cc8114003027",
+        "status": "COMPLETED",
+        "source_id": "motor1-br-pilot",
+        "claimed_at": "2026-12-31T21:42:12.560729+00:00",
+        "error_code": null,
+        "window_utc": "2026-12-31T21:00:00+00:00",
+        "completed_at": "2026-12-31T21:42:16.857658+00:00"
+      },
+      {
+        "id": "01c66fe6-d17f-4418-8758-2c326d7c84a4",
+        "status": "COMPLETED",
+        "source_id": "motor1-br-pilot",
+        "claimed_at": "2026-12-31T15:01:02.07892+00:00",
+        "error_code": null,
+        "window_utc": "2026-12-31T15:00:00+00:00",
+        "completed_at": "2026-12-31T15:01:06.858239+00:00"
+      },
+      {
+        "id": "78320623-3bc7-4a9f-9a3d-92b3f741c297",
+        "status": "COMPLETED",
+        "source_id": "motor1-br-pilot",
+        "claimed_at": "2026-12-31T09:05:25.496781+00:00",
+        "error_code": null,
+        "window_utc": "2026-12-31T09:00:00+00:00",
+        "completed_at": "2026-12-31T09:05:28.974179+00:00"
+      },
+      {
+        "id": "4d17e1cd-b38d-451f-bbe8-721273b2a4f6",
+        "status": "COMPLETED",
+        "source_id": "motor1-br-pilot",
+        "claimed_at": "2026-12-31T03:00:30.010217+00:00",
+        "error_code": null,
+        "window_utc": "2026-12-31T03:00:00+00:00",
+        "completed_at": "2026-12-31T03:00:34.480906+00:00"
+      }
+    ],
+    "capturedAt": "2026-12-31T22:02:09.504714+00:00",
+    "runningJobs": 0,
+    "queueTriggers": [
+      {
+        "hash": "ce192ecfef8ac362deccbb2b326c0435",
+        "table_name": "agent_jobs",
+        "trigger_name": "qa_m41_execution_fence",
+        "function_name": "guard_execution"
+      },
+      {
+        "hash": "ce192ecfef8ac362deccbb2b326c0435",
+        "table_name": "watcher_schedule_jobs",
+        "trigger_name": "qa_m41_execution_fence",
+        "function_name": "guard_execution"
+      },
+      {
+        "hash": "ce192ecfef8ac362deccbb2b326c0435",
+        "table_name": "agent_handoff_tasks",
+        "trigger_name": "qa_m41_execution_fence",
+        "function_name": "guard_execution"
+      },
+      {
+        "hash": "a46a535c91b95415a8248b9e4cd7df98",
+        "table_name": "watcher_source_state",
+        "trigger_name": "qa_m41_source_lease_fence",
+        "function_name": "guard_source_lease"
+      },
+      {
+        "hash": "9d570c284633a29fd3638f6e259c9672",
+        "table_name": "agent_spend_reservations",
+        "trigger_name": "qa_m41_financial_fence",
+        "function_name": "guard_finance"
+      },
+      {
+        "hash": "9d570c284633a29fd3638f6e259c9672",
+        "table_name": "qa_execution_authorizations",
+        "trigger_name": "qa_m41_financial_fence",
+        "function_name": "guard_finance"
+      },
+      {
+        "hash": "9d570c284633a29fd3638f6e259c9672",
+        "table_name": "qa_openai_send_decisions",
+        "trigger_name": "qa_m41_financial_fence",
+        "function_name": "guard_finance"
+      },
+      {
+        "hash": "9d570c284633a29fd3638f6e259c9672",
+        "table_name": "qa_supervised_price_permits",
+        "trigger_name": "qa_m41_financial_fence",
+        "function_name": "guard_finance"
+      },
+      {
+        "hash": "ef4d5feecc59a7c6040eebf9d618c869",
+        "table_name": "agent_jobs",
+        "trigger_name": "qa_m42a_bound_job",
+        "function_name": "guard_bound_job"
+      }
+    ],
+    "pendingReservations": 0
+  },
+  "v2Jobs": 0,
+  "v2Sends": 0,
+  "v2Reservations": 0,
+  "syntheticPaidCalls": 0,
+  "limits": [
+    "Read-only comparisons do not update the ledger.",
+    "No operational V2 execution; paid and live-lease adoption certification remain GO/NO-GO blockers.",
+    "Railway Consumer verifier remains pending; completed schedule-job receipt independently confirms recovery."
+  ]
+}

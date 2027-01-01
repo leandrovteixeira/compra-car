@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureIdentity23C } from '@/auth/account-tier-server';
 import { createPrivilegedAdminClient } from '@/auth/admin-client';
 
 export interface AgentLaunchState {
@@ -30,10 +30,8 @@ function inputText(data: FormData, name: string, maxLength: number): string {
   return trimmed;
 }
 
-export async function launchSourceMonitor(
-  data: FormData,
-): Promise<AgentLaunchState> {
-  const { profile } = await requireRole('admin');
+export async function launchSourceMonitor(data: FormData): Promise<AgentLaunchState> {
+  const { profile } = await requireFeatureIdentity23C('agents', 'write');
 
   if (process.env.APP_ENV !== 'qa') {
     return {
@@ -69,11 +67,8 @@ export async function launchSourceMonitor(
   }
 }
 
-
-export async function launchForceMmv(
-  data: FormData,
-): Promise<AgentLaunchState> {
-  const { profile } = await requireRole('admin');
+export async function launchForceMmv(data: FormData): Promise<AgentLaunchState> {
+  const { profile } = await requireFeatureIdentity23C('agents', 'write');
 
   if (process.env.APP_ENV !== 'qa') {
     return {
@@ -111,15 +106,20 @@ export async function launchForceMmv(
   }
 }
 
-export async function loadAgentJobs(limit = 20): Promise<readonly AgentJobListItem[]> {
-  await requireRole('admin');
+export async function loadAgentJobs(
+  limit = 20,
+  agentTypes?: readonly string[],
+): Promise<readonly AgentJobListItem[]> {
+  await requireFeatureIdentity23C('agents', 'write');
   const client = createPrivilegedAdminClient();
-  const { data, error } = await client
+  let query = client
     .from('agent_jobs')
     .select('id,job_type,status,brand,input,run_id,error,created_at,claimed_at,completed_at')
     .order('created_at', { ascending: false })
     .limit(Math.max(1, Math.min(limit, 100)));
-  if (error || !data) return [];
+  if (agentTypes?.length) query = query.in('job_type', [...agentTypes]);
+  const { data, error } = await query;
+  if (error || !data) throw new Error('AGENT_JOBS_READ_UNAVAILABLE');
 
   return data.map((row) => ({
     id: row.id,

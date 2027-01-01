@@ -1,0 +1,374 @@
+{
+  "date": "2026-12-14",
+  "environment": "Compra Car QA",
+  "webDeployment": "64257669-3253-4b96-948b-4da17385bec9",
+  "workerDeployment": "1bdb9d1b-2ab5-468c-bd77-36663216554a",
+  "policyRevisions": [
+    {
+      "version": 377,
+      "mode": "DISABLED",
+      "paused": true,
+      "reason": "Flight Control: switch de agente salvo diretamente",
+      "created_at": "2026-12-14 14:53:49.645572+00",
+      "agent_switches": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": false,
+        "MMV_DISCOVERY": false,
+        "FIPE_DISCOVERY": false,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": false,
+        "PRICE_INTELLIGENCE": false,
+        "GENERATION_CLASSIFIER": false
+      },
+      "cfg": null,
+      "ford": "false"
+    },
+    {
+      "version": 378,
+      "mode": "DISABLED",
+      "paused": true,
+      "reason": "Flight Control / agenda / BRAND_CONNECTOR",
+      "created_at": "2026-12-14 14:53:58.904716+00",
+      "agent_switches": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": false,
+        "MMV_DISCOVERY": false,
+        "FIPE_DISCOVERY": false,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": false,
+        "PRICE_INTELLIGENCE": false,
+        "GENERATION_CLASSIFIER": false
+      },
+      "cfg": {
+        "hour": 0,
+        "autoRun": false,
+        "frequency": 1
+      },
+      "ford": "false"
+    },
+    {
+      "version": 379,
+      "mode": "DISABLED",
+      "paused": true,
+      "reason": "Flight Control / agenda / BRAND_CONNECTOR",
+      "created_at": "2026-12-14 14:54:06.353879+00",
+      "agent_switches": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": false,
+        "MMV_DISCOVERY": false,
+        "FIPE_DISCOVERY": false,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": false,
+        "PRICE_INTELLIGENCE": false,
+        "GENERATION_CLASSIFIER": false
+      },
+      "cfg": {
+        "hour": 12,
+        "autoRun": false,
+        "frequency": 1
+      },
+      "ford": "false"
+    },
+    {
+      "version": 380,
+      "mode": "DISABLED",
+      "paused": true,
+      "reason": "Flight Control: configuração de marca confirmada na UX",
+      "created_at": "2026-12-14 14:54:19.695126+00",
+      "agent_switches": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": false,
+        "MMV_DISCOVERY": false,
+        "FIPE_DISCOVERY": false,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": false,
+        "PRICE_INTELLIGENCE": false,
+        "GENERATION_CLASSIFIER": false
+      },
+      "cfg": {
+        "hour": 12,
+        "autoRun": false,
+        "frequency": 1
+      },
+      "ford": "true"
+    },
+    {
+      "version": 381,
+      "mode": "SUPERVISED",
+      "paused": false,
+      "reason": "Flight Control: gate confirmado na UX",
+      "created_at": "2026-12-14 14:54:47.882302+00",
+      "agent_switches": {
+        "WATCHER": false,
+        "PRODUCT_YEAR": false,
+        "MMV_DISCOVERY": false,
+        "FIPE_DISCOVERY": false,
+        "BRAND_CONNECTOR": true,
+        "SPEC_INTELLIGENCE": false,
+        "PRICE_INTELLIGENCE": false,
+        "GENERATION_CLASSIFIER": false
+      },
+      "cfg": {
+        "hour": 12,
+        "autoRun": false,
+        "frequency": 1
+      },
+      "ford": "true"
+    }
+  ],
+  "modeChecks": [
+    {
+      "brand_mode": "SUPERVISED",
+      "paid": true,
+      "reason": "ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK"
+    },
+    {
+      "brand_mode": "WATCH",
+      "paid": true,
+      "reason": "WATCH_DETERMINISTIC_ONLY"
+    },
+    {
+      "brand_mode": "SUPERVISED",
+      "paid": false,
+      "reason": "ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK"
+    },
+    {
+      "brand_mode": "WATCH",
+      "paid": false,
+      "reason": "ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK"
+    }
+  ],
+  "before": {
+    "now": "2026-12-14 14:58:55.567645+00",
+    "version": 381,
+    "last_at": null,
+    "next_at": "2026-12-14 15:00:00+00",
+    "scanned_at": null,
+    "admission": "ELIGIBLE_FOR_DEPENDENCY_AND_FINANCIAL_CHECK",
+    "active": 0
+  },
+  "baseline": {
+    "version": 381,
+    "mode": "SUPERVISED",
+    "paused": false,
+    "month_usd": "10.000000",
+    "day_usd": "1.000000",
+    "agent_day_usd": "0.500000",
+    "global_slots": 1,
+    "restored": false,
+    "active": 0,
+    "gate": false,
+    "reserves": 63,
+    "hash": "85f623c5f9a169b1c4c68c1c96da8651",
+    "usage": 100
+  },
+  "scheduled": {
+    "now": "2026-12-14 15:00:45.902999+00",
+    "agent": "BRAND_CONNECTOR",
+    "brand": "FORD",
+    "last_at": "2026-12-14 15:00:00+00",
+    "next_at": "2026-12-15 15:00:00+00",
+    "scanned_at": "2026-12-14 15:00:00.722102+00"
+  },
+  "running": {
+    "id": "88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4",
+    "now": "2026-12-14 15:00:14.262435+00",
+    "status": "RUNNING",
+    "claimed_at": "2026-12-14 15:00:00.722102+00",
+    "run_id": "1eb3eb85-31ba-4d55-9593-393c163b9446",
+    "bundle": "f3675eed03bb1d568482b96be142a0ed",
+    "receipts": "28addce41d42f37d864ea70ba4680050",
+    "snapshot": "13c76445-a27a-4988-bf7e-f304f0ef76d1"
+  },
+  "lockReleased": {
+    "id": "88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4",
+    "claimed_at": "2026-12-14 15:00:00.722102+00",
+    "released": "2026-12-14 15:00:36.956947+00",
+    "status": "RUNNING",
+    "run_id": "1eb3eb85-31ba-4d55-9593-393c163b9446"
+  },
+  "afterRestart": {
+    "now": "2026-12-14 15:00:38.09976+00",
+    "id": "88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4",
+    "job_type": "BRAND_CONNECTOR",
+    "status": "RUNNING",
+    "created_at": "2026-12-14 15:00:00.722102+00",
+    "claimed_at": "2026-12-14 15:00:00.722102+00",
+    "completed_at": null,
+    "run_id": null,
+    "provider": "classified-sources",
+    "reason": "FORD_CONFIGURATOR",
+    "revision": "381",
+    "bundled_run": "1eb3eb85-31ba-4d55-9593-393c163b9446",
+    "bundle": "f3675eed03bb1d568482b96be142a0ed",
+    "receipts": "28addce41d42f37d864ea70ba4680050",
+    "snapshot": "13c76445-a27a-4988-bf7e-f304f0ef76d1",
+    "error": null
+  },
+  "gateDecisions": [
+    {
+      "policy_version": 381,
+      "result": "AUTHORIZATION_REQUIRED",
+      "count": 6
+    },
+    {
+      "policy_version": 382,
+      "result": "OFF",
+      "count": 1
+    }
+  ],
+  "reconciled": {
+    "now": "2026-12-14 15:02:57.268531+00",
+    "id": "88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4",
+    "job_type": "BRAND_CONNECTOR",
+    "status": "COMPLETED",
+    "created_at": "2026-12-14 15:00:00.722102+00",
+    "claimed_at": "2026-12-14 15:00:00.722102+00",
+    "completed_at": "2026-12-14 15:02:17.103805+00",
+    "run_id": "1eb3eb85-31ba-4d55-9593-393c163b9446",
+    "provider": "classified-sources",
+    "reason": "FORD_CONFIGURATOR",
+    "revision": "381",
+    "bundled_run": "1eb3eb85-31ba-4d55-9593-393c163b9446",
+    "bundle": "f3675eed03bb1d568482b96be142a0ed",
+    "receipts": "28addce41d42f37d864ea70ba4680050",
+    "snapshot": "13c76445-a27a-4988-bf7e-f304f0ef76d1",
+    "error": null
+  },
+  "effects": {
+    "id": "88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4",
+    "status": "COMPLETED",
+    "completed_at": "2026-12-14 15:02:17.103805+00",
+    "history": [
+      {
+        "runId": "1eb3eb85-31ba-4d55-9593-393c163b9446",
+        "events": [
+          "AGENT_JOB_EXECUTION_FAILED",
+          "AGENT_JOB_FAIL_FAILED",
+          "QA_GATE_POSTFLIGHT_FAILED"
+        ],
+        "reason": "CONTROLLED_QA_RESTART",
+        "outcome": "REUSED_COMMITTED_RUN",
+        "claimedAt": "2026-12-14T15:00:00.722102+00:00",
+        "deployment": "1bdb9d1b-2ab5-468c-bd77-36663216554a",
+        "workerExit": 143,
+        "reconciledAt": "2026-12-14T15:02:17.113908+00:00",
+        "previousError": null
+      }
+    ],
+    "findings": 0,
+    "variants": "6",
+    "calls": "0",
+    "jobs": 1,
+    "runs": 1,
+    "snapshots": 1
+  },
+  "finalState": {
+    "version": 382,
+    "mode": "DISABLED",
+    "paused": true,
+    "same_as_paused_baseline": true,
+    "agents": {
+      "WATCHER": false,
+      "PRODUCT_YEAR": false,
+      "MMV_DISCOVERY": false,
+      "FIPE_DISCOVERY": false,
+      "BRAND_CONNECTOR": true,
+      "SPEC_INTELLIGENCE": false,
+      "PRICE_INTELLIGENCE": false,
+      "GENERATION_CLASSIFIER": false
+    },
+    "setting": {
+      "hour": 12,
+      "autoRun": false,
+      "frequency": 1
+    },
+    "ford": "true",
+    "gate": false,
+    "month_usd": "10.000000",
+    "day_usd": "1.000000",
+    "agent_day_usd": "0.500000",
+    "global_slots": 1,
+    "brand_slots": 1,
+    "active": 0,
+    "new_jobs": 1,
+    "usage": 100,
+    "reservations": 63,
+    "reservation_hash": "85f623c5f9a169b1c4c68c1c96da8651",
+    "next_at": null
+  },
+  "railwayLogExcerptsUTC": [
+    [
+      "2026-12-14T15:00:11.159667790Z",
+      "[agent-worker] claimed 88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4 Ford"
+    ],
+    [
+      "2026-12-14T15:00:15.790463590Z",
+      "[agent-worker] execution failed 88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4 AGENT_JOB_EXECUTION_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:22.162204157Z",
+      "[agent-worker] could not mark failed 88c5a00c-ac10-4dd8-a4a0-9dc4c2943aa4 Error: AGENT_JOB_FAIL_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:24.170793236Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 143: tsx agent-job-worker.ts"
+    ],
+    [
+      "2026-12-14T15:00:29.898257660Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:31.053578059Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:00:34.145962164Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:34.145987055Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:00:38.876500687Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:38.876537188Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:00:42.120894670Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:42.120917221Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:00:46.730172840Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:46.730186999Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:00:52.931632294Z",
+      "QA_GATE_POSTFLIGHT_FAILED"
+    ],
+    [
+      "2026-12-14T15:00:52.931646076Z",
+      " ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx s28-price-worker-startup.ts"
+    ],
+    [
+      "2026-12-14T15:02:40.389374089Z",
+      "QA_GATE_POSTFLIGHT WORKER OFF providerAttempts=0 745c041744e8b0f2b557bec2172b4bcfe0661d85"
+    ],
+    [
+      "2026-12-14T15:02:40.389381782Z",
+      "[agent-worker] started"
+    ]
+  ]
+}

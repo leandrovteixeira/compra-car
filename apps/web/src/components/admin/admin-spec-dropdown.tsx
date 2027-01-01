@@ -1,9 +1,15 @@
 'use client';
+import Image from 'next/image';
 
 import { useEffect, useRef, useState, useId } from 'react';
 import { createPortal } from 'react-dom';
 
-interface Option { readonly value: string; readonly label: string; readonly icon?: 'spec_available' | 'spec_optional' | 'spec_not_available'; readonly disabled?: boolean }
+interface Option {
+  readonly value: string;
+  readonly label: string;
+  readonly icon?: 'spec_available' | 'spec_optional' | 'spec_not_available';
+  readonly disabled?: boolean;
+}
 interface Props {
   readonly label: string;
   readonly value: string;
@@ -45,10 +51,14 @@ export function AdminSpecDropdown({ label, value, options, onChange }: Props) {
     }
     function onPointer(event: PointerEvent) {
       if (!(event.target instanceof Node)) return;
-      if (!ref.current?.contains(event.target) && !menuRef.current?.contains(event.target)) setOpen(false);
+      if (!ref.current?.contains(event.target) && !menuRef.current?.contains(event.target))
+        setOpen(false);
     }
     function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') { setOpen(false); ref.current?.querySelector('button')?.focus(); }
+      if (event.key === 'Escape') {
+        setOpen(false);
+        ref.current?.querySelector('button')?.focus();
+      }
     }
     const onScroll = () => position();
     position();
@@ -62,29 +72,95 @@ export function AdminSpecDropdown({ label, value, options, onChange }: Props) {
       document.removeEventListener('pointerdown', onPointer);
       document.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [open, options.length]);
 
   return (
     <div ref={ref} className="relative min-w-0 w-full">
-      <button type="button" aria-label={label} aria-haspopup="listbox" aria-expanded={open}
+      <button
+        type="button"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-[#D6DEE3] bg-white px-3 text-left font-sans text-[13px] leading-tight font-normal text-[#1A1D21] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]">
-        <span className="flex min-w-0 items-center gap-2">{selected?.icon && <img src={`/carboot/${selected.icon}.svg`} alt="" aria-hidden="true" className="size-4 shrink-0" />}<span className="truncate">{selected?.label ?? 'Indisponível'}</span></span>
-        <img alt="" src="/carboot/arrow-graphite.svg" className={`size-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}/>
+        className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-[#D6DEE3] bg-white px-3 text-left font-sans text-[13px] leading-tight font-normal text-[#1A1D21] focus-visible:outline-2 focus-visible:outline-[#9ABCC8]"
+      >
+        <span className="flex min-w-0 items-center gap-2">
+          {selected?.icon && (
+            <Image
+              unoptimized
+              loading="eager"
+              width={16}
+              height={16}
+              src={`/carboot/${selected.icon}.svg`}
+              alt=""
+              aria-hidden="true"
+              className="size-4 shrink-0"
+            />
+          )}
+          <span className="truncate">{selected?.label ?? 'Indisponível'}</span>
+        </span>
+        <Image
+          unoptimized
+          loading="eager"
+          width={16}
+          height={16}
+          alt=""
+          src="/carboot/arrow-graphite.svg"
+          className={`size-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}
+        />
       </button>
-      {open && createPortal(
-        <div id={menuId} ref={menuRef} role="listbox" aria-label={label}
-          style={{ position: 'fixed', left: placement.left, top: placement.top, width: placement.width, maxHeight: placement.maxHeight, zIndex: 9999 }}
-          className="overflow-y-auto rounded-md border border-[#D6DEE3] bg-white py-1 shadow-xl">
-          {options.map((option) => (
-            <button key={option.value} role="option" aria-selected={option.value === value} aria-disabled={option.disabled} disabled={option.disabled}
-              type="button" onClick={() => { onChange(option.value); setOpen(false); }}
-              className={`block min-h-9 w-full px-3 py-2 text-left font-sans text-[13px] leading-snug hover:bg-[#EAF1F4] disabled:cursor-not-allowed disabled:opacity-45 ${option.value === value ? 'bg-[#EAF1F4] font-medium text-[#1A1D21]' : 'text-[#526670]'}`}>
-              <span className="flex items-center gap-2">{option.icon && <img src={`/carboot/${option.icon}.svg`} alt="" aria-hidden="true" className="size-4 shrink-0" />}{option.label}</span>
-            </button>
-          ))}
-        </div>, document.body)}
+      {open &&
+        createPortal(
+          <div
+            id={menuId}
+            ref={menuRef}
+            role="listbox"
+            aria-label={label}
+            style={{
+              position: 'fixed',
+              left: placement.left,
+              top: placement.top,
+              width: placement.width,
+              maxHeight: placement.maxHeight,
+              zIndex: 9999,
+            }}
+            className="overflow-y-auto rounded-md border border-[#D6DEE3] bg-white py-1 shadow-xl"
+          >
+            {options.map((option) => (
+              <button
+                key={option.value}
+                role="option"
+                aria-selected={option.value === value}
+                aria-disabled={option.disabled}
+                disabled={option.disabled}
+                type="button"
+                onClick={() => {
+                  onChange(option.value);
+                  setOpen(false);
+                }}
+                className={`block min-h-9 w-full px-3 py-2 text-left font-sans text-[13px] leading-snug hover:bg-[#EAF1F4] disabled:cursor-not-allowed disabled:opacity-45 ${option.value === value ? 'bg-[#EAF1F4] font-medium text-[#1A1D21]' : 'text-[#526670]'}`}
+              >
+                <span className="flex items-center gap-2">
+                  {option.icon && (
+                    <Image
+                      unoptimized
+                      loading="eager"
+                      width={16}
+                      height={16}
+                      src={`/carboot/${option.icon}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    />
+                  )}
+                  {option.label}
+                </span>
+              </button>
+            ))}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

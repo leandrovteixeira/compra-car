@@ -1,0 +1,103 @@
+{
+  "search": {
+    "level": "MMV",
+    "status": "NONE",
+    "matches": [
+      {
+        "id": "f72b3ee3-b928-94e6-e0dd-2b86c5c78fe9",
+        "kind": "CATALOG_RECORD",
+        "brand": "GWM",
+        "level": "MMV",
+        "match": "EXACT",
+        "model": "Ora 5",
+        "version": "BEV58",
+        "bodyStyle": null,
+        "modelYear": 2027,
+        "compatible": true,
+        "powertrain": null,
+        "propulsion": null,
+        "differences": {},
+        "selectionToken": "a05ad823013cc1d82e7ddb49f7edbddf"
+      },
+      {
+        "id": "34048631-4206-1acf-35d2-742828b47c22",
+        "kind": "CATALOG_RECORD",
+        "brand": "GWM",
+        "level": "MMV",
+        "match": "POSSIBLE_DUPLICATE",
+        "model": "Ora 03",
+        "version": "EV58",
+        "bodyStyle": null,
+        "modelYear": 2026,
+        "compatible": false,
+        "powertrain": null,
+        "propulsion": null,
+        "differences": {},
+        "selectionToken": "2c5538d467a9e2560e4e6084e083f81a"
+      },
+      {
+        "id": "81b5c9a4-c384-76ea-e946-2a3448993cd9",
+        "kind": "CATALOG_RECORD",
+        "brand": "GWM",
+        "level": "MMV",
+        "match": "POSSIBLE_DUPLICATE",
+        "model": "Ora 03",
+        "version": "EV58",
+        "bodyStyle": null,
+        "modelYear": 2027,
+        "compatible": false,
+        "powertrain": null,
+        "propulsion": null,
+        "differences": {},
+        "selectionToken": "b6dff2e675db0c035f189a7a07c30dd2"
+      },
+      {
+        "id": "03d082df-4353-b00b-f922-1c76e0014ea2",
+        "kind": "CATALOG_RECORD",
+        "brand": "GWM",
+        "level": "MMV",
+        "match": "POSSIBLE_DUPLICATE",
+        "model": "Ora 03",
+        "version": "GT EV",
+        "bodyStyle": null,
+        "modelYear": 2026,
+        "compatible": false,
+        "powertrain": null,
+        "propulsion": null,
+        "differences": {},
+        "selectionToken": "04e51c1db9ce4dfe0e665ed4a9697d45"
+      },
+      {
+        "id": "5ee2024a-c854-0af5-d9dc-2b46df1ff440",
+        "kind": "CATALOG_RECORD",
+        "brand": "GWM",
+        "level": "MMV",
+        "match": "POSSIBLE_DUPLICATE",
+        "model": "Ora 03",
+        "version": "Skin EV",
+        "bodyStyle": null,
+        "modelYear": 2026,
+        "compatible": false,
+        "powertrain": null,
+        "propulsion": null,
+        "differences": {},
+        "selectionToken": "9b10c4b036a8c7069c94fa721611d375"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "name": "qa_one_click_concurrency_cleanup",
+      "version": "20261228012356"
+    },
+    {
+      "name": "qa_one_click_concurrency_probe",
+      "version": "20261228012333"
+    },
+    {
+      "name": "qa_one_click_reconciliation",
+      "version": "20261228012311"
+    }
+  ],
+  "probeRemoved": true
+}

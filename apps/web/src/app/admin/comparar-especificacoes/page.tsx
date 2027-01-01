@@ -4,6 +4,7 @@ import { CatalogPageHeading } from '@/components/admin/catalog-page-heading';
 import { filterComparisonCategories } from '@/application/comparison/comparison-filter';
 import { parseComparisonMode } from '@/application/comparison/comparison-view-model';
 import { ComparisonState } from '@/components/comparison-state';
+import { MsrpNote } from '@/components/msrp-note';
 import { ComparisonTable } from '@/components/comparison-table';
 import { ComparisonToolbar } from '@/components/comparison-toolbar';
 import { loadComparisonPage } from '@/server/comparison-service';
@@ -72,6 +73,12 @@ export default async function ComparisonPage({ searchParams }: ComparisonPagePro
           <ComparisonToolbar mode={mode} />
         </div>
         <div className="mt-1 flex min-h-0 flex-1 flex-col">
+          <div className="flex flex-wrap gap-4 text-xs">
+            {cards.flatMap(card=>card.versions.filter(v=>initialIds.includes(String(v.id)) && v.price!==null).map(v=>
+              <div key={v.id}>{card.model} {v.version} · {v.price?.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+                <MsrpNote value={v.msrp} />
+              </div>))}
+          </div>
           <ComparisonTable categories={categories} mode={mode} vehicles={result.data.vehicles} />
         </div>
       </div>

@@ -1,0 +1,20 @@
+{
+  "version": "M42A3_METADATA_EPOCH_V1",
+  "isolated": true,
+  "snapshotFixture": true,
+  "tests": [
+    "new READY selector stays physically prohibited with the closed operational guard",
+    "STABLE metadata POST works in a read-only transaction without a row lock",
+    "old producer rejected by the metadata API boundary",
+    "V2 metadata producer admitted through service_role without operational permission",
+    "staging replay is idempotent with one durable item",
+    "a second Worker resumes the exact durable cursor after crash and fences the old lease",
+    "V2 frame stages, seals, applies and consumes with explicit epoch",
+    "DRAINING fences stale metadata workers",
+    "rollback epoch starts a new frame and never revives V1/1"
+  ],
+  "passed": 9,
+  "operationalQaConnections": 0,
+  "providerCalls": 0,
+  "limitation": "No domain snapshot or five-service binary certification implied."
+}

@@ -1,0 +1,45 @@
+{
+    "globalTestDetail":  "Nine baseline failures plus one 5000ms timeout; additional file passed isolated with 18 tests",
+    "relevantTypeScriptTests":  67,
+    "version":  "PLANNER_V2_M3_VALIDATION_V1",
+    "originalPublicFunctionsUnchanged":  540,
+    "node":  "v24.18.0",
+    "scopedEslint":  "PASS",
+    "globalFormatFiles":  401,
+    "gitDiffCheck":  "PASS",
+    "scopedPrettier":  "PASS",
+    "commands":  [
+                     {
+                         "status":  "BASELINE_FAILURE",
+                         "command":  "pnpm lint",
+                         "logSha256":  "b4f49cc1dc95b5b68f2f1702173e9898b57dfb742de283edf16f6f87e03b35ec",
+                         "file":  "lint.log"
+                     },
+                     {
+                         "status":  "PASS",
+                         "command":  "pnpm typecheck",
+                         "logSha256":  "d3434f5838618ac417e1baae98993ab4f04cd90308973632345c7a732490e345",
+                         "file":  "typecheck-final.log"
+                     },
+                     {
+                         "status":  "BASELINE_FAILURES_AND_ISOLATED_TIMEOUT",
+                         "command":  "pnpm test",
+                         "logSha256":  "a709524a35d4c5d7e0b90c947dea90d2c9039d09cf8690bb10f79dd6d3308a16",
+                         "file":  "test.log"
+                     },
+                     {
+                         "status":  "BASELINE_FAILURE",
+                         "command":  "pnpm format:check",
+                         "logSha256":  "cbc5bf25178060aee8e034a845859b0f9158da3d0824995b7395bc03af6c46c3",
+                         "file":  "format-final.log"
+                     },
+                     {
+                         "status":  "PASS",
+                         "command":  "pnpm build",
+                         "logSha256":  "f7328c72f555bdddff5014013994310d4f8b3460cfc17b8c6b61d97984c81891",
+                         "file":  "build.log"
+                     }
+                 ],
+    "postgresM3Tests":  15,
+    "pnpm":  "10.34.5"
+}

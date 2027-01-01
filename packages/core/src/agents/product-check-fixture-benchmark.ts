@@ -1,5 +1,6 @@
 import { vehicleTextComparisonKey as key } from '../admin/vehicle-text-normalization';
 import type { NewProductCheckResult, OfficialProductCandidate } from './new-product-check-types';
+import { normalizeDiscoveredVariantLabels } from './official-product-candidate-normalization';
 
 export interface KnownProductExpectation {
   readonly mmvIdentityId: string;
@@ -21,8 +22,9 @@ export interface ProductFixtureBenchmark {
   readonly knownReconciliationRate: number | null;
   readonly falseNewRate: number | null;
 }
-const variantKey = (c: OfficialProductCandidate) =>
-  JSON.stringify([
+const variantKey = (candidate: OfficialProductCandidate) => {
+  const c = normalizeDiscoveredVariantLabels(candidate);
+  return JSON.stringify([
     key(c.brand),
     key(c.model),
     c.officialVersionLabel === null ? null : key(c.officialVersionLabel),
@@ -30,6 +32,7 @@ const variantKey = (c: OfficialProductCandidate) =>
     c.propulsion,
     c.powertrainLabel === null ? null : key(c.powertrainLabel),
   ]);
+};
 /** MMV ground truth is declared by each fixture, not inferred from row counts or matcher decisions. */
 export function benchmarkProductFixture(
   result: NewProductCheckResult,

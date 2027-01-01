@@ -1,0 +1,1116 @@
+{
+  "version": "M42A3_SERVICE_SOURCE_MERGE_V1",
+  "worker": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506",
+  "web": "07ac5427f750c586ac86377d63cf149419652ff6",
+  "publication": false,
+  "decisions": [
+    {
+      "path": ".github/workflows/neutral-identity-hotfix.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/s26-brand-source-coverage-qa.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/s26-ora5-direct-price-probe.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/s26-price-extractor-qa.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/specs-mobile-hotfix.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/sprint-26-agent-pilot-budget.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": ".github/workflows/sprint-26-contracts.yml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/identity-archive/full_logo_official.svg",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/identity-archive/logo-full.svg",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/identity-archive/name_logo_official.svg",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/public/icons/neutral-192.png",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/public/icons/neutral-512.png",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/public/icons/neutral-apple-touch.png",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/public/icons/neutral-maskable-512.png",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/src/components/admin/fipe-review-queue.tsx",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/test/admin-sidebar-responsive.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/test/neutral-public-identity.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/test/search-clear-icon.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "apps/web/test/seller-model-score-eligibility.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "config/agent-models.env.example",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/S26_FIPE_MY_QA_ORCHESTRATION_HANDOFF.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/S26_GWM_E2E_QA_FLIGHT_CONTROL_READINESS.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/S26_QA_LAUNCH_WATCH_FLIGHT_GATE.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26C_PRICE_INTEGRATION_CONTRACT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_AGENT_UX_AUDIT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_ALIAS_PERSISTENCE_SQL_DRAFT.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_ATOMIC_DECISION_RPC.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_CANONICAL_DECISION_CONTRACT_DRAFT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_GWM_POER_SMOKE_PREFLIGHT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_INTERNAL_HANDOFF_DESIGN.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/SPRINT_26_PER_AGENT_OPENAI_KEYS.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_24B_HANDOFF_2026-10-26.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_24C_QA_CRON_ROLLOUT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_24C_QUEUE_INTEGRATION_GATE.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_AI_PILOT_24B.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_ATOMIC_INTELLIGENCE_24B4A.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_CANONICAL_BRAND_BOOTSTRAP_20261027.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_FOUNDATION_24A_1.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_INGESTION_24A_2.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_INTELLIGENCE_24B.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_PERSISTENCE_24A_3A.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_24B_MIGRATION_APPLIED.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_API_DEPLOYMENT.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_INTELLIGENCE_24B.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_PILOT_24A5.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_POSTFLIGHT_24A4.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/agents/WATCHER_QA_SAFETY_24A_3B_FIX.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-021-WATCHER-OPERATIONAL-PERSISTENCE.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/architecture/decisions/ADR-022-WATCHER-SUPABASE-API-OPERATIONS.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/releases/2026-10-26-specs-mobile-hotfix.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "docs/releases/2026-10-27-neutral-identity-hotfix.md",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-openai/test/watcher-launch-extraction.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-intelligence-context-reader.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-qa-management.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-qa-safety.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-supabase-adapter.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-intelligence-adapter.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-intelligence-context-reader.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-qa-management.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-qa-safety.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-runtime-contract.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-supabase-adapter.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agent-platform/canonical-alias-contract.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agent-platform/spec-create-contract.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/raw-price-matching.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/source-first-price-reconciliation.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/universal-price-extractor.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-candidate-discovery.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-detection.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-dictionary.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-entity-resolution.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-foundation.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-identity-leads.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-incremental.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-ingestion-contract.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-intelligence-ai-gate.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-intelligence-persistence.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-intelligence.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-launching-map.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-persistence.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-validation.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/price-target-binding-url-26.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/raw-commercial-price-26.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/raw-price-matching-26.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/universal-price-extractor-26.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-event-detection.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-event-entity-resolution.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-foundation-hardening.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-foundation.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-identity-leads.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-incremental.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-ingestion-contract.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-intelligence-persistence.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-intelligence.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-launching-map.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "packages/core/test/watcher-persistence.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/brand-index-fallback.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/enqueue-gwm-brand-qa.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/gwm-brand-price-source-refresh.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/gwm-price-sources.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/mmv-launch-watch.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/my-launch-benchmark.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/ora5-direct-probe-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/price-ora5-direct-probe.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/run-launch-my.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/ai-usage-intended-run.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/enqueue-gwm-brand-qa.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/fixtures/watcher/atom.xml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/fixtures/watcher/rss.xml",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/gwm-price-sources.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/mmv-launch-watch.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/price-source-url-matching.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-entity-resolution.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-pilot-config.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-review.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-feed-ingestion.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-feed-node-network.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-feed-parser.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-feed-transport.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launch-scoring.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launching-bridge.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-pilot.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-qa-deployment.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-qa-environment.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/test/watcher-scheduler.test.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-automation-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-entity-resolution.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-config.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-probe-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-resolve-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-feed-ingestion.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-feed-parser.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-feed-transport.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-ai-pilot-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-recheck-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-scoring.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-bridge.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-preview-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-pilot-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-pilot.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-qa-deployment.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-qa-environment.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-qa-plan-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-qa-preflight-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-scheduler-cli.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/agents/watcher-scheduler-window.ts",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/qa-migrations.json",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/qa-postflight.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/qa-preflight-api.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/qa-preflight.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/test-intelligence-postgres.mjs",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "scripts/watcher/test-postgres.mjs",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261025220424_sprint_24a3a_watcher_storage.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261025220427_sprint_24a3a_watcher_transactions.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261026191808_sprint_24b4a_watcher_intelligence.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261028195549_sprint_26_review_case_alias_foundation.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261028200011_sprint_26_atomic_agent_decision_rpc.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261029133259_sprint_26_agent_handoff_pool.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261029192400_sprint_26_qa_spend_reconciliation.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261029202500_s26_connector_activation_key_fix.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030101000_s26_nullable_canonical_mmv_version.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030111500_s26_nullable_mmv_apply.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030153000_s26_mmv_identity_reviews.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030165000_s26_individual_mmv_apply.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030174500_s26_atomic_review_and_apply_mmv.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030180000_s26_atomic_connector_decision.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030183000_s26_model_year_atomic_decision.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030194500_s26_restricted_security_definer_review_actions.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030200000_s26_normalize_canonical_mmv_identity.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030201000_s26_compact_identity_key_format.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030202000_s26_preserve_unnamed_version_json_null.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030210000_s26_fipe_agent_history_and_candidates.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030211000_s26_fipe_agent_operational_views.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030214500_s26_fipe_worker_job.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030222000_s26_dependency_engine.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030223000_s26_fipe_decisions.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261030224500_s26_fipe_unlock_my_dependency.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261031120000_s26_fipe_model_year_candidates.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261031123000_s26_fipe_confirmed_my_stage_trigger.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261031160500_s26_my_launch_eligibility.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261031162000_s26_my_pending_fipe_mapping_gate.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261101021500_s26_my_launch_benchmark_results.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261101190000_s26_price_queue_entrypoint.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261101193000_s26_price_ai_pilot_entrypoint.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261101201500_s26_price_observation_journal.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102183000_qa_mmv_launch_watch_queue.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102184000_qa_source_change_targets_launch_watch.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102185000_qa_enroll_operator_approved_launch_watch.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102190000_qa_launch_watch_review_gate.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102210000_qa_fipe_my_review_dispatch.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102210500_qa_agent_runs_fipe_type.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102211000_qa_launch_approval_fipe_dispatch.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102211200_qa_fix_fipe_dispatch_alias.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/migrations/20261102211300_qa_fix_fipe_review_alias.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "supabase/tests/watcher/001_security_constraints.sql",
+      "source": "WORKER_PRESERVED_DELETION_REJECTED"
+    },
+    {
+      "path": "AI_CONTEXT.md",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/findings/[id]/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-catalog-options/route.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-value-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/products/[id]/specs/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-review-inbox.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-review-projection.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-product-form.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-product-list.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-review-inbox.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/mmv-finding-review-view.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/spec-value-review-controls.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/vehicle-selection.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/server/seller-model-score-service.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "docs/agents/REVIEW_QUEUE_ARCHIVE_AUDIT.json",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "docs/agents/REVIEW_QUEUE_ARCHIVE_RESULTS.md",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "docs/agents/S28E_ADR.md",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "docs/agents/S28E_RESTART.md",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/bounded-execution.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/brand-connector-research-provider.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/global-ai-gate.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/index.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/launch-my-lookup.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/price-compact-matcher.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-launch-extraction.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-news-extraction.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/test/brand-connector-research-provider.web-baseline.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "preserves": "OTHER_SERVICE_REGRESSION_CASES"
+    },
+    {
+      "path": "packages/adapter-openai/test/brand-connector-research-provider.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-openai/test/global-ai-gate.web-baseline.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "preserves": "OTHER_SERVICE_REGRESSION_CASES"
+    },
+    {
+      "path": "packages/adapter-openai/test/global-ai-gate.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-supabase/package.json",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-supabase/src/canonical-mmv-supabase-adapter.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-supabase/src/fipe-investigation.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/adapter-supabase/src/index.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agent-platform/actionable-review.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agent-platform/index.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agent-platform/review-archive.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-agent.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-types.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/catalog-mmv-identity.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/deterministic-price-research.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/index.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/model-year-agent.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/new-product-check-agent.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/raw-commercial-price.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/s27-orchestration-preflight.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/src/agents/spec-vocabulary-hints.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/test/actionable-review.web-baseline.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "preserves": "OTHER_SERVICE_REGRESSION_CASES"
+    },
+    {
+      "path": "packages/core/test/actionable-review.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/test/price-agent.web-baseline.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6",
+      "preserves": "OTHER_SERVICE_REGRESSION_CASES"
+    },
+    {
+      "path": "packages/core/test/price-agent.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/test/price-check-classification-26.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "packages/core/test/source-first-price-reconciliation-26.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/agent-job-worker.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/agent-openai-credentials.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/agent-pilot-budget.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/agent-work-plan.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/brand-product-source-expansion.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/brand-source-expansion-replay.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/fipe-agent-pilot.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/materialize-brand-work-plan.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/package.json",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/run-brand-connector.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/run-model-year.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/run-new-product-check.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/run-price.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/test/agent-openai-credentials.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/test/agent-pilot-budget.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/test/brand-product-source-expansion.test.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "scripts/agents/watcher-schedule-consumer-cli.ts",
+      "source": "DEPLOYED_WORKER"
+    },
+    {
+      "path": "supabase/migrations/20261226004251_qa_review_queue_archive.sql",
+      "source": "DEPLOYED_WORKER"
+    }
+  ]
+}

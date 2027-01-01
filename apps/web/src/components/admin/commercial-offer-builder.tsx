@@ -17,6 +17,7 @@ import { useActionState, useEffect, useMemo, useRef, useState, useTransition } f
 
 import {
   buildLiveOfferSelections,
+  formatCommercialOfferDate as formatDateBR,
   EMPTY_POLICY_COMBINATION_ROW,
 } from '@/application/admin/commercial-offer-builder';
 
@@ -30,9 +31,6 @@ type MutationAction = (
 
 const brl = (value: string) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value));
-function formatDateBR(value: string | null): string {
-  return value ? value.replace(/^(\\d{4})-(\\d{2})-(\\d{2})$/, '$3/$2/$1') : 'aberta';
-}
 const OFFER_STATUS_LABELS = {
   draft: 'Rascunho',
   published: 'Publicado',

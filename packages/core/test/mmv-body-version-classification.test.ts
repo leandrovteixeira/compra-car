@@ -32,7 +32,7 @@ const base: OfficialProductCandidate = {
 };
 
 describe('MMV body/model proposals', () => {
-  it('proposes A3 Sedan as review-only when body is explicit and absent from model label', () => {
+  it('does not infer a model split from a generic body descriptor', () => {
     expect(
       proposeBodyModelResolution({
         ...base,
@@ -40,11 +40,17 @@ describe('MMV body/model proposals', () => {
         model: 'A3',
         bodyStyle: 'Sedan',
       }),
+    ).toBeNull();
+  });
+
+  it('retains a distinct commercial body label as a review-only proposal', () => {
+    expect(
+      proposeBodyModelResolution({ ...base, brand: 'Audi', model: 'A3', bodyStyle: 'Sportback' }),
     ).toEqual({
       reasonCode: 'POSSIBLE_BODY_SPLIT',
       currentModel: 'A3',
-      bodyStyle: 'Sedan',
-      proposedModel: 'A3 Sedan',
+      bodyStyle: 'Sportback',
+      proposedModel: 'A3 Sportback',
       requiresReview: true,
       evidence: expect.any(Array),
     });

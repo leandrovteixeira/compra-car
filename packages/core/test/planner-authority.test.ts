@@ -13,6 +13,19 @@ describe('global authority contract', () => {
   it('accepts explicit boot configuration but never guesses a new epoch', () => {
     expect(configuredPlannerAuthority()).toEqual(legacyPlannerAuthorityToken());
     expect(configuredPlannerAuthority('V2', '3')).toMatchObject({ authority: 'V2', epoch: 3 });
+    expect(() => configuredPlannerAuthority(undefined, undefined, true)).toThrow(
+      'CONFIGURATION_REQUIRED',
+    );
+    expect(configuredPlannerAuthority('DRAINING', '4', true)).toMatchObject({
+      authority: 'DRAINING',
+      epoch: 4,
+    });
+    expect(() =>
+      assertPlannerAuthority(
+        { ...initial, authority: 'DRAINING', epoch: 4, phase: 'CUTOVER_REHEARSAL' },
+        configuredPlannerAuthority('DRAINING', '4', true),
+      ),
+    ).toThrow('DRAINING');
     for (const [a, e] of [
       ['V1', undefined],
       [undefined, '2'],

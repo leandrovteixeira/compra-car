@@ -1,0 +1,21 @@
+{
+  "concurrentReplay": [
+    {
+      "cursor": "1:REVIEW_DECISION:fe913d20-6088-42f9-b8b8-aeddc994473f",
+      "status": "REPLAY",
+      "processed": 5026
+    },
+    {
+      "cursor": "1:REVIEW_DECISION:fe913d20-6088-42f9-b8b8-aeddc994473f",
+      "status": "REPLAY",
+      "processed": 5026
+    }
+  ],
+  "rollback": {
+    "paused": false,
+    "receipt": "PAUSE_DENIED_AND_ROLLED_BACK",
+    "unknown": 16,
+    "ledgerIdHash": "378142b82fa06effaec41f7036f4ed22",
+    "reservations": 86
+  }
+}

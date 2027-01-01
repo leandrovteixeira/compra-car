@@ -1,0 +1,277 @@
+[
+  {
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "event_id": "b0044f02-e561-422a-b683-b5e5cab10a3b",
+    "actor_ref": null,
+    "operation": "UPDATE",
+    "entity_key": "[\"BR\", \"BAIC\", \"BRAND\", \"BAIC\"]",
+    "entity_ref": {
+      "id": "BAIC",
+      "kind": "BRAND",
+      "brand": "BAIC",
+      "market": "BR"
+    },
+    "new_digest": "c919d9d2a6266ae770ec038a3c9c2d05e759c6b824f1988b918d8244ac5b4e1d",
+    "source_key": "READ_ADAPTERS",
+    "occurred_at": "2026-12-31T14:20:54.19504+00:00",
+    "source_table": "compatibility_revisions",
+    "current_scope": {
+      "revision": "M2_BOUNDED_READ_3",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ",
+        "BOUNDED_LIVE_REVIEW_READ",
+        "SPEC_DICTIONARY_EVENT_CAPTURE"
+      ]
+    },
+    "correlation_id": "571051",
+    "previous_scope": {
+      "revision": "M2_READ_SEMANTICS_2",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ"
+      ]
+    },
+    "transaction_id": "571051",
+    "entity_revision": 3,
+    "previous_digest": "fa30623768e7a8da277dce0ce238970c88eb33a33637f76068ecba48997c7589",
+    "contract_version": "FACT_CHANGE_V1",
+    "new_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "changed_dimensions": [
+      "CAPABILITY"
+    ],
+    "previous_fact_version": "416376477a6830fe3f8b74abb331fbfbeba13f9acf696a526fc5f7e96effff09"
+  },
+  {
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "event_id": "168a668c-068c-4863-8cd7-be0ce470f2fc",
+    "actor_ref": null,
+    "operation": "UPDATE",
+    "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+    "entity_ref": {
+      "id": "GWM",
+      "kind": "BRAND",
+      "brand": "GWM",
+      "market": "BR"
+    },
+    "new_digest": "c919d9d2a6266ae770ec038a3c9c2d05e759c6b824f1988b918d8244ac5b4e1d",
+    "source_key": "READ_ADAPTERS",
+    "occurred_at": "2026-12-31T14:20:54.19504+00:00",
+    "source_table": "compatibility_revisions",
+    "current_scope": {
+      "revision": "M2_BOUNDED_READ_3",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ",
+        "BOUNDED_LIVE_REVIEW_READ",
+        "SPEC_DICTIONARY_EVENT_CAPTURE"
+      ]
+    },
+    "correlation_id": "571051",
+    "previous_scope": {
+      "revision": "M2_READ_SEMANTICS_2",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ"
+      ]
+    },
+    "transaction_id": "571051",
+    "entity_revision": 3,
+    "previous_digest": "fa30623768e7a8da277dce0ce238970c88eb33a33637f76068ecba48997c7589",
+    "contract_version": "FACT_CHANGE_V1",
+    "new_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "changed_dimensions": [
+      "CAPABILITY"
+    ],
+    "previous_fact_version": "416376477a6830fe3f8b74abb331fbfbeba13f9acf696a526fc5f7e96effff09"
+  },
+  {
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "event_id": "eacbb98e-9892-4e63-843b-8d33eaf6e2cc",
+    "actor_ref": null,
+    "operation": "UPDATE",
+    "entity_key": "[\"BR\", \"JEEP\", \"BRAND\", \"JEEP\"]",
+    "entity_ref": {
+      "id": "JEEP",
+      "kind": "BRAND",
+      "brand": "JEEP",
+      "market": "BR"
+    },
+    "new_digest": "c919d9d2a6266ae770ec038a3c9c2d05e759c6b824f1988b918d8244ac5b4e1d",
+    "source_key": "READ_ADAPTERS",
+    "occurred_at": "2026-12-31T14:20:54.19504+00:00",
+    "source_table": "compatibility_revisions",
+    "current_scope": {
+      "revision": "M2_BOUNDED_READ_3",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ",
+        "BOUNDED_LIVE_REVIEW_READ",
+        "SPEC_DICTIONARY_EVENT_CAPTURE"
+      ]
+    },
+    "correlation_id": "571051",
+    "previous_scope": {
+      "revision": "M2_READ_SEMANTICS_2",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ"
+      ]
+    },
+    "transaction_id": "571051",
+    "entity_revision": 3,
+    "previous_digest": "fa30623768e7a8da277dce0ce238970c88eb33a33637f76068ecba48997c7589",
+    "contract_version": "FACT_CHANGE_V1",
+    "new_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "changed_dimensions": [
+      "CAPABILITY"
+    ],
+    "previous_fact_version": "416376477a6830fe3f8b74abb331fbfbeba13f9acf696a526fc5f7e96effff09"
+  },
+  {
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "event_id": "cfa59168-f86b-45f1-a44a-a3675334e212",
+    "actor_ref": null,
+    "operation": "UPDATE",
+    "entity_key": "[\"BR\", \"KIA\", \"BRAND\", \"KIA\"]",
+    "entity_ref": {
+      "id": "KIA",
+      "kind": "BRAND",
+      "brand": "KIA",
+      "market": "BR"
+    },
+    "new_digest": "c919d9d2a6266ae770ec038a3c9c2d05e759c6b824f1988b918d8244ac5b4e1d",
+    "source_key": "READ_ADAPTERS",
+    "occurred_at": "2026-12-31T14:20:54.19504+00:00",
+    "source_table": "compatibility_revisions",
+    "current_scope": {
+      "revision": "M2_BOUNDED_READ_3",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ",
+        "BOUNDED_LIVE_REVIEW_READ",
+        "SPEC_DICTIONARY_EVENT_CAPTURE"
+      ]
+    },
+    "correlation_id": "571051",
+    "previous_scope": {
+      "revision": "M2_READ_SEMANTICS_2",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ"
+      ]
+    },
+    "transaction_id": "571051",
+    "entity_revision": 3,
+    "previous_digest": "fa30623768e7a8da277dce0ce238970c88eb33a33637f76068ecba48997c7589",
+    "contract_version": "FACT_CHANGE_V1",
+    "new_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "changed_dimensions": [
+      "CAPABILITY"
+    ],
+    "previous_fact_version": "416376477a6830fe3f8b74abb331fbfbeba13f9acf696a526fc5f7e96effff09"
+  },
+  {
+    "origin": "TRANSACTIONAL_TRIGGER",
+    "event_id": "5ac58554-a14c-4238-9271-a5e80d7493b4",
+    "actor_ref": null,
+    "operation": "UPDATE",
+    "entity_key": "[\"BR\", \"VOLKSWAGEN\", \"BRAND\", \"VOLKSWAGEN\"]",
+    "entity_ref": {
+      "id": "VOLKSWAGEN",
+      "kind": "BRAND",
+      "brand": "VOLKSWAGEN",
+      "market": "BR"
+    },
+    "new_digest": "c919d9d2a6266ae770ec038a3c9c2d05e759c6b824f1988b918d8244ac5b4e1d",
+    "source_key": "READ_ADAPTERS",
+    "occurred_at": "2026-12-31T14:20:54.19504+00:00",
+    "source_table": "compatibility_revisions",
+    "current_scope": {
+      "revision": "M2_BOUNDED_READ_3",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ",
+        "BOUNDED_LIVE_REVIEW_READ",
+        "SPEC_DICTIONARY_EVENT_CAPTURE"
+      ]
+    },
+    "correlation_id": "571051",
+    "previous_scope": {
+      "revision": "M2_READ_SEMANTICS_2",
+      "contract_id": "READ_ADAPTERS",
+      "capabilities": [
+        "SCHEDULE_READ",
+        "LIVE_REVIEW_READ",
+        "OUTCOME_RETRY_READ",
+        "WORKER_CAPABILITY_READ",
+        "SOURCE_BASELINE_DEDUP",
+        "PRICE_OUTCOME_READ",
+        "SHARED_FIPE_COOLDOWN_READ"
+      ]
+    },
+    "transaction_id": "571051",
+    "entity_revision": 3,
+    "previous_digest": "fa30623768e7a8da277dce0ce238970c88eb33a33637f76068ecba48997c7589",
+    "contract_version": "FACT_CHANGE_V1",
+    "new_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829",
+    "changed_dimensions": [
+      "CAPABILITY"
+    ],
+    "previous_fact_version": "416376477a6830fe3f8b74abb331fbfbeba13f9acf696a526fc5f7e96effff09"
+  }
+]

@@ -20,16 +20,16 @@ describe('commercial period workspace', () => {
     expect(workspace).toContain(
       'lg:grid-cols-[minmax(18rem,11fr)_minmax(14rem,5fr)_minmax(13rem,4fr)]',
     );
-    expect(workspace).toContain('bg-surface px-3 py-3 sm:px-4');
+    expect(workspace).toContain('border-b border-[#D6DEE3] bg-transparent pb-3');
     expect(workspace).toContain('monthlyCompetenceOptions()');
     expect(workspace).toContain('aria-label="Competência mensal"');
-    expect(workspace).toContain('className={`${fieldClassName} mt-1`}');
-    expect(workspace).toContain('mt-1.5 flex min-h-6 items-center');
+    expect(workspace).toContain('className={`${fieldClassName} mt-1 !h-10 !min-h-10`}');
+    expect(workspace).toContain('mt-1.5 flex min-h-6 flex-wrap items-center');
     expect(workspace).toContain('Período especial');
     expect(workspace).toContain('Preço válido');
     expect(workspace).toContain('Nenhum preço público aplicável');
     expect(workspace).toContain('Adicionar preço');
-    expect(workspace).toContain("buttonClassName({ size: 'action', variant: 'interactive' })");
+    expect(workspace).toContain('cc-btn cc-btn--m cc-btn--primary !h-10');
     expect(workspace.indexOf('Adicionar preço')).toBeLessThan(
       workspace.indexOf('Nenhum preço público aplicável'),
     );
@@ -76,7 +76,7 @@ describe('commercial period workspace', () => {
     const page = source('../src/app/admin/prices/page.tsx');
     const priceList = source('../src/components/admin/admin-price-list.tsx');
     expect(page).toContain('className="admin-pricing-workspace"');
-    expect(priceList).toContain('admin-pricing-table-scroll overflow-auto');
+    expect(priceList).toContain('admin-pricing-table-scroll hidden overflow-auto lg:block');
     expect(priceList).toContain('admin-pricing-table-header');
     expect(priceList).not.toContain('admin-table-header');
     expect(css).toMatch(/\.admin-pricing-table-header th \{[^}]*top: 0;/su);
@@ -88,7 +88,7 @@ describe('commercial period workspace', () => {
     const adapter = source(
       '../../../packages/adapter-supabase/src/commercial-offer-builder-supabase-adapter.ts',
     );
-    expect(service).toContain("requireRole('admin')");
+    expect(service).toContain("requireFeatureIdentity23C('price-administration', 'write')");
     expect(service).toContain('randomUUID()');
     expect(adapter).toContain("rpc('update_commercial_policy_draft'");
     expect(adapter).toContain("rpc('archive_commercial_policy'");

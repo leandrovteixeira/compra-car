@@ -43,6 +43,28 @@ export type ProjectedCase = {
   priorRuns: number;
   reviewedSameFingerprint: string | null;
 };
+
+/** Receipts are checked against the current catalog by the shared read-only RPC. */
+export function operationalMmvStatus(
+  item: ProjectedCase,
+  resolutions: readonly {
+    finding_id: string;
+    scope_key: string;
+    status: 'APPROVED' | 'REJECTED';
+  }[],
+): 'APPROVED' | 'REJECTED' | undefined {
+  if (!['MMV_NEW', 'MMV_AMBIGUOUS'].includes(item.kind)) return undefined;
+  const scopes = [
+    typeof item.selectedIdentity?.identityKey === 'string'
+      ? 'identity:' + item.selectedIdentity.identityKey
+      : null,
+    typeof item.finding.subject.productId === 'string'
+      ? 'product:' + item.finding.subject.productId
+      : null,
+  ].filter(Boolean);
+  return resolutions.find((r) => r.finding_id === item.finding.id && scopes.includes(r.scope_key))
+    ?.status;
+}
 export type ProjectionDiagnostics = Readonly<{
   yearToMmv: number;
   yearToMmvIdentities: number;
@@ -228,6 +250,15 @@ export function buildReviewProjection(
       r.agent_type === 'MMV_DISCOVERY' && ['NEW_MODEL', 'NEW_VERSION'].includes(f.finding_type)
         ? identityVariants(f)
         : [];
+    // Rejected grouped/model-name labels do not become an invented unnamed MMV.
+    // An explicit unnamed canonical identity is retained by identityVariants above.
+    if (
+      r.agent_type === 'MMV_DISCOVERY' &&
+      ['NEW_MODEL', 'NEW_VERSION'].includes(f.finding_type) &&
+      objects(obj(f.proposal)?.identities).length > 0 &&
+      proposedVariants.length === 0
+    )
+      continue;
     // One projected business case per commercial identity. Old source finding IDs
     // remain intact: each row links to the same original evidence snapshot.
     const individual = proposedVariants.length > 0 ? proposedVariants : [null];
@@ -271,7 +302,29 @@ export function buildReviewProjection(
           discovery = 'Modelo sem versão comercial identificada';
           recommendation = 'Validar identidade-base';
         } else if (f.finding_type === 'AMBIGUOUS_MMV') {
-          if (reason === 'POSSIBLE_BODY_SPLIT') {
+          if (
+            reason === 'LEGACY_PRODUCT_IDENTITY_GAP' &&
+            /^[1-9][0-9]*$/u.test(value(f.subject.productId))
+          ) {
+            // Knowing a trim does not resolve the association of this existing product.
+            kind = 'MMV_AMBIGUOUS';
+            businessKey = JSON.stringify(['LEGACY_PRODUCT_IDENTITY', market, f.subject.productId]);
+            discovery = 'Identidade do produto pendente';
+            recommendation = 'Conferir versão, ano-modelo e evidências antes de vincular';
+          } else if (
+            reason === 'GENERATION_CHANGE_REVIEW' &&
+            obj(f.proposal)?.action === 'REVIEW_GENERATION_CHANGE'
+          ) {
+            const p = obj(f.proposal);
+            const previous = f.subject.previousModelYear;
+            const current = f.subject.currentModelYear;
+            const mmv = value(f.subject.currentMmvId);
+            if (!mmv || typeof previous !== 'number' || typeof current !== 'number') continue;
+            kind = 'MMV_GENERATION';
+            businessKey = JSON.stringify(['GENERATION', market, mmv, previous, current]);
+            discovery = 'Classificação geracional · MY ' + previous + ' → ' + current;
+            recommendation = 'Validar ' + value(p?.changeType) + ' e política de carry-over';
+          } else if (reason === 'POSSIBLE_BODY_SPLIT') {
             const body = value(f.subject.bodyStyle);
             const proposed = value(obj(f.proposal)?.proposedModel);
             if (GENERIC_BODY_TYPES.has(key(body)) && key(proposed) === key(model + ' ' + body)) {
@@ -284,11 +337,17 @@ export function buildReviewProjection(
             recommendation = 'Confirmar identidade comercial';
           } else {
             const known = latestVersionsByModel.get(baseKey);
-            if (!v && known?.size) {
+            // Known versions do not resolve contradictory official source content.
+            const sourceConflict =
+              reason === 'AMBIGUOUS_IDENTITY' &&
+              ['VISIBLE_AND_STRUCTURED_MODEL_CONFLICT', 'VARIANT_LABEL_CONFLICT'].includes(
+                value(f.payload?.sourceDiagnosticCode),
+              );
+            if (!sourceConflict && !v && known?.size) {
               diagnostics.redundantAmbiguities++;
               continue;
             }
-            if (v && known?.has(key(v))) {
+            if (!sourceConflict && v && known?.has(key(v))) {
               diagnostics.redundantAmbiguities++;
               continue;
             }
@@ -296,6 +355,16 @@ export function buildReviewProjection(
             businessKey = JSON.stringify(['AMBIGUOUS_MMV', baseKey, key(v)]);
             discovery = 'Identidade comercial ambígua';
             recommendation = 'Criar ou vincular MMV';
+            if (sourceConflict) {
+              businessKey = JSON.stringify([
+                'AMBIGUOUS_MMV',
+                baseKey,
+                value(f.payload?.sourceDiagnosticCode),
+                value(f.subject.sourceUrl),
+              ]);
+              discovery = 'Conteúdo oficial com identidade divergente';
+              recommendation = 'Conferir as evidências conflitantes antes de vincular o MMV';
+            }
           }
         }
       } else if (r.agent_type === 'MODEL_YEAR' || r.agent_type === 'PRODUCT_YEAR') {
@@ -312,6 +381,17 @@ export function buildReviewProjection(
           businessKey = JSON.stringify(['MY_MMV_ESCALATION', baseKey, key(v)]);
           discovery = 'Identidade MMV pendente · MY identificado';
           recommendation = 'Resolver identidade no MMV antes de vincular o ano-modelo';
+        }
+        if (f.finding_type === 'PRODUCT_YEAR_UNCERTAIN') {
+          kind = 'MODEL_YEAR_NEW';
+          businessKey = JSON.stringify([
+            'MODEL_YEAR_UNCERTAIN',
+            baseKey,
+            key(v),
+            f.subject.mmvId ?? '',
+          ]);
+          discovery = 'Ano-modelo não comprovado';
+          recommendation = 'Complementar evidências antes de propor um ano-modelo';
         }
         if (f.finding_type === 'NEW_PRODUCT_YEAR' || f.finding_type === 'NEW_MODEL_YEAR') {
           if (reason === 'CONFIRMED_MODEL_YEAR') continue;
@@ -345,8 +425,12 @@ export function buildReviewProjection(
                   ? 'SPEC_AMBIGUOUS'
                   : 'SPEC_NEW';
           businessKey = JSON.stringify(['SPEC', baseKey, f.subject_key]);
-          discovery = kind === 'SPEC_AMBIGUOUS' ? 'Spec sem correspondência' : 'Nova especificação';
-          recommendation = 'Criar ou reconciliar spec';
+          const label =
+            value(obj(f.proposal)?.sourceLabel) || f.title.replace(/^.*? · /u, '').trim();
+          discovery =
+            (kind === 'SPEC_AMBIGUOUS' ? 'Correspondência incerta: ' : 'Novo spec: ') + label;
+          recommendation =
+            kind === 'SPEC_NEW' ? 'Canonicalizar ou criar spec' : 'Confirmar correspondência';
         }
       }
       if (!kind) continue;
@@ -460,6 +544,12 @@ export function isResolvedMmvCase(
   candidate: ProjectedCase,
   canonical: readonly CurrentCanonicalMmv[],
 ): boolean {
+  // The server resolves this condition from the actual product association.
+  if (
+    value(candidate.finding.payload?.reasonCode) === 'LEGACY_PRODUCT_IDENTITY_GAP' ||
+    value(candidate.finding.subject.productId)
+  )
+    return false;
   if (candidate.selectedIdentity && ['MMV_NEW', 'MMV_AMBIGUOUS'].includes(candidate.kind)) {
     return canonical.some((item) =>
       sameCanonicalIdentity(candidate.selectedIdentity!, item, candidate.run.market ?? 'BR'),

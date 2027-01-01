@@ -1,0 +1,265 @@
+{
+  "kind": "AUTOMATED_DATABASE_REGRESSION",
+  "result": "PASS",
+  "receipts": [
+    {
+      "stage": "A_MM_BEFORE_VERSION",
+      "receipt": {
+        "at": "2026-12-27T21:51:23.443477+00:00",
+        "mmvId": null,
+        "action": "CREATE",
+        "modelId": "146a6134-0708-4278-82c9-dddada7961be",
+        "identity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "e7d6e6e2-a133-4af3-8c7a-f69438a12c32",
+        "findingId": "f59ca40c-73d7-4b06-91a6-65f1fecd7a1e",
+        "productId": null,
+        "decisionId": "e67d1522-8eae-47a7-81fd-851a0ee345d4",
+        "identityId": "146a6134-0708-4278-82c9-dddada7961be",
+        "dependencies": {},
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MM",
+        "productReused": false,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "previousProductIdentity": null
+      }
+    },
+    {
+      "stage": "B_MMV_LATER",
+      "receipt": {
+        "at": "2026-12-27T21:51:23.481818+00:00",
+        "mmvId": "bacb313f-ecf3-4eed-95ac-74167c96f039",
+        "action": "CREATE",
+        "modelId": "146a6134-0708-4278-82c9-dddada7961be",
+        "identity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "CONTROLLED TRIM",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": "BEV"
+        },
+        "commandId": "b571e43c-81ae-46d7-895e-8c1f1b921191",
+        "findingId": "146a6134-0708-4278-82c9-dddada7961be",
+        "productId": null,
+        "decisionId": "e482718d-9ea2-48d8-81c5-b6ad85af4379",
+        "identityId": "bacb313f-ecf3-4eed-95ac-74167c96f039",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": false,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "CONTROLLED TRIM",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": "BEV"
+        },
+        "previousProductIdentity": null
+      }
+    },
+    {
+      "stage": "C_ADMIN_SAME_MMV_OTHER_MY",
+      "receipt": {
+        "at": "2026-12-27T21:51:23.537141+00:00",
+        "mmvId": "bacb313f-ecf3-4eed-95ac-74167c96f039",
+        "action": "ENSURE",
+        "status": "created",
+        "modelId": "146a6134-0708-4278-82c9-dddada7961be",
+        "identity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "CONTROLLED TRIM",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "a8aac121-a41d-4cca-8b32-6cc22311ee1b",
+        "productId": "1339",
+        "identityId": "bacb313f-ecf3-4eed-95ac-74167c96f039",
+        "identityLevel": "MMV",
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED IDENTITY MODEL",
+          "version": "CONTROLLED TRIM",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        }
+      }
+    },
+    {
+      "stage": "C_REJECT_WITHOUT_DELETE",
+      "receipt": {
+        "action": "REJECT",
+        "findingId": "6c906dee-11cc-4f04-a080-ffd701fef90e",
+        "productId": null,
+        "decisionId": "6c3eafb5-1b28-4490-b564-4da0b25f32d2",
+        "dependencies": {},
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED REJECTED MODEL",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "productReused": false,
+        "previousProductIdentity": null
+      }
+    },
+    {
+      "stage": "C_GROUPED_VERSIONS",
+      "receipt": {
+        "at": "2026-12-27T21:51:23.671754+00:00",
+        "mmvId": "fc0f104e-6512-4974-bd64-b7f235eaf6c4",
+        "action": "CREATE",
+        "modelId": "cb5fdd4d-74f6-4ffb-8ab2-6e0b1d29a60b",
+        "identity": {
+          "brand": "GWM",
+          "model": "CONTROLLED VARIANT MODEL",
+          "version": "TWO CORRECTED",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "53cb55c2-bd9b-426c-aa0a-6f17852ed72e",
+        "findingId": "bd5d0ec0-0ca5-4f3b-998e-d1f857da6ccc",
+        "productId": null,
+        "decisionId": "ee72399b-2008-411e-be1b-0d35143da56d",
+        "identityId": "fc0f104e-6512-4974-bd64-b7f235eaf6c4",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED VARIANT MODEL",
+          "version": "TWO",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": false,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED VARIANT MODEL",
+          "version": "TWO CORRECTED",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "previousProductIdentity": null
+      }
+    },
+    {
+      "stage": "D_ORA_CONTROLLED_NOT_DOCUMENTARY_PROOF",
+      "receipt": {
+        "at": "2026-12-27T21:51:23.711669+00:00",
+        "mmvId": "668ceb99-02f7-41c1-a8a7-47e95d456988",
+        "action": "CREATE",
+        "modelId": "afcb60c1-f64c-4a27-99ae-186c0ce0f276",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "7fd6c797-9c4a-417e-bebd-4406cf6031a4",
+        "findingId": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "productId": "1173",
+        "decisionId": "ad59d5b2-0cb9-40c9-ba32-8199ed7b5b8c",
+        "identityId": "668ceb99-02f7-41c1-a8a7-47e95d456988",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": true,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "previousProductIdentity": {
+          "id": "1173",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "modelYear": 2027,
+          "updatedAt": "2026-12-27T17:51:36.519"
+        }
+      }
+    },
+    {
+      "stage": "E_CACHED_GAP_PLANNER",
+      "receipt": {
+        "jobId": "09f23d4c-75b0-437e-ad28-3de136893359",
+        "runId": "d862715f-a796-41d4-88e7-c59a4d84b5fb",
+        "applied": 1,
+        "providerCalls": 0
+      }
+    },
+    {
+      "stage": "B_APPROVED_SERVICE_ROLE_API",
+      "receipt": {
+        "role": "service_role",
+        "mmvId": "7c7f969b-78d0-4ee4-9ebd-4c2584d54fa4"
+      }
+    }
+  ],
+  "committed": false,
+  "visualEvidence": false,
+  "operationalAcceptance": "PENDENTE"
+}

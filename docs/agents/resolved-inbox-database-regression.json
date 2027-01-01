@@ -1,0 +1,17 @@
+{
+  "kind": "AUTOMATED_ROLLBACK_REGRESSION",
+  "cases": [
+    "BEV_AND_BEV58",
+    "NEWER_CONFLICT",
+    "NEW_EVIDENCE",
+    "OTHER_PRODUCT",
+    "INDEPENDENT_OBLIGATION",
+    "CREATE_STATUS",
+    "REJECT_STATUS",
+    "ARCHIVE_PRESERVED",
+    "PROTECTED_DATA_UNCHANGED"
+  ],
+  "result": "PASS",
+  "committed": false,
+  "noProductOrMmvWrites": true
+}

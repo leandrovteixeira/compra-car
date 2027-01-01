@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "version": "PLANNER_V2_M2_QA_ROLLBACK_V1",
+  "durationMs": 154.939,
+  "noiseCases": 2,
+  "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+  "jobsCreated": 0,
+  "brandsTested": 5,
+  "financialHash": "07eb3c323de5b8023a7c610703b945ee",
+  "reservationsCreated": 0,
+  "eventsPersistedByProbe": 0,
+  "captureRollbackRestored": true,
+  "eventsSeenInsideTransaction": 5
+}

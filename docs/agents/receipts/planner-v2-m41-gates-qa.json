@@ -1,0 +1,1604 @@
+{
+  "version": "PLANNER_V2_M41_GATES_V1",
+  "projectId": "shfsjyjxmgwnlexmdkcs",
+  "entryRoots": [
+    {
+      "signature": "agent_spend_reserve(text,text,numeric)",
+      "previousHash": "ea7efdb02b2709c40560bc605360905b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "agent_spend_reserve_remaining(text,text,numeric)",
+      "previousHash": "f2e1e23d44180c230e02705028a47f72",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+      "previousHash": "5bc8073b704ff2c393496d6962872c65",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "apply_catalog_mmvs(uuid,uuid,jsonb,text)",
+      "previousHash": "70b222793b595bf29c601766b39115f6",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "claim_next_agent_job()",
+      "previousHash": "d8433699dfcf8072467e1fbbf5709536",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_brand_connector_job(text,text,uuid)",
+      "previousHash": "8db02446a110cba8a8d0bc578e1d55cb",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_mmv_discovery_job(text,boolean,text,uuid)",
+      "previousHash": "19fc44e7cf1b04178afb50b897ccb43a",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_price_agent_ai_job(text,uuid)",
+      "previousHash": "400257ba9f71de24ae9bf3110c1eecd3",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_price_agent_job(text,uuid,text)",
+      "previousHash": "d23e0614c18fd65d8d101da8d59b1671",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_price_intelligence_job(text,uuid)",
+      "previousHash": "0f4f558faa6e5fe4cff9a8baac2eea71",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "enqueue_source_monitor_job(text,uuid)",
+      "previousHash": "d25bc783a4f384f8d9dc326941f32b2b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_actionable_prev_reconcile(qa_execution_policy_revisions)",
+      "previousHash": "2003e383a95c4c195db93f3157b36618",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_actionable_prev_source_context(uuid,timestamp with time zone)",
+      "previousHash": "2489b10bd903e4392987be69463af3c7",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_actionable_prev_source_plan(qa_execution_policy_revisions)",
+      "previousHash": "3820228a29b187b2172fe2fd0adb098e",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_agent_spend_admit_job(uuid,text,text,numeric)",
+      "previousHash": "f353e9105512a29fdaa704eb7a93a436",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+      "previousHash": "917615fd34b612674ce29133f2659c44",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_canonical_identity_tick(qa_execution_policy_revisions)",
+      "previousHash": "e15fad7e693ec6f7d7a64715690e9b16",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "b15bf6aa89dc61186913773d254f311e",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+      "previousHash": "5353165b06768008e9322945b7cc8d40",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_enqueue_due_mmv_launch_checks(integer)",
+      "previousHash": "9ec644f2c9156670d6a4ac84cfdf918b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+      "previousHash": "ab24b0baa09363b5f86c5b72a231481a",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+      "previousHash": "89de91d1b7037b4ad36c57df5d10d5b0",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "previousHash": "2bffeba9c9b8ac98322a48e4f4d7cb25",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_my_prev_other_admission(qa_execution_policy_revisions)",
+      "previousHash": "4d1ea9f16745db943b9752767803752c",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_my_prev_price_admission(qa_execution_policy_revisions)",
+      "previousHash": "646eed0bf5b4a4cb429aa280dbe71f28",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_my_prev_price_preflight(qa_execution_policy_revisions,text)",
+      "previousHash": "6f7c28a7eb2d5ba44cbeae3ddb9aa426",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_my_prev_spec_preflight(qa_execution_policy_revisions,text)",
+      "previousHash": "de0577f4ac748a5582082fe8fcf8893b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+      "previousHash": "61c25e59874f8e33bdecf8a7b793912b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_price_my_next_admission(qa_execution_policy_revisions,text)",
+      "previousHash": "a825c19a7e6581b24a2ef053c386a04b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "04df379345d819e0e53bc6faec507a82",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_request_fipe_investigation(bigint,text,uuid)",
+      "previousHash": "3a2a7b1f2a2b0ba83ccd30637953ae50",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_request_fipe_with_reference(bigint,text,uuid,text)",
+      "previousHash": "d5eec4d055162c6b59ea7fabce865b33",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+      "previousHash": "5b8fccf25543dd710d57d1fc36e595a8",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_review_readiness_tick(qa_execution_policy_revisions)",
+      "previousHash": "1d9fdf8985db890ed285d9927ae43824",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+      "previousHash": "c401b82a03dc5892716d233bec4b4382",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "fb9910780b1b215ff3ecde2b0d7fe5a5",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "previousHash": "d90a348cb22326cfadd70b448f64dccb",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "edc4276aa83d667edfea94a1614d830b",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "ab710e2f329c2003b379bcc974833917",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "previousHash": "2af2ec5dd55f31434b42b3681d460e07",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28h_hour(qa_execution_policy_revisions)",
+      "previousHash": "0d87a364abc77d3d870400de0b1a7506",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+      "previousHash": "ab049917635f6699e00854947198aa41",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "previousHash": "fccb9d98b94d4fc00a84e95f1be957b4",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_claim_next_agent_job()",
+      "previousHash": "62327f30b419023f4def2606685b070c",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "7a84aaeceae41d44ce26edf44b93e5df",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "previousHash": "439d579a8de4a210413913be86837ff2",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "87a5b40270f82bc29f14dd6129d67717",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "previousHash": "14c42923fbb64e59aba3641b319c849f",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "3c9e4232599491efbbc569a9b0168565",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "previousHash": "90baff97451200f1dde4c7684ec520ef",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "previousHash": "6ba6769f660da8ffc0611a645f7b8bb2",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "previousHash": "2de918987a798722f666ff3d15c0f967",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28h_hour(qa_execution_policy_revisions)",
+      "previousHash": "683b001902ca3da3df151fd5b584dde0",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+      "previousHash": "da292d12aea34891c77b10b304188abc",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28j_expand(qa_execution_policy_revisions)",
+      "previousHash": "14993ff087e1093e6b4dc4428fdf7b21",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "previousHash": "839ac1f03f74decd92b8acd462bcc67f",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_recover_stale()",
+      "previousHash": "56a4e29fc91b7ec50c5f92c248fd907d",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_spec_context(uuid,timestamp with time zone)",
+      "previousHash": "e5a5572b03c3a369b7ba2876e4a1781a",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+      "previousHash": "f568bfaa090330a90011606e3a739706",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_runtime_spec_preflight(qa_execution_policy_revisions,text)",
+      "previousHash": "06a197a09000e720755c3fe5c81e1a17",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "previousHash": "232999b2bb2b897ffe9ae05f2a77d4f9",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_advance_price_batch(qa_execution_policy_revisions)",
+      "previousHash": "82dd973e8ccba6f2141eb9ddd281a63a",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_authorize_request(uuid,bigint,text,numeric)",
+      "previousHash": "991620732bdf383de5246e774e12e6ba",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_flight_checkpoint(uuid,timestamp with time zone,jsonb)",
+      "previousHash": "5ffe60a192d1b71ce866b00dc3bd25a3",
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "APPEND_ONLY_SETTLEMENT_V1"
+    },
+    {
+      "signature": "qa_s28_flight_poll()",
+      "previousHash": "c3b8fce416ed991ec3a18d22912982b5",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_gate_openai_send(text,uuid,text,text,boolean)",
+      "previousHash": "8080e5ca5b18aeb5233f1439c648cf33",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "previousHash": "f48defeb3cb349ff1eee0d9741678de9",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_permit_price(uuid,bigint,uuid,text)",
+      "previousHash": "be0197783104c650653a9090cb4551ce",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "previousHash": "15d750aa535275a36060a9e9ccaa7334",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28b_reassess_completed_job(uuid)",
+      "previousHash": "5626de4fb61aa42fe37c21bff029485e",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28e_ford_price(qa_execution_policy_revisions)",
+      "previousHash": "093443a0bfc9df0549fac399cf5f903f",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28e_recover_brand(timestamp with time zone)",
+      "previousHash": "702ac32244137b3b5209a4ef30c57bf6",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28e_tick(qa_execution_policy_revisions)",
+      "previousHash": "81ea02edba6e5be625381c344345e241",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28e_verified_specs(qa_execution_policy_revisions)",
+      "previousHash": "7764c4222d21748fe52d48d408cc1208",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28f_plan(qa_execution_policy_revisions)",
+      "previousHash": "bac84a18bd1e6b581dbe7547bef4bea6",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "previousHash": "a05992137b0b117c356fc6f38c2a08f9",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+      "previousHash": "661c0d67f983f29feec720a16f336ec0",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28h_fallback(qa_execution_policy_revisions,products,text)",
+      "previousHash": "306332458c4b0e22fef82d0cfd5ee706",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "previousHash": "5b4639798b4bf7cdb89785e7b85e5b8e",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28h_hour(qa_execution_policy_revisions)",
+      "previousHash": "9e7874bd75aa0bfc39e3573fbeecf785",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+      "previousHash": "30cb31da677e7dbdbbc709e058d5e662",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28j_expand(qa_execution_policy_revisions)",
+      "previousHash": "47e4627c56c12f88526c921002e26af6",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "previousHash": "01c803b59fe923f4c062d006bb426d45",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_watcher_flight_plan(qa_execution_policy_revisions)",
+      "previousHash": "267106b224302ad33950e0c07d1fe0d1",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_watcher_schedule_tick()",
+      "previousHash": "cc82012cf5d236efb0a02bf19d40fc83",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+      "previousHash": "dafa6633f008e37c068a48008d5cf450",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "s26_complete_matching_mmv_handoffs()",
+      "previousHash": "fdb8efea02a5b48d84bbffa7b7ee3e86",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "s26_enqueue_model_year_handoffs()",
+      "previousHash": "2648a0318992dc3c76d5b622af5d61cf",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "s27e_enqueue_approved_alias_finding()",
+      "previousHash": "9986d92df87b420815c4d5717f2f7643",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "s27f_enqueue_source_validity_approved()",
+      "previousHash": "3e9ca0a8cdf8c08da51ab91dec01e93f",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "watcher_claim_schedule_job()",
+      "previousHash": "3972ed496077ee15627625c9904fa959",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "watcher_claim_source(text,text,integer)",
+      "previousHash": "fb7f87011ac06e87c9cf1d60bb978360",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+      "previousHash": "3853d074998ce35ccbec8d863bf37aeb",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    },
+    {
+      "signature": "qa_s28_flight_reserve(uuid,timestamp with time zone)",
+      "previousHash": "c7678665b56f9b376a77a29a97695110",
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "PLANNER_AUTHORITY_V1_OUTER_BLOCK"
+    }
+  ],
+  "writeRoots": [
+    {
+      "signature": "agent_spend_complete(uuid,boolean)",
+      "hash": "df3e7152fcc1b3f90b9b6d6700b4b820",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_spend_reservations"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_agent_spend_close_job(uuid)"
+      ],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "agent_spend_reconcile(uuid,numeric,text)",
+      "hash": "8a215983554ca89864838764ba445298",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_spend_reservations"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_agent_spend_settle_with_evidence(uuid,numeric,text,text,text,uuid)"
+      ],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "agent_spend_reserve(text,text,numeric)",
+      "hash": "ea7efdb02b2709c40560bc605360905b",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_spend_reservations"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "agent_spend_reserve_remaining(text,text,numeric)",
+      "hash": "f2e1e23d44180c230e02705028a47f72",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_spend_reservations"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_agent_spend_admit_job(uuid,text,text,numeric)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+      "hash": "5bc8073b704ff2c393496d6962872c65",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28b_reassess_completed_job(uuid)",
+        "s26_commit_agent_decision(uuid,bigint,text,text,uuid,text,uuid,text)",
+        "s26_decide_model_year(uuid,text,text,uuid)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "apply_catalog_mmvs(uuid,uuid,jsonb,text)",
+      "hash": "70b222793b595bf29c601766b39115f6",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "s26_commit_agent_decision(uuid,bigint,text,text,uuid,text,uuid,text)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "claim_next_agent_job()",
+      "hash": "d8433699dfcf8072467e1fbbf5709536",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_commercial_previous_qa_s28_flight_poll()",
+        "qa_commercial_previous_qa_s28_job_start_allowed(qa_execution_policy_revisions,agent_jobs)",
+        "qa_runtime_prev_qa_s28_flight_poll()",
+        "qa_s28_flight_poll()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "complete_agent_job(uuid,uuid)",
+      "hash": "c0da199edc588411e80eac1d0501e68b",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+        "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "qa_s28e_recover_brand(timestamp with time zone)",
+        "qa_s28f_execute(uuid,timestamp with time zone)",
+        "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)"
+      ],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "complete_agent_job_without_run(uuid)",
+      "hash": "5892d80d30fa6fcaed0fa8dbc42c0360",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_brand_connector_job(text,text,uuid)",
+      "hash": "8db02446a110cba8a8d0bc578e1d55cb",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_mmv_discovery_job(text,boolean,text,uuid)",
+      "hash": "19fc44e7cf1b04178afb50b897ccb43a",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_price_agent_ai_job(text,uuid)",
+      "hash": "400257ba9f71de24ae9bf3110c1eecd3",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_price_agent_job(text,uuid,text)",
+      "hash": "d23e0614c18fd65d8d101da8d59b1671",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_price_intelligence_job(text,uuid)",
+      "hash": "0f4f558faa6e5fe4cff9a8baac2eea71",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "enqueue_source_monitor_job(text,uuid)",
+      "hash": "d25bc783a4f384f8d9dc326941f32b2b",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()",
+        "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+        "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "qa_runtime_prev_claim_next_agent_job()",
+        "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "qa_watcher_version_handoff(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "fail_agent_job(uuid,jsonb)",
+      "hash": "59aadd19b349454b150f66896b4fbe40",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_actionable_prev_source_context(uuid,timestamp with time zone)",
+      "hash": "2489b10bd903e4392987be69463af3c7",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_commercial_source_context(uuid,timestamp with time zone)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_actionable_prev_source_plan(qa_execution_policy_revisions)",
+      "hash": "3820228a29b187b2172fe2fd0adb098e",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_agent_spend_admit_job(uuid,text,text,numeric)",
+      "hash": "f353e9105512a29fdaa704eb7a93a436",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_spend_reservations"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28_admit_job(uuid,text,text,numeric)",
+        "qa_s28_flight_reserve(uuid,timestamp with time zone)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+      "hash": "917615fd34b612674ce29133f2659c44",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()",
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_commercial_source_finish(uuid,timestamp with time zone,uuid,jsonb)",
+      "hash": "001afffc1e26e76c337a7bca605f89b0",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+      "hash": "5353165b06768008e9322945b7cc8d40",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "qa_sync_mmv_launch_review(uuid)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_enqueue_due_mmv_launch_checks(integer)",
+      "hash": "9ec644f2c9156670d6a4ac84cfdf918b",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "enqueue_ai_jobs_for_source_changes(uuid,text,uuid,integer)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+      "hash": "89de91d1b7037b4ad36c57df5d10d5b0",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "qa_runtime_prev_qa_legacy_mmv_tick(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_my_prev_other_admission(qa_execution_policy_revisions)",
+      "hash": "4d1ea9f16745db943b9752767803752c",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_my_prev_price_admission(qa_execution_policy_revisions)",
+      "hash": "646eed0bf5b4a4cb429aa280dbe71f28",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_request_fipe_investigation(bigint,text,uuid)",
+      "hash": "3a2a7b1f2a2b0ba83ccd30637953ae50",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_request_fipe_with_reference(bigint,text,uuid,text)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_request_fipe_with_reference(bigint,text,uuid,text)",
+      "hash": "d5eec4d055162c6b59ea7fabce865b33",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+      "hash": "5b8fccf25543dd710d57d1fc36e595a8",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+      "hash": "c401b82a03dc5892716d233bec4b4382",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "fb9910780b1b215ff3ecde2b0d7fe5a5",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "edc4276aa83d667edfea94a1614d830b",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "ab710e2f329c2003b379bcc974833917",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28_paid_plan(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "hash": "2af2ec5dd55f31434b42b3681d460e07",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_actionable_prev_reconcile(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+      "hash": "ab049917635f6699e00854947198aa41",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28j_expand(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "hash": "fccb9d98b94d4fc00a84e95f1be957b4",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28k_dependencies(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_claim_next_agent_job()",
+      "hash": "62327f30b419023f4def2606685b070c",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "7a84aaeceae41d44ce26edf44b93e5df",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "87a5b40270f82bc29f14dd6129d67717",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "hash": "14c42923fbb64e59aba3641b319c849f",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "hash": "3c9e4232599491efbbc569a9b0168565",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "hash": "90baff97451200f1dde4c7684ec520ef",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "hash": "6ba6769f660da8ffc0611a645f7b8bb2",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28j_expand(qa_execution_policy_revisions)",
+      "hash": "14993ff087e1093e6b4dc4428fdf7b21",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "hash": "839ac1f03f74decd92b8acd462bcc67f",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_record_failure(uuid,timestamp with time zone,jsonb)",
+      "hash": "b0fe53e8a2e678a17995251a06d22e24",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_recover_stale()",
+      "hash": "56a4e29fc91b7ec50c5f92c248fd907d",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_register_worker(timestamp with time zone,text)",
+        "qa_s28_flight_poll()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_spec_context(uuid,timestamp with time zone)",
+      "hash": "e5a5572b03c3a369b7ba2876e4a1781a",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+      "hash": "f568bfaa090330a90011606e3a739706",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "hash": "232999b2bb2b897ffe9ae05f2a77d4f9",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_claim_next_agent_job()",
+        "s27f_enqueue_source_validity_approved()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_advance_price_batch(qa_execution_policy_revisions)",
+      "hash": "82dd973e8ccba6f2141eb9ddd281a63a",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs",
+        "qa_supervised_price_permits"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_authorize_request(uuid,bigint,text,numeric)",
+      "hash": "991620732bdf383de5246e774e12e6ba",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "qa_execution_authorizations"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28_admit_compact_request(uuid,timestamp with time zone,bigint,text,text,integer,integer,numeric)",
+        "qa_s28_flight_reserve(uuid,timestamp with time zone)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_flight_checkpoint(uuid,timestamp with time zone,jsonb)",
+      "hash": "5ffe60a192d1b71ce866b00dc3bd25a3",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_flight_finish(uuid,timestamp with time zone,jsonb)",
+      "hash": "2ab33b5b4dca0ed9bfcf03f85e34b94e",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_commercial_previous_qa_s28_flight_poll()",
+        "qa_runtime_prev_qa_s28_flight_poll()",
+        "qa_s28_flight_poll()"
+      ],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_gate_openai_send(text,uuid,text,text,boolean)",
+      "hash": "8080e5ca5b18aeb5233f1439c648cf33",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "qa_openai_send_decisions"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28_permit_price(uuid,bigint,uuid,text)",
+      "hash": "be0197783104c650653a9090cb4551ce",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "qa_supervised_price_permits"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "hash": "15d750aa535275a36060a9e9ccaa7334",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+        "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+        "qa_s28b_materialize_fipe(bigint,jsonb,uuid,boolean)",
+        "qa_s28b_reassess_completed_job(uuid)",
+        "qa_s28h_fallback(qa_execution_policy_revisions,products,text)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28b_reassess_completed_job(uuid)",
+      "hash": "5626de4fb61aa42fe37c21bff029485e",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+        "claim_next_agent_job()",
+        "qa_runtime_prev_claim_next_agent_job()",
+        "s26_decide_model_year(uuid,text,text,uuid)",
+        "s27f_enqueue_source_validity_approved()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28e_ford_price(qa_execution_policy_revisions)",
+      "hash": "093443a0bfc9df0549fac399cf5f903f",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28e_recover_brand(timestamp with time zone)",
+      "hash": "702ac32244137b3b5209a4ef30c57bf6",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28e_verified_specs(qa_execution_policy_revisions)",
+      "hash": "7764c4222d21748fe52d48d408cc1208",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28f_plan(qa_execution_policy_revisions)",
+      "hash": "bac84a18bd1e6b581dbe7547bef4bea6",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+      "hash": "661c0d67f983f29feec720a16f336ec0",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_my_prev_price_preflight(qa_execution_policy_revisions,text)",
+        "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+        "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_watcher_flight_plan(qa_execution_policy_revisions)",
+      "hash": "267106b224302ad33950e0c07d1fe0d1",
+      "acl": "{postgres=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "qa_s28_paid_plan(qa_execution_policy_revisions)"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_watcher_schedule_tick()",
+      "hash": "cc82012cf5d236efb0a02bf19d40fc83",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "watcher_schedule_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+      "hash": "dafa6633f008e37c068a48008d5cf450",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()",
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "s26_complete_matching_mmv_handoffs()",
+      "hash": "fdb8efea02a5b48d84bbffa7b7ee3e86",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_handoff_tasks"
+      ],
+      "triggerConsumers": [
+        {
+          "table": "catalog_mmvs",
+          "trigger": "s26_canonical_mmv_handoff_resolution"
+        }
+      ],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "s26_enqueue_model_year_handoffs()",
+      "hash": "2648a0318992dc3c76d5b622af5d61cf",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_handoff_tasks"
+      ],
+      "triggerConsumers": [
+        {
+          "table": "agent_runs",
+          "trigger": "s26_product_year_dependency_intake"
+        }
+      ],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "s27e_enqueue_approved_alias_finding()",
+      "hash": "9986d92df87b420815c4d5717f2f7643",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [
+        {
+          "table": "agent_findings",
+          "trigger": "s27e_approved_alias_enqueue"
+        }
+      ],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "s27f_enqueue_source_validity_approved()",
+      "hash": "3e9ca0a8cdf8c08da51ab91dec01e93f",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "agent_jobs"
+      ],
+      "triggerConsumers": [
+        {
+          "table": "agent_spec_source_validities",
+          "trigger": "s27f_enqueue_source_validity_approved"
+        }
+      ],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "watcher_claim_schedule_job()",
+      "hash": "3972ed496077ee15627625c9904fa959",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "watcher_schedule_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+      "hash": "3853d074998ce35ccbec8d863bf37aeb",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "watcher_schedule_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [
+        "claim_next_agent_job()",
+        "qa_runtime_prev_claim_next_agent_job()"
+      ],
+      "classification": "ACTIVE_REQUIRED",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    },
+    {
+      "signature": "watcher_finish_schedule_job(uuid,boolean,text)",
+      "hash": "2695e9e92f06b2e48c88393ddb126cec",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}",
+      "writes": [
+        "watcher_schedule_jobs"
+      ],
+      "triggerConsumers": [],
+      "callers": [],
+      "classification": "SECURITY_OR_FINANCIAL_GUARD",
+      "fence": "EXECUTION_OR_FINANCIAL_WRITE_BOUNDARY"
+    }
+  ],
+  "legacyCompatibility": "UNTAGGED_PRODUCER_IS_V1_EPOCH_1_ONLY",
+  "operationalAuthority": "V1",
+  "dispatchV2": false,
+  "newContractRoots": [
+    {
+      "name": "qa_m41_register_entity_worker",
+      "guard": "assert_current; exact existing boot/commit"
+    },
+    {
+      "name": "qa_m41_entity_research_context",
+      "guard": "assert_execution + existing runtime claim + canonical scope"
+    },
+    {
+      "name": "qa_m41_entity_research_checkpoint",
+      "guard": "context + bounded zero-provider receipt; canonical request remains immutable"
+    }
+  ],
+  "readOnlyRoot": {
+    "name": "qa_planner_v2_m3_snapshot",
+    "contract": "PLANNER_V2_M41_READ_V1",
+    "executionAuthorized": false
+  }
+}

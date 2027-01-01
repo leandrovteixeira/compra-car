@@ -1,0 +1,325 @@
+{
+  "at": "2026-12-28T17:55:00.235508+00:00",
+  "product": {
+    "id": 1173,
+    "mmvId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+    "modelYear": 2027,
+    "specCount": 151
+  },
+  "snapshot": {
+    "specs": {
+      "count": 321,
+      "checksum": "f5ae2e92e3bb7b5b2078e4a1dd7a5cb5"
+    },
+    "products": {
+      "count": 376,
+      "checksum": "7183b5dd5a9d3fee45ba7bcd4451b9c9"
+    },
+    "agent_jobs": {
+      "count": 649,
+      "checksum": "b55f8717e45d22733aad67c9fefed002"
+    },
+    "agent_runs": {
+      "count": 538,
+      "checksum": "0e650ab3f192f976ef597147bd1ff138"
+    },
+    "catalog_mmvs": {
+      "count": 43,
+      "checksum": "be96c0471589e5be7018426c0c405084"
+    },
+    "agent_reviews": {
+      "count": 43,
+      "checksum": "c19980565324e574ec7b46349bdeb566"
+    },
+    "product_specs": {
+      "count": 49638,
+      "checksum": "e9c48fb589e8065967d6ae2d46234264"
+    },
+    "agent_evidence": {
+      "count": 3001,
+      "checksum": "3915f6a93dfe98e55e536f3ce0ac4ade"
+    },
+    "agent_findings": {
+      "count": 1587,
+      "checksum": "518aafb236b4d82bf43f4446083f8e24"
+    },
+    "qa_s28e_windows": {
+      "count": 34,
+      "checksum": "63ff8ecb1b4b9981ae2a1807d9b97897"
+    },
+    "brand_connectors": {
+      "count": 10,
+      "checksum": "d3a26ef34a0c6373b35754ef21be078a"
+    },
+    "product_fipe_map": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "qa_budget_policy": {
+      "count": 1,
+      "checksum": "2b7d429945c1e8d76537cfc9cd500964"
+    },
+    "agent_review_cases": {
+      "count": 317,
+      "checksum": "c8f33df89554c583f5dd2896ec46d69f"
+    },
+    "agent_spec_coverage": {
+      "count": 15,
+      "checksum": "f31f140f7b3de9d79fe1ea6ed87eec29"
+    },
+    "agent_spend_budgets": {
+      "count": 30,
+      "checksum": "2e6188965b0a9ca7ce072fd95d471c09"
+    },
+    "agent_spec_documents": {
+      "count": 9,
+      "checksum": "8f8ede2601d1538041d60dbea45b080f"
+    },
+    "agent_ai_usage_events": {
+      "count": 101,
+      "checksum": "2b7cf103d024ea52fd9761d2b1cc18a7"
+    },
+    "agent_decision_events": {
+      "count": 15,
+      "checksum": "5f778700438c96198746bd9063256296"
+    },
+    "product_public_prices": {
+      "count": 830,
+      "checksum": "b47e83fdae40ce119834596edaaf9b80"
+    },
+    "agent_dependency_nodes": {
+      "count": 75,
+      "checksum": "80904ca12a4e6a5619b32b2749ddaa8b"
+    },
+    "agent_source_snapshots": {
+      "count": 2742,
+      "checksum": "2ded2a13b3fccb2bbadae9b16b7e7d1e"
+    },
+    "agent_dependency_events": {
+      "count": 49,
+      "checksum": "f7fbe290b51115bb662f21d65362a30a"
+    },
+    "catalog_mmv_model_years": {
+      "count": 30,
+      "checksum": "2baa63bb136e4c3db10c8cf813595695"
+    },
+    "agent_spend_reservations": {
+      "count": 65,
+      "checksum": "3fd1982ed2c5e546afbf31f72fb85dd6"
+    },
+    "catalog_mmv_fipe_mappings": {
+      "count": 19,
+      "checksum": "6d2fbd0c82bb19fd96abfbe02525e356"
+    },
+    "agent_mmv_identity_reviews": {
+      "count": 20,
+      "checksum": "9cd6fd74effd054bf7d0daea4c95280c"
+    },
+    "agent_source_change_events": {
+      "count": 157,
+      "checksum": "ced4226bc2e50979b6d22073b8a762aa"
+    },
+    "agent_spec_validity_changes": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "agent_spec_source_validities": {
+      "count": 12,
+      "checksum": "b74bc5e0ec3ffd1dd7daf7808cb05caf"
+    },
+    "agent_fipe_mapping_candidates": {
+      "count": 51,
+      "checksum": "ef6cc876d1d2e089de72644087d21362"
+    },
+    "qa_execution_policy_revisions": {
+      "count": 253,
+      "checksum": "7c5df8c2f07a9a1d78338ff75a2990b1"
+    },
+    "agent_fipe_model_year_candidates": {
+      "count": 66,
+      "checksum": "efff3ea76208cc0845c6db9fef6c3bdc"
+    },
+    "agent_spec_source_validity_decisions": {
+      "count": 0,
+      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "decisions": [
+    {
+      "id": "18e9a8e5-1d5e-4f60-b6ce-01af7e438ac9",
+      "action": "LINK",
+      "mmv_id": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+      "case_id": "1ddcef6e-715b-4e11-a24d-80faf1441e49",
+      "receipt": {
+        "at": "2026-12-28T15:51:44.544759+00:00",
+        "mmvId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+        "action": "LINK",
+        "modelId": "d91b7a96-41af-4cae-9e77-8af66c541847",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "64f51d37-227f-4cc9-b77a-883372ad419a",
+        "findingId": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+        "productId": "1173",
+        "decisionId": "18e9a8e5-1d5e-4f60-b6ce-01af7e438ac9",
+        "identityId": "5295d751-b3a7-49f8-9f7b-e0a019bddf34",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": true,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "equivalentProductIds": [],
+        "previousProductIdentity": {
+          "id": "1173",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "modelYear": 2027,
+          "updatedAt": "2026-12-27T17:51:36.519"
+        }
+      },
+      "actor_id": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+      "event_id": "36205a6e-74fe-471b-b82a-6a29b756eac0",
+      "evidence": {
+        "basis": "OPERATOR_IDENTITY_DECISION",
+        "origin": "OPERATOR_REVIEW",
+        "findingId": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+        "references": [
+          {
+            "id": "4e1d898f-05e0-42fe-8bc9-6cea38262313",
+            "url": "https://www.gwmmotors.com.br/pt/modelos",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "ORA 5",
+            "sourceType": "MODEL_PAGE",
+            "fingerprint": "589d397eaadfae81d386fcc9489e13e72cb130b81fe5c3fed61506a8ce576279"
+          },
+          {
+            "id": "5c8b8836-6099-4eff-ae49-84aa8a66f133",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5/specification",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "ORA 5; Motor: 100% elétrico; Potência: 204 cv; Autonomia Elétrica (INMETRO): 349 Km.",
+            "sourceType": "TECHNICAL_SHEET",
+            "fingerprint": "46519a7a8d8aa921c62d95dc18e7bacfd083cbb060b53e4b8858041feb4bde12"
+          },
+          {
+            "id": "75e16376-793b-4aa0-8a18-9bf31a0892ad",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "ORA 5: O amanhã é 100% elétrico. O ORA 5 está chegando.",
+            "sourceType": "MODEL_PAGE",
+            "fingerprint": "f07b94e5dc6c7e2bf152cdb6f992d8524ff50f5608711f1d349cdd50895495fb"
+          },
+          {
+            "id": "7a10d495-6731-4682-9cc9-b3aa99c2382c",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5/specification",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "ORA 5 — Motor: 100% elétrico; Potência: 204 cv; Torque: 260 Nm.",
+            "sourceType": "TECHNICAL_SHEET",
+            "fingerprint": "ba96d8296d30008967f1558e5322a4cff13a46c38def21ef517a31d526ed20e7"
+          },
+          {
+            "id": "bc38a3e1-d3c0-440c-90d8-3ce1153c7d7c",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "ORA 5; faça o download da ficha técnica.",
+            "sourceType": "MODEL_PAGE",
+            "fingerprint": "df42303e252d62e20d845f7d3f3749f21971e98391b84d9bf88ee0ada8b383f2"
+          },
+          {
+            "id": "bc66db76-b4fc-46cc-89a8-e905010ac038",
+            "url": "https://www.gwmmotors.com.br/pt/media-center/modelos",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "Ora 5",
+            "sourceType": "MODEL_PAGE",
+            "fingerprint": "f287a7224dea00295902abb2e1b274df1e5432f5b9a80b0672149260f14efc7b"
+          },
+          {
+            "id": "de3cfbff-5a31-42cf-9127-2585b5815085",
+            "url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-lanca-o-ora-5-seu-primeiro-suv-100-eletrico-que-combina-espaco-tecnologia-e-autonomia-de-ate-435-km",
+            "title": "Evidência oficial reavaliada",
+            "excerpt": "A GWM Brasil anuncia o lançamento do novo ORA 5, seu primeiro SUV 100% elétrico no mercado nacional.",
+            "sourceType": "PRESS_RELEASE",
+            "fingerprint": "54652f4cd8c4297492978d6f759c3a258dbea690a05da7756e5b41f99a4c2fda"
+          }
+        ],
+        "identityKey": null,
+        "selectionId": "f72b3ee3-b928-94e6-e0dd-2b86c5c78fe9",
+        "contextToken": "bab7edfe2ca67b823c96e039ba080de6",
+        "selectionToken": "a05ad823013cc1d82e7ddb49f7edbddf",
+        "watcherCandidateId": null,
+        "documentaryVerification": "NOT_AUTOMATIC"
+      },
+      "model_id": "d91b7a96-41af-4cae-9e77-8af66c541847",
+      "scope_key": "product:1173",
+      "created_at": "2026-12-28T15:51:44.561112+00:00",
+      "finding_id": "2e84e5ba-c07e-4828-a422-4ab0f20cfcbd",
+      "product_id": 1173,
+      "context_token": "bab7edfe2ca67b823c96e039ba080de6",
+      "identity_level": "MMV",
+      "idempotency_key": "64f51d37-227f-4cc9-b77a-883372ad419a",
+      "catalog_model_ref": null,
+      "validated_identity": {
+        "brand": "GWM",
+        "model": "Ora 5",
+        "version": "BEV58",
+        "bodyStyle": null,
+        "powertrain": null,
+        "propulsion": null
+      },
+      "command_fingerprint": "ca724ddcaf13475577f27a9cd66ef48b",
+      "finding_fingerprint": "837c5267203a3502d1d77d9c2a55f6ea",
+      "watcher_candidate_id": null
+    }
+  ],
+  "archiveChecksum": "134d32179e1ed3a1d66cf4f8105cf87e",
+  "activeTargetFindings": 0,
+  "scope": "QA_ONLY",
+  "sha": "6534f7b6ca014acabf41b7a2761e023cb503bdfd",
+  "deploymentId": "ac366e59-9fc7-4b38-807e-a9c217ea9127",
+  "deploymentStatus": "SUCCESS",
+  "health": 200,
+  "unauthenticatedInbox": 307,
+  "startup": [
+    [
+      "2026-12-28 17:53:34.250",
+      "65d95a1e-4920-4169-843f-c66aac945a38",
+      "ac366e59-9fc7-4b38-807e-a9c217ea9127",
+      "3eb53ff3-9f61-4f9b-88a8-e97fe117a79a",
+      "info",
+      "QA_FLIGHT_START revision=696 mode=SUPERVISED paused=false"
+    ]
+  ],
+  "changedSnapshotKeys": [],
+  "originalLinkDecisionUnchanged": true,
+  "staleContextReadProof": {
+    "kind": "REAL_QA_STALE_CONTEXT_READ",
+    "result": "PASS",
+    "writes": 0,
+    "noLinkCommand": true
+  },
+  "authenticatedVisualInspection": "PENDENTE"
+}

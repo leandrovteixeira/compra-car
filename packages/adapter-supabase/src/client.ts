@@ -57,6 +57,7 @@ export function createLegacySupabaseClient(config: LegacySupabaseClientConfig): 
                 (qaBootAuthority ??= configuredPlannerAuthority(
                   process.env.BOOTSY_PLANNER_AUTHORITY,
                   process.env.BOOTSY_PLANNER_EPOCH,
+                  process.env.BOOTSY_PLANNER_REQUIRE_EXPLICIT === 'true',
                 )),
             ),
           },

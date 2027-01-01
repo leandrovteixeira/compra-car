@@ -32,13 +32,15 @@ function row(v: unknown): Row {
 export function normalizePlannerV2M41(input: unknown) {
   const envelope = row(input),
     m = row(envelope.m41);
-  if (m.version !== 'PLANNER_V2_M41_READ_V1' || !Array.isArray(m.certificates))
+  const versioned = m.version === 'PLANNER_V2_M43_READ_V1';
+  if ((!versioned && m.version !== 'PLANNER_V2_M41_READ_V1') || !Array.isArray(m.certificates))
     throw Error('M41_CONTEXT_INVALID');
   const authority = row(m.authority);
   if (
-    authority.authority !== 'V1' ||
+    !(versioned ? ['V1', 'V2'] : ['V1']).includes(String(authority.authority)) ||
     !Number.isSafeInteger(authority.epoch) ||
-    Number(authority.epoch) < 1
+    Number(authority.epoch) < 1 ||
+    (versioned && (!Number.isSafeInteger(authority.revision) || Number(authority.revision) < 1))
   )
     throw Error('M41_AUTHORITY_INVALID');
   const compatible = normalizePlannerV2M2(input);

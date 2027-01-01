@@ -1,0 +1,137 @@
+{
+  "version": "M42A3_IMAGE_LINT_AUDIT_V1",
+  "files": [
+    {
+      "file": "apps/web/src/app/admin/news/page.tsx",
+      "images": 1,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/app/admin/prices/policies/input/page.tsx",
+      "images": 1,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-policy-batch-grid.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-price-batch-grid.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-price-filters.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-product-combobox.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-product-filters.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-product-specs-editor.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-sidebar.tsx",
+      "images": 3,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/admin-spec-dropdown.tsx",
+      "images": 3,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/comparison-vehicle-selector.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/current-model-cards.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/read-only-commercial-policies.tsx",
+      "images": 4,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/read-only-price-list.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/technical-sheet-actions.tsx",
+      "images": 3,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/admin/technical-spec-category-table.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/carboot-back-link.tsx",
+      "images": 1,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/comparison-pdf-actions.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/comparison-value-cell.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/seller-model-picker.tsx",
+      "images": 1,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/user-menu.tsx",
+      "images": 2,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    },
+    {
+      "file": "apps/web/src/components/vehicle-selection.tsx",
+      "images": 1,
+      "optimization": "unoptimized; no server image proxy or remote-host expansion",
+      "geometry": "existing CSS dimensions retained"
+    }
+  ]
+}

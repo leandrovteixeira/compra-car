@@ -92,10 +92,10 @@ describe('Sprint 14G mobile and installable web app foundation', () => {
       width: 1134,
     });
     for (const [path, size] of [
-      ['../public/icons/neutral-192.png', 192],
-      ['../public/icons/neutral-512.png', 512],
-      ['../public/icons/neutral-maskable-512.png', 512],
-      ['../public/icons/neutral-apple-touch.png', 180],
+      ['../public/icons/icon-192.png', 192],
+      ['../public/icons/icon-512.png', 512],
+      ['../public/icons/icon-maskable-512.png', 512],
+      ['../public/icons/apple-touch-icon.png', 180],
       ['../src/app/icon.png', 512],
     ] as const) {
       expect(pngProperties(path)).toEqual({
@@ -122,17 +122,21 @@ describe('Sprint 14G mobile and installable web app foundation', () => {
 
   it('keeps horizontal overflow local and provides rational mobile reflow', () => {
     const css = source('../src/app/globals.css');
-    const comparison = source('../src/components/comparison-table.tsx');
+    const comparison =
+      source('../src/components/comparison-table.tsx') +
+      source('../src/components/comparison-scroll-region.tsx');
     const products = source('../src/components/admin/admin-product-list.tsx');
     const prices = source('../src/components/admin/admin-price-list.tsx');
     const specs = source('../src/components/admin/admin-product-specs-editor.tsx');
 
     expect(css).toContain('html {\n  overflow-x: hidden;');
     expect(comparison).toContain('comparison-scroll');
-    expect(comparison).toContain('overflow-auto overscroll-contain');
-    expect(products).toContain('admin-catalog-table-scroll overflow-x-auto');
-    expect(prices).toContain('admin-pricing-table-scroll overflow-auto');
-    expect(specs).toContain('admin-specs-field-grid');
+    expect(comparison).toContain('overflow-x-auto');
+    expect(products).toContain(
+      'admin-catalog-table-scroll min-w-0 w-full overflow-auto [scrollbar-gutter:stable]',
+    );
+    expect(prices).toContain('admin-pricing-table-scroll hidden overflow-auto lg:block');
+    expect(specs).toContain('grid-cols-[minmax(0,56fr)_minmax(0,32fr)_minmax(5rem,12fr)]');
     expect(css).toMatch(/@media \(min-width: 64rem\)[\s\S]*admin-specs-field-grid/);
   });
 
@@ -143,10 +147,10 @@ describe('Sprint 14G mobile and installable web app foundation', () => {
     const switcher = source('../src/components/context-switcher.tsx');
     const userMenu = source('../src/components/user-menu.tsx');
 
-    expect(topbar).toContain('grid-cols-[auto_minmax(0,1fr)_auto_auto]');
+    expect(topbar).toContain('flex h-full w-full max-w-[100rem]');
     expect(brand).toContain('touch-target');
     expect(switcher).toContain('touch-target');
-    expect(userMenu).toContain('touch-target-square');
+    expect(userMenu).toContain('touch-target');
     expect(css).toMatch(/@media \(pointer: coarse\)[\s\S]*button,[\s\S]*summary,/);
     expect(css).toMatch(/@media \(pointer: coarse\)[\s\S]*\.touch-target/);
     expect(css).toMatch(/@media \(max-width: 39\.999rem\)[\s\S]*font-size: 1rem/);

@@ -24,10 +24,10 @@ export async function executeAdminProductDuplication(
   dependencies: DuplicateAdminProductDependencies,
 ): Promise<CreateAdministrativeVehicleActionStateDto> {
   await dependencies.authorize();
-  const repository = dependencies.createRepository();
   const values = readAdministrativeVehicleForm(formData);
 
   try {
+    const repository = dependencies.createRepository();
     const result = await new DuplicateAdministrativeVehicle(repository).execute(
       sourceProductId,
       toAdministrativeVehicleInput(values),

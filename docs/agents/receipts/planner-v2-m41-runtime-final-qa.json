@@ -1,0 +1,661 @@
+{
+  "projectId": "shfsjyjxmgwnlexmdkcs",
+  "runtime": [
+    {
+      "receipt": {
+        "at": "2026-12-31T20:34:38.448543+00:00",
+        "worker": {
+          "boot_at": "2026-12-31T19:54:48.996+00:00",
+          "commit_sha": "3a3a020cf121a3e7381c645aa7a22ecd771f19ac",
+          "disabled_at": null,
+          "capabilities": [
+            "RUNTIME_ADMISSION_V1",
+            "RUNTIME_SPEC_V1",
+            "RUNTIME_FAILURE_V1",
+            "ENTITY_SOURCE_RESEARCH_V1",
+            "WATCHER_FLIGHT_V1"
+          ],
+          "last_seen_at": "2026-12-31T20:34:37.588846+00:00"
+        },
+        "aclMatch": true,
+        "authority": {
+          "epoch": 1,
+          "protocol": "PLANNER_AUTHORITY_V1",
+          "revision": 1,
+          "authority": "V1",
+          "singleton": true,
+          "changed_at": "2026-12-31T19:01:22.417871+00:00"
+        },
+        "entryRoots": 93,
+        "transitions": 0,
+        "newProviderJobs": 0,
+        "rootHashesMatch": true,
+        "settlementRoots": 1
+      }
+    }
+  ],
+  "entityRollback": [
+    {
+      "receipt": {
+        "brand": "Volkswagen",
+        "model": "Taos",
+        "costUsd": 0,
+        "providerCalls": 0,
+        "contextVerified": true,
+        "rollbackRequired": true,
+        "checkpointRecorded": true,
+        "operationalDispatch": false,
+        "identityMutationRejected": true
+      }
+    }
+  ],
+  "rootRollback": [
+    {
+      "receipt": {
+        "paidCalls": 0,
+        "epochInside": 2,
+        "aclUnchanged": true,
+        "guardedRoots": 94,
+        "definitionsMatch": true,
+        "staleSchedulerDenied": true,
+        "staleFlightPollDenied": true,
+        "stalePlannerClaimDenied": true,
+        "staleWatcherClaimDenied": true,
+        "staleConsumerLeaseDenied": true
+      }
+    }
+  ],
+  "functions": [
+    {
+      "signature": "agent_spend_reserve(text,text,numeric)",
+      "before": "ea7efdb02b2709c40560bc605360905b",
+      "after": "e754f7a1c8b3656e6503914c9f18f990",
+      "aclPreserved": true
+    },
+    {
+      "signature": "agent_spend_reserve_remaining(text,text,numeric)",
+      "before": "f2e1e23d44180c230e02705028a47f72",
+      "after": "4f78fcd17fd684f017bdf4c408fdfcf3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+      "before": "5bc8073b704ff2c393496d6962872c65",
+      "after": "4297ebea87831367149725f1749d0532",
+      "aclPreserved": true
+    },
+    {
+      "signature": "apply_catalog_mmvs(uuid,uuid,jsonb,text)",
+      "before": "70b222793b595bf29c601766b39115f6",
+      "after": "5492c8b4b1dc0be79a39bfcb80999ca3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "claim_next_agent_job()",
+      "before": "d8433699dfcf8072467e1fbbf5709536",
+      "after": "0e11f0b95b07fe5f96b676f6f5728064",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_brand_connector_job(text,text,uuid)",
+      "before": "8db02446a110cba8a8d0bc578e1d55cb",
+      "after": "da930e5c7fa42f352109cbb2efee548d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_mmv_discovery_job(text,boolean,text,uuid)",
+      "before": "19fc44e7cf1b04178afb50b897ccb43a",
+      "after": "bdf1b241b2eb2bfb979172fa4221c3f2",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_price_agent_ai_job(text,uuid)",
+      "before": "400257ba9f71de24ae9bf3110c1eecd3",
+      "after": "78a50892b21060dc42f2c1e23d320ff4",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_price_agent_job(text,uuid,text)",
+      "before": "d23e0614c18fd65d8d101da8d59b1671",
+      "after": "c6e272c7fb0106446f1af047a23f553d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_price_intelligence_job(text,uuid)",
+      "before": "0f4f558faa6e5fe4cff9a8baac2eea71",
+      "after": "4445564140a3b70d83eb05f6b80d837d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "enqueue_source_monitor_job(text,uuid)",
+      "before": "d25bc783a4f384f8d9dc326941f32b2b",
+      "after": "f3f7aa5ab6715c1100751749fb12fd8d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_actionable_prev_reconcile(qa_execution_policy_revisions)",
+      "before": "2003e383a95c4c195db93f3157b36618",
+      "after": "3e8b81fb47346f0311d55af07c83b1f7",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_actionable_prev_source_context(uuid,timestamp with time zone)",
+      "before": "2489b10bd903e4392987be69463af3c7",
+      "after": "9fce9d25a2c910a246ab0b1b7b59b4fe",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_actionable_prev_source_plan(qa_execution_policy_revisions)",
+      "before": "3820228a29b187b2172fe2fd0adb098e",
+      "after": "ada29aa3f99f40d1687959585ce742f3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_agent_spend_admit_job(uuid,text,text,numeric)",
+      "before": "f353e9105512a29fdaa704eb7a93a436",
+      "after": "132055206562dca581a03d702f479cb2",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+      "before": "917615fd34b612674ce29133f2659c44",
+      "after": "80d6e6cc91b5b4fdbc492e53f5a68369",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_canonical_identity_tick(qa_execution_policy_revisions)",
+      "before": "e15fad7e693ec6f7d7a64715690e9b16",
+      "after": "39165252d5e0d2f127f24626f7903db9",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "b15bf6aa89dc61186913773d254f311e",
+      "after": "437886c45452bbcb3db89a6b0c2a9369",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+      "before": "5353165b06768008e9322945b7cc8d40",
+      "after": "451a23b45f67b73d3e2efa2ac5485cf3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_enqueue_due_mmv_launch_checks(integer)",
+      "before": "9ec644f2c9156670d6a4ac84cfdf918b",
+      "after": "4f78f0e8a0cffb7ab97ec57ab5d4bfa7",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+      "before": "ab24b0baa09363b5f86c5b72a231481a",
+      "after": "6da98489210d4385e2179d2be1beaac2",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+      "before": "89de91d1b7037b4ad36c57df5d10d5b0",
+      "after": "644fb2d2e86145b7098656b83d251609",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "before": "2bffeba9c9b8ac98322a48e4f4d7cb25",
+      "after": "1f29ba629fbdcb2f3782f79bd17bdb72",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_my_prev_other_admission(qa_execution_policy_revisions)",
+      "before": "4d1ea9f16745db943b9752767803752c",
+      "after": "4c53b0eb61c267eaf8e64a5aef2a48d4",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_my_prev_price_admission(qa_execution_policy_revisions)",
+      "before": "646eed0bf5b4a4cb429aa280dbe71f28",
+      "after": "98c8096934c06f2cb1ed9b4b34aee86d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_my_prev_price_preflight(qa_execution_policy_revisions,text)",
+      "before": "6f7c28a7eb2d5ba44cbeae3ddb9aa426",
+      "after": "114ba30b7315442c09aa6fa89c458548",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_my_prev_spec_preflight(qa_execution_policy_revisions,text)",
+      "before": "de0577f4ac748a5582082fe8fcf8893b",
+      "after": "7f3c622d7fc91192c3d7767e1d4cf998",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_planner_v2_m3_snapshot()",
+      "before": "46db1b26a0e45cd5aec0c3a4a3d999d0",
+      "after": "39dd267a647160647ebbb7c9dd6ad81b",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+      "before": "61c25e59874f8e33bdecf8a7b793912b",
+      "after": "24622fe278f0b986a5237002350c439b",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_price_my_next_admission(qa_execution_policy_revisions,text)",
+      "before": "a825c19a7e6581b24a2ef053c386a04b",
+      "after": "5f2cc6020958fe3bb762664708d187a4",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "04df379345d819e0e53bc6faec507a82",
+      "after": "40be045e41532bc342a6889d0f5adc54",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_request_fipe_investigation(bigint,text,uuid)",
+      "before": "3a2a7b1f2a2b0ba83ccd30637953ae50",
+      "after": "3f2d39a1ddf60bd6d6c1d149db504f05",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_request_fipe_with_reference(bigint,text,uuid,text)",
+      "before": "d5eec4d055162c6b59ea7fabce865b33",
+      "after": "90da4a952347ee44f5b65037b4003d3b",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+      "before": "5b8fccf25543dd710d57d1fc36e595a8",
+      "after": "6760b9be20365641a3d0206acf8b639c",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_review_readiness_tick(qa_execution_policy_revisions)",
+      "before": "1d9fdf8985db890ed285d9927ae43824",
+      "after": "7661cca8dbdb861a1ce235264446be29",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+      "before": "c401b82a03dc5892716d233bec4b4382",
+      "after": "e479b9a1840078c76656559ef79c9e4e",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_job_contract(qa_execution_policy_revisions,agent_jobs)",
+      "before": "03e48e63cce18d05921437d0fe67dc6b",
+      "after": "39f8a66453ef6c164a1299ae295e64b8",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_job_lane(agent_jobs)",
+      "before": "aee42f1890a4fe72b78a7138d1009f85",
+      "after": "4378901b225cc6b01789d5f6476bfedf",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_job_scope(agent_jobs)",
+      "before": "913e893315d664cf59e8e31066657c5c",
+      "after": "ae37e7785806fe9b70e0abf7d17876ad",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "fb9910780b1b215ff3ecde2b0d7fe5a5",
+      "after": "67c871fe152af7aa9d6e6c8982c48298",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "before": "d90a348cb22326cfadd70b448f64dccb",
+      "after": "c2d3647a4c98a81375569fb6c9d14ca3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "edc4276aa83d667edfea94a1614d830b",
+      "after": "d28694a6064f7f223481b5d4fda65411",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "ab710e2f329c2003b379bcc974833917",
+      "after": "0a502425c56790d5548119ba63ef4ae0",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "before": "2af2ec5dd55f31434b42b3681d460e07",
+      "after": "376c097fc1dcb7078c8e4efb7364138d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28h_hour(qa_execution_policy_revisions)",
+      "before": "0d87a364abc77d3d870400de0b1a7506",
+      "after": "71cdcb6d68887370ffe2bc66964a9033",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+      "before": "ab049917635f6699e00854947198aa41",
+      "after": "c90cd866b909e7e3c10c8c697950a125",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "before": "fccb9d98b94d4fc00a84e95f1be957b4",
+      "after": "1186fc108803dbc923ab137a5f8ed279",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_claim_next_agent_job()",
+      "before": "62327f30b419023f4def2606685b070c",
+      "after": "23d440dd130f68d1d1e881e3c1333544",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "7a84aaeceae41d44ce26edf44b93e5df",
+      "after": "531318f27dae2e37a50cceac9e2833e4",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "before": "439d579a8de4a210413913be86837ff2",
+      "after": "3bb0cc241b83715fb6c04e49516dcead",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "87a5b40270f82bc29f14dd6129d67717",
+      "after": "95151fa7c69fe085e67f003dae89db37",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "before": "14c42923fbb64e59aba3641b319c849f",
+      "after": "0e4ac111140963836b61b9d8b25700bc",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "3c9e4232599491efbbc569a9b0168565",
+      "after": "cb1226b58092efaefaeafe88dcd0f71c",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "before": "90baff97451200f1dde4c7684ec520ef",
+      "after": "ed41162b246868ccc91aea245c1c5590",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "before": "6ba6769f660da8ffc0611a645f7b8bb2",
+      "after": "4bcc0ff8f6fa6f95537674728610d229",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "before": "2de918987a798722f666ff3d15c0f967",
+      "after": "9be498413918c26f51d58db300f227aa",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28h_hour(qa_execution_policy_revisions)",
+      "before": "683b001902ca3da3df151fd5b584dde0",
+      "after": "5ec1d6ccd34f20ef28d88cf09a83b437",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+      "before": "da292d12aea34891c77b10b304188abc",
+      "after": "50c78fb7febd7adac2276c80fef8b009",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28j_expand(qa_execution_policy_revisions)",
+      "before": "14993ff087e1093e6b4dc4428fdf7b21",
+      "after": "2bdfbd445cde1c7a4308ce013d5252d0",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "before": "839ac1f03f74decd92b8acd462bcc67f",
+      "after": "981c8940ef2ee822121db490f5028bd7",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_recover_stale()",
+      "before": "56a4e29fc91b7ec50c5f92c248fd907d",
+      "after": "0ad4267e798d7d5eb11c71dd2d254067",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_spec_context(uuid,timestamp with time zone)",
+      "before": "e5a5572b03c3a369b7ba2876e4a1781a",
+      "after": "b25e907228d731ac2b69600d6992573d",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+      "before": "f568bfaa090330a90011606e3a739706",
+      "after": "71830f0d707a6207d3049dbf78d79484",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_runtime_spec_preflight(qa_execution_policy_revisions,text)",
+      "before": "06a197a09000e720755c3fe5c81e1a17",
+      "after": "7ecb8083be53191758cf51fb53699c10",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+      "before": "232999b2bb2b897ffe9ae05f2a77d4f9",
+      "after": "28ec73b94373d484b84e91c391455705",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_advance_price_batch(qa_execution_policy_revisions)",
+      "before": "82dd973e8ccba6f2141eb9ddd281a63a",
+      "after": "6e6b985949534fb4dae56174120e6faf",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_authorize_request(uuid,bigint,text,numeric)",
+      "before": "991620732bdf383de5246e774e12e6ba",
+      "after": "59e9050bb0de48d4f0129d49a50aa213",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_flight_poll()",
+      "before": "c3b8fce416ed991ec3a18d22912982b5",
+      "after": "74256454f1529c7fdff5cc18ace5dc89",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_flight_reserve(uuid,timestamp with time zone)",
+      "before": "c7678665b56f9b376a77a29a97695110",
+      "after": "d3734d89c687f799d6f8ac14f6dadcc7",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_gate_openai_send(text,uuid,text,text,boolean)",
+      "before": "8080e5ca5b18aeb5233f1439c648cf33",
+      "after": "50d0715f21cebd47f09f8d5216afbdd5",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_paid_plan(qa_execution_policy_revisions)",
+      "before": "f48defeb3cb349ff1eee0d9741678de9",
+      "after": "39dfbc960b189ff36ecb4fbae5e65a99",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28_permit_price(uuid,bigint,uuid,text)",
+      "before": "be0197783104c650653a9090cb4551ce",
+      "after": "d97aef037b0668b1c994ff40035d6cb6",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "before": "15d750aa535275a36060a9e9ccaa7334",
+      "after": "7ca1753a140e9e35fb2f6402a9e1f6e3",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28b_reassess_completed_job(uuid)",
+      "before": "5626de4fb61aa42fe37c21bff029485e",
+      "after": "0c535b2464885904019c564e98b1f235",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28e_ford_price(qa_execution_policy_revisions)",
+      "before": "093443a0bfc9df0549fac399cf5f903f",
+      "after": "6e384631954719e7332cc9ceef038a2a",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28e_recover_brand(timestamp with time zone)",
+      "before": "702ac32244137b3b5209a4ef30c57bf6",
+      "after": "b4e761d6e755e1b7936295dd4035e7bd",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28e_tick(qa_execution_policy_revisions)",
+      "before": "81ea02edba6e5be625381c344345e241",
+      "after": "8d55e3709b0b19d7928c93cbac47d779",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28e_verified_specs(qa_execution_policy_revisions)",
+      "before": "7764c4222d21748fe52d48d408cc1208",
+      "after": "c09e449d7853a3527dd14cd6fbf2b59a",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28f_plan(qa_execution_policy_revisions)",
+      "before": "bac84a18bd1e6b581dbe7547bef4bea6",
+      "after": "10d8e3bd705d04d4ba259546456f0a93",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "before": "a05992137b0b117c356fc6f38c2a08f9",
+      "after": "f1d5ba86c5cf4064ba39c6b9481d58e8",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+      "before": "661c0d67f983f29feec720a16f336ec0",
+      "after": "15079cd8840383b556fa2a39d3433549",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28h_fallback(qa_execution_policy_revisions,products,text)",
+      "before": "306332458c4b0e22fef82d0cfd5ee706",
+      "after": "5f76d3deebe611c1d2d40a4c24d5cf0c",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "before": "5b4639798b4bf7cdb89785e7b85e5b8e",
+      "after": "c6a81051948b1e6df1a3b1153c4f75d8",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28h_hour(qa_execution_policy_revisions)",
+      "before": "9e7874bd75aa0bfc39e3573fbeecf785",
+      "after": "71b09b63673a10c2bf921042d15a3c22",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+      "before": "30cb31da677e7dbdbbc709e058d5e662",
+      "after": "793be137c9b5fbc8b6421dffa81777c8",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28j_expand(qa_execution_policy_revisions)",
+      "before": "47e4627c56c12f88526c921002e26af6",
+      "after": "b70946544a8e9936f1336e88d5e20842",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "before": "01c803b59fe923f4c062d006bb426d45",
+      "after": "19dea2ef51c1ed3da2b27df4ae92c845",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_watcher_flight_plan(qa_execution_policy_revisions)",
+      "before": "267106b224302ad33950e0c07d1fe0d1",
+      "after": "f94859a5f2371c51cd5a46609b80d5c0",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_watcher_schedule_tick()",
+      "before": "cc82012cf5d236efb0a02bf19d40fc83",
+      "after": "4665e7f3047b580a88bd6c2eabaf3dc6",
+      "aclPreserved": true
+    },
+    {
+      "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+      "before": "dafa6633f008e37c068a48008d5cf450",
+      "after": "b63645f3e290aadb7d38d884bc48c644",
+      "aclPreserved": true
+    },
+    {
+      "signature": "s26_complete_matching_mmv_handoffs()",
+      "before": "fdb8efea02a5b48d84bbffa7b7ee3e86",
+      "after": "cec1077c2c1d02470e538047a5ec43c0",
+      "aclPreserved": true
+    },
+    {
+      "signature": "s26_enqueue_model_year_handoffs()",
+      "before": "2648a0318992dc3c76d5b622af5d61cf",
+      "after": "12a88c48d7792ac8a41e39d2559a13e2",
+      "aclPreserved": true
+    },
+    {
+      "signature": "s27e_enqueue_approved_alias_finding()",
+      "before": "9986d92df87b420815c4d5717f2f7643",
+      "after": "fa9bd4011bf49398f215a6864917ee3e",
+      "aclPreserved": true
+    },
+    {
+      "signature": "s27f_enqueue_source_validity_approved()",
+      "before": "3e9ca0a8cdf8c08da51ab91dec01e93f",
+      "after": "bb490951f0ba28da217223c927ed2112",
+      "aclPreserved": true
+    },
+    {
+      "signature": "watcher_claim_schedule_job()",
+      "before": "3972ed496077ee15627625c9904fa959",
+      "after": "b127f20f69969f77d437d7354129fa9c",
+      "aclPreserved": true
+    },
+    {
+      "signature": "watcher_claim_source(text,text,integer)",
+      "before": "fb7f87011ac06e87c9cf1d60bb978360",
+      "after": "50c8313a946526141605c2d751ceff58",
+      "aclPreserved": true
+    },
+    {
+      "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+      "before": "3853d074998ce35ccbec8d863bf37aeb",
+      "after": "1a2670d9566dea06877fd9c6c9f6eb7c",
+      "aclPreserved": true
+    }
+  ],
+  "frontier": [
+    {
+      "receipt": {
+        "pending": 45,
+        "consumed": 0,
+        "frontierPending": 0
+      }
+    }
+  ]
+}

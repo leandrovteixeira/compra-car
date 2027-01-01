@@ -1,13 +1,10 @@
 'use client';
+import Image from 'next/image';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export function TechnicalSheetActions({
-  backHref = '/admin/ver-ficha-tecnica',
-}: {
-  readonly backHref?: string;
-}) {
+export function TechnicalSheetActions() {
   const router = useRouter();
   const [sharing, setSharing] = useState(false);
   async function share() {
@@ -31,10 +28,19 @@ export function TechnicalSheetActions({
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 py-3 print:hidden">
       <button
         type="button"
-        onClick={() => router.push(backHref)}
+        onClick={() => router.push('/admin/ver-ficha-tecnica')}
         className="cc-outline-icon-action"
       >
-        <img src="/carboot/back.svg" alt="" aria-hidden="true" className="size-4 object-contain" />
+        <Image
+          unoptimized
+          loading="eager"
+          width={16}
+          height={16}
+          src="/carboot/back.svg"
+          alt=""
+          aria-hidden="true"
+          className="size-4 object-contain"
+        />
         Voltar aos modelos
       </button>
       <div className="flex items-center gap-2">
@@ -44,7 +50,11 @@ export function TechnicalSheetActions({
           title="Abrir impressão do navegador; selecione Salvar como PDF"
           className="cc-outline-icon-action"
         >
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
             src="/carboot/download.svg"
             alt=""
             aria-hidden="true"
@@ -58,7 +68,11 @@ export function TechnicalSheetActions({
           disabled={sharing}
           className="cc-outline-icon-action"
         >
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
             src="/carboot/share.svg"
             alt=""
             aria-hidden="true"

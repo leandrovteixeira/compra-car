@@ -1,0 +1,752 @@
+{
+  "version": "PLANNER_V2_M2_QA_VERIFICATION_V1",
+  "before": {
+    "jobs": 1221,
+    "time": "2026-12-31T13:47:07.918455+00:00",
+    "unknown": 16,
+    "newSchema": null,
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86
+  },
+  "after": {
+    "jobs": 1222,
+    "time": "2026-12-31T14:39:42.176597+00:00",
+    "outbox": 26,
+    "sources": [
+      {
+        "mode": "GENERIC",
+        "table": "agent_cost_policies",
+        "enabled": true,
+        "dimension": "POLICY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_decision_events",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_dependency_edges",
+        "enabled": true,
+        "dimension": "DEPENDENCY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_dependency_events",
+        "enabled": true,
+        "dimension": "DEPENDENCY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_dependency_nodes",
+        "enabled": true,
+        "dimension": "DEPENDENCY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_evidence",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_findings",
+        "enabled": true,
+        "dimension": "FINDING",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_fipe_mapping_candidates",
+        "enabled": true,
+        "dimension": "FIPE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_fipe_model_year_candidates",
+        "enabled": true,
+        "dimension": "MY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_fipe_valuation_history",
+        "enabled": true,
+        "dimension": "FIPE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_handoff_tasks",
+        "enabled": true,
+        "dimension": "HANDOFF",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_jobs",
+        "enabled": true,
+        "dimension": "ATTEMPT",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_mmv_identity_reviews",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_mmv_launch_watch",
+        "enabled": true,
+        "dimension": "POLICY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_operator_mmv_links",
+        "enabled": true,
+        "dimension": "IDENTITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_operator_spec_value_bindings",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_pbev_source_observations",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_price_observations",
+        "enabled": true,
+        "dimension": "PRICE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_review_cases",
+        "enabled": true,
+        "dimension": "REVIEW",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_reviews",
+        "enabled": true,
+        "dimension": "REVIEW",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_runs",
+        "enabled": true,
+        "dimension": "OUTCOME",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_source_change_events",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "SNAPSHOT",
+        "table": "agent_source_snapshots",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_alias_auto_applications",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_carryover_applications",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_coverage",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_documents",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_observations",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_selected_values",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_source_validities",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_source_validity_decisions",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spec_validity_changes",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "agent_spend_reservations",
+        "enabled": true,
+        "dimension": "FINANCIAL_EXPOSURE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "brand_aliases",
+        "enabled": true,
+        "dimension": "IDENTITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "brand_connector_targets",
+        "enabled": true,
+        "dimension": "SOURCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "brand_connectors",
+        "enabled": true,
+        "dimension": "SOURCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "brand_identities",
+        "enabled": true,
+        "dimension": "BRAND",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "catalog_mmv_fipe_mappings",
+        "enabled": true,
+        "dimension": "FIPE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "catalog_mmv_model_years",
+        "enabled": true,
+        "dimension": "MY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "catalog_mmvs",
+        "enabled": true,
+        "dimension": "MMV",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "catalog_models",
+        "enabled": true,
+        "dimension": "MM",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "mmv_aliases",
+        "enabled": true,
+        "dimension": "IDENTITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "price_identity_reconciliation_cache",
+        "enabled": true,
+        "dimension": "PRICE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "product_public_prices",
+        "enabled": true,
+        "dimension": "PRICE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "product_specs",
+        "enabled": true,
+        "dimension": "SPEC",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "products",
+        "enabled": true,
+        "dimension": "PRODUCT",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_budget_policy",
+        "enabled": true,
+        "dimension": "POLICY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_canonical_identity_events",
+        "enabled": true,
+        "dimension": "IDENTITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_canonical_model_aliases",
+        "enabled": true,
+        "dimension": "IDENTITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "ARTIFACT",
+        "table": "qa_commercial_artifacts",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_commercial_evidence",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_commercial_price_proofs",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_execution_policy_revisions",
+        "enabled": true,
+        "dimension": "POLICY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_mmv_resolution_decisions",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_price_my_events",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_price_my_state",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_review_archive_batches",
+        "enabled": true,
+        "dimension": "REVIEW",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_review_archive_entries",
+        "enabled": true,
+        "dimension": "REVIEW",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_review_readiness",
+        "enabled": true,
+        "dimension": "ACTIONABILITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_runtime_identity_exclusions",
+        "enabled": true,
+        "dimension": "FIPE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_runtime_job_state",
+        "enabled": true,
+        "dimension": "RETRY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "WORKER",
+        "table": "qa_runtime_worker_capabilities",
+        "enabled": true,
+        "dimension": "CAPABILITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "WINDOW",
+        "table": "qa_s28e_windows",
+        "enabled": true,
+        "dimension": "SCHEDULE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "qa_supervised_price_permits",
+        "enabled": true,
+        "dimension": "POLICY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_constraint_groups",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_constraint_members",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_extraction_rules",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_field_aliases",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_scale_families",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_scale_family_options",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "spec_scale_option_aliases",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "specs",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "unit_conversions",
+        "enabled": true,
+        "dimension": "SPEC_DICTIONARY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_ai_revision_jobs",
+        "enabled": true,
+        "dimension": "WATCHER",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_article_images",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_article_revisions",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_articles",
+        "enabled": true,
+        "dimension": "WATCHER",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_candidate_evidence",
+        "enabled": true,
+        "dimension": "EVIDENCE",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_candidates",
+        "enabled": true,
+        "dimension": "OPPORTUNITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_feed_items",
+        "enabled": true,
+        "dimension": "WATCHER",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_hints",
+        "enabled": true,
+        "dimension": "OPPORTUNITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_intelligence_candidates",
+        "enabled": true,
+        "dimension": "OPPORTUNITY",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_intelligence_receipts",
+        "enabled": true,
+        "dimension": "OUTCOME",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_intelligence_reviews",
+        "enabled": true,
+        "dimension": "DECISION",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_intelligence_units",
+        "enabled": true,
+        "dimension": "WATCHER",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_schedule_jobs",
+        "enabled": true,
+        "dimension": "WATCHER",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "WATCHER_SOURCE",
+        "table": "watcher_source_state",
+        "enabled": true,
+        "dimension": "SOURCE_HEALTH",
+        "triggerEnabled": true
+      },
+      {
+        "mode": "GENERIC",
+        "table": "watcher_sources",
+        "enabled": true,
+        "dimension": "SOURCE",
+        "triggerEnabled": true
+      }
+    ],
+    "unknown": 16,
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "probeReceipts": 1,
+    "primaryPending": [
+      {
+        "origin": "TRANSACTIONAL_TRIGGER",
+        "event_id": "0e0198cd-e081-43c3-bb5d-21091c00de33",
+        "actor_ref": null,
+        "operation": "INSERT",
+        "entity_key": "[\"BR\", \"*\", \"SOURCE_OPPORTUNITY\", \"qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"]",
+        "entity_ref": {
+          "id": "qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67",
+          "kind": "SOURCE_OPPORTUNITY",
+          "brand": "*",
+          "market": "BR"
+        },
+        "new_digest": "f19baa8cfd2039ccf71369e4fc25f20999e6c5b56073d4143719d8dcf8ea7102",
+        "source_key": "{\"job_id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+        "occurred_at": "2026-12-31T14:29:20.616518+00:00",
+        "source_table": "qa_runtime_job_state",
+        "current_scope": {
+          "id": "qa_runtime_job_state:f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67",
+          "kind": "SOURCE_OPPORTUNITY",
+          "brand": "*",
+          "mmvId": null,
+          "market": "BR",
+          "modelId": null,
+          "findingId": null,
+          "modelYear": null,
+          "reviewCaseId": null
+        },
+        "correlation_id": "571427",
+        "previous_scope": null,
+        "transaction_id": "571427",
+        "entity_revision": 1,
+        "previous_digest": null,
+        "contract_version": "FACT_CHANGE_V1",
+        "new_fact_version": "c32d3f8b038b152acd7ce52b53943393a1856fb5e6acebc6c2eb98156bc1458e",
+        "changed_dimensions": [
+          "RETRY"
+        ],
+        "previous_fact_version": "GENESIS"
+      },
+      {
+        "origin": "TRANSACTIONAL_TRIGGER",
+        "event_id": "4c9d07b0-97cc-4448-bbff-3c756b2ecc7b",
+        "actor_ref": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+        "operation": "INSERT",
+        "entity_key": "[\"BR\", \"GWM\", \"BRAND\", \"GWM\"]",
+        "entity_ref": {
+          "id": "GWM",
+          "kind": "BRAND",
+          "brand": "GWM",
+          "market": "BR"
+        },
+        "new_digest": "f508702bde2244a2ca4f207e51e0a47ba8a30f5c8d7d04c7891105a3f3fcd082",
+        "source_key": "{\"id\": \"f35bcd0f-fab9-4d8b-835a-e5b78ec4ef67\"}",
+        "occurred_at": "2026-12-31T14:29:20.616518+00:00",
+        "source_table": "agent_jobs",
+        "current_scope": {
+          "id": "GWM",
+          "kind": "BRAND",
+          "brand": "GWM",
+          "mmvId": null,
+          "market": "BR",
+          "modelId": null,
+          "findingId": null,
+          "modelYear": null,
+          "reviewCaseId": null
+        },
+        "correlation_id": "571427",
+        "previous_scope": null,
+        "transaction_id": "571427",
+        "entity_revision": 4,
+        "previous_digest": null,
+        "contract_version": "FACT_CHANGE_V1",
+        "new_fact_version": "2d0ab7e769c64aa35c857d45110d2245cb4841786f91af44c412f32524077984",
+        "changed_dimensions": [
+          "ATTEMPT"
+        ],
+        "previous_fact_version": "24c768b675c4851577b5b8c362396a35f5ccb33a0c18dfc12436188a6ef51829"
+      }
+    ],
+    "primaryReceipts": 15
+  },
+  "originalFunctionsCompared": 536,
+  "originalFunctionsChanged": [],
+  "performance": {
+    "initialBulkReadMs": 118255.289,
+    "boundedReadMs": 405.577,
+    "rollbackFiveBrandsMs": 154.939
+  },
+  "migrations": [
+    {
+      "version": "20261231134715",
+      "name": "qa_planner_v2_m2_outbox"
+    },
+    {
+      "version": "20261231134720",
+      "name": "qa_planner_v2_m2_read_compatibility"
+    },
+    {
+      "version": "20261231135959",
+      "name": "qa_planner_v2_m2_semantic_baseline"
+    },
+    {
+      "version": "20261231142054",
+      "name": "qa_planner_v2_m2_bounded_read_context"
+    }
+  ],
+  "security": {
+    "newScopedWarnings": 0,
+    "newScopedInfo": "RLS enabled without policies on private, deny-by-default metadata tables; service access only through explicit RPC grants."
+  }
+}

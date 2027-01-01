@@ -1,0 +1,12 @@
+{
+  "scope": "bootsy_planner_v2",
+  "advisors": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 15,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    }
+  ],
+  "access": "service-only RPC; no direct private schema access; original 540 public functions unchanged"
+}

@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 
 import Link from 'next/link';
 
@@ -50,7 +51,11 @@ export function AdminPriceFilters({ values }: AdminPriceFiltersProps) {
       {pending && <ComparisonLoadingOverlay />}
       <div className="grid grid-cols-[minmax(0,1fr)_2.5rem] items-end gap-2 lg:grid-cols-[minmax(15rem,1fr)_10rem_3rem_auto_auto]">
         <label className="relative col-span-2 lg:col-span-1">
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
             src="/carboot/search.svg"
             alt=""
             aria-hidden="true"
@@ -78,6 +83,7 @@ export function AdminPriceFilters({ values }: AdminPriceFiltersProps) {
             onChange={(event) => navigate({ status: event.target.value })}
             value={values.status}
           >
+            <option value="reference">Vigente ou último conhecido</option>
             <option value="current">Vigente</option>
             <option value="expired">Expirado</option>
             <option value="future">Previsto</option>
@@ -95,7 +101,11 @@ export function AdminPriceFilters({ values }: AdminPriceFiltersProps) {
           }}
           type="button"
         >
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
             src="/carboot/close.svg"
             alt=""
             className="size-4 object-contain"

@@ -18,7 +18,8 @@ export interface PlannerV2LedgerItem {
 export interface PlannerV2LedgerMetadata {
   readonly version: 'PLANNER_V2_M3_FRAME_V1';
   readonly mode: 'SHADOW';
-  readonly authority: 'V1';
+  readonly authority: 'V1' | 'V2';
+  readonly epoch?: number;
   readonly executionAuthorized: false;
   readonly capturedAt: string;
   readonly policyVersion: number;

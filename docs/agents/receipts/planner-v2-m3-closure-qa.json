@@ -1,0 +1,76 @@
+{
+  "version": "PLANNER_V2_M3_CLOSURE_V1",
+  "before": {
+    "jobs": 1237,
+    "time": "2026-12-31T16:00:46.02552+00:00",
+    "outbox": 639,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions"
+    ]
+  },
+  "after": {
+    "jobs": 1237,
+    "time": "2026-12-31T16:37:56.074919+00:00",
+    "outbox": 644,
+    "policy": {
+      "hash": "f26160bda3d7b48fdaa3f23a174b2f32",
+      "version": 701
+    },
+    "unknown": 16,
+    "catalogHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "financeHash": "07eb3c323de5b8023a7c610703b945ee",
+    "reservations": 86,
+    "privateTables": [
+      "sources",
+      "entity_clock",
+      "source_state",
+      "outbox",
+      "shadow_receipts",
+      "compatibility_revisions",
+      "ledger_control",
+      "ledger_frames",
+      "ledger_stage",
+      "obligations",
+      "ledger_evaluations",
+      "ledger_projections",
+      "ledger_history",
+      "ledger_event_receipts",
+      "ledger_scope_exemptions"
+    ]
+  },
+  "ledger": {
+    "obligations": 586,
+    "event_receipts": 644,
+    "pending_events": 0
+  },
+  "migrations": [
+    {
+      "version": "20261231161317",
+      "name": "qa_planner_v2_m3_shadow_ledger"
+    },
+    {
+      "version": "20261231161940",
+      "name": "qa_planner_v2_m3_snapshot_boundary"
+    },
+    {
+      "version": "20261231162418",
+      "name": "qa_planner_v2_m3_import_recovery"
+    }
+  ],
+  "authority": "V1",
+  "mode": "SHADOW",
+  "executionAuthorized": false
+}

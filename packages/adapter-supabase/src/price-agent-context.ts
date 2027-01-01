@@ -7,6 +7,7 @@ import {
   type PriceIdentityMapping,
   type PriceSourceSnapshot,
   type PriceAiUsage,
+  type PriceObservation,
 } from '@compra-car/core/agents';
 
 type ProductRow = {
@@ -107,23 +108,31 @@ export class PriceAgentSupabaseCatalogReader implements PriceCatalogReader {
     }
 
     // Historic findings are URL discovery hints, NOT proof of current price.
-    const {data:historical,error:historicalError} = await this.client
-      .from('agent_findings').select('id,subject_key,created_at')
-      .in('subject_key',ids.map(String)).in('finding_type',['NEW_PRICE','PRICE_CHANGE'])
-      .order('created_at',{ascending:false}).limit(1500);
+    const { data: historical, error: historicalError } = await this.client
+      .from('agent_findings')
+      .select('id,subject_key,created_at')
+      .in('subject_key', ids.map(String))
+      .in('finding_type', ['NEW_PRICE', 'PRICE_CHANGE'])
+      .order('created_at', { ascending: false })
+      .limit(1500);
     if (historicalError) throw new Error('PRICE_EVIDENCE_HISTORY_READ_FAILED');
-    const findingProduct = new Map((historical ?? []).map(item => [item.id,String(item.subject_key)]));
-    const officialUrls = new Map<string,Set<string>>();
-    if(findingProduct.size){
-      const {data:evidences,error:evidenceError} = await this.client.from('agent_evidence')
-        .select('finding_id,source_url').in('finding_id',[...findingProduct.keys()]).limit(3000);
-      if(evidenceError) throw new Error('PRICE_EVIDENCE_URL_READ_FAILED');
-      for(const evidence of evidences ?? []){
-        const productId=findingProduct.get(evidence.finding_id);
-        if(!productId)continue;
-        const urls=officialUrls.get(productId) ?? new Set<string>();
-        if(urls.size<8) urls.add(evidence.source_url);
-        officialUrls.set(productId,urls);
+    const findingProduct = new Map(
+      (historical ?? []).map((item) => [item.id, String(item.subject_key)]),
+    );
+    const officialUrls = new Map<string, Set<string>>();
+    if (findingProduct.size) {
+      const { data: evidences, error: evidenceError } = await this.client
+        .from('agent_evidence')
+        .select('finding_id,source_url')
+        .in('finding_id', [...findingProduct.keys()])
+        .limit(3000);
+      if (evidenceError) throw new Error('PRICE_EVIDENCE_URL_READ_FAILED');
+      for (const evidence of evidences ?? []) {
+        const productId = findingProduct.get(evidence.finding_id);
+        if (!productId) continue;
+        const urls = officialUrls.get(productId) ?? new Set<string>();
+        if (urls.size < 8) urls.add(evidence.source_url);
+        officialUrls.set(productId, urls);
       }
     }
 
@@ -153,7 +162,6 @@ export class PriceAgentSupabaseCatalogReader implements PriceCatalogReader {
   }
 }
 
-
 function comparableSourceUrl(value: string): string | null {
   try {
     const url = new URL(value);
@@ -177,15 +185,27 @@ export class PriceAgentSupabaseTelemetry {
 
   /** Existing job JSON holds safe receipts and a frozen, redacted bundle for local-only recovery. */
   async persistJobExecution(jobId: string, claimedAt: string, input: Record<string, unknown>) {
-    const {data,error} = await this.client.from('agent_jobs').update({input})
-      .eq('id',jobId).eq('status','RUNNING').eq('claimed_at',claimedAt).select('id');
+    const { data, error } = await this.client
+      .from('agent_jobs')
+      .update({ input })
+      .eq('id', jobId)
+      .eq('status', 'RUNNING')
+      .eq('claimed_at', claimedAt)
+      .select('id');
     if (error || data?.length !== 1) throw new Error('PRICE_EXECUTION_RECEIPT_WRITE_FAILED');
   }
   async persistCurrentJobDiagnostic(jobId: string, diagnostic: Record<string, unknown>) {
-    const {data,error} = await this.client.from('agent_jobs').select('input,claimed_at')
-      .eq('id',jobId).eq('status','RUNNING').single();
+    const { data, error } = await this.client
+      .from('agent_jobs')
+      .select('input,claimed_at')
+      .eq('id', jobId)
+      .eq('status', 'RUNNING')
+      .single();
     if (error || !data?.claimed_at) throw new Error('PRICE_EXECUTION_RECEIPT_WRITE_FAILED');
-    await this.persistJobExecution(jobId,data.claimed_at,{...data.input,executionDiagnostic:diagnostic});
+    await this.persistJobExecution(jobId, data.claimed_at, {
+      ...data.input,
+      executionDiagnostic: diagnostic,
+    });
   }
 
   async persistMappings(
@@ -203,8 +223,8 @@ export class PriceAgentSupabaseTelemetry {
       const fingerprint =
         sourceKey === null
           ? null
-          : snapshots.find((snapshot) => comparableSourceUrl(snapshot.finalUrl) === sourceKey)
-              ?.contentHash ?? null;
+          : (snapshots.find((snapshot) => comparableSourceUrl(snapshot.finalUrl) === sourceKey)
+              ?.contentHash ?? null);
       const { error } = await this.client.from('price_identity_reconciliation_cache').upsert(
         {
           market,
@@ -228,29 +248,37 @@ export class PriceAgentSupabaseTelemetry {
     }
   }
 
-
   /** Append observed results without changing published MSRP or approvals. */
   async persistPriceObservations(input: {
     runId: string;
     targets: readonly PriceTarget[];
-    observations: readonly import('@compra-car/core/agents').PriceObservation[];
+    observations: readonly PriceObservation[];
   }): Promise<void> {
-    const accepted = new Map<string, import('@compra-car/core/agents').PriceObservation>();
+    const accepted = new Map<string, PriceObservation>();
     for (const item of input.observations) {
       const amount = Number(item.msrpAmount);
-      if (!item.msrpAmount || !Number.isFinite(amount) || amount < 20000 ||
-          amount > 5000000 || item.ambiguityReasons.length ||
-          !item.evidence.length || item.retailBonusAmount === item.msrpAmount) continue;
+      if (
+        !item.msrpAmount ||
+        !Number.isFinite(amount) ||
+        amount < 20000 ||
+        amount > 5000000 ||
+        item.ambiguityReasons.length ||
+        !item.evidence.length ||
+        item.retailBonusAmount === item.msrpAmount
+      )
+        continue;
       if (!accepted.has(item.target.productId)) accepted.set(item.target.productId, item);
     }
-    const productIds = input.targets.map(t => Number(t.productId)).filter(Number.isSafeInteger);
+    const productIds = input.targets.map((t) => Number(t.productId)).filter(Number.isSafeInteger);
     const previous = new Map<string, number>();
     if (productIds.length) {
-      const {data,error} = await this.client.from('agent_price_observations')
+      const { data, error } = await this.client
+        .from('agent_price_observations')
         .select('product_id,source_url,amount_brl,state,observed_at')
-        .in('product_id',productIds)
-        .neq('state','not_found')
-        .order('observed_at',{ascending:false}).limit(3000);
+        .in('product_id', productIds)
+        .neq('state', 'not_found')
+        .order('observed_at', { ascending: false })
+        .limit(3000);
       if (error) throw new Error('PRICE_OBSERVATION_HISTORY_READ_FAILED');
       for (const item of data ?? []) {
         const key = String(item.product_id) + '|' + item.source_url;
@@ -263,10 +291,12 @@ export class PriceAgentSupabaseTelemetry {
       const evidence = observation?.evidence[0];
       const baseline = previous.get(target.productId + '|' + (evidence?.sourceUrl ?? ''));
       const published = target.currentPrice?.money.amount;
-      const state = !observation ? 'not_found'
+      const state = !observation
+        ? 'not_found'
         : (baseline !== undefined && baseline === Number(observation.msrpAmount)) ||
-          (published !== undefined && Number(published) === Number(observation.msrpAmount))
-          ? 'unchanged' : 'new_price';
+            (published !== undefined && Number(published) === Number(observation.msrpAmount))
+          ? 'unchanged'
+          : 'new_price';
       return {
         run_id: input.runId,
         product_id: Number(target.productId),
@@ -282,8 +312,9 @@ export class PriceAgentSupabaseTelemetry {
       };
     });
     if (!rows.length) return;
-    const {error} = await this.client.from('agent_price_observations')
-      .upsert(rows,{onConflict:'run_id,product_id,source_url'});
+    const { error } = await this.client
+      .from('agent_price_observations')
+      .upsert(rows, { onConflict: 'run_id,product_id,source_url' });
     if (error) throw new Error('PRICE_OBSERVATION_JOURNAL_WRITE_FAILED');
   }
 

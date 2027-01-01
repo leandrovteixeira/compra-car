@@ -1,0 +1,55 @@
+{
+  "version": "PLANNER_V2_M41_VALIDATION_V1",
+  "at": "2026-12-31T20:34:31.463Z",
+  "node": "v24.18.0",
+  "declaredNode": "22.x",
+  "directedTypeScriptPassed": 94,
+  "postgresM41Passed": 22,
+  "postgresLedgerRehearsalPassed": 15,
+  "global": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "lint": "FAIL: 7 existing errors",
+    "test": "FAIL: 9 existing core failures; 1746 passed",
+    "format": "FAIL: 399 existing files"
+  },
+  "scoped": {
+    "lint": "PASS",
+    "format": "PASS"
+  },
+  "logs": [
+    {
+      "path": ".tmp-m41-typecheck.log",
+      "sha256": "3783512dfd1730b890603d744290b6f552234e5fa7e5bf3164f01a62327d5686"
+    },
+    {
+      "path": ".tmp-m41-lint.log",
+      "sha256": "bba7fb017bd12f4e02bdc56ae84bf936527bf00d2f381ab75d5b2b1280bd9ca0"
+    },
+    {
+      "path": ".tmp-m41-test.log",
+      "sha256": "95ad2154e3a2f8d848b981896e72e6679a80cb303aed119c22f5a54eb675a798"
+    },
+    {
+      "path": ".tmp-m41-build.log",
+      "sha256": "ac4f80210b97d2d9ea1747dacbd4769062893b062ccf565c33bd9677c9d32b39"
+    },
+    {
+      "path": ".tmp-m41-format.log",
+      "sha256": "32e7da6ffe49b567474a025a6da196269853ad180015fbd63030dafdb13c2864"
+    },
+    {
+      "path": ".tmp-m41-scoped-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".tmp-m41-final-scoped-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".tmp-m41-scoped-format.log",
+      "sha256": "fbdd37869c73ce85afb11ffefa058e0181874c073fdfee7d7a4b5086b7ea3b1b"
+    }
+  ],
+  "totalDirectedPostgresPassed": 37
+}

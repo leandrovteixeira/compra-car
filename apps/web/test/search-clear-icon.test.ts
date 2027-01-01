@@ -11,10 +11,17 @@ describe('official Elementos Close icon in searchbars', () => {
 
   it('uses the official icon in the custom clear button without a double native X', () => {
     const css = readFileSync(resolve(__dirname, '../src/app/globals.css'), 'utf8');
-    const source = readFileSync(resolve(__dirname, '../src/components/vehicle-selection.tsx'), 'utf8');
+    const source = readFileSync(
+      resolve(__dirname, '../src/components/vehicle-selection.tsx'),
+      'utf8',
+    );
     expect(source).toContain('cc-search-manual-clear');
-    expect(source).toMatch(/aria-label="Limpar busca"[\s\S]*?<img src="\/carboot\/close.svg"/);
-    expect(css).toContain("input[type='search'].cc-search-manual-clear::-webkit-search-cancel-button");
+    expect(source).toMatch(
+      /aria-label="Limpar busca"[\s\S]*?<Image[^>]*src="\/carboot\/close.svg"/,
+    );
+    expect(css).toContain(
+      "input[type='search'].cc-search-manual-clear::-webkit-search-cancel-button",
+    );
   });
 
   it('keeps the official SVG asset available', () => {

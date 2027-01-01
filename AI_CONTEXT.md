@@ -1,3 +1,11 @@
+## QA · 01/01/2027 · Planner V2 M4.2A.3 — NO-GO
+
+Candidato isolado em .worktrees/planner-v2-m42a3-integration, branch fix/qa-planner-v2-m42a3-integration. União Worker bf2d805 e Web 07ac542, preservando suítes de ambos. Ciclo no Worker existente, leitor/frame V1/V2 com epoch explícito, recuperação de admissão após projeção DISPATCHED, factual intake/cadastro com ACL mínima, MY independente de FIPE no produtor/preflight reais. Quatro migrations locais ensaiadas; nenhuma aplicada em QA.
+
+Suíte completa 3.951 PASS/19 skips históricos; lint/typecheck nove pacotes PASS; build PASS. SQL isolado: 34 financeiros, 20 regressões, nove metadados, 20 MY e dez grupos factuais PASS. Uso financeiro simulado, sem provedor/QA mutante. format:check permanece FAIL por dívida histórica documentada, sem expansão de ignores.
+
+Não declarar M4.2B pronto: faltam binários completos/CAS/rollback, análise Watcher pré-candidato compatível, intenções manuais duráveis e projeção de budget negado. V1/epoch 1/revision 1, guarda fechada, política 701, 16 UNKNOWN, sete handoffs preservados. Zero binding/lease/dispatch receipt V2. Reconciliação shadow real contínua; novos eventos naturais pendentes na leitura final. Relatório e recibos: docs/agents/PLANNER_V2_M42A3_QA.md. Não publicar nem executar DRAINING/cutover.
+
 ## QA · 31/12/2026 · Validação semântica de fontes
 
 Fonte histórica não comprova novidade comercial. SOURCE_SEMANTIC_VALIDATION_V1 delimita seções, valida temporalidade, exige contexto primário e reconcilia MMVs/produtos inclusive inativos. Migration 20261231180711 adiciona pré-requisito genérico de fonte à emissão e revisão; decisões preservadas. Política 701, catálogo, finanças e M3 sem alterações. Sem fusão PHEV34/PHEV35. Ver docs/agents/SOURCE_SEMANTIC_VALIDATION_QA.md.

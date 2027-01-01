@@ -45,7 +45,7 @@ describe('updateSession', () => {
       },
     ];
 
-    const response = await updateSession(new NextRequest('http://localhost/comparar'));
+    const response = await updateSession(new NextRequest('http://localhost/admin/agents'));
 
     expect(response.status).toBe(200);
     expect(response.cookies.get('sb-access-token')).toMatchObject({
@@ -64,11 +64,13 @@ describe('updateSession', () => {
       },
     ];
 
-    const response = await updateSession(new NextRequest('http://localhost/comparar?vehicles=1,2'));
+    const response = await updateSession(
+      new NextRequest('http://localhost/admin/agents?vehicles=1,2'),
+    );
 
     expect(response.status).toBe(307);
     expect(response.headers.get('location')).toBe(
-      'http://localhost/login?next=%2Fcomparar%3Fvehicles%3D1%2C2',
+      'http://localhost/login?next=%2Fadmin%2Fagents%3Fvehicles%3D1%2C2',
     );
     expect(response.cookies.get('sb-access-token')).toMatchObject({
       value: '',
@@ -91,12 +93,16 @@ describe('updateSession', () => {
 
   it('volta a bloquear a rota protegida depois que a sessão deixa de existir', async () => {
     authState.user = { id: 'user-id' };
-    const authenticatedResponse = await updateSession(new NextRequest('http://localhost/'));
+    const authenticatedResponse = await updateSession(
+      new NextRequest('http://localhost/admin/agents'),
+    );
     expect(authenticatedResponse.status).toBe(200);
 
     authState.user = null;
-    const loggedOutResponse = await updateSession(new NextRequest('http://localhost/'));
+    const loggedOutResponse = await updateSession(new NextRequest('http://localhost/admin/agents'));
     expect(loggedOutResponse.status).toBe(307);
-    expect(loggedOutResponse.headers.get('location')).toBe('http://localhost/login?next=%2F');
+    expect(loggedOutResponse.headers.get('location')).toBe(
+      'http://localhost/login?next=%2Fadmin%2Fagents',
+    );
   });
 });

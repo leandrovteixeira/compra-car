@@ -1,0 +1,122 @@
+{
+  "kind": "AUTOMATED_ROLLBACK_REGRESSION",
+  "result": "PASS",
+  "receipts": [
+    {
+      "kind": "LINK_UNLINKED_AND_SAFE_OTHER_MY",
+      "receipt": {
+        "at": "2026-12-28T01:26:15.275441+00:00",
+        "mmvId": "48309a48-5c4b-4544-8de3-7950d37a3bfc",
+        "action": "LINK",
+        "modelId": "c2678b4e-116f-4849-8742-ba795fae63bc",
+        "identity": {
+          "brand": "GWM",
+          "model": "CONTROLLED ONE CLICK",
+          "version": "EX",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "e9254583-e277-466d-bdaa-c5d261d9eee4",
+        "findingId": "62fa0056-3fc9-42e2-b703-3369410100e2",
+        "productId": null,
+        "decisionId": "2cbc3892-1086-4939-b6ce-903c784169d7",
+        "identityId": "48309a48-5c4b-4544-8de3-7950d37a3bfc",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED ONE CLICK",
+          "version": "",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": false,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "CONTROLLED ONE CLICK",
+          "version": "EX",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "equivalentProductIds": [
+          "1350",
+          "1351"
+        ],
+        "previousProductIdentity": null
+      }
+    },
+    {
+      "kind": "ORA_CONTROLLED_ROLLBACK_NOT_OPERATIONAL",
+      "receipt": {
+        "at": "2026-12-28T01:26:15.423903+00:00",
+        "mmvId": "c4fbbe03-1aa0-4478-9c34-93fba86850c6",
+        "action": "LINK",
+        "modelId": "d91b7a96-41af-4cae-9e77-8af66c541847",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "commandId": "4abd04b1-fcf0-442c-bfaa-20592f8a3466",
+        "findingId": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "productId": "1173",
+        "decisionId": "103d2587-872e-4d5c-a5ce-111d2ab4184e",
+        "identityId": "c4fbbe03-1aa0-4478-9c34-93fba86850c6",
+        "dependencies": {
+          "MY": "REEVALUATE_ON_PLANNER",
+          "FIPE": "REEVALUATE_ON_PLANNER",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityLevel": "MMV",
+        "productReused": true,
+        "requestedIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "equivalentProductIds": [],
+        "previousProductIdentity": {
+          "id": "1173",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "modelYear": 2027,
+          "updatedAt": "2026-12-27T17:51:36.519"
+        }
+      }
+    },
+    {
+      "kind": "AUTOMATIC_PROVEN_REUSE",
+      "receipt": {
+        "mmvId": "48309a48-5c4b-4544-8de3-7950d37a3bfc",
+        "committed": false,
+        "providerCalls": 0
+      }
+    }
+  ],
+  "committed": false,
+  "operationalAcceptance": "PENDENTE"
+}

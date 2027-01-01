@@ -1,0 +1,134 @@
+{
+  "result": "PASS: current context, stale guard, create+link, exact/alias dedupe, MY independent, explicit distinct trim, idempotency, permissions, provenance, failure rollback, planner wake, archive and protected data",
+  "evidence": "EXISTING REFERENCES; NOT DOCUMENTARY CERTIFICATION",
+  "receipts": [
+    {
+      "kind": "CREATE_CONTROLLED_ROLLBACK",
+      "receipt": {
+        "at": "2026-12-27T18:51:48.59233+00:00",
+        "mmvId": "9d666938-3455-4d96-a74e-f73899f5f6c1",
+        "action": "CREATE",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "findingId": "43003708-0fac-45e5-8402-6c43d9d916aa",
+        "productId": "1173",
+        "decisionId": "1c8050df-3b92-4057-9218-0b7280244759",
+        "dependencies": {
+          "MY": "REVIEW_REQUIRED",
+          "FIPE": "DISCOVERY_REQUIRED",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityBasis": "OPERATOR_CONFIRMED",
+        "productReused": true,
+        "humanConfirmed": true,
+        "sameProductConfirmed": false,
+        "previousProductIdentity": {
+          "id": "1173",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV58",
+          "modelYear": 2027,
+          "updatedAt": "2026-12-27T17:51:36.519"
+        }
+      }
+    },
+    {
+      "kind": "PLANNER_REEVALUATION_CONTROLLED_ROLLBACK",
+      "receipt": {
+        "MY": null,
+        "FIPE": {
+          "brand": "GWM",
+          "target": {
+            "mmvId": "9d666938-3455-4d96-a74e-f73899f5f6c1",
+            "model": "Ora 5",
+            "version": "BEV58",
+            "modelYear": null,
+            "productId": null
+          },
+          "eligibility": "ELIGIBLE",
+          "reviewBlocked": false,
+          "evidenceVersion": "84c0ac3635d7770ad7220cb02e9e6b68"
+        },
+        "mmvId": "9d666938-3455-4d96-a74e-f73899f5f6c1",
+        "committed": false,
+        "providerCalls": 0,
+        "dependencyReceipt": {
+          "mode": "SUPERVISED",
+          "outcomes": [
+            {
+              "jobId": "ad76008c-dd71-4557-b501-687ed0255265",
+              "outcome": "MATERIALIZED",
+              "proposalKey": "8f6bb9e4837b792623be3c9fa97af86136a4691a1c81711fe144458066f8e93f"
+            }
+          ],
+          "simulated": false,
+          "policyRevision": 696
+        }
+      }
+    },
+    {
+      "kind": "LINK_ALIAS_OTHER_MY_CONTROLLED_ROLLBACK",
+      "receipt": {
+        "at": "2026-12-27T18:51:48.830681+00:00",
+        "mmvId": "9d666938-3455-4d96-a74e-f73899f5f6c1",
+        "action": "LINK",
+        "identity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV 58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "findingId": "27987c2b-dbc6-48cd-967c-9b8bcee940ef",
+        "productId": "1314",
+        "decisionId": "0173ee09-8aa2-4056-8ea9-22cedb38eb21",
+        "dependencies": {
+          "MY": "REVIEW_REQUIRED",
+          "FIPE": "DISCOVERY_REQUIRED",
+          "SPEC": "REEVALUATE_ON_PLANNER",
+          "PRICE": "REEVALUATE_ON_PLANNER"
+        },
+        "agentIdentity": {
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV 58",
+          "bodyStyle": null,
+          "powertrain": null,
+          "propulsion": null
+        },
+        "identityBasis": "OPERATOR_CONFIRMED",
+        "productReused": true,
+        "humanConfirmed": true,
+        "sameProductConfirmed": false,
+        "previousProductIdentity": {
+          "id": "1314",
+          "brand": "GWM",
+          "model": "Ora 5",
+          "version": "BEV 58",
+          "modelYear": 2028,
+          "updatedAt": "2026-12-27T18:51:46.92292"
+        }
+      }
+    }
+  ],
+  "committed": false,
+  "controlledHomologation": true,
+  "visualEvidence": false,
+  "operationalAcceptance": "PENDENTE"
+}

@@ -26,6 +26,7 @@ import {
 } from '../src/components/admin/agent-platform-views';
 import { adminNavigationItems } from '../src/components/admin/admin-navigation';
 import { canAccessArea } from '../src/auth/access-control';
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 async function setup() {
   let id = 1000;
   const store = new InMemoryAgentPlatformStore(),
@@ -267,7 +268,8 @@ describe('Agents Admin presentation', () => {
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain('&lt;script&gt;');
     expect(html).not.toContain('<script>');
-    expect(html).toContain('Ação proposta (informativa)');
+    expect(html).toContain('Resumo para decisão');
+    expect(html).toContain('Ver detalhes técnicos / JSON');
     expect(html).not.toContain('Execute');
   });
   it.each(['javascript:alert(1)', 'data:text/html,test', 'https://user:pass@example.com'])(
@@ -317,16 +319,16 @@ describe('Agents Admin presentation', () => {
     expect(html).toContain('Nenhuma revisão');
   });
   it('adds navigation only to Admin and retains guards on the server', () => {
-    expect(adminNavigationItems).toContainEqual({
+    expect(adminNavigationItems.flatMap((item) => item.children ?? [item])).toContainEqual({
       href: '/admin/agents',
-      label: 'Agentes',
+      label: 'Revisões',
       status: 'active',
     });
     const source = readFileSync(
       new URL('../src/application/admin/agent-platform.ts', import.meta.url),
       'utf8',
     );
-    expect(source).toContain("requireRole('admin')");
+    expect(source).toContain("requireFeatureIdentity23C('agents', 'write')");
     expect(source).not.toMatch(/createProduct|publish|executeProposal|LegacySupabaseAdapter/u);
     const formSource = readFileSync(
       new URL('../src/components/admin/agent-review-form.tsx', import.meta.url),

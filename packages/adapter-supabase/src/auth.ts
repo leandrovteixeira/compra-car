@@ -8,6 +8,11 @@ import {
 } from '@compra-car/contracts';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
 
+import {
+  configuredPlannerAuthority,
+  plannerAuthorityHeaders,
+} from '@compra-car/core/planner-authority';
+
 import { AuthVerificationError, LegacyAdapterConfigurationError } from './errors';
 
 export { APP_ROLES, USER_STATUSES };
@@ -59,6 +64,19 @@ export function createServerAuthClient(
 ): SupabaseClient {
   const normalized = normalizedAuthConfig(config);
   return createServerClient(normalized.url, normalized.publishableKey, {
+    ...(normalized.url.replace(/\/$/u, '') === 'https://shfsjyjxmgwnlexmdkcs.supabase.co'
+      ? {
+          global: {
+            headers: plannerAuthorityHeaders(
+              configuredPlannerAuthority(
+                process.env.BOOTSY_PLANNER_AUTHORITY,
+                process.env.BOOTSY_PLANNER_EPOCH,
+                process.env.BOOTSY_PLANNER_REQUIRE_EXPLICIT === 'true',
+              ),
+            ),
+          },
+        }
+      : {}),
     cookies: {
       getAll: () => [...cookieStore.getAll()],
       setAll: (cookies) => cookieStore.setAll(cookies),

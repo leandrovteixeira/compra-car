@@ -1,6 +1,8 @@
 import 'server-only';
 
-import OpenAI, {
+import type OpenAI from 'openai';
+import { createGatedOpenAi } from '@compra-car/adapter-openai';
+import {
   APIError,
   APIConnectionTimeoutError,
   AuthenticationError,
@@ -102,7 +104,7 @@ export interface OpenAIClientBoundary {
 export class OfficialOpenAIClient implements OpenAIClientBoundary {
   private readonly client: OpenAI;
   constructor(apiKey: string, timeoutMs: number) {
-    this.client = new OpenAI({ apiKey, maxRetries: 2, timeout: timeoutMs });
+    this.client = createGatedOpenAi('WEB_EXTRACTION',{ apiKey, maxRetries: 2, timeout: timeoutMs });
   }
   async upload(input: { bytes: Uint8Array; filename: string }, options?: { signal?: AbortSignal }) {
     return this.client.files.create(

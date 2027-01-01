@@ -358,7 +358,8 @@ describe('model-level finding aggregation', () => {
     expect(result.findings).toHaveLength(1);
     expect(result.findings[0]?.candidate.confidence).toBe(0.98);
     expect(result.findings[0]?.candidate.evidence).toHaveLength(2);
-    expect(result.findings[0]?.variants).toHaveLength(2);
+    expect(result.findings[0]?.variants).toHaveLength(1);
+    expect(result.findings[0]?.variants[0]?.taxonomy).toBe('VARIANT');
     expect(result.findings[0]?.warnings).toContain('INSUFFICIENT_EVIDENCE');
     expect(result.rejectedExternalSources).toBe(1);
     expect(JSON.stringify(result)).not.toContain('evil.test');

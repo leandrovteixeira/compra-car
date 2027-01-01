@@ -98,6 +98,7 @@ function supplemental(
 export function preparePlannerM3Frame(input: unknown): PlannerM3Frame {
   assertLegacyServerRuntime();
   const raw = input as {
+    m41?: { version: string; authority: { authority: 'V1' | 'V2'; epoch: number } };
     m3: { version: string; capturedAt: string; frontier: unknown[]; history: PlannerM3History[] };
     snapshot: { products: Row[] };
   };
@@ -260,7 +261,8 @@ export function preparePlannerM3Frame(input: unknown): PlannerM3Frame {
     metadata: {
       version: 'PLANNER_V2_M3_FRAME_V1',
       mode: 'SHADOW',
-      authority: 'V1',
+      authority: raw.m41?.version === 'PLANNER_V2_M43_READ_V1' ? raw.m41.authority.authority : 'V1',
+      ...(raw.m41?.version === 'PLANNER_V2_M43_READ_V1' ? { epoch: raw.m41.authority.epoch } : {}),
       executionAuthorized: false,
       capturedAt: snapshot.capturedAt,
       policyVersion: snapshot.policyVersion,

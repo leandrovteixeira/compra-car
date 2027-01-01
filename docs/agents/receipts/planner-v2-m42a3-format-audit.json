@@ -1,0 +1,1466 @@
+{
+  "version": "M42A3_FORMAT_DEBT_V3",
+  "decision": "Preserve unchanged deployed baseline formatting; format newly changed offending files. No ignore expansion. Full format:check remains failing until the baseline debt is separately resolved.",
+  "historical": [
+    {
+      "path": ".github/workflows/spec-agent-s27.yml",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar-especificacoes/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar-modelos/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar/pdf/route.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/fichas-tecnicas/modelo/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/fichas-tecnicas/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/actions/catalog.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/brands/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/connector-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/fipe-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/generation-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/identity-actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/inbox/actions.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/inbox/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/loading.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/mmv-actions.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/model-year-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/runs/[id]/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-catalog-options/route.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-source-validity/source-validity-actions.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-value-decisions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/chat/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/comparar-especificacoes/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/comparar-modelos/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/input/actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/input/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/list/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/policies/current/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/products/[id]/specs/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/corporate-actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/remove-pending-action.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/ver-ficha-tecnica/modelo/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/admin/ver-ficha-tecnica/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/conta/actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/conta/perfil/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/conta/plano/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/conta/trocar-senha/page.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/conta/upgrade/page.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/app/layout.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/app/signup/actions.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-price-query-mobile.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-price-query.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-product-filters.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-handoff-summary.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-platform.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/load-admin-users.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/mmv-catalog.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/reconciliation-review-projection.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/review-spec-value-format.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/review-spec-value-format.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/admin/spec-operator-learning.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/application/comparison/comparison-number-formatter.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/auth/account-tier-server.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/auth/entitlements-23c.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/auth/route-policy-23c.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/auth/route-policy.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/account-menu-policy.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-navigation.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-price-list.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-user-actions.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-user-list.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-control-center-overview.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-document-inbox-form.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-run-launcher.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/catalog-page-heading.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/corporate-upgrade-list.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/fipe-review-queue.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/admin/flight-control-views.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/price-mobile-list.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/sidebar-navigation.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/admin/spec-value-review-controls.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/application-topbar.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/authenticated-navigation.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/pending-submit-button.tsx",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/components/seller-model-radar.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/components/seller-nav.tsx",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/server/admin-catalog-brands.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/server/admin-product-public-price-service.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/server/comparison-service.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/src/server/import-engine-service.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/server/news-cover.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/server/openai-extraction-provider.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/src/server/public-model-catalog.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/test/admin-product-public-prices.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/test/format-review-vehicle.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/test/mmv-catalog.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "apps/web/test/operator-spec-source-routing.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "apps/web/test/spec-operator-learning.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/adapter-openai/src/agent-cost-admission.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/bounded-execution.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/brand-connector-research-provider.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/ford-ranger-xls-cropped-matrix.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/ford-ranger-xls-matrix-extraction.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/generation-vision-adapter.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/index.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/launch-my-lookup.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/mmv-ambiguity-adjudicator.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/mmv-market-lookup-provider.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/price-compact-matcher.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/price-reconciliation-provider.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/product-research-provider.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-official-html-extraction.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-pdf-extraction.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-pdf-vocabulary.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-launch-extraction.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-news-extraction.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/agent-cost-admission.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/brand-connector-research-provider.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/ford-ranger-xls-matrix-extraction.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/price-frozen-scope.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/product-research-background.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/product-research-provider.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/spec-official-html-extraction.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/spec-pdf-extraction.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-openai/test/watcher-launch-extraction.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/src/brand-connector-supabase-adapter.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/adapter-supabase/src/product-public-price-supabase-adapter.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/adapter-supabase/src/spec-agent-coverage-reader.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/src/spec-agent-telemetry.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-intelligence-context-reader.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/test/canonical-mmv.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/test/product-public-price-supabase-adapter.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/adapter-supabase/test/spec-agent-coverage-reader.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/test/spec-agent-telemetry.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-intelligence-context-reader.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agent-platform/canonical-alias-contract.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agent-platform/spec-create-contract.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/administrative-product-catalog-reader.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-agent.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-resolver.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/brand-source-coverage.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/deterministic-price-research.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-agent.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-brand-accepted-replay.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-brand-replay.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-cost-governance-audit.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-cost-policy.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-evaluation-loop.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-failure-intelligence.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-golden-benchmark.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-iteration-gate.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-patch-manifest.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/ford-ranger-xls-matrix.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-2027-source-fusion.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-my2027-source-audit.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-source-quality-gate.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/generation-evidence-collector.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-body-model-resolver.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-discovery-identity.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-evidence-confidence.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-change-classifier.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-evidence.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-review.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-platform-mapper.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-version-change-classifier.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/official-product-candidate-normalization.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/pbev-source-observations.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/price-agent.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/price-target-binding.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/raw-commercial-price.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/raw-price-matching.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/source-first-price-reconciliation.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-ai-review.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-atomic-commit.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-baic-import.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-baic-matrix.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-catalog-suggestions.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-db-projection.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-events.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-gwm-equipment.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-gwm-technical.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-pilot.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-reconciliation.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-review-projection.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-supervised-candidates.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-write-plan.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-approved-alias-reuse.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-claim-value-separation.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-document-semantic-hints.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-extraction-learning.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-extraction-review.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-review-value-commit.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-validity-carryover-policy.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/spec-vocabulary-hints.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/universal-price-extractor.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-detection.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-dictionary.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-entity-resolution.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-identity-leads.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-intelligence.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-launching-map.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/src/use-cases/load-administrative-product-specs.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/agent-review-contract-26.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/core/test/brand-connector.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/brand-source-coverage.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-agent.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-brand-accepted-replay.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-brand-replay.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-cost-governance-audit.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-cost-policy.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-evaluation-loop.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-failure-intelligence.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-golden-benchmark.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-iteration-gate.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/engineering-patch-manifest.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/ford-ranger-xls-matrix.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/ford-xls-2027-source-fusion.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/ford-xls-my2027-html-evidence.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/ford-xls-my2027-source-audit.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/ford-xls-source-quality-gate.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/generation-evidence-collector.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/mmv-apply-contract.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/mmv-evidence-confidence.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/mmv-generation-change-classifier.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/mmv-generation-evidence.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/official-product-candidate-normalization.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "packages/core/test/pbev-source-observations.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/price-check-classification-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/price-target-binding-url-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/raw-commercial-price-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/raw-price-matching-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/source-first-price-reconciliation-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-ai-review.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-arcfox-golden.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-atomic-commit.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-baic-import.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-baic-matrix.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-catalog-suggestions.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-db-projection.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-events.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-equipment.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-phev19-2027-golden.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-technical.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-persistence-plan.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-pilot.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-reconciliation.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-review-projection.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-supervised-candidates.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-agent-write-plan.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-approved-alias-reuse.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-claim-value-separation.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-document-semantic-hints.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-extraction-learning.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-review-value-commit.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-validity-carryover-policy.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/spec-vocabulary-hints.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/universal-price-extractor-26.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/watcher-event-detection.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/watcher-event-entity-resolution.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/watcher-identity-leads.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/watcher-intelligence.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "packages/core/test/watcher-launching-map.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/agent-execution-envelope.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/agent-pilot-budget.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/ai-usage.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/brand-index-fallback.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/collect-openai-agent-costs.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/complete-capture-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-catalog-preview.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-complete-capture.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-driver.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-equipment-components.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-evidence.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-semantic-reconciliation.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-semantic-rules.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-spec-handoff.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/configurator/playwright-configurator-port.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/current-discovery-report-writer.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-benchmark-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-brand-observed-coverage.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-capture-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-capture-verify.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-central-log.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-failure-reason.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-node-pinned-network.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-run-log.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-safe-capture-transport.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-source-capture.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-supabase-cost-admission.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/engineering-worker-telemetry.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/enqueue-gwm-brand-qa.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/fipe-agent-pilot.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/fipe-ranger-matching.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/ford-xls-html-snapshot-2027.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/ford-xls-raster-regions.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/generation-one-shot.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/gwm-price-sources.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/leapmotor-configurator-equipment.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/my-launch-benchmark.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/ora5-direct-probe-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/price-compact-preflight.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/price-ora5-direct-probe.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/research-batch-contract.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/research-batch-runner.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/run-brand-connector.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/run-launch-my.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/run-mmv-multibrand-validation.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/run-price.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/source-monitor.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-agent-baic-pdf-dry-run.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-ai-pilot.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-dry-run.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-equipment-benchmark.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-agent-s27-once.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/spec-extraction-replay.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/agent-pilot-budget.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/ai-usage-intended-run.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/brand-connector-cli.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/brand-product-source-expansion.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/collect-openai-agent-costs.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-benchmark-cli.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-brand-observed-coverage.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-brand-official-inventory.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-capture-verify.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-failure-reason.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-run-log.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-safe-capture-transport.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-sandbox.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-source-capture.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-supabase-cost-admission.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/engineering-worker-telemetry.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/enqueue-gwm-brand-qa.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/fipe-reev-descriptor.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/ford-xls-coordinate-probe.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/leapmotor-configurator-equipment.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/mmv-generation-cli.test.ts",
+      "source": "07ac5427f750c586ac86377d63cf149419652ff6"
+    },
+    {
+      "path": "scripts/agents/test/mmv-launch-watch.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/mmv-multibrand-validation.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/model-year-cli.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/price-source-url-matching.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/research-batch-runner.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/spec-inbox-validation.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-entity-resolution.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-pilot-config.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-review.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launch-scoring.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launching-bridge.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/test/watcher-scheduler.test.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-entity-resolution.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-config.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-probe-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-resolve-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-ai-pilot-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-recheck-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-scoring.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-bridge.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-preview-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-schedule-consumer-cli.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "path": "scripts/agents/watcher-scheduler-window.ts",
+      "source": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    }
+  ],
+  "newlyFormatted": [
+    "packages/adapter-supabase/src/mmv-shadow-context.ts",
+    "packages/core/test/s27-orchestration-preflight.test.ts",
+    "scripts/agents/agent-job-worker.ts",
+    "scripts/agents/engineering-sandbox.ts",
+    "scripts/agents/planner-v2-m42a3-fact-certification.ts",
+    "scripts/agents/run-new-product-check.ts",
+    "scripts/agents/test/agent-environment.test.ts",
+    "scripts/agents/test/new-product-check-cli.test.ts"
+  ],
+  "warningCount": 362,
+  "newOffenders": []
+}

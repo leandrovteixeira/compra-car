@@ -82,8 +82,7 @@ describe('Price Agent', () => {
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
       fetchedAt: '2026-10-07T12:00:00.000Z',
-      body:
-        'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus varejo de R$ 5.000,00.',
+      body: 'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus varejo de R$ 5.000,00.',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -96,8 +95,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        '<div>Jeep <strong>Compass</strong></div><div>Longitude <span>T270</span></div><p>Preço público sugerido:&nbsp;<b>R$ 184.990,00</b></p>',
+      body: '<div>Jeep <strong>Compass</strong></div><div>Longitude <span>T270</span></div><p>Preço público sugerido:&nbsp;<b>R$ 184.990,00</b></p>',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -108,8 +106,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        '<section><h3>Compass Longitude T270</h3><div>R$ 184.990,00</div><p>Consulte condições.</p></section>',
+      body: '<section><h3>Compass Longitude T270</h3><div>R$ 184.990,00</div><p>Consulte condições.</p></section>',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -123,7 +120,9 @@ describe('Price Agent', () => {
       sourceKind: 'OFFICIAL_CONFIGURATOR',
       body:
         '<main>' +
-        '<div>' + 'x'.repeat(900) + '</div>' +
+        '<div>' +
+        'x'.repeat(900) +
+        '</div>' +
         '<section><h3>COMPASS LONGITUDE T270</h3><div>R$ 199.990,00</div></section>' +
         '</main>',
     });
@@ -158,8 +157,7 @@ describe('Price Agent', () => {
       target,
       sourceUrl: 'https://www.jeep.com.br/compass.html',
       sourceKind: 'OFFICIAL_MODEL_PAGE',
-      body:
-        'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus de R$ 10.000,00 mediante troca do usado.',
+      body: 'Jeep Compass Longitude T270. Preço público sugerido: R$ 184.990,00. Bônus de R$ 10.000,00 mediante troca do usado.',
     });
     const result = extractDeterministicPrice(snapshot, target);
     expect(result?.msrpAmount).toBe('184990.00');
@@ -280,14 +278,13 @@ describe('Price Agent', () => {
             : null,
       ),
     };
-    const result = await new PlatformPriceModelYearSelectionReader(repository as unknown as ConstructorParameters<typeof PlatformPriceModelYearSelectionReader>[0]).latestCompleted(
-      'Jeep',
-      'BR',
-    );
+    const result = await new PlatformPriceModelYearSelectionReader(
+      repository as unknown as ConstructorParameters<
+        typeof PlatformPriceModelYearSelectionReader
+      >[0],
+    ).latestCompleted('Jeep', 'BR');
     expect(result?.runId).toBe(run.id);
-    expect(result?.pairs).toEqual([
-      { mmvIdentity: 'jeep|renegade|willys', modelYear: 2027 },
-    ]);
+    expect(result?.pairs).toEqual([{ mmvIdentity: 'jeep|renegade|willys', modelYear: 2027 }]);
   });
 
   it('reuses an upstream source snapshot before network or document intelligence', async () => {
@@ -366,24 +363,38 @@ describe('Price Agent', () => {
   });
 });
 
-
 describe('Sprint 26C invalid MSRP AI handoff', () => {
   it('routes a promotional bonus mistaken for MSRP to reconciliation under cap', async () => {
-    const n: PriceTarget = { ...target, brand: 'Kia', model: 'Niro',
-      version: 'EX', modelYear: 2027, currentPrice: null };
-    const reconcile = vi.fn(async (_targets: readonly PriceTarget[], _connector: BrandConnector, _budgetUsd: number) => ({ observations: [], mappings: [], usage: [] }));
+    const n: PriceTarget = {
+      ...target,
+      brand: 'Kia',
+      model: 'Niro',
+      version: 'EX',
+      modelYear: 2027,
+      currentPrice: null,
+    };
+    const reconcile = vi.fn(async (...args: [readonly PriceTarget[], BrandConnector, number]) => {
+      expect(args[0]).toEqual([n]);
+      return { observations: [], mappings: [], usage: [] };
+    });
     const research = new DeterministicFirstPriceResearch({
-      fetch: async () => [makePriceSnapshot({
-        target: n,
-        sourceUrl: 'https://www.kia.com.br/niro',
-        sourceKind: 'OFFICIAL_MODEL_PAGE',
-        body: 'Kia Niro EX 2027 Bônus promocional de R$ 20.000,00 por tempo limitado',
-      })],
+      fetch: async () => [
+        makePriceSnapshot({
+          target: n,
+          sourceUrl: 'https://www.kia.com.br/niro',
+          sourceKind: 'OFFICIAL_MODEL_PAGE',
+          body: 'Kia Niro EX 2027 Bônus promocional de R$ 20.000,00 por tempo limitado',
+        }),
+      ],
       reconciliation: { reconcile },
       hardCostCapUsd: 2,
     });
-    await research.researchPrices([n], { ...connector, brand: 'Kia',
-      allowedDomains: ['kia.com.br'], sourceEntries: [] });
+    await research.researchPrices([n], {
+      ...connector,
+      brand: 'Kia',
+      allowedDomains: ['kia.com.br'],
+      sourceEntries: [],
+    });
     expect(reconcile).toHaveBeenCalledTimes(1);
     expect(reconcile.mock.calls[0]?.[0]).toEqual([n]);
     expect(reconcile.mock.calls[0]?.[2]).toBe(2);

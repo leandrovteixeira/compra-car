@@ -90,12 +90,11 @@ describe('Agent Platform domain and persistence', () => {
     ).rejects.toThrow('CONTENT_CONFLICT');
   });
 
-  it('declares the current specialists plus legacy MODEL_YEAR, four run states and three decisions', () => {
+  it('declares specialist types and the integrated Watcher, four run states and three decisions', () => {
     expect(AGENT_TYPES).toEqual([
       'BRAND_CONNECTOR',
       'FIPE_DISCOVERY',
       'MMV_DISCOVERY',
-      'MODEL_YEAR',
       'PRODUCT_YEAR',
       'SPEC_INTELLIGENCE',
       'PRICE_INTELLIGENCE',

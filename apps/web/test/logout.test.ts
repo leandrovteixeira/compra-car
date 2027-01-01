@@ -27,7 +27,7 @@ describe('logout', () => {
   it('redireciona para login somente após logout bem-sucedido', async () => {
     logoutState.signOut.mockResolvedValue({ error: null });
 
-    await expect(logout()).rejects.toThrow('NEXT_REDIRECT:/login');
+    await expect(logout()).rejects.toThrow('NEXT_REDIRECT:/');
     expect(logoutState.signOut).toHaveBeenCalledOnce();
     expect(console.error).not.toHaveBeenCalled();
   });
@@ -35,7 +35,7 @@ describe('logout', () => {
   it('trata sessão já inexistente como logout idempotente', async () => {
     logoutState.signOut.mockResolvedValue({ error: null });
 
-    await expect(logout()).rejects.toThrow('NEXT_REDIRECT:/login');
+    await expect(logout()).rejects.toThrow('NEXT_REDIRECT:/');
   });
 
   it('não afirma sucesso quando signOut retorna erro', async () => {

@@ -1,17 +1,18 @@
 import 'server-only';
+import { readMsrpReferences, msrpReference } from '@compra-car/adapter-supabase';
 
 import { createLegacySupabaseClientFromEnv } from '@compra-car/adapter-supabase';
 
 type ModelRow = { id:number; brand:string; model:string; version:string; model_year:number };
 type PriceRow = { product_id:number; amount:number|string };
-export type CurrentModelVersion = ModelRow & { price:number|null };
+export type CurrentModelVersion = ModelRow & { price:number|null; msrp:ReturnType<typeof msrpReference> };
 export type CurrentModelCard = { brand:string; model:string; versions:readonly CurrentModelVersion[] };
 
 export async function loadCurrentModelCards(): Promise<readonly CurrentModelCard[]> {
   const client = createLegacySupabaseClientFromEnv();
   const [{data:products,error:productsError},{data:prices,error:priceError}]=await Promise.all([
     client.from('products').select('id,brand,model,version,model_year').eq('is_active',true).eq('is_public',true),
-    client.from('vw_current_product_public_prices').select('product_id,amount'),
+    readMsrpReferences(client),
   ]);
   if(productsError || priceError) throw new Error('Não foi possível consultar o catálogo público.');
   const priceById=new Map(((prices??[]) as PriceRow[]).map(row=>[row.product_id,Number(row.amount)]));
@@ -24,7 +25,7 @@ export async function loadCurrentModelCards(): Promise<readonly CurrentModelCard
   for(const row of latest.values()){
     const key=[row.brand.toLocaleLowerCase('pt-BR'),row.model.toLocaleLowerCase('pt-BR')].join('|');
     if(!models.has(key)) models.set(key,{brand:row.brand,model:row.model,versions:[]});
-    models.get(key)!.versions.push({...row,price:priceById.get(row.id)??null});
+    models.get(key)!.versions.push({...row,price:priceById.get(row.id)??null,msrp:msrpReference(prices.find(p=>p.product_id===row.id))});
   }
   return [...models.values()].map(m=>({...m,versions:m.versions.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)||a.version.localeCompare(b.version,'pt-BR'))}))
     .sort((a,b)=>a.brand.localeCompare(b.brand,'pt-BR')||a.model.localeCompare(b.model,'pt-BR'));

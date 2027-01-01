@@ -1,0 +1,32 @@
+{
+  "version": "PLANNER_V2_M42A_POSTGRES_V1",
+  "isolated": true,
+  "network": "none",
+  "tests": [
+    "QA phase guard refuses materialization and claim, even for postgres",
+    "RPC grants do not expose private schema or authenticated dispatch",
+    "five brands prepare MM and MMV research without any product/MY",
+    "atomic concurrent admission is idempotent by immutable work key",
+    "rollback loses neither a committed binding nor leaks an uncommitted job",
+    "closed window blocks admission through existing runtime contract",
+    "old V1 producer and old epoch cannot materialize V2 work",
+    "crash/rollback during claim leaves job and exact lease atomic",
+    "two concurrent Workers share the one global slot and never call V1 planner",
+    "exact lease requires token, epoch, boot, commit and claim time",
+    "frozen scope and binding reject mutation even with service authority",
+    "existing executor context/checkpoint completes without equating COMPLETED to coverage",
+    "crash before any exposure permits only bounded delayed zero-provider attempts",
+    "five brands progress fairly with MM price and MMV spec research",
+    "expired lease preserves UNKNOWN/send exposure, no automatic paid replay",
+    "paid, stale and incomplete contracts are explicit blockers",
+    "new facts require frontier reconciliation before admission"
+  ],
+  "actualProviderCalls": 0,
+  "operationalQaConnections": 0,
+  "adapterFixtures": [
+    "fixture policy/source/heartbeat rows; actual QA reader definitions"
+  ],
+  "futureAuthorityGuard": "ISOLATED_TEST_REPLACEMENT_NOT_DEPLOYABLE",
+  "migrationSha256": "450b625d778b6d70c56851b339feaf2cc05901c4832c875509b4406067da4d99",
+  "completedAt": "2026-12-31T22:07:46.679Z"
+}

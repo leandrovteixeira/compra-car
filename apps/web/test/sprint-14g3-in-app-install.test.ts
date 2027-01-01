@@ -41,11 +41,14 @@ describe('Sprint 14G.3 in-app install option', () => {
   it('keeps the menu compact, keyboard-accessible and mobile-safe', () => {
     const menu = source('../src/components/user-menu.tsx');
 
-    expect(menu).toContain('w-60');
+    expect(menu).toContain('w-64');
     expect(menu).toContain('touch-target');
     expect(menu).toContain('type="button"');
-    expect(menu).toContain('aria-expanded');
-    expect(menu).toContain('focus-visible:outline-2');
+    expect(menu).toContain('<details');
+    expect(menu).toContain('<summary');
+    expect(menu).toContain("event.key === 'Escape'");
+    expect(menu).toContain('ui-button ui-button--ghost ui-button--compact');
+    expect(source('../src/app/globals.css')).toContain('.ui-button');
   });
 
   it('preserves logout after the install action', () => {

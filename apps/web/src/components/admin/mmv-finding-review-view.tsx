@@ -1,5 +1,6 @@
 import { catalogJsonReplacer } from '@/application/catalog/catalog-json';
 import type { AgentFindingDetail, AgentJson, AgentObject } from '@compra-car/core/agent-platform';
+import { MmvResolutionControls } from './mmv-resolution-controls';
 
 function object(value: AgentJson | undefined): AgentObject | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -37,17 +38,10 @@ export function MmvFindingReviewView({ detail }: { readonly detail: AgentFinding
   const { finding } = detail;
   const proposal = object(finding.proposal ?? undefined);
   const identities = proposal ? objects(proposal.identities) : [];
-  const namedPending = proposal ? objects(proposal.namedIdentities) : [];
-  const unnamedPending = proposal ? objects(proposal.unnamedCandidates) : [];
   const canonical = objects(finding.subject.canonicalMmv);
   const structured = object(finding.payload.structuredCandidate);
   const resolved = objects(finding.payload.resolvedVariants);
-  const proposed =
-    proposal?.action === 'REVIEW_UNNAMED_MMV'
-      ? [...namedPending, ...unnamedPending]
-      : identities.length
-        ? identities
-        : resolved;
+  const proposed = identities.length ? identities : resolved;
   const marketReconciliation = objects(finding.payload.marketReconciliation);
   const model = text(finding.subject.model) ?? text(structured?.model) ?? 'Modelo';
   const brand = text(finding.subject.brand) ?? text(structured?.brand) ?? '';
@@ -97,13 +91,6 @@ export function MmvFindingReviewView({ detail }: { readonly detail: AgentFinding
         </div>
       </div>
 
-      {proposal?.action === 'REVIEW_UNNAMED_MMV' ? (
-        <p className="text-sm text-text-secondary">
-          Este finding contém veículo sem denominação de versão. Revise as identidades abaixo
-          separadamente; a aplicação canônica permanece bloqueada até confirmar a identidade-base.
-        </p>
-      ) : null}
-
       {proposed.length ? (
         <div>
           <h3 className="font-semibold">
@@ -116,7 +103,8 @@ export function MmvFindingReviewView({ detail }: { readonly detail: AgentFinding
               const label =
                 text(identity.officialVersionLabel) ??
                 text(identity.trim) ??
-                'Sem denominação comercial de versão';
+                text(identity.model) ??
+                'Identidade sem rótulo';
               const technical = technicalLine(identity);
               return (
                 <div key={index} className="ui-surface p-3">
@@ -178,13 +166,26 @@ export function MmvFindingReviewView({ detail }: { readonly detail: AgentFinding
         </div>
       ) : null}
 
-      <div className="ui-surface p-3">
-        <h3 className="font-semibold">O que acontece depois da revisão</h3>
-        <p className="mt-1 text-sm text-text-secondary">
-          Aceitar registra somente a concordância humana com o finding. A criação ou atualização do
-          catálogo continua sendo uma ação separada e explícita.
-        </p>
-      </div>
+      {text(finding.payload.reasonCode) !== 'GENERATION_CHANGE_REVIEW' ? (
+        <div className="ui-surface p-3">
+          {proposed.length > 1 ? (
+            proposed.map((identity, index) => (
+              <MmvResolutionControls
+                key={String(identity.identityKey ?? index)}
+                findingId={finding.id}
+                identityKey={typeof identity.identityKey === 'string' ? identity.identityKey : null}
+              />
+            ))
+          ) : (
+            <MmvResolutionControls
+              findingId={finding.id}
+              identityKey={
+                typeof proposed[0]?.identityKey === 'string' ? proposed[0].identityKey : null
+              }
+            />
+          )}
+        </div>
+      ) : null}
 
       <details className="ui-surface p-3">
         <summary className="cursor-pointer font-medium">Ver detalhes técnicos / JSON</summary>

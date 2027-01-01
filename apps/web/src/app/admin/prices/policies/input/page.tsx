@@ -1,5 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { requireRole } from '@/auth/authorization';
+import { requireFeatureWrite23C } from '@/auth/account-tier-server';
 import { CommercialPolicyWorkspace } from '@/components/admin/commercial-policy-workspace';
 import { CatalogPageHeading } from '@/components/admin/catalog-page-heading';
 import { loadManualPolicyBatchOptions } from '@/server/manual-policy-batch-service';
@@ -30,7 +31,7 @@ interface AdminPolicyInputPageProps {
 }
 
 export default async function AdminPolicyInputPage({ searchParams }: AdminPolicyInputPageProps) {
-  await requireRole('admin');
+  await requireFeatureWrite23C('price-administration');
   const query = await searchParams;
   const competence = normalizeMonthlyCompetence(query.competence);
   const monthlyPeriod = monthlyPricingPeriod(competence);
@@ -58,10 +59,22 @@ export default async function AdminPolicyInputPage({ searchParams }: AdminPolicy
   ]);
   return (
     <>
-      <CatalogPageHeading title="Cadastrar Políticas" description="Gerencie políticas e combinações comerciais por veículo." />
+      <CatalogPageHeading
+        title="Cadastrar Políticas"
+        description="Gerencie políticas e combinações comerciais por veículo."
+      />
       <div className="flex items-center py-3">
         <Link href="/admin/prices" className="cc-outline-icon-action">
-          <img src="/carboot/back.svg" alt="" aria-hidden="true" className="size-4" />
+          <Image
+            unoptimized
+            loading="eager"
+            width={16}
+            height={16}
+            src="/carboot/back.svg"
+            alt=""
+            aria-hidden="true"
+            className="size-4"
+          />
           Voltar aos preços
         </Link>
       </div>
