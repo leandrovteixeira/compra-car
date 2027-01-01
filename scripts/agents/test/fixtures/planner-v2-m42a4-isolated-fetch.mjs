@@ -58,5 +58,22 @@ globalThis.fetch = (input, init) => {
   return originalFetch(
     input instanceof Request ? new Request(destination, input) : destination,
     init,
-  );
+  ).then(async (response) => {
+    if (!response.ok && source.pathname.includes('/rest/v1/')) {
+      const error = await response
+        .clone()
+        .json()
+        .catch(() => null);
+      console.error(
+        'M44_ISOLATED_REST_REJECTED',
+        JSON.stringify({
+          path: source.pathname,
+          status: response.status,
+          code: error?.code,
+          message: error?.message,
+        }),
+      );
+    }
+    return response;
+  });
 };

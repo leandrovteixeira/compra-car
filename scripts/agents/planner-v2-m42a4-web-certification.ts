@@ -18,6 +18,7 @@ export async function certifyM44Web(
   serviceJwt: string,
   commit: string,
   tracked: string[],
+  token: { authority: 'V1' | 'V2' | 'DRAINING'; epoch: number } = { authority: 'V2', epoch: 2 },
 ) {
   const auth = 'bootsy-m44-auth-' + randomUUID().slice(0, 8),
     web = 'bootsy-m44-web-' + randomUUID().slice(0, 8);
@@ -112,13 +113,14 @@ export async function certifyM44Web(
   assert.equal(ready, true, 'GOTRUE_NOT_READY');
   const password = randomUUID() + randomUUID(),
     email = 'm44-' + randomUUID() + '@example.com';
-  const token =
+  const anonUnsigned =
     Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url') +
     '.' +
     Buffer.from(
       JSON.stringify({ role: 'anon', exp: Math.floor(Date.now() / 1000) + 3600 }),
     ).toString('base64url');
-  const anonJwt = token + '.' + createHmac('sha256', secret).update(token).digest('base64url');
+  const anonJwt =
+    anonUnsigned + '.' + createHmac('sha256', secret).update(anonUnsigned).digest('base64url');
   const session = JSON.parse(
     await probe(
       `(async()=>{const h={'Content-Type':'application/json',Authorization:'Bearer '+process.env.KEY};
@@ -130,15 +132,16 @@ export async function certifyM44Web(
   );
   assert.match(session.user.id, /^[a-f0-9-]{36}$/u);
   assert.equal(session.user.role, 'authenticated', 'GOTRUE_FIXTURE_ROLE_INVALID');
-  await sql(
-    await readFile(
-      new URL('./test/fixtures/planner-v2-m42a4-auth-read.sql', import.meta.url),
-      'utf8',
-    ),
-  );
+  if ((await sql("select to_regclass('public.account_access_grants') is not null")) !== 't')
+    await sql(
+      await readFile(
+        new URL('./test/fixtures/planner-v2-m42a4-auth-read.sql', import.meta.url),
+        'utf8',
+      ),
+    );
   await sql(`insert into public.profiles(id,role,status) values('${session.user.id}','admin','active');
   insert into public.account_access_grants(user_id,access_tier) values('${session.user.id}','admin');
-  insert into public.products(id,brand,model,version,model_year,is_active) values(199999,'GWM','Existing Web fixture','Original',2027,true);
+  insert into public.products(id,brand,model,version,model_year,is_active) values(199999,'GWM','Existing Web fixture','Original',2027,true) on conflict(id) do nothing;
   notify pgrst,'reload schema';`);
   const gatewayScript = `const https=require('node:https'),http=require('node:http'),fs=require('node:fs');
    https.createServer({cert:fs.readFileSync('/cert.pem'),key:fs.readFileSync('/key.pem')},(req,res)=>{
@@ -195,9 +198,9 @@ export async function certifyM44Web(
     '-e',
     'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=' + anonJwt,
     '-e',
-    'BOOTSY_PLANNER_AUTHORITY=V2',
+    'BOOTSY_PLANNER_AUTHORITY=' + token.authority,
     '-e',
-    'BOOTSY_PLANNER_EPOCH=2',
+    'BOOTSY_PLANNER_EPOCH=' + token.epoch,
     '-e',
     'BOOTSY_PLANNER_REQUIRE_EXPLICIT=true',
     '-e',
@@ -235,10 +238,17 @@ export async function certifyM44Web(
   const command = randomUUID();
   const result = JSON.parse(
     await probe(
-      `(async()=>{const input={identity:{brand:'GWM',model:'M44 Runtime Web'},commandId:process.env.COMMAND};
+      `(async()=>{const input={identity:{brand:'GWM',model:process.env.MODEL},commandId:process.env.COMMAND};
   const send=async()=>{const r=await fetch('http://web:3000/api/admin/identities',{method:'POST',headers:{'Content-Type':'application/json',Cookie:process.env.COOKIE},body:JSON.stringify(input)});return {status:r.status,body:await r.json()};};
   console.log(JSON.stringify({first:await send(),replay:await send()}));})().catch(e=>{console.error(e.message);process.exitCode=1})`,
-      { COOKIE: cookie, COMMAND: command },
+      {
+        COOKIE: cookie,
+        COMMAND: command,
+        MODEL:
+          token.authority === 'V2' && token.epoch === 2
+            ? 'M44 Runtime Web'
+            : 'M44 Runtime Web ' + token.authority + ' ' + token.epoch,
+      },
     ),
   );
   assert.equal(
@@ -261,7 +271,7 @@ export async function certifyM44Web(
     auth: 'REAL_GOTRUE_V2_194',
     transport: 'INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH',
     role: 'authenticated plus server-side service_role',
-    authority: 'V2/2_ISOLATED',
+    authority: token.authority + '/' + token.epoch + '_ISOLATED',
     route: '/api/admin/identities',
     createdModelId: id,
     events,

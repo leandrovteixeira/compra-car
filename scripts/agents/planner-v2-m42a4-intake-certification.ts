@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
-import { createWatcherArticleObservation } from '@compra-car/core/agents';
 
 type Docker = (args: string[], input?: string) => Promise<string>;
 type Sql = (q: string) => Promise<string>;
-const lit = (s: string) => "'" + s.replaceAll("'", "''") + "'";
 
 /** Existing scheduler and consumer entrypoints. Source transport alone is a declared fixture. */
 export async function certifyM44Intake(
@@ -19,24 +16,46 @@ export async function certifyM44Intake(
 ) {
   await sql(
     await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-batch-items.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await sql(
+    await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-watcher-defaults.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await sql(
+    await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-intake-column-acl.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await sql(
+    await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-watcher-persist.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await sql(
+    await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-intake-acl.sql', import.meta.url),
+      'utf8',
+    ),
+  );
+  await sql(
+    await readFile(
       new URL('./test/fixtures/planner-v2-m42a4-watcher-read.sql', import.meta.url),
       'utf8',
     ),
   );
-  // Complete the structural article fixture to the real adapter read contract.
-  const articles = JSON.parse(
-    await sql(
-      "select coalesce(jsonb_agg(to_jsonb(r)),'[]') from public.watcher_article_revisions r",
+  await sql(
+    await readFile(
+      new URL('./test/fixtures/planner-v2-m42a4-watcher-constraints.sql', import.meta.url),
+      'utf8',
     ),
   );
-  for (const r of articles) {
-    const observation = createWatcherArticleObservation(r.item_payload, r.first_observed_at),
-      article = randomUUID();
-    await sql(`insert into public.watcher_articles(id,canonical_url,canonicalization_version,first_seen_at,last_seen_at) values('${article}',${lit(r.item_payload.url)},'article-url/1',${lit(r.first_observed_at)},${lit(r.first_observed_at)});
-   update public.watcher_article_revisions set article_id='${article}' where id='${r.id}';
-   update public.watcher_feed_items set article_id='${article}',item_key=${lit(observation.itemKey)},guid=${lit(r.item_payload.guid)},current_observed_at=${lit(r.first_observed_at)},first_seen_at=${lit(r.first_observed_at)},last_seen_at=${lit(r.first_observed_at)} where current_revision_id='${r.id}'`);
-    assert.equal(observation.evidenceFingerprint, r.evidence_fingerprint);
-  }
   await sql(`update public.watcher_sources set feed_url='https://motor1.uol.com.br/rss/news/all/',
    definition=jsonb_set(definition,'{feedUrl}','"https://motor1.uol.com.br/rss/news/all/"'),
    settings=jsonb_set(settings,'{requestUrl}','"https://motor1.uol.com.br/rss/news/all/"') where id='motor1-br-pilot';
@@ -48,6 +67,10 @@ export async function certifyM44Intake(
   const env = [
     '-e',
     'APP_ENV=qa',
+    '-e',
+    'WATCHER_ENVIRONMENT=qa',
+    '-e',
+    'WATCHER_QA_PROJECT_REF=shfsjyjxmgwnlexmdkcs',
     '-e',
     'SUPABASE_URL=https://shfsjyjxmgwnlexmdkcs.supabase.co',
     '-e',

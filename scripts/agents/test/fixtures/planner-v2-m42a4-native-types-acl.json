@@ -1,0 +1,658 @@
+{
+  "version": "M44_ACTUAL_QA_TYPES_AND_ROLES_V1",
+  "enums": [
+    {
+      "name": "app_role",
+      "labels": ["admin", "seller", "public"]
+    },
+    {
+      "name": "commercial_policy_scope_type",
+      "labels": ["model", "product_set"]
+    },
+    {
+      "name": "commercial_policy_type",
+      "labels": [
+        "retail_bonus",
+        "invoice_discount",
+        "trade_in_bonus",
+        "loyalty_bonus",
+        "subsidized_financing",
+        "free_ipva",
+        "free_insurance",
+        "free_wallbox",
+        "registration",
+        "other",
+        "free_registration",
+        "free_maintenance",
+        "fuel_or_recharge_voucher"
+      ]
+    },
+    {
+      "name": "dealer_rebate_allocation_method",
+      "labels": [
+        "explicit_legacy_component",
+        "proportional_legacy_total",
+        "unallocated_legacy_total",
+        "manual"
+      ]
+    },
+    {
+      "name": "policy_calculation_method",
+      "labels": [
+        "fixed_amount",
+        "percentage_of_msrp",
+        "present_value_subsidy",
+        "manual_amount",
+        "proportional_ipva",
+        "discounted_promotional_cash_flow_difference",
+        "non_monetized"
+      ]
+    },
+    {
+      "name": "pricing_audit_action",
+      "labels": ["insert", "update", "publish", "reject", "archive", "link", "unlink", "promote"]
+    },
+    {
+      "name": "pricing_import_document_role",
+      "labels": [
+        "primary",
+        "errata",
+        "complement",
+        "financial_appendix",
+        "trade_in_appendix",
+        "technical_appendix",
+        "other"
+      ]
+    },
+    {
+      "name": "pricing_import_document_status",
+      "labels": [
+        "uploaded",
+        "validated",
+        "ready",
+        "processing",
+        "processed",
+        "failed",
+        "rejected",
+        "archived"
+      ]
+    },
+    {
+      "name": "pricing_import_document_type",
+      "labels": ["pdf", "image", "spreadsheet", "csv", "json", "xml", "api", "crawler", "other"]
+    },
+    {
+      "name": "pricing_import_processing_job_status",
+      "labels": ["queued", "processing", "succeeded", "failed"]
+    },
+    {
+      "name": "pricing_import_row_status",
+      "labels": ["parsed", "unmatched", "needs_review", "approved", "rejected", "promoted"]
+    },
+    {
+      "name": "pricing_import_status",
+      "labels": [
+        "uploaded",
+        "extracting",
+        "needs_review",
+        "ready",
+        "promoting",
+        "promoted",
+        "failed",
+        "rejected",
+        "archived"
+      ]
+    },
+    {
+      "name": "pricing_review_decision",
+      "labels": ["approve", "reject", "request_changes", "match_product", "classify"]
+    },
+    {
+      "name": "pricing_source_type",
+      "labels": ["manual", "legacy_backfill", "ai_extraction", "api_import", "document_upload"]
+    },
+    {
+      "name": "pricing_workflow_status",
+      "labels": ["draft", "needs_review", "published", "rejected", "archived"]
+    },
+    {
+      "name": "user_status",
+      "labels": ["pending", "active", "disabled"]
+    }
+  ],
+  "tableAcl": [
+    {
+      "table_name": "agent_ai_usage_events",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_decision_events",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_evidence",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_findings",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_jobs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_price_observations",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_review_cases",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_reviews",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_runs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spend_budgets",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "brand_aliases",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "brand_connectors",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "brand_identities",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "catalog_models",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "mmv_aliases",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "product_fipe_map",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "product_public_prices",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": false
+    },
+    {
+      "table_name": "product_specs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "products",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "profiles",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_budget_policy",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_legacy_mmv_dirty_brands",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_runtime_job_state",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "qa_supervised_price_permits",
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "specs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": true,
+      "can_delete": true
+    }
+  ],
+  "generated": [
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_document_sha256",
+      "attgenerated": "s"
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_run_id",
+      "attgenerated": "s"
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_commercial_revision",
+      "attgenerated": "s"
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "qa_review_compressed_sha256",
+      "attgenerated": "s"
+    }
+  ]
+}

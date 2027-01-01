@@ -1,0 +1,23 @@
+-- Observed QA service_role grants; fixture restoration only. No production grant migration.
+do $acl$ begin if to_regclass('public.qa_budget_policy') is not null then grant select on public.qa_budget_policy to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.qa_execution_policy_revisions') is not null then grant select on public.qa_execution_policy_revisions to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.qa_financial_baseline') is not null then grant select on public.qa_financial_baseline to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.qa_s28e_windows') is not null then grant select on public.qa_s28e_windows to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_ai_revision_jobs') is not null then grant select,insert,update,delete on public.watcher_ai_revision_jobs to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_article_images') is not null then grant select,insert,update,delete on public.watcher_article_images to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_article_revisions') is not null then grant select,insert on public.watcher_article_revisions to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_articles') is not null then grant select,insert on public.watcher_articles to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_batch_items') is not null then grant select,insert on public.watcher_batch_items to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_batches') is not null then grant select,insert on public.watcher_batches to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_candidate_evidence') is not null then grant select,insert on public.watcher_candidate_evidence to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_candidates') is not null then grant select,insert on public.watcher_candidates to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_feed_items') is not null then grant select,insert on public.watcher_feed_items to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_hints') is not null then grant select,insert on public.watcher_hints to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_intelligence_candidates') is not null then grant select,insert on public.watcher_intelligence_candidates to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_intelligence_receipts') is not null then grant select,insert on public.watcher_intelligence_receipts to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_intelligence_reviews') is not null then grant select,insert on public.watcher_intelligence_reviews to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_intelligence_units') is not null then grant select,insert on public.watcher_intelligence_units to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_media_pilot_20261103') is not null then grant select,insert,update,delete on public.watcher_media_pilot_20261103 to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_schedule_jobs') is not null then grant select,insert,update,delete on public.watcher_schedule_jobs to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_source_state') is not null then grant select,insert on public.watcher_source_state to service_role; end if;end $acl$;
+do $acl$ begin if to_regclass('public.watcher_sources') is not null then grant select,insert on public.watcher_sources to service_role; end if;end $acl$;

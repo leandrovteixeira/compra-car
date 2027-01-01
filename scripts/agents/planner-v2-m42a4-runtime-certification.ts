@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { seedM44Runtime } from './planner-v2-m42a4-runtime-fixture';
 import { certifyM44Web } from './planner-v2-m42a4-web-certification';
 import { certifyM44Intake } from './planner-v2-m42a4-intake-certification';
+import { certifyM44Rollback } from './planner-v2-m42a4-rollback-runtime';
 
 type Docker = (args: string[], input?: string) => Promise<string>;
 type Sql = (q: string) => Promise<string>;
@@ -112,18 +113,22 @@ export async function certifyM44Runtime(
       commit,
       tracked,
     );
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-web-runtime.json', import.meta.url),
+      JSON.stringify(web, null, 2) + '\n',
+    );
     fixture.expectedJobs += 2;
     const providerScript = `const http=require('node:http'),crypto=require('node:crypto');let calls=0;
       http.createServer((req,res)=>{let b='';req.on('data',c=>b+=c);req.on('end',()=>{
         if(req.method==='GET'&&req.url==='/rss'){
           res.setHeader('Content-Type','application/rss+xml; charset=utf-8');res.setHeader('ETag','"m44-rss-1"');
-          res.end('<rss version="2.0"><channel><title>Isolated feed</title><link>https://motor1.uol.com.br/</link><description>Isolated fixture</description><item><guid>m44-rss-one</guid><link>https://motor1.uol.com.br/news/999002/m44-rss/</link><title>Mobilidade urbana no Brasil</title><description>Conteudo educacional isolado, sem anuncio de identidade comercial.</description><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>');return;
+          res.end('<rss version="2.0"><channel><title>Isolated feed</title><link>https://motor1.uol.com.br/</link><description>Isolated fixture</description><item><guid>m44-rss-one</guid><link>https://motor1.uol.com.br/news/999002/m44-rss/</link><title>GWM apresenta informacoes de mobilidade no Brasil</title><description>Conteudo educacional isolado, sem anuncio de identidade comercial.</description><pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate></item></channel></rss>');return;
         }
         if(req.method!=='POST'||req.url!=='/v1/responses'){res.writeHead(404);res.end();return;}
         const wire=JSON.parse(b);if(wire.model!=='gpt-4.1-mini-2025-04-14'||wire.store!==false||Buffer.byteLength(b)+1024>8192){res.writeHead(400);res.end();return;}
         calls++;console.log(JSON.stringify({calls,requestHash:crypto.createHash('sha256').update(b).digest('hex'),clientRequestId:req.headers['x-client-request-id']}));
-        res.setHeader('Content-Type','application/json');res.end(JSON.stringify({id:'resp_ISOLATED_M44_'+calls,model:wire.model,status:'completed',
-        usage:{input_tokens:100,output_tokens:20,total_tokens:120},output:[{type:'message',content:[{type:'output_text',text:'{"events":[]}'}]}]}));
+        res.setHeader('Content-Type','application/json');setTimeout(()=>res.end(JSON.stringify({id:'resp_ISOLATED_M44_'+calls,model:wire.model,status:'completed',
+        usage:{input_tokens:100,output_tokens:20,total_tokens:120},output:[{type:'message',content:[{type:'output_text',text:'{"events":[]}'}]}]})),3000);
       });}).listen(8080,'0.0.0.0');`;
     await docker([
       'run',
@@ -143,7 +148,26 @@ export async function certifyM44Runtime(
       providerScript,
     ]);
     tracked.push(provider);
-    const start = async (name: string) => {
+    if (process.env.M42A4_INTAKE_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+      await sql(
+        "insert into public.qa_s28e_windows(agent,brand,last_at,next_at,scanned_at) values('WATCHER','GWM',now(),now()+interval '6 hours',now()) on conflict(agent,brand) do update set last_at=excluded.last_at,next_at=excluded.next_at,scanned_at=excluded.scanned_at",
+      );
+      const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit);
+      await writeFile(
+        new URL('../../docs/agents/receipts/planner-v2-m42a4-intake-runtime.json', import.meta.url),
+        JSON.stringify(intake, null, 2) + '\n',
+      );
+      return {
+        version: 'M44_INTAKE_DEBUG_V1',
+        debug: true,
+        jobs: [],
+        imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', image]),
+        intake,
+        limitation:
+          'Only actual service intake entrypoints; not the full autonomous chain certification.',
+      };
+    }
+    const start = async (name: string, authority: 'V1' | 'V2' | 'DRAINING' = 'V2', epoch = 2) => {
       await docker([
         'run',
         '-d',
@@ -166,9 +190,9 @@ export async function certifyM44Runtime(
         '-e',
         'SUPABASE_SERVER_KEY=' + jwt,
         '-e',
-        'BOOTSY_PLANNER_AUTHORITY=V2',
+        'BOOTSY_PLANNER_AUTHORITY=' + authority,
         '-e',
-        'BOOTSY_PLANNER_EPOCH=2',
+        'BOOTSY_PLANNER_EPOCH=' + epoch,
         '-e',
         'BOOTSY_PLANNER_REQUIRE_EXPLICIT=true',
         '-e',
@@ -250,19 +274,44 @@ export async function certifyM44Runtime(
       ),
       baseline,
     );
-    // Actual existing paid Worker branch, real wire producer and financial functions.
-    // The provider is explicitly a local fixture. No external API or financial spend occurs.
-    const revision = randomUUID(),
-      item = randomUUID();
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-zero-runtime.json', import.meta.url),
+      JSON.stringify(
+        {
+          version: 'M44_ZERO_PROVIDER_RUNTIME_V1',
+          imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', image]),
+          sourceSha: commit,
+          final: last,
+          jobs,
+          crashRecovery,
+          financialHistoryUnchanged: true,
+          qaConnections: 0,
+        },
+        null,
+        2,
+      ) + '\n',
+    );
     await sql(`begin;
       insert into public.qa_s28e_windows(agent,brand,last_at,next_at,scanned_at) values('WATCHER','GWM',now(),now()+interval '6 hours',now())
         on conflict(agent,brand) do update set last_at=excluded.last_at,next_at=excluded.next_at,scanned_at=excluded.scanned_at;
-      insert into public.watcher_article_revisions(id,feed_item_id,evidence_fingerprint,item_payload,first_observed_at)
-       select '${revision}','${item}',public.qa_watcher_payload_fingerprint(payload),payload,clock_timestamp() from(select
-        '{"sourceId":"motor1-br-pilot","guid":"m44-runtime-article","url":"https://motor1.uol.com.br/news/999001/m44-runtime/","title":"GWM apresenta informacoes de mobilidade no Brasil","excerpt":"Conteudo isolado sem anuncio comercial.","publishedAt":"2027-01-01T12:00:00Z","updatedAt":null}'::jsonb payload)x;
-      insert into public.watcher_feed_items(id,source_id,item_key,current_revision_id) values('${item}','motor1-br-pilot','m44-runtime','${revision}');
       commit;`);
+    for (const name of workers) await docker(['kill', name]);
+    const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-intake-runtime.json', import.meta.url),
+      JSON.stringify(intake, null, 2) + '\n',
+    );
+    const revision = await sql(
+      "select current_revision_id from public.watcher_feed_items where guid='m44-rss-one'",
+    );
+    assert.match(revision, /^[a-f0-9-]{36}$/u);
+    await sql(
+      "update bootsy_planner_v2.shadow_cycle set lease_until=clock_timestamp()-interval '1 second' where singleton",
+    );
+    for (const name of workers) await docker(['start', name]);
+    // No manually seeded analysis job: the article above came through the real Consumer.
     let watcher: Record<string, unknown> = {};
+    let drain: Record<string, unknown> | null = null;
     const paidDeadline = Date.now() + 240_000;
     while (Date.now() < paidDeadline) {
       watcher = JSON.parse(
@@ -270,12 +319,28 @@ export async function certifyM44Runtime(
           `select jsonb_build_object('state',state,'reason',reason,'details',details,'jobId',job_id) from public.qa_watcher_flight_state where revision_id='${revision}'`,
         )) || '{}',
       );
+      if (
+        !drain &&
+        watcher.jobId &&
+        Number(
+          await sql(
+            `select count(*) from public.qa_openai_send_decisions where job_id='${watcher.jobId}' and result='ALLOWED'`,
+          ),
+        ) === 1
+      ) {
+        drain = JSON.parse(
+          await sql(
+            "select bootsy_authority.cas('V2',2,2,'DRAINING','isolated actual Worker settlement proof')",
+          ),
+        );
+      }
       if (watcher.state === 'COMPLETED') break;
       if (watcher.reason === 'WATCHER_EVIDENCE_INVALID')
         throw Error('REAL_WATCHER_EVIDENCE_REJECTED: ' + JSON.stringify(watcher));
       await new Promise((r) => setTimeout(r, 1500));
     }
     assert.equal(watcher.reason, 'VERIFIED_NO_ACTIONABLE_EVENT', JSON.stringify(watcher));
+    assert.equal(drain?.epoch, 3, 'NATIVE_WORKER_DRAIN_NOT_OBSERVED');
     const financial = JSON.parse(
       await sql(`select jsonb_build_object('reservationState',r.status,'actualUsd',r.actual_cost_usd,
       'sends',(select count(*) from public.qa_openai_send_decisions d where d.job_id=r.job_id and result='ALLOWED'),
@@ -289,24 +354,31 @@ export async function certifyM44Runtime(
       .filter(Boolean)
       .map((s) => JSON.parse(s));
     assert.equal(fixtureProviderCalls.length, 1, 'PAID_SEND_REPEATED');
-    for (const name of workers) await docker(['kill', name]);
-    const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit);
-    await sql(
-      "update bootsy_planner_v2.shadow_cycle set lease_until=clock_timestamp()-interval '1 second' where singleton",
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-watcher-runtime.json', import.meta.url),
+      JSON.stringify(
+        {
+          version: 'M44_WATCHER_SETTLEMENT_RUNTIME_V1',
+          sourceSha: commit,
+          workerImageId: await docker(['image', 'inspect', '--format', '{{.Id}}', image]),
+          watcher,
+          financial,
+          drain,
+          fixtureProviderCalls,
+          externalProviderCalls: 0,
+          providerUsage: 'SIMULATED_LOCAL_HTTP_PROVIDER',
+          intake,
+        },
+        null,
+        2,
+      ) + '\n',
     );
-    for (const name of workers) await docker(['start', name]);
-    const intakeDeadline = Date.now() + 240_000;
-    let pendingAfterIntake = -1;
-    while (Date.now() < intakeDeadline) {
-      pendingAfterIntake = Number(
-        await sql(
-          'select count(*) from bootsy_planner_v2.outbox e where not exists(select from bootsy_planner_v2.ledger_event_receipts r where r.event_id=e.event_id)',
-        ),
-      );
-      if (pendingAfterIntake === 0) break;
-      await new Promise((r) => setTimeout(r, 1500));
-    }
-    assert.equal(pendingAfterIntake, 0, 'INTAKE_FACTS_NOT_RECONCILED');
+    for (const name of workers) await docker(['kill', name]);
+    const rollback = await certifyM44Rollback(sql, docker, start, commit);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-worker-rollback.json', import.meta.url),
+      JSON.stringify(rollback, null, 2) + '\n',
+    );
     return {
       version: 'M44_EXISTING_WORKER_IMAGE_V1',
       isolated: true,
@@ -324,12 +396,14 @@ export async function certifyM44Runtime(
       watcher: {
         outcome: watcher,
         financial,
+        drain,
         fixtureProviderCalls,
         providerUsage: 'SIMULATED_LOCAL_HTTP_PROVIDER',
         externalCalls: 0,
       },
       web,
-      intake: { ...intake, pendingAfterIntake },
+      intake,
+      rollback,
       limitation:
         'Real Worker and Watcher wire/financial path; local simulated provider usage. Other paid contracts and remaining service images require separate evidence.',
     };

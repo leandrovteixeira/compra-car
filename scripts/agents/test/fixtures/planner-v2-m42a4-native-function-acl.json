@@ -1,0 +1,1025 @@
+{
+  "version": "M44_ACTUAL_QA_FUNCTION_ROLES_V1",
+  "functions": [
+    {
+      "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "claim_next_agent_job()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "complete_agent_job(uuid,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "enqueue_source_monitor_job(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_actionable_prev_reconcile(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_canonical_finding_identities(agent_findings)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_canonical_identity_apply(jsonb,text,uuid,uuid,jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_canonical_identity_search(jsonb,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_canonical_identity_tick(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_canonical_model_ensure(text,text,jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_canonical_observe_legacy_model(jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_commercial_previous_qa_s28_job_start_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_commercial_previous_qa_s28e_open(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_commercial_price_review_contract(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_commercial_review_input_hash(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_commercial_source_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_commercial_url_allowed(text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_legacy_mmv_assess(bigint)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_dependencies_due(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_label(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_link(bigint,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_mmv_legacy_obligation_resolution(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_mmv_resolution_actor(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_my_only_identity(text,text,text,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_official_version_source_allowed(jsonb,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_operator_fipe_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_planner_assert_v1()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_advertised_quote(text,date)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_chain_candidate(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_artifact_valid(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_contract(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_hash(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_previous_qa_commercial_price_review_contract(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_proof_valid(jsonb,products,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_my_target(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_prev_qa_s28b_stage_proposal(text,text,jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_prev_qa_s28i_candidate(text,text,text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_prev_qa_s28i_finance(qa_execution_policy_revisions,text,numeric,boolean,text,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_prev_qa_s28i_proposal(agent_jobs,uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_previous_review_evidence(uuid[])",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_price_review_contract(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_reconciliation_record_id(bigint)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_review_actionability(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_active(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_assert_active(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_context(agent_findings)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_evidence(agent_findings)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_readiness_tick(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_stable_json(jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_state(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_review_verified_spec(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_brand_input(qa_execution_policy_revisions,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_fipe_conflict(uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_job_contract(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_job_lane(agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_commercial_source_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_operator_fipe_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28g_job_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28h_hour(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_planning_policy(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_prev_job_start_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_operator_fipe_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28g_job_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_queue_busy(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_brand_revision(qa_execution_policy_revisions,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_candidate(text,text,text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_input(products,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_panel(products)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_spec_target(qa_execution_policy_revisions,products)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_runtime_worker_ready(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_agent_enabled(jsonb,text)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_brand_policy_reason(qa_execution_policy_revisions,text,text,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_conflict(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_controlled_agent(text)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_fipe_batch_contains(qa_execution_policy_revisions,text,text)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_fipe_batch_open(qa_execution_policy_revisions)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_fipe_batch_ready(qa_execution_policy_revisions)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_fipe_pilot_current(qa_execution_policy_revisions)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_flight_brands()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_flight_match(qa_execution_policy_revisions,agent_jobs,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_job_start_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_key_available(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_price_batch_entry_valid(jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28_price_batch_job_allowed(qa_execution_policy_revisions,agent_jobs,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_read_agent_control(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28_window_usage(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_can_start_fipe(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_fipe_proposal(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_jeep_raster_manifest(integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_my_reuse_snapshot(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_reassess_completed_job(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_refresh_spec_coverage(integer,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_replan_fingerprint(agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_spec_source_entry_valid(jsonb,boolean)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28b_stage_proposal(text,text,jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28d_ford_document_manifest(text,text,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28e_checkpoint(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28e_next(timestamp with time zone,integer,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28e_open(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28e_tick(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28f_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_candidates()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_evidence(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_input(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_key(text)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_official()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_scoped_input(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28f_target(text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28g_enabled_since(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28g_has_new_year(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28g_job_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28g_niro_variant_conflict(uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28g_previous_job_start_allowed(qa_execution_policy_revisions,agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28g_reconcile(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_destination(qa_execution_policy_revisions,uuid,integer,bigint)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_fallback(qa_execution_policy_revisions,products,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_hour(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_msrp(text,date)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_panel(products)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_record_price(products,jsonb,uuid,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_record_specs(products,jsonb,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28h_specs(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28i_candidate(text,text,text,uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28i_extract(jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28i_finance(qa_execution_policy_revisions,text,numeric,boolean,text,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28i_proposal(agent_jobs,uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28i_sheet(products,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_candidates(text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_expand(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_options(text,text,jsonb,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_parent(text,text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_resolve(agent_jobs)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_result(agent_jobs,uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28j_sources(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28k_dependencies(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_s28k_fipe_years()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28k_heading(text,text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28k_sources(text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28l_catalog_max(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28l_fipe_monitor(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28l_fipe_year_allowed(uuid,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28l_identity_key(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_s28l_replan_revision(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_source_semantic_finding_status(uuid,timestamp with time zone)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_source_semantic_vehicle(jsonb,jsonb,timestamp with time zone)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_stage_fipe_review_findings(text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_watcher_array_digest(text,jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_watcher_brand_literal(text,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_watcher_execution_policy(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_watcher_flight_candidate(uuid,text)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_watcher_payload_fingerprint(jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "qa_watcher_schedule_contract()",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "s26_normalize_mmv_identity(jsonb)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    },
+    {
+      "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": true
+    }
+  ]
+}

@@ -623,6 +623,13 @@ try {
       JSON.stringify(watcher, null, 2) + '\n',
     );
     console.log(JSON.stringify(watcher));
+    const { certifyM44NativeHandoff } = await import('./planner-v2-m42a4-native-certification');
+    const native = await certifyM44NativeHandoff(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-native-handoff.json', import.meta.url),
+      JSON.stringify(native, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(native));
   }
   if (process.env.M42A4_RUNTIME === '1') {
     const cache = new URL('../../.local-reports/m42a4/', import.meta.url);

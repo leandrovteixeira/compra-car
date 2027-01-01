@@ -57,25 +57,49 @@ try {
       await new Promise((r) => setTimeout(r, 100));
     }
   }
-  await sql('create role anon;create role authenticated;create role service_role;');
+  await sql('create role anon;create role authenticated;create role service_role bypassrls;');
   await sql(dump);
-  const result = await certifyM44Runtime(sql, docker, container, metadata.isolatedOperationalGuard);
-  await writeFile(
-    new URL('../../docs/agents/receipts/planner-v2-m42a4-runtime.json', import.meta.url),
-    JSON.stringify(
-      { ...result, fixtureReplay: { sha256: metadata.sha256, producedAt: metadata.completedAt } },
-      null,
-      2,
-    ) + '\n',
-  );
-  console.log(
-    JSON.stringify({
-      status: 'PASS',
-      fixtureSha256: metadata.sha256,
-      imageId: result.imageId,
-      jobs: result.jobs.length,
-    }),
-  );
+  if (process.env.M42A4_ACTUAL_SOURCES_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { loadM44ActualSources } = await import('./planner-v2-m42a4-actual-sources');
+    console.log(JSON.stringify(await loadM44ActualSources(sql, 'MISSING_COMPATIBILITY')));
+  } else if (process.env.M42A4_NATIVE_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+    const { certifyM44NativeHandoff } = await import('./planner-v2-m42a4-native-certification');
+    const native = await certifyM44NativeHandoff(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-native-handoff.json', import.meta.url),
+      JSON.stringify(native, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(native));
+  } else {
+    const result = await certifyM44Runtime(
+      sql,
+      docker,
+      container,
+      metadata.isolatedOperationalGuard,
+    );
+    await writeFile(
+      new URL(
+        '../../docs/agents/receipts/' +
+          ('debug' in result
+            ? 'planner-v2-m42a4-intake-debug.json'
+            : 'planner-v2-m42a4-runtime.json'),
+        import.meta.url,
+      ),
+      JSON.stringify(
+        { ...result, fixtureReplay: { sha256: metadata.sha256, producedAt: metadata.completedAt } },
+        null,
+        2,
+      ) + '\n',
+    );
+    console.log(
+      JSON.stringify({
+        status: 'PASS',
+        fixtureSha256: metadata.sha256,
+        imageId: result.imageId,
+        jobs: result.jobs.length,
+      }),
+    );
+  }
 } finally {
   try {
     await docker(['rm', '-f', container]);

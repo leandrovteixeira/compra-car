@@ -1,0 +1,6313 @@
+{
+  "version": "M44_ACTUAL_QA_SOURCE_SCHEMA_V1",
+  "columns": [
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "agent_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "provider",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'openai'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "input_tokens",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "output_tokens",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "total_tokens",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "web_search_count",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "estimated_cost_usd",
+      "sql_type": "numeric(14,6)",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_ai_usage_events",
+      "column_name": "intended_run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "case_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "prior_case_revision",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "snapshot_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "action",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "resulting_status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "idempotency_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "canonical_kind",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "canonical_target_ref",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "effect_receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "note",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_decision_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "event_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "node_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "event_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "payload",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "node_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "entity_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "entity_ref",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'READY'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "revision",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "last_error",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_dependency_nodes",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "source_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "source_domain",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "title",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "excerpt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "evidence_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "metadata",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "captured_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_evidence",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "finding_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "subject_key",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "title",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "summary",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "confidence",
+      "sql_type": "numeric",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "requires_review",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "subject",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "proposal",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "payload",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_findings",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "fipe_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "fipe_model_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "provider",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "match_confidence",
+      "sql_type": "numeric(5,4)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "evidence",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "decision",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "reviewed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_mapping_candidates",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "fipe_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "reference_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "reference_month",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "valuation_brl",
+      "sql_type": "numeric(15,2)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "decision",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "reviewed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_model_year_candidates",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "a"
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "fipe_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "model_year",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "fuel_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "''::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "reference_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "reference_month",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "valuation_brl",
+      "sql_type": "numeric(15,2)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "manufacturer_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "fipe_model_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "source_provider",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "source_reference_code",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "fetched_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_fipe_valuation_history",
+      "column_name": "raw_payload",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "job_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'QUEUED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'BR'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "input",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "claimed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "completed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "error",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_jobs",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "identity_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "finding_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "decision",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_mmv_identity_reviews",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'BR'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "model_year",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "source_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "amount_brl",
+      "sql_type": "numeric(14,2)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "evidence_excerpt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "confidence",
+      "sql_type": "numeric(5,4)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_price_observations",
+      "column_name": "observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "scope_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "case_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "source_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "source_ref",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "source_snapshot_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "source_observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'WAITING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "revision",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "1",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_review_cases",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "decision",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "note",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_reviews",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "agent_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "provider",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "run_mode",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "schema_version",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "started_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "completed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "input",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "summary",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "config_snapshot",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "error",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "source_commit_sha",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_runs",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "brand_identity_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "source_type",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "change_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "previous_snapshot_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "current_snapshot_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "consumed_by_job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "detected_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "confirmation_status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'CONFIRMED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "candidate_hash",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "confirmed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "semantic_state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'UNCLASSIFIED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "semantic_reason",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "handoff_status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'WAITING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "handoff_reason",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "handoff_job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_change_events",
+      "column_name": "handoff_history",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'[]'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "brand_identity_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "source_type",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "http_status",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "etag",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "last_modified",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "content_length",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "content_sha256",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "normalized_sha256",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "semantic_document",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_document_sha256",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": "encode(digest((semantic_document)::text, 'sha256'::text), 'hex'::text)",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_run_id",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": "(semantic_document #>> '{commercial,runId}'::text[])",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_source_snapshots",
+      "column_name": "qa_review_commercial_revision",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": "(semantic_document #>> '{commercial,revision}'::text[])",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "product_id",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'AWAITING_SOURCE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "status_reason",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "confirmed_count",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "pending_count",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "inherited_count",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "last_agent_run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_coverage",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "source_family_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "source_document_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "content_sha256",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "source_authority",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "original_filename",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "source_captured_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "import_agent_run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_documents",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "product_id",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "spec_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "source_document_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "source_locator",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "raw_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "raw_value",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "availability",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "numeric_value",
+      "sql_type": "numeric(14,4)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "measurement_operator",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'='::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "measurement_method",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'UNSPECIFIED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "input_unit",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "inherited_from_model_year",
+      "sql_type": "smallint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "confirmation_status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING_REVIEW'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "review_case_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_observations",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "product_id",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "spec_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "measurement_method",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'UNSPECIFIED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "observation_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "is_confirmed",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "false",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_selected_values",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "version_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "generation_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "source_document_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "source_run_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "source_review_case_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "valid_from_my",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "checked_through_my",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "valid_until_my",
+      "sql_type": "smallint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "section_scope",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "source_scope_sha256",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "applicability_evidence",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spec_source_validities",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_budgets",
+      "column_name": "budget_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_budgets",
+      "column_name": "cap_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_budgets",
+      "column_name": "reserved_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_budgets",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "budget_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "amount_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "completed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "actual_cost_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "reconciliation_source",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "reconciled_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "agent_spend_reservations",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "brand_identity_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "alias",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "alias_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "alias_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "confidence",
+      "sql_type": "numeric",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'CONFIRMED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "confirmed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_aliases",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "brand_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'BR'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "enabled",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "origin",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connector_targets",
+      "column_name": "brand_identity_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "target_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "version",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "allowed_domains",
+      "sql_type": "text[]",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "source_entries",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'[]'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "search_hints",
+      "sql_type": "text[]",
+      "not_null": true,
+      "default_expr": "'{}'::text[]",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "terminology_hints",
+      "sql_type": "text[]",
+      "not_null": true,
+      "default_expr": "'{}'::text[]",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "activated_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "activated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "superseded_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_connectors",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "canonical_name",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "canonical_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'ACTIVE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "brand_identities",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "fipe_vehicle_model_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "fipe_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "fipe_model_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "model_year_hint",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "reference_period",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "source_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "confidence",
+      "sql_type": "numeric",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'CANDIDATE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "confirmed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_fipe_mappings",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "production_year",
+      "sql_type": "smallint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'ACTIVE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "confidence",
+      "sql_type": "numeric",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "last_confirmed_finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmv_model_years",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'BR'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "identity_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "official_version_label",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "body_style",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "powertrain_label",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "propulsion",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "engine_displacement",
+      "sql_type": "numeric(6,3)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'ACTIVE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "visibility",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PRIVATE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "last_confirmed_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_mmvs",
+      "column_name": "model_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'BR'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'ACTIVE'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "source",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "catalog_models",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "brand_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "model_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "commercial_powertrain_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "''::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "alias",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "alias_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "canonical_mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "decision_event_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "source_finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "source_reference",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'CONFIRMED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "confirmed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "mmv_aliases",
+      "column_name": "revoked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "market",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "model_year",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "observed_label",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "observed_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "mmv_identity",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "canonical_version",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "confidence",
+      "sql_type": "numeric(6,5)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "source_url",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "source_fingerprint",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "model_used",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "price_identity_reconciliation_cache",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "a"
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "fipe_vehicle_model_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_tabela_referencia",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_tipo_veiculo",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_marca",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_modelo",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "ano_modelo",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_tipo_combustivel",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "codigo_fipe",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "match_score",
+      "sql_type": "numeric(5,2)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "match_status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'needs_review'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "notes",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_fipe_map",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "d"
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "product_id",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "amount",
+      "sql_type": "numeric(14,2)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "currency_code",
+      "sql_type": "character(3)",
+      "not_null": true,
+      "default_expr": "'BRL'::bpchar",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "starts_on",
+      "sql_type": "date",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "status",
+      "sql_type": "pricing_workflow_status",
+      "not_null": true,
+      "default_expr": "'draft'::pricing_workflow_status",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "source_type",
+      "sql_type": "pricing_source_type",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "source_import_row_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "source_snapshot",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "reviewed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "reviewed_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "published_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "published_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "created_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "updated_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "lock_version",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "1",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "price_type",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": "'msrp'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "ends_on",
+      "sql_type": "date",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "source_reference",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_public_prices",
+      "column_name": "legacy_source_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "nextval('product_specs_id_seq'::regclass)",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "equipment_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "value",
+      "sql_type": "numeric(14,4)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "is_present",
+      "sql_type": "boolean",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "input_unit",
+      "sql_type": "character varying(20)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "product_specs",
+      "column_name": "created_at",
+      "sql_type": "timestamp without time zone",
+      "not_null": false,
+      "default_expr": "CURRENT_TIMESTAMP",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "id",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "nextval('products_id_seq'::regclass)",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "brand",
+      "sql_type": "character varying(100)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "model",
+      "sql_type": "character varying(150)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "version",
+      "sql_type": "character varying(150)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "renavam_reference",
+      "sql_type": "character varying(100)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "model_year",
+      "sql_type": "smallint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "production_year",
+      "sql_type": "smallint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "is_active",
+      "sql_type": "boolean",
+      "not_null": false,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "created_at",
+      "sql_type": "timestamp without time zone",
+      "not_null": false,
+      "default_expr": "CURRENT_TIMESTAMP",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "updated_at",
+      "sql_type": "timestamp without time zone",
+      "not_null": false,
+      "default_expr": "CURRENT_TIMESTAMP",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "segment",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "is_public",
+      "sql_type": "boolean",
+      "not_null": false,
+      "default_expr": "false",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "products",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "full_name",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "role",
+      "sql_type": "app_role",
+      "not_null": true,
+      "default_expr": "'seller'::app_role",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "status",
+      "sql_type": "user_status",
+      "not_null": true,
+      "default_expr": "'pending'::user_status",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "invited_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "disabled_by",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "invited_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "accepted_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "disabled_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "password_recovery_requested_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "phone",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "company",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "profiles",
+      "column_name": "job_title",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "column_name": "reservation_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "column_name": "confirmed_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "column_name": "external_reference",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "column_name": "attested_by",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_overage_evidence",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_policy",
+      "column_name": "singleton",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_policy",
+      "column_name": "pilot_brand",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_budget_policy",
+      "column_name": "enabled",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "false",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "command_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "origin",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "identity_level",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "action",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "model_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "source",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_identity_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "column_name": "model_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "column_name": "alias",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "column_name": "event_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_aliases",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "model_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "next_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "checked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'PENDING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "attempts",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "evidence_version",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_model_checks",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "cursor_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "last_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "next_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "attempts",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_canonical_run_progress",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "sha256",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "gzip_base64",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "compressed_sha256",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "byte_length",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "content_type",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_artifacts",
+      "column_name": "qa_review_compressed_sha256",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": "encode(sha256(decode(gzip_base64, 'base64'::text)), 'hex'::text)",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "snapshot_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "artifact_sha256",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "evidence",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "reconciliation",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_evidence",
+      "column_name": "observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "evidence_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "input_hash",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "proof",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_commercial_price_proofs",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "version",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "a"
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "mode",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "paused",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "month_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "day_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "agent_day_usd",
+      "sql_type": "numeric(12,6)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "global_slots",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "brand_slots",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "profiles",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_execution_policy_revisions",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "singleton",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "cut_key",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "cutoff_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "policy_version",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "preflight",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_financial_baseline",
+      "column_name": "legacy_reservations",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "column_name": "evaluated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "column_name": "next_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "column_name": "attempts",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dependency_checks",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dirty_brands",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_dirty_brands",
+      "column_name": "changed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "evidence_version",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "outcome",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "evaluated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "next_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "attempts",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_legacy_mmv_reconciliations",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "idempotency_key",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "scope_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "finding_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "context_token",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "action",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "command_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "validated_identity",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "evidence",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "case_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "event_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "receipt",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "model_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "watcher_candidate_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "catalog_model_ref",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_mmv_resolution_decisions",
+      "column_name": "identity_level",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'MMV'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "a"
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "agent",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "policy_version",
+      "sql_type": "bigint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "scope",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "result",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_openai_send_decisions",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "evidence_key",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "details",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "checked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_chain_state",
+      "column_name": "retry_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "revision",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "1",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "input_hash",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "assessment",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "operator_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "confirmed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_price_my_state",
+      "column_name": "updated_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "idempotency_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "policy_revision",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "archived_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'APPLIED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "executed_by",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "SESSION_USER",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "before_snapshot",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "after_snapshot",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "counts",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "reversed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_batches",
+      "column_name": "reversal_reason",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "batch_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "entity_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "entity_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "case_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "fipe_candidate_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "operational_state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "classification",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "original_decision",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "exclusion_reason",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "original_checksum",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "condition_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "evidence_fingerprints",
+      "sql_type": "text[]",
+      "not_null": true,
+      "default_expr": "'{}'::text[]",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "proposal_fingerprint",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "canonical_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "canonical_resolved",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "run_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_archive_entries",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "finding_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "batch_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "condition_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "canonical_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "canonical_resolved",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "proposal_fingerprint",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "justification",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_assessment_contexts",
+      "column_name": "assessed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "entity_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "entity_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "contract",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "input_hash",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "revision",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": "1",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "checked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness",
+      "column_name": "recovery_job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": "a"
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "entity_kind",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "entity_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "revision",
+      "sql_type": "integer",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "input_hash",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "contract",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_review_readiness_events",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "column_name": "mmv_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "column_name": "fipe_code",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "column_name": "evidence",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_identity_exclusions",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_job_state",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_job_state",
+      "column_name": "contract",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_job_state",
+      "column_name": "checked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_job_state",
+      "column_name": "retry_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "stage",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "product_id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "reason",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "recovery",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "details",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": "'{}'::jsonb",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_target_state",
+      "column_name": "checked_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "column_name": "boot_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "column_name": "commit_sha",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "column_name": "capabilities",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "column_name": "last_seen_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_runtime_worker_capabilities",
+      "column_name": "disabled_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "agent",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "brand",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "last_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "next_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "scanned_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "planner_checkpoint",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_s28e_windows",
+      "column_name": "enrichment",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_supervised_price_permits",
+      "column_name": "job_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_supervised_price_permits",
+      "column_name": "policy_version",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_supervised_price_permits",
+      "column_name": "actor_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "qa_supervised_price_permits",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "id",
+      "sql_type": "bigint",
+      "not_null": true,
+      "default_expr": "nextval('equipments_id_seq'::regclass)",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "group_name",
+      "sql_type": "character varying(100)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "equipment_group",
+      "sql_type": "character varying(150)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "spec_set",
+      "sql_type": "character varying(150)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "detail",
+      "sql_type": "character varying(200)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "code",
+      "sql_type": "character varying(50)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "type",
+      "sql_type": "character varying(20)",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "unit",
+      "sql_type": "character varying(30)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "value_direction",
+      "sql_type": "character varying(20)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "unit_perceived_value",
+      "sql_type": "numeric(14,2)",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "relative_value",
+      "sql_type": "numeric(14,2)",
+      "not_null": true,
+      "default_expr": "0",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "is_baseline",
+      "sql_type": "boolean",
+      "not_null": false,
+      "default_expr": "false",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "notes",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "is_active",
+      "sql_type": "boolean",
+      "not_null": true,
+      "default_expr": "true",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "created_at",
+      "sql_type": "timestamp without time zone",
+      "not_null": true,
+      "default_expr": "CURRENT_TIMESTAMP",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "updated_at",
+      "sql_type": "timestamp without time zone",
+      "not_null": true,
+      "default_expr": "CURRENT_TIMESTAMP",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "commercial_category",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "group_name_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "equipment_group_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "spec_set_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "detail_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "display_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "display_order",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "display_unit_pt",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "display_decimals",
+      "sql_type": "smallint",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "specs",
+      "column_name": "display_multiplier",
+      "sql_type": "numeric",
+      "not_null": true,
+      "default_expr": "1",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "revision_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "source_id",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "state",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'RUNNING'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "model",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "claimed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "finished_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "events",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "launches",
+      "sql_type": "jsonb",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "rejected_claims",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "input_tokens",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "output_tokens",
+      "sql_type": "integer",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "estimated_cost_usd",
+      "sql_type": "numeric(12,8)",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "failure_code",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_ai_revision_jobs",
+      "column_name": "worker_job_id",
+      "sql_type": "uuid",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "article_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "feed_item_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "evidence_fingerprint",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "item_payload",
+      "sql_type": "jsonb",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "first_observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_article_revisions",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "clock_timestamp()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "source_id",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "item_key",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "guid",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "article_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "current_revision_id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "current_observed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "first_seen_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_feed_items",
+      "column_name": "last_seen_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "id",
+      "sql_type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "source_id",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "window_utc",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "status",
+      "sql_type": "text",
+      "not_null": true,
+      "default_expr": "'QUEUED'::text",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "created_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()",
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "claimed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "completed_at",
+      "sql_type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    },
+    {
+      "table_name": "watcher_schedule_jobs",
+      "column_name": "error_code",
+      "sql_type": "text",
+      "not_null": false,
+      "default_expr": null,
+      "identity_kind": ""
+    }
+  ],
+  "extra": [
+    {
+      "kind": "VIEW",
+      "name": "vw_product_public_price_periods",
+      "definition": " WITH timeline AS (\n         SELECT p_1.id,\n            p_1.product_id,\n            p_1.amount,\n            p_1.currency_code,\n            p_1.starts_on,\n            p_1.status,\n            p_1.source_type,\n            p_1.source_import_row_id,\n            p_1.source_snapshot,\n            p_1.reviewed_at,\n            p_1.reviewed_by,\n            p_1.published_at,\n            p_1.published_by,\n            p_1.created_at,\n            p_1.created_by,\n            p_1.updated_at,\n            p_1.updated_by,\n            p_1.lock_version,\n            p_1.price_type,\n            p_1.ends_on,\n            p_1.source_reference,\n            p_1.legacy_source_id,\n            lead(p_1.starts_on) OVER (PARTITION BY p_1.product_id ORDER BY p_1.starts_on, p_1.id) AS next_starts_on\n           FROM product_public_prices p_1\n          WHERE p_1.price_type = 'msrp'::text AND (p_1.status = 'published'::pricing_workflow_status OR (p_1.status = ANY (ARRAY['archived'::pricing_workflow_status, 'rejected'::pricing_workflow_status])) AND p_1.published_at IS NOT NULL)\n        )\n SELECT id,\n    product_id,\n    amount,\n    currency_code,\n    starts_on,\n    next_starts_on,\n    LEAST(ends_on, next_starts_on - 1) AS ends_on,\n    published_at,\n    COALESCE(source_snapshot ->> 'sourceUrl'::text, source_reference) AS source,\n    source_snapshot #>> '{panel,commercialTerms}'::text[] AS commercial_terms,\n    source_snapshot #>> '{panel,manufacturerStartsOn}'::text[] AS manufacturer_starts_on,\n    ends_on AS recorded_ends_on\n   FROM timeline p\n  WHERE status = 'published'::pricing_workflow_status AND amount > 0::numeric;"
+    },
+    {
+      "kind": "FUNCTION",
+      "name": "qa_s28k_msrp_status(date,date,date,date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.qa_s28k_msrp_status(as_of date, starts date, ends date, successor date)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\n select case when as_of is null or starts is null or starts>as_of or successor<=as_of then 'UNAVAILABLE'\n  when ends<as_of then 'LAST_KNOWN' else 'CURRENT' end\n$function$\n"
+    }
+  ]
+}

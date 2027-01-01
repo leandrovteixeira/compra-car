@@ -3,6 +3,7 @@ import {
   plannerEntityKey,
   type PlannerEvidenceEnvelope,
   type PlannerTarget,
+  type PlannerCapability,
 } from '@compra-car/core/planner-v2';
 import { normalizePlannerV2M41 } from './planner-v2-m41-compatibility';
 import {
@@ -17,6 +18,91 @@ function row(value: unknown): Row {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw Error('M42A1_READ_CONTRACT_INVALID');
   return value as Row;
+}
+
+/** One investigation verifier for both selection and admission projection. Never application proof. */
+function verifiedInvestigation(
+  t: PlannerTarget,
+  e: Row | undefined,
+  now: number,
+  capability?: string,
+) {
+  const p = e?.proof ? row(e.proof) : null;
+  return e?.state === 'REQUEST_READY' &&
+    typeof e.evidence_revision === 'string' &&
+    p?.version === 'PLANNER_EVIDENCE_V1' &&
+    p.semanticRevision === e.evidence_revision &&
+    p.entityKey === plannerEntityKey(t.entity) &&
+    p.validatedFactsRevision === t.factsRevision &&
+    p.purpose === 'INVESTIGATION_NOT_APPLICATION' &&
+    p.applicationAuthorized === false &&
+    p.authority === 'OFFICIAL' &&
+    p.verdict === 'VERIFIED' &&
+    p.verifier === 'BOUNDED_OFFICIAL_INVESTIGATION_V1' &&
+    typeof p.snapshotDigest === 'string' &&
+    /^[a-f0-9]{64}$/u.test(p.snapshotDigest) &&
+    Array.isArray(p.goals) &&
+    p.goals.includes(t.goal) &&
+    Date.parse(String(p.validFrom)) <= now &&
+    Date.parse(String(p.validUntil)) > now &&
+    (p.capability === undefined || p.capability === capability)
+    ? p
+    : null;
+}
+
+function nativeInvestigationTarget(
+  t: PlannerTarget,
+  contracts: Row,
+  e: Row | undefined,
+  now: number,
+): PlannerTarget {
+  const capabilities = t.capabilities.map((c): PlannerCapability => {
+    const value = contracts[c.id + '@' + c.version];
+    if (!value) return c;
+    const r = row(value);
+    if (r.version !== 'PLANNER_EXECUTION_CONTRACT_V1' || r.executor !== 'WORKER') return c;
+    const financial =
+      r.financial_class === 'BY_GOAL'
+        ? t.goal === 'SPEC_RESEARCH'
+          ? 'ZERO_PROVIDER'
+          : 'PREFLIGHT_REQUIRED'
+        : r.financial_class;
+    return financial === 'ZERO_PROVIDER' || financial === 'PREFLIGHT_REQUIRED'
+      ? { ...c, financialClass: financial }
+      : c;
+  });
+  if (!['PRICE_RESEARCH', 'SPEC_RESEARCH'].includes(t.goal)) return { ...t, capabilities };
+  const native = capabilities.find(
+    (c) =>
+      c.id !== 'ENTITY_SOURCE_RESEARCH' &&
+      c.available &&
+      c.scopes.includes(t.entity.kind) &&
+      (!c.requiresProduct || t.identity.product) &&
+      (!c.requiresCanonicalMy || t.identity.canonicalMy) &&
+      ['existing-price', 'existing-spec', 'EXISTING_CANONICAL_PRODUCT_BRIDGE'].includes(c.id),
+  );
+  if (!native) return { ...t, capabilities };
+  const key = native.id + '@' + native.version,
+    r = contracts[key] ? row(contracts[key]) : null;
+  const proof = verifiedInvestigation(t, e, now, key);
+  const ready =
+    r?.version === 'PLANNER_EXECUTION_CONTRACT_V1' &&
+    r.executor === 'WORKER' &&
+    (native.financialClass === 'ZERO_PROVIDER' ||
+      (proof?.capability === key &&
+        typeof e?.candidate_hash === 'string' &&
+        /^[a-f0-9]{64}$/u.test(e.candidate_hash) &&
+        proof.reference === 'official-request:' + e.candidate_hash));
+  // The deterministic source investigator stays eligible until an exact native request is verified.
+  // A canonical zero-provider bridge can also bind the already existing product without AI.
+  return {
+    ...t,
+    capabilities: ready
+      ? capabilities.map((c) =>
+          c.id === 'ENTITY_SOURCE_RESEARCH' ? { ...c, available: false } : c,
+        )
+      : capabilities,
+  };
 }
 
 /** Investigation provenance never supplies domain coverage or publication permission. */
@@ -34,34 +120,18 @@ export function normalizePlannerV2M42A1(input: unknown) {
     compatible.context,
   );
   const watcherTargets = reconcilePlannerWatcherState(manualTargets, row(input).m44watcher);
-  const targets = watcherTargets.map((t): PlannerTarget => {
+  const targets = watcherTargets.map((original): PlannerTarget => {
+    const key = JSON.stringify([plannerEntityKey(original.entity), original.goal]);
+    const e = evidence.find(
+      (v) => v.goal_key === key && v.facts_revision === original.factsRevision,
+    );
+    const t = nativeInvestigationTarget(original, contracts, e, now);
     const decision = decidePlannerV2(t, compatible.snapshot.capturedAt);
     if (!decision.capability || decision.financialClass !== 'PREFLIGHT_REQUIRED') return t;
     // The dedicated secondary-source verifier above does not satisfy official application contracts.
     if (decision.capability === 'existing-watcher@WATCHER_FLIGHT_V1') return t;
-    const key = JSON.stringify([plannerEntityKey(t.entity), t.goal]);
-    const e = evidence.find((v) => v.goal_key === key && v.facts_revision === t.factsRevision);
-    const proof = e?.proof ? row(e.proof) : null;
-    const valid =
-      contracts[decision.capability] &&
-      e?.state === 'REQUEST_READY' &&
-      typeof e.evidence_revision === 'string' &&
-      proof?.version === 'PLANNER_EVIDENCE_V1' &&
-      proof.semanticRevision === e.evidence_revision &&
-      proof.entityKey === plannerEntityKey(t.entity) &&
-      proof.validatedFactsRevision === t.factsRevision &&
-      proof.purpose === 'INVESTIGATION_NOT_APPLICATION' &&
-      proof.applicationAuthorized === false &&
-      proof.authority === 'OFFICIAL' &&
-      proof.verdict === 'VERIFIED' &&
-      proof.verifier === 'BOUNDED_OFFICIAL_INVESTIGATION_V1' &&
-      typeof proof.snapshotDigest === 'string' &&
-      /^[a-f0-9]{64}$/.test(proof.snapshotDigest) &&
-      Array.isArray(proof.goals) &&
-      proof.goals.includes(t.goal) &&
-      Date.parse(String(proof.validFrom)) <= now &&
-      Date.parse(String(proof.validUntil)) > now;
-    if (!valid)
+    const proof = verifiedInvestigation(t, e, now, decision.capability);
+    if (!contracts[decision.capability] || !proof)
       return {
         ...t,
         compatibilityBlockers: [
@@ -82,7 +152,7 @@ export function normalizePlannerV2M42A1(input: unknown) {
       };
     return {
       ...t,
-      evidenceRevision: String(e.evidence_revision),
+      evidenceRevision: String(e!.evidence_revision),
       sourceAvailable: true,
       evidence: [...t.evidence, proof as unknown as PlannerEvidenceEnvelope],
     };

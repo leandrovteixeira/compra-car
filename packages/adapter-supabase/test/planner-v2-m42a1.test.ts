@@ -106,4 +106,120 @@ describe('execution evidence read contract', () => {
     expect(t.identity.canonicalMy).toBe(false);
     expect(t.evidence[0]?.applicableModelYears).toBeNull();
   });
+  it.each(['PRICE_RESEARCH', 'SPEC_RESEARCH'] as const)(
+    'hands %s to its native executor only after exact bounded verification',
+    (goal) => {
+      const native = goal === 'PRICE_RESEARCH' ? 'existing-price' : 'existing-spec',
+        capability = native + '@V1';
+      const t: PlannerTarget = {
+        ...structuredClone(target),
+        entity: { ...target.entity, kind: 'PRODUCT', id: '1173' },
+        goal,
+        identity: { mm: true, mmv: true, product: true, canonicalMy: true },
+        capabilities: [
+          {
+            id: 'ENTITY_SOURCE_RESEARCH',
+            version: 'V1',
+            goal,
+            scopes: ['PRODUCT'],
+            available: true,
+            requiresProduct: false,
+            requiresCanonicalMy: false,
+            financialClass: 'ZERO_PROVIDER',
+          },
+          {
+            id: native,
+            version: 'V1',
+            goal,
+            scopes: ['PRODUCT'],
+            available: true,
+            requiresProduct: true,
+            requiresCanonicalMy: true,
+            financialClass: goal === 'SPEC_RESEARCH' ? 'ZERO_PROVIDER' : 'PREFLIGHT_REQUIRED',
+          },
+        ],
+      };
+      const e = {
+        goal_key: JSON.stringify([plannerEntityKey(t.entity), goal]),
+        facts_revision: 'facts',
+        evidence_revision: 'EXECUTION:native',
+        state: 'REQUEST_READY',
+        candidate_hash: 'b'.repeat(64),
+        proof: {
+          ...proof,
+          semanticRevision: 'EXECUTION:native',
+          entityKey: plannerEntityKey(t.entity),
+          goals: [goal],
+          reference: 'official-request:' + 'b'.repeat(64),
+          capability,
+        },
+      };
+      const make = (evidence: unknown[]) => ({
+        snapshot: { capturedAt: at, targets: [t] },
+        m42a1: {
+          version: 'PLANNER_V2_M42A1_READ_V1',
+          contracts: {
+            [capability]: {
+              version: 'PLANNER_EXECUTION_CONTRACT_V1',
+              executor: 'WORKER',
+              financial_class: 'PREFLIGHT_REQUIRED',
+            },
+            'ENTITY_SOURCE_RESEARCH@V1': {
+              version: 'PLANNER_EXECUTION_CONTRACT_V1',
+              executor: 'WORKER',
+              financial_class: 'ZERO_PROVIDER',
+            },
+          },
+          executionEvidence: evidence,
+        },
+      });
+      const before = normalizePlannerV2M42A1(make([])).snapshot.targets[0]!;
+      expect(decidePlannerV2(before, at).capability).toBe('ENTITY_SOURCE_RESEARCH@V1');
+      const after = normalizePlannerV2M42A1(make([e])).snapshot.targets[0]!;
+      expect(decidePlannerV2(after, at)).toMatchObject({
+        state: 'READY',
+        capability,
+        financialClass: 'PREFLIGHT_REQUIRED',
+        satisfaction: null,
+      });
+      expect(after.coverage).toEqual(t.coverage);
+      expect(after.identity).toEqual(t.identity);
+      for (const change of [
+        { validUntil: at },
+        { applicationAuthorized: true },
+        { capability: 'another@V1' },
+        { reference: 'official-request:tampered' },
+      ]) {
+        const guarded = normalizePlannerV2M42A1(make([{ ...e, proof: { ...e.proof, ...change } }]))
+          .snapshot.targets[0]!;
+        expect(decidePlannerV2(guarded, at).capability).toBe('ENTITY_SOURCE_RESEARCH@V1');
+      }
+      const unknown = {
+        ...make([e]),
+        snapshot: {
+          capturedAt: at,
+          targets: [
+            {
+              ...t,
+              attempts: [
+                {
+                  id: 'prior',
+                  status: 'FAILED',
+                  evidenceRevision: 'older',
+                  outcome: 'UNKNOWN',
+                  unknownReservation: true,
+                  paidSendRecorded: true,
+                  retryAt: null,
+                  leaseValidUntil: null,
+                },
+              ],
+            },
+          ],
+        },
+      };
+      expect(decidePlannerV2(normalizePlannerV2M42A1(unknown).snapshot.targets[0]!, at).state).toBe(
+        'RECONCILIATION_REQUIRED',
+      );
+    },
+  );
 });
