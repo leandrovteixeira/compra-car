@@ -1,3 +1,7 @@
+## QA · 01/01/2027 · Planner V2 M4.2A.4 — certificação em andamento
+
+Branch fix/qa-planner-v2-m42a4-integration no worktree de integração anterior. Migrations locais de recuperação, negativas duráveis de admissão, CAS administrativo e fatos manuais/Watcher no ledger. Worker real e PostgREST isolados: dez investigações MM sem produto/MY nas cinco marcas, interrupção de dois processos, retomada e reconciliação; Watcher real com Gate/reserva/send único/checkpoint/settlement usando HTTP provider local simulado, sem chamada paga externa. Quarenta casos transacionais e 3.963 testes passaram; lint/typecheck/build passaram. Certificação dos nove contratos nos binários finais e dos cinco serviços/rollback ainda exige fechamento; não tratar testes de componentes como GO. QA somente SELECT: V1/epoch 1/revision 1, política 701, hashes financeiro/catálogo preservados, 16 UNKNOWN, sete handoffs desabilitados, zero execução V2. docs/agents/PLANNER_V2_M42A4_QA.md.
+
 ## QA · 01/01/2027 · Planner V2 M4.2A.3 — NO-GO
 
 Candidato isolado em .worktrees/planner-v2-m42a3-integration, branch fix/qa-planner-v2-m42a3-integration. União Worker bf2d805 e Web 07ac542, preservando suítes de ambos. Ciclo no Worker existente, leitor/frame V1/V2 com epoch explícito, recuperação de admissão após projeção DISPATCHED, factual intake/cadastro com ACL mínima, MY independente de FIPE no produtor/preflight reais. Quatro migrations locais ensaiadas; nenhuma aplicada em QA.

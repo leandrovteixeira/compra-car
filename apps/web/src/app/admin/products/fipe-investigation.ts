@@ -21,7 +21,7 @@ export async function investigateProductFipe(
       actorId: profile.id,
       ...(officialReference?.trim() ? { officialReference: officialReference.trim() } : {}),
     });
-    return { ok: true as const, jobId: receipt.jobId };
+    return { ok: true as const, requestId: receipt.requestId ?? receipt.jobId };
   } catch {
     return {
       ok: false as const,

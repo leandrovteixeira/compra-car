@@ -40,10 +40,11 @@ export class PlannerV2ReadinessAdapter {
     return this.call('qa_planner_v2_claim', { p_boot: worker.boot, p_commit: worker.commit });
   }
   register(worker: PlannerV2WorkerIdentity, watcher: boolean) {
-    return this.call('qa_planner_v2_register_worker', {
+    return this.call('qa_planner_v2_register_worker_m44', {
       p_boot: worker.boot,
       p_commit: worker.commit,
       p_watcher: watcher,
+      p_contract: 'PLANNER_EXECUTOR_M42A4_V1',
     });
   }
   finishRun(job: string, token: string, worker: PlannerV2WorkerIdentity, run: string) {

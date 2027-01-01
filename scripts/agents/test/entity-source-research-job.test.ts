@@ -51,4 +51,15 @@ describe('existing Worker entity source research', () => {
       providerCalls: 0,
     });
   });
+  it('keeps an absent connector as a domain blocker without hiding infrastructure failures', async () => {
+    mocked.monitor.mockRejectedValue(Error('BRAND_CONNECTOR_REQUIRED'));
+    expect(await investigateEntitySources(db, 'job', 'claim')).toMatchObject({
+      outcome: 'SOURCE_UNAVAILABLE',
+      checked: 0,
+    });
+    expect(mocked.checkpoint.mock.calls.at(-1)![3]).toMatchObject({
+      outcome: 'SOURCE_UNAVAILABLE',
+      satisfiesCoverage: false,
+    });
+  });
 });

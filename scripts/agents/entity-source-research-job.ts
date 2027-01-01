@@ -31,6 +31,9 @@ export async function investigateEntitySources(
       maximumEntries: 3,
       technicalPriority: context.request.goal === 'SPEC_RESEARCH',
       researchModel: context.model,
+      ...(context.sourceUrls
+        ? { sourceUrls: context.sourceUrls, watcherModel: context.watcherModel }
+        : {}),
       onObservation: async (receipt) => {
         observations.push(receipt);
         await checkpoint('INVESTIGATING');
@@ -43,6 +46,10 @@ export async function investigateEntitySources(
     await checkpoint(outcome);
     return { outcome, checked: result.checked, providerCalls: 0, costUsd: 0 };
   } catch (error) {
+    if (error instanceof Error && error.message === 'BRAND_CONNECTOR_REQUIRED') {
+      await checkpoint('SOURCE_UNAVAILABLE');
+      return { outcome: 'SOURCE_UNAVAILABLE', checked: 0, providerCalls: 0, costUsd: 0 };
+    }
     await checkpoint('SOURCE_INVESTIGATION_FAILED');
     throw error;
   }

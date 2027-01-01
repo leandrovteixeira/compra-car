@@ -6,6 +6,77 @@ const object = (v: unknown): Row => {
   return v as Row;
 };
 
+/** Admission denial is durable recovery metadata, never an execution attempt or coverage. */
+export function reconcilePlannerAdmissionState(
+  targets: readonly PlannerTarget[],
+  input: unknown,
+  authority: Readonly<Record<string, unknown>>,
+  capturedAt: string,
+): readonly PlannerTarget[] {
+  if (input === undefined) return targets;
+  const context = object(input);
+  if (
+    context.version !== 'PLANNER_V2_ADMISSION_READ_V1' ||
+    context.complete !== true ||
+    !Array.isArray(context.outcomes)
+  )
+    throw Error('M44_ADMISSION_READ_INVALID');
+  const now = Date.parse(capturedAt);
+  if (!Number.isFinite(now)) throw Error('M44_ADMISSION_READ_INVALID');
+  const seen = new Set<string>();
+  const outcomes = context.outcomes.map((value) => {
+    const a = object(value);
+    if (
+      typeof a.id !== 'string' ||
+      seen.has(a.id) ||
+      typeof a.goalKey !== 'string' ||
+      !Number.isSafeInteger(a.epoch) ||
+      !Number.isSafeInteger(a.policyVersion) ||
+      typeof a.factsRevision !== 'string' ||
+      typeof a.evidenceRevision !== 'string' ||
+      typeof a.reason !== 'string' ||
+      !/^[A-Z0-9_]{1,100}$/u.test(a.reason) ||
+      typeof a.retryAt !== 'string' ||
+      !Number.isFinite(Date.parse(a.retryAt)) ||
+      !['WAITING_BUDGET', 'RETRY_WAIT'].includes(String(a.state)) ||
+      a.recovery !== (a.state === 'WAITING_BUDGET' ? 'BUDGET_AVAILABLE' : 'RETRY_DEADLINE')
+    )
+      throw Error('M44_ADMISSION_READ_INVALID');
+    seen.add(a.id);
+    return a;
+  });
+  return targets.map((t) => {
+    const key = JSON.stringify([plannerEntityKey(t.entity), t.goal]);
+    const current = outcomes.filter(
+      (a) =>
+        authority.authority === 'V2' &&
+        a.epoch === authority.epoch &&
+        a.goalKey === key &&
+        a.policyVersion === t.policy.version &&
+        a.factsRevision === t.factsRevision &&
+        a.evidenceRevision === t.evidenceRevision &&
+        Date.parse(String(a.retryAt)) > now,
+    );
+    if (!current.length) return t;
+    return {
+      ...t,
+      compatibilityBlockers: [
+        ...(t.compatibilityBlockers ?? []),
+        ...current.map((a) => ({
+          state: a.state as 'WAITING_BUDGET' | 'RETRY_WAIT',
+          code: a.state === 'WAITING_BUDGET' ? 'BLOCKED_BUDGET' : String(a.reason),
+          recovery: {
+            on: a.recovery as 'BUDGET_AVAILABLE' | 'RETRY_DEADLINE',
+            notBefore: String(a.retryAt),
+            detail:
+              'Persisted admission denial; recheck the existing preflight after recovery. No job or send was authorized.',
+          },
+        })),
+      ],
+    };
+  });
+}
+
 /** Exact immutable bindings supply attempt state, never evidence of domain coverage. */
 export function reconcilePlannerExecutionState(
   targets: readonly PlannerTarget[],

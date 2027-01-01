@@ -32,6 +32,29 @@ it('does not consume execution attempts for a proven cancellation, while paid an
     ).not.toBe('READY');
   }
 });
+it('shows durable budget recovery for an admitted but unclaimed job without admitting a duplicate', () => {
+  const d = decidePlannerV2(
+    {
+      ...target(),
+      attempts: [attempt({ status: 'QUEUED', admissionVerified: true, leaseValidUntil: null })],
+      compatibilityBlockers: [
+        {
+          state: 'WAITING_BUDGET',
+          code: 'BLOCKED_BUDGET',
+          recovery: {
+            on: 'BUDGET_AVAILABLE',
+            notBefore: '2026-12-30T21:05:00Z',
+            detail: 'Existing preflight denied capacity.',
+          },
+        },
+      ],
+    },
+    NOW,
+  );
+  expect(d.state).toBe('WAITING_BUDGET');
+  expect(d.recovery[0]?.on).toBe('BUDGET_AVAILABLE');
+  expect(d.satisfaction).toBeNull();
+});
 function target(goal: PlannerGoal = 'PRICE_RESEARCH'): PlannerTarget {
   return {
     entity: { kind: 'MMV', id: 'commercial-version', brand: 'GWM', market: 'BR' },

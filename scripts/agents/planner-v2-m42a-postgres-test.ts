@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 // No network, project URL, secrets, external providers or operational QA connections.
 const container = 'compra-car-m42a-' + randomUUID().slice(0, 8);
 const tests: string[] = [];
+const receiptMilestone = process.env.M42A4_CERTIFICATION === '1' ? 'm42a4' : 'm42a3';
 const lit = (s: string) => "'" + s.replace(/'/gu, "''") + "'";
 async function docker(args: string[], input = ''): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -19,7 +20,11 @@ async function docker(args: string[], input = ''): Promise<string> {
       err += b;
     });
     p.on('error', reject);
-    p.on('close', (code) => (code === 0 ? resolve(out.trim()) : reject(Error(err.slice(0, 4000)))));
+    p.on('close', (code) =>
+      code === 0
+        ? resolve((out + (args[0] === 'logs' ? err : '')).trim())
+        : reject(Error(err.slice(0, 4000))),
+    );
     p.stdin.on('error', () => {});
     p.stdin.end(input);
   });
@@ -533,17 +538,32 @@ try {
     const { certifyMetadataEpochs } = await import('./planner-v2-m42a3-metadata-certification');
     const metadata = await certifyMetadataEpochs(sql, boot, commit);
     await writeFile(
-      new URL('../../docs/agents/receipts/planner-v2-m42a3-metadata.json', import.meta.url),
+      new URL(
+        `../../docs/agents/receipts/planner-v2-${receiptMilestone}-metadata.json`,
+        import.meta.url,
+      ),
       JSON.stringify(metadata, null, 2) + '\n',
     );
     const { certifyIndependentMyOptions } =
       await import('./planner-v2-m42a3-options-certification');
     const receipt = await certifyIndependentMyOptions(sql);
     await writeFile(
-      new URL('../../docs/agents/receipts/planner-v2-m42a3-my-options.json', import.meta.url),
+      new URL(
+        `../../docs/agents/receipts/planner-v2-${receiptMilestone}-my-options.json`,
+        import.meta.url,
+      ),
       JSON.stringify(receipt, null, 2) + '\n',
     );
     console.log(JSON.stringify(receipt));
+  }
+  if (process.env.M42A4_CERTIFICATION === '1') {
+    const { certifyM44Recovery } = await import('./planner-v2-m42a4-recovery-certification');
+    const recovery = await certifyM44Recovery(sql, headers);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-recovery.json', import.meta.url),
+      JSON.stringify(recovery, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(recovery));
   }
   if (process.env.M42A2_CERTIFICATION === '1') {
     await sql(await file('./test/fixtures/planner-v2-m42a2-finance.sql'));
@@ -554,7 +574,7 @@ try {
     await writeFile(
       new URL(
         process.env.M42A3_CERTIFICATION === '1'
-          ? '../../docs/agents/receipts/planner-v2-m42a3-execution-postgres.json'
+          ? `../../docs/agents/receipts/planner-v2-${receiptMilestone}-execution-postgres.json`
           : '../../docs/agents/receipts/planner-v2-m42a2-execution-postgres.json',
         import.meta.url,
       ),
@@ -563,19 +583,60 @@ try {
     console.log(JSON.stringify(certification));
     if (certification.failed) process.exitCode = 1;
   }
+  const isolatedOperationalGuard =
+    process.env.M42A4_RUNTIME === '1'
+      ? await sql(
+          "select pg_get_functiondef('bootsy_planner_v2.assert_operational()'::regprocedure)",
+        )
+      : '';
   if (process.env.M42A3_FACT_CERTIFICATION === '1') {
     const { certifyFactBoundaries } = await import('./planner-v2-m42a3-fact-certification');
     const facts = await certifyFactBoundaries(sql);
     await writeFile(
-      new URL('../../docs/agents/receipts/planner-v2-m42a3-facts.json', import.meta.url),
+      new URL(
+        `../../docs/agents/receipts/planner-v2-${receiptMilestone}-facts.json`,
+        import.meta.url,
+      ),
       JSON.stringify(facts, null, 2) + '\n',
     );
     console.log(JSON.stringify(facts));
   }
+  if (process.env.M42A4_CERTIFICATION === '1') {
+    const { certifyM44Cas } = await import('./planner-v2-m42a4-cas-certification');
+    const cas = await certifyM44Cas(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-cas.json', import.meta.url),
+      JSON.stringify(cas, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(cas));
+    const { certifyM44Manual } = await import('./planner-v2-m42a4-manual-certification');
+    const manual = await certifyM44Manual(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-manual.json', import.meta.url),
+      JSON.stringify(manual, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(manual));
+    const { certifyM44Watcher } = await import('./planner-v2-m42a4-watcher-certification');
+    const watcher = await certifyM44Watcher(sql);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-watcher.json', import.meta.url),
+      JSON.stringify(watcher, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(watcher));
+  }
+  if (process.env.M42A4_RUNTIME === '1') {
+    const { certifyM44Runtime } = await import('./planner-v2-m42a4-runtime-certification');
+    const runtime = await certifyM44Runtime(sql, docker, container, isolatedOperationalGuard);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-runtime.json', import.meta.url),
+      JSON.stringify(runtime, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(runtime));
+  }
   const receipt = {
     version: 'PLANNER_V2_M42A_POSTGRES_V1',
     isolated: true,
-    network: 'none',
+    network: process.env.M42A4_RUNTIME === '1' ? 'internal' : 'none',
     tests,
     actualProviderCalls: 0,
     operationalQaConnections: 0,
@@ -587,7 +648,7 @@ try {
   await writeFile(
     process.env.M42A3_CERTIFICATION === '1'
       ? new URL(
-          '../../docs/agents/receipts/planner-v2-m42a3-regression-postgres.json',
+          `../../docs/agents/receipts/planner-v2-${receiptMilestone}-regression-postgres.json`,
           import.meta.url,
         )
       : process.env.M42A2_CERTIFICATION === '1'

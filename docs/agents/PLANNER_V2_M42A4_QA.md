@@ -1,0 +1,55 @@
+# Planner V2 — M4.2A.4: integração operacional
+
+Certificação em andamento. Nenhum resultado parcial autoriza M4.2B.
+
+QA permanece V1/epoch 1/revision 1. As quatro migrations novas são candidatas locais, não aplicadas no QA. Guarda operacional fechada; nenhuma publicação, troca de autoridade, reserva ou send V2 no QA. Production e Legacy preservados.
+
+Referências: [M4.2A.3](PLANNER_V2_M42A3_QA.md), [proposta M4.2B](PLANNER_V2_M42B_EXECUTION_PROPOSAL.md), [arquitetura](../architecture/PLANNER_V2_ARCHITECTURE.md).
+
+## Matriz operacional
+
+| Critério | Evidência já obtida | Condição ainda a certificar |
+| --- | --- | --- |
+| C1 controlador | Dez jobs Price/Spec em MM sem produto/MY nas cinco marcas, admitidos e executados por dois processos do Worker existente via PostgREST; dez outcomes SOURCE_UNAVAILABLE, sem cobertura falsa, reconciliados em WAITING_EVIDENCE. Watcher integrado passou por reserva, Gate, send único, checkpoint e settlement no mesmo Worker. | Execução dos demais contratos nativos nos binários finais. Os 40 casos SQL não substituem essa prova. |
+| C2 reconciliação | Interrupção real de ambos os processos durante STAGING, lease vencido por relógio de teste explícito, retomada e convergência. QA natural: 41 eventos pendentes no início, zero na leitura posterior, sem divergência. | Snapshot operacional do ensaio é estrutural e declarado; validar universo completo com os candidatos finais. |
+| C3 serviços e fatos | Fato manual FIPE persistido em DRAINING, referência atribuída e não verificada, replay deduplicado e jobId nulo; Watcher com cinco escopos estáveis e evidência secundária. | Caminhos positivos completos Web, Scheduler e Consumer nos candidatos; AI legado deve permanecer PAUSED e rejeitar ativação. |
+| C4 rollback | CAS privado administrativo real: quatro transições isoladas até V1/epoch 5, CAS obsoleto rejeitado, service_role/authenticated/anon sem permissão. | Certificar cinco imagens finais e retorno funcional V1 nos cinco serviços, sem stubs de planejamento. |
+| C5 CI | 3.963 testes passaram, 19 skips históricos preservados; lint/typecheck passaram. | Build final e comparação do passivo de formatação. A regra continua habilitada. |
+
+## Causas raiz e correções compartilhadas
+
+O seletor e a fábrica usavam condições diferentes para retry. Agora compartilham `can_retry_admission`: cancelamento comprovado não consome tentativa de execução; leases reais limitam retries. Reserva, autorização ou send ALLOWED impedem replay. UNKNOWN nunca é convertido em zero. A reconciliação de admissões usa cursor durável, limitado a quatro alvos, e não fica presa aos mesmos primeiros jobs.
+
+Negativas de admissão são fatos duráveis privados com versão de política, epoch, revisões de fatos/evidências e recuperação. A mesma negativa retorna o mesmo recibo sem repetir preflight em loop. Após deadline, nova evidência ou nova política, a admissão exige novo preflight. Nenhuma negativa cria job, reserva ou tentativa de execução. Um job QUEUED não oculta bloqueios atuais da obrigação.
+
+O builder pago rejeitava DISPATCHED, embora o claim precisasse revalidar a admissão já vinculada. A validação compartilhada aceita somente READY ou o binding DISPATCHED exato e imutável. A inspeção limitada de evidências, perdida na substituição do consumidor epoch-aware anterior, volta a ocorrer no consumidor existente; não há segundo Planner ou fila operacional.
+
+PENDING com lease RUNNING exato continua sendo exposição corrente. PENDING sem lease válido é incerteza; UNKNOWN permanece incerteza em qualquer situação. O preflight financeiro original e o timeout de oito segundos são preservados.
+
+Intervenção manual grava intenção e FactChange na mesma transação. Sob V1, usa a entrega compatível existente, com retry limitado pelo Planejador V1. Sob V2/DRAINING, retorna requestId estável, sem criar job V1 não vinculado. A UI existente continua consultando o mesmo pedido, sem nova etapa visível. Dados fornecidos pelo operador não viram comprovação oficial automática.
+
+Watcher usa a mesma fila, Worker, Gate, budget e financeiro. Cinco escopos estáveis por marca evitam crescimento ilimitado por artigo. Evidência de notícia é SECONDARY e somente autoriza investigação; nunca comprova produto, preço, versão ou MY. A configuração ON/autoRun OFF/4x depende do contrato de janela existente. Generation Classifier e handoffs permanecem desabilitados.
+
+O contrato PRODUCT ativo já estava corrigido pela M4.1 (`is_active`); não é reaplicado como hotfix novo.
+
+## Provas e limites
+
+- [Worker, crash e Watcher integrado](receipts/planner-v2-m42a4-runtime.json): PostgreSQL 17 e PostgREST 14.14 em rede Docker interna; sem conexão ao QA. Os conectores e a agenda são fixtures explícitas.
+- O provedor HTTP local retorna uso simulado de 100 tokens de entrada e 20 de saída. O settlement de US$ 0,000072 é registro isolado de simulação, não gasto real com OpenAI. Reserva máxima, request hash e send único são verificados pelo fluxo real.
+- [Quarenta casos transacionais](receipts/planner-v2-m42a4-execution-postgres.json): corpos financeiros reais, origem/usage declarados como fixtures; rollback por caso. Não certificam sozinhos todos os executores.
+- [Retry e cancelamento](receipts/planner-v2-m42a4-recovery.json), [CAS](receipts/planner-v2-m42a4-cas.json), [entrada manual](receipts/planner-v2-m42a4-manual.json), [Watcher](receipts/planner-v2-m42a4-watcher.json).
+- [Auditoria somente leitura no QA](receipts/planner-v2-m42a4-qa-readonly.json): política, autoridade, catálogo e hash financeiro iguais ao início da M4.2A.4; 16 UNKNOWN, zero bindings/leases/dispatch receipts V2. O Worker implantado continua bf2d805e; candidato local não foi publicado.
+
+## Pacote e implantação condicionada
+
+`ops/planner-v2/Dockerfile` prepara os cinco entrypoints existentes com Node 22 fixado por digest. `SOURCE_SHA` identifica o código; o epoch sempre vem de configuração explícita, sem descoberta/adaptação automática. O AI Worker legado continua somente compatibilidade PAUSED.
+
+`ops/planner-v2/package-release.mjs` gera dois arquivos locais separados: código/migrations e evidências históricas. O manifesto mantém caminho original, tamanho e SHA-256 de cada arquivo. Nenhuma evidência é removida do Git e Legacy não entra nos arquivos.
+
+Ordem futura, somente após aprovação de publicação: migrations candidatas sob V1 e guarda fechada, depois cinco serviços V1/epoch 1; confirmar reconciliação shadow e ausência de materialização V2. O novo RPC de registro exige essa ordem. M4.2B é aprovação separada. Não abrir a guarda como parte da instalação dessas migrations.
+
+O comando administrativo `ops/planner-v2/transition.sql` exige autoridade, epoch e revisão esperados, próximo estado e motivo. Não calcula nem adota epoch corrente. A instalação do overload CAS não muda a autoridade e não abre a guarda.
+
+## Formatação
+
+O pedido M4.2A.4 aceita documentar a dívida histórica sem desativar a regra. O check global deve continuar registrado como falha quando houver arquivos históricos pendentes. Arquivos novos/alterados deste marco devem passar individualmente. Não expandir `.prettierignore`, pular testes ou reformatar grandes snapshots para esconder a dívida.

@@ -128,7 +128,14 @@ export async function certifyExecutionContracts(sql: Sql, boot: string, commit: 
       capability: cap,
     };
     for (const mode of paid
-      ? ['USAGE', 'UNKNOWN', 'CHECKPOINT_CRASH', 'BLOCKED_BUDGET', 'DRAIN_SETTLEMENT']
+      ? [
+          'USAGE',
+          'UNKNOWN',
+          'CHECKPOINT_CRASH',
+          'BLOCKED_BUDGET',
+          'DRAIN_SETTLEMENT',
+          ...(process.env.M42A4_CERTIFICATION === '1' ? ['DISPATCHED'] : []),
+        ]
       : ['OUTCOME']) {
       const item: Row = {
         capability: cap,
@@ -154,9 +161,23 @@ export async function certifyExecutionContracts(sql: Sql, boot: string, commit: 
       const blocked = `update public.qa_execution_policy_revisions set day_usd=0;${sync}
         a:=public.qa_planner_v2_materialize('${obligation}',1);
         if a->>'admitted' is distinct from 'false' or a#>>'{admission,reason}' is distinct from 'DAY_LIMIT' then raise exception 'CERT_BUDGET_DENIAL_INVALID %',a;end if;
-        if exists(select from bootsy_planner_v2.job_bindings where obligation_id='${obligation}') then raise exception 'CERT_BUDGET_DENIED_JOB_CREATED';end if;r:=a;`;
+        if exists(select from bootsy_planner_v2.job_bindings where obligation_id='${obligation}') then raise exception 'CERT_BUDGET_DENIED_JOB_CREATED';end if;
+        ${
+          process.env.M42A4_CERTIFICATION === '1'
+            ? `
+        if not exists(select from bootsy_planner_v2.admission_outcomes where obligation_id='${obligation}' and state='WAITING_BUDGET' and recovery='BUDGET_AVAILABLE' and retry_at>clock_timestamp()) then raise exception 'M44_BUDGET_DENIAL_NOT_DURABLE';end if;
+        r:=public.qa_planner_v2_materialize('${obligation}',1);
+        if r->>'replayed' is distinct from 'true' or r->>'admissionOutcomeId' is distinct from a->>'admissionOutcomeId' then raise exception 'M44_BUDGET_DENIAL_REPLAY_INVALID';end if;
+        update public.qa_execution_policy_revisions set day_usd=0.1;
+        update bootsy_planner_v2.admission_outcomes set retry_at=clock_timestamp()-interval '1 second' where obligation_id='${obligation}';
+        r:=public.qa_planner_v2_materialize('${obligation}',1);
+        if r->>'admitted' is distinct from 'true' or exists(select from bootsy_planner_v2.admission_outcomes where obligation_id='${obligation}' and resolved_at is null) then raise exception 'M44_BUDGET_RECOVERY_FAILED %',r;end if;
+        `
+            : ''
+        }r:=a;`;
       const execute = `a:=public.qa_planner_v2_materialize('${obligation}',1);
         if a->>'admitted' is distinct from 'true' then raise exception 'CERT_ADMISSION_DENIED %',a;end if;
+        ${mode === 'DISPATCHED' ? `update bootsy_planner_v2.obligations set revision=revision+1,decision=jsonb_set(decision,'{state}','"DISPATCHED"') where id='${obligation}';` : ''}
         c:=public.qa_planner_v2_claim('${boot}','${commit}');jid:=(c#>>'{job,id}')::uuid;
         if jid is distinct from (a->>'jobId')::uuid then raise exception 'CERT_CLAIM_WRONG_JOB %',c;end if;
         select * into strict j from public.agent_jobs where id=jid;

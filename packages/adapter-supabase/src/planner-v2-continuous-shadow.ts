@@ -22,7 +22,7 @@ export class PlannerContinuousShadow {
     const { data, error } = await this.db.rpc(name, args);
     if (error)
       throw Error(
-        /^(SHADOW|M3|M41)_[A-Z0-9_]{3,100}$/u.test(error.message)
+        /^(SHADOW|M3|M41|M42A1|M43|M44)_[A-Z0-9_]{3,100}$/u.test(error.message)
           ? error.message
           : 'SHADOW_RPC_FAILED',
       );
@@ -99,7 +99,8 @@ export class PlannerContinuousShadow {
     } catch (error) {
       const c = this.cycle;
       const code =
-        error instanceof Error && /^(SHADOW|M3|M41)_[A-Z0-9_]{3,100}$/u.test(error.message)
+        error instanceof Error &&
+        /^(SHADOW|M3|M41|M42A1|M43|M44)_[A-Z0-9_]{3,100}$/u.test(error.message)
           ? error.message
           : 'SHADOW_STEP_FAILED';
       if (c)

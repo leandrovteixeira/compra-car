@@ -13,7 +13,25 @@ export async function readEntitySourceResearch(
   if (error || !data || typeof data.brand !== 'string' || typeof data.model !== 'string')
     throw Error('SOURCE_RESEARCH_CONTEXT_INVALID');
   const request = validateEntitySourceResearch(data.request);
-  return { request, brand: data.brand as string, model: data.model as string };
+  if (
+    data.sourceUrls !== undefined &&
+    (!Array.isArray(data.sourceUrls) ||
+      data.sourceUrls.length < 1 ||
+      data.sourceUrls.length > 2 ||
+      data.sourceUrls.some((v: unknown) => typeof v !== 'string'))
+  )
+    throw Error('SOURCE_RESEARCH_CONTEXT_INVALID');
+  return {
+    request,
+    brand: data.brand as string,
+    model: data.model as string,
+    ...(Array.isArray(data.sourceUrls)
+      ? {
+          sourceUrls: data.sourceUrls as string[],
+          watcherModel: typeof data.watcherModel === 'string' ? data.watcherModel : undefined,
+        }
+      : {}),
+  };
 }
 export async function checkpointEntitySourceResearch(
   db: LegacySupabaseClient,

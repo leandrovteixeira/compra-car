@@ -5,7 +5,12 @@ import {
   type PlannerTarget,
 } from '@compra-car/core/planner-v2';
 import { normalizePlannerV2M41 } from './planner-v2-m41-compatibility';
-import { reconcilePlannerExecutionState } from './planner-v2-execution-state';
+import {
+  reconcilePlannerExecutionState,
+  reconcilePlannerAdmissionState,
+} from './planner-v2-execution-state';
+import { reconcilePlannerManualState } from './planner-v2-manual-state';
+import { reconcilePlannerWatcherState } from './planner-v2-watcher-state';
 
 type Row = Record<string, unknown>;
 function row(value: unknown): Row {
@@ -23,9 +28,17 @@ export function normalizePlannerV2M42A1(input: unknown) {
   const evidence = m.executionEvidence.map(row);
   const compatible = normalizePlannerV2M41(input);
   const now = Date.parse(compatible.snapshot.capturedAt);
-  const targets = compatible.snapshot.targets.map((t): PlannerTarget => {
+  const manualTargets = reconcilePlannerManualState(
+    compatible.snapshot.targets,
+    row(input).m44facts,
+    compatible.context,
+  );
+  const watcherTargets = reconcilePlannerWatcherState(manualTargets, row(input).m44watcher);
+  const targets = watcherTargets.map((t): PlannerTarget => {
     const decision = decidePlannerV2(t, compatible.snapshot.capturedAt);
     if (!decision.capability || decision.financialClass !== 'PREFLIGHT_REQUIRED') return t;
+    // The dedicated secondary-source verifier above does not satisfy official application contracts.
+    if (decision.capability === 'existing-watcher@WATCHER_FLIGHT_V1') return t;
     const key = JSON.stringify([plannerEntityKey(t.entity), t.goal]);
     const e = evidence.find((v) => v.goal_key === key && v.facts_revision === t.factsRevision);
     const proof = e?.proof ? row(e.proof) : null;
@@ -79,5 +92,14 @@ export function normalizePlannerV2M42A1(input: unknown) {
     execution === undefined
       ? targets
       : reconcilePlannerExecutionState(targets, execution, row(row(row(input).m41).authority));
-  return { ...compatible, snapshot: { ...compatible.snapshot, targets: reconciled } };
+  const admitted =
+    row(input).m44 === undefined
+      ? reconciled
+      : reconcilePlannerAdmissionState(
+          reconciled,
+          row(input).m44,
+          row(row(row(input).m41).authority),
+          compatible.snapshot.capturedAt,
+        );
+  return { ...compatible, snapshot: { ...compatible.snapshot, targets: admitted } };
 }

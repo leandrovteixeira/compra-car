@@ -9,17 +9,17 @@ import {
 
 export function FipeManualLookup({ productId }: { readonly productId: string }) {
   const id = useId();
-  const [jobId, setJobId] = useState<string | null>(null);
+  const [requestId, setRequestId] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
   const [review, setReview] = useState(false);
   useEffect(() => {
-    if (!jobId) return;
+    if (!requestId) return;
     let disposed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const poll = async () => {
       try {
-        const receipt = await productFipeInvestigationStatus(jobId);
+        const receipt = await productFipeInvestigationStatus(requestId);
         if (disposed) return;
         if (receipt.status === 'FAILED') {
           setMessage('Consulta indisponível. Tente novamente.');
@@ -58,7 +58,7 @@ export function FipeManualLookup({ productId }: { readonly productId: string }) 
       disposed = true;
       if (timer) clearTimeout(timer);
     };
-  }, [jobId]);
+  }, [requestId]);
   return (
     <section
       className="ui-surface mt-4 rounded-lg border border-[#D6DEE3] p-4"
@@ -71,14 +71,14 @@ export function FipeManualLookup({ productId }: { readonly productId: string }) 
           setPending(true);
           setReview(false);
           setMessage('Investigando');
-          setJobId(null);
+          setRequestId(null);
           try {
             const receipt = await investigateProductFipe(
               productId,
               String(data.get('fipeCode') ?? ''),
               String(data.get('officialReference') ?? ''),
             );
-            if (receipt.ok) setJobId(receipt.jobId);
+            if (receipt.ok) setRequestId(receipt.requestId);
             else {
               setMessage(receipt.message);
               setPending(false);

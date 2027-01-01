@@ -488,6 +488,7 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
       timestamp(a.leaseValidUntil) > now,
   );
   const admitted = attempts.some((a) => a.status === 'QUEUED' && a.admissionVerified === true);
+  const admissionBlocked = admitted && blockers.length > 0;
   const priority: readonly PlannerObligationState[] = [
     'RECONCILIATION_REQUIRED',
     'WAITING_POLICY',
@@ -506,7 +507,7 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
         ? 'RECONCILIATION_REQUIRED'
         : live.some((a) => a.status === 'RUNNING')
           ? 'RUNNING'
-          : live.length || admitted
+          : live.length || (admitted && !admissionBlocked)
             ? 'DISPATCHED'
             : (priority.find((s) => blockers.some((b) => b.state === s)) ?? 'READY');
   const recovery = satisfied
@@ -527,7 +528,7 @@ export function decidePlannerV2(t: PlannerTarget, evaluatedAt: string): PlannerD
               notBefore: live.map((a) => a.leaseValidUntil!).sort()[0],
             },
           ]
-        : admitted
+        : admitted && !admissionBlocked
           ? [
               {
                 on: 'FACT_CHANGE' as const,

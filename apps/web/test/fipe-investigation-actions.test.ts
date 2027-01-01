@@ -31,7 +31,7 @@ describe('FIPE code is a request through the adapter', () => {
   });
   it('passes original code and authenticated operator without mapping', async () => {
     mocks.request.mockResolvedValue({ jobId: 'job', status: 'QUEUED' });
-    expect(await investigateProductFipe('1173', '96018-7')).toEqual({ ok: true, jobId: 'job' });
+    expect(await investigateProductFipe('1173', '96018-7')).toEqual({ ok: true, requestId: 'job' });
     expect(mocks.role).toHaveBeenCalledWith('admin');
     expect(mocks.request).toHaveBeenCalledWith(
       {},
@@ -50,6 +50,13 @@ describe('FIPE code is a request through the adapter', () => {
     expect(await investigateProductFipe('1173', '096018-7')).toEqual({
       ok: false,
       message: 'Não foi possível solicitar a investigação agora. Tente novamente.',
+    });
+  });
+  it('keeps the existing lookup actionable with a durable request and no materialized job', async () => {
+    mocks.request.mockResolvedValue({ requestId: 'intent', jobId: null, status: 'INVESTIGATING' });
+    expect(await investigateProductFipe('1173', '096018-7')).toEqual({
+      ok: true,
+      requestId: 'intent',
     });
   });
   it('requires admin before status lookup', async () => {

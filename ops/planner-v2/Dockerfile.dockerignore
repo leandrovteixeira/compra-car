@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/.turbo
+.git
+.worktrees
+Legacy
+**/.env*
+**/*.log
+.tmp*
+**/.tmp*
+docs/agents/receipts
+**/playwright-report
+**/test-results
+**/*.tsbuildinfo

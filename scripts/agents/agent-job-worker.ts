@@ -1491,6 +1491,10 @@ for (;;) {
         if (env.OPENAI_WATCHER_API_KEY?.trim()) {
           await registerWatcherWorker(client, workerBoot, env.RAILWAY_GIT_COMMIT_SHA ?? '');
         }
+        await plannerV2.register(
+          { boot: workerBoot, commit: env.RAILWAY_GIT_COMMIT_SHA ?? '' },
+          Boolean(env.OPENAI_WATCHER_API_KEY?.trim()),
+        );
       }
       runtimeHeartbeatAt = Date.now();
     }

@@ -44,7 +44,7 @@ export async function requestFipeInvestigation(
     actorId: string;
     officialReference?: string;
   },
-): Promise<{ jobId: string; status: string }> {
+): Promise<{ jobId: string | null; requestId: string; status: string }> {
   const { data, error } = await client.rpc(
     input.officialReference ? 'qa_request_fipe_with_reference' : 'qa_request_fipe_investigation',
     {
@@ -57,9 +57,14 @@ export async function requestFipeInvestigation(
   if (error || !data || typeof data !== 'object' || Array.isArray(data))
     throw new Error('FIPE_REQUEST_FAILED');
   const receipt = data as Record<string, unknown>;
-  if (typeof receipt.jobId !== 'string' || typeof receipt.status !== 'string')
+  const reference = typeof receipt.requestId === 'string' ? receipt.requestId : receipt.jobId;
+  if (
+    typeof reference !== 'string' ||
+    (receipt.jobId !== null && typeof receipt.jobId !== 'string') ||
+    typeof receipt.status !== 'string'
+  )
     throw new Error('FIPE_REQUEST_RECEIPT_INVALID');
-  return { jobId: receipt.jobId, status: receipt.status };
+  return { jobId: receipt.jobId as string | null, requestId: reference, status: receipt.status };
 }
 
 export async function readFipeInvestigation(
