@@ -1,0 +1,87 @@
+{
+  "version": "PLANNER_V2_M42A3_CANDIDATE_REVIEW_V1",
+  "status": "NO_GO",
+  "cutoverAuthorized": false,
+  "operationalQaMutations": 0,
+  "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+  "sourceOnly": true,
+  "services": [
+    {
+      "name": "Web",
+      "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+      "imageDigest": null,
+      "binaryCertification": "PENDING",
+      "rollbackImageDigest": null,
+      "rollbackCertification": "PENDING"
+    },
+    {
+      "name": "Worker",
+      "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+      "imageDigest": null,
+      "binaryCertification": "PENDING",
+      "rollbackImageDigest": null,
+      "rollbackCertification": "PENDING"
+    },
+    {
+      "name": "Scheduler",
+      "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+      "imageDigest": null,
+      "binaryCertification": "PENDING",
+      "rollbackImageDigest": null,
+      "rollbackCertification": "PENDING"
+    },
+    {
+      "name": "Consumer",
+      "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+      "imageDigest": null,
+      "binaryCertification": "PENDING",
+      "rollbackImageDigest": null,
+      "rollbackCertification": "PENDING"
+    },
+    {
+      "name": "AI Worker (legacy paused)",
+      "candidateSourceSha": "279f58e2df7878b58c710997ee2dc14c9c230101",
+      "imageDigest": null,
+      "binaryCertification": "PENDING",
+      "rollbackImageDigest": null,
+      "rollbackCertification": "PENDING"
+    }
+  ],
+  "profiles": {
+    "qaCurrent": {
+      "BOOTSY_PLANNER_AUTHORITY": "V1",
+      "BOOTSY_PLANNER_EPOCH": "1",
+      "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+      "installed": false
+    },
+    "isolatedFutureV2": {
+      "BOOTSY_PLANNER_AUTHORITY": "V2",
+      "BOOTSY_PLANNER_EPOCH": "3",
+      "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+      "installed": false,
+      "operationalQaAllowed": false
+    },
+    "isolatedRollback": {
+      "BOOTSY_PLANNER_AUTHORITY": "V1",
+      "BOOTSY_PLANNER_EPOCH": "5",
+      "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+      "installed": false,
+      "operationalQaAllowed": false
+    }
+  },
+  "constraints": [
+    "No automatic adoption of a database epoch.",
+    "Epoch values 3/5 are isolated rehearsal profiles, never instructions to alter QA.",
+    "No DRAINING, cutover, V2 dispatch/reservation/send, deployment, policy change or disabled handoff activation.",
+    "Legacy AI remains paused; a paused legacy entrypoint does not certify integrated Watcher analysis."
+  ],
+  "blockers": [
+    "Full Worker cycle and nine executors using complete adapters/binary.",
+    "Durable reconciliation of admission/budget denial and READY retry selector compatibility.",
+    "Watcher analysis before candidates has no certified V2 producer/builder.",
+    "Durable manual FIPE/source intents with compatible receipts.",
+    "Five release and rollback images with real roles and administrative CAS rehearsal.",
+    "Global format:check still fails on 362 unchanged baseline files."
+  ],
+  "goCriteria": "All blockers closed with evidence on immutable candidate artifacts, then a new explicit approval; this manifest must not be executed as a cutover package."
+}

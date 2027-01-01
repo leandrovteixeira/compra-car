@@ -95,6 +95,8 @@ SHAs implantados confirmados por leitura Railway, sem deploy neste marco:
 
 Um commit fonte consolidado pode servir aos cinco candidatos, mas SHA fonte não é digest de imagem nem certificação de execução. Nenhum binário de rollback foi certificado. Perfis futuros exigem BOOTSY_PLANNER_REQUIRE_EXPLICIT=true e autoridade/epoch explícitos. Nunca usar V1/1 fixo como rollback após incremento.
 
+Candidato fonte local: 279f58e2df7878b58c710997ee2dc14c9c230101, comum aos cinco serviços no [manifesto de revisão](receipts/planner-v2-m42a3-candidate-review.json). Digests de imagens e rollback são null/PENDENTE; não substituir por SHAs implantados ou atribuir certificação inexistente.
+
 ## Migrations e reversão
 
 Quatro migrations M4.2A.3 locais, ensaiadas, não aplicadas:
@@ -111,6 +113,7 @@ Nada deste marco foi implantado: não existe reversão de banco a executar. Reve
 ## Pendências obrigatórias
 
 1. Ensaiar ciclo completo do Worker e nove contratos com adapters completos; persistir/reconciliar budget negado e recuperação.
+   O seletor next_ready ainda conserva a condição legada por ordinal de admissão em retries. Reconciliar essa condição com contagem de leases executadas e cancelamentos comprovados, e testar o seletor junto da fábrica. Os quatro cancelamentos já ensaiados comprovam a fábrica, não essa progressão autônoma integral.
 2. Propor/versionar análise Watcher pré-candidato sem outro Planner/Worker ou AI legado.
 3. Preservar intenções manuais FIPE/fontes e recibos/polling, sem job V1 não vinculado em V2.
 4. Homologar cinco serviços completos com roles reais e fatos durante DRAINING.
