@@ -62,4 +62,3 @@ export async function pollFlightWorker(db: WorkerDb) {
   }
   return data;
 }
-export { assertFipeExecutionAuthorization } from './fipe-execution-authorization';

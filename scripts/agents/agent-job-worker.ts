@@ -1,3 +1,4 @@
+import { assertFipeExecutionAuthorization } from '@compra-car/adapter-supabase/fipe-execution-authorization';
 import { resolve } from 'node:path';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import {
@@ -38,7 +39,6 @@ import {
 import { executeFlightReview } from './s28-flight-paid';
 import {
   assertRuntimeClaim,
-  assertFipeExecutionAuthorization,
   recordRuntimeFailure,
   registerRuntimeWorker,
 } from '@compra-car/adapter-supabase';

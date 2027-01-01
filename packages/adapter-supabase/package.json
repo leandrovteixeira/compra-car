@@ -5,6 +5,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./fipe-execution-authorization": "./src/fipe-execution-authorization.ts",
     "./planner-v2-readiness": "./src/planner-v2-readiness.ts",
     "./planner-v2-shadow-runtime": "./src/planner-v2-continuous-shadow.ts",
     "./commercial-source": "./src/commercial-source-supabase.ts",
