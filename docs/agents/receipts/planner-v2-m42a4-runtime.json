@@ -1,0 +1,542 @@
+{
+  "version": "M44_EXISTING_WORKER_IMAGE_V1",
+  "isolated": true,
+  "network": "internal",
+  "actualQaConnections": 0,
+  "providerCalls": 0,
+  "imageId": "sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+  "workers": 2,
+  "roles": [
+    "service_role"
+  ],
+  "fixture": {
+    "initialTransitions": [
+      {
+        "epoch": 2,
+        "protocol": "PLANNER_AUTHORITY_V1",
+        "revision": 2,
+        "authority": "DRAINING"
+      },
+      {
+        "epoch": 3,
+        "protocol": "PLANNER_AUTHORITY_V1",
+        "revision": 3,
+        "authority": "V2"
+      }
+    ],
+    "brands": [
+      "BAIC",
+      "GWM",
+      "JEEP",
+      "KIA",
+      "VOLKSWAGEN"
+    ],
+    "expectedJobs": 12,
+    "fixtures": [
+      "five MM without MY/product",
+      "registered documentation-domain entries; external transport denied",
+      "controlled schedule read",
+      "structural bounded snapshot with live SQL facts and frontiers"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "9e6be1eb-c353-469c-959f-17fcba6ff804",
+      "brand": "BAIC",
+      "scope": {
+        "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ee880030-cf41-41d2-9777-556ad37f1cde",
+      "brand": "BAIC",
+      "scope": {
+        "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "0c5e3591-486a-4c67-8c71-a62cab14e762",
+      "brand": "GWM",
+      "scope": {
+        "id": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "83ae4b05-9e84-43d3-835b-eccaf05a4c0a",
+      "brand": "GWM",
+      "scope": {
+        "id": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "a1203af0-a1df-46da-a9f2-5a02ef40b5e3",
+      "brand": "GWM",
+      "scope": {
+        "id": "686ba8ce-46b8-44d4-9f71-983d1ae5d021",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "a581497d-9a29-4814-8b6e-4f684f30adc4",
+      "brand": "GWM",
+      "scope": {
+        "id": "686ba8ce-46b8-44d4-9f71-983d1ae5d021",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ddaf4ef3-ffbf-4b0c-8a97-c46ed1f32e01",
+      "brand": "JEEP",
+      "scope": {
+        "id": "bdb4e002-5f28-491a-879b-70845fd9900b",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ba7a3ead-beb0-41d7-a9b6-a79768d88d7d",
+      "brand": "JEEP",
+      "scope": {
+        "id": "bdb4e002-5f28-491a-879b-70845fd9900b",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "538840e5-b700-4869-afa4-290938fad339",
+      "brand": "KIA",
+      "scope": {
+        "id": "9e95f2e7-1a6e-4a13-b775-e8fd67108803",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "acf0f40c-3efc-42a6-b715-6c2fc9aafa9a",
+      "brand": "KIA",
+      "scope": {
+        "id": "9e95f2e7-1a6e-4a13-b775-e8fd67108803",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ff672b51-8f1e-4b06-9587-7d41c112d892",
+      "brand": "VOLKSWAGEN",
+      "scope": {
+        "id": "00c8ff8b-1d7e-48b3-a006-01ca95be3ecf",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "49aa461b-f450-4c09-84e5-db5d358eec6f",
+      "brand": "VOLKSWAGEN",
+      "scope": {
+        "id": "00c8ff8b-1d7e-48b3-a006-01ca95be3ecf",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    }
+  ],
+  "final": {
+    "cycle": {
+      "id": "0b6bbc13-97be-4e15-9dbb-c31af2207a27",
+      "phase": "COMPLETE",
+      "leaseUntil": "2027-01-01T22:31:22.050942+00:00"
+    },
+    "phase": "COMPLETE",
+    "failed": null,
+    "pending": 0,
+    "completed": 12,
+    "reconciled": 12
+  },
+  "crashRecovery": {
+    "checkpoint": {
+      "id": "50ab3f75-19d7-4847-a0fa-2158f18de7a3",
+      "phase": "STAGING",
+      "snapshotDigest": "ea59224a9bf0791a783dab8bd7cf6b51"
+    },
+    "processesKilled": 2,
+    "leaseClock": "EXPLICIT_ISOLATED_EXPIRY",
+    "restartedSameImages": true
+  },
+  "staleV1BinaryRejected": true,
+  "financialHistoryUnchangedBeforePaidFixture": true,
+  "watcher": {
+    "outcome": {
+      "jobId": "bbe495df-a0d4-4854-ad51-2ae6a1c94620",
+      "state": "COMPLETED",
+      "reason": "VERIFIED_NO_ACTIONABLE_EVENT",
+      "details": {
+        "runId": "568031c7-3594-458e-afe1-d0c165706c55",
+        "events": 0,
+        "attempts": 1,
+        "actualUsd": 0.000072,
+        "maximumUsd": 0.002084,
+        "requestHash": "9ea75e7acba2290ce5ab04425891894e2bec6ec3bb60387050b1e4aa5ee54af5",
+        "reservationId": "ae7ecc80-fdef-4581-97e1-9b3668ef1668",
+        "rejectedClaims": 0,
+        "workerCapability": "WATCHER_FLIGHT_V1"
+      }
+    },
+    "financial": {
+      "sends": 1,
+      "actualUsd": 0.000072,
+      "jobStatus": "COMPLETED",
+      "reservationState": "COMPLETED"
+    },
+    "drain": {
+      "epoch": 4,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 4,
+      "authority": "DRAINING"
+    },
+    "fixtureProviderCalls": [
+      {
+        "calls": 1,
+        "requestHash": "9ea75e7acba2290ce5ab04425891894e2bec6ec3bb60387050b1e4aa5ee54af5",
+        "clientRequestId": "bbe495df-a0d4-4854-ad51-2ae6a1c94620"
+      }
+    ],
+    "providerUsage": "SIMULATED_LOCAL_HTTP_PROVIDER",
+    "externalCalls": 0
+  },
+  "web": {
+    "version": "M44_NEXT_HTTP_V1",
+    "imageId": "sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+    "auth": "REAL_GOTRUE_V2_194",
+    "transport": "INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH",
+    "role": "authenticated plus server-side service_role",
+    "authority": "V2/3_ISOLATED",
+    "route": "/api/admin/identities",
+    "createdModelId": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+    "events": 1,
+    "replay": true,
+    "limitation": "Canonical MM Web action; FIPE server action and all publication actions require separate evidence."
+  },
+  "intake": {
+    "version": "M44_INTAKE_PROCESSES_V1",
+    "imageIds": [
+      {
+        "entrypoint": "watcher-scheduler-cli.ts",
+        "imageId": "sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21"
+      },
+      {
+        "entrypoint": "watcher-schedule-consumer-cli.ts",
+        "imageId": "sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4"
+      },
+      {
+        "entrypoint": "watcher-ai-automation-cli.ts",
+        "imageId": "sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158"
+      }
+    ],
+    "authority": "V2/3_ISOLATED",
+    "freshArticle": true,
+    "before": {
+      "jobs": 0,
+      "agentJobs": 23,
+      "completed": 0,
+      "revisions": 0
+    },
+    "after": {
+      "jobs": 1,
+      "agentJobs": 23,
+      "completed": 1,
+      "revisions": 1
+    },
+    "scheduler": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":1,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:30:07.262084+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "replay": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":0,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:30:07.262084+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "consumer": "{\"status\":\"PASS\",\"jobId\":\"250a5fcc-1615-4620-b987-ef309f44af49\",\"received\":1,\"receipt\":\"0d617346-994c-4d5a-a936-e911eee8202b\"}\n{\"status\":\"DRAINED\",\"processed\":1,\"maximumJobs\":4,\"providerCalls\":0}",
+    "ai": "{\"status\":\"PAUSED\",\"authority\":\"V2\",\"epoch\":3,\"aiCalls\":0,\"executionOwner\":\"WATCHER_FLIGHT_V1_EXISTING_WORKER\"}",
+    "limitation": "Actual entrypoints/PostgREST/parser/persistence. RSS DNS/TLS transport is explicitly simulated; no production TLS certification is inferred."
+  },
+  "rollback": {
+    "version": "M44_WORKER_ROLLBACK_V1",
+    "candidateMigrationsInstalled": 13,
+    "isolated": true,
+    "draining": {
+      "authority": "DRAINING",
+      "epoch": 4,
+      "processReceipt": true
+    },
+    "rollback": {
+      "epoch": 5,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 5,
+      "authority": "V1"
+    },
+    "staleV2Rejected": true,
+    "staleV1Rejected": true,
+    "legacyPlanner": "REAL_CAPTURED_QA_ROOTS_NO_STUB",
+    "actualSources": {
+      "version": "M44_ACTUAL_SOURCE_HYDRATION_V1",
+      "mode": "MISSING_COMPATIBILITY",
+      "capturedFunctions": 203,
+      "installed": 144,
+      "financialTablesUnchanged": true,
+      "qaConnections": 0,
+      "limitation": "Observed function sources and structural fixtures only; not a QA database clone or a deployment."
+    },
+    "jobId": "31e1acb5-435c-4d96-a8e2-8c7d95b0b0af",
+    "admission": {
+      "lane": "NORMAL",
+      "reason": "ELIGIBLE",
+      "allowed": true,
+      "version": "RUNTIME_ADMISSION_V1",
+      "executor": "WORKER",
+      "recovery": "CLAIM_AND_REVALIDATE",
+      "controller": "PRICE_INTELLIGENCE",
+      "scopeValid": true,
+      "workerReady": true,
+      "actorMatches": true,
+      "policyVersion": 701,
+      "revisionMatches": true,
+      "workerClaimable": true,
+      "financialPreflightRequired": false
+    },
+    "outcome": {
+      "error": null,
+      "status": "COMPLETED",
+      "receipt": {
+        "costUsd": 0,
+        "outcome": "SOURCE_UNAVAILABLE",
+        "request": {
+          "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+          "goal": "PRICE_RESEARCH",
+          "kind": "MM",
+          "version": "ENTITY_SOURCE_RESEARCH_V1"
+        },
+        "version": "ENTITY_SOURCE_RESEARCH_V1",
+        "recovery": "VERIFY_ENTITY_EVIDENCE_THEN_REASSESS_DOMAIN_APPLICATION",
+        "observations": [
+          {
+            "code": "SOURCE_TRANSPORT_FAILED",
+            "bytes": null,
+            "stage": "FETCH",
+            "sourceUrl": "https://manufacturer.example.com/m44-baic",
+            "durationMs": 1,
+            "httpStatus": null,
+            "snapshotId": "904556fc-499d-4dca-96cd-ce9ace222e82",
+            "contentType": null,
+            "contentSha256": null,
+            "evidenceState": "UNUSABLE_EVIDENCE",
+            "transportCode": null,
+            "responseReceived": false,
+            "previousSnapshotId": "38401d93-2e41-44e5-bed2-50a1144fb7c0"
+          }
+        ],
+        "providerCalls": 0,
+        "satisfiesCoverage": false,
+        "applicationAuthorized": false
+      }
+    },
+    "financialHistoryUnchanged": true,
+    "qaConnections": 0,
+    "externalProviderCalls": 0,
+    "limitation": "One queued zero-provider compatibility job. Other service rollback entrypoints are certified separately."
+  },
+  "rollbackServices": {
+    "version": "M44_FIVE_SERVICE_ROLLBACK_V1",
+    "sourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+    "rollback": {
+      "version": "M44_WORKER_ROLLBACK_V1",
+      "candidateMigrationsInstalled": 13,
+      "isolated": true,
+      "draining": {
+        "authority": "DRAINING",
+        "epoch": 4,
+        "processReceipt": true
+      },
+      "rollback": {
+        "epoch": 5,
+        "protocol": "PLANNER_AUTHORITY_V1",
+        "revision": 5,
+        "authority": "V1"
+      },
+      "staleV2Rejected": true,
+      "staleV1Rejected": true,
+      "legacyPlanner": "REAL_CAPTURED_QA_ROOTS_NO_STUB",
+      "actualSources": {
+        "version": "M44_ACTUAL_SOURCE_HYDRATION_V1",
+        "mode": "MISSING_COMPATIBILITY",
+        "capturedFunctions": 203,
+        "installed": 144,
+        "financialTablesUnchanged": true,
+        "qaConnections": 0,
+        "limitation": "Observed function sources and structural fixtures only; not a QA database clone or a deployment."
+      },
+      "jobId": "31e1acb5-435c-4d96-a8e2-8c7d95b0b0af",
+      "admission": {
+        "lane": "NORMAL",
+        "reason": "ELIGIBLE",
+        "allowed": true,
+        "version": "RUNTIME_ADMISSION_V1",
+        "executor": "WORKER",
+        "recovery": "CLAIM_AND_REVALIDATE",
+        "controller": "PRICE_INTELLIGENCE",
+        "scopeValid": true,
+        "workerReady": true,
+        "actorMatches": true,
+        "policyVersion": 701,
+        "revisionMatches": true,
+        "workerClaimable": true,
+        "financialPreflightRequired": false
+      },
+      "outcome": {
+        "error": null,
+        "status": "COMPLETED",
+        "receipt": {
+          "costUsd": 0,
+          "outcome": "SOURCE_UNAVAILABLE",
+          "request": {
+            "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+            "goal": "PRICE_RESEARCH",
+            "kind": "MM",
+            "version": "ENTITY_SOURCE_RESEARCH_V1"
+          },
+          "version": "ENTITY_SOURCE_RESEARCH_V1",
+          "recovery": "VERIFY_ENTITY_EVIDENCE_THEN_REASSESS_DOMAIN_APPLICATION",
+          "observations": [
+            {
+              "code": "SOURCE_TRANSPORT_FAILED",
+              "bytes": null,
+              "stage": "FETCH",
+              "sourceUrl": "https://manufacturer.example.com/m44-baic",
+              "durationMs": 1,
+              "httpStatus": null,
+              "snapshotId": "904556fc-499d-4dca-96cd-ce9ace222e82",
+              "contentType": null,
+              "contentSha256": null,
+              "evidenceState": "UNUSABLE_EVIDENCE",
+              "transportCode": null,
+              "responseReceived": false,
+              "previousSnapshotId": "38401d93-2e41-44e5-bed2-50a1144fb7c0"
+            }
+          ],
+          "providerCalls": 0,
+          "satisfiesCoverage": false,
+          "applicationAuthorized": false
+        }
+      },
+      "financialHistoryUnchanged": true,
+      "qaConnections": 0,
+      "externalProviderCalls": 0,
+      "limitation": "One queued zero-provider compatibility job. Other service rollback entrypoints are certified separately."
+    },
+    "web": {
+      "version": "M44_NEXT_HTTP_V1",
+      "imageId": "sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+      "auth": "REAL_GOTRUE_V2_194",
+      "transport": "INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH",
+      "role": "authenticated plus server-side service_role",
+      "authority": "V1/5_ISOLATED",
+      "route": "/api/admin/identities",
+      "createdModelId": "f368f2c1-c332-48d8-baad-9283e7b79f00",
+      "events": 1,
+      "replay": true,
+      "limitation": "Canonical MM Web action; FIPE server action and all publication actions require separate evidence."
+    },
+    "intake": {
+      "version": "M44_INTAKE_PROCESSES_V1",
+      "imageIds": [
+        {
+          "entrypoint": "watcher-scheduler-cli.ts",
+          "imageId": "sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21"
+        },
+        {
+          "entrypoint": "watcher-schedule-consumer-cli.ts",
+          "imageId": "sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4"
+        },
+        {
+          "entrypoint": "watcher-ai-automation-cli.ts",
+          "imageId": "sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158"
+        }
+      ],
+      "authority": "V1/5_ISOLATED",
+      "freshArticle": false,
+      "before": {
+        "jobs": 1,
+        "agentJobs": 25,
+        "completed": 1,
+        "revisions": 1
+      },
+      "after": {
+        "jobs": 2,
+        "agentJobs": 25,
+        "completed": 2,
+        "revisions": 1
+      },
+      "scheduler": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:32:09.4383+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":1,\"articles\":1,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":1,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:32:09.4383+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:32:09.4383+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:32:20.397272+00:00\",\"revisions\":1,\"candidates\":0,\"lastFeedAt\":\"2027-01-01T22:30:14.004+00:00\",\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":\"2027-01-01T22:30:50.3168+00:00\",\"admissionWindow\":\"2027-01-01T22:32:09.4383+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":\"2027-01-01T22:30:14.065648+00:00\",\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+      "replay": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:32:09.4383+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":1,\"articles\":1,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":0,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:32:09.4383+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:32:09.4383+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:32:20.397272+00:00\",\"revisions\":1,\"candidates\":0,\"lastFeedAt\":\"2027-01-01T22:30:14.004+00:00\",\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":\"2027-01-01T22:30:50.3168+00:00\",\"admissionWindow\":\"2027-01-01T22:32:09.4383+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":\"2027-01-01T22:30:14.065648+00:00\",\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+      "consumer": "{\"status\":\"PASS\",\"jobId\":\"c1c6e71b-5057-482b-a981-17ea45296bf0\",\"received\":1,\"receipt\":\"c22bdccb-1627-445e-9bb1-5d0f0a404421\"}\n{\"status\":\"DRAINED\",\"processed\":1,\"maximumJobs\":4,\"providerCalls\":0}",
+      "ai": "{\"status\":\"PAUSED\",\"authority\":\"V1\",\"epoch\":5,\"aiCalls\":0,\"executionOwner\":\"WATCHER_FLIGHT_V1_EXISTING_WORKER\"}",
+      "limitation": "Actual entrypoints/PostgREST/parser/persistence. RSS DNS/TLS transport is explicitly simulated; no production TLS certification is inferred."
+    },
+    "qaConnections": 0,
+    "externalProviderCalls": 0
+  },
+  "limitation": "Real Worker and Watcher wire/financial path; local simulated provider usage. Other paid contracts and remaining service images require separate evidence.",
+  "fixtureReplay": {
+    "sha256": "48758800a889f7c4a7b150f4fd871ef19562f532c71a0daa31fbec019a900676",
+    "producedAt": "2027-01-01T16:41:29.795Z"
+  }
+}

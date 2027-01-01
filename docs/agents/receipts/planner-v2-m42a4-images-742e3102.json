@@ -1,0 +1,90 @@
+{
+  "version": "M44_CANDIDATE_IMAGES_V1",
+  "sourceSha": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+  "published": false,
+  "certification": "REJECTED_C3_WEB_AUTHORITY_STALE",
+  "services": [
+    {
+      "service": "web",
+      "image": "bootsy-m42a4-web:742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "id": "sha256:1d7f10765e041879145c8ce22e111689d617a37da094688566809f0b480f6166",
+      "revision": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "entrypoint": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "strict": true
+    },
+    {
+      "service": "worker",
+      "image": "bootsy-m42a4-worker:742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "id": "sha256:49237b682369e0292a6a588e643df4a6eb0badc28befbfa2f7a7be3a084a365d",
+      "revision": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "entrypoint": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "scheduler",
+      "image": "bootsy-m42a4-scheduler:742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "id": "sha256:d8b45544909d2bccdef6ad1f7299204fa65882abf3f9588b727b56f2fbea6255",
+      "revision": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "entrypoint": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "consumer",
+      "image": "bootsy-m42a4-consumer:742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "id": "sha256:1bb1823de161062b70572aea13d9c6f1890d979d05cbc0698ed91cec036b12b7",
+      "revision": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "entrypoint": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    },
+    {
+      "service": "ai-worker",
+      "image": "bootsy-m42a4-ai-worker:742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "id": "sha256:5bbf91afb48076eb478e0aac1318b44f7c579d2a9303ba69b8fcf8960074dd86",
+      "revision": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+      "entrypoint": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    }
+  ],
+  "profiles": {
+    "readiness": {
+      "authority": "V1",
+      "epoch": 1
+    },
+    "isolatedCutover": {
+      "authority": "V2",
+      "epoch": 3
+    },
+    "isolatedRollback": {
+      "authority": "V1",
+      "epoch": 5
+    }
+  },
+  "limitation": "Build provenance and explicit profiles; this file alone does not certify rollback execution."
+}

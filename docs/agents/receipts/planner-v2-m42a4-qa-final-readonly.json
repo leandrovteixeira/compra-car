@@ -1,0 +1,209 @@
+{
+  "version": "M44_QA_FINAL_READ_ONLY_V1",
+  "queryType": "SELECT_ONLY",
+  "result": {
+    "cycle": {
+      "id": "4de46af0-1e8a-4765-b047-9ae9bec16d5a",
+      "phase": "COMPLETE",
+      "next_at": "2027-01-01T18:02:38.935311+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-01T17:54:00.15513+00:00",
+      "updated_at": "2027-01-01T17:57:38.935311+00:00",
+      "lease_until": "2027-01-01T17:59:08.93531+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "receipts": [
+      {
+        "id": "4de46af0-1e8a-4765-b047-9ae9bec16d5a",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:53:58.804083+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:54:00.15513+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:57:38.93476+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "eccf7608-ee29-42be-bd74-5a55fb843b06",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:45:18.593896+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:45:20.077497+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:48:58.779271+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "b6bf6ff6-948e-41e0-b873-511da02379a8",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:36:38.388502+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:36:39.74785+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:40:18.591454+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "c8968766-ad2b-416e-9848-2bba35ea4f07",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:27:58.233943+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:27:59.635109+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:31:38.380954+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "18ebca68-9629-41f3-9323-4c9e285f6f6c",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:19:16.005691+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:19:18.665678+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:22:56.291076+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "d63625f9-7067-4683-994b-5e6bc1cacbfc",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:10:35.795238+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:10:37.529561+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:14:15.90003+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "27247163-c554-4e52-b242-42b03ba4a8b3",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T17:01:55.660249+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T17:01:57.299079+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T17:05:35.773618+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "1018f4c5-2cc5-4e7f-9724-6dd56e0cdd65",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T16:53:15.454777+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T16:53:16.844266+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:56:55.591892+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "396c967c-00a1-41d9-a6b6-3250d0e78bc6",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 96,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T16:44:35.279423+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T16:44:36.784704+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:48:15.464114+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "c7e8c5a3-f502-409c-a47a-2aaff9d385b8",
+        "summary": {
+          "epoch": 1,
+          "pending": 96,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T16:40:57.240215+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T16:40:59.007699+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:44:33.330554+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      }
+    ],
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-01T17:58:55.462882+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 598,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "authenticator": [
+      "session_preload_libraries=supautils, safeupdate",
+      "statement_timeout=8s",
+      "lock_timeout=8s",
+      "pgrst.db_pre_request=public.qa_planner_api_pre_request"
+    ],
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  }
+}

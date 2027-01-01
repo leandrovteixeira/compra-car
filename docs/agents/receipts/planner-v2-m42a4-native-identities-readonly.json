@@ -1,0 +1,352 @@
+{
+  "mmvs": [
+    {
+      "id": "0cbefe81-7ff9-4b54-9117-8189ebed364f",
+      "brand": "BAIC",
+      "model": "Arcfox T5",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "b3f90ce2-1a2c-48b8-8d2a-7f3fa5c7150c",
+      "identity_key": "[\"mmv-current:v2\",\"baic\",\"arcfox t5\",\"max\",null]",
+      "powertrain_label": null,
+      "official_version_label": "MAX"
+    },
+    {
+      "id": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "brand": "Kia",
+      "model": "Niro",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "5facbdaf-9ad5-4378-954b-28ddc21f2050",
+      "identity_key": "[\"mmv-current:v2\",\"kia\",\"niro\",\"ex\",null]",
+      "powertrain_label": "HEV",
+      "official_version_label": "EX"
+    },
+    {
+      "id": "1e61c710-60c5-4936-8cac-b3933e1b8f04",
+      "brand": "GWM",
+      "model": "HAVAL H6",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "e66bff12-b388-4584-b570-312bddf82383",
+      "identity_key": "[\"mmv-current:v2\",\"gwm\",\"haval h6\",\"phev19\",null]",
+      "powertrain_label": "PHEV19 Flex",
+      "official_version_label": "PHEV19"
+    },
+    {
+      "id": "26998c4a-1a43-4d79-b6bb-ce9b0cf23401",
+      "brand": "GWM",
+      "model": "Ora 5",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "d91b7a96-41af-4cae-9e77-8af66c541847",
+      "identity_key": "[\"mmv-current:v3\", \"GWM\", \"ora 5\", \"bev45\"]",
+      "powertrain_label": null,
+      "official_version_label": "BEV45"
+    },
+    {
+      "id": "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+      "brand": "Jeep",
+      "model": "Compass",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "de77d388-7b8d-4bc0-a8cb-58f5a3868e0d",
+      "identity_key": "[\"mmv-current:v2\",\"jeep\",\"compass\",\"longitude night eagle mhev 2027\",null]",
+      "powertrain_label": "MHEV",
+      "official_version_label": "LONGITUDE NIGHT EAGLE MHEV 2027"
+    },
+    {
+      "id": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "brand": "Kia",
+      "model": "Niro",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "5facbdaf-9ad5-4378-954b-28ddc21f2050",
+      "identity_key": "[\"mmv-current:v2\",\"kia\",\"niro\",\"sx prestige\",null]",
+      "powertrain_label": "HEV",
+      "official_version_label": "SX PRESTIGE"
+    },
+    {
+      "id": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "brand": "Volkswagen",
+      "model": "Nivus",
+      "market": "BR",
+      "status": "ACTIVE",
+      "model_id": "5a98dac5-042c-4ae6-8be0-4fafa38057e8",
+      "identity_key": "[\"mmv-current:v2\",\"volkswagen\",\"nivus\",\"sense 200 tsi\",null]",
+      "powertrain_label": "200 TSI",
+      "official_version_label": "Sense 200 TSI"
+    }
+  ],
+  "models": [
+    {
+      "id": "5a98dac5-042c-4ae6-8be0-4fafa38057e8",
+      "brand": "Volkswagen",
+      "model": "Nivus",
+      "market": "BR",
+      "source": {
+        "mmvId": "a3a9d55c-01f7-4ae4-826c-6f56c7d4804c",
+        "origin": "EXISTING_CANONICAL",
+        "findingId": "4133ccd9-4b46-439a-87ad-25ceffdea75c"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "5facbdaf-9ad5-4378-954b-28ddc21f2050",
+      "brand": "Kia",
+      "model": "Niro",
+      "market": "BR",
+      "source": {
+        "mmvId": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+        "origin": "EXISTING_CANONICAL",
+        "findingId": "349d838a-e6b8-4ea4-ac05-695409ade5fb"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "b3f90ce2-1a2c-48b8-8d2a-7f3fa5c7150c",
+      "brand": "BAIC",
+      "model": "Arcfox T5",
+      "market": "BR",
+      "source": {
+        "mmvId": "0cbefe81-7ff9-4b54-9117-8189ebed364f",
+        "origin": "EXISTING_CANONICAL",
+        "findingId": "20c85d3f-b4c6-4601-b7fb-14f8f0f8aa74"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "d91b7a96-41af-4cae-9e77-8af66c541847",
+      "brand": "GWM",
+      "model": "Ora 5",
+      "market": "BR",
+      "source": {
+        "basis": "MODEL_ONLY",
+        "origin": "LEGACY_MODEL_OFFICIAL_EVIDENCE",
+        "productId": "1173",
+        "references": [
+          {
+            "id": "21d1026e-abee-49ee-b34e-15f808376979",
+            "url": "https://www.gwmmotors.com.br/pt/media-center/news/2026/gwm-lanca-o-ora-5-seu-primeiro-suv-100-eletrico-que-combina-espaco-tecnologia-e-autonomia-de-ate-435-km",
+            "type": "PRESS_RELEASE",
+            "excerpt": "A GWM Brasil anuncia o lançamento do novo ORA 5, seu primeiro SUV 100% elétrico no mercado nacional.",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "MODEL",
+              "bodyStyle": "SUV",
+              "modelYear": null,
+              "confidence": 0.99,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": "100% elétrico",
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": "100% elétrico",
+              "engineDisplacement": null,
+              "extractionWarnings": [],
+              "officialVersionLabel": null
+            },
+            "findingId": "a1511ebb-875f-447e-aca4-b54c2a0f4e80",
+            "capturedAt": "2026-10-30T12:46:25.136+00:00",
+            "fingerprint": "54652f4cd8c4297492978d6f759c3a258dbea690a05da7756e5b41f99a4c2fda"
+          },
+          {
+            "id": "a910b68a-f2e6-43c5-8a73-8de29cd435a0",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5/specification",
+            "type": "TECHNICAL_SHEET",
+            "excerpt": "ORA 5; Motor: 100% elétrico; Potência: 204 cv; Autonomia Elétrica (INMETRO): 349 Km.",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "MODEL",
+              "bodyStyle": "SUV",
+              "modelYear": null,
+              "confidence": 0.99,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": "100% elétrico",
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": "100% elétrico",
+              "engineDisplacement": null,
+              "extractionWarnings": [],
+              "officialVersionLabel": null
+            },
+            "findingId": "a1511ebb-875f-447e-aca4-b54c2a0f4e80",
+            "capturedAt": "2026-10-30T12:46:25.136+00:00",
+            "fingerprint": "46519a7a8d8aa921c62d95dc18e7bacfd083cbb060b53e4b8858041feb4bde12"
+          },
+          {
+            "id": "59d443f7-ce48-4644-8841-84c1cec1f0d5",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5",
+            "type": "MODEL_PAGE",
+            "excerpt": "ORA 5; faça o download da ficha técnica.",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "LANDING_PAGE",
+              "bodyStyle": null,
+              "modelYear": null,
+              "confidence": 0.6,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": null,
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": null,
+              "engineDisplacement": null,
+              "extractionWarnings": [
+                "INSUFFICIENT_EVIDENCE"
+              ],
+              "officialVersionLabel": null
+            },
+            "findingId": "a893dde8-1a54-4534-a064-3b40327a5409",
+            "capturedAt": "2026-11-02T20:08:17.032+00:00",
+            "fingerprint": "df42303e252d62e20d845f7d3f3749f21971e98391b84d9bf88ee0ada8b383f2"
+          },
+          {
+            "id": "c2e9d1ed-729c-4312-985a-b3f1d252831c",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5",
+            "type": "MODEL_PAGE",
+            "excerpt": "ORA 5: O amanhã é 100% elétrico. O ORA 5 está chegando.",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "LANDING_PAGE",
+              "bodyStyle": null,
+              "modelYear": null,
+              "confidence": 0.6,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": null,
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": null,
+              "engineDisplacement": null,
+              "extractionWarnings": [
+                "INSUFFICIENT_EVIDENCE"
+              ],
+              "officialVersionLabel": null
+            },
+            "findingId": "a893dde8-1a54-4534-a064-3b40327a5409",
+            "capturedAt": "2026-11-02T20:08:17.032+00:00",
+            "fingerprint": "f07b94e5dc6c7e2bf152cdb6f992d8524ff50f5608711f1d349cdd50895495fb"
+          },
+          {
+            "id": "45d7c6c0-1f1a-4f74-bd6f-4220f48b1897",
+            "url": "https://www.gwmmotors.com.br/pt/media-center/modelos",
+            "type": "MODEL_PAGE",
+            "excerpt": "Ora 5",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "MODEL",
+              "bodyStyle": "Hatch",
+              "modelYear": null,
+              "confidence": 0.9,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": null,
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": null,
+              "engineDisplacement": null,
+              "extractionWarnings": [],
+              "officialVersionLabel": null
+            },
+            "findingId": "b0cb5e9d-4c83-4921-a4cd-f361ece6415f",
+            "capturedAt": "2026-10-30T14:02:49.427+00:00",
+            "fingerprint": "f287a7224dea00295902abb2e1b274df1e5432f5b9a80b0672149260f14efc7b"
+          },
+          {
+            "id": "88772896-f51c-4400-b260-e8343d48dfda",
+            "url": "https://www.gwmmotors.com.br/pt/modelos",
+            "type": "MODEL_PAGE",
+            "excerpt": "ORA 5",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "MODEL",
+              "bodyStyle": "Hatch",
+              "modelYear": null,
+              "confidence": 0.9,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": null,
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": null,
+              "engineDisplacement": null,
+              "extractionWarnings": [],
+              "officialVersionLabel": null
+            },
+            "findingId": "b0cb5e9d-4c83-4921-a4cd-f361ece6415f",
+            "capturedAt": "2026-10-30T14:02:49.427+00:00",
+            "fingerprint": "589d397eaadfae81d386fcc9489e13e72cb130b81fe5c3fed61506a8ce576279"
+          },
+          {
+            "id": "a431c41a-9cbd-434e-8ea9-970db78676d8",
+            "url": "https://www.gwmmotors.com.br/pt/modelos/ora5/specification",
+            "type": "TECHNICAL_SHEET",
+            "excerpt": "ORA 5 — Motor: 100% elétrico; Potência: 204 cv; Torque: 260 Nm.",
+            "candidate": {
+              "trim": null,
+              "brand": "GWM",
+              "model": "ORA 5",
+              "taxonomy": "MODEL",
+              "bodyStyle": null,
+              "modelYear": null,
+              "confidence": 0.99,
+              "drivetrain": null,
+              "propulsion": "BEV",
+              "engineLabel": "100% elétrico",
+              "transmission": null,
+              "productionYear": null,
+              "powertrainLabel": "100% elétrico",
+              "engineDisplacement": null,
+              "extractionWarnings": [],
+              "officialVersionLabel": "ORA 5"
+            },
+            "findingId": "f170917a-1f13-4708-a9cf-ef6ddb8bf6cc",
+            "capturedAt": "2026-10-29T20:20:39.283+00:00",
+            "fingerprint": "ba96d8296d30008967f1558e5322a4cff13a46c38def21ef517a31d526ed20e7"
+          }
+        ]
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "de77d388-7b8d-4bc0-a8cb-58f5a3868e0d",
+      "brand": "Jeep",
+      "model": "Compass",
+      "market": "BR",
+      "source": {
+        "mmvId": "7137e58e-7ff1-412a-ab83-e6d0bf430ddf",
+        "origin": "EXISTING_CANONICAL",
+        "findingId": "59ecc6d8-2bd5-535f-a190-d5f3079b1eae"
+      },
+      "status": "ACTIVE"
+    },
+    {
+      "id": "e66bff12-b388-4584-b570-312bddf82383",
+      "brand": "GWM",
+      "model": "HAVAL H6",
+      "market": "BR",
+      "source": {
+        "mmvId": "1e61c710-60c5-4936-8cac-b3933e1b8f04",
+        "origin": "EXISTING_CANONICAL",
+        "findingId": "681179aa-9780-420c-ac37-fe380ddc81fc"
+      },
+      "status": "ACTIVE"
+    }
+  ],
+  "version": "M44_NATIVE_IDENTITIES_READ_ONLY_V1",
+  "capturedAt": "2027-01-01T19:03:19.593365+00:00"
+}

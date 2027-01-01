@@ -1,0 +1,22 @@
+{
+  "version": "M44_FORMAT_ONLY_RUNTIME_EQUIVALENCE_V1",
+  "candidateSourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "files": [
+    {
+      "path": "packages/adapter-supabase/src/qa-worker.ts",
+      "candidateSha256": "e5163349675419ca457ed123491c480c6cc664455dddc9be9933d5fb48b2a59a",
+      "deliverySha256": "e5163349675419ca457ed123491c480c6cc664455dddc9be9933d5fb48b2a59a",
+      "emittedTokensSha256": "993c8eac021af550d844c4f1a19bfbe6a137961a7442c8c511da895c28052fb3",
+      "equivalent": true
+    },
+    {
+      "path": "scripts/agents/agent-job-worker.ts",
+      "candidateSha256": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+      "deliverySha256": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+      "emittedTokensSha256": "24f533908ac198f6215e34812e233c0992f9ddcc3df6efe93c6146083d6a7268",
+      "equivalent": true
+    }
+  ],
+  "packageJsonEquivalent": true,
+  "limitation": "Whitespace-only delivery fixes; the certified images remain pinned to their exact original Git source SHA."
+}

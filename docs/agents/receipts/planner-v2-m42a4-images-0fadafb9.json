@@ -1,0 +1,91 @@
+{
+  "version": "M44_CANDIDATE_IMAGES_V2",
+  "sourceSha": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+  "published": false,
+  "certification": "PARTIAL_OPERATIONAL_PROOFS_NOT_FINAL_NATIVE_HANDOFF_SOURCE",
+  "services": [
+    {
+      "service": "web",
+      "image": "bootsy-m42a4-web:0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "id": "sha256:5f01288051c865ee0e89a343131eb4635c05e2fbcfb12742802a90d108b3e525",
+      "revision": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "strict": true
+    },
+    {
+      "service": "worker",
+      "image": "bootsy-m42a4-worker:0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "id": "sha256:c74633598e5ff45ce6daf39f0a2f3da49272781a79e1553f650d6ba0f08a274e",
+      "revision": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "scheduler",
+      "image": "bootsy-m42a4-scheduler:0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "id": "sha256:fece990e3c827a48d98dc04cf21f3d742edd287df3cf8449775323459d00762e",
+      "revision": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "consumer",
+      "image": "bootsy-m42a4-consumer:0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "id": "sha256:a3594101cadb78925b9586d5a9d0dffb4aef36c0155904739767e65f0e2ecf41",
+      "revision": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    },
+    {
+      "service": "ai-worker",
+      "image": "bootsy-m42a4-ai-worker:0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "id": "sha256:851667b1a2b7a6b4bf4cfdb6984f0f03b7dee94c5926032ae10e7bd59eedb54a",
+      "revision": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    }
+  ],
+  "limitation": "Local images before the native-handoff changes. Not certified for M4.2B or complete rollback."
+}

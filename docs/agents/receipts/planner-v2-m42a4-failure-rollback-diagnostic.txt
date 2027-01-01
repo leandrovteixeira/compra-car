@@ -1,0 +1,36 @@
+﻿.                                        |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+node.exe : node:internal/modules/run_main:123
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: ROLLBACK_ADMISSION_DENIED: {"lane":"NORMAL","reason":"DEPENDENCY_OR_SOURCE_REQUIRED","a
+llowed":false,"version":"RUNTIME_ADMISSION_V1","executor":"WORKER","recovery":"CANONICAL_REVIEW_SOURCE_OR_EVIDENCE_CHAN
+GE","controller":"PRICE_INTELLIGENCE","policyVersion":701,"workerClaimable":false,"financialPreflightRequired":false}
+
+false !== true
+
+    at certifyM44Rollback 
+(C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-rollback-runtime.ts:95:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async certifyM44Runtime (C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42
+a4-runtime-certification.ts:377:22)
+    at async <anonymous> 
+(C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-runtime-test.ts:80:20) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
+undefined
+C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx ../../scripts/agents/planner-v2-m42a4-runtime-test.ts

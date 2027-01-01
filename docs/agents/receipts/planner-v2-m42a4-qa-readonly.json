@@ -1,0 +1,2041 @@
+{
+  "version": "M44_QA_READ_ONLY_AUDIT_V1",
+  "source": "SELECT_ONLY_SUPABASE_QA",
+  "baseline": {
+    "cycle": {
+      "id": "2a35e458-4db1-4513-9bcd-fbb5bec89c6f",
+      "phase": "APPLYING",
+      "next_at": "2027-01-01T15:05:07.641442+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-01T15:05:07.641443+00:00",
+      "updated_at": "2027-01-01T15:06:58.265694+00:00",
+      "lease_until": "2027-01-01T15:08:28.265693+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "evidence": [
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:57:55.89908+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"914ac86e-caa9-4b9c-b622-a614f434439f\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:52:55.89908+00:00",
+        "candidate_hash": null,
+        "facts_revision": "912b56ab290b82062584c60038394a67f7323929efb932c4cc73a1291660212e",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:57:59.856544+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"d91b7a96-41af-4cae-9e77-8af66c541847\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:52:59.856544+00:00",
+        "candidate_hash": null,
+        "facts_revision": "c94b412693c45204e0e97203e1edc527320741dc05ffa14610148a754c18a9fc",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:38.091409+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MM\\\",\\\"381c2963-5182-4907-b4ba-203bf25afd7f\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:59:38.091409+00:00",
+        "candidate_hash": null,
+        "facts_revision": "428a9960d142e7a61e28b7a328fc6c9417dc4b973243b64902001fa0378d3a7c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:56.176989+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"b3f90ce2-1a2c-48b8-8d2a-7f3fa5c7150c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:56.176989+00:00",
+        "candidate_hash": null,
+        "facts_revision": "5d8e84dce38c62215af41199aa72c0ac8b61a1da734c13ba5755044d02767f1b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:57:57.877685+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"a91d78f7-3078-4463-9f23-d4c0236c317c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:52:57.877685+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e17585381c3a6aec1e45867284253f1b5e14b46a64219a60573fdc7c0fa0a2c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:01.865016+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"e66bff12-b388-4584-b570-312bddf82383\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:53:01.865016+00:00",
+        "candidate_hash": null,
+        "facts_revision": "6c8d6c35405c563cad03c3c7cba2f17c130214a6ec2bfba92eca09b82c4dc37a",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:04.046243+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"12f82574-39aa-4954-b59f-4fd1ca1c7df4\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:53:04.046243+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ebdb829e02d853aba188d826838bf16f1ae1eb8008f721a183812ba174cf1800",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:07.991398+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"242f6ef8-d3dc-4960-b5a8-81a589e7140d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:53:07.991398+00:00",
+        "candidate_hash": null,
+        "facts_revision": "175756e9c1bb4247fc0f45004b3739cd8a9966bed9b579590a4f056173b6dd8c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:14.111594+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"8c314a7e-2b0c-4709-9441-f27a9caa3ae7\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:14.111594+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2ab65978251e1e0a4d01007f368f86429ea11bd339a350cd219bf06cd2d1fdf1",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:16.123775+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"964ad65a-a265-4c6c-86a7-143974c22e60\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:16.123775+00:00",
+        "candidate_hash": null,
+        "facts_revision": "cba020e72d26bb089c6816b9cdd3ca69ef894238b6408d4bc107b2aa0ba41224",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:22.175432+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1109\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:22.175432+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ebaf7a003c00873b7810304f0ed6ce2a11cad0d0fb67e9e965a9d8c423cca906",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:30.152348+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1168\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:30.152348+00:00",
+        "candidate_hash": null,
+        "facts_revision": "59f8a2000532bba5e3d91d7e5dcf26254d1c09d0fae0603dbde42116ac15de43",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:34.127102+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1213\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:34.127102+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7c6936c4adf07661cb03b6a6f52142f4725a0f224135342da3f4ba3ee5bc2ace",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:09.980386+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"26998c4a-1a43-4d79-b6bb-ce9b0cf23401\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:53:09.980386+00:00",
+        "candidate_hash": null,
+        "facts_revision": "3e4969167fec2c725e8bbaa14b727bc701b045deb5917b6bcb837deac88cb4e6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:12.030922+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"2f131602-5799-4846-9ed6-206d8f9fe382\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:53:12.030922+00:00",
+        "candidate_hash": null,
+        "facts_revision": "6fb4e710350c2602090626501d5cc012623defb3c2603fdd2bbb319b96efe3be",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:10.18759+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"5a2b37f8-67f4-4cb5-90b8-807b1ae581cb\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:10.18759+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0983897ea8adade413b8c62562c7249cb21dbb2305927a1c962b19eeff908b9d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:36.037502+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"BRAND\\\",\\\"JEEP\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T14:59:36.037502+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2df9f20de25d5ec60f1e732ea44b163c3e4c5d32cfacee3b5e0cd400d078631d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:58.201485+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"ff9bdcdd-2cd5-4536-a82d-1ea324d23fc5\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:58.201485+00:00",
+        "candidate_hash": null,
+        "facts_revision": "63943c22fa853cfc9469f066b45b70295146421d55ee443d7a3dcff0083cb509",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:10:00.2016+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MMV\\\",\\\"0cbefe81-7ff9-4b54-9117-8189ebed364f\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:05:00.2016+00:00",
+        "candidate_hash": null,
+        "facts_revision": "d00b87599803af777e73afff52712410b5d6932b797ebd021a7b0e8b115f1c47",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:18.27924+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"cf7601cb-0504-4801-8af9-e654d1281594\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:18.27924+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a2001d903307189b393bba8bd5d7afb7c4424810a08626a3fefd519daf2d2030",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:20.126915+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"dbe29bed-c801-4b99-a942-e36848ab2c49\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:20.126915+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a718fff38393b818d24d4e21fc225b42c32ead2972e3d6c8fecfeba027d9bfc3",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:24.205968+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1165\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:24.205968+00:00",
+        "candidate_hash": null,
+        "facts_revision": "e0856713b6b52b2941b8a16a5e0d3f1eb719212c5711aa4a665dda13a8da5654",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:26.110227+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1166\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:26.110226+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7e4a7909f389bdfba90b9e0d30f165b12ef4e18e8d9bab46e7a04ae2faeac84f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:10:04.191559+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"53bcf5f6-fb10-4879-a125-5da07057c9d8\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:05:04.191559+00:00",
+        "candidate_hash": null,
+        "facts_revision": "9bd89923e7c5084f7ca07fc78c524ecd539cc9b98d5ac09ddca66dd6142d7eb5",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:28.171019+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1167\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:28.171019+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ada41d6997081edf4bcd8d568caf48c3e9150593f44438e43e3ca3acfccfb113",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:32.335303+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1172\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:32.335303+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0d259f35a2cfd0cbbbc27bd238e326c6d7dbb36be61020131a9b401855f0fc43",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:54.180452+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"BRAND\\\",\\\"BAIC\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T15:04:54.180452+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e6522dd610aa52f9b11a16421abd59f6c91d24f02206db440d9a5c10de6fa94",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T14:58:06.025795+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"1e61c710-60c5-4936-8cac-b3933e1b8f04\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:53:06.025795+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2b22ace94259828e84d586d3ead024b0f4f873c6dbe233ee2d2dd34690d1bdae",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:12.173185+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"876c4d10-5aef-47fc-89f6-29b53b85f07d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:12.173185+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7a829e8eba2dc599dde641d2af2f2951f057223453bdb5451ece9825540a3255",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:40.047182+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MM\\\",\\\"de77d388-7b8d-4bc0-a8cb-58f5a3868e0d\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T14:59:40.047182+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0929d8158c0a05e8369ee31505557f5103adfbe003eec8f01dd79635565dcef6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:25.407194+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1238\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:25.407194+00:00",
+        "candidate_hash": null,
+        "facts_revision": "8723471a0f87011ab280f214365061e42a6e0ff60b9ce143179f4feb144c4122",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:27.41068+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1239\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:27.41068+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a854b5820ed5c0f0102c3d27cba39dcbbb74dbbf3eb742e825c9838196057a0b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:29.037117+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"616\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:29.037117+00:00",
+        "candidate_hash": null,
+        "facts_revision": "003201d17efe69aa632765dbd507a722bb744ec932e9af3747f2104d43c2b0e5",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:07.180425+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"901\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:07.180425+00:00",
+        "candidate_hash": null,
+        "facts_revision": "eb08a7132ec9fe9b20ab7a7dd316e2221dc8a1e6754abfc1a36aead3513ff43f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:10.176343+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"KIA\\\",\\\"BRAND\\\",\\\"KIA\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T15:04:10.176343+00:00",
+        "candidate_hash": null,
+        "facts_revision": "bfef21eb82e27682113eda57e05c2ce2fcac10ecceed15e584b85db5960c3138",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:12.173736+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"KIA\\\",\\\"MM\\\",\\\"5facbdaf-9ad5-4378-954b-28ddc21f2050\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:12.173736+00:00",
+        "candidate_hash": null,
+        "facts_revision": "8d0e6614b25277c4d6b0c10624d2a421c0f9b16af15ae28f5df485708799bd85",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:14.165888+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"BRAND\\\",\\\"VOLKSWAGEN\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T15:04:14.165888+00:00",
+        "candidate_hash": null,
+        "facts_revision": "bc7a32bf3466b390d5766f8392cef895f1e837b8311a4aa0f24f19ff426b56bb",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:16.165557+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"204cee5b-702a-4273-ac8a-7cd945b55252\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:16.165557+00:00",
+        "candidate_hash": null,
+        "facts_revision": "082ae5e2411f9e0cd418c028ef428eb8856f4b40e8f445d9ee0620abcb792ca4",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:18.183039+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"2907dd82-110c-42f4-8ea1-a4bf0a3c6f71\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:18.183039+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0bfa59992d9a56826ecd27d7e3364fb63435bcd03941b2cc8b862a8cd60aa9db",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:43.0023+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"09877a14-30a2-4be7-8a9d-afc7d36a9322\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:43.0023+00:00",
+        "candidate_hash": null,
+        "facts_revision": "dd7f3c91a54176974bfbf7436c54cd0f9bbc57fd04d405d9cb490220dc4b97bc",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:47.243709+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"3a53e4ce-4827-494e-a906-cdbff4fba597\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:47.243709+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4596f99841a54b31bb0b6bbd4197f681244292e501d163b5b75a2b7d36fa53ad",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:49.010284+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"7137e58e-7ff1-412a-ab83-e6d0bf430ddf\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:49.010284+00:00",
+        "candidate_hash": null,
+        "facts_revision": "20141615e60374ecfa5e57b7d50c200e2858754eed4f96e538e018a620aaf3f0",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:07.362055+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"f4038088-b4c6-4b35-9221-99ccc40eea6e\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:07.362055+00:00",
+        "candidate_hash": null,
+        "facts_revision": "be7f61c162f1bbd1b6f02ff8d2ad5817cf87d11c9ebdf5d461623e8a87af8780",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:09.394826+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1060\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:09.394826+00:00",
+        "candidate_hash": null,
+        "facts_revision": "69ae5179cd98e6d31d63d08efe8742b3559d399b5c282410beb9954ae0fbf930",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:19.040834+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1129\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:19.040834+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0e9df71cb3ad9adb2fb44c28e817463d677a1a8c7a499ff42b093cb046848e1c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:40.626647+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1073\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:40.626647+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4ff6481ec020898dbef0777eb8f01786bbc937e9e8755269892a02ad08855572",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:48.633171+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1210\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:48.633171+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ea9f0ebff48dc03778bc833b423596e37908c0b1b904ba428767b03cbeabaa8f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:52.748428+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1212\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:52.748427+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ff7ccfe5f1e139685d62135369936384986c0e8f5c0596a71296055aad6d0c7c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:51.0117+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"9796b372-9591-4f8f-b9e3-6c1c5d666b0c\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:51.0117+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0fb12859a1830a66fdc1f98c05c9f1caf9a940e137212541f4d6a5f7284c9267",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:09.197416+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"964\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:09.197416+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a6e52faa0928dbe01ac9aaebbb6bfe35e1d9db2a7dd40d57069904eff08715fd",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:30.632486+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"62a1a49b-db78-4e4d-8336-c942a5d26115\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:30.632486+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a4366d295da06c19119de3ff791f8babac3d9e37966f565c3f5a602435c911a7",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:50.640978+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1211\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:50.640978+00:00",
+        "candidate_hash": null,
+        "facts_revision": "25ce854c654deceb32c7514fdc6657130e4acc92549806251cf5420ac2faabc7",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:53.369351+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"aa55292b-5986-4101-96f8-d268a0deec67\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:53.369351+00:00",
+        "candidate_hash": null,
+        "facts_revision": "988fdb5474316b64555c63573c0b063476301d599849103463fd9df588e42f72",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:55.14765+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"adcd0a65-ea37-4119-b85e-5e88dcf61504\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:55.14765+00:00",
+        "candidate_hash": null,
+        "facts_revision": "60b16e5a2817006641891ef837712bbe05cfddcbfa787729a37824ae91cb2c6c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:59.007283+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"b89ead85-60b5-4736-9b34-f8b9466fd217\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:59.007283+00:00",
+        "candidate_hash": null,
+        "facts_revision": "11bb7f36c868a49494796bc5fbf8260069d6ac7988bbe1f5c5c0e9d1ff7646f2",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:02.999812+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"d41064cd-de52-41cd-a789-df26068286ca\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:02.999812+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ae0b342cfbce22912c6fbf760208fb03496b7735afc336c5271130e432fac51d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:17.055053+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1128\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:17.055053+00:00",
+        "candidate_hash": null,
+        "facts_revision": "c1509475ba743173d365952b4a293f0a597640f8163450a461971061b50f8bb3",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:21.411627+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1130\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:21.411627+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a33220dcc11f2ff2fd73bac1e7f836ccb293537480e4996c1d91e20a0950ae03",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:36.631577+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"d65fcec9-ed5a-4c4d-953c-56a799ec5ae7\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:36.631577+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ec2f7590995e668765f667eb550b3c68f943e60902f43f1f9d404b8fe16db563",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:38.628064+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"d6d1970a-7c97-4d6b-bdcd-563ed9f2a4d4\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:38.628064+00:00",
+        "candidate_hash": null,
+        "facts_revision": "f1fbf0e997e56633efcfff598eb4999203a6c3afaf26221e09f8679596ec2d25",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:01.394203+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"c8933ace-35ca-4312-94b2-2199e84705c1\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:01.394203+00:00",
+        "candidate_hash": null,
+        "facts_revision": "3648c8c0cf292cd1560eee3cdf0d5ed9a587124e76e110d59ebe99c5a501f286",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:05.012733+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"f0835f21-c073-45ef-957a-a0c3a46703c6\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:05.012733+00:00",
+        "candidate_hash": null,
+        "facts_revision": "cbe9da271e986828164e13c2a0dddc8679c0619e218c8a2b80874d42cb6f0c00",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:42.663855+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1074\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:42.663855+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4a133da9dd28a258eda1ac5dbfdec08cca24626983bd0f2e9ce812f8a8dc295a",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:44.659898+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1208\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:44.659898+00:00",
+        "candidate_hash": null,
+        "facts_revision": "54f3d0d4f4370eb4151df571fbe88d04dca51af970e6f8247414f3c5caab2233",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:11.390916+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1061\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:11.390916+00:00",
+        "candidate_hash": null,
+        "facts_revision": "df96815fd3d08255002a73d0e2841ad0b27c98caa0870f3a543bde14ab8e1edf",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:13.381662+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1062\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:13.381661+00:00",
+        "candidate_hash": null,
+        "facts_revision": "f6f41f74139c5c637277bfe68c9520d8c5aa1c155ee5255d1f65adc9390665a6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:15.04641+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1063\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:15.04641+00:00",
+        "candidate_hash": null,
+        "facts_revision": "e017c32df1d92d266bd9ff0d2e5cf6e37555b0f7adf484d75cf3226c2fd976d9",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:05:23.597501+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1132\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:00:23.597501+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1c037f84df319c2c941ca0a4d07683c4db31550564167992d0fd620b01907668",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:20.164095+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"55ae6dad-ea69-4945-9da8-13c54a4540da\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:20.164095+00:00",
+        "candidate_hash": null,
+        "facts_revision": "b424fb81c63b5a1a591b022cfeea35551320555d2f0c7adc026789f1861db601",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:22.183584+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"5a98dac5-042c-4ae6-8be0-4fafa38057e8\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:22.183584+00:00",
+        "candidate_hash": null,
+        "facts_revision": "55c8c1efa14623aae28751c4df94befa9168896af51039c6492b0d4baf8add24",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:46.667788+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1209\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:46.667788+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fa665e1bfee6035ef49ab8a9cf52f5ca3d78239f523602147b6f8b53e505aeec",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:24.203349+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"9aafc1f1-cd71-4c95-aa77-9394658a79e9\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:04:24.203349+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7b0111c819288538eb94708cb4f327ce770c36a318dc9212286b090c3c8e5cb0",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:32.657439+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"95d8030a-74b4-4388-9e02-deaf470f4bab\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:32.657439+00:00",
+        "candidate_hash": null,
+        "facts_revision": "079f4f2246a1c63083fcb64570af1b4eb763d291ea768afff41843df9bb52b2d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:45.373401+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"1636435a-c31a-440d-ae96-2cd4d7e38a0d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:45.3734+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fdd452bd8dbd337db3af6213b74edb4d4e09ceef500e9527272c91f70e3e3009",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:10:06.175595+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"785b0322-ce51-4a20-afb1-7ede176dae38\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T15:05:06.175595+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2e1d0c0860a0aff8591ee3ce409001e2d4dd72d08ae81635a3c75ce096a8f291",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:04:57.04227+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"b70feb77-0089-4338-b380-5cbca8fc6072\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T14:59:57.04227+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fe25564755ced7e8f02f5454b4952c9ab3ea7919646d6f64f2af80ee9c8d6471",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:26.663661+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"0bc6c5eb-bf98-4675-bd5b-c6f8536544bb\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:26.663661+00:00",
+        "candidate_hash": null,
+        "facts_revision": "af0d379b8d15eb164a5041e086f8b3760c13c30b15943586690dc20b6f41435e",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:28.694543+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"1a5a6659-0aff-4e91-91d1-6ec5054e22f0\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:28.694543+00:00",
+        "candidate_hash": null,
+        "facts_revision": "aa92f5416f9458222a36dd33d7f8862f2faa5b8b1e8e7007ff4046dc2e415b4d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:09:34.628536+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"cfd348be-eee3-4dd5-a446-655fbb698d32\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T15:04:34.628536+00:00",
+        "candidate_hash": null,
+        "facts_revision": "17d28b9f19bad1a91dbeddcb4b73766217c6930fe72fccc8cf114fb85c896a5b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T15:10:02.188732+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"BRAND\\\",\\\"GWM\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T15:05:02.188732+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a3d3638474a8f50166cdb26e2fd605ef184345e247260ce661ae2a27ccf69291",
+        "evidence_revision": null
+      }
+    ],
+    "receipts": [
+      {
+        "id": "3e8f9496-d16b-47fa-aad1-3297cdd2fce1",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 36,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:00:28.029215+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:00:30.367827+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:04:04.209839+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "95aaca69-d887-486e-a5f9-93ce8406ba3b",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:55:31.905744+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:55:33.269924+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:59:08.046074+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "1f628a97-d4c1-467b-829b-644ee5dccdc5",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:46:55.318965+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:46:57.750569+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:50:31.823325+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "6297aaa4-7914-407b-ad46-4a1dd4a44bfa",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:38:19.178347+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:38:21.108059+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:41:55.253809+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "6a1e9553-25be-4174-9ca7-178ede953262",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:29:42.97646+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:29:44.409433+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:33:19.17469+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "ebf8fb73-f118-4976-960f-debacf9280e5",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:21:06.850847+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:21:08.441536+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:24:42.93638+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "a221138a-6301-4e38-ba58-6e8616e4969e",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:12:30.767368+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:12:32.621955+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:16:06.770612+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "e176500b-b5ca-45b0-a9c5-ac4530043c90",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T14:03:54.532661+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T14:03:55.918705+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T14:07:30.641471+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "e96cf0ff-3e13-4204-94c2-3c3debfbbc13",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T13:55:18.386579+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T13:55:20.157001+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T13:58:54.477093+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "ccc8d3d7-4d69-451b-bf4f-c36c3450ba70",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T13:46:42.234255+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T13:46:44.109228+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T13:50:18.343678+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      }
+    ],
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-01T15:07:00.14659+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 597,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "authenticator": [
+      "session_preload_libraries=supautils, safeupdate",
+      "statement_timeout=8s",
+      "lock_timeout=8s",
+      "pgrst.db_pre_request=public.qa_planner_api_pre_request"
+    ],
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 41,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "current": {
+    "cycle": {
+      "id": "d32d0d55-72fe-4a7c-b0e0-3eacdfdaa207",
+      "phase": "COMPLETE",
+      "next_at": "2027-01-01T16:23:44.914921+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-01T16:15:10.37909+00:00",
+      "updated_at": "2027-01-01T16:18:44.914921+00:00",
+      "lease_until": "2027-01-01T16:20:14.914919+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "evidence": [
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:54.997516+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"5a2b37f8-67f4-4cb5-90b8-807b1ae581cb\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:54.997516+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0983897ea8adade413b8c62562c7249cb21dbb2305927a1c962b19eeff908b9d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:57.016607+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"876c4d10-5aef-47fc-89f6-29b53b85f07d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:57.016607+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7a829e8eba2dc599dde641d2af2f2951f057223453bdb5451ece9825540a3255",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:05.003058+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"dbe29bed-c801-4b99-a942-e36848ab2c49\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:05.003058+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a718fff38393b818d24d4e21fc225b42c32ead2972e3d6c8fecfeba027d9bfc3",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:18.988884+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"a91d78f7-3078-4463-9f23-d4c0236c317c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:18.988884+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e17585381c3a6aec1e45867284253f1b5e14b46a64219a60573fdc7c0fa0a2c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:46.999402+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"1e61c710-60c5-4936-8cac-b3933e1b8f04\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:46.999402+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2b22ace94259828e84d586d3ead024b0f4f873c6dbe233ee2d2dd34690d1bdae",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:06.996004+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1109\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:06.996003+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ebaf7a003c00873b7810304f0ed6ce2a11cad0d0fb67e9e965a9d8c423cca906",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:09.224464+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1165\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:09.224464+00:00",
+        "candidate_hash": null,
+        "facts_revision": "e0856713b6b52b2941b8a16a5e0d3f1eb719212c5711aa4a665dda13a8da5654",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:11.104641+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1166\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:11.104641+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7e4a7909f389bdfba90b9e0d30f165b12ef4e18e8d9bab46e7a04ae2faeac84f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:13.060346+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1167\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:13.060346+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ada41d6997081edf4bcd8d568caf48c3e9150593f44438e43e3ca3acfccfb113",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:15.020514+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1168\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:15.020514+00:00",
+        "candidate_hash": null,
+        "facts_revision": "59f8a2000532bba5e3d91d7e5dcf26254d1c09d0fae0603dbde42116ac15de43",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:22.936816+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MM\\\",\\\"381c2963-5182-4907-b4ba-203bf25afd7f\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:19:22.936816+00:00",
+        "candidate_hash": null,
+        "facts_revision": "428a9960d142e7a61e28b7a328fc6c9417dc4b973243b64902001fa0378d3a7c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:02.978384+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"BRAND\\\",\\\"BAIC\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T16:21:02.978384+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1e6522dd610aa52f9b11a16421abd59f6c91d24f02206db440d9a5c10de6fa94",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:08.951057+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MMV\\\",\\\"0cbefe81-7ff9-4b54-9117-8189ebed364f\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:21:08.951057+00:00",
+        "candidate_hash": null,
+        "facts_revision": "d00b87599803af777e73afff52712410b5d6932b797ebd021a7b0e8b115f1c47",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:23.081985+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"e66bff12-b388-4584-b570-312bddf82383\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:23.081984+00:00",
+        "candidate_hash": null,
+        "facts_revision": "6c8d6c35405c563cad03c3c7cba2f17c130214a6ec2bfba92eca09b82c4dc37a",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:17.086073+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1172\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:17.086073+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0d259f35a2cfd0cbbbc27bd238e326c6d7dbb36be61020131a9b401855f0fc43",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:04.95547+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"b3f90ce2-1a2c-48b8-8d2a-7f3fa5c7150c\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:04.95547+00:00",
+        "candidate_hash": null,
+        "facts_revision": "5d8e84dce38c62215af41199aa72c0ac8b61a1da734c13ba5755044d02767f1b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:13.128098+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"53bcf5f6-fb10-4879-a125-5da07057c9d8\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:13.128098+00:00",
+        "candidate_hash": null,
+        "facts_revision": "9bd89923e7c5084f7ca07fc78c524ecd539cc9b98d5ac09ddca66dd6142d7eb5",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:19.050658+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"PRODUCT\\\",\\\"1213\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:19.050658+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7c6936c4adf07661cb03b6a6f52142f4725a0f224135342da3f4ba3ee5bc2ace",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:06.94747+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"BAIC\\\",\\\"MM\\\",\\\"ff9bdcdd-2cd5-4536-a82d-1ea324d23fc5\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:06.94747+00:00",
+        "candidate_hash": null,
+        "facts_revision": "63943c22fa853cfc9469f066b45b70295146421d55ee443d7a3dcff0083cb509",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:16.95063+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"914ac86e-caa9-4b9c-b622-a614f434439f\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:16.95063+00:00",
+        "candidate_hash": null,
+        "facts_revision": "912b56ab290b82062584c60038394a67f7323929efb932c4cc73a1291660212e",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:20.943575+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"d91b7a96-41af-4cae-9e77-8af66c541847\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:20.943575+00:00",
+        "candidate_hash": null,
+        "facts_revision": "c94b412693c45204e0e97203e1edc527320741dc05ffa14610148a754c18a9fc",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:49.007589+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"242f6ef8-d3dc-4960-b5a8-81a589e7140d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:49.007589+00:00",
+        "candidate_hash": null,
+        "facts_revision": "175756e9c1bb4247fc0f45004b3739cd8a9966bed9b579590a4f056173b6dd8c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:25.095943+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"12f82574-39aa-4954-b59f-4fd1ca1c7df4\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:21:25.095943+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ebdb829e02d853aba188d826838bf16f1ae1eb8008f721a183812ba174cf1800",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:51.055811+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"26998c4a-1a43-4d79-b6bb-ce9b0cf23401\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:51.055811+00:00",
+        "candidate_hash": null,
+        "facts_revision": "3e4969167fec2c725e8bbaa14b727bc701b045deb5917b6bcb837deac88cb4e6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:59.066343+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"8c314a7e-2b0c-4709-9441-f27a9caa3ae7\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:59.066343+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2ab65978251e1e0a4d01007f368f86429ea11bd339a350cd219bf06cd2d1fdf1",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:01.045213+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"964ad65a-a265-4c6c-86a7-143974c22e60\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:01.045213+00:00",
+        "candidate_hash": null,
+        "facts_revision": "cba020e72d26bb089c6816b9cdd3ca69ef894238b6408d4bc107b2aa0ba41224",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:23:53.078559+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"2f131602-5799-4846-9ed6-206d8f9fe382\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:18:53.078559+00:00",
+        "candidate_hash": null,
+        "facts_revision": "6fb4e710350c2602090626501d5cc012623defb3c2603fdd2bbb319b96efe3be",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:20.938774+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"BRAND\\\",\\\"JEEP\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T16:19:20.938774+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2df9f20de25d5ec60f1e732ea44b163c3e4c5d32cfacee3b5e0cd400d078631d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:03.040875+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MMV\\\",\\\"cf7601cb-0504-4801-8af9-e654d1281594\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:03.040874+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a2001d903307189b393bba8bd5d7afb7c4424810a08626a3fefd519daf2d2030",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:53.955485+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1060\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:53.955485+00:00",
+        "candidate_hash": null,
+        "facts_revision": "69ae5179cd98e6d31d63d08efe8742b3559d399b5c282410beb9954ae0fbf930",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:03.951441+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1129\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:03.951441+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0e9df71cb3ad9adb2fb44c28e817463d677a1a8c7a499ff42b093cb046848e1c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:10.319624+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1238\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:10.319624+00:00",
+        "candidate_hash": null,
+        "facts_revision": "8723471a0f87011ab280f214365061e42a6e0ff60b9ce143179f4feb144c4122",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:11.920037+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1239\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:11.920037+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a854b5820ed5c0f0102c3d27cba39dcbbb74dbbf3eb742e825c9838196057a0b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:14.010577+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"616\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:14.010577+00:00",
+        "candidate_hash": null,
+        "facts_revision": "003201d17efe69aa632765dbd507a722bb744ec932e9af3747f2104d43c2b0e5",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:16.027441+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"901\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:16.027441+00:00",
+        "candidate_hash": null,
+        "facts_revision": "eb08a7132ec9fe9b20ab7a7dd316e2221dc8a1e6754abfc1a36aead3513ff43f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:18.975251+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"KIA\\\",\\\"BRAND\\\",\\\"KIA\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T16:20:18.975251+00:00",
+        "candidate_hash": null,
+        "facts_revision": "bfef21eb82e27682113eda57e05c2ce2fcac10ecceed15e584b85db5960c3138",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:20.944487+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"KIA\\\",\\\"MM\\\",\\\"5facbdaf-9ad5-4378-954b-28ddc21f2050\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:20.944487+00:00",
+        "candidate_hash": null,
+        "facts_revision": "8d0e6614b25277c4d6b0c10624d2a421c0f9b16af15ae28f5df485708799bd85",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:22.972436+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"BRAND\\\",\\\"VOLKSWAGEN\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T16:20:22.972436+00:00",
+        "candidate_hash": null,
+        "facts_revision": "bc7a32bf3466b390d5766f8392cef895f1e837b8311a4aa0f24f19ff426b56bb",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:24.925995+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MM\\\",\\\"de77d388-7b8d-4bc0-a8cb-58f5a3868e0d\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:19:24.925995+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0929d8158c0a05e8369ee31505557f5103adfbe003eec8f01dd79635565dcef6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:28.306396+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"09877a14-30a2-4be7-8a9d-afc7d36a9322\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:28.306396+00:00",
+        "candidate_hash": null,
+        "facts_revision": "dd7f3c91a54176974bfbf7436c54cd0f9bbc57fd04d405d9cb490220dc4b97bc",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:24.939967+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"204cee5b-702a-4273-ac8a-7cd945b55252\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:24.939966+00:00",
+        "candidate_hash": null,
+        "facts_revision": "082ae5e2411f9e0cd418c028ef428eb8856f4b40e8f445d9ee0620abcb792ca4",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:31.882595+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"3a53e4ce-4827-494e-a906-cdbff4fba597\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:31.882595+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4596f99841a54b31bb0b6bbd4197f681244292e501d163b5b75a2b7d36fa53ad",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:26.972252+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"2907dd82-110c-42f4-8ea1-a4bf0a3c6f71\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:26.972252+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0bfa59992d9a56826ecd27d7e3364fb63435bcd03941b2cc8b862a8cd60aa9db",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:34.255051+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"7137e58e-7ff1-412a-ab83-e6d0bf430ddf\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:34.255051+00:00",
+        "candidate_hash": null,
+        "facts_revision": "20141615e60374ecfa5e57b7d50c200e2858754eed4f96e538e018a620aaf3f0",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:51.951384+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"f4038088-b4c6-4b35-9221-99ccc40eea6e\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:51.951384+00:00",
+        "candidate_hash": null,
+        "facts_revision": "be7f61c162f1bbd1b6f02ff8d2ad5817cf87d11c9ebdf5d461623e8a87af8780",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:40.277869+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"adcd0a65-ea37-4119-b85e-5e88dcf61504\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:40.277869+00:00",
+        "candidate_hash": null,
+        "facts_revision": "60b16e5a2817006641891ef837712bbe05cfddcbfa787729a37824ae91cb2c6c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:01.914414+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1128\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:01.914414+00:00",
+        "candidate_hash": null,
+        "facts_revision": "c1509475ba743173d365952b4a293f0a597640f8163450a461971061b50f8bb3",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:08.289033+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1132\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:08.289033+00:00",
+        "candidate_hash": null,
+        "facts_revision": "1c037f84df319c2c941ca0a4d07683c4db31550564167992d0fd620b01907668",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:18.686815+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"964\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:18.686815+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a6e52faa0928dbe01ac9aaebbb6bfe35e1d9db2a7dd40d57069904eff08715fd",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:30.94844+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"5a98dac5-042c-4ae6-8be0-4fafa38057e8\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:30.94844+00:00",
+        "candidate_hash": null,
+        "facts_revision": "55c8c1efa14623aae28751c4df94befa9168896af51039c6492b0d4baf8add24",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:53.61089+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1208\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:53.610889+00:00",
+        "candidate_hash": null,
+        "facts_revision": "54f3d0d4f4370eb4151df571fbe88d04dca51af970e6f8247414f3c5caab2233",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:43.94625+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"b89ead85-60b5-4736-9b34-f8b9466fd217\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:43.94625+00:00",
+        "candidate_hash": null,
+        "facts_revision": "11bb7f36c868a49494796bc5fbf8260069d6ac7988bbe1f5c5c0e9d1ff7646f2",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:28.95221+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"55ae6dad-ea69-4945-9da8-13c54a4540da\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:28.952209+00:00",
+        "candidate_hash": null,
+        "facts_revision": "b424fb81c63b5a1a591b022cfeea35551320555d2f0c7adc026789f1861db601",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:32.942042+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MM\\\",\\\"9aafc1f1-cd71-4c95-aa77-9394658a79e9\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:20:32.942042+00:00",
+        "candidate_hash": null,
+        "facts_revision": "7b0111c819288538eb94708cb4f327ce770c36a318dc9212286b090c3c8e5cb0",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:39.409786+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"62a1a49b-db78-4e4d-8336-c942a5d26115\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:39.409786+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a4366d295da06c19119de3ff791f8babac3d9e37966f565c3f5a602435c911a7",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:41.516914+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"95d8030a-74b4-4388-9e02-deaf470f4bab\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:41.516914+00:00",
+        "candidate_hash": null,
+        "facts_revision": "079f4f2246a1c63083fcb64570af1b4eb763d291ea768afff41843df9bb52b2d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:45.599029+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"d65fcec9-ed5a-4c4d-953c-56a799ec5ae7\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:45.599029+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ec2f7590995e668765f667eb550b3c68f943e60902f43f1f9d404b8fe16db563",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:55.608006+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1209\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:55.608006+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fa665e1bfee6035ef49ab8a9cf52f5ca3d78239f523602147b6f8b53e505aeec",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:59.390104+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1211\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:59.390104+00:00",
+        "candidate_hash": null,
+        "facts_revision": "25ce854c654deceb32c7514fdc6657130e4acc92549806251cf5420ac2faabc7",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:45.897945+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"c8933ace-35ca-4312-94b2-2199e84705c1\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:45.897945+00:00",
+        "candidate_hash": null,
+        "facts_revision": "3648c8c0cf292cd1560eee3cdf0d5ed9a587124e76e110d59ebe99c5a501f286",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:48.264677+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"d41064cd-de52-41cd-a789-df26068286ca\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:48.264677+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ae0b342cfbce22912c6fbf760208fb03496b7735afc336c5271130e432fac51d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:47.598913+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"d6d1970a-7c97-4d6b-bdcd-563ed9f2a4d4\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:47.598913+00:00",
+        "candidate_hash": null,
+        "facts_revision": "f1fbf0e997e56633efcfff598eb4999203a6c3afaf26221e09f8679596ec2d25",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:49.429888+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1073\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:49.429888+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4ff6481ec020898dbef0777eb8f01786bbc937e9e8755269892a02ad08855572",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:50.289628+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"f0835f21-c073-45ef-957a-a0c3a46703c6\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:50.289628+00:00",
+        "candidate_hash": null,
+        "facts_revision": "cbe9da271e986828164e13c2a0dddc8679c0619e218c8a2b80874d42cb6f0c00",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:51.433678+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1074\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:51.433678+00:00",
+        "candidate_hash": null,
+        "facts_revision": "4a133da9dd28a258eda1ac5dbfdec08cca24626983bd0f2e9ce812f8a8dc295a",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:01.405528+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1212\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:21:01.405528+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ff7ccfe5f1e139685d62135369936384986c0e8f5c0596a71296055aad6d0c7c",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:35.871953+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"9796b372-9591-4f8f-b9e3-6c1c5d666b0c\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:35.871953+00:00",
+        "candidate_hash": null,
+        "facts_revision": "0fb12859a1830a66fdc1f98c05c9f1caf9a940e137212541f4d6a5f7284c9267",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:55.973497+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1061\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:55.973497+00:00",
+        "candidate_hash": null,
+        "facts_revision": "df96815fd3d08255002a73d0e2841ad0b27c98caa0870f3a543bde14ab8e1edf",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:38.264934+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"aa55292b-5986-4101-96f8-d268a0deec67\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:38.264934+00:00",
+        "candidate_hash": null,
+        "facts_revision": "988fdb5474316b64555c63573c0b063476301d599849103463fd9df588e42f72",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:58.273926+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1062\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:58.273926+00:00",
+        "candidate_hash": null,
+        "facts_revision": "f6f41f74139c5c637277bfe68c9520d8c5aa1c155ee5255d1f65adc9390665a6",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:06.1841+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1130\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:06.1841+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a33220dcc11f2ff2fd73bac1e7f836ccb293537480e4996c1d91e20a0950ae03",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:57.579434+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"PRODUCT\\\",\\\"1210\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:57.579434+00:00",
+        "candidate_hash": null,
+        "facts_revision": "ea9f0ebff48dc03778bc833b423596e37908c0b1b904ba428767b03cbeabaa8f",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:00.255959+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"PRODUCT\\\",\\\"1063\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:00.255959+00:00",
+        "candidate_hash": null,
+        "facts_revision": "e017c32df1d92d266bd9ff0d2e5cf6e37555b0f7adf484d75cf3226c2fd976d9",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:30.270252+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"1636435a-c31a-440d-ae96-2cd4d7e38a0d\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:30.270252+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fdd452bd8dbd337db3af6213b74edb4d4e09ceef500e9527272c91f70e3e3009",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:15.134104+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"MM\\\",\\\"785b0322-ce51-4a20-afb1-7ede176dae38\\\"]\",\"DISCOVER_MMVS\"]",
+        "checked_at": "2027-01-01T16:21:15.134104+00:00",
+        "candidate_hash": null,
+        "facts_revision": "2e1d0c0860a0aff8591ee3ce409001e2d4dd72d08ae81635a3c75ce096a8f291",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:24:42.078301+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"JEEP\\\",\\\"MMV\\\",\\\"b70feb77-0089-4338-b380-5cbca8fc6072\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:19:42.078301+00:00",
+        "candidate_hash": null,
+        "facts_revision": "fe25564755ced7e8f02f5454b4952c9ab3ea7919646d6f64f2af80ee9c8d6471",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:35.62548+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"0bc6c5eb-bf98-4675-bd5b-c6f8536544bb\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:35.62548+00:00",
+        "candidate_hash": null,
+        "facts_revision": "af0d379b8d15eb164a5041e086f8b3760c13c30b15943586690dc20b6f41435e",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:37.644439+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"1a5a6659-0aff-4e91-91d1-6ec5054e22f0\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:37.644438+00:00",
+        "candidate_hash": null,
+        "facts_revision": "aa92f5416f9458222a36dd33d7f8862f2faa5b8b1e8e7007ff4046dc2e415b4d",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:25:43.454458+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"VOLKSWAGEN\\\",\\\"MMV\\\",\\\"cfd348be-eee3-4dd5-a446-655fbb698d32\\\"]\",\"MY\"]",
+        "checked_at": "2027-01-01T16:20:43.454458+00:00",
+        "candidate_hash": null,
+        "facts_revision": "17d28b9f19bad1a91dbeddcb4b73766217c6930fe72fccc8cf114fb85c896a5b",
+        "evidence_revision": null
+      },
+      {
+        "state": "WAITING_EVIDENCE",
+        "reason": "V2_VERIFIED_EXECUTION_EVIDENCE_REQUIRED",
+        "next_at": "2027-01-01T16:26:10.940901+00:00",
+        "goal_key": "[\"[\\\"BR\\\",\\\"GWM\\\",\\\"BRAND\\\",\\\"GWM\\\"]\",\"DISCOVER_MODELS\"]",
+        "checked_at": "2027-01-01T16:21:10.940901+00:00",
+        "candidate_hash": null,
+        "facts_revision": "a3d3638474a8f50166cdb26e2fd605ef184345e247260ce661ae2a27ccf69291",
+        "evidence_revision": null
+      }
+    ],
+    "receipts": [
+      {
+        "id": "d32d0d55-72fe-4a7c-b0e0-3eacdfdaa207",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T16:15:08.812574+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T16:15:10.37909+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:18:44.913849+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "8e957715-3b4b-4f9a-aac1-bfbc78966843",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T16:06:30.688424+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T16:06:32.536859+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:10:07.041347+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "fd6b6b2f-523a-48e4-af8b-c9361ab8f34b",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 51,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:57:54.535401+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:57:56.068954+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T16:01:30.636093+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "70caec55-3681-4fba-ba8c-fe5aa8d14233",
+        "summary": {
+          "epoch": 1,
+          "pending": 51,
+          "consumed": 39,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:54:12.154967+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:54:13.877687+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:57:52.583906+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "4883768c-d86c-4133-9132-bc0bd7075990",
+        "summary": {
+          "epoch": 1,
+          "pending": 239,
+          "consumed": 87,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:50:34.082656+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:50:35.786942+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:54:10.180578+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "9942f816-e2ee-414a-8dd7-d9ade572d9dc",
+        "summary": {
+          "epoch": 1,
+          "pending": 87,
+          "consumed": 13,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:46:48.175921+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:46:49.581779+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:50:32.105267+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "fb03df6e-8844-4a17-9daa-4bb5d53a62b1",
+        "summary": {
+          "epoch": 1,
+          "pending": 211,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:43:10.872428+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:43:12.144049+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:46:46.039685+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "89a5c1ae-1487-4250-a2e2-3b46cafa5ade",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:34:34.851593+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:34:36.705249+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:38:10.826769+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "7b678666-d017-439d-8ae4-3478f327dac1",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:25:58.5904+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:26:00.464666+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:29:34.688978+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      },
+      {
+        "id": "cb712b47-3544-4953-b130-a7fea866e187",
+        "summary": {
+          "epoch": 1,
+          "pending": 0,
+          "consumed": 0,
+          "authority": "V1",
+          "snapshotAt": "2027-01-01T15:17:20.454411+00:00",
+          "frontierPending": 0,
+          "executionAuthorized": false
+        },
+        "started_at": "2027-01-01T15:17:21.973373+00:00",
+        "worker_boot": "2027-01-01T00:33:01.599+00:00",
+        "completed_at": "2027-01-01T15:20:56.605289+00:00",
+        "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+      }
+    ],
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-01T16:22:52.987385+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 598,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "authenticator": [
+      "session_preload_libraries=supautils, safeupdate",
+      "statement_timeout=8s",
+      "lock_timeout=8s",
+      "pgrst.db_pre_request=public.qa_planner_api_pre_request"
+    ],
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "checks": {
+    "authorityPreserved": true,
+    "policyPreserved": true,
+    "financialHistoryPreserved": true,
+    "productsPreserved": true,
+    "unknown": 16,
+    "bindings": 0,
+    "leases": 0,
+    "dispatchReceipts": 0
+  },
+  "railway": {
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production"
+    },
+    "services": [],
+    "pendingWork": [],
+    "summary": {
+      "totalServices": 5,
+      "servicesWithIssues": 0,
+      "totalFailures": 0
+    }
+  }
+}

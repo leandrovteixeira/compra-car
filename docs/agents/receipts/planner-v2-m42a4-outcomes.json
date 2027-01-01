@@ -1,0 +1,8 @@
+{
+  "version": "M44_OUTCOME_CONTRACT_SQL_V1",
+  "cases": 11,
+  "coverageInferred": false,
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "limitation": "Classifier and snapshot DDL only; native Worker proof is a separate requirement."
+}

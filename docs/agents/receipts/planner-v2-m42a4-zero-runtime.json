@@ -1,0 +1,187 @@
+{
+  "version": "M44_ZERO_PROVIDER_RUNTIME_V1",
+  "imageId": "sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+  "sourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "final": {
+    "cycle": {
+      "id": "0b6bbc13-97be-4e15-9dbb-c31af2207a27",
+      "phase": "COMPLETE",
+      "leaseUntil": "2027-01-01T22:31:22.050942+00:00"
+    },
+    "phase": "COMPLETE",
+    "failed": null,
+    "pending": 0,
+    "completed": 12,
+    "reconciled": 12
+  },
+  "jobs": [
+    {
+      "id": "9e6be1eb-c353-469c-959f-17fcba6ff804",
+      "brand": "BAIC",
+      "scope": {
+        "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ee880030-cf41-41d2-9777-556ad37f1cde",
+      "brand": "BAIC",
+      "scope": {
+        "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "0c5e3591-486a-4c67-8c71-a62cab14e762",
+      "brand": "GWM",
+      "scope": {
+        "id": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "83ae4b05-9e84-43d3-835b-eccaf05a4c0a",
+      "brand": "GWM",
+      "scope": {
+        "id": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "a1203af0-a1df-46da-a9f2-5a02ef40b5e3",
+      "brand": "GWM",
+      "scope": {
+        "id": "686ba8ce-46b8-44d4-9f71-983d1ae5d021",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "a581497d-9a29-4814-8b6e-4f684f30adc4",
+      "brand": "GWM",
+      "scope": {
+        "id": "686ba8ce-46b8-44d4-9f71-983d1ae5d021",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ddaf4ef3-ffbf-4b0c-8a97-c46ed1f32e01",
+      "brand": "JEEP",
+      "scope": {
+        "id": "bdb4e002-5f28-491a-879b-70845fd9900b",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ba7a3ead-beb0-41d7-a9b6-a79768d88d7d",
+      "brand": "JEEP",
+      "scope": {
+        "id": "bdb4e002-5f28-491a-879b-70845fd9900b",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "538840e5-b700-4869-afa4-290938fad339",
+      "brand": "KIA",
+      "scope": {
+        "id": "9e95f2e7-1a6e-4a13-b775-e8fd67108803",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "acf0f40c-3efc-42a6-b715-6c2fc9aafa9a",
+      "brand": "KIA",
+      "scope": {
+        "id": "9e95f2e7-1a6e-4a13-b775-e8fd67108803",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "ff672b51-8f1e-4b06-9587-7d41c112d892",
+      "brand": "VOLKSWAGEN",
+      "scope": {
+        "id": "00c8ff8b-1d7e-48b3-a006-01ca95be3ecf",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    },
+    {
+      "id": "49aa461b-f450-4c09-84e5-db5d358eec6f",
+      "brand": "VOLKSWAGEN",
+      "scope": {
+        "id": "00c8ff8b-1d7e-48b3-a006-01ca95be3ecf",
+        "goal": "SPEC_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "status": "COMPLETED",
+      "outcome": "SOURCE_UNAVAILABLE",
+      "satisfiesCoverage": false
+    }
+  ],
+  "crashRecovery": {
+    "checkpoint": {
+      "id": "50ab3f75-19d7-4847-a0fa-2158f18de7a3",
+      "phase": "STAGING",
+      "snapshotDigest": "ea59224a9bf0791a783dab8bd7cf6b51"
+    },
+    "processesKilled": 2,
+    "leaseClock": "EXPLICIT_ISOLATED_EXPIRY",
+    "restartedSameImages": true
+  },
+  "financialHistoryUnchanged": true,
+  "qaConnections": 0
+}

@@ -1,0 +1,85 @@
+{
+  "version": "M44_WORKER_ROLLBACK_V1",
+  "candidateMigrationsInstalled": 13,
+  "isolated": true,
+  "draining": {
+    "authority": "DRAINING",
+    "epoch": 4,
+    "processReceipt": true
+  },
+  "rollback": {
+    "epoch": 5,
+    "protocol": "PLANNER_AUTHORITY_V1",
+    "revision": 5,
+    "authority": "V1"
+  },
+  "staleV2Rejected": true,
+  "staleV1Rejected": true,
+  "legacyPlanner": "REAL_CAPTURED_QA_ROOTS_NO_STUB",
+  "actualSources": {
+    "version": "M44_ACTUAL_SOURCE_HYDRATION_V1",
+    "mode": "MISSING_COMPATIBILITY",
+    "capturedFunctions": 203,
+    "installed": 144,
+    "financialTablesUnchanged": true,
+    "qaConnections": 0,
+    "limitation": "Observed function sources and structural fixtures only; not a QA database clone or a deployment."
+  },
+  "jobId": "31e1acb5-435c-4d96-a8e2-8c7d95b0b0af",
+  "admission": {
+    "lane": "NORMAL",
+    "reason": "ELIGIBLE",
+    "allowed": true,
+    "version": "RUNTIME_ADMISSION_V1",
+    "executor": "WORKER",
+    "recovery": "CLAIM_AND_REVALIDATE",
+    "controller": "PRICE_INTELLIGENCE",
+    "scopeValid": true,
+    "workerReady": true,
+    "actorMatches": true,
+    "policyVersion": 701,
+    "revisionMatches": true,
+    "workerClaimable": true,
+    "financialPreflightRequired": false
+  },
+  "outcome": {
+    "error": null,
+    "status": "COMPLETED",
+    "receipt": {
+      "costUsd": 0,
+      "outcome": "SOURCE_UNAVAILABLE",
+      "request": {
+        "id": "c50ad90c-3b7f-4d63-b0b0-8e99133c34da",
+        "goal": "PRICE_RESEARCH",
+        "kind": "MM",
+        "version": "ENTITY_SOURCE_RESEARCH_V1"
+      },
+      "version": "ENTITY_SOURCE_RESEARCH_V1",
+      "recovery": "VERIFY_ENTITY_EVIDENCE_THEN_REASSESS_DOMAIN_APPLICATION",
+      "observations": [
+        {
+          "code": "SOURCE_TRANSPORT_FAILED",
+          "bytes": null,
+          "stage": "FETCH",
+          "sourceUrl": "https://manufacturer.example.com/m44-baic",
+          "durationMs": 1,
+          "httpStatus": null,
+          "snapshotId": "904556fc-499d-4dca-96cd-ce9ace222e82",
+          "contentType": null,
+          "contentSha256": null,
+          "evidenceState": "UNUSABLE_EVIDENCE",
+          "transportCode": null,
+          "responseReceived": false,
+          "previousSnapshotId": "38401d93-2e41-44e5-bed2-50a1144fb7c0"
+        }
+      ],
+      "providerCalls": 0,
+      "satisfiesCoverage": false,
+      "applicationAuthorized": false
+    }
+  },
+  "financialHistoryUnchanged": true,
+  "qaConnections": 0,
+  "externalProviderCalls": 0,
+  "limitation": "One queued zero-provider compatibility job. Other service rollback entrypoints are certified separately."
+}

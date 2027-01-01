@@ -1,0 +1,808 @@
+{
+  "version": "M42A2_EXECUTION_CERTIFICATION_V1",
+  "isolated": true,
+  "network": "none",
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "results": [
+    {
+      "capability": "ENTITY_SOURCE_RESEARCH@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "jobId": "5a7a9b37-9770-47b2-b143-0dc02458da7f",
+        "costUsd": 0,
+        "outcome": "SOURCE_UNAVAILABLE",
+        "recovery": "RECONCILE_EXECUTOR_OUTCOME_WITH_CURRENT_EVIDENCE",
+        "providerCalls": 0,
+        "satisfiesCoverage": false
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:23.425554+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "BRAND_CONNECTOR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "2eb88359-6c77-436e-a348-9571331d674d"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:27.681096+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "BRAND_CONNECTOR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "690b40c5-5761-4b0d-bdcd-1eb51828145e"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:30.946778+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRODUCT_YEAR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "f2bf054c-5813-4a34-89d1-383e44b6dfa2"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-fipe@V1",
+      "goal": "FIPE",
+      "brand": "VOLKSWAGEN",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "jobId": "6e391224-1b62-4b9f-968c-6815ab9a8d3e",
+        "runId": "81a12386-e59a-456c-8624-6a112e45a63a",
+        "status": "COMPLETED",
+        "recovery": "RECONCILE_DOMAIN_OUTCOME_WITH_CURRENT_FACTS",
+        "satisfiesCoverage": false
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:33.577473+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRICE_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "bcf48eec-100c-456b-8c27-f359067c045d"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:36.861522+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "SPEC_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "d34e132f-b518-4ac3-93af-afc70c024705"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:19:39.790458+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRICE_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "b0f7594c-8e18-43c3-b840-6ce8bc390565"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "KIA",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "jobId": "e8106976-8fbf-49a7-b77e-7c9b0c33c3e3",
+        "costUsd": 0,
+        "outcome": "SOURCE_UNAVAILABLE",
+        "recovery": "RECONCILE_EXECUTOR_OUTCOME_WITH_CURRENT_EVIDENCE",
+        "providerCalls": 0,
+        "satisfiesCoverage": false
+      }
+    },
+    {
+      "capability": "EXISTING_DOMAIN_REVIEW@ACTIONABLE_REVIEW_V1",
+      "goal": "PRICE",
+      "brand": "VOLKSWAGEN",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "reason": "ACTIONABLE_HUMAN_DECISION",
+        "builder": "EXISTING_ACTIONABLE_REVIEW_V1",
+        "version": "PLANNER_EXECUTION_CONTRACT_V1",
+        "executor": "HUMAN_REVIEW",
+        "recovery": "VERIFIED_ACTIONABLE_REVIEW",
+        "supported": true,
+        "executionAuthorized": false
+      }
+    }
+  ],
+  "passed": 40,
+  "failed": 0,
+  "limits": [
+    "Each capability case is one transaction rolled back in network-none PostgreSQL.",
+    "Source adapters and usage are explicit fixtures; financial function bodies are unchanged QA definitions.",
+    "Authority replacement exists only in the disposable harness. A failed contract is NO-GO."
+  ]
+}

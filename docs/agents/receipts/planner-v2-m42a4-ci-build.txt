@@ -1,0 +1,130 @@
+ WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+
+> compra-car@0.1.0 build C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration
+> turbo run build
+
+node.exe : • turbo 2.10.5
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (• turbo 2.10.5:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+   • Packages in scope: @compra-car/adapter-openai, @compra-car/adapter-supabase, @compra-car/agents, @compra-car/contracts, @compra-car/core, @compra-car/pricing-dry-run, @compra-car/shared, @compra-car/ui, @compra-car/web
+   • Running build in 9 packages
+   • Remote caching disabled, using shared worktree cache
+
+@compra-car/web:build: cache miss, executing dcd4ba27def2edfb
+@compra-car/web:build: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/web:build: 
+@compra-car/web:build: > @compra-car/web@0.1.0 build C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\apps\web
+@compra-car/web:build: > next build
+@compra-car/web:build: 
+@compra-car/web:build:  ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+@compra-car/web:build:  We detected multiple lockfiles and selected the directory of C:\Dev\compra-car\pnpm-lock.yaml as the root directory.
+@compra-car/web:build:  To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+@compra-car/web:build:    See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+@compra-car/web:build:  Detected additional lockfiles: 
+@compra-car/web:build:    * C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\pnpm-lock.yaml
+@compra-car/web:build: 
+@compra-car/web:build:    ▲ Next.js 15.5.20
+@compra-car/web:build:    - Experiments (use with caution):
+@compra-car/web:build:      · serverActions
+@compra-car/web:build:      · middlewareClientMaxBodySize: "64mb"
+@compra-car/web:build: 
+@compra-car/web:build:    Creating an optimized production build ...
+@compra-car/web:build: <w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (106kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+@compra-car/web:build: <w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (253kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+@compra-car/web:build:  ✓ Compiled successfully in 43s
+@compra-car/web:build:    Linting and checking validity of types ...
+@compra-car/web:build:    Collecting page data ...
+@compra-car/web:build:    Generating static pages (0/52) ...
+@compra-car/web:build:    Generating static pages (13/52) 
+@compra-car/web:build:    Generating static pages (26/52) 
+@compra-car/web:build:    Generating static pages (39/52) 
+@compra-car/web:build:  ✓ Generating static pages (52/52)
+@compra-car/web:build:    Finalizing page optimization ...
+@compra-car/web:build:    Collecting build traces ...
+@compra-car/web:build: 
+@compra-car/web:build: Route (app)                                 Size  First Load JS
+@compra-car/web:build: ┌ ƒ /                                      185 B         105 kB
+@compra-car/web:build: ├ ○ /_not-found                            995 B         103 kB
+@compra-car/web:build: ├ ƒ /admin                                 184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/agents                        20.2 kB         136 kB
+@compra-car/web:build: ├ ƒ /admin/agents/brands                   777 B         106 kB
+@compra-car/web:build: ├ ƒ /admin/agents/brands/[id]              187 B         116 kB
+@compra-car/web:build: ├ ƒ /admin/agents/findings/[id]            187 B         116 kB
+@compra-car/web:build: ├ ƒ /admin/agents/flight-control         11.2 kB         122 kB
+@compra-car/web:build: ├ ƒ /admin/agents/inbox                  1.68 kB         107 kB
+@compra-car/web:build: ├ ƒ /admin/agents/review-detail/[id]       184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/agents/runs/[id]                187 B         116 kB
+@compra-car/web:build: ├ ƒ /admin/agents/spec-catalog-options     184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/agents/spec-source-validity     184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/chat                            184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/comparar-especificacoes         132 B         115 kB
+@compra-car/web:build: ├ ƒ /admin/comparar-modelos                130 B         112 kB
+@compra-car/web:build: ├ ƒ /admin/imports                         165 B         105 kB
+@compra-car/web:build: ├ ƒ /admin/imports/[batchId]               185 B         105 kB
+@compra-car/web:build: ├ ƒ /admin/imports/[batchId]/add         3.04 kB         105 kB
+@compra-car/web:build: ├ ƒ /admin/imports/new                    3.3 kB         105 kB
+@compra-car/web:build: ├ ƒ /admin/imports/structured-policies   7.53 kB         115 kB
+@compra-car/web:build: ├ ƒ /admin/news                            174 B         111 kB
+@compra-car/web:build: ├ ƒ /admin/prices                        1.86 kB         121 kB
+@compra-car/web:build: ├ ƒ /admin/prices/input                  5.92 kB         116 kB
+@compra-car/web:build: ├ ƒ /admin/prices/list                   4.47 kB         112 kB
+@compra-car/web:build: ├ ƒ /admin/prices/offers                   177 B         109 kB
+@compra-car/web:build: ├ ƒ /admin/prices/policies/current       5.07 kB         125 kB
+@compra-car/web:build: ├ ƒ /admin/prices/policies/input         12.3 kB         149 kB
+@compra-car/web:build: ├ ƒ /admin/products                      5.87 kB         121 kB
+@compra-car/web:build: ├ ƒ /admin/products/[id]/duplicate        2.6 kB         118 kB
+@compra-car/web:build: ├ ƒ /admin/products/[id]/edit            2.61 kB         118 kB
+@compra-car/web:build: ├ ƒ /admin/products/[id]/specs            4.3 kB         115 kB
+@compra-car/web:build: ├ ƒ /admin/products/identities             441 B         117 kB
+@compra-car/web:build: ├ ƒ /admin/products/new                    184 B         102 kB
+@compra-car/web:build: ├ ƒ /admin/users                         4.24 kB         110 kB
+@compra-car/web:build: ├ ƒ /admin/ver-ficha-tecnica             1.86 kB         112 kB
+@compra-car/web:build: ├ ƒ /admin/ver-ficha-tecnica/modelo       2.5 kB         113 kB
+@compra-car/web:build: ├ ƒ /api/admin/agents/mmv-resolution       184 B         102 kB
+@compra-car/web:build: ├ ƒ /api/admin/identities                  184 B         102 kB
+@compra-car/web:build: ├ ƒ /api/health                            184 B         102 kB
+@compra-car/web:build: ├ ƒ /auth/callback                         184 B         102 kB
+@compra-car/web:build: ├ ƒ /auth/callback/invite                  184 B         102 kB
+@compra-car/web:build: ├ ƒ /auth/callback/recovery                184 B         102 kB
+@compra-car/web:build: ├ ƒ /auth/invite                         2.92 kB         108 kB
+@compra-car/web:build: ├ ƒ /auth/invite/confirm                   185 B         105 kB
+@compra-car/web:build: ├ ƒ /auth/recovery                       1.06 kB         106 kB
+@compra-car/web:build: ├ ƒ /auth/recovery/confirm                 185 B         105 kB
+@compra-car/web:build: ├ ƒ /comparar                            3.58 kB         114 kB
+@compra-car/web:build: ├ ƒ /comparar-especificacoes               132 B         115 kB
+@compra-car/web:build: ├ ƒ /comparar-modelos                      130 B         112 kB
+@compra-car/web:build: ├ ƒ /comparar/pdf                          184 B         102 kB
+@compra-car/web:build: ├ ƒ /conta/perfil                          494 B         102 kB
+@compra-car/web:build: ├ ƒ /conta/plano                           184 B         102 kB
+@compra-car/web:build: ├ ƒ /conta/trocar-senha                    185 B         105 kB
+@compra-car/web:build: ├ ƒ /conta/upgrade                         494 B         102 kB
+@compra-car/web:build: ├ ƒ /escolher-veiculos                     184 B         102 kB
+@compra-car/web:build: ├ ƒ /fichas-tecnicas                     1.86 kB         112 kB
+@compra-car/web:build: ├ ƒ /fichas-tecnicas/modelo               2.5 kB         113 kB
+@compra-car/web:build: ├ ○ /forgot-password                      1.1 kB         106 kB
+@compra-car/web:build: ├ ○ /icon.png                                0 B            0 B
+@compra-car/web:build: ├ ƒ /invite-requests                     1.04 kB         103 kB
+@compra-car/web:build: ├ ƒ /login                                 185 B         105 kB
+@compra-car/web:build: ├ ○ /manifest.webmanifest                  184 B         102 kB
+@compra-car/web:build: └ ƒ /ver-modelo                            184 B         102 kB
+@compra-car/web:build: + First Load JS shared by all             102 kB
+@compra-car/web:build:   ├ chunks/3177-b1a439421d6d9dd9.js      45.7 kB
+@compra-car/web:build:   ├ chunks/567e3fde-4535a0b846b714d7.js  54.2 kB
+@compra-car/web:build:   └ other shared chunks (total)             2 kB
+@compra-car/web:build: 
+@compra-car/web:build: 
+@compra-car/web:build: ƒ Middleware                             92.5 kB
+@compra-car/web:build: 
+@compra-car/web:build: ○  (Static)   prerendered as static content
+@compra-car/web:build: ƒ  (Dynamic)  server-rendered on demand
+@compra-car/web:build: 
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    3m54.896s 
+

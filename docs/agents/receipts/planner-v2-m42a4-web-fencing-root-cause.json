@@ -1,0 +1,15 @@
+{
+  "version": "M44_WEB_FENCING_ROOT_CAUSE_V1",
+  "sourceSha": "742e3102c79d61617cdf84707a50bdee92cc09c5",
+  "isolated": true,
+  "qaConnections": 0,
+  "authStatus": 200,
+  "profileStatus": 200,
+  "grantStatus": 200,
+  "productsReadStatus": 200,
+  "factMutationStatus": 400,
+  "code": "PLANNER_AUTHORITY_STALE",
+  "cause": "Administrative client bypassed shared authority headers",
+  "fixSha": "0fadafb95c140008a686fd63ff90e8360d4eba71",
+  "logSha256": "2d13785f0c13d1810a439e0b8db8e8ec19e571e70bd7100fe30712aa85f40996"
+}

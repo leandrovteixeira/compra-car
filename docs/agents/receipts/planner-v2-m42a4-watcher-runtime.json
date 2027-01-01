@@ -1,0 +1,78 @@
+{
+  "version": "M44_WATCHER_SETTLEMENT_RUNTIME_V1",
+  "sourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "workerImageId": "sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+  "watcher": {
+    "jobId": "bbe495df-a0d4-4854-ad51-2ae6a1c94620",
+    "state": "COMPLETED",
+    "reason": "VERIFIED_NO_ACTIONABLE_EVENT",
+    "details": {
+      "runId": "568031c7-3594-458e-afe1-d0c165706c55",
+      "events": 0,
+      "attempts": 1,
+      "actualUsd": 0.000072,
+      "maximumUsd": 0.002084,
+      "requestHash": "9ea75e7acba2290ce5ab04425891894e2bec6ec3bb60387050b1e4aa5ee54af5",
+      "reservationId": "ae7ecc80-fdef-4581-97e1-9b3668ef1668",
+      "rejectedClaims": 0,
+      "workerCapability": "WATCHER_FLIGHT_V1"
+    }
+  },
+  "financial": {
+    "sends": 1,
+    "actualUsd": 0.000072,
+    "jobStatus": "COMPLETED",
+    "reservationState": "COMPLETED"
+  },
+  "drain": {
+    "epoch": 4,
+    "protocol": "PLANNER_AUTHORITY_V1",
+    "revision": 4,
+    "authority": "DRAINING"
+  },
+  "fixtureProviderCalls": [
+    {
+      "calls": 1,
+      "requestHash": "9ea75e7acba2290ce5ab04425891894e2bec6ec3bb60387050b1e4aa5ee54af5",
+      "clientRequestId": "bbe495df-a0d4-4854-ad51-2ae6a1c94620"
+    }
+  ],
+  "externalProviderCalls": 0,
+  "providerUsage": "SIMULATED_LOCAL_HTTP_PROVIDER",
+  "intake": {
+    "version": "M44_INTAKE_PROCESSES_V1",
+    "imageIds": [
+      {
+        "entrypoint": "watcher-scheduler-cli.ts",
+        "imageId": "sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21"
+      },
+      {
+        "entrypoint": "watcher-schedule-consumer-cli.ts",
+        "imageId": "sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4"
+      },
+      {
+        "entrypoint": "watcher-ai-automation-cli.ts",
+        "imageId": "sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158"
+      }
+    ],
+    "authority": "V2/3_ISOLATED",
+    "freshArticle": true,
+    "before": {
+      "jobs": 0,
+      "agentJobs": 23,
+      "completed": 0,
+      "revisions": 0
+    },
+    "after": {
+      "jobs": 1,
+      "agentJobs": 23,
+      "completed": 1,
+      "revisions": 1
+    },
+    "scheduler": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":1,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:30:07.262084+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "replay": "{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":0,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-02T04:29:56.22508+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T22:30:07.262084+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T22:29:56.22508+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"INTEGRATED_GLOBAL_FLIGHT_PREFLIGHT\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "consumer": "{\"status\":\"PASS\",\"jobId\":\"250a5fcc-1615-4620-b987-ef309f44af49\",\"received\":1,\"receipt\":\"0d617346-994c-4d5a-a936-e911eee8202b\"}\n{\"status\":\"DRAINED\",\"processed\":1,\"maximumJobs\":4,\"providerCalls\":0}",
+    "ai": "{\"status\":\"PAUSED\",\"authority\":\"V2\",\"epoch\":3,\"aiCalls\":0,\"executionOwner\":\"WATCHER_FLIGHT_V1_EXISTING_WORKER\"}",
+    "limitation": "Actual entrypoints/PostgREST/parser/persistence. RSS DNS/TLS transport is explicitly simulated; no production TLS certification is inferred."
+  }
+}

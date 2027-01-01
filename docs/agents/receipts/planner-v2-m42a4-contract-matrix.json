@@ -1,0 +1,199 @@
+{
+  "version": "M44_FINAL_OPERATIONAL_CERTIFICATION_V1",
+  "candidateSourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "scope": "DISPOSABLE_ISOLATION_ONLY_QA_READ_ONLY",
+  "matrix": [
+    {
+      "capability": "ENTITY_SOURCE_RESEARCH@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "8cd99096-3bf8-4466-b199-c1e0557ea1a1",
+        "4c0f0612-b939-46cc-82e9-7e4c863bfb0b",
+        "ddd7374e-fae6-403f-9f7b-3eee925f57a3",
+        "d86114c2-be05-4cb1-b03b-b968d3ff8d2c",
+        "00c75ed3-19e1-4b22-bbe0-0c8c9882523d",
+        "390c6411-e2b1-4558-b523-db0bc997fe1e",
+        "a64bc8d5-727e-4904-b45b-08330ee7c0f3",
+        "ba122a2e-7f04-480e-92ce-b5935ff7cc6f",
+        "44b95329-bc13-4e7e-94a5-d5430ba784fc",
+        "1644e036-7e9f-43fe-8b0b-d085c40c7e6d",
+        "2399a4df-815a-4eda-b92c-efde455550d7",
+        "14a5d224-fd0c-4168-a9cf-ac6db5bac99b",
+        "31dc6103-fc28-4d59-8b16-a3ed539daa13",
+        "ea6c70d4-bf22-4391-bbd8-1cb805c8de74",
+        "cb179485-e876-472f-ae8c-8ec40fa6efd5",
+        "ad8956c8-218f-46f9-9cea-ea42eaf15e1c",
+        "4c3c3480-0a25-42fe-8931-9c678be387cb",
+        "8b327ae9-3595-44ef-81e7-920ae877efa1",
+        "017a3070-aaac-46cc-b8d0-f4e707849e8e",
+        "31e85772-0568-4d95-9385-3250c0047ad9",
+        "e111765a-68dd-447f-aeb1-330c94e2521e",
+        "cc1883fa-1f22-423f-9928-3d088e3d70bd",
+        "1adf76fd-c834-4397-9f3e-d12ac4883fa5",
+        "04e06716-2d6b-485f-a694-df0eb02a1f15",
+        "c4fc5777-4831-4c1a-9940-90095a4aacf2",
+        "3d0efc32-28cf-4dea-b2b3-9e8e858817d8",
+        "1fff5586-ddef-4c86-91ef-a45911297be0",
+        "c98e8307-d6d6-4781-abfa-1b7076114612"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-brand@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "b19d1892-9781-46f8-9f4a-53c954961301"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "8a83f6fb-a60c-4fd0-b8ef-85e05e070773"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-my@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "b2296852-c611-4bfc-841d-d7ed6f29a8aa"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-fipe@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "edfeb8e1-a3e3-4612-989c-fc80d414fd93",
+        "e038fdac-f162-4df4-b944-8ed224203647",
+        "7f232a73-0ab6-492a-b1ef-ca07b47f0d74",
+        "33037a7c-930f-4a56-bf19-7312c5d76f18",
+        "20b7ccf5-2e2d-4660-9031-2a6f09a331b1",
+        "6e9b92bd-610a-4cb8-b074-57269502357a",
+        "53d91d42-5456-427a-a23b-6108776350b6"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-price@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "3df33d63-c152-4202-b5b4-90f5c2d2c449",
+        "3de2386d-a63a-46a1-a9d9-e99a2e3f1e14",
+        "01f11ac6-8c4d-4c9f-9397-ffb37b2c39bb",
+        "e90ce2d6-4d5b-49cf-a857-f62f4dce15bf"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "39c315b1-26ad-4503-bcd9-f4c74642337a",
+        "c10fa532-d09e-4830-92f1-c9fbcb97479c"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "executor": "EXISTING_WORKER",
+      "jobIds": [
+        "563324b9-2ca3-4bda-8089-fd42e41d785d",
+        "bafbd6ac-1239-48b9-9aef-9f0ff1922b3d",
+        "ee335563-f6cf-40f8-8740-0f6ae1337ff8",
+        "842f039a-d24e-48c7-90fc-b535152a09a3"
+      ],
+      "verifiedOutcomes": true,
+      "status": "PASS"
+    },
+    {
+      "capability": "EXISTING_DOMAIN_REVIEW@ACTIONABLE_REVIEW_V1",
+      "executor": "EXISTING_WEB_REPOSITORY",
+      "findingId": "ee46e3fc-f541-4f4d-98db-18657b45847b",
+      "decision": "REJECT",
+      "backendGate": {
+        "agent": "PRODUCT_YEAR",
+        "brand": "GWM",
+        "reason": "SCOPED_MODEL_YEAR_PROPOSAL",
+        "status": "READY",
+        "actions": [
+          "ACCEPT",
+          "REJECT"
+        ],
+        "recovery": null,
+        "revision": "ACTIONABLE_REVIEW_V1"
+      },
+      "status": "PASS"
+    }
+  ],
+  "currentFrame": {
+    "phase": "COMPLETE",
+    "frameId": "ce736dc1-95a8-4443-8ea5-c9a96141bc1b",
+    "pending": 0,
+    "version": "M44_CURRENT_LEDGER_FRAME_OPERATIONAL_V1",
+    "authority": {
+      "epoch": 2,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 2,
+      "authority": "V2",
+      "singleton": true,
+      "changed_at": "2027-01-01T16:40:06.457475+00:00"
+    },
+    "capturedAt": "2027-01-01T22:43:11.081391+00:00",
+    "currentRows": 92,
+    "currentReady": 0,
+    "qaConnections": 0,
+    "historicalReady": 9
+  },
+  "financial": {
+    "paidInvestigations": 9,
+    "simulatedMeasuredUsd": 0.000648,
+    "paidRequestHashesUnique": 9,
+    "watcherSimulatedMeasuredUsd": 0.000072,
+    "externalProviderCalls": 0,
+    "qaV2Sends": 0
+  },
+  "rollback": {
+    "epochs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "migrations": 13,
+    "realV1Planner": "REAL_CAPTURED_QA_ROOTS_NO_STUB",
+    "allFiveServices": true,
+    "financialHistoryUnchanged": true
+  },
+  "guardAsset": {
+    "driftRejected": true,
+    "staleEpochRejected": true,
+    "serviceRoleRejected": true,
+    "qaExecuted": false
+  },
+  "gates": {
+    "C1": "PASS_ISOLATED",
+    "C2": "PASS_ISOLATED_AND_QA_READ_ONLY",
+    "C3": "PASS_ISOLATED",
+    "C4": "PASS_ISOLATED",
+    "C5": "FUNCTIONAL_CI_PASS_FORMAT_DEBT_DOCUMENTED"
+  },
+  "cutoverExecuted": false,
+  "qaAuthority": "V1/epoch1",
+  "limitations": [
+    "Manufacturer/Parallelum/OpenAI transports are explicit local fixtures on an internal Docker network.",
+    "Financial settlement uses simulated measured provider usage, not an external paid invoice.",
+    "QA candidate migrations, images and activation asset have not been deployed or applied.",
+    "Historical fixture projections are retained; only the current ledger frame is operational."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": "M44_NATIVE_HANDOFF_SQL_V1",
+  "isolated": true,
+  "receipt": {
+    "jobs": 0,
+    "proof": {
+      "goals": [
+        "PRICE_RESEARCH"
+      ],
+      "purpose": "INVESTIGATION_NOT_APPLICATION",
+      "verdict": "VERIFIED",
+      "version": "PLANNER_EVIDENCE_V1",
+      "verifier": "BOUNDED_OFFICIAL_INVESTIGATION_V1",
+      "authority": "OFFICIAL",
+      "entityKey": "[\"BR\",\"GWM\",\"PRODUCT\",\"991173\"]",
+      "reference": "official-request:0e11794581ea0941cdd94c3ec1ab1ec882c0ff4fd2c507cf5561fbe6abdf63ac",
+      "validFrom": "2027-01-01T22:15:40.116081+00:00",
+      "capability": "existing-price@V1",
+      "validUntil": "2027-01-08T22:15:40.116081+00:00",
+      "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semanticRevision": "EXECUTION:native-probe:8afb786e-f8d6-481b-996b-d14cdd710ecf:0e11794581ea0941cdd94c3ec1ab1ec882c0ff4fd2c507cf5561fbe6abdf63ac",
+      "applicableModelYears": null,
+      "applicationAuthorized": false,
+      "validatedFactsRevision": "native-probe-facts"
+    },
+    "state": "REQUEST_READY",
+    "reason": "BOUNDED_OFFICIAL_INVESTIGATION_VERIFIED",
+    "candidateHash": "0e11794581ea0941cdd94c3ec1ab1ec882c0ff4fd2c507cf5561fbe6abdf63ac",
+    "capabilityAfterInspection": "ENTITY_SOURCE_RESEARCH@V1"
+  },
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "limitation": "Canonical rows and source candidate are explicit fixtures; native scope selection and official request verifier are real SQL. No executor claim is asserted by this receipt."
+}

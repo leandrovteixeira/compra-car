@@ -1,0 +1,74 @@
+{
+  "version": "M44_FAILURE_TRACEABILITY_V1",
+  "entries": [
+    {
+      "original": ".tmp-m42a4-worker-02997-build.log",
+      "path": "planner-v2-m42a4-failure-build-server-boundary.txt",
+      "originalSha256": "fb3f8d1b4c3b11b86f674102e4d88352f8f37d69e59dc3a70032e11485091cbd",
+      "sha256": "2ece4f72c228e9107e8ef83debcda63125b6edaa0e6d345458e11c15ea2c6639",
+      "classification": "REAL_DEFECT_FIXED_SERVER_ONLY_EXPORT",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-full-sql-12b.log",
+      "path": "planner-v2-m42a4-failure-fixture-heartbeat-expiry.txt",
+      "originalSha256": "630d3b06439cade72fcaa18e162521b282c737f1bada88f8288a91809119331e",
+      "sha256": "46b20ccf575ff99192155a0414500c0b9d28969d93faf0924f4fd2c7de0d0328",
+      "classification": "FIXTURE_LIVE_HEARTBEAT_REQUIRED_EACH_CASE_CONTRACT_UNCHANGED",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-native-runtime-10.log",
+      "path": "planner-v2-m42a4-failure-fixture-schema-notices.txt",
+      "originalSha256": "855cdea1483f7140b241a9b6dcd2ef631dae21998dc37e79a012e50596c03546",
+      "sha256": "07af901c59fbcf47ad3634d62a65e95871d189aaf2d9d399b5ffe6a4ecf13a7f",
+      "classification": "FIXTURE_IDENTITY_DDL_DIAGNOSTIC",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-native-runtime-11.log",
+      "path": "planner-v2-m42a4-failure-fixture-identity-not-null.txt",
+      "originalSha256": "44025035516de38a83e9872e8ac25354c188fb69726143c7448139a01570759b",
+      "sha256": "cf3d0ebd8ffe4cafed0a566bd752e3faa9a5800236d0cf77cbe66ec4f7df3c30",
+      "classification": "FIXTURE_RESTORED_CAPTURED_NOT_NULL_IDENTITY_CONSTRAINTS",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-native-runtime-12.log",
+      "path": "planner-v2-m42a4-failure-controlled-native-abort.txt",
+      "originalSha256": "c7b3dcc7fab6e7485094bac1fc779521a4186a6c196dbb532c27ce3c112689bd",
+      "sha256": "047f8c50261a4d460aeaeceda461f03e4151fca6f794b56ef194c2bc927ca8b2",
+      "classification": "CONTROLLED_ABORT_AFTER_ZERO_PENDING_RESERVATIONS",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-runtime-epochs-135b.log",
+      "path": "planner-v2-m42a4-failure-fixture-budget-contention.txt",
+      "originalSha256": "8d4705468c550224cb197d9026fa65bdfdfc04bc024f2a06590ea35567ab909b",
+      "sha256": "ec9d34d925a62fffb27adc99b359e6f2763cfb1dd017ed3d5ec509e7b1494a64",
+      "classification": "EXACT_NOWAIT_REFUSAL_PRESERVED_TRANSACTION_ROLLED_BACK",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    },
+    {
+      "original": ".tmp-m42a4-certified-format.log",
+      "path": "planner-v2-m42a4-failure-workspace-eol-format.txt",
+      "originalSha256": "76c3e98ee16a9c43bf2df141d4118f68ae8c5f0b47ad6d7c34136063fbd6b7e2",
+      "sha256": "852e32afdd78e60bf64990518351aa56f88f713e2286b85a73f3e61f295dd7ee",
+      "classification": "WORKSPACE_LINE_ENDINGS_FIXED_NO_RULE_CHANGE",
+      "status": "CLOSED_BY_FINAL_ISOLATED_OR_CI_EVIDENCE"
+    }
+  ],
+  "finalEvidence": [
+    "planner-v2-m42a4-native-runtime.json",
+    "planner-v2-m42a4-current-frame-runtime.json",
+    "planner-v2-m42a4-runtime.json",
+    "planner-v2-m42a4-ci.json"
+  ],
+  "preservedOlderNativeFailures": [
+    "planner-v2-m42a4-native-runtime-fipe-readonly-failure.json",
+    "planner-v2-m42a4-native-runtime-monitor-readonly-failure.json",
+    "planner-v2-m42a4-native-runtime-canonical-brand-failure.json"
+  ],
+  "controlledAbortExplanation": "Run 12 observation omitted the brand field. The disposable PostgreSQL was stopped only after confirming no PENDING reservation; cleanup retained the failure log. Final run 13 includes brand and uses current-frame proof; no historical row was deleted.",
+  "historicalProjections": "The final fixture retains nine READY projections outside the active frame. The operational frame has zero READY. No assertion or canonical state was changed to hide these rows."
+}

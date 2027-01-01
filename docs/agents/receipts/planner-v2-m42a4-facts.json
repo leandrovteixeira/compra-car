@@ -1,0 +1,21 @@
+{
+  "version": "M42A3_FACT_BOUNDARIES_V1",
+  "isolated": true,
+  "tests": [
+    "V1/1: authorized canonical fact, physically closed operational gate",
+    "service_role source claim and release with observed ACL plus minimal column grants",
+    "DRAINING/2: authorized canonical fact, physically closed operational gate",
+    "service_role source claim and release with observed ACL plus minimal column grants",
+    "V2/3: authorized canonical fact, physically closed operational gate",
+    "service_role source claim and release with observed ACL plus minimal column grants",
+    "DRAINING/4: authorized canonical fact, physically closed operational gate",
+    "service_role source claim and release with observed ACL plus minimal column grants",
+    "V1/5: authorized canonical fact, physically closed operational gate",
+    "service_role source claim and release with observed ACL plus minimal column grants"
+  ],
+  "passed": 10,
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "transitionFixture": true,
+  "limitation": "Does not certify five service binaries or the release-management CAS."
+}

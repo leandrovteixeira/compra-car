@@ -1,0 +1,9 @@
+{
+  "version": "M44_READONLY_EXECUTION_TOKEN_SQL_V1",
+  "qaGuardUnchanged": true,
+  "staleReadOnlyTokenRejected": true,
+  "authorizationPredicateUnchanged": true,
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "limitation": "DDL assertion; positive PostgREST/Worker execution is certified separately."
+}

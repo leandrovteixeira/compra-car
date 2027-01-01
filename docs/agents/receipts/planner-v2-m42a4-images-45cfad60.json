@@ -1,0 +1,96 @@
+{
+  "version": "M44_CANDIDATE_IMAGES_V4",
+  "sourceSha": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+  "published": false,
+  "certification": "NO_GO_PENDING_NINE_NATIVE_EXECUTORS_AND_FIVE_SERVICE_ROLLBACK",
+  "services": [
+    {
+      "service": "web",
+      "image": "bootsy-m42a4-web:45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "id": "sha256:aa00db6845897c8570abe9021fde21adc48088ecc3c0b71942b29796f7557779",
+      "revision": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "isolation": {
+        "node": "v22.24.0",
+        "localReportsAbsent": true,
+        "strict": true
+      }
+    },
+    {
+      "service": "worker",
+      "image": "bootsy-m42a4-worker:45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "id": "sha256:f361c1fe36d0295b7ce5a8250118ff65246fbfed4dcf13a90bcca40fb0ad375a",
+      "revision": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "isolation": {
+        "node": "v22.24.0",
+        "localReportsAbsent": true,
+        "strict": true
+      }
+    },
+    {
+      "service": "scheduler",
+      "image": "bootsy-m42a4-scheduler:45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "id": "sha256:5789675ad91d5b01bae938ce928de0a9198acfc525d3144f9dc67022cc65060c",
+      "revision": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "isolation": {
+        "node": "v22.24.0",
+        "localReportsAbsent": true,
+        "strict": true
+      }
+    },
+    {
+      "service": "consumer",
+      "image": "bootsy-m42a4-consumer:45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "id": "sha256:fd1a61b4e064e3ca17af864adc7fca1f0b5ceeccaa22680198af2f9f40a09ea6",
+      "revision": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "isolation": {
+        "node": "v22.24.0",
+        "localReportsAbsent": true,
+        "strict": true
+      }
+    },
+    {
+      "service": "ai-worker",
+      "image": "bootsy-m42a4-ai-worker:45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "id": "sha256:0adc3a64dfe2a64ee8eeda6ac57d7556ec71d62792b34751730cd771f19a129e",
+      "revision": "45cfad6074bef96531dac213c2056c6b7004ae1a",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "isolation": {
+        "node": "v22.24.0",
+        "localReportsAbsent": true,
+        "strict": true
+      }
+    }
+  ],
+  "limitation": "Local candidates. Labels, runtime version and filesystem exclusion are verified; inventory is not full operational certification."
+}

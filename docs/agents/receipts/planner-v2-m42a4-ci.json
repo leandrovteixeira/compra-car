@@ -1,0 +1,94 @@
+{
+  "version": "M44_FINAL_CI_V1",
+  "candidateSourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "commands": {
+    "lint": {
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "tasks": 9
+    },
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "tasks": 9
+    },
+    "test": {
+      "command": "pnpm test -- --maxWorkers=2",
+      "exitCode": 0,
+      "passed": 3981,
+      "skipped": 19,
+      "historicalSkipsUnchanged": true
+    },
+    "build": {
+      "command": "pnpm build",
+      "exitCode": 0
+    },
+    "format": {
+      "command": "pnpm format:check",
+      "exitCode": 1,
+      "result": "ACCEPTED_HISTORICAL_DEBT",
+      "historical": 362,
+      "newFailures": 0,
+      "changedHistorical": 0
+    },
+    "sql": {
+      "command": "M42A4_CERTIFICATION=1 tsx scripts/agents/planner-v2-m42a-postgres-test.ts",
+      "exitCode": 0,
+      "regressions": 20,
+      "executionFinancialCases": 40,
+      "myProducerCases": 20,
+      "factGroups": 10,
+      "outcomeCases": 11,
+      "scopeCasesInNativeFixture": 8,
+      "identityCases": 7,
+      "fipeContextCases": 3,
+      "canonicalBrandCases": 7
+    }
+  },
+  "artifacts": {
+    "lint": {
+      "path": "planner-v2-m42a4-ci-lint.txt",
+      "originalLog": ".tmp-m42a4-delivery-lint.log",
+      "originalSha256": "02219340d248ada83fbf647b35be1f8e16d2c7fa8755be0f99e99ed3ff2637ea",
+      "sha256": "38fb9b69d01105af751fab16fd2da919f0cdcc720b915729d5a65d28b3d9abc1"
+    },
+    "typecheck": {
+      "path": "planner-v2-m42a4-ci-typecheck.txt",
+      "originalLog": ".tmp-m42a4-delivery-typecheck.log",
+      "originalSha256": "5ccf4ab316468d681d388b034ea7d9d749c824432256b1ffb92583f3fe95e0d6",
+      "sha256": "1b5439bd9298f7d725ffd82601aaad30ff6cec947fdb75001156401dc2b1f0c0"
+    },
+    "test": {
+      "path": "planner-v2-m42a4-ci-test.txt",
+      "originalLog": ".tmp-m42a4-certified-test.log",
+      "originalSha256": "8b3db1bd138377991ec426e7da903c20569dd4911190dfdc419e8f271a43aefa",
+      "sha256": "3f3e0ef1228ed99367bb7d5cf29d1c41c801c468e1000c9defcd59baca7639f2"
+    },
+    "build": {
+      "path": "planner-v2-m42a4-ci-build.txt",
+      "originalLog": ".tmp-m42a4-certified-build.log",
+      "originalSha256": "f5f046c4eb91f8eea816d038fd08a1c49a1050c9e4dcfb86c00e87ca28389c1e",
+      "sha256": "ee0c9d06167f924c3491eaab6cad1d1f19dc00696288cccd8a888bcd4c8a917d"
+    },
+    "format": {
+      "path": "planner-v2-m42a4-ci-format.txt",
+      "originalLog": ".tmp-m42a4-delivery-format.log",
+      "originalSha256": "1ac8c27502f0a97cca890465ebedfac2e4f49872b8ec0723d802e1b16e9e072f",
+      "sha256": "99ffa1aec8b12d2c357312b63375226ed5efee5c40255d77471713525585294f"
+    },
+    "sql": {
+      "path": "planner-v2-m42a4-ci-sql.txt",
+      "originalLog": ".tmp-m42a4-full-sql-13.log",
+      "originalSha256": "e8e23302c3f7060fcb39350884b8e9278acb2efd23218202358bf0271851c8f7",
+      "sha256": "d4a7db25da2cc307a409c88b6f52daeedee6d82a8db4d0764da054c2497f75dd"
+    }
+  },
+  "operationalReceipts": [
+    "planner-v2-m42a4-native-runtime.json",
+    "planner-v2-m42a4-runtime.json",
+    "planner-v2-m42a4-release-asset.json"
+  ],
+  "testConfiguration": "Two test workers to avoid historical CPU contention; no assertions/timeouts/tests removed or weakened.",
+  "qaMutations": 0,
+  "externalPaidCalls": 0
+}

@@ -1,0 +1,12 @@
+{
+  "version": "M44_HANDOFFS_READ_ONLY_V1",
+  "queryType": "SELECT_ONLY",
+  "result": {
+    "hash": "7cc5a3780b73acda08aa820cca9716a2",
+    "total": 7,
+    "enabled": 0,
+    "disabled": 7,
+    "capturedAt": "2027-01-01T18:12:48.655463+00:00"
+  },
+  "hashMethod": "md5(string_agg(to_jsonb(row)::text, empty ORDER BY id)); not compared with differently serialized historical hashes"
+}

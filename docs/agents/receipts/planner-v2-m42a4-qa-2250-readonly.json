@@ -1,0 +1,49 @@
+{
+  "version": "M44_FINAL_QA_READ_ONLY_V1",
+  "cycle": {
+    "id": "8fcddb89-e147-4bbc-8b9e-b4f284dbb9dd",
+    "phase": "COMPLETE",
+    "next_at": "2027-01-01T22:54:24.289953+00:00",
+    "singleton": true,
+    "error_code": null,
+    "started_at": "2027-01-01T22:45:45.649884+00:00",
+    "updated_at": "2027-01-01T22:49:24.289953+00:00",
+    "lease_until": "2027-01-01T22:50:54.289952+00:00",
+    "worker_boot": "2027-01-01T00:33:01.599+00:00",
+    "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+  },
+  "roots": 96,
+  "leases": 0,
+  "unknown": 16,
+  "bindings": 0,
+  "authority": {
+    "epoch": 1,
+    "protocol": "PLANNER_AUTHORITY_V1",
+    "revision": 1,
+    "authority": "V1",
+    "singleton": true,
+    "changed_at": "2026-12-31T19:01:22.417871+00:00"
+  },
+  "rootDrift": 0,
+  "capturedAt": "2027-01-01T22:50:00.206023+00:00",
+  "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+  "obligations": 599,
+  "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+  "reservations": 88,
+  "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+  "pendingEvents": 0,
+  "policyVersion": 701,
+  "projectionDrift": 0,
+  "dispatchReceipts": 0,
+  "guardAndHandoffs": {
+    "handoffs": {
+      "hash": "7cc5a3780b73acda08aa820cca9716a2",
+      "total": 7,
+      "enabled": 0,
+      "disabled": 7
+    },
+    "guardHash": "aa2550aa103ddfb5b358548255ba07f4",
+    "capturedAt": "2027-01-01T22:50:03.463656+00:00"
+  },
+  "mutationsPerformed": 0
+}

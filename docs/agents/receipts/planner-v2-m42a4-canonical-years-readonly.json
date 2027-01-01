@@ -1,0 +1,58 @@
+{
+  "years": [
+    {
+      "id": "f6a98ded-1894-42a6-bb77-7e47e0a414bd",
+      "mmv_id": "14964f81-910d-4aa6-95af-1e6db5d059f7",
+      "status": "ACTIVE",
+      "confidence": 0.95,
+      "created_at": "2026-10-06T20:59:05.384548+00:00",
+      "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+      "model_year": 2027,
+      "updated_at": "2026-10-06T20:59:05.384548+00:00",
+      "production_year": 2026,
+      "source_finding_id": "21e0f89e-42d1-423a-b104-7bd00ef9df7a",
+      "last_confirmed_finding_id": "21e0f89e-42d1-423a-b104-7bd00ef9df7a"
+    },
+    {
+      "id": "cf466b02-13c0-46a1-a26c-546f2a6855ce",
+      "mmv_id": "3c84ec04-4401-4b8f-83d0-e6eefb63f718",
+      "status": "ACTIVE",
+      "confidence": 0.95,
+      "created_at": "2026-12-29T20:43:40.669673+00:00",
+      "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+      "model_year": 2027,
+      "updated_at": "2026-12-29T20:43:40.669673+00:00",
+      "production_year": null,
+      "source_finding_id": "9318c37b-35f1-4bc9-9728-47de75a5db32",
+      "last_confirmed_finding_id": "9318c37b-35f1-4bc9-9728-47de75a5db32"
+    },
+    {
+      "id": "eddcd980-2b03-4fe6-b3f6-8ad46474c7b4",
+      "mmv_id": "9670764e-ea37-46e0-a24d-9d20da73d9f9",
+      "status": "ACTIVE",
+      "confidence": 0.95,
+      "created_at": "2026-10-06T20:58:26.162568+00:00",
+      "created_by": "ec3c98e1-7f24-4710-9dbb-58872cee44dd",
+      "model_year": 2027,
+      "updated_at": "2026-10-06T20:58:26.162568+00:00",
+      "production_year": 2026,
+      "source_finding_id": "b69aa64b-0e67-482a-a4e7-c01c2cb7b4e6",
+      "last_confirmed_finding_id": "b69aa64b-0e67-482a-a4e7-c01c2cb7b4e6"
+    },
+    {
+      "id": "b761d22f-063a-4927-98df-c4468e824826",
+      "mmv_id": "eb4d8989-b144-47d7-88e6-1a22333becf1",
+      "status": "ACTIVE",
+      "confidence": null,
+      "created_at": "2026-12-14T18:56:20.938462+00:00",
+      "created_by": null,
+      "model_year": 2027,
+      "updated_at": "2026-12-14T18:56:20.938462+00:00",
+      "production_year": 2026,
+      "source_finding_id": "eba8cea6-62a1-4fae-9cf3-eaa4d5bcebe8",
+      "last_confirmed_finding_id": "eba8cea6-62a1-4fae-9cf3-eaa4d5bcebe8"
+    }
+  ],
+  "version": "M44_SELECTED_CANONICAL_MY_READ_ONLY_V1",
+  "capturedAt": "2027-01-01T19:02:41.284871+00:00"
+}

@@ -1,0 +1,68 @@
+.                                        |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+node.exe : C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-runtime-test.ts:28
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Dev\compra-c...time-test.ts:28:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+        : reject(Error(err.slice(0, 4000))),
+                 ^
+
+Error: NOTICE:  relation "agent_decision_events" already exists, skipping
+NOTICE:  column "id" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "case_id" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "prior_case_revision" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "snapshot_fingerprint" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "action" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "resulting_status" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "actor_id" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "idempotency_key" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "canonical_kind" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "canonical_target_ref" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "effect_receipt" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "note" of relation "agent_decision_events" already exists, skipping
+NOTICE:  column "created_at" of relation "agent_decision_events" already exists, skipping
+NOTICE:  relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "id" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "event_key" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "node_key" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "event_type" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "payload" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  column "created_at" of relation "agent_dependency_events" already exists, skipping
+NOTICE:  relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "id" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "node_key" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "entity_kind" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "entity_ref" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "state" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "revision" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "last_error" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "created_at" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  column "updated_at" of relation "agent_dependency_nodes" already exists, skipping
+NOTICE:  relation "agent_evidence" already exists, skipping
+NOTICE:  column "id" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "finding_id" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "source_type" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "source_url" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "source_domain" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "title" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "excerpt" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "evidence_fingerprint" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "metadata" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "captured_at" of relation "agent_evidence" already exists, skipping
+NOTICE:  column "created_at" of relation "agent_evidence" already exists, skipping
+NOTICE:  relation "agent_findings" already exists, skipping
+NOTICE:  column "id" of relation "agent_findings" already exists, skipping
+NOTICE:  column "run_id" of relation "agent_findings" already exists, skipping
+NOTICE:  column "finding_type" of relation "agent_findings" already exists, 
+    at ChildProcess.<anonymous> 
+(C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-runtime-test.ts:28:18)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5)
+
+Node.js v22.24.0
+undefined
+C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx ../../scripts/agents/planner-v2-m42a4-runtime-test.ts

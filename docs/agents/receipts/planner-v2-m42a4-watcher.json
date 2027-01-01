@@ -1,0 +1,15 @@
+{
+  "version": "M44_WATCHER_SOURCE_V1",
+  "isolated": true,
+  "scopes": 5,
+  "articleRevision": "3dbdac49-2d2d-47b8-8cf4-4f0c7ba6d2d3",
+  "sourceFingerprint": "watcher-evidence/1:sha256:9365197ffc06f54d32d2bbc00956933e8decf2abada7cd2c52ac0faf6f3f44be",
+  "requestHash": "075091e140fd495df37429fa75af1edeb75e55d84db0b1bb60485db5ba9d901c",
+  "maximumUsd": 0.002081,
+  "authority": "SECONDARY_INVESTIGATION_ONLY",
+  "operationalGuardClosed": true,
+  "jobs": 0,
+  "reservations": 0,
+  "sends": 0,
+  "limitation": "Real candidate/ledger adapter; provider execution is certified separately in the Worker image."
+}

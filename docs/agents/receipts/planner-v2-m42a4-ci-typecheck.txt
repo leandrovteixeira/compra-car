@@ -1,0 +1,76 @@
+ WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+
+> compra-car@0.1.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration
+> turbo run typecheck
+
+node.exe : • turbo 2.10.5
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (• turbo 2.10.5:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+   • Packages in scope: @compra-car/adapter-openai, @compra-car/adapter-supabase, @compra-car/agents, @compra-car/contracts, @compra-car/core, @compra-car/pricing-dry-run, @compra-car/shared, @compra-car/ui, @compra-car/web
+   • Running typecheck in 9 packages
+   • Remote caching disabled, using shared worktree cache
+
+@compra-car/core:typecheck: cache hit, replaying logs 2a464d0efc461883
+@compra-car/core:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/core:typecheck: 
+@compra-car/core:typecheck: > @compra-car/core@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\core
+@compra-car/core:typecheck: > tsc --noEmit
+@compra-car/core:typecheck: 
+@compra-car/ui:typecheck: cache hit, replaying logs c198ef9e993f6d71
+@compra-car/ui:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/ui:typecheck: 
+@compra-car/ui:typecheck: > @compra-car/ui@0.0.0 typecheck C:\Dev\compra-car\packages\ui
+@compra-car/ui:typecheck: > tsc --noEmit
+@compra-car/ui:typecheck: 
+@compra-car/shared:typecheck: cache hit, replaying logs cd9278568717d7de
+@compra-car/shared:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/shared:typecheck: 
+@compra-car/shared:typecheck: > @compra-car/shared@0.0.0 typecheck C:\Dev\compra-car\packages\shared
+@compra-car/shared:typecheck: > tsc --noEmit
+@compra-car/shared:typecheck: 
+@compra-car/adapter-openai:typecheck: cache hit, replaying logs 1fb15bdadf0a7af4
+@compra-car/adapter-openai:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/adapter-openai:typecheck: 
+@compra-car/adapter-openai:typecheck: > @compra-car/adapter-openai@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\adapter-openai
+@compra-car/adapter-openai:typecheck: > tsc --noEmit
+@compra-car/adapter-openai:typecheck: 
+@compra-car/contracts:typecheck: cache hit, replaying logs f2e043885a5f29be
+@compra-car/contracts:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/contracts:typecheck: 
+@compra-car/contracts:typecheck: > @compra-car/contracts@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\contracts
+@compra-car/contracts:typecheck: > tsc --noEmit
+@compra-car/contracts:typecheck: 
+@compra-car/pricing-dry-run:typecheck: cache hit, replaying logs 09624733c75d5cf4
+@compra-car/adapter-supabase:typecheck: cache hit, replaying logs 062af6f4f3b88b0a
+@compra-car/pricing-dry-run:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/pricing-dry-run:typecheck: 
+@compra-car/pricing-dry-run:typecheck: > @compra-car/pricing-dry-run@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\pricing-dry-run
+@compra-car/pricing-dry-run:typecheck: > tsc --noEmit
+@compra-car/pricing-dry-run:typecheck: 
+@compra-car/adapter-supabase:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/adapter-supabase:typecheck: 
+@compra-car/adapter-supabase:typecheck: > @compra-car/adapter-supabase@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\adapter-supabase
+@compra-car/adapter-supabase:typecheck: > tsc --noEmit
+@compra-car/adapter-supabase:typecheck: 
+@compra-car/agents:typecheck: cache miss, executing 4c1fc1d05caa57a2
+@compra-car/agents:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/agents:typecheck: 
+@compra-car/agents:typecheck: > @compra-car/agents@0.0.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents
+@compra-car/agents:typecheck: > tsc --noEmit
+@compra-car/agents:typecheck: 
+@compra-car/web:typecheck: cache miss, executing 8f8d0577b047625c
+@compra-car/web:typecheck: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/web:typecheck: 
+@compra-car/web:typecheck: > @compra-car/web@0.1.0 typecheck C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\apps\web
+@compra-car/web:typecheck: > tsc --noEmit
+@compra-car/web:typecheck: 
+
+ Tasks:    9 successful, 9 total
+Cached:    7 cached, 9 total
+  Time:    1m14.226s 
+

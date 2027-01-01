@@ -1,0 +1,655 @@
+{
+  "version": "M42A2_EXECUTION_CERTIFICATION_V1",
+  "isolated": true,
+  "network": "none",
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "results": [
+    {
+      "capability": "ENTITY_SOURCE_RESEARCH@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "jobId": "0d72f14e-83c9-4f36-afeb-b8498a091624",
+        "costUsd": 0,
+        "outcome": "SOURCE_UNAVAILABLE",
+        "recovery": "RECONCILE_EXECUTOR_OUTCOME_WITH_CURRENT_EVIDENCE",
+        "providerCalls": 0,
+        "satisfiesCoverage": false
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:02:41.458226+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "BRAND_CONNECTOR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "92eda63b-c00a-4d26-a68c-b485869c1a83"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-brand@V1",
+      "goal": "DISCOVER_MODELS",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": null,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "UNKNOWN"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:02:46.984819+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "BRAND_CONNECTOR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "9fb9a614-2520-4b46-8f30-901dffd6f9cd"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 5,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-mmv@V1",
+      "goal": "DISCOVER_MMVS",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "cost": 0.000056,
+        "gate": "ALLOWED",
+        "usage": "SIMULATED_USAGE_NO_PROVIDER",
+        "replay": "ALREADY_ATTEMPTED",
+        "fencedServices": 0,
+        "reservationState": "COMPLETED"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:02:53.175202+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRODUCT_YEAR",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "ef2f6922-7a7c-4e92-a24d-275c6096cd82"
+      }
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-my@V1",
+      "goal": "MY",
+      "brand": "KIA",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-fipe@V1",
+      "goal": "FIPE",
+      "brand": "VOLKSWAGEN",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:02:58.508882+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRICE_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "b97653f3-cb42-4a84-8c46-427de0039f89"
+      }
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-price@V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "BAIC",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:03:02.8704+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "SPEC_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "3e8d8e26-e14d-4fc3-bd03-58f3fa3c1c31"
+      }
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "existing-spec@V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "GWM",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "USAGE",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "UNKNOWN",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "CHECKPOINT_CRASH",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "BLOCKED_BUDGET",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "state": "WAITING_BUDGET",
+        "reason": "BLOCKED_BUDGET",
+        "retryAt": "2027-01-01T22:03:07.581274+00:00",
+        "admitted": false,
+        "recovery": "BUDGET_AVAILABLE",
+        "admission": {
+          "lane": "NORMAL",
+          "reason": "DAY_LIMIT",
+          "allowed": false,
+          "version": "RUNTIME_ADMISSION_V1",
+          "executor": "WORKER",
+          "recovery": "BUDGET_CAPACITY_OR_UNKNOWN_RECONCILIATION",
+          "controller": "PRICE_INTELLIGENCE",
+          "policyVersion": 701,
+          "workerClaimable": false,
+          "financialPreflightRequired": true
+        },
+        "admissionOutcomeId": "e9b060d8-38b1-45d4-82c8-3139d8693971"
+      }
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DRAIN_SETTLEMENT",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "PRICE_RESEARCH",
+      "brand": "JEEP",
+      "paid": true,
+      "mode": "DISPATCHED",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1",
+      "goal": "SPEC_RESEARCH",
+      "brand": "KIA",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "FAIL",
+      "error": "ERROR:  V2_WORKER_CAPABILITY_NOT_LIVE\nCONTEXT:  PL/pgSQL function public.qa_planner_v2_claim(timestamp with time zone,text) line 9 at RAISE\nPL/pgSQL function inline_code_block line 5 at assignment\n"
+    },
+    {
+      "capability": "EXISTING_DOMAIN_REVIEW@ACTIONABLE_REVIEW_V1",
+      "goal": "PRICE",
+      "brand": "VOLKSWAGEN",
+      "paid": false,
+      "mode": "OUTCOME",
+      "fixture": true,
+      "providerCalls": 0,
+      "status": "PASS",
+      "receipt": {
+        "reason": "ACTIONABLE_HUMAN_DECISION",
+        "builder": "EXISTING_ACTIONABLE_REVIEW_V1",
+        "version": "PLANNER_EXECUTION_CONTRACT_V1",
+        "executor": "HUMAN_REVIEW",
+        "recovery": "VERIFIED_ACTIONABLE_REVIEW",
+        "supported": true,
+        "executionAuthorized": false
+      }
+    }
+  ],
+  "passed": 18,
+  "failed": 22,
+  "limits": [
+    "Each capability case is one transaction rolled back in network-none PostgreSQL.",
+    "Source adapters and usage are explicit fixtures; financial function bodies are unchanged QA definitions.",
+    "Authority replacement exists only in the disposable harness. A failed contract is NO-GO."
+  ]
+}

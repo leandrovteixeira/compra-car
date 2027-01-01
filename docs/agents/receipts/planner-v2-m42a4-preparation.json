@@ -1,0 +1,15 @@
+{
+  "version": "M44_PREPARATION_DENIAL_SQL_V1",
+  "receipt": {
+    "jobsCreated": 0,
+    "negativePersisted": true,
+    "newFactsReevaluated": true,
+    "reservationsCreated": 0,
+    "sameReceiptOnReplay": true,
+    "integrityErrorPropagated": true,
+    "selectorSkipsDeniedTarget": true
+  },
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "rolledBack": true
+}

@@ -1,0 +1,76 @@
+ WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+
+> compra-car@0.1.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration
+> turbo run lint
+
+node.exe : • turbo 2.10.5
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (• turbo 2.10.5:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+   • Packages in scope: @compra-car/adapter-openai, @compra-car/adapter-supabase, @compra-car/agents, @compra-car/contracts, @compra-car/core, @compra-car/pricing-dry-run, @compra-car/shared, @compra-car/ui, @compra-car/web
+   • Running lint in 9 packages
+   • Remote caching disabled, using shared worktree cache
+
+@compra-car/ui:lint: cache hit, replaying logs f7976e89f894cb63
+@compra-car/ui:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/ui:lint: 
+@compra-car/ui:lint: > @compra-car/ui@0.0.0 lint C:\Dev\compra-car\packages\ui
+@compra-car/ui:lint: > eslint src --max-warnings=0
+@compra-car/ui:lint: 
+@compra-car/shared:lint: cache hit, replaying logs 1356dea32326b60a
+@compra-car/shared:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/shared:lint: 
+@compra-car/shared:lint: > @compra-car/shared@0.0.0 lint C:\Dev\compra-car\packages\shared
+@compra-car/shared:lint: > eslint src --max-warnings=0
+@compra-car/shared:lint: 
+@compra-car/core:lint: cache hit, replaying logs 9ef32f14a3340080
+@compra-car/core:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/core:lint: 
+@compra-car/core:lint: > @compra-car/core@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\core
+@compra-car/core:lint: > eslint src test --max-warnings=0
+@compra-car/core:lint: 
+@compra-car/contracts:lint: cache hit, replaying logs c0ce395c913aef06
+@compra-car/contracts:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/contracts:lint: 
+@compra-car/contracts:lint: > @compra-car/contracts@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\contracts
+@compra-car/contracts:lint: > eslint src --max-warnings=0
+@compra-car/contracts:lint: 
+@compra-car/adapter-openai:lint: cache hit, replaying logs 763ef0ae91cb8cd6
+@compra-car/adapter-openai:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/adapter-openai:lint: 
+@compra-car/adapter-openai:lint: > @compra-car/adapter-openai@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\adapter-openai
+@compra-car/adapter-openai:lint: > eslint src test --max-warnings=0
+@compra-car/adapter-openai:lint: 
+@compra-car/pricing-dry-run:lint: cache hit, replaying logs 1eade74e9026a02d
+@compra-car/pricing-dry-run:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/pricing-dry-run:lint: 
+@compra-car/pricing-dry-run:lint: > @compra-car/pricing-dry-run@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\pricing-dry-run
+@compra-car/pricing-dry-run:lint: > eslint src test --max-warnings=0
+@compra-car/pricing-dry-run:lint: 
+@compra-car/adapter-supabase:lint: cache hit, replaying logs 17e824458c32e5f0
+@compra-car/adapter-supabase:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/adapter-supabase:lint: 
+@compra-car/adapter-supabase:lint: > @compra-car/adapter-supabase@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\packages\adapter-supabase
+@compra-car/adapter-supabase:lint: > eslint src test --max-warnings=0
+@compra-car/adapter-supabase:lint: 
+@compra-car/agents:lint: cache miss, executing f47d905f1537ca6b
+@compra-car/agents:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/agents:lint: 
+@compra-car/agents:lint: > @compra-car/agents@0.0.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents
+@compra-car/agents:lint: > eslint . --max-warnings=0
+@compra-car/agents:lint: 
+@compra-car/web:lint: cache miss, executing 4b4cdee9ca6800a8
+@compra-car/web:lint: ../..                                    |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+@compra-car/web:lint: 
+@compra-car/web:lint: > @compra-car/web@0.1.0 lint C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\apps\web
+@compra-car/web:lint: > eslint . --max-warnings=0
+@compra-car/web:lint: 
+
+ Tasks:    9 successful, 9 total
+Cached:    7 cached, 9 total
+  Time:    48.735s 
+

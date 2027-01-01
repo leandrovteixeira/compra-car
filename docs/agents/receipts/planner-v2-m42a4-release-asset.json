@@ -1,0 +1,46 @@
+{
+  "version": "M44_APPROVAL_ASSET_CERTIFICATION_V1",
+  "isolated": true,
+  "qaConnections": 0,
+  "providerCalls": 0,
+  "opened": {
+    "sends": 0,
+    "action": "OPEN",
+    "version": "M42B_PREPARED_GUARD_ASSET_V1",
+    "authority": {
+      "epoch": 2,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 2,
+      "authority": "DRAINING",
+      "singleton": true,
+      "changed_at": "2027-01-01T16:40:06.457475+00:00"
+    },
+    "guardHash": "b8a66df795539dd52de831b33e0cf28c",
+    "jobsCreated": 0,
+    "approvalReference": "ISOLATED_ASSET_CERTIFICATION_ONLY",
+    "reservationsCreated": 0
+  },
+  "closed": {
+    "sends": 0,
+    "action": "CLOSE",
+    "version": "M42B_PREPARED_GUARD_ASSET_V1",
+    "authority": {
+      "epoch": 4,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 4,
+      "authority": "DRAINING",
+      "singleton": true,
+      "changed_at": "2027-01-01T22:41:37.809192+00:00"
+    },
+    "guardHash": "3621a576516cea9c30346ae1795d84b5",
+    "jobsCreated": 0,
+    "approvalReference": "ISOLATED_ASSET_CERTIFICATION_ONLY",
+    "reservationsCreated": 0
+  },
+  "staleEpochRejected": true,
+  "driftRejected": true,
+  "serviceRoleRejected": true,
+  "activeAuthorityMutationRejected": true,
+  "financialHistoryUnchanged": true,
+  "actualQaExecution": "NOT_RUN_REQUIRES_M42B_APPROVAL"
+}

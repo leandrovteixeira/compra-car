@@ -1,0 +1,1468 @@
+{
+  "version": "M44_FORMAT_DEBT_V1",
+  "result": "HISTORICAL_FAILURE_ACCEPTED_BY_TASK_NO_RULE_CHANGE",
+  "historicalCount": 362,
+  "currentCount": 362,
+  "newFailures": [],
+  "changedHistoricalFailures": [],
+  "historical": [
+    {
+      "path": ".github/workflows/spec-agent-s27.yml",
+      "sha256": "2a3a24df7375d7425619a3da629af1762ae304a9235db5f8c75f7ef175611d3f"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar-especificacoes/page.tsx",
+      "sha256": "deb4ff9809b04908bb7602c541b07fba8bc200111e9b1712f1d45eff1ce7d177"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar-modelos/page.tsx",
+      "sha256": "d032e6579efb6fa94155889fe3b804b779ef2a8fe914efb56efe800541a3457a"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/comparar/pdf/route.ts",
+      "sha256": "b381ed8ffedce9c91489fbab36d44b96d0f766cd920320cebca99fd5a72935b4"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/fichas-tecnicas/modelo/page.tsx",
+      "sha256": "8da32591eb0938dc6ef646ffa917b3d5ed295f3f19e36b2162abbddfedfedd3f"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/fichas-tecnicas/page.tsx",
+      "sha256": "9da44e742574ecf398c668f37f8b8ca095be8e3b5fc8c7ffc6e98b7204cc4d05"
+    },
+    {
+      "path": "apps/web/src/app/(seller)/page.tsx",
+      "sha256": "96ec36be366760992909332dfae86675b5cec3f8507db12cd5cb509749a05fa6"
+    },
+    {
+      "path": "apps/web/src/app/actions/catalog.ts",
+      "sha256": "9df69c69e79ced9bff5e07bdd5763da4fb43c90297e02d92767d1cb19bdabe18"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/brands/page.tsx",
+      "sha256": "cef87ed5b010bc4d66b52bf176e2b7799f753f0a5dccaadac9d5f4d8799f8b26"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/connector-decisions.ts",
+      "sha256": "664dccfd905ddb0e0f5452771bc1dec86356cab6b7f17996f7782b805d7454db"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/fipe-decisions.ts",
+      "sha256": "ad3a996d5c18358575e5d987658bb5b0c68e0091bb58b6156c7eab43fdac369e"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/generation-decisions.ts",
+      "sha256": "b1cab3b5312bae2a9d57e14057f57af04322ce7e7be2587dd3704f839e2292b1"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/identity-actions.ts",
+      "sha256": "b3b07d26e7b596ddca997ce866bdf40e975620649b9d17b144c08dd5e520ac21"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/inbox/actions.ts",
+      "sha256": "22440882dd9c7688023e9ce36ff6390c891f18d11a0044fe98e532c8b9c0469c"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/inbox/page.tsx",
+      "sha256": "5afe29e1e6aa625490436dacc1e95245a77557312dbbcbde43424b65ed1e3de0"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/loading.tsx",
+      "sha256": "468b458a6bc6f20bebd9717977eafa7fd44d529ce16eb92de2476327c097b12a"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/mmv-actions.ts",
+      "sha256": "bef8c4c1fc6c2d4d98f096714633398c6d3c2d873abca0744af377d759c73553"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/model-year-decisions.ts",
+      "sha256": "a83b16c9f302c7f127b166d588a48599dcdeedd8abeac22d3e03679b6e4cd537"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/operator-binding-actions.ts",
+      "sha256": "9a3e8b3ea53f72aff6650d994a89c22f32f9142f9eb010276e5fa40c290f7997"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/runs/[id]/page.tsx",
+      "sha256": "3dde3f9fac5bbdc61de23b92e0a38a211786543f0ab3b9c827129a8d447510a3"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-catalog-options/route.ts",
+      "sha256": "5f183a55224c856595eccc52946b27694774bb1a2d851e233385a35312e9e039"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-decisions.ts",
+      "sha256": "10b4ede4dd9639abfda28f1cb370835f78810dc1d3b6235a81c96625ed9e8fb3"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-source-validity/source-validity-actions.tsx",
+      "sha256": "2a85bbb8b43668516b4e249bd6a65f5776da944513df6e70546d4ba8d2518f57"
+    },
+    {
+      "path": "apps/web/src/app/admin/agents/spec-value-decisions.ts",
+      "sha256": "a839f2a93369a5560fd8e41c1b324327f748b8b430dd52cbe3b35a1b2ea80963"
+    },
+    {
+      "path": "apps/web/src/app/admin/chat/page.tsx",
+      "sha256": "1201eb4d9129a744e6303fb148476bb702d0976b6c21904659b583779ac5e4e6"
+    },
+    {
+      "path": "apps/web/src/app/admin/comparar-especificacoes/page.tsx",
+      "sha256": "341e841d424276d680af8f46793bc65c47b13eb81df0f6d2685de578fea61233"
+    },
+    {
+      "path": "apps/web/src/app/admin/comparar-modelos/page.tsx",
+      "sha256": "6c67179fd46a2fcec829c5accd6d92b5893a2c8fd3282cdc0ab225e894a6c0f9"
+    },
+    {
+      "path": "apps/web/src/app/admin/page.tsx",
+      "sha256": "73c1a36d4d4a2ce5c2c0d9f0f08f279e0e295791e31140e5ed5351bb9a2ea109"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/actions.ts",
+      "sha256": "de54be65a3cb9d931ba9321d7421e7b153d17dc1abde8c9b1f41691220849e34"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/input/actions.ts",
+      "sha256": "40894d4600153d0936e5e16b0b4791043fb049421466cc3f0addc1ee922e5a5e"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/input/page.tsx",
+      "sha256": "5fb2e8abae6ee35f3d145ef6cfae40f86447f5970c7c5810d3b7420a61dbb5ba"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/list/page.tsx",
+      "sha256": "7141a99e72a966776447471c73ba987137de5af4774f475ccd2534eb93e73999"
+    },
+    {
+      "path": "apps/web/src/app/admin/prices/policies/current/page.tsx",
+      "sha256": "e310153c65788b93bf00860d54c132a971fba9807deffea0cbff45af9b5424d1"
+    },
+    {
+      "path": "apps/web/src/app/admin/products/[id]/specs/page.tsx",
+      "sha256": "6d41b7bec49d3d58c41b9b9d0ca7953676b30bbde22f4990fbd51421e013da77"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/corporate-actions.ts",
+      "sha256": "a0b3f3f48fb5c9e4c624fc5ba100e60dd733243939086e4c8cdf4def3ac00917"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/page.tsx",
+      "sha256": "90c052faa584c32c52a8aa436d517e58461d1ccd496fa7798c7c8ca398a81ade"
+    },
+    {
+      "path": "apps/web/src/app/admin/users/remove-pending-action.ts",
+      "sha256": "1bfbda9412ec1f81c706f2386fb0013d095c6288058a3806d1a72181d6d673e2"
+    },
+    {
+      "path": "apps/web/src/app/admin/ver-ficha-tecnica/modelo/page.tsx",
+      "sha256": "c4873838b9eb0ab28e735e5a36a5161ecb9f126ea2447f2b3eade7c3672d8782"
+    },
+    {
+      "path": "apps/web/src/app/admin/ver-ficha-tecnica/page.tsx",
+      "sha256": "15ae47cb6829f6303a7a0cbdca8bb44bfc2a9c98bd9445adea14942730dd0505"
+    },
+    {
+      "path": "apps/web/src/app/conta/actions.ts",
+      "sha256": "c428ffc67683279ba2cc7745ec8f0d0e879cbe7c8845ca18000b43b10f6ba4a9"
+    },
+    {
+      "path": "apps/web/src/app/conta/perfil/page.tsx",
+      "sha256": "b4370ad50040a43ec895d96cf9c4ee960f92ef7554ceaaa01f46e5f2db24037b"
+    },
+    {
+      "path": "apps/web/src/app/conta/plano/page.tsx",
+      "sha256": "5f8147d7e6567813f37def10aaae3043f6e1f4facf976f88bd41feeedb85401a"
+    },
+    {
+      "path": "apps/web/src/app/conta/trocar-senha/page.tsx",
+      "sha256": "30a288a2a05480c8f01dc531b977b7fdc7e0fa86f89b16b6a35c48d3557bf323"
+    },
+    {
+      "path": "apps/web/src/app/conta/upgrade/page.tsx",
+      "sha256": "5eb06c1f5397956b0cb826880e21664025d0e18b619311f1638e7dd5fd1a9b77"
+    },
+    {
+      "path": "apps/web/src/app/layout.tsx",
+      "sha256": "0bbb1990293a9dc56a9fd7451bda7b9610037d7864c756983c466faac0f3ee75"
+    },
+    {
+      "path": "apps/web/src/app/signup/actions.ts",
+      "sha256": "c70fc6e4b5d4d9a80e554c3a680a010b4d6b2d5519d4ca0380bccdfaea5c683f"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-price-query-mobile.test.ts",
+      "sha256": "5c8398b6ea1dc7f13819099526d74c032612b11ab399ef5e3bf2f5bfa9b656b2"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-price-query.ts",
+      "sha256": "31d8bb01b8340dda9ca6049b2c7727596018d891f3a0be56e944e375aca76c3f"
+    },
+    {
+      "path": "apps/web/src/application/admin/admin-product-filters.ts",
+      "sha256": "7b848e7c182363e1ecf441ba380aa6939d319d166c99c26b1359e747cad72e69"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-handoff-summary.ts",
+      "sha256": "28de9234654ee7d6982735d25a241115deafc376b3b8b2cd65f6e188de4c4e90"
+    },
+    {
+      "path": "apps/web/src/application/admin/agent-platform.ts",
+      "sha256": "3d8bf13a6ca0ce077fa5ebb57897f128f5e3ac9d5f75b8ee08ef9fe2298f343f"
+    },
+    {
+      "path": "apps/web/src/application/admin/load-admin-users.ts",
+      "sha256": "371e4d865d02283d6220db5010736576eb8eceeffba383520a48c3688a7dcd12"
+    },
+    {
+      "path": "apps/web/src/application/admin/mmv-catalog.ts",
+      "sha256": "4a09486b47eb952aa9b3bc52c3aaa40c39d0c5808a08ad263c14e1bcafab7a02"
+    },
+    {
+      "path": "apps/web/src/application/admin/reconciliation-review-projection.test.ts",
+      "sha256": "7accb862cea72397b2cd7e063e5b07a3f52cdbff4d771d7b7fbd893bb93abc65"
+    },
+    {
+      "path": "apps/web/src/application/admin/review-spec-value-format.test.ts",
+      "sha256": "d6d25f39326365ed34572c0d1c19ad9798bdc69c96273036259131a15870f0ce"
+    },
+    {
+      "path": "apps/web/src/application/admin/review-spec-value-format.ts",
+      "sha256": "878b78a13cc123710b7a24bfa9ac2429f40f9bbc03874e74e5fe45bfe140e581"
+    },
+    {
+      "path": "apps/web/src/application/admin/spec-operator-learning.ts",
+      "sha256": "15fef97d4640373983f4bc0bcd6f8ba0853e2ef02d7bfb79ce06750b76b202e3"
+    },
+    {
+      "path": "apps/web/src/application/comparison/comparison-number-formatter.ts",
+      "sha256": "d52fedf3645b7271d7bf8995ffbabc77770bbd1b861e58633ccdc48d7b97db6d"
+    },
+    {
+      "path": "apps/web/src/auth/account-tier-server.ts",
+      "sha256": "1548448f119c985284565a812613203078f7b1fa4cfb959689cdd4409dd1da3d"
+    },
+    {
+      "path": "apps/web/src/auth/entitlements-23c.ts",
+      "sha256": "2530a1e4df0be7e63e8cc20eff6a36e8ec80443cf60bbd88646be4474603bce0"
+    },
+    {
+      "path": "apps/web/src/auth/route-policy-23c.test.ts",
+      "sha256": "24ac109adac4be85a35792676563b422309a9c51c43e249597d14f0640c44f64"
+    },
+    {
+      "path": "apps/web/src/auth/route-policy.ts",
+      "sha256": "b04dfaeb55e6d76aab6e028c0a35af4bc025e4b9d757d9d28efc95e459a78f3b"
+    },
+    {
+      "path": "apps/web/src/components/account-menu-policy.ts",
+      "sha256": "87ac06c829e0de654b8ac62f6c06a95486c926750c16a018669a479855493247"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-navigation.ts",
+      "sha256": "bf727aa4e445b4272416d5ccdccd2f0bdbaad5f90118ac700bfefd28bbcd900f"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-price-list.tsx",
+      "sha256": "efd16c0f5c869134e460ee2ffafe879c6c8ca897f335a743508f8c56b1156c33"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-user-actions.tsx",
+      "sha256": "8a4684a5866373d83a106d321b7f26e357270c95c868f89ebdec345d8575508c"
+    },
+    {
+      "path": "apps/web/src/components/admin/admin-user-list.tsx",
+      "sha256": "1ee34ff2532b74f15711632cd7718db109785eacf9a81fff3c2b094210deef72"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-control-center-overview.tsx",
+      "sha256": "7abf803bb25de22fa3b0dd7b357b8411b4dc87fb91cc26d581a54c436574bbf1"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-document-inbox-form.tsx",
+      "sha256": "09a509f365fb9ee492ed8e702bde3d5b5f0b55e716cb02a378b3da566953800d"
+    },
+    {
+      "path": "apps/web/src/components/admin/agent-run-launcher.tsx",
+      "sha256": "255ecb92c4abe0f2f2cb597b37ad0fa4d14e909881da5d7261b2dbb0de2aef4a"
+    },
+    {
+      "path": "apps/web/src/components/admin/catalog-page-heading.tsx",
+      "sha256": "bfe8ff48b27a1cc4e715e73953c933ca9e92b64c8975229f60a58064a69235dd"
+    },
+    {
+      "path": "apps/web/src/components/admin/corporate-upgrade-list.tsx",
+      "sha256": "46aa300662d0fa9fafc019265408cd681b756573f5c4b0aea5dba41e2dfaba09"
+    },
+    {
+      "path": "apps/web/src/components/admin/fipe-review-queue.tsx",
+      "sha256": "cc6f064b94817c55dc0388be81eda72ac64d2e1d7e76edcb4fb5d972cc0c447b"
+    },
+    {
+      "path": "apps/web/src/components/admin/flight-control-views.tsx",
+      "sha256": "fb12db534feb998de81664b5630466c1d4726397ae0a08a7ea8c30adcad10376"
+    },
+    {
+      "path": "apps/web/src/components/admin/price-mobile-list.tsx",
+      "sha256": "a8968b99f31c97943f915b280001f56c767b431ba37ff7f5e963bc176aa51f8f"
+    },
+    {
+      "path": "apps/web/src/components/admin/sidebar-navigation.ts",
+      "sha256": "542fae8f45ff68bc6212d20cacf7d306947db068c6aa20fe85a407485d87f59d"
+    },
+    {
+      "path": "apps/web/src/components/admin/spec-value-review-controls.tsx",
+      "sha256": "2b6b468d3184ef6feba21e95ae0f6c1331bdfec79e1253cc610284ed64ef7b5d"
+    },
+    {
+      "path": "apps/web/src/components/application-topbar.tsx",
+      "sha256": "deb9e50c3a1c213254d1264bc8231b7307fa2b3e538ce5e2a8e18617a3aa06ab"
+    },
+    {
+      "path": "apps/web/src/components/authenticated-navigation.tsx",
+      "sha256": "a3adbb476a88c95195a2c2cceeb9551ac910f0e9c91ef3f545493f9711b7b9da"
+    },
+    {
+      "path": "apps/web/src/components/pending-submit-button.tsx",
+      "sha256": "8518730bbb3dbc909201aa24132cd8a038f4f6f5a6ce3421f1bf5cb1d62a9428"
+    },
+    {
+      "path": "apps/web/src/components/seller-model-radar.tsx",
+      "sha256": "de23c92e4c6b79d97bd7a8e44a4a409b52cfc1a1293f5a33cb10c2b4833a8ef3"
+    },
+    {
+      "path": "apps/web/src/components/seller-nav.tsx",
+      "sha256": "463c9941611da668b45d2646510793c70344aca615cbaedfddcc837dc8f799d8"
+    },
+    {
+      "path": "apps/web/src/server/admin-catalog-brands.ts",
+      "sha256": "23a5337b9923d7e6caa39aa4b9c1d6f72fa30ec150d0ddfab916d580bbc55b8c"
+    },
+    {
+      "path": "apps/web/src/server/admin-product-public-price-service.ts",
+      "sha256": "186ddce87e10f1ac044563d98d5bfd7d70a5bde56d69d784e2e62be694a20235"
+    },
+    {
+      "path": "apps/web/src/server/comparison-service.ts",
+      "sha256": "dff9dbe2f462c2d6a9c23b50e784c91f96ef4cb879cd0b8326fab5e25c6c66bd"
+    },
+    {
+      "path": "apps/web/src/server/import-engine-service.ts",
+      "sha256": "643665022284680e19faf46779a809c47934b0c083911169cfaaf35ac1288b90"
+    },
+    {
+      "path": "apps/web/src/server/news-cover.ts",
+      "sha256": "0985fee73d8489d13726c721db5241b111678dffd8ec67e69e60c37fb62b9ada"
+    },
+    {
+      "path": "apps/web/src/server/openai-extraction-provider.ts",
+      "sha256": "c24f7600ae7632b42cbb90cf1d31869a80617368e8f7c2319a93d6943e95cdb7"
+    },
+    {
+      "path": "apps/web/src/server/public-model-catalog.ts",
+      "sha256": "1f34d95cf214ace72827e051694654f56e66543f3eb63a8eadbd996a6ea893ba"
+    },
+    {
+      "path": "apps/web/test/admin-product-public-prices.test.ts",
+      "sha256": "21202e88a73b0040c892911f11f0415e628ee2e83f3e14a32c2e3835e6fa8ef3"
+    },
+    {
+      "path": "apps/web/test/format-review-vehicle.test.ts",
+      "sha256": "4357195c6f95cfd5e019defc83cb1c95fd4de2ec97cdff55d63a357cbea41c19"
+    },
+    {
+      "path": "apps/web/test/mmv-catalog.test.ts",
+      "sha256": "8a6b22a543114258fb0c318c082f489714c3024176cfb4193639ee3e443348b3"
+    },
+    {
+      "path": "apps/web/test/operator-spec-source-routing.test.ts",
+      "sha256": "bfe16ece29da17162fee89194f4712108f8dabab13b6093d6804b401a0104b50"
+    },
+    {
+      "path": "apps/web/test/spec-operator-learning.test.ts",
+      "sha256": "dc866d7168afda3afb1de40223b558d0ee4085c325df627cd9e0d13c3642c783"
+    },
+    {
+      "path": "packages/adapter-openai/src/agent-cost-admission.ts",
+      "sha256": "bc5a4b9c1f7408bc1f1460899386220d5f143d7a8b78dd69c047f5be75f00736"
+    },
+    {
+      "path": "packages/adapter-openai/src/bounded-execution.ts",
+      "sha256": "ff2ce1620f91af33e421152cc6f8ca9f759fc897797f9c064d9c90128ff4f5d2"
+    },
+    {
+      "path": "packages/adapter-openai/src/brand-connector-research-provider.ts",
+      "sha256": "d253b9d64dd2d0b1f15b89b961dbf4fef536198934c6c5251f709f49d6d6d9f8"
+    },
+    {
+      "path": "packages/adapter-openai/src/ford-ranger-xls-cropped-matrix.ts",
+      "sha256": "3f9914e9bf92425800aa052fe552d697a4c75a64b2a051d916aa5fbfe62b62bf"
+    },
+    {
+      "path": "packages/adapter-openai/src/ford-ranger-xls-matrix-extraction.ts",
+      "sha256": "389fca31b1f7b9434a5193c4dd49203a462172a263f9abadef95f23565a5d713"
+    },
+    {
+      "path": "packages/adapter-openai/src/generation-vision-adapter.ts",
+      "sha256": "55537243509ea1a72af3ad419897176e2401da40b55ec4c58d2fb4bcd2f85f50"
+    },
+    {
+      "path": "packages/adapter-openai/src/index.ts",
+      "sha256": "fa8caeb36dd1a0d5ce80edd510ccfd76fa6c2193fee2f9114da204abae35b0bc"
+    },
+    {
+      "path": "packages/adapter-openai/src/launch-my-lookup.ts",
+      "sha256": "6e16a1b886467dc70663d818d4a7ecd8547dbef46270a0e0c8151f9dd5e25d87"
+    },
+    {
+      "path": "packages/adapter-openai/src/mmv-ambiguity-adjudicator.ts",
+      "sha256": "1b4c6c9077e5e84add7ff3f741696b383a64ab83c622a76a15e4033e2ff096a7"
+    },
+    {
+      "path": "packages/adapter-openai/src/mmv-market-lookup-provider.ts",
+      "sha256": "58a6a30b4cce070c4cfa1f13ba974fb8267bb85dbd84cb62424a45426d1e962e"
+    },
+    {
+      "path": "packages/adapter-openai/src/price-compact-matcher.ts",
+      "sha256": "62c65989381300ab6193f6450afe2031dc32e81750a8ec5ce89c5bc613a876ad"
+    },
+    {
+      "path": "packages/adapter-openai/src/price-reconciliation-provider.ts",
+      "sha256": "66c8d235648fd66533d6bffff21a57d0834a5c320a9d6d373d6e7264f021d0e2"
+    },
+    {
+      "path": "packages/adapter-openai/src/product-research-provider.ts",
+      "sha256": "90f855cdebb72f357d34f12234c85466c1137bdb7d44eaf01de686262378d509"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-official-html-extraction.ts",
+      "sha256": "a84ac856058f09802de017d314ea8306a6b299352d0eadf98b498b60bd13a64e"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-pdf-extraction.ts",
+      "sha256": "940a5d22b6bfeabc840b20d949a3621aac5be00ef87d2692774092ed26805ada"
+    },
+    {
+      "path": "packages/adapter-openai/src/spec-pdf-vocabulary.ts",
+      "sha256": "b9ba3d852fc43ec615ac04d354075d321996982e59688bcfc5c8cd3355fa350d"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-launch-extraction.ts",
+      "sha256": "f6db041d684c509e97a1aaa26baa40fd5975e5233e5d9bf91ded54ccd9d621d4"
+    },
+    {
+      "path": "packages/adapter-openai/src/watcher-news-extraction.ts",
+      "sha256": "ff180b42fb8af165a40e9e24fc76d6d06ebcefdb320fba9d17d60fbe456484d0"
+    },
+    {
+      "path": "packages/adapter-openai/test/agent-cost-admission.test.ts",
+      "sha256": "a5b2ba5a127e5e2fb978f21fc8d48d0cbb53e7888858076831e851dc1a398b5e"
+    },
+    {
+      "path": "packages/adapter-openai/test/brand-connector-research-provider.test.ts",
+      "sha256": "76284843a949c66ba27949fc6392ca85e071a590bf67faaba50a3e42f52422d1"
+    },
+    {
+      "path": "packages/adapter-openai/test/ford-ranger-xls-matrix-extraction.test.ts",
+      "sha256": "43250cb4e16c41b3879436a0ccd64e0e4a37179efa9aff84fc293936507c671a"
+    },
+    {
+      "path": "packages/adapter-openai/test/price-frozen-scope.test.ts",
+      "sha256": "9b21e19d8d3b2c2ba7262f7c9f2716cd440815c618e53623ca2c16f69dc7b1f7"
+    },
+    {
+      "path": "packages/adapter-openai/test/product-research-background.test.ts",
+      "sha256": "2144468d3191aed5c7b0d74a2aa3b120e2b76e6ad878c5e305dd1640c7c44349"
+    },
+    {
+      "path": "packages/adapter-openai/test/product-research-provider.test.ts",
+      "sha256": "724e10b9ab2a2b4843554f7fd802a5be465222e54bd868c7d78687979ee3fc74"
+    },
+    {
+      "path": "packages/adapter-openai/test/spec-official-html-extraction.test.ts",
+      "sha256": "8e382c2211af1a4aa8923d7d0ce6b25273e99ad02d262e1263aa5fd638f965ac"
+    },
+    {
+      "path": "packages/adapter-openai/test/spec-pdf-extraction.test.ts",
+      "sha256": "b349df48c740508baa30e921c9ce291cd3992df5ccf8fe8f51b7cb8f7d47509f"
+    },
+    {
+      "path": "packages/adapter-openai/test/watcher-launch-extraction.test.ts",
+      "sha256": "88799010904d7f2139387ca12e7035fd8e49f65ea200c0143d24ec9f2f96943f"
+    },
+    {
+      "path": "packages/adapter-supabase/src/brand-connector-supabase-adapter.ts",
+      "sha256": "c5363b89ae0ad3332310e8afd94207a6fa933f18efdfec929d8c6bede73ad220"
+    },
+    {
+      "path": "packages/adapter-supabase/src/product-public-price-supabase-adapter.ts",
+      "sha256": "3ab8b0a7aa8e12951b52084d58e3163bbce6c4dc8e9aab41a07650b9f0511604"
+    },
+    {
+      "path": "packages/adapter-supabase/src/spec-agent-coverage-reader.ts",
+      "sha256": "64dde5ca52d25f1d8570d2a86252d5b1720c531f05f8d5d35dbb90187eba9afd"
+    },
+    {
+      "path": "packages/adapter-supabase/src/spec-agent-telemetry.ts",
+      "sha256": "71924d9615b3b34a5da958b1daf5db36649d8cebd11523302ad5c884335b790b"
+    },
+    {
+      "path": "packages/adapter-supabase/src/watcher-intelligence-context-reader.ts",
+      "sha256": "4ee857e6c274fc801a8e1fd01fcf88331d5d8be5239ec7ead5eab805574a1e94"
+    },
+    {
+      "path": "packages/adapter-supabase/test/canonical-mmv.test.ts",
+      "sha256": "ce7924e0a53084ba03ea073577fad13861070076c1eca77f6f4a2a6bfd4c335b"
+    },
+    {
+      "path": "packages/adapter-supabase/test/product-public-price-supabase-adapter.test.ts",
+      "sha256": "fb0c000201be2a56169d1f858e9616d4067ceeb609cfa4ba37f7a853547d3e25"
+    },
+    {
+      "path": "packages/adapter-supabase/test/spec-agent-coverage-reader.test.ts",
+      "sha256": "cca94de6ed08c02d31c841dcf00329fc05024b1ae26574950e5d702362385bef"
+    },
+    {
+      "path": "packages/adapter-supabase/test/spec-agent-telemetry.test.ts",
+      "sha256": "339f1cdd7f142b34b91cfbab50c401475965563176be76292abc851873c922e1"
+    },
+    {
+      "path": "packages/adapter-supabase/test/watcher-intelligence-context-reader.test.ts",
+      "sha256": "22dedc594c5e356007493b859ce9bf3a31f2ed17470a4eb2ad13cfb405f800d5"
+    },
+    {
+      "path": "packages/core/src/agent-platform/canonical-alias-contract.ts",
+      "sha256": "e74b113ac592fa6924307dbdd481dcb468f8b06540c4e4c5d831f9b0f093fabc"
+    },
+    {
+      "path": "packages/core/src/agent-platform/spec-create-contract.ts",
+      "sha256": "fde25843325fccc961523680b90b8960bc6a628e25b64897a9dc5a895b198e00"
+    },
+    {
+      "path": "packages/core/src/agents/administrative-product-catalog-reader.ts",
+      "sha256": "92a92735b62d541db8b03ec629028676e2aab7f1ae91d35dba3eca08c0ee6197"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-agent.ts",
+      "sha256": "1d5752da18b8d37c25bcc7624ac1a547f75dcaa3fee8add255a1018b09ad8030"
+    },
+    {
+      "path": "packages/core/src/agents/brand-connector-resolver.ts",
+      "sha256": "fb95a8418db581ec1cd616c9088b9f782cb9b9c58720fcca58e91ce50d250b5a"
+    },
+    {
+      "path": "packages/core/src/agents/brand-source-coverage.ts",
+      "sha256": "8860d9bd631f959a47c5b5582cf517335d0041b386c60402a31a61717b1dab27"
+    },
+    {
+      "path": "packages/core/src/agents/deterministic-price-research.ts",
+      "sha256": "e4d07db4e4c82223d8dde1644e206c366ef5d6dc3c9c38368d883d51d71f997f"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-agent.ts",
+      "sha256": "d01d45e8c2525fd139bd8d56e117606fd2b3531c787db4adb9974b3913210d36"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-brand-accepted-replay.ts",
+      "sha256": "d93442b4adb23e97f589e79d3df3de199da7920da99674c95432378481402b69"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-brand-replay.ts",
+      "sha256": "16ec836c56b739970300af503c82ad57a42e57bc31a3e203d519984bd2bdb324"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-cost-governance-audit.ts",
+      "sha256": "933791d1784ce499a89d87456573e3e7cb1464b01bc6240b3b9fc783e8f6bd6b"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-cost-policy.ts",
+      "sha256": "64fb2a19443ac6347977feb77f05385df0b99ac844ad074ce5a0a0bf87aadf68"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-evaluation-loop.ts",
+      "sha256": "263dea661845878364c425b2f2d0c815d7aaa6c4383bc4c7531d3bc13c9b22c7"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-failure-intelligence.ts",
+      "sha256": "477e77bd9fd9600f72835ed3a1c8d3cf991561c0d162b2e3b9439f434fe74fb5"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-golden-benchmark.ts",
+      "sha256": "e438119f7776d675cbc190471aef4ebd392c88d760cac6479501d0f7805a39f7"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-iteration-gate.ts",
+      "sha256": "2ed8418cec6c933da7235aeed84c84abb9f6246fdb4e101e3b159193e49610d1"
+    },
+    {
+      "path": "packages/core/src/agents/engineering-patch-manifest.ts",
+      "sha256": "a28153f932df5da46682703014655e3d143334b8e25fe918aa64e356e2bb32b5"
+    },
+    {
+      "path": "packages/core/src/agents/ford-ranger-xls-matrix.ts",
+      "sha256": "44be6cb2805cd842ca1b19abbeb76d7adda0c3fa8756b77ca27169140961aad1"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-2027-source-fusion.ts",
+      "sha256": "139c0ec91a20adb2607f80091e8cb0fa1da5b7cfcb828850f04bdb17026ef3d2"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-my2027-source-audit.ts",
+      "sha256": "348dc79b2746520f9a59f6f8ed5e23fecfcc563a9f7e27f8dc679e94f9db53f5"
+    },
+    {
+      "path": "packages/core/src/agents/ford-xls-source-quality-gate.ts",
+      "sha256": "96f0e53a2e323730b4ae83c6c6145c4d59c253ca588f6d3dcaabb63c94c008d8"
+    },
+    {
+      "path": "packages/core/src/agents/generation-evidence-collector.ts",
+      "sha256": "4ecbb5a4a8a622c22c5e2b05a586a70e2b7fa714ece43048852b0513f790a510"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-body-model-resolver.ts",
+      "sha256": "9cda13dd5055728cc5d350ec61bb76fbd27b6926b5d1ecd33e97c1134431d2df"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-discovery-identity.ts",
+      "sha256": "9bd508b94172e01dfd9903998d5d381f2d70bc7e4c9abde65349d7cec9829b3e"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-evidence-confidence.ts",
+      "sha256": "b1a95acf12411762b0fece8f2e6f766054993211bfb7ef327d817eb9f7719d01"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-change-classifier.ts",
+      "sha256": "739834e4023b1aff4ca35b78e882a2d0d81329c5fc0154ec25706154ae4d35ea"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-evidence.ts",
+      "sha256": "f75522d8215e4a59c5cd056a645f39c2806e05c025014d97e1a927bf63734d0c"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-generation-review.ts",
+      "sha256": "1b3dd61ccbe7c37ec60637f7485c0fe7541f632b73c20717de2f7198b44306ca"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-platform-mapper.ts",
+      "sha256": "938885d048c87a09b42794c18138339528fd073ea1cd80338049ecbb4d027f11"
+    },
+    {
+      "path": "packages/core/src/agents/mmv-version-change-classifier.ts",
+      "sha256": "107242f79172c600460e85ac3962752eb8d9d03a7836053aa6b41121041b4137"
+    },
+    {
+      "path": "packages/core/src/agents/official-product-candidate-normalization.ts",
+      "sha256": "2758d756517a841b9f531ede2a51c710119352ce19707193db504aed0e017685"
+    },
+    {
+      "path": "packages/core/src/agents/pbev-source-observations.ts",
+      "sha256": "25b6892fb52c794593ef526e79d6d8c8e1c1f2a93301bf589b020c060aa699d4"
+    },
+    {
+      "path": "packages/core/src/agents/price-agent.ts",
+      "sha256": "687127f300492589f268f34c96938eef66211981ff40d0f41ad1fe078bdfa433"
+    },
+    {
+      "path": "packages/core/src/agents/price-target-binding.ts",
+      "sha256": "ecf159f6ae0852d171a3d4061eea15d3a44ce472d32f9e34d431af9320b9b3e0"
+    },
+    {
+      "path": "packages/core/src/agents/raw-commercial-price.ts",
+      "sha256": "0c999ac62a2eeb56c3bc017d58d7c72d9e1b2e1635451d9fc267d5e5a01f28fb"
+    },
+    {
+      "path": "packages/core/src/agents/raw-price-matching.ts",
+      "sha256": "661a82da4fa6808afdefd001884867ddb9c1e90ba13c278f96280bf68426946d"
+    },
+    {
+      "path": "packages/core/src/agents/source-first-price-reconciliation.ts",
+      "sha256": "f849cdc7b48a98e46ddd8c3ec28d1b0f15a0d1aae376e956f22b3545f09f1402"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-ai-review.ts",
+      "sha256": "31cf90007ded04c914479f17e08870b23988e70939e2defe705ee74c61c0db88"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-atomic-commit.ts",
+      "sha256": "a7dccb22a4cb77d97aa57480f04e580b3473b6a584268d77305b3caa2128fe97"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-baic-import.ts",
+      "sha256": "6b4bcef0c1db5f21d9aec47ac545ae98a656ef6116f4c49a433f260b750aa49c"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-baic-matrix.ts",
+      "sha256": "19eabc33448fa210084f5c303bcbcb1aae74243302e9390fcea22e268e1f1f09"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-catalog-suggestions.ts",
+      "sha256": "1734b3c7be8d57d357f28da266d37fc1a565e7117965969c52fea5bb5f681fca"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-db-projection.ts",
+      "sha256": "9952a915485fe3b991a41ed0ea943ae309ea4d62028c9cbd883f90b571f26044"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-events.ts",
+      "sha256": "cb4b3164e9d7e39fec7b5bd3a420eb88c555142c3e248cffc016b679e82fbf40"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-gwm-equipment.ts",
+      "sha256": "3dddf82119342500d9753f587e8665a9918699f52220bc73cf4a4acde5fa9461"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-gwm-technical.ts",
+      "sha256": "3aac16ab1fa90f93a44e69b840b9c65b3cb5ac98fbfc4d0a80860d302480de89"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-pilot.ts",
+      "sha256": "011090165c108b7ff3c4a6acb6f7e58193ce2b0e6d0b60f412ad91ac44b8785b"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-reconciliation.ts",
+      "sha256": "50d9980868381de852a833d7cf7acfb434bce94f6b1c6401dca798fcc4057bcd"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-review-projection.ts",
+      "sha256": "5a9ade4375ee63ded6459a3957c24db72d81afe0b84e2cc829bc21dd25c7ef24"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-supervised-candidates.ts",
+      "sha256": "ae087928be6738e6344b6603d57fc9d299c0ae6932c5aa07f835d05faa503903"
+    },
+    {
+      "path": "packages/core/src/agents/spec-agent-write-plan.ts",
+      "sha256": "3242784fc6f5508b4302a458aad4ae6d4c18d83eb89a3ea277bba606de75f7ac"
+    },
+    {
+      "path": "packages/core/src/agents/spec-approved-alias-reuse.ts",
+      "sha256": "47e6a2d719d7026fc961dbf991f6341beeab2c67098fc2d6d4fe2038df914880"
+    },
+    {
+      "path": "packages/core/src/agents/spec-claim-value-separation.ts",
+      "sha256": "c4504159934835dac6e79bd1920972e080afd4c63c0d65df00bb9d36cb74c265"
+    },
+    {
+      "path": "packages/core/src/agents/spec-document-semantic-hints.ts",
+      "sha256": "aaf756125ca2cfb49d6619d7c533a7a3af97934a41e50b27eb71514b7a714b07"
+    },
+    {
+      "path": "packages/core/src/agents/spec-extraction-learning.ts",
+      "sha256": "90ee76b1b3aed417f1e7830ac14714e6239c4dfc137f6d38b42decdbbae6574c"
+    },
+    {
+      "path": "packages/core/src/agents/spec-extraction-review.ts",
+      "sha256": "38f39757adbf4c5a9d1e2870871cdfce4f28cf132c9947c520a5d5ba6630c3a9"
+    },
+    {
+      "path": "packages/core/src/agents/spec-review-value-commit.ts",
+      "sha256": "99e05fdbd86fa0fafd5694b239557dbab22806c7a16201cc2c166ce132adfa2b"
+    },
+    {
+      "path": "packages/core/src/agents/spec-validity-carryover-policy.ts",
+      "sha256": "76176ec07567d4c290b7b185fbf9d10142512f7187f9c12a88b7d31e1064e9b0"
+    },
+    {
+      "path": "packages/core/src/agents/spec-vocabulary-hints.ts",
+      "sha256": "ee9766065cd476252fffeaee3e12828489a77647c00067b85f14c30a6ca9e3c3"
+    },
+    {
+      "path": "packages/core/src/agents/universal-price-extractor.ts",
+      "sha256": "e252fc641f1a30584d29cc5fc466f67d11264c8d2b64ba41640b06984691fc81"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-detection.ts",
+      "sha256": "1ac13dac42ce943c56b58c4731c13b1fabd772f25ad7b2f725319ad25f77db93"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-dictionary.ts",
+      "sha256": "be71b95ab87b4159d817668d5bd3ba125f0d98bab5be9dda7de216e4f5b1d860"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-event-entity-resolution.ts",
+      "sha256": "972acb193ef5472b8572f7d373a6b555f8afcb7ea4073099a86b0f607b369796"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-identity-leads.ts",
+      "sha256": "a8309bafa5fae2bdc7e4a8fbb3567d7cb88426ae1a590a86c509c3d8f726c831"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-intelligence.ts",
+      "sha256": "77c468d5b45fedf42c5550f2b1c6831e113d4e902aeacf213997a78ea41132f3"
+    },
+    {
+      "path": "packages/core/src/agents/watcher-launching-map.ts",
+      "sha256": "7291436f60f506fb6d2d568313eb9669cc57c8fd847c101dc37f4156bb2ae2cc"
+    },
+    {
+      "path": "packages/core/src/use-cases/load-administrative-product-specs.ts",
+      "sha256": "08593daa6d36395081a48f975aa397e4336001395987ba294c4892db019cdbd1"
+    },
+    {
+      "path": "packages/core/test/agent-review-contract-26.test.ts",
+      "sha256": "4959179cc74e55667ad402a9df74b713aee33e6e7c54b470cbce2ceaea8dc501"
+    },
+    {
+      "path": "packages/core/test/brand-connector.test.ts",
+      "sha256": "1430e222657254dd61df337e3867cd438cd291f615bf77743aae3dac88bfef3e"
+    },
+    {
+      "path": "packages/core/test/brand-source-coverage.test.ts",
+      "sha256": "96f4af7add219a8543cdb96c842271d69420d2c13ca090c68088ac0973f7d596"
+    },
+    {
+      "path": "packages/core/test/engineering-agent.test.ts",
+      "sha256": "2fc0cbb24cc9c311a153b3e9e5c8462fb9e787146005444a5dd97f9716e03e9e"
+    },
+    {
+      "path": "packages/core/test/engineering-brand-accepted-replay.test.ts",
+      "sha256": "304d4a47572024763807c0f9d619c25a473d11d1a32564d64c3abdf99c3a330a"
+    },
+    {
+      "path": "packages/core/test/engineering-brand-replay.test.ts",
+      "sha256": "8e11f50c50de5a56eb871b023e2e6a0cae080f0dbf0605767c5bae8a5b246c39"
+    },
+    {
+      "path": "packages/core/test/engineering-cost-governance-audit.test.ts",
+      "sha256": "018b00f84cbe7dcaad7590744324e11a57ca25b410b50a29a0e13caf39e31115"
+    },
+    {
+      "path": "packages/core/test/engineering-cost-policy.test.ts",
+      "sha256": "031aba37305cb219450d1bdf3a6f2a097fbd0e466690d412455f79df58a47322"
+    },
+    {
+      "path": "packages/core/test/engineering-evaluation-loop.test.ts",
+      "sha256": "cf66c716149424d5f7dba4b60b2bd3ad25fbdce10d7d51a837196dca7aafc1de"
+    },
+    {
+      "path": "packages/core/test/engineering-failure-intelligence.test.ts",
+      "sha256": "427de0af89b2b1053fef355ac655181b9b3a43163ca838c6f6009614abaa1426"
+    },
+    {
+      "path": "packages/core/test/engineering-golden-benchmark.test.ts",
+      "sha256": "8e6d108c4a03147fb50ea9f8e9fe9bb1ca21b7a28bd773b1b12b10b082137301"
+    },
+    {
+      "path": "packages/core/test/engineering-iteration-gate.test.ts",
+      "sha256": "cfae96d08a8b73dd86d7b951660c8a7af2c55bf1f00b221c456f5a6e59602aa7"
+    },
+    {
+      "path": "packages/core/test/engineering-patch-manifest.test.ts",
+      "sha256": "44ec4046f0105c12cf6779230c9238e396c3294463b9118dfd8c986beba2bb01"
+    },
+    {
+      "path": "packages/core/test/ford-ranger-xls-matrix.test.ts",
+      "sha256": "2fdb507386da8d8ce379b7c5eb2ef92a4d50ac9d385f849c17360f5c67c62e8f"
+    },
+    {
+      "path": "packages/core/test/ford-xls-2027-source-fusion.test.ts",
+      "sha256": "33dd57f5b20fd66d39eda72fc2a7a546e9d13cbca379c452a33cede97b6b06c4"
+    },
+    {
+      "path": "packages/core/test/ford-xls-my2027-html-evidence.test.ts",
+      "sha256": "77560c897eba7688191965fa5f7401857ab1c0443de25347cfd13591f3b82a9c"
+    },
+    {
+      "path": "packages/core/test/ford-xls-my2027-source-audit.test.ts",
+      "sha256": "f7609fde3fb557737f449a81302a3ff87582728b16d8abf984d789e81ac54ccd"
+    },
+    {
+      "path": "packages/core/test/ford-xls-source-quality-gate.test.ts",
+      "sha256": "680e2b59bbc365699892c3bc6d5c4d6497e498e686485406ca69b656700744be"
+    },
+    {
+      "path": "packages/core/test/generation-evidence-collector.test.ts",
+      "sha256": "f67029ed90b6533fc7f1e6b2fc6d071b1a813b2a70f5155293bb9c18e41707c2"
+    },
+    {
+      "path": "packages/core/test/mmv-apply-contract.test.ts",
+      "sha256": "33d4bc072a71e1713aee8279015c1afe815faf9233fa89cd379242e4a9234f6a"
+    },
+    {
+      "path": "packages/core/test/mmv-evidence-confidence.test.ts",
+      "sha256": "bf3e40a919abdddaae8db78afaa072617a457008f5c91d886458e94855f44be7"
+    },
+    {
+      "path": "packages/core/test/mmv-generation-change-classifier.test.ts",
+      "sha256": "7bde0ed99ab5a9ec9a24255ac2ffc406b1a83c9fc513ae52e65bca292cee361b"
+    },
+    {
+      "path": "packages/core/test/mmv-generation-evidence.test.ts",
+      "sha256": "363aea28b6dc1aa74e22fd0a3d1417aebbf372dccb8e3737c1eecd2c8a2f78fe"
+    },
+    {
+      "path": "packages/core/test/official-product-candidate-normalization.test.ts",
+      "sha256": "d5b27d1ad84cfa649bec33a7e1b46cfcf2850a2e7230989c5a8f10169cc0527c"
+    },
+    {
+      "path": "packages/core/test/pbev-source-observations.test.ts",
+      "sha256": "77d5bdbaee0152f7a6f9623273a3b55d4dce20303cc5be9ab76a9e55dba90d49"
+    },
+    {
+      "path": "packages/core/test/price-check-classification-26.test.ts",
+      "sha256": "b9eb44fc3175f2bc0d3344eec3c56f4f1b3907263acea83aabc1e5a89c6b849c"
+    },
+    {
+      "path": "packages/core/test/price-target-binding-url-26.test.ts",
+      "sha256": "f3dad2d34a0d866da7ee8287770119ee7c5d2c843758569c64a6812c5b489ab6"
+    },
+    {
+      "path": "packages/core/test/raw-commercial-price-26.test.ts",
+      "sha256": "2c29f639ff85422ede2fa67a263a6bcf2492786ed449ca46a84a6e09067914f9"
+    },
+    {
+      "path": "packages/core/test/raw-price-matching-26.test.ts",
+      "sha256": "06ddab86136cdea0b8442035754f10bfe08bc04fc36ca98663767fbc6ce8502a"
+    },
+    {
+      "path": "packages/core/test/source-first-price-reconciliation-26.test.ts",
+      "sha256": "bb96ed5bf7fa9be0e0d7d1000603e78b299cee28787a27535345d19e3af86006"
+    },
+    {
+      "path": "packages/core/test/spec-agent-ai-review.test.ts",
+      "sha256": "6c7522a5f01bd5fb940c5c0b85915d751fba354b5a2e5399aaf52fbde37ed6c0"
+    },
+    {
+      "path": "packages/core/test/spec-agent-arcfox-golden.test.ts",
+      "sha256": "d6b4a761535d8a1cf8cde2ae9a4c80a6e3ef463655c264d75230f24aedaa3f6d"
+    },
+    {
+      "path": "packages/core/test/spec-agent-atomic-commit.test.ts",
+      "sha256": "efeedc80d9cfba8af566505707a44d60195cdb9ea9ef7fac7075b31f56728183"
+    },
+    {
+      "path": "packages/core/test/spec-agent-baic-import.test.ts",
+      "sha256": "a0085d6ae9edbfeec0f2bd5caa5dd3cdf2418b905dca6808654c05141f6496df"
+    },
+    {
+      "path": "packages/core/test/spec-agent-baic-matrix.test.ts",
+      "sha256": "7e3a4fa672b83aae7775679c1eb6490618a9c8f5518b5856769a0bdd6ad6cf85"
+    },
+    {
+      "path": "packages/core/test/spec-agent-catalog-suggestions.test.ts",
+      "sha256": "3602f0a12f8a12f5c2bc708df2cf47e30f5e62b691d3164002eb87867d31442c"
+    },
+    {
+      "path": "packages/core/test/spec-agent-db-projection.test.ts",
+      "sha256": "c3fbb26a1cbdea16dd9917da8e17fb9448f7cc04eb668465efe38ce41b0128c2"
+    },
+    {
+      "path": "packages/core/test/spec-agent-events.test.ts",
+      "sha256": "8445b743987f7c92201762b3331f5dcc4349a18e25518bf8c9a1bb9ce4343554"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-equipment.test.ts",
+      "sha256": "cdd55155669a8c65d0d335a98b72b3d2fd0f4b89e00eb893d5e5f2052aea188f"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-phev19-2027-golden.test.ts",
+      "sha256": "7416a8053a87ea8e7b3ba3059e5cac383bf62bd1e5de7186dd58830ea4f7eec9"
+    },
+    {
+      "path": "packages/core/test/spec-agent-gwm-technical.test.ts",
+      "sha256": "f6c1c194d08eefb706e6ccf66cde657d89b2350d3e2a0c3967901ce331872d8e"
+    },
+    {
+      "path": "packages/core/test/spec-agent-persistence-plan.test.ts",
+      "sha256": "c04ee1a756ea3a648ac91b8b38618fc92e37f67ea245935aa4cebaa9e85de241"
+    },
+    {
+      "path": "packages/core/test/spec-agent-pilot.test.ts",
+      "sha256": "6ffe4faee5ab73d059ffa2c31e61a2d4fbe3f0c105f57fe5f3c07f13eac96767"
+    },
+    {
+      "path": "packages/core/test/spec-agent-reconciliation.test.ts",
+      "sha256": "474900f9ddc222d9ac2024201eb07e39f2baf43a28cef37c36b7af02c914b3ea"
+    },
+    {
+      "path": "packages/core/test/spec-agent-review-projection.test.ts",
+      "sha256": "7f6e2223d534a1d61d872caf22035947706189eb5dad4bcc93d7e54f3861b1d4"
+    },
+    {
+      "path": "packages/core/test/spec-agent-supervised-candidates.test.ts",
+      "sha256": "9d5499366b96009a8fbfd62b18d96e942f5996b117948398c3b9e31bb5c8a8d7"
+    },
+    {
+      "path": "packages/core/test/spec-agent-write-plan.test.ts",
+      "sha256": "adb3688758d99fa161f2917e28bb75c9b4fcdafb032f1572cc38589010b9f315"
+    },
+    {
+      "path": "packages/core/test/spec-approved-alias-reuse.test.ts",
+      "sha256": "40fb7c94001bb7ffbd34ce56be36516db8636404cd8048701dfb81608bd339b9"
+    },
+    {
+      "path": "packages/core/test/spec-claim-value-separation.test.ts",
+      "sha256": "feafc98e7c8ecd96289cc5c95731be814b3cc15532a5c47ba21bc4fe1001f26b"
+    },
+    {
+      "path": "packages/core/test/spec-document-semantic-hints.test.ts",
+      "sha256": "cd5f0cffc3992a5c807a340ea8b0fed52d6525b9e17654c15b281dfe979254d3"
+    },
+    {
+      "path": "packages/core/test/spec-extraction-learning.test.ts",
+      "sha256": "7ce70019c04c74987a8287af0a4668431f2bbaa5c5cb2ed5ef91d9376a181a29"
+    },
+    {
+      "path": "packages/core/test/spec-review-value-commit.test.ts",
+      "sha256": "c7ca122eacb8049708aa82e48daab34ce4c4360da5e5cd1aee91a042e8d49ba1"
+    },
+    {
+      "path": "packages/core/test/spec-validity-carryover-policy.test.ts",
+      "sha256": "0f2d16eec30236542726c4a71d1a993b6a0b5cef2fc592676400bae99eef4d2d"
+    },
+    {
+      "path": "packages/core/test/spec-vocabulary-hints.test.ts",
+      "sha256": "0140c68fc96727cab772a13c18929c37dd3459dbfd1d870e28afa8b67fdab82a"
+    },
+    {
+      "path": "packages/core/test/universal-price-extractor-26.test.ts",
+      "sha256": "caea274a564ff8e43226c3abf531c0b35cc0cc34cf8218e887ad08f0d6bf82a0"
+    },
+    {
+      "path": "packages/core/test/watcher-event-detection.test.ts",
+      "sha256": "336093c180812e6b4cc122ecfcd15af53e7178db779e794d72d3c74846de0de8"
+    },
+    {
+      "path": "packages/core/test/watcher-event-entity-resolution.test.ts",
+      "sha256": "9eb23fe0b99f21af0aaa1a2df0395d6399bc62b2be7d55f3d146ff47c4446270"
+    },
+    {
+      "path": "packages/core/test/watcher-identity-leads.test.ts",
+      "sha256": "fe627849c5623c24d722c58cd9da7f8ce4f18363a1695a08b34ce3efaf2dab6e"
+    },
+    {
+      "path": "packages/core/test/watcher-intelligence.test.ts",
+      "sha256": "c8eec1c8aa7d3cb292dfb7d90313160067d83e0abd5e4ad68ca3d691ac93a71b"
+    },
+    {
+      "path": "packages/core/test/watcher-launching-map.test.ts",
+      "sha256": "847f2d06a51958662beadf76eaf9102edd3ff5de9f0b4ac43d3b66cf488fa107"
+    },
+    {
+      "path": "scripts/agents/agent-execution-envelope.ts",
+      "sha256": "1c838d5df120a234cdc272f31abbfea6ba1ce85d50312f4c8c35567cbbd34e5b"
+    },
+    {
+      "path": "scripts/agents/agent-pilot-budget.ts",
+      "sha256": "2ca09794faf4a47780ed87248faa52a2fc6247915d930459917f682f64d013a8"
+    },
+    {
+      "path": "scripts/agents/ai-usage.ts",
+      "sha256": "307f440acc7d34009c904681c53ac48de04be53160dfa7a49ef5c421c8f406db"
+    },
+    {
+      "path": "scripts/agents/brand-index-fallback.ts",
+      "sha256": "f0e1964741819558014998325f10add326e0be95d323427f277c5c846cdafde6"
+    },
+    {
+      "path": "scripts/agents/collect-openai-agent-costs.ts",
+      "sha256": "8209a1bec4f9c408b9b34baa53a981e8e4eeb8570b3e75ac30d0a320ae09476a"
+    },
+    {
+      "path": "scripts/agents/configurator/complete-capture-cli.ts",
+      "sha256": "98170a85c7f1166b8809e11a5f0cbd7fb83596a9e10cf83d064771468549108b"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-catalog-preview.ts",
+      "sha256": "a3962ce47b11005c5c39e378d7f9ee53f00937245205264749364be7a85fc8a4"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-complete-capture.ts",
+      "sha256": "28fbec03c5b000955fbadb86f4f6a27698155867347d31143c9026f8b7f44bce"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-driver.ts",
+      "sha256": "6201d914c72d4ec42d3dafa4bd139c9a658d53d8db48e6e9246394755b21cf68"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-equipment-components.ts",
+      "sha256": "b3035907d0dd3c5b5e18a28bd56eceaea49889c4b39efb12de21d5dc24d03536"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-evidence.ts",
+      "sha256": "312670d8a576a805ab7a56760f517c3b2890e6a59480b4c06dbf00d44b183b3b"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-semantic-reconciliation.ts",
+      "sha256": "a214acfe39ea626fe26350a444f854e0b2b03f22ef2e80d8954abda99ab5ce67"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-semantic-rules.ts",
+      "sha256": "223e9beb196bbe0bc8c4501a4f85692dca613e20e8738edfaa51a06fe86b6b87"
+    },
+    {
+      "path": "scripts/agents/configurator/configurator-spec-handoff.ts",
+      "sha256": "603148128e92c0f0a972bec509b77859c3a862d957d71382a8557668fbd66650"
+    },
+    {
+      "path": "scripts/agents/configurator/playwright-configurator-port.ts",
+      "sha256": "bb29cc7c4c9d49102b4d6f3d1b938dfcae727d204f6bb7cf596a40db95136e9d"
+    },
+    {
+      "path": "scripts/agents/current-discovery-report-writer.ts",
+      "sha256": "3868a2e0e95e7c91850376cf0c7d47c7630bf1b7142106f32f7994ca928b171c"
+    },
+    {
+      "path": "scripts/agents/engineering-benchmark-cli.ts",
+      "sha256": "1f168a19419d2ebe9d9eb6099e0d325c37fd792f493350de0d70db3cdb5e7d67"
+    },
+    {
+      "path": "scripts/agents/engineering-brand-observed-coverage.ts",
+      "sha256": "41e4fafce40a3cd268b7fbd7c6f5ba7ccc3d9f2c33fd0d1e3f786bde349a0d83"
+    },
+    {
+      "path": "scripts/agents/engineering-capture-cli.ts",
+      "sha256": "c00322ea8c08f813ea44968cd551c65a972a7db819ee52cc352ebfd50a271245"
+    },
+    {
+      "path": "scripts/agents/engineering-capture-verify.ts",
+      "sha256": "7dc8ea76e7e2ee15112fd4a73d0cbdd76c20cb395edb4e1a9ecd60d13d92f8df"
+    },
+    {
+      "path": "scripts/agents/engineering-central-log.ts",
+      "sha256": "4e40c95260119cd05924425a27461fbd9da8bcc838c21482fa854ca93ffa7c9e"
+    },
+    {
+      "path": "scripts/agents/engineering-failure-reason.ts",
+      "sha256": "71c55a1bc3799a9f49a62f17e25d7de86e792b68d63f796d1a0b20b0868715bf"
+    },
+    {
+      "path": "scripts/agents/engineering-node-pinned-network.ts",
+      "sha256": "a40c94248b50b238d07cf73ab556c6f0a98f21f42effa60f6ef8bc21d67dc26b"
+    },
+    {
+      "path": "scripts/agents/engineering-run-log.ts",
+      "sha256": "320d81b91fbcafa64d3966266ed7f99727ad2a4d412ef2126dfeb442a8a9c1dc"
+    },
+    {
+      "path": "scripts/agents/engineering-safe-capture-transport.ts",
+      "sha256": "1a0d16b0cadd536878e51c9010da54f37378ec5d360c60e4d01bbeb50f5a959a"
+    },
+    {
+      "path": "scripts/agents/engineering-source-capture.ts",
+      "sha256": "d39920fe537790540bd9361d489797f062fb1e6ad2a2717872225983e4c6593f"
+    },
+    {
+      "path": "scripts/agents/engineering-supabase-cost-admission.ts",
+      "sha256": "c4e7adcf0bb50fc806729659bbfb18298e64301739574389fef8e0a52e5b93ab"
+    },
+    {
+      "path": "scripts/agents/engineering-worker-telemetry.ts",
+      "sha256": "344f20b944ecf1f1230e0df6dd910b4eae5f6064b44e6910d2f17b512985d465"
+    },
+    {
+      "path": "scripts/agents/enqueue-gwm-brand-qa.ts",
+      "sha256": "44778efbb759a3b65af24daa56d43deb65dd1e059aea7c881e3d32ecfe5a0287"
+    },
+    {
+      "path": "scripts/agents/fipe-agent-pilot.ts",
+      "sha256": "f744d67696c6220db54a3638abeaf91964e598e0dd1dd7154bf957894ecd734d"
+    },
+    {
+      "path": "scripts/agents/fipe-ranger-matching.test.ts",
+      "sha256": "29db25ede5ba09d54c8b18a12b4e9a97c036227de0e528105b7acc8ed6107448"
+    },
+    {
+      "path": "scripts/agents/ford-xls-html-snapshot-2027.ts",
+      "sha256": "2881ce91dc30d7abaffbb7795bb828606a4b432372e4d5fc18de3f4356c714fe"
+    },
+    {
+      "path": "scripts/agents/ford-xls-raster-regions.ts",
+      "sha256": "761473e447d2f7f82d4dacf3c2cd8eac7c8261a96e5b24a5dcbe3bb80f2a78af"
+    },
+    {
+      "path": "scripts/agents/generation-one-shot.ts",
+      "sha256": "dcb2aa81a0b7e9ee81ed760f678e5ccd8383bab1d9c991703088d33c93449f54"
+    },
+    {
+      "path": "scripts/agents/gwm-price-sources.ts",
+      "sha256": "416f0b4a177598ac75f022f526b91d2ff5eef6bf6930a500fe1ab5d1d5121431"
+    },
+    {
+      "path": "scripts/agents/leapmotor-configurator-equipment.ts",
+      "sha256": "473ddaddf1fdc1dc9a2a64b1b4ea3de49a15da2f8b3f3727638e5f48212b5022"
+    },
+    {
+      "path": "scripts/agents/my-launch-benchmark.ts",
+      "sha256": "ba2a0c01b402290b9ba81c10a5439ab0724d5c348d2603bcf4533f073d7e16b1"
+    },
+    {
+      "path": "scripts/agents/ora5-direct-probe-cli.ts",
+      "sha256": "99a2ff17b27f5eb9bb6007094e928da98a5194463a6973c9a501d07badb6d167"
+    },
+    {
+      "path": "scripts/agents/price-compact-preflight.ts",
+      "sha256": "a54b0102e1d94deea86089709182405b4780cc59157f7a8b2b0c9e7f01112a06"
+    },
+    {
+      "path": "scripts/agents/price-ora5-direct-probe.ts",
+      "sha256": "ae1c4ae041a59243f3d662b97a1ded7010242270b7ca8cec846a6679a0820bca"
+    },
+    {
+      "path": "scripts/agents/research-batch-contract.ts",
+      "sha256": "c8eff2ad021f63b1cc27a7b6c41549713730bfa2ff3de8c3404f66fdcfcb6e32"
+    },
+    {
+      "path": "scripts/agents/research-batch-runner.ts",
+      "sha256": "8a5f79720b103c1e48b058ac7ffa06328f632fde7d38dd366509a2d28d06e49e"
+    },
+    {
+      "path": "scripts/agents/run-brand-connector.ts",
+      "sha256": "63f41784a61e6279537a762311932b247e74b3202e1b5c65a86a593ca7f14725"
+    },
+    {
+      "path": "scripts/agents/run-launch-my.ts",
+      "sha256": "284a994b22b082b2472a5b1492b14d37f335d275b924331c6bb287c8853e234c"
+    },
+    {
+      "path": "scripts/agents/run-mmv-multibrand-validation.ts",
+      "sha256": "b157ca5ea258a8a463a04acdcfcca771f40ca53bca651fea7de84d59ce285906"
+    },
+    {
+      "path": "scripts/agents/run-price.ts",
+      "sha256": "c2faf296332501bdd72351c897710737c8a2dd135896e9e0d9f052691b9c07be"
+    },
+    {
+      "path": "scripts/agents/source-monitor.ts",
+      "sha256": "957411b5a4829ef1a4b3d1f29d240b6cf3aa8afd1ea2da0a197d021ae2bcb1a6"
+    },
+    {
+      "path": "scripts/agents/spec-agent-baic-pdf-dry-run.ts",
+      "sha256": "e38d9564c8aad04c8cc60a03d921f6f73f4e713efe2f32f4674c4deabc43b73c"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-ai-pilot.ts",
+      "sha256": "0e492213602aa3baa3963f4f6907af636b55b6ec8cab0f77244a22eda051323c"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-dry-run.ts",
+      "sha256": "84286daf2de8605d631010844c89be91fc696c84d0c8cf414a73b4b60d73dff0"
+    },
+    {
+      "path": "scripts/agents/spec-agent-gwm-equipment-benchmark.ts",
+      "sha256": "b4dc28d98fa3b6652f19b8fed8bbea2d43df5e70956ae8bb2a4595e7890f8814"
+    },
+    {
+      "path": "scripts/agents/spec-agent-s27-once.ts",
+      "sha256": "486ac5fa6a68ce61eb533976fb8db3d92a2d9a3d4a3098ada98f53ca71584cd2"
+    },
+    {
+      "path": "scripts/agents/spec-extraction-replay.ts",
+      "sha256": "19f0578b32d5375830217e7df94dd476fe5288cb5601c61797fb1c7066734445"
+    },
+    {
+      "path": "scripts/agents/test/agent-pilot-budget.test.ts",
+      "sha256": "a92d70752283b5c6af92d363f81f9fe8d01b14280411736448ad9c142ac223d3"
+    },
+    {
+      "path": "scripts/agents/test/ai-usage-intended-run.test.ts",
+      "sha256": "0d9ff4a48ba323afc325cb77cd61e57de28085c419807126fc36ee6aff36aa53"
+    },
+    {
+      "path": "scripts/agents/test/brand-connector-cli.test.ts",
+      "sha256": "be93c88596576ee68ca4f46e21d3a1d261f4b51a5e1eaa8107c7f775e5764028"
+    },
+    {
+      "path": "scripts/agents/test/brand-product-source-expansion.test.ts",
+      "sha256": "525abf1a3abff26685a3c14ea817bce50aea025f898025d5d315536339139468"
+    },
+    {
+      "path": "scripts/agents/test/collect-openai-agent-costs.test.ts",
+      "sha256": "f9a5c72f14620906ee39eb6f567395a00f2752965cab5a49f23f6ee84a9d61ec"
+    },
+    {
+      "path": "scripts/agents/test/engineering-benchmark-cli.test.ts",
+      "sha256": "0b95743673b924c237ad26dc1e488a5a05d1dd8e0a58421d0a82acaafeb4b13d"
+    },
+    {
+      "path": "scripts/agents/test/engineering-brand-observed-coverage.test.ts",
+      "sha256": "92e7df93b2c4327bf61f447d29893f5ebf358d3787cdc14debc9599e6606237b"
+    },
+    {
+      "path": "scripts/agents/test/engineering-brand-official-inventory.test.ts",
+      "sha256": "0900996b3a83a612a1cf82720e0c91ae6528dfc32ae57bf01482782771d631cc"
+    },
+    {
+      "path": "scripts/agents/test/engineering-capture-verify.test.ts",
+      "sha256": "c85af2fc005664f9c7e6dfc31a1fa256af54fcae3ed8df4076d4101bd5ddc6a1"
+    },
+    {
+      "path": "scripts/agents/test/engineering-failure-reason.test.ts",
+      "sha256": "9be40951d36d90bde7c149032a15d04cf4b365d1db977681b97887bb5940db90"
+    },
+    {
+      "path": "scripts/agents/test/engineering-run-log.test.ts",
+      "sha256": "990f2d0271c670afd1643333a0fd4a0fed7a5053e9b079e8c8c41ad65d6292e3"
+    },
+    {
+      "path": "scripts/agents/test/engineering-safe-capture-transport.test.ts",
+      "sha256": "23a3c509c26d48c0a5d41312150cbe7f9a39b0fc557aafeef99d2d6d90b5685d"
+    },
+    {
+      "path": "scripts/agents/test/engineering-sandbox.test.ts",
+      "sha256": "2216e062bed07599c7d5c7418cb24e23aedc5308e6f62809ca6bfe67f8ec9cd4"
+    },
+    {
+      "path": "scripts/agents/test/engineering-source-capture.test.ts",
+      "sha256": "f5f629edfeb8b89e911db2c9ea01d076a9dbfb7347bfd7be90f95da6a713cbfa"
+    },
+    {
+      "path": "scripts/agents/test/engineering-supabase-cost-admission.test.ts",
+      "sha256": "0ce45d8b92e304ddff94c71f006801bd9916a0ef7f5d1a33783e65cd89674efb"
+    },
+    {
+      "path": "scripts/agents/test/engineering-worker-telemetry.test.ts",
+      "sha256": "47f1d5fa784758e155fca4bc2c52ba6fb7bea40c61c67c338a10b4065b4ae87c"
+    },
+    {
+      "path": "scripts/agents/test/enqueue-gwm-brand-qa.test.ts",
+      "sha256": "6128419e5596616f0db9a05e9043495d5f6c6f71901dc8809d02b467c9ac8891"
+    },
+    {
+      "path": "scripts/agents/test/fipe-reev-descriptor.test.ts",
+      "sha256": "d45388b7af1204435e8438f592147b748cb0bcbd4ad957a29e9c93382e1f4380"
+    },
+    {
+      "path": "scripts/agents/test/ford-xls-coordinate-probe.test.ts",
+      "sha256": "f1145f8d4ed542ec0621c8ed7e1083e01db2a02d37205f464ab164a452e108d0"
+    },
+    {
+      "path": "scripts/agents/test/leapmotor-configurator-equipment.test.ts",
+      "sha256": "11aa580646c5d6d745a68074be9f4b516fdd20789c8945583fe57451539b180b"
+    },
+    {
+      "path": "scripts/agents/test/mmv-generation-cli.test.ts",
+      "sha256": "b4cf94159cd1c85e5e8edec6edd69397ce6480a47e60a208f31b7614fefa1cc8"
+    },
+    {
+      "path": "scripts/agents/test/mmv-launch-watch.test.ts",
+      "sha256": "9adbaaac3f69c830c5fa3d9e5e1c5d9082ebc0b286e03a652b1533851d10f482"
+    },
+    {
+      "path": "scripts/agents/test/mmv-multibrand-validation.test.ts",
+      "sha256": "a74919c19c59a7da9c2d3861da2012b69667ddcb25c19daec1822dfe3c4ecb20"
+    },
+    {
+      "path": "scripts/agents/test/model-year-cli.test.ts",
+      "sha256": "ecee8e02c18cd5e643b2fc24aa464f0fcb1f8ad06c7b12da4a000161c2f106a1"
+    },
+    {
+      "path": "scripts/agents/test/price-source-url-matching.test.ts",
+      "sha256": "569b43178b2b487c1d0d6c7cb4df30e2786e4f2c23c48ac32245dd95e4458651"
+    },
+    {
+      "path": "scripts/agents/test/research-batch-runner.test.ts",
+      "sha256": "fc8d5489b5d9965dd3700eafc178ec49aaeb70d50e6b68536f7ce8d3c1e85a72"
+    },
+    {
+      "path": "scripts/agents/test/spec-inbox-validation.test.ts",
+      "sha256": "0c9fd2222a4893d44f8af515acdb16a4d54ee2b0d9c06b1bd6513311c5e4e991"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-entity-resolution.test.ts",
+      "sha256": "dc005187e2a820c5bfbb19a6281a95f624391b8b1ed85846122134159c1619b0"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-pilot-config.test.ts",
+      "sha256": "0eb9fde0af8270e634d84953788847024ccb9ede1e5e0daf053b557c20f5a0d1"
+    },
+    {
+      "path": "scripts/agents/test/watcher-ai-review.test.ts",
+      "sha256": "d0a292dbb731533087281e0cd59086be2f53417208787ee493a0374b2bacc62c"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launch-scoring.test.ts",
+      "sha256": "480a9574837c41c6bdb5a4b32f6f78c2fb194b84ecbe015af25d143b0646d637"
+    },
+    {
+      "path": "scripts/agents/test/watcher-launching-bridge.test.ts",
+      "sha256": "7f84f3c1ff6d68260c6aad37786ef866b9776cee5c57e4f40cdd9057929eb007"
+    },
+    {
+      "path": "scripts/agents/test/watcher-scheduler.test.ts",
+      "sha256": "727c560da3e567c8e9f3b42fba12cffce511a85ac4c125587e536cdfa6491a5b"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-entity-resolution.ts",
+      "sha256": "98a219d12bc4ef4a1bcf1da44397c72294cd9640e78830c31ddb2a11308db4f8"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-cli.ts",
+      "sha256": "20bb53928d4cc7f2f5dbdbddb4db23a8e7e3fbd7998483937eadef1d1447e2c5"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-pilot-config.ts",
+      "sha256": "ab1f9e111b94a9a407c85a096c989b77a9457691eee976aa4c94020193bd20d7"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-probe-cli.ts",
+      "sha256": "6485e77b07415b37c183850c001cad53a7865b3b648fcfeeab685a2c8239ac57"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-resolve-cli.ts",
+      "sha256": "7b3d031888f2bb9bf0bf64b213b14a538e229733170ed4657e96d131534457b7"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review-cli.ts",
+      "sha256": "bf5ecc9d5d417ad40a4a68c8a3a4c39532ccf21da36bd68d03ba8bc9780430af"
+    },
+    {
+      "path": "scripts/agents/watcher-ai-review.ts",
+      "sha256": "91b5d440bcb762a65a8d46805375b5085e3c1f013fa8ffcfb6084d1bab8eeaa2"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental-cli.ts",
+      "sha256": "d57332a70fb615121c8027e85f43918eb87d38b2b9f67d9b9826126c63712b92"
+    },
+    {
+      "path": "scripts/agents/watcher-incremental.ts",
+      "sha256": "8686c1032bb0d8595fbd38ab540b97acf18dbcf8d28dbec1ad60c3fe67a23b91"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview-cli.ts",
+      "sha256": "c342f0c2e8e831de276088d444f7c53f3c440249c48527d3acbb924246fd3148"
+    },
+    {
+      "path": "scripts/agents/watcher-intelligence-preview.ts",
+      "sha256": "74c0db7088c43c369a8c9b01f5e4c043b358c8efef17a3b7e5a26ccc97cfe56c"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-ai-pilot-cli.ts",
+      "sha256": "b730364b999e2372aafa8174d1552885455d6d819fad56549c0fe6e38a25689c"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-recheck-cli.ts",
+      "sha256": "7966332b167f4f3986242bfc8f0f74166857ef54c04aba18e6303fd8db74a714"
+    },
+    {
+      "path": "scripts/agents/watcher-launch-scoring.ts",
+      "sha256": "67c9e74c370ab6f7279a7d82f2d5d70b0293ec88994da01a856c71013d37bea4"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-bridge.ts",
+      "sha256": "391a5014917f2bd7ab6f057c223355fb8e7c96fa38bff30223c50d5148ca0b9d"
+    },
+    {
+      "path": "scripts/agents/watcher-launching-preview-cli.ts",
+      "sha256": "56726621a373c3e2ab48f7108a89f47ed717feaa6e7d099fa471aafcc3878921"
+    },
+    {
+      "path": "scripts/agents/watcher-schedule-consumer-cli.ts",
+      "sha256": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+    },
+    {
+      "path": "scripts/agents/watcher-scheduler-window.ts",
+      "sha256": "6ff764505217deec5ec8d04c616aafbbbb9077ab94782d3ad100581c7dda98d4"
+    }
+  ],
+  "command": "pnpm format:check",
+  "exitCode": 1,
+  "removedFailures": [],
+  "finalLog": {
+    "path": "planner-v2-m42a4-ci-format.txt",
+    "originalLog": ".tmp-m42a4-delivery-format.log",
+    "originalSha256": "1ac8c27502f0a97cca890465ebedfac2e4f49872b8ec0723d802e1b16e9e072f",
+    "sha256": "99ffa1aec8b12d2c357312b63375226ed5efee5c40255d77471713525585294f"
+  },
+  "acceptance": "User M4.2A.4 explicitly requests documented historical format debt; no rule/ignore change."
+}

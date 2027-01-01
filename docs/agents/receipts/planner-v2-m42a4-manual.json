@@ -1,0 +1,18 @@
+{
+  "version": "M44_MANUAL_FACT_V1",
+  "isolated": true,
+  "role": "service_role",
+  "authority": "DRAINING/6",
+  "durableRequest": true,
+  "deduplicatedNormalizedCode": true,
+  "attributedReferenceUnverified": true,
+  "unboundJobs": 0,
+  "receipt": {
+    "jobId": null,
+    "status": "INVESTIGATING",
+    "version": "MANUAL_INTENT_V1",
+    "requestId": "d7b80804-2194-4d6d-8999-4a4dff3d2af6",
+    "materialized": false
+  },
+  "limitation": "SQL factual boundary; Web process evidence is recorded separately."
+}

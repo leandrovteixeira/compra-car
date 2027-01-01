@@ -1,0 +1,45 @@
+{
+  "version": "M44_INTAKE_DEBUG_V1",
+  "debug": true,
+  "jobs": [],
+  "imageId": "sha256:c74633598e5ff45ce6daf39f0a2f3da49272781a79e1553f650d6ba0f08a274e",
+  "intake": {
+    "version": "M44_INTAKE_PROCESSES_V1",
+    "imageIds": [
+      {
+        "entrypoint": "watcher-scheduler-cli.ts",
+        "imageId": "sha256:fece990e3c827a48d98dc04cf21f3d742edd287df3cf8449775323459d00762e"
+      },
+      {
+        "entrypoint": "watcher-schedule-consumer-cli.ts",
+        "imageId": "sha256:a3594101cadb78925b9586d5a9d0dffb4aef36c0155904739767e65f0e2ecf41"
+      },
+      {
+        "entrypoint": "watcher-ai-automation-cli.ts",
+        "imageId": "sha256:851667b1a2b7a6b4bf4cfdb6984f0f03b7dee94c5926032ae10e7bd59eedb54a"
+      }
+    ],
+    "authority": "V2/2_ISOLATED",
+    "before": {
+      "jobs": 0,
+      "agentJobs": 11,
+      "revisions": 0
+    },
+    "after": {
+      "jobs": 1,
+      "agentJobs": 11,
+      "completed": 1,
+      "revisions": 1
+    },
+    "scheduler": "{\"hour\":0,\"nextAt\":\"2027-01-01T23:11:02.081155+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":1,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-01T23:11:02.081155+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T17:11:02.081155+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T17:11:05.998926+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T17:11:02.081155+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"AWAITING_INTEGRATED_WORKER\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "replay": "{\"hour\":0,\"nextAt\":\"2027-01-01T23:11:02.081155+00:00\",\"status\":\"ADMITTED\",\"aiCalls\":0,\"allowed\":true,\"autoRun\":false,\"analyses\":0,\"articles\":0,\"coverage\":\"CURRENT_FEED_ONLY\",\"inserted\":0,\"revision\":\"WATCHER_SCHEDULE_V2\",\"schedule\":{\"hour\":0,\"nextAt\":\"2027-01-01T23:11:02.081155+00:00\",\"status\":\"ELIGIBLE_SCHEDULE_WINDOW\",\"allowed\":true,\"autoRun\":false,\"revision\":\"WATCHER_SCHEDULE_V2\",\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"policyVersion\":701,\"admissionWindow\":\"2027-01-01T17:11:02.081155+00:00\"},\"timezone\":\"America/Sao_Paulo\",\"frequency\":4,\"lastJobAt\":\"2027-01-01T17:11:05.998926+00:00\",\"revisions\":0,\"candidates\":0,\"lastFeedAt\":null,\"pendingJobs\":1,\"agentEnabled\":true,\"plannerHints\":0,\"policyVersion\":701,\"lastAnalysisAt\":null,\"admissionWindow\":\"2027-01-01T17:11:02.081155+00:00\",\"analysisRecovery\":\"SCHEDULE_AND_GLOBAL_BUDGET_ADMISSION\",\"lastCollectionAt\":null,\"analysisAdmission\":\"AWAITING_INTEGRATED_WORKER\",\"canonicalHandoffs\":0,\"recoveryCondition\":\"SCHEDULED_COLLECTION_AND_BUDGETED_ANALYSIS\",\"historicalCoverage\":\"CURRENT_FEED_ONLY_HISTORICAL_GAPS_REQUIRE_ARCHIVED_SOURCE\",\"enqueueEnabled\":true,\"contract\":\"RECOVERY_V1\"}",
+    "consumer": "{\"status\":\"PASS\",\"jobId\":\"522ca9de-83ce-4c51-b784-79abd2fc5871\",\"received\":1,\"receipt\":\"a244b397-397f-453c-882d-c4884cc160a2\"}\n{\"status\":\"DRAINED\",\"processed\":1,\"maximumJobs\":4,\"providerCalls\":0}",
+    "ai": "{\"status\":\"PAUSED\",\"authority\":\"V2\",\"epoch\":2,\"aiCalls\":0,\"executionOwner\":\"WATCHER_FLIGHT_V1_EXISTING_WORKER\"}",
+    "limitation": "Actual entrypoints/PostgREST/parser/persistence. RSS DNS/TLS transport is explicitly simulated; no production TLS certification is inferred."
+  },
+  "limitation": "Only actual service intake entrypoints; not the full autonomous chain certification.",
+  "fixtureReplay": {
+    "sha256": "48758800a889f7c4a7b150f4fd871ef19562f532c71a0daa31fbec019a900676",
+    "producedAt": "2027-01-01T16:41:29.795Z"
+  }
+}

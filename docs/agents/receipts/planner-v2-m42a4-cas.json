@@ -1,0 +1,22 @@
+{
+  "version": "M44_CAS_V1",
+  "isolated": true,
+  "managementContract": "bootsy_authority.cas(text,bigint,bigint,text,text)",
+  "adminRole": "postgres",
+  "deniedRoles": [
+    "service_role",
+    "authenticated",
+    "anon"
+  ],
+  "transitions": 4,
+  "staleCasRejected": true,
+  "rollback": {
+    "epoch": 5,
+    "protocol": "PLANNER_AUTHORITY_V1",
+    "revision": 5,
+    "authority": "V1"
+  },
+  "financialHistoryUnchanged": true,
+  "qaConnections": 0,
+  "limitation": "SQL administrative path; image service proof is recorded separately."
+}

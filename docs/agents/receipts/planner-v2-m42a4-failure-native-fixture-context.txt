@@ -1,0 +1,37 @@
+.                                        |  WARN  Unsupported engine: wanted: {"node":"22.x"} (current: {"node":"v24.18.0","pnpm":"10.34.5"})
+node.exe : node:internal/modules/run_main:123
+No C:\Program Files\nodejs\pnpm.ps1:16 caractere:5
++     & "$basedir/node$exe"  "$basedir/node_modules/corepack/dist/pnpm. ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"jobs":0,"proof":null,"state":"WAITING_EVIDENCE","reason":"V2_VERIFIED_EXECUTION_EVIDE
+NCE_REQUIRED","candidateHash":null,"capabilityAfterInspection":"ENTITY_SOURCE_RESEARCH@V1"}
++ actual - expected
+
++ 'WAITING_EVIDENCE'
+- 'REQUEST_READY'
+
+    at certifyM44NativeHandoff (C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42
+a4-native-certification.ts:72:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async certifyM44NativeRuntime 
+(C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-native-runtime.ts:105:5)
+    at async <anonymous> 
+(C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents\planner-v2-m42a4-runtime-test.ts:70:20) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'WAITING_EVIDENCE',
+  expected: 'REQUEST_READY',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
+undefined
+C:\Dev\compra-car\.worktrees\planner-v2-m42a3-integration\scripts\agents:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: tsx ../../scripts/agents/planner-v2-m42a4-runtime-test.ts

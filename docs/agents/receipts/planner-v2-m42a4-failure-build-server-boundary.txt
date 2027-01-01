@@ -1,0 +1,151 @@
+docker : #0 building with "desktop-linux" instance using docker driver
+No linha:2 caractere:35
++ ... AD).Trim(); docker build --file ops/planner-v2/Dockerfile --target wo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.23kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for 
+docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#2 DONE 0.0s
+
+#3 [runtime  1/16] FROM 
+docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+#3 resolve 
+docker.io/library/node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e 0.0s 
+done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 33B
+#4 transferring context: 903.60kB 0.8s done
+#4 DONE 0.9s
+
+#5 [runtime  2/16] WORKDIR /app
+#5 CACHED
+
+#6 [runtime  8/16] COPY packages/ui/package.json packages/ui/package.json
+#6 CACHED
+
+#7 [runtime 10/16] COPY packages/adapter-supabase/package.json packages/adapter-supabase/package.json
+#7 CACHED
+
+#8 [runtime 11/16] COPY packages/pricing-dry-run/package.json packages/pricing-dry-run/package.json
+#8 CACHED
+
+#9 [runtime  7/16] COPY packages/shared/package.json packages/shared/package.json
+#9 CACHED
+
+#10 [runtime  5/16] COPY packages/core/package.json packages/core/package.json
+#10 CACHED
+
+#11 [runtime  9/16] COPY packages/adapter-openai/package.json packages/adapter-openai/package.json
+#11 CACHED
+
+#12 [runtime  6/16] COPY packages/contracts/package.json packages/contracts/package.json
+#12 CACHED
+
+#13 [runtime 13/16] COPY scripts/agents/package.json scripts/agents/package.json
+#13 CACHED
+
+#14 [runtime 12/16] COPY apps/web/package.json apps/web/package.json
+#14 CACHED
+
+#15 [runtime  4/16] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+#15 CACHED
+
+#16 [runtime  3/16] RUN corepack enable && corepack prepare pnpm@10.34.5 --activate
+#16 CACHED
+
+#17 [runtime 14/16] RUN pnpm install --frozen-lockfile
+#17 CACHED
+
+#18 [runtime 15/16] COPY . .
+#18 DONE 0.9s
+
+#19 [runtime 16/16] RUN pnpm --filter @compra-car/web build
+#19 1.147 
+#19 1.147 > @compra-car/web@0.1.0 build /app/apps/web
+#19 1.147 > next build
+#19 1.147 
+#19 1.996    ▲ Next.js 15.5.20
+#19 1.996    - Experiments (use with caution):
+#19 1.996      · serverActions
+#19 1.996      · middlewareClientMaxBodySize: "64mb"
+#19 1.996 
+#19 2.027    Creating an optimized production build ...
+#19 24.59 <w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (106kiB) impacts deserialization 
+performance (consider using Buffer instead and decode when needed)
+#19 24.60 <w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (253kiB) impacts deserialization 
+performance (consider using Buffer instead and decode when needed)
+#19 24.83 Failed to compile.
+#19 24.83 
+#19 24.83 node:crypto
+#19 24.83 Module build failed: UnhandledSchemeError: Reading from "node:crypto" is not handled by plugins (Unhandled 
+scheme).
+#19 24.83 Webpack supports "data:" and "file:" URIs by default.
+#19 24.83 You may need an additional plugin to handle "node:" URIs.
+#19 24.83     at /app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/next/dis
+t/compiled/webpack/bundle5.js:29:408351
+#19 24.83     at Hook.eval [as callAsync] (eval at create (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@
+19.2.7__react@19.2.7/node_modules/next/dist/compiled/webpack/bundle5.js:14:9224), <anonymous>:6:1)
+#19 24.83     at Hook.CALL_ASYNC_DELEGATE [as _callAsync] (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@
+19.2.7__react@19.2.7/node_modules/next/dist/compiled/webpack/bundle5.js:14:6378)
+#19 24.83     at Object.processResource (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2
+.7/node_modules/next/dist/compiled/webpack/bundle5.js:29:408276)
+#19 24.83     at processResource (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.7/node
+_modules/next/dist/compiled/loader-runner/LoaderRunner.js:1:5308)
+#19 24.83     at iteratePitchingLoaders (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2
+.7/node_modules/next/dist/compiled/loader-runner/LoaderRunner.js:1:4667)
+#19 24.83     at runLoaders (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modu
+les/next/dist/compiled/loader-runner/LoaderRunner.js:1:8590)
+#19 24.83     at NormalModule._doBuild (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.
+7/node_modules/next/dist/compiled/webpack/bundle5.js:29:408138)
+#19 24.83     at NormalModule.build (/app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.7/n
+ode_modules/next/dist/compiled/webpack/bundle5.js:29:410151)
+#19 24.83     at /app/node_modules/.pnpm/next@15.5.20_react-dom@19.2.7_react@19.2.7__react@19.2.7/node_modules/next/dis
+t/compiled/webpack/bundle5.js:29:82479
+#19 24.83 
+#19 24.83 Import trace for requested module:
+#19 24.83 node:crypto
+#19 24.83 ../../packages/core/src/agents/brand-connector-validation.ts
+#19 24.83 ../../packages/core/src/agents/index.ts
+#19 24.83 ../../packages/adapter-supabase/src/fipe-execution-authorization.ts
+#19 24.83 ../../packages/adapter-supabase/src/qa-worker.ts
+#19 24.83 ../../packages/adapter-supabase/src/index.ts
+#19 24.83 ./src/auth/update-session.ts
+#19 24.83 
+#19 24.83 
+#19 24.83 > Build failed because of webpack errors
+#19 24.84 /app/apps/web:
+#19 24.84  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @compra-car/web@0.1.0 build: `next build`
+#19 24.84 Exit status 1
+#19 ERROR: process "/bin/sh -c pnpm --filter @compra-car/web build" did not complete successfully: exit code: 1
+------
+ > [runtime 16/16] RUN pnpm --filter @compra-car/web build:
+24.83 ../../packages/adapter-supabase/src/fipe-execution-authorization.ts
+24.83 ../../packages/adapter-supabase/src/qa-worker.ts
+24.83 ../../packages/adapter-supabase/src/index.ts
+24.83 ./src/auth/update-session.ts
+24.83 
+24.83 
+24.83 > Build failed because of webpack errors
+24.84 /app/apps/web:
+24.84  ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @compra-car/web@0.1.0 build: `next build`
+24.84 Exit status 1
+------
+Dockerfile:17
+--------------------
+  15 |     COPY . .
+  16 |     ENV NEXT_TELEMETRY_DISABLED=1
+  17 | >>> RUN pnpm --filter @compra-car/web build
+  18 |     ENV BOOTSY_PLANNER_REQUIRE_EXPLICIT=true
+  19 |     ARG SOURCE_SHA=UNPINNED_LOCAL_BUILD
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pnpm --filter @compra-car/web build" did not complete 
+successfully: exit code: 1

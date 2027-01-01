@@ -1,0 +1,91 @@
+{
+  "version": "M44_CANDIDATE_IMAGES_V3",
+  "sourceSha": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+  "published": false,
+  "certification": "NO_GO_PENDING_NINE_NATIVE_EXECUTORS_AND_FIVE_SERVICE_ROLLBACK",
+  "services": [
+    {
+      "service": "web",
+      "image": "bootsy-m42a4-web:340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "id": "sha256:16e6bc507baccc562772cf1446835b3813518ad4ad5d5049b9a5f8b3ce1f5a28",
+      "revision": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "strict": true
+    },
+    {
+      "service": "worker",
+      "image": "bootsy-m42a4-worker:340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "id": "sha256:a0fc0fe9f919e08ce1df9934054b568552f15c01b3908b942f3a1f62c90f8831",
+      "revision": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "scheduler",
+      "image": "bootsy-m42a4-scheduler:340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "id": "sha256:2f33b9d1d5a38f7092d2e2463d6a7af15aa60fdffb3290df050b7d40dffab57d",
+      "revision": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "strict": true
+    },
+    {
+      "service": "consumer",
+      "image": "bootsy-m42a4-consumer:340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "id": "sha256:bb63d271273bc03b9599d8b5cd9de28e3ae76076ac315ee22b60b62a7e95cf4f",
+      "revision": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    },
+    {
+      "service": "ai-worker",
+      "image": "bootsy-m42a4-ai-worker:340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "id": "sha256:7fe3472f3d816b220b329c613327cfca39163cd5a7083ef09ecadaa2aeca4d85",
+      "revision": "340cd1b473c27c27c5d9c7f666448e06ec46f588",
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "strict": true
+    }
+  ],
+  "limitation": "Local candidates. Labels and IDs are inventory, not full operational certification. Harness/docs-only follow-up changes do not claim a newer runtime image."
+}

@@ -1,0 +1,13 @@
+{
+  "version": "M44_NEXT_HTTP_V1",
+  "imageId": "sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+  "auth": "REAL_GOTRUE_V2_194",
+  "transport": "INTERNAL_TLS_GATEWAY_WITH_EPHEMERAL_CA_NO_FETCH_PATCH",
+  "role": "authenticated plus server-side service_role",
+  "authority": "V2/3_ISOLATED",
+  "route": "/api/admin/identities",
+  "createdModelId": "5b8116fa-2938-48cf-8d83-0d02690ad5e6",
+  "events": 1,
+  "replay": true,
+  "limitation": "Canonical MM Web action; FIPE server action and all publication actions require separate evidence."
+}
