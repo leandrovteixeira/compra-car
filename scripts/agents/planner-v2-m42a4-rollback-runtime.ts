@@ -10,6 +10,25 @@ type Start = (name: string, authority: 'V1' | 'V2' | 'DRAINING', epoch: number) 
 /** Administrative CAS and actual existing Worker. Never connects to operational QA. */
 export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start, commit: string) {
   const actualSources = await loadM44ActualSources(sql, 'MISSING_COMPATIBILITY');
+  // The cached starting fixture contains M44 1–4. Certify rollback with the COMPLETE
+  // candidate schema, not merely the early financial rehearsal schema.
+  const remainingMigrations = [
+    '20270101171245_qa_planner_v2_m42a4_native_handoff.sql',
+    '20270101193818_qa_planner_v2_m42a4_execution_outcome_contract.sql',
+    '20270101202044_qa_planner_v2_m42a4_preparation_denials.sql',
+    '20270101202817_qa_planner_v2_m42a4_canonical_native_scopes.sql',
+    '20270101204058_qa_planner_v2_m42a4_fipe_rpc_transaction.sql',
+    '20270101205834_qa_planner_v2_m42a4_identity_card_scope.sql',
+    '20270101211504_qa_planner_v2_m42a4_fipe_context_readiness.sql',
+    '20270101212626_qa_planner_v2_m42a4_canonical_brand_gate.sql',
+    '20270101220108_qa_planner_v2_m42a4_shared_review_projection.sql',
+  ];
+  for (const name of remainingMigrations)
+    await sql(
+      'begin;' +
+        (await readFile(new URL('../../supabase/migrations/' + name, import.meta.url), 'utf8')) +
+        'commit;',
+    );
   await sql(
     await readFile(
       new URL('./test/fixtures/planner-v2-m42a4-legacy-price-batch.sql', import.meta.url),
@@ -56,7 +75,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   assert.match(drainLog, /PLANNER_DRAINING/u);
   await assert.rejects(
     sql(
-      `begin;set local role service_role;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V2","x-bootsy-epoch":"2"}',true);select public.qa_planner_v2_claim('${new Date().toISOString()}','${commit}');rollback;`,
+      `begin;set local role service_role;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V2","x-bootsy-epoch":"3"}',true);select public.qa_planner_v2_claim('${new Date().toISOString()}','${commit}');rollback;`,
     ),
     /STALE|DISPATCH_FORBIDDEN/u,
   );
@@ -97,12 +116,29 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
      from public.qa_execution_policy_revisions p cross join proposed order by p.version desc limit 1`),
   );
   assert.equal(admission.allowed, true, 'ROLLBACK_ADMISSION_DENIED: ' + JSON.stringify(admission));
-  await sql(`begin;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"5"}',true);
+  const admissionSql = `begin;set local statement_timeout='8s';select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"5"}',true);
   insert into public.agent_jobs(id,job_type,status,market,brand,input,created_by,created_at,updated_at)
    select '${job}',job_type,'QUEUED',market,brand,(input-'entityResearchReceipt')||jsonb_build_object('evidenceRevision','ISOLATED_ROLLBACK_ZERO_PROVIDER_COMPATIBILITY'),created_by,clock_timestamp(),clock_timestamp()
    from public.agent_jobs where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED'
     and input#>>'{entityResearch,id}' in(select id::text from public.catalog_models where model like 'M44 Runtime %') order by created_at limit 1;
-  commit;`);
+  commit;`;
+  let admissionContentionRetries = 0;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await sql(admissionSql);
+      break;
+    } catch (error) {
+      // This exact NOWAIT refusal rolls back the whole transaction. Reuse the same ID;
+      // never retry uncertainty, another refusal or a send/reservation error.
+      if (
+        attempt >= 9 ||
+        !/could not obtain lock on row in relation "qa_budget_policy"/u.test(String(error))
+      )
+        throw error;
+      admissionContentionRetries++;
+      await new Promise((r) => setTimeout(r, 100 * (attempt + 1)));
+    }
+  }
   assert.equal(await sql(`select count(*) from public.agent_jobs where id='${job}'`), '1');
   let outcome: Record<string, unknown> = {};
   for (let n = 0; n < 90; n++) {
@@ -126,6 +162,8 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   );
   return {
     version: 'M44_WORKER_ROLLBACK_V1',
+    candidateMigrationsInstalled: 13,
+    admissionContentionRetries,
     isolated: true,
     draining: { authority: 'DRAINING', epoch: 4, processReceipt: true },
     rollback,

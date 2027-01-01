@@ -112,8 +112,9 @@ export async function certifyM44NativeRuntime(
     'authority',(select to_jsonb(c) from bootsy_authority.control c where singleton),
     'cycle',(select jsonb_build_object('phase',phase,'id',id) from bootsy_planner_v2.shadow_cycle where singleton),
     'pending',(select count(*) from bootsy_planner_v2.outbox o where not exists(select from bootsy_planner_v2.ledger_event_receipts r where r.event_id=o.event_id)),
-    'obligations',(select jsonb_agg(jsonb_build_object('id',id,'revision',revision,'entity',entity_ref,'goal',goal,'decision',decision)) from bootsy_planner_v2.obligations),
-    'jobs',(select jsonb_agg(jsonb_build_object('id',j.id,'type',j.job_type,'status',j.status,'error',j.error,'provider',j.input->'provider','run',r.summary,'scope',j.input->'scope',
+    'obligations',(select jsonb_agg(jsonb_build_object('id',id,'revision',revision,'entity',entity_ref,'goal',goal,'decision',decision)) from bootsy_planner_v2.obligations where frame_id=(select id from bootsy_planner_v2.shadow_cycle where singleton)),
+    'historicalProjectionRows',(select count(*) from bootsy_planner_v2.obligations where frame_id<>(select id from bootsy_planner_v2.shadow_cycle where singleton)),
+    'jobs',(select jsonb_agg(jsonb_build_object('id',j.id,'brand',j.brand,'type',j.job_type,'status',j.status,'error',j.error,'provider',j.input->'provider','run',r.summary,'scope',j.input->'scope',
       'binding',(select to_jsonb(b) from bootsy_planner_v2.job_bindings b where b.job_id=j.id))) from public.agent_jobs j left join public.agent_runs r on r.id=j.run_id where exists(select from bootsy_planner_v2.job_bindings b where b.job_id=j.id and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
     'findings',(select jsonb_agg(jsonb_build_object('id',f.id,'type',f.finding_type,'runId',f.run_id,'proposal',f.proposal,'subject',f.subject,'contract',public.qa_review_actionability('FINDING',f.id))) from public.agent_findings f where exists(select from public.agent_jobs j join bootsy_planner_v2.job_bindings b on b.job_id=j.id where j.run_id=f.run_id and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
     'outcomes',(select jsonb_agg(a) from jsonb_array_elements(public.qa_planner_v2_m3_snapshot()#>'{m43,attempts}') a where exists(select from bootsy_planner_v2.job_bindings b where b.job_id::text=a->>'id' and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
@@ -428,6 +429,10 @@ export async function certifyM44NativeRuntime(
       'NATIVE_FIVE_BRAND_FIPE_INCOMPLETE',
     );
     assert.equal(final.pending, 0, 'NATIVE_FRONTIER_NOT_CONVERGED');
+    assert.ok(
+      !final.obligations.some((o) => o.decision.state === 'READY'),
+      'NATIVE_CURRENT_FRAME_READY_NOT_PROCESSED',
+    );
     assert.ok(
       final.jobs?.every((j) =>
         final.outcomes?.some(

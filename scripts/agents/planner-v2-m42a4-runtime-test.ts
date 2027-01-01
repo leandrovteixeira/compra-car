@@ -25,7 +25,7 @@ const docker = (args: string[], input = '') =>
     p.on('close', (c) =>
       c === 0
         ? resolve((out + (args[0] === 'logs' ? err : '')).trim())
-        : reject(Error(err.slice(0, 4000))),
+        : reject(Error(err.slice(-4000))),
     );
     p.stdin.on('error', () => {});
     p.stdin.end(input);
@@ -33,7 +33,7 @@ const docker = (args: string[], input = '') =>
 const sql = (q: string) =>
   docker(
     ['exec', '-i', container, 'psql', '-U', 'postgres', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1'],
-    q,
+    'set client_min_messages=warning;' + q,
   );
 try {
   await docker([
@@ -65,7 +65,16 @@ try {
   assert.ok(postgresReady, 'DISPOSABLE_POSTGRES_FINAL_SERVER_NOT_READY');
   await sql('create role anon;create role authenticated;create role service_role bypassrls;');
   await sql(dump);
-  if (process.env.M42A4_PREPARATION_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
+  if (process.env.M42A4_RELEASE_ASSET_ONLY === 'EXPLICIT_ISOLATED_CERTIFICATION') {
+    const { certifyM44ReleaseAsset } =
+      await import('./planner-v2-m42a4-release-asset-certification');
+    const receipt = await certifyM44ReleaseAsset(sql, docker, container);
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-release-asset.json', import.meta.url),
+      JSON.stringify(receipt, null, 2) + '\n',
+    );
+    console.log(JSON.stringify(receipt));
+  } else if (process.env.M42A4_PREPARATION_ONLY === 'EXPLICIT_ISOLATED_DEBUG') {
     const { seedM44Runtime } = await import('./planner-v2-m42a4-runtime-fixture');
     await seedM44Runtime(sql);
     await sql(metadata.isolatedOperationalGuard);

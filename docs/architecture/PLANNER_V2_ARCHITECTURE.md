@@ -1,5 +1,7 @@
 # BOOTSY — Planner V2: arquitetura e contrato
 
+Estado M4.2A.4: prepara??o operacional certificada em isolamento; C1?C5 encerrados com processos/adapters reais e rollback dos cinco candidatos. QA continua V1/epoch 1, guarda fechada, sem migrations/deploy/corte deste marco. Pacote M4.2B pronto para decis?o separada; [relat?rio e limites](../agents/PLANNER_V2_M42A4_QA.md). As notas dos marcos anteriores abaixo preservam seus pareceres hist?ricos, n?o o estado atual da prepara??o.
+
 Estado M4.2A.3: candidato local integra ciclo no Worker, reconciliação versionada V1/V2, recuperação de admissões e fronteiras factuais. CI funcional passa; formatação histórica permanece pendente. Homologação global continua NO-GO por binários/CAS/rollback, Watcher pré-candidato e intenções manuais ainda incompletos. Nenhuma migration/deploy deste marco em QA; V1/epoch 1 e guarda fechada. Ver [M4.2A.3](../agents/PLANNER_V2_M42A3_QA.md). Não confundir os ensaios SQL com certificação dos cinco binários.
 
 Estado M4.2A.2: nove contratos ensaiados em 34 casos transacionais isolados e 18 regressões, com QA ainda V1/epoch 1 e guarda operacional fechada. Certificação global NO-GO: controlador/materialização e leitor ativo V2 não estão ligados ao runtime, caminhos positivos dos cinco serviços e rollback em epoch novo não estão homologados, e CI Web revelou bloqueios. Ver [certificação](../agents/PLANNER_V2_M42A2_QA.md) e [proposta M4.2B não autorizada](../agents/PLANNER_V2_M42B_EXECUTION_PROPOSAL.md). Nenhum corte foi executado.

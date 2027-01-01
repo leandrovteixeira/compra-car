@@ -215,6 +215,17 @@ export async function certifyM44Runtime(
       ]);
       tracked.push(name);
     };
+    const staleWorker = 'bootsy-m44-stale-v1-' + suffix;
+    await start(staleWorker, 'V1', 1);
+    let staleWorkerLog = '';
+    for (let n = 0; n < 40; n++) {
+      staleWorkerLog = await docker(['logs', staleWorker]);
+      if (/PLANNER_AUTHORITY_STALE|V2_STALE_PRODUCER/u.test(staleWorkerLog)) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    assert.match(staleWorkerLog, /PLANNER_AUTHORITY_STALE|V2_STALE_PRODUCER/u);
+    if ((await docker(['inspect', '--format', '{{.State.Running}}', staleWorker])) === 'true')
+      await docker(['kill', staleWorker]);
     await start(workers[0]!);
     await start(workers[1]!);
     let last: Record<string, unknown> = {};
@@ -441,6 +452,7 @@ export async function certifyM44Runtime(
       jobs,
       final: last,
       crashRecovery,
+      staleV1BinaryRejected: true,
       financialHistoryUnchangedBeforePaidFixture: true,
       watcher: {
         outcome: watcher,

@@ -13,6 +13,7 @@ const git = (args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).trim();
 const sha = git(['rev-parse', 'HEAD']);
 const reviewBase = git(['rev-parse', '1ec7268c']);
+const integrationBase = git(['rev-parse', 'bf2d805e']);
 if (git(['diff', '--name-only', reviewBase, 'HEAD', '--', 'Legacy']))
   throw Error('PROTECTED_LEGACY_DIFF');
 const reviewDiff = path.join(out, 'source.patch');
@@ -28,6 +29,26 @@ await writeFile(
       '--',
       '.',
       ':(exclude)docs/agents/receipts',
+      ':(exclude,glob)scripts/agents/test/fixtures/*.json',
+      ':(exclude)Legacy',
+    ],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  ),
+);
+const integrationDiff = path.join(out, 'integration.patch');
+await writeFile(
+  integrationDiff,
+  execFileSync(
+    'git',
+    [
+      'diff',
+      '--binary',
+      integrationBase,
+      'HEAD',
+      '--',
+      '.',
+      ':(exclude)docs/agents/receipts',
+      ':(exclude,glob)scripts/agents/test/fixtures/*.json',
       ':(exclude)Legacy',
     ],
     { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
@@ -35,14 +56,17 @@ await writeFile(
 );
 const paths = git(['ls-files', '-z']).split('\0').filter(Boolean);
 const evidence = paths.filter((p) => p.startsWith('docs/agents/receipts/'));
-const source = paths.filter((p) => !evidence.includes(p) && !/^Legacy(?:\/|$)/iu.test(p));
+const fixtures = paths.filter((p) => /^scripts\/agents\/test\/fixtures\/[^/]+\.json$/u.test(p));
+const source = paths.filter(
+  (p) => !evidence.includes(p) && !fixtures.includes(p) && !/^Legacy(?:\/|$)/iu.test(p),
+);
 const digest = async (p) => {
   const h = createHash('sha256');
   for await (const b of createReadStream(p)) h.update(b);
   return h.digest('hex');
 };
 const manifest = [];
-for (const p of [...source, ...evidence]) {
+for (const p of [...source, ...fixtures, ...evidence]) {
   if (
     path.isAbsolute(p) ||
     p.split('/').includes('..') ||
@@ -53,11 +77,12 @@ for (const p of [...source, ...evidence]) {
     path: p,
     bytes: (await stat(p)).size,
     sha256: await digest(p),
-    package: evidence.includes(p) ? 'evidence' : 'source',
+    package: evidence.includes(p) ? 'evidence' : fixtures.includes(p) ? 'fixtures' : 'source',
   });
 }
 for (const [name, files] of [
   ['source', source],
+  ['fixtures', fixtures],
   ['evidence', evidence],
 ]) {
   const list = path.join(out, name + '.files');
@@ -73,9 +98,14 @@ await writeFile(
       sourceDirty: git(['status', '--porcelain']).length > 0,
       legacyIncluded: false,
       reviewDiff: { baseSha: reviewBase, path: 'source.patch', sha256: await digest(reviewDiff) },
+      integrationDiff: {
+        baseSha: integrationBase,
+        path: 'integration.patch',
+        sha256: await digest(integrationDiff),
+      },
       files: manifest,
       archives: await Promise.all(
-        ['source', 'evidence'].map(async (name) => ({
+        ['source', 'fixtures', 'evidence'].map(async (name) => ({
           name: name + '.tgz',
           sha256: await digest(path.join(out, name + '.tgz')),
         })),
@@ -89,6 +119,7 @@ console.log(
   JSON.stringify({
     sourceSha: sha,
     sourceFiles: source.length,
+    fixtureFiles: fixtures.length,
     evidenceFiles: evidence.length,
     manifestSha256: await digest(path.join(out, 'manifest.json')),
   }),
