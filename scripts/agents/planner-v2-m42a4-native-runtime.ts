@@ -20,6 +20,8 @@ interface NativeObligation {
   decision: { state: string; capability?: string };
 }
 interface NativeJob {
+  id: string;
+  brand: string;
   status: string;
   binding?: { capability: string };
 }
@@ -28,6 +30,14 @@ interface NativeState {
   obligations: NativeObligation[];
   jobs: NativeJob[] | null;
   pending: number;
+  outcomes?: { id: string; outcomeReceipt?: { verified: boolean; satisfiesCoverage: boolean } }[];
+  reservations?: { job: string; status: string; maximum: number; actual: number }[];
+  findings?: {
+    id: string;
+    type: string;
+    subject: { mmvId?: string };
+    contract: { revision: string; status: string; actions: string[] };
+  }[];
 }
 
 /** Real entrypoint/adapters and SQL producers; external I/O is explicitly simulated on an internal network. */
@@ -105,7 +115,7 @@ export async function certifyM44NativeRuntime(
     'obligations',(select jsonb_agg(jsonb_build_object('id',id,'revision',revision,'entity',entity_ref,'goal',goal,'decision',decision)) from bootsy_planner_v2.obligations),
     'jobs',(select jsonb_agg(jsonb_build_object('id',j.id,'type',j.job_type,'status',j.status,'error',j.error,'provider',j.input->'provider','run',r.summary,'scope',j.input->'scope',
       'binding',(select to_jsonb(b) from bootsy_planner_v2.job_bindings b where b.job_id=j.id))) from public.agent_jobs j left join public.agent_runs r on r.id=j.run_id where exists(select from bootsy_planner_v2.job_bindings b where b.job_id=j.id and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
-    'findings',(select jsonb_agg(jsonb_build_object('id',f.id,'type',f.finding_type,'runId',f.run_id,'proposal',f.proposal)) from public.agent_findings f where exists(select from public.agent_jobs j join bootsy_planner_v2.job_bindings b on b.job_id=j.id where j.run_id=f.run_id and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
+    'findings',(select jsonb_agg(jsonb_build_object('id',f.id,'type',f.finding_type,'runId',f.run_id,'proposal',f.proposal,'subject',f.subject,'contract',public.qa_review_actionability('FINDING',f.id))) from public.agent_findings f where exists(select from public.agent_jobs j join bootsy_planner_v2.job_bindings b on b.job_id=j.id where j.run_id=f.run_id and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
     'outcomes',(select jsonb_agg(a) from jsonb_array_elements(public.qa_planner_v2_m3_snapshot()#>'{m43,attempts}') a where exists(select from bootsy_planner_v2.job_bindings b where b.job_id::text=a->>'id' and b.created_at>=${"'" + startedAt + "'"}::timestamptz)),
     'reservations',(select jsonb_agg(jsonb_build_object('id',id,'job',job_id,'status',status,'maximum',amount_usd,'actual',actual_cost_usd)) from public.agent_spend_reservations where job_id in(select job_id from bootsy_planner_v2.job_bindings where created_at>=${"'" + startedAt + "'"}::timestamptz)));commit;`),
     );
@@ -139,6 +149,9 @@ export async function certifyM44NativeRuntime(
     const fipeContext = await certifyM44FipeContext(sql, true);
     const { certifyM44BrandGate } = await import('./planner-v2-m42a4-brand-gate-certification');
     const brandGate = await certifyM44BrandGate(sql);
+    const { installM44ReviewProjection } =
+      await import('./planner-v2-m42a4-review-projection-certification');
+    const reviewProjection = await installM44ReviewProjection(sql);
     // ONLY the disposable rehearsal uses the prepared validator as its operational gate.
     // The migration and real QA retain the unconditional closed assert_operational body.
     await sql(`create or replace function bootsy_planner_v2.assert_operational() returns bigint
@@ -279,33 +292,98 @@ export async function certifyM44NativeRuntime(
     await docker(['start', workers[0]!]);
     await start(workers[1]!);
     let final = initial;
+    let humanDecision: unknown = null;
+    const required = [
+      'ENTITY_SOURCE_RESEARCH@V1',
+      'existing-brand@V1',
+      'existing-mmv@V1',
+      'existing-my@V1',
+      'existing-fipe@V1',
+      'existing-price@V1',
+      'existing-spec@V1',
+      'EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1',
+    ];
+    const requiredBrands = ['BAIC', 'GWM', 'JEEP', 'KIA', 'VOLKSWAGEN'];
     const executionDeadline = Date.now() + 1_200_000;
     do {
       await new Promise((r) => setTimeout(r, 3000));
       final = await state();
       if (final.jobs?.some((j) => j.status === 'FAILED')) break;
+      const review = final.findings?.find(
+        (f) =>
+          f.type === 'NEW_PRODUCT_YEAR' &&
+          f.contract?.revision === 'ACTIONABLE_REVIEW_V1' &&
+          ['READY', 'HUMAN'].includes(f.contract.status) &&
+          f.contract.actions.includes('ACCEPT') &&
+          f.contract.actions.includes('REJECT'),
+      );
+      const humanObligation =
+        review &&
+        final.obligations.find(
+          (o) =>
+            o.goal === 'MY' &&
+            o.entity.id === review.subject.mmvId &&
+            o.decision.state === 'WAITING_HUMAN',
+        );
+      if (!humanDecision && review && humanObligation) {
+        const actor = await sql(
+          'select actor_id from public.qa_execution_policy_revisions order by version desc limit 1',
+        );
+        const code = `import {createLegacySupabaseClient,AgentPlatformSupabaseAdapter} from '@compra-car/adapter-supabase';const c=createLegacySupabaseClient({url:process.env.SUPABASE_URL!,serverKey:process.env.SUPABASE_SERVER_KEY!});new AgentPlatformSupabaseAdapter(c).addReview({findingId:${JSON.stringify(review.id)},decision:'REJECT',note:'Controlled isolated operational review; no catalog application',reviewedBy:${JSON.stringify(actor)}}).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e);process.exitCode=1});`;
+        humanDecision = {
+          findingId: review.id,
+          obligation: humanObligation,
+          gate: review.contract,
+          result: await docker([
+            'run',
+            '--rm',
+            '--pull',
+            'never',
+            '--network',
+            network,
+            '--mount',
+            mount,
+            ...env,
+            '--entrypoint',
+            'pnpm',
+            image,
+            'exec',
+            'tsx',
+            '-e',
+            code,
+          ]),
+        };
+      }
       const contracts = new Set(
         final.jobs?.filter((j) => j.status === 'COMPLETED').map((j) => j.binding?.capability),
       );
       if (
-        [
-          'ENTITY_SOURCE_RESEARCH@V1',
-          'existing-brand@V1',
-          'existing-mmv@V1',
-          'existing-my@V1',
-          'existing-fipe@V1',
-          'existing-price@V1',
-          'existing-spec@V1',
-          'EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1',
-        ].every((c) => contracts.has(c)) &&
+        required.every((c) => contracts.has(c)) &&
+        requiredBrands.every((brand) =>
+          final.jobs?.some(
+            (j) =>
+              j.brand === brand &&
+              j.status === 'COMPLETED' &&
+              j.binding?.capability === 'existing-fipe@V1',
+          ),
+        ) &&
+        !final.obligations.some((o) => o.decision.state === 'READY') &&
+        humanDecision !== null &&
         final.pending === 0 &&
         final.cycle?.phase === 'COMPLETE'
       )
         break;
     } while (Date.now() < executionDeadline);
+    const completed = new Set(
+      final.jobs?.filter((j) => j.status === 'COMPLETED').map((j) => j.binding?.capability),
+    );
+    const contractsComplete = required.every((c) => completed.has(c));
     const receipt = {
       version: 'M44_NATIVE_REAL_WORKER_PROGRESS_V1',
       certified: false,
+      contractsComplete,
+      required,
+      requiredBrands,
       sourceSha: commit,
       imageId: await docker(['image', 'inspect', '--format', '{{.Id}}', image]),
       fixture,
@@ -315,7 +393,9 @@ export async function certifyM44NativeRuntime(
       identityScopes,
       fipeContext,
       brandGate,
+      reviewProjection,
       initial,
+      humanDecision,
       admissions,
       final,
       providerLog: await docker(['logs', provider]),
@@ -333,6 +413,50 @@ export async function certifyM44NativeRuntime(
     assert.ok(
       !final.jobs?.some((j) => j.status === 'FAILED'),
       'NATIVE_EXECUTOR_FAILED_SEE_PROGRESS_RECEIPT',
+    );
+    assert.ok(contractsComplete, 'NATIVE_CONTRACTS_INCOMPLETE');
+    assert.ok(humanDecision, 'NATIVE_HUMAN_DECISION_MISSING');
+    assert.ok(
+      requiredBrands.every((brand) =>
+        final.jobs?.some(
+          (j) =>
+            j.brand === brand &&
+            j.status === 'COMPLETED' &&
+            j.binding?.capability === 'existing-fipe@V1',
+        ),
+      ),
+      'NATIVE_FIVE_BRAND_FIPE_INCOMPLETE',
+    );
+    assert.equal(final.pending, 0, 'NATIVE_FRONTIER_NOT_CONVERGED');
+    assert.ok(
+      final.jobs?.every((j) =>
+        final.outcomes?.some(
+          (o) => o.id === j.id && o.outcomeReceipt?.verified && !o.outcomeReceipt.satisfiesCoverage,
+        ),
+      ),
+      'NATIVE_OUTCOME_NOT_VERIFIED',
+    );
+    assert.ok(
+      final.reservations?.every(
+        (r) =>
+          r.status === 'COMPLETED' && Number(r.actual) > 0 && Number(r.actual) <= Number(r.maximum),
+      ),
+      'NATIVE_FINANCIAL_RECEIPT_INCOMPLETE',
+    );
+    const sends = receipt.providerLog
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+    assert.equal(
+      new Set(sends.map((s) => s.requestHash)).size,
+      sends.length,
+      'NATIVE_REPEATED_PAID_EVIDENCE',
+    );
+    assert.equal(sends.length, final.reservations?.length, 'NATIVE_SEND_SETTLEMENT_COUNT_MISMATCH');
+    receipt.certified = true;
+    await writeFile(
+      new URL('../../docs/agents/receipts/planner-v2-m42a4-native-runtime.json', import.meta.url),
+      JSON.stringify(receipt, null, 2) + '\n',
     );
     return receipt;
   } finally {

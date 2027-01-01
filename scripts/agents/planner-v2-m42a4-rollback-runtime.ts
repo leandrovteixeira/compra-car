@@ -46,7 +46,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
     'ROLLBACK_STILL_USES_A_PLANNER_STUB',
   );
   const drainWorker = 'bootsy-m44-drain-' + randomUUID().slice(0, 8);
-  await start(drainWorker, 'DRAINING', 3);
+  await start(drainWorker, 'DRAINING', 4);
   let drainLog = '';
   for (let n = 0; n < 30; n++) {
     drainLog = await docker(['logs', drainWorker]);
@@ -63,11 +63,11 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   await docker(['kill', drainWorker]);
   const rollback = JSON.parse(
     await sql(
-      "select bootsy_authority.cas('DRAINING',3,3,'V1','isolated actual Worker rollback compatibility proof')",
+      "select bootsy_authority.cas('DRAINING',4,4,'V1','isolated actual Worker rollback compatibility proof')",
     ),
   );
   assert.equal(rollback.authority, 'V1');
-  assert.equal(rollback.epoch, 4);
+  assert.equal(rollback.epoch, 5);
   await assert.rejects(
     sql(
       `begin;set local role service_role;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"1"}',true);select * from public.claim_next_agent_job();rollback;`,
@@ -76,7 +76,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   );
   // Admission requires the real compatible V1 heartbeat. A stopped V2 worker is not that proof.
   const worker = 'bootsy-m44-rollback-' + randomUUID().slice(0, 8);
-  await start(worker, 'V1', 4);
+  await start(worker, 'V1', 5);
   let registered = false;
   for (let n = 0; n < 60; n++) {
     registered =
@@ -97,7 +97,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
      from public.qa_execution_policy_revisions p cross join proposed order by p.version desc limit 1`),
   );
   assert.equal(admission.allowed, true, 'ROLLBACK_ADMISSION_DENIED: ' + JSON.stringify(admission));
-  await sql(`begin;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"4"}',true);
+  await sql(`begin;select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V1","x-bootsy-epoch":"5"}',true);
   insert into public.agent_jobs(id,job_type,status,market,brand,input,created_by,created_at,updated_at)
    select '${job}',job_type,'QUEUED',market,brand,(input-'entityResearchReceipt')||jsonb_build_object('evidenceRevision','ISOLATED_ROLLBACK_ZERO_PROVIDER_COMPATIBILITY'),created_by,clock_timestamp(),clock_timestamp()
    from public.agent_jobs where input->>'provider'='entity-source-research' and brand='BAIC' and status='COMPLETED'
@@ -127,7 +127,7 @@ export async function certifyM44Rollback(sql: Sql, docker: Docker, start: Start,
   return {
     version: 'M44_WORKER_ROLLBACK_V1',
     isolated: true,
-    draining: { authority: 'DRAINING', epoch: 3, processReceipt: true },
+    draining: { authority: 'DRAINING', epoch: 4, processReceipt: true },
     rollback,
     staleV2Rejected: true,
     staleV1Rejected: true,

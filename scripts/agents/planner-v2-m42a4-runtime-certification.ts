@@ -43,7 +43,7 @@ export async function certifyM44Runtime(
   try {
     // ONLY restores the pre-existing future-authority fixture inside this disposable database.
     await sql(isolatedGuard);
-    fixture = await seedM44Runtime(sql);
+    fixture = await seedM44Runtime(sql, { initialCas: true });
     await docker(['network', 'create', '--internal', network]);
     await docker(['network', 'disconnect', 'none', postgres]);
     await docker(['network', 'connect', '--alias', 'pg', network, postgres]);
@@ -112,6 +112,7 @@ export async function certifyM44Runtime(
       jwt,
       commit,
       tracked,
+      { authority: 'V2', epoch: 3 },
     );
     await writeFile(
       new URL('../../docs/agents/receipts/planner-v2-m42a4-web-runtime.json', import.meta.url),
@@ -152,7 +153,10 @@ export async function certifyM44Runtime(
       await sql(
         "insert into public.qa_s28e_windows(agent,brand,last_at,next_at,scanned_at) values('WATCHER','GWM',now(),now()+interval '6 hours',now()) on conflict(agent,brand) do update set last_at=excluded.last_at,next_at=excluded.next_at,scanned_at=excluded.scanned_at",
       );
-      const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit);
+      const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit, {
+        authority: 'V2',
+        epoch: 3,
+      });
       await writeFile(
         new URL('../../docs/agents/receipts/planner-v2-m42a4-intake-runtime.json', import.meta.url),
         JSON.stringify(intake, null, 2) + '\n',
@@ -167,7 +171,7 @@ export async function certifyM44Runtime(
           'Only actual service intake entrypoints; not the full autonomous chain certification.',
       };
     }
-    const start = async (name: string, authority: 'V1' | 'V2' | 'DRAINING' = 'V2', epoch = 2) => {
+    const start = async (name: string, authority: 'V1' | 'V2' | 'DRAINING' = 'V2', epoch = 3) => {
       await docker([
         'run',
         '-d',
@@ -296,7 +300,10 @@ export async function certifyM44Runtime(
         on conflict(agent,brand) do update set last_at=excluded.last_at,next_at=excluded.next_at,scanned_at=excluded.scanned_at;
       commit;`);
     for (const name of workers) await docker(['kill', name]);
-    const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit);
+    const intake = await certifyM44Intake(sql, docker, network, image, jwt, commit, {
+      authority: 'V2',
+      epoch: 3,
+    });
     await writeFile(
       new URL('../../docs/agents/receipts/planner-v2-m42a4-intake-runtime.json', import.meta.url),
       JSON.stringify(intake, null, 2) + '\n',
@@ -330,7 +337,7 @@ export async function certifyM44Runtime(
       ) {
         drain = JSON.parse(
           await sql(
-            "select bootsy_authority.cas('V2',2,2,'DRAINING','isolated actual Worker settlement proof')",
+            "select bootsy_authority.cas('V2',3,3,'DRAINING','isolated actual Worker settlement proof')",
           ),
         );
       }
@@ -340,7 +347,7 @@ export async function certifyM44Runtime(
       await new Promise((r) => setTimeout(r, 1500));
     }
     assert.equal(watcher.reason, 'VERIFIED_NO_ACTIONABLE_EVENT', JSON.stringify(watcher));
-    assert.equal(drain?.epoch, 3, 'NATIVE_WORKER_DRAIN_NOT_OBSERVED');
+    assert.equal(drain?.epoch, 4, 'NATIVE_WORKER_DRAIN_NOT_OBSERVED');
     const financial = JSON.parse(
       await sql(`select jsonb_build_object('reservationState',r.status,'actualUsd',r.actual_cost_usd,
       'sends',(select count(*) from public.qa_openai_send_decisions d where d.job_id=r.job_id and result='ALLOWED'),
@@ -390,7 +397,7 @@ export async function certifyM44Runtime(
       jwt,
       commit,
       tracked,
-      { authority: 'V1', epoch: 4 },
+      { authority: 'V1', epoch: 5 },
     );
     await sql(
       "update public.qa_s28e_windows set last_at=clock_timestamp(),scanned_at=clock_timestamp(),next_at=clock_timestamp()+interval '6 hours' where agent='WATCHER' and brand='GWM'",
@@ -402,7 +409,7 @@ export async function certifyM44Runtime(
       image,
       jwt,
       commit,
-      { authority: 'V1', epoch: 4 },
+      { authority: 'V1', epoch: 5 },
       false,
     );
     const rollbackServices = {

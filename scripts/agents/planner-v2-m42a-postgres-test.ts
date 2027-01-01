@@ -663,6 +663,9 @@ try {
     console.log(JSON.stringify(await certifyM44FipeContext(sql)));
     const { certifyM44BrandGate } = await import('./planner-v2-m42a4-brand-gate-certification');
     console.log(JSON.stringify(await certifyM44BrandGate(sql)));
+    const { installM44ReviewProjection } =
+      await import('./planner-v2-m42a4-review-projection-certification');
+    console.log(JSON.stringify(await installM44ReviewProjection(sql)));
   }
   if (process.env.M42A4_RUNTIME === '1') {
     const cache = new URL('../../.local-reports/m42a4/', import.meta.url);

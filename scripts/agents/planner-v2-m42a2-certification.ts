@@ -146,7 +146,9 @@ export async function certifyExecutionContracts(sql: Sql, boot: string, commit: 
         fixture: true,
         providerCalls: 0,
       };
-      const seed = `insert into public.catalog_models(id,brand,market,model,status) values('${mid}','${brand}','BR','Canonical model','ACTIVE');
+      // Each isolated case models a fresh heartbeat; native runtime uses the actual Worker heartbeat.
+      const seed = `update public.qa_runtime_worker_capabilities set last_seen_at=clock_timestamp() where boot_at='${boot}' and commit_sha='${commit}';
+        insert into public.catalog_models(id,brand,market,model,status) values('${mid}','${brand}','BR','Canonical model','ACTIVE');
         insert into public.catalog_mmvs(id,model_id,brand,market,model,status,official_version_label) values('${mmv}','${mid}','${brand}','BR','Canonical model','ACTIVE','Fixture commercial trim');
         insert into public.catalog_mmv_model_years(id,mmv_id,model_year,status) values('${randomUUID()}','${mmv}',2027,'ACTIVE');
         insert into public.products(id,brand,model,version,model_year,mmv_id,is_active) values(${product},'${brand}','Canonical model','Fixture commercial trim',2027,'${mmv}',true);

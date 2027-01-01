@@ -11,7 +11,7 @@ const json = (v: unknown) => quote(JSON.stringify(v)) + '::jsonb';
 /** Declared domain fixture. The child uses real normalization, ledger, admission, claim and source adapters. */
 export async function seedM44Runtime(
   sql: (q: string) => Promise<string>,
-  options: { native?: boolean } = {},
+  options: { native?: boolean; initialCas?: boolean } = {},
 ) {
   const baseline = JSON.parse(
     await readFile(
@@ -38,7 +38,9 @@ export async function seedM44Runtime(
   ])
     raw[key] = [];
   raw.brands = ['BAIC', 'GWM', 'JEEP', 'KIA', 'VOLKSWAGEN'];
-  const headers = `select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"V2","x-bootsy-epoch":"2"}',true);`;
+  const initialAuthority = options.initialCas ? 'V1' : 'V2';
+  const initialEpoch = options.initialCas ? 1 : 2;
+  const headers = `select set_config('request.headers','{"x-bootsy-protocol":"PLANNER_AUTHORITY_V1","x-bootsy-authority":"${initialAuthority}","x-bootsy-epoch":"${initialEpoch}"}',true);`;
   const statements: string[] = [];
   for (const brand of raw.brands as string[]) {
     if (options.native && brand === 'BAIC') continue;
@@ -76,7 +78,7 @@ export async function seedM44Runtime(
     ].map((agent) => [agent, { autoRun: agent !== 'WATCHER', frequency: 4, hour: 0 }]),
   );
   await sql(`begin;${headers}
-    update bootsy_authority.control set authority='V2',epoch=2,revision=2;
+    update bootsy_authority.control set authority='${initialAuthority}',epoch=${initialEpoch},revision=${initialEpoch};
     update public.qa_execution_policy_revisions set profiles=jsonb_set(profiles,'{agentSchedules}',${json(schedules)}),
       actor_id=(select id from public.profiles where role='admin' and status='active' limit 1);
     ${options.native ? `update public.qa_execution_policy_revisions set profiles=jsonb_set(profiles,'{agentControls}',${json(raw.policy.agents)});` : ''}
@@ -115,7 +117,23 @@ export async function seedM44Runtime(
        'frontier',coalesce((select jsonb_agg(jsonb_build_object('key',entity_key,'revision',revision,'factsVersion',facts_version)) from bootsy_planner_v2.entity_clock),'[]'),
        'history','[]'::jsonb)) from p cross join bootsy_authority.control c where c.singleton
     $f$;`);
+  const initialTransitions = options.initialCas
+    ? JSON.parse(
+        await sql(
+          "select jsonb_build_array(bootsy_authority.cas('V1',1,1,'DRAINING','isolated initial binary release drain'));",
+        ),
+      )
+    : [];
+  if (options.initialCas)
+    initialTransitions.push(
+      JSON.parse(
+        await sql(
+          "select bootsy_authority.cas('DRAINING',2,2,'V2','isolated initial binary release activation')",
+        ),
+      ),
+    );
   return {
+    initialTransitions,
     brands: raw.brands as string[],
     expectedJobs: 10,
     fixtures: [

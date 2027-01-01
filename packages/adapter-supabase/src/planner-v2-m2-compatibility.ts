@@ -1,5 +1,6 @@
 import type { PlannerV2Snapshot } from '@compra-car/contracts';
 import type { PlannerBlocker, PlannerCapability, PlannerTarget } from '@compra-car/core/planner-v2';
+import { isActionableReview, type ReviewActionability } from '@compra-car/core/agent-platform';
 import { normalizePlannerV2Snapshot, PLANNER_V2_SHADOW_SELECT } from './planner-v2-shadow-reader';
 
 export const PLANNER_V2_M2_SELECT = `with baseline as (${PLANNER_V2_SHADOW_SELECT})
@@ -173,9 +174,7 @@ export function normalizePlannerV2M2(input: unknown): PlannerM2Compatibility {
       const contract = obj(r.contract);
       if (
         contract.agent !== agent ||
-        !['READY', 'HUMAN'].includes(String(contract.status)) ||
-        !Array.isArray(contract.actions) ||
-        !contract.actions.length
+        !isActionableReview(contract as unknown as ReviewActionability)
       )
         return false;
       if (t.entity.kind === 'PRODUCT') return String(r.product_id) === t.entity.id;

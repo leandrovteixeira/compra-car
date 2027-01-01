@@ -9,7 +9,9 @@ export async function certifyM44BrandGate(sql: (q: string) => Promise<string>) {
     "select proacl::text from pg_proc where oid='public.qa_s28b_can_start_fipe(uuid)'::regprocedure",
   );
   await sql(
-    'begin;' +
+    // The financial-only fixture deliberately omits native producer dependencies. Native runtime
+    // restores that complete closure and proves the same predicate through the existing Worker.
+    'begin;set local check_function_bodies=off;' +
       (await readFile(
         new URL(
           '../../supabase/migrations/20270101212626_qa_planner_v2_m42a4_canonical_brand_gate.sql',

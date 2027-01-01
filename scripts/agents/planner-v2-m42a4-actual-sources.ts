@@ -86,6 +86,13 @@ export async function loadM44ActualSources(sql: Sql, mode: 'MISSING_COMPATIBILIT
       statements.push(
         `alter table public.${identifier(name)} add column if not exists ${identifier(c.column_name)} ${c.sql_type};`,
       );
+      if (c.identity_kind === 'a' || c.identity_kind === 'd')
+        statements.push(`do $identity$ declare n bigint;begin
+          if (select attidentity='' from pg_attribute where attrelid='public.${name}'::regclass and attname=${literal(c.column_name)} and not attisdropped) then
+            alter table public.${identifier(name)} alter column ${identifier(c.column_name)} add generated ${c.identity_kind === 'a' ? 'always' : 'by default'} as identity;
+            select max(${identifier(c.column_name)}) into n from public.${identifier(name)};
+            perform setval(pg_get_serial_sequence('public.${name}',${literal(c.column_name)}),greatest(coalesce(n,1),1),n is not null);
+          end if;end $identity$;`);
       // Existing financial rows and snapshot-derived fields are never rewritten by schema hydration.
       if (
         !generated.has(name + '.' + c.column_name) &&

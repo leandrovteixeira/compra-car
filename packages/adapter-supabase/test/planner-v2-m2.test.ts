@@ -27,6 +27,57 @@ const events = JSON.parse(
 );
 const copy = () => structuredClone(raw);
 describe('M2 compatibility and durable shadow consumer', () => {
+  it.each(['MY', 'FIPE'])(
+    'exposes an executable %s decision before product/MY application',
+    (goal) => {
+      const data = copy();
+      const target = normalizePlannerV2M2(data).snapshot.targets.find(
+        (t) => t.goal === goal && t.entity.kind === 'MMV',
+      );
+      expect(target).toBeDefined();
+      data.context.reviews = [
+        {
+          entity_kind: 'FINDING',
+          entity_id: events[0].event_id,
+          product_id: null,
+          mmv_id: target!.entity.id,
+          model_year: null,
+          contract: {
+            revision: 'ACTIONABLE_REVIEW_V1',
+            status: 'READY',
+            agent: goal === 'MY' ? 'PRODUCT_YEAR' : 'FIPE_DISCOVERY',
+            actions: ['ACCEPT', 'REJECT'],
+          },
+        },
+      ];
+      const result = normalizePlannerV2M2(data).snapshot.targets.find(
+        (t) => t.goal === goal && t.entity.id === target!.entity.id,
+      )!;
+      expect(result.review?.executable).toBe(true);
+      expect(
+        result.capabilities.some(
+          (c) =>
+            c.id === 'EXISTING_DOMAIN_REVIEW' &&
+            c.available &&
+            !c.requiresProduct &&
+            !c.requiresCanonicalMy,
+        ),
+      ).toBe(true);
+      data.context.reviews[0].contract.actions = ['REJECT'];
+      expect(
+        normalizePlannerV2M2(data).snapshot.targets.find(
+          (t) => t.goal === goal && t.entity.id === target!.entity.id,
+        )?.review,
+      ).toBeNull();
+      data.context.reviews[0].contract.actions = ['ACCEPT'];
+      data.context.reviews[0].contract.revision = 'UNVERSIONED';
+      expect(
+        normalizePlannerV2M2(data).snapshot.targets.find(
+          (t) => t.goal === goal && t.entity.id === target!.entity.id,
+        )?.review,
+      ).toBeNull();
+    },
+  );
   it('bounds targeted review reads and rejects identifiers that could alter SQL', () => {
     expect(() => plannerM2SelectForReviews([{ kind: 'FINDING', id: "x');select 1;--" }])).toThrow(
       'REVIEW_SCOPE_INVALID',
