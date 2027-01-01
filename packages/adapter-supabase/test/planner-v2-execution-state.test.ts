@@ -75,4 +75,55 @@ describe('immutable execution binding read contract', () => {
       ),
     ).toThrow('M43_EXECUTION_READ_INVALID');
   });
+  it.each([false, true])(
+    'replaces a legacy blocker only for its exact bound paid job (UNKNOWN=%s)',
+    (unknownReservation) => {
+      const legacy = {
+        ...target,
+        attempts: [{ id: 'job', status: 'COMPLETED', paidSendRecorded: true }],
+        compatibilityBlockers: [{ code: 'LEGACY_PAID_NO_REPLAY' }],
+      } as unknown as PlannerTarget;
+      const result = reconcilePlannerExecutionState(
+        [legacy],
+        {
+          version: 'PLANNER_V2_EXECUTION_READ_V1',
+          complete: true,
+          attempts: [
+            {
+              ...attempt,
+              status: 'COMPLETED',
+              paidSendRecorded: true,
+              unknownReservation,
+              outcome: 'INSUFFICIENT_EVIDENCE',
+            },
+          ],
+        },
+        { authority: 'V2', epoch: 3 },
+      )[0]!;
+      expect(result.compatibilityBlockers).toEqual([]);
+      expect(result.attempts[0]).toMatchObject({ paidSendRecorded: true, unknownReservation });
+      expect(result.attempts[0]?.outcome).toBe(
+        unknownReservation ? 'UNKNOWN' : 'INSUFFICIENT_EVIDENCE',
+      );
+      expect(result.coverage).toBe(target.coverage);
+    },
+  );
+  it('preserves the legacy paid blocker when even one unbound paid job remains', () => {
+    const legacy = {
+      ...target,
+      attempts: [{ id: 'old-v1', paidSendRecorded: true }],
+      compatibilityBlockers: [{ code: 'LEGACY_PAID_NO_REPLAY' }],
+    } as unknown as PlannerTarget;
+    const result = reconcilePlannerExecutionState(
+      [legacy],
+      {
+        version: 'PLANNER_V2_EXECUTION_READ_V1',
+        complete: true,
+        attempts: [attempt],
+      },
+      { authority: 'V2', epoch: 3 },
+    )[0]!;
+    expect(result.compatibilityBlockers?.[0]?.code).toBe('LEGACY_PAID_NO_REPLAY');
+    expect(result.attempts.map((a) => a.id)).toEqual(['old-v1', 'job']);
+  });
 });

@@ -18,6 +18,12 @@ Referências: [M4.2A.3](PLANNER_V2_M42A3_QA.md), [proposta M4.2B](PLANNER_V2_M42
 
 ## Causas raiz e correções compartilhadas
 
+Atualização da integração final: o retorno funcional dos cinco serviços foi exercitado em V1/epoch 4, após settlement durante DRAINING/epoch 3, exclusivamente no banco descartável. Os recibos [serviços](receipts/planner-v2-m42a4-services-rollback.json) e [Worker](receipts/planner-v2-m42a4-worker-rollback.json) incluem rejeição dos pins obsoletos. Isso não certifica versões posteriores dos candidatos nem fecha a execução dos nove contratos nativos.
+
+A sexta migration candidata corrige a leitura do resultado atual: o trigger fechava o lease antes de o callback nativo anexar seu resultado ao run. O snapshot passa a correlacionar run, escopo, reserva liquidada, evidência de custo e send único antes de classificar o outcome. COMPLETED continua sem provar cobertura. UNKNOWN tem precedência. Um bloqueio LEGACY_PAID_NO_REPLAY só é retirado quando todos os jobs pagos responsáveis têm binding V2 exato; qualquer execução paga V1 sem vínculo mantém a proteção. Nove casos SQL e nove testes do adapter passaram; o ensaio nativo completo permanece pendente.
+
+O primeiro ensaio nativo falhou ao executar o teste de candidato sintético depois de restaurar o produtor real: o produtor corretamente não reconheceu aquele candidato de fixture. A asserção original é preservada antes da restauração, e o novo ensaio testa separadamente os produtores e leitores MVCC reais. Nenhuma falha foi convertida em PASS nem removida da rastreabilidade.
+
 O seletor e a fábrica usavam condições diferentes para retry. Agora compartilham `can_retry_admission`: cancelamento comprovado não consome tentativa de execução; leases reais limitam retries. Reserva, autorização ou send ALLOWED impedem replay. UNKNOWN nunca é convertido em zero. A reconciliação de admissões usa cursor durável, limitado a quatro alvos, e não fica presa aos mesmos primeiros jobs.
 
 Negativas de admissão são fatos duráveis privados com versão de política, epoch, revisões de fatos/evidências e recuperação. A mesma negativa retorna o mesmo recibo sem repetir preflight em loop. Após deadline, nova evidência ou nova política, a admissão exige novo preflight. Nenhuma negativa cria job, reserva ou tentativa de execução. Um job QUEUED não oculta bloqueios atuais da obrigação.

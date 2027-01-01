@@ -146,7 +146,8 @@ export function reconcilePlannerExecutionState(
         id: String(a.id),
         status: a.status as PlannerTarget['attempts'][number]['status'],
         evidenceRevision: String(a.evidenceRevision),
-        outcome: outcomes[String(a.outcome)] ?? 'UNKNOWN',
+        outcome:
+          a.unknownReservation === true ? 'UNKNOWN' : (outcomes[String(a.outcome)] ?? 'UNKNOWN'),
         paidSendRecorded: a.paidSendRecorded === true,
         unknownReservation: a.unknownReservation === true,
         retryAt: typeof a.retryAt === 'string' ? a.retryAt : null,
@@ -160,7 +161,7 @@ export function reconcilePlannerExecutionState(
     const retainedBlockers = blockers.filter((b) => {
       if (b.code === 'LIVE_EXECUTION_READ_REQUIRED')
         return t.attempts.some((a) => ['QUEUED', 'RUNNING'].includes(a.status) && !ids.has(a.id));
-      if (b.code === 'EVIDENCE_SCOPE_MAPPING_REQUIRED')
+      if (b.code === 'EVIDENCE_SCOPE_MAPPING_REQUIRED' || b.code === 'LEGACY_PAID_NO_REPLAY')
         return t.attempts.some((a) => a.paidSendRecorded && !ids.has(a.id));
       return true;
     });
