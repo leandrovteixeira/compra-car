@@ -9,6 +9,25 @@ vi.mock('../src/planner-v2-m3-ledger', () => ({
 }));
 const worker = { boot: '2026-12-31T22:00:00Z', commit: 'a'.repeat(40) };
 describe('continuous shadow metadata consumer', () => {
+  it('reuses the SQL-certified idle frame without rebuilding or granting execution', async () => {
+    const rpc = vi.fn().mockResolvedValue({ error: null, data: { phase: 'IDLE' } });
+    const c = new PlannerContinuousShadow({ rpc } as unknown as LegacySupabaseClient, worker);
+    await c.tick();
+    expect(c.complete).toBe(true);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(rpc.mock.calls[0]?.[0]).toBe('qa_planner_v2_shadow_acquire');
+    rpc.mockResolvedValueOnce({ error: null, data: { phase: 'BUSY' } });
+    await c.tick();
+    expect(c.complete).toBe(false);
+  });
+  it('does not reuse a frame when the authority fence rejects the read', async () => {
+    const rpc = vi
+      .fn()
+      .mockResolvedValue({ error: { message: 'SHADOW_AUTHORITY_STALE' }, data: null });
+    const c = new PlannerContinuousShadow({ rpc } as unknown as LegacySupabaseClient, worker);
+    await expect(c.tick()).rejects.toThrow('SHADOW_RECONCILIATION_RETRY_REQUIRED');
+    expect(c.complete).toBe(false);
+  });
   it('stages bounded chunks and never calls operational materialize/claim/reserve/send', async () => {
     const calls: { name: string; args: Record<string, unknown> }[] = [];
     let phase = 'NEW',

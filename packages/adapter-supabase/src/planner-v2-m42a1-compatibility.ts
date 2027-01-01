@@ -68,11 +68,23 @@ function nativeInvestigationTarget(
           : 'PREFLIGHT_REQUIRED'
         : r.financial_class;
     return financial === 'ZERO_PROVIDER' || financial === 'PREFLIGHT_REQUIRED'
-      ? { ...c, financialClass: financial }
+      ? {
+          ...c,
+          financialClass: financial,
+          // M2 proved one exact existing product/MY for this canonical owner. SQL rechecks it.
+          scopes:
+            t.entity.kind === 'MMV' &&
+            t.identity.product &&
+            t.identity.canonicalMy &&
+            ['existing-price', 'existing-spec'].includes(c.id) &&
+            t.capabilities.some((b) => b.id === 'EXISTING_CANONICAL_PRODUCT_BRIDGE' && b.available)
+              ? [...new Set([...c.scopes, 'MMV' as const])]
+              : c.scopes,
+        }
       : c;
   });
   if (!['PRICE_RESEARCH', 'SPEC_RESEARCH'].includes(t.goal)) return { ...t, capabilities };
-  const native = capabilities.find(
+  const natives = capabilities.filter(
     (c) =>
       c.id !== 'ENTITY_SOURCE_RESEARCH' &&
       c.available &&
@@ -81,6 +93,19 @@ function nativeInvestigationTarget(
       (!c.requiresCanonicalMy || t.identity.canonicalMy) &&
       ['existing-price', 'existing-spec', 'EXISTING_CANONICAL_PRODUCT_BRIDGE'].includes(c.id),
   );
+  const native =
+    natives.find((c) => {
+      const key = c.id + '@' + c.version,
+        proof = verifiedInvestigation(t, e, now, key);
+      return (
+        proof?.capability === key &&
+        typeof e?.candidate_hash === 'string' &&
+        /^[a-f0-9]{64}$/u.test(e.candidate_hash) &&
+        proof.reference === 'official-request:' + e.candidate_hash
+      );
+    }) ??
+    natives.find((c) => c.financialClass === 'ZERO_PROVIDER') ??
+    natives[0];
   if (!native) return { ...t, capabilities };
   const key = native.id + '@' + native.version,
     r = contracts[key] ? row(contracts[key]) : null;
@@ -99,7 +124,9 @@ function nativeInvestigationTarget(
     ...t,
     capabilities: ready
       ? capabilities.map((c) =>
-          c.id === 'ENTITY_SOURCE_RESEARCH' ? { ...c, available: false } : c,
+          c.id === 'ENTITY_SOURCE_RESEARCH' || (natives.includes(c) && c !== native)
+            ? { ...c, available: false }
+            : c,
         )
       : capabilities,
   };

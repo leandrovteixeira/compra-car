@@ -106,14 +106,19 @@ describe('execution evidence read contract', () => {
     expect(t.identity.canonicalMy).toBe(false);
     expect(t.evidence[0]?.applicableModelYears).toBeNull();
   });
-  it.each(['PRICE_RESEARCH', 'SPEC_RESEARCH'] as const)(
-    'hands %s to its native executor only after exact bounded verification',
-    (goal) => {
+  it.each([
+    ['PRICE_RESEARCH', 'PRODUCT'],
+    ['SPEC_RESEARCH', 'PRODUCT'],
+    ['PRICE_RESEARCH', 'MMV'],
+    ['SPEC_RESEARCH', 'MMV'],
+  ] as const)(
+    'hands %s on %s to its native executor only after exact bounded verification',
+    (goal, kind) => {
       const native = goal === 'PRICE_RESEARCH' ? 'existing-price' : 'existing-spec',
         capability = native + '@V1';
       const t: PlannerTarget = {
         ...structuredClone(target),
-        entity: { ...target.entity, kind: 'PRODUCT', id: '1173' },
+        entity: { ...target.entity, kind, id: '1173' },
         goal,
         identity: { mm: true, mmv: true, product: true, canonicalMy: true },
         capabilities: [
@@ -121,7 +126,7 @@ describe('execution evidence read contract', () => {
             id: 'ENTITY_SOURCE_RESEARCH',
             version: 'V1',
             goal,
-            scopes: ['PRODUCT'],
+            scopes: ['PRODUCT', 'MMV'],
             available: true,
             requiresProduct: false,
             requiresCanonicalMy: false,
@@ -137,6 +142,20 @@ describe('execution evidence read contract', () => {
             requiresCanonicalMy: true,
             financialClass: goal === 'SPEC_RESEARCH' ? 'ZERO_PROVIDER' : 'PREFLIGHT_REQUIRED',
           },
+          ...(kind === 'MMV'
+            ? [
+                {
+                  id: 'EXISTING_CANONICAL_PRODUCT_BRIDGE',
+                  version: 'M2_READ_V1',
+                  goal,
+                  scopes: ['MMV'],
+                  available: true,
+                  requiresProduct: true,
+                  requiresCanonicalMy: true,
+                  financialClass: goal === 'SPEC_RESEARCH' ? 'ZERO_PROVIDER' : 'PREFLIGHT_REQUIRED',
+                } satisfies PlannerTarget['capabilities'][number],
+              ]
+            : []),
         ],
       };
       const e = {
@@ -169,12 +188,21 @@ describe('execution evidence read contract', () => {
               executor: 'WORKER',
               financial_class: 'ZERO_PROVIDER',
             },
+            'EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1': {
+              version: 'PLANNER_EXECUTION_CONTRACT_V1',
+              executor: 'WORKER',
+              financial_class: 'BY_GOAL',
+            },
           },
           executionEvidence: evidence,
         },
       });
       const before = normalizePlannerV2M42A1(make([])).snapshot.targets[0]!;
-      expect(decidePlannerV2(before, at).capability).toBe('ENTITY_SOURCE_RESEARCH@V1');
+      const fallback =
+        kind === 'MMV' && goal === 'SPEC_RESEARCH'
+          ? 'EXISTING_CANONICAL_PRODUCT_BRIDGE@M2_READ_V1'
+          : 'ENTITY_SOURCE_RESEARCH@V1';
+      expect(decidePlannerV2(before, at).capability).toBe(fallback);
       const after = normalizePlannerV2M42A1(make([e])).snapshot.targets[0]!;
       expect(decidePlannerV2(after, at)).toMatchObject({
         state: 'READY',
@@ -184,6 +212,48 @@ describe('execution evidence read contract', () => {
       });
       expect(after.coverage).toEqual(t.coverage);
       expect(after.identity).toEqual(t.identity);
+      if (kind === 'MMV') {
+        for (const identity of [
+          { ...t.identity, product: false },
+          { ...t.identity, canonicalMy: false },
+        ]) {
+          const guarded = normalizePlannerV2M42A1({
+            ...make([e]),
+            snapshot: {
+              capturedAt: at,
+              targets: [{ ...t, identity }],
+            },
+          }).snapshot.targets[0]!;
+          expect(guarded.capabilities.find((c) => c.id === native)?.scopes).not.toContain('MMV');
+          expect(decidePlannerV2(guarded, at).capability).not.toBe(capability);
+        }
+        const paid = normalizePlannerV2M42A1({
+          ...make([e]),
+          snapshot: {
+            capturedAt: at,
+            targets: [
+              {
+                ...t,
+                attempts: [
+                  {
+                    id: 'bridge-paid',
+                    status: 'COMPLETED',
+                    evidenceRevision: 'EXECUTION:native',
+                    outcome: 'INSUFFICIENT_EVIDENCE',
+                    paidSendRecorded: true,
+                    unknownReservation: false,
+                    retryAt: null,
+                    leaseValidUntil: null,
+                  },
+                ],
+              },
+            ],
+          },
+        }).snapshot.targets[0]!;
+        expect(
+          decidePlannerV2(paid, at).blockers.some((b) => b.code === 'UNCHANGED_PAID_EVIDENCE'),
+        ).toBe(true);
+      }
       for (const change of [
         { validUntil: at },
         { applicationAuthorized: true },
@@ -192,7 +262,7 @@ describe('execution evidence read contract', () => {
       ]) {
         const guarded = normalizePlannerV2M42A1(make([{ ...e, proof: { ...e.proof, ...change } }]))
           .snapshot.targets[0]!;
-        expect(decidePlannerV2(guarded, at).capability).toBe('ENTITY_SOURCE_RESEARCH@V1');
+        expect(decidePlannerV2(guarded, at).capability).toBe(fallback);
       }
       const unknown = {
         ...make([e]),

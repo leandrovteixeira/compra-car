@@ -40,7 +40,13 @@ export class PlannerContinuousShadow {
           p_boot: this.worker.boot,
           p_commit: this.worker.commit,
         });
-        if (['BUSY', 'IDLE', 'RETRY_WAIT'].includes(String(r.phase))) return;
+        // IDLE certifies a current COMPLETE SQL frame with no pending facts or due recovery.
+        // Reuse it for readiness; the factory still rechecks epoch, frame, facts and finances.
+        if (r.phase === 'IDLE') {
+          this.completed = true;
+          return;
+        }
+        if (['BUSY', 'RETRY_WAIT'].includes(String(r.phase))) return;
         if (
           typeof r.id !== 'string' ||
           typeof r.token !== 'string' ||
