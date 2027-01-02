@@ -1,5 +1,7 @@
 # M4.2B.0 - Image Distribution Certification
 
+Investigacao posterior, sem alterar este parecer GHCR: [estrategia alternativa Git/build no Hobby](PLANNER_V2_M42B_ALTERNATIVE_RELEASE_STRATEGY.md). Novos artefatos exigem homologacao propria; nenhum build ou deploy realizado.
+
 **NO-GO. Interrompido antes de publicacao.** M4.2B nao foi reapresentado. QA permanece V1/epoch 1/revision 1; politica 701, guarda V2 e servicos ativos inalterados.
 
 ## Bloqueios confirmados

@@ -1,3 +1,5 @@
+- QA: document alternative Railway Git/Dockerfile distribution, artifact provenance, per-service differences, cost and isolated certification/rollback gates. No operational changes; M4.2B remains NO-GO.
+
 - M4.2B.0 - NO-GO: Railway workspace Hobby, sem recurso de registry privado (requer Pro); credenciais GHCR de publicacao/leitura nao estabelecidas. Cinco imagens locais 4bf9c21c preservadas e conferidas; nenhum rebuild/push/login/deploy/source change/CAS/migration. Plano local inativo com cinco servicos e 25 perfis de epoch, URIs somente propostas. QA V1/1 e politica 701 preservados. Ver docs/agents/PLANNER_V2_M42B0_IMAGE_DISTRIBUTION_QA.md.
 
 - QA - 01/01/2027: M4.2B interrompida antes da etapa 1 por falha do gate de distribuicao remota dos candidatos certificados. Hashes locais conferem; nenhum deploy/migration/CAS. Recibos QA reais preservam V1/1, politica 701, 16 UNKNOWN e sete handoffs OFF. Sem alteracao executavel, Production ou Legacy. docs/agents/PLANNER_V2_M42B_QA.md.

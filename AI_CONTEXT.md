@@ -1,3 +1,5 @@
+M4.2B alternative release investigation: recommend new Railway Dockerfile builds from frozen Git release on Hobby; operational certification and safe V1/5 rollback pending. Candidate 4bf9c21c GitHub lookup HTTP 422; five live Git services read only, no staged changes. No build/push/deploy/migration/CAS. See docs/agents/PLANNER_V2_M42B_ALTERNATIVE_RELEASE_STRATEGY.md.
+
 ## QA - 01/01/2027 BRT - M4.2B.0 interrompida
 
 M4.2B.0 - NO-GO: Railway workspace Hobby, sem recurso de registry privado (requer Pro); credenciais GHCR de publicacao/leitura nao estabelecidas. Cinco imagens locais 4bf9c21c preservadas e conferidas; nenhum rebuild/push/login/deploy/source change/CAS/migration. Plano local inativo com cinco servicos e 25 perfis de epoch, URIs somente propostas. QA V1/1 e politica 701 preservados. Ver docs/agents/PLANNER_V2_M42B0_IMAGE_DISTRIBUTION_QA.md.
