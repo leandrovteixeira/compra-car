@@ -1,0 +1,37 @@
+{
+  "web": {
+    "cmd": ["pnpm", "--filter", "@compra-car/web", "start"],
+    "files": ["scripts/agents/s28c-flight-policy-startup.mjs", "apps/web/.next/BUILD_ID"],
+    "wrappers": ["scripts/agents/s28c-flight-policy-startup.mjs"],
+    "operationalCron": null,
+    "diagnosticCron": null
+  },
+  "worker": {
+    "cmd": ["pnpm", "exec", "tsx", "agent-job-worker.ts"],
+    "files": ["scripts/agents/agent-job-worker.ts", "scripts/agents/s28-price-worker-startup.ts"],
+    "wrappers": ["scripts/agents/s28-price-worker-startup.ts"],
+    "operationalCron": null,
+    "diagnosticCron": null
+  },
+  "scheduler": {
+    "cmd": ["pnpm", "exec", "tsx", "watcher-scheduler-cli.ts"],
+    "files": ["scripts/agents/watcher-scheduler-cli.ts"],
+    "wrappers": [],
+    "operationalCron": "*/5 * * * *",
+    "diagnosticCron": null
+  },
+  "consumer": {
+    "cmd": ["pnpm", "exec", "tsx", "watcher-schedule-consumer-cli.ts", "--once"],
+    "files": ["scripts/agents/watcher-schedule-consumer-cli.ts"],
+    "wrappers": [],
+    "operationalCron": "*/5 * * * *",
+    "diagnosticCron": null
+  },
+  "ai-worker": {
+    "cmd": ["pnpm", "exec", "tsx", "watcher-ai-automation-cli.ts", "--once"],
+    "files": ["scripts/agents/watcher-ai-automation-cli.ts"],
+    "wrappers": [],
+    "operationalCron": null,
+    "diagnosticCron": null
+  }
+}
