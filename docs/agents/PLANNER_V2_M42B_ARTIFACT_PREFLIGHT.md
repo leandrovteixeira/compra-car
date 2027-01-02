@@ -1,5 +1,7 @@
 # M4.2B - Preflight apos certificacao Railway de artefatos
 
+Tentativa de instalacao M4.2B.2: [NO-GO por diferenca de capacidade operacional do Worker](PLANNER_V2_M42B2_QA.md), antes de qualquer migration ou alteracao QA. A distribuicao inerte continua certificada; nao comprova presenca de navegador no runtime.
+
 **Gate de distribuicao Git/Dockerfile: PASS no escopo inerte M4.2B.1. Cutover: NO-GO ate preflight operacional e nova decisao explicita.** [Evidencias e limites](PLANNER_V2_M42B1_ARTIFACT_QA.md). Nenhuma etapa QA da [proposta de corte](PLANNER_V2_M42B_EXECUTION_PROPOSAL.md) foi executada por esta certificacao.
 
 ## Assets e procedimento homologados

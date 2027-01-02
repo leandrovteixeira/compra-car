@@ -1,0 +1,156 @@
+{
+  "version": "M42B2_FROZEN_RELEASE_HASH_AUDIT_V1",
+  "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+  "migrations": [
+    {
+      "order": 1,
+      "path": "supabase/migrations/20270101005801_qa_planner_v2_m42a3_integration.sql",
+      "phase": "M42A3_PREREQUISITE",
+      "sha256": "e202884f8beff18c55d0d717513d5ee47752f5d791a4080360a266c931a35531",
+      "observedGitBlobSha256": "e202884f8beff18c55d0d717513d5ee47752f5d791a4080360a266c931a35531",
+      "matchesApproved": true
+    },
+    {
+      "order": 2,
+      "path": "supabase/migrations/20270101010127_qa_planner_v2_m42a3_my_independence.sql",
+      "phase": "M42A3_PREREQUISITE",
+      "sha256": "12ab293b3aa9718e56b7f8edafee822083e9dd1abacf1b482d5479e58bfd0f85",
+      "observedGitBlobSha256": "12ab293b3aa9718e56b7f8edafee822083e9dd1abacf1b482d5479e58bfd0f85",
+      "matchesApproved": true
+    },
+    {
+      "order": 3,
+      "path": "supabase/migrations/20270101013238_qa_planner_v2_m42a3_fact_boundaries.sql",
+      "phase": "M42A3_PREREQUISITE",
+      "sha256": "0966d3e257a2237cedf8b68405d3563ce6746bb7dfca4cb071ab6e35f9ac5f6f",
+      "observedGitBlobSha256": "0966d3e257a2237cedf8b68405d3563ce6746bb7dfca4cb071ab6e35f9ac5f6f",
+      "matchesApproved": true
+    },
+    {
+      "order": 4,
+      "path": "supabase/migrations/20270101023019_qa_planner_v2_m42a3_admitted_recovery.sql",
+      "phase": "M42A3_PREREQUISITE",
+      "sha256": "27f5096d705135923833a481c697341da033a146ebe188847fafc9c5f618a675",
+      "observedGitBlobSha256": "27f5096d705135923833a481c697341da033a146ebe188847fafc9c5f618a675",
+      "matchesApproved": true
+    },
+    {
+      "order": 5,
+      "path": "supabase/migrations/20270101145204_qa_planner_v2_m42a4_operational_recovery.sql",
+      "phase": "M42A4",
+      "sha256": "06130f86ad624d7b4f0065f467c1356f8f5d50cb20e6760672e3078c1e197e4d",
+      "observedGitBlobSha256": "06130f86ad624d7b4f0065f467c1356f8f5d50cb20e6760672e3078c1e197e4d",
+      "matchesApproved": true
+    },
+    {
+      "order": 6,
+      "path": "supabase/migrations/20270101150153_qa_planner_v2_m42a4_release_cas.sql",
+      "phase": "M42A4",
+      "sha256": "6ef04b65c95c3a5fe9f5fcc95489a45bb60c4d7b303dc005b8dc375314650a97",
+      "observedGitBlobSha256": "6ef04b65c95c3a5fe9f5fcc95489a45bb60c4d7b303dc005b8dc375314650a97",
+      "matchesApproved": true
+    },
+    {
+      "order": 7,
+      "path": "supabase/migrations/20270101151845_qa_planner_v2_m42a4_manual_facts.sql",
+      "phase": "M42A4",
+      "sha256": "f2bf26dff6ad137f77552e6d3e58d2069776b5b02100a05582eed942a9e11e00",
+      "observedGitBlobSha256": "f2bf26dff6ad137f77552e6d3e58d2069776b5b02100a05582eed942a9e11e00",
+      "matchesApproved": true
+    },
+    {
+      "order": 8,
+      "path": "supabase/migrations/20270101154203_qa_planner_v2_m42a4_watcher_ledger.sql",
+      "phase": "M42A4",
+      "sha256": "0355ed7483896aca5f32667b425a57840dfd810676091a8f57746c4fb792bcf5",
+      "observedGitBlobSha256": "0355ed7483896aca5f32667b425a57840dfd810676091a8f57746c4fb792bcf5",
+      "matchesApproved": true
+    },
+    {
+      "order": 9,
+      "path": "supabase/migrations/20270101171245_qa_planner_v2_m42a4_native_handoff.sql",
+      "phase": "M42A4",
+      "sha256": "8c3566966141e95101caa4d43e85b454bc6d60b70f5aa5d902bb209a49c30624",
+      "observedGitBlobSha256": "8c3566966141e95101caa4d43e85b454bc6d60b70f5aa5d902bb209a49c30624",
+      "matchesApproved": true
+    },
+    {
+      "order": 10,
+      "path": "supabase/migrations/20270101193818_qa_planner_v2_m42a4_execution_outcome_contract.sql",
+      "phase": "M42A4",
+      "sha256": "bb4cad5189f5d1ee31d56d399eeb91fd6a7e68b75ea0fa9ebc26705d3f82bfeb",
+      "observedGitBlobSha256": "bb4cad5189f5d1ee31d56d399eeb91fd6a7e68b75ea0fa9ebc26705d3f82bfeb",
+      "matchesApproved": true
+    },
+    {
+      "order": 11,
+      "path": "supabase/migrations/20270101202044_qa_planner_v2_m42a4_preparation_denials.sql",
+      "phase": "M42A4",
+      "sha256": "1a288576408edc5109f0e27b4693698189aeaa67e82f5b37d4b3c77c6be52ac1",
+      "observedGitBlobSha256": "1a288576408edc5109f0e27b4693698189aeaa67e82f5b37d4b3c77c6be52ac1",
+      "matchesApproved": true
+    },
+    {
+      "order": 12,
+      "path": "supabase/migrations/20270101202817_qa_planner_v2_m42a4_canonical_native_scopes.sql",
+      "phase": "M42A4",
+      "sha256": "c922b32ff38a83ba076e664e8c2e1bf2540f61c508bc3215c33f6a6d71ee2b7c",
+      "observedGitBlobSha256": "c922b32ff38a83ba076e664e8c2e1bf2540f61c508bc3215c33f6a6d71ee2b7c",
+      "matchesApproved": true
+    },
+    {
+      "order": 13,
+      "path": "supabase/migrations/20270101204058_qa_planner_v2_m42a4_fipe_rpc_transaction.sql",
+      "phase": "M42A4",
+      "sha256": "2fd992b6a20e35080e6984b82ef490b433f50f401b11c360f05d777cdbe583dc",
+      "observedGitBlobSha256": "2fd992b6a20e35080e6984b82ef490b433f50f401b11c360f05d777cdbe583dc",
+      "matchesApproved": true
+    },
+    {
+      "order": 14,
+      "path": "supabase/migrations/20270101205834_qa_planner_v2_m42a4_identity_card_scope.sql",
+      "phase": "M42A4",
+      "sha256": "ec38ce94a466351136b0ffafa019e5c4b6d0686b7474de4feb4c5b362ee09d59",
+      "observedGitBlobSha256": "ec38ce94a466351136b0ffafa019e5c4b6d0686b7474de4feb4c5b362ee09d59",
+      "matchesApproved": true
+    },
+    {
+      "order": 15,
+      "path": "supabase/migrations/20270101211504_qa_planner_v2_m42a4_fipe_context_readiness.sql",
+      "phase": "M42A4",
+      "sha256": "67afcd6689370b0d3a83eb92daad76f07816c3862f6c0c9d829b7cc30c05a880",
+      "observedGitBlobSha256": "67afcd6689370b0d3a83eb92daad76f07816c3862f6c0c9d829b7cc30c05a880",
+      "matchesApproved": true
+    },
+    {
+      "order": 16,
+      "path": "supabase/migrations/20270101212626_qa_planner_v2_m42a4_canonical_brand_gate.sql",
+      "phase": "M42A4",
+      "sha256": "a65bf31ae4e42716ee29fe8d1ccd857bfd05732513dd5a4df0a638b2a219b665",
+      "observedGitBlobSha256": "a65bf31ae4e42716ee29fe8d1ccd857bfd05732513dd5a4df0a638b2a219b665",
+      "matchesApproved": true
+    },
+    {
+      "order": 17,
+      "path": "supabase/migrations/20270101220108_qa_planner_v2_m42a4_shared_review_projection.sql",
+      "phase": "M42A4",
+      "sha256": "cd307b0e2334bef61bf9e9c347edb719aa515a014711b77e0926fea2b428c684",
+      "observedGitBlobSha256": "cd307b0e2334bef61bf9e9c347edb719aa515a014711b77e0926fea2b428c684",
+      "matchesApproved": true
+    }
+  ],
+  "all17Match": true,
+  "recipes": {
+    "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+    "ops/planner-v2/railway-certification/Dockerfile.ai-worker.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+    "ops/planner-v2/railway-certification/Dockerfile.consumer.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+    "ops/planner-v2/railway-certification/Dockerfile.scheduler.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+    "ops/planner-v2/railway-certification/Dockerfile.web.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+    "ops/planner-v2/railway-certification/Dockerfile.worker.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634"
+  },
+  "modificationsPerformed": false
+}

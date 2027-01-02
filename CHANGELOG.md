@@ -1,3 +1,5 @@
+- QA: record M4.2B.2 preflight abort for Worker browser capability mismatch before migrations or installation; preserve live QA and capture baseline/hash receipts.
+
 - QA: certify five Railway Git/Dockerfile artifacts in inert mode, trace runtime hashes/digests and configuration, prove explicit V1/5-before-start rollback, record redeploy variable semantics and measured resource cost; remove temporary services. No operational QA changes or cutover.
 
 - QA: record M4.2B.1 NO-GO isolation preflight with read-only service receipt. No resources or operational changes; Railway build and rollback certification remain blocked.

@@ -1,0 +1,977 @@
+{
+  "version": "M42B2_QA_INSTALLATION_PREFLIGHT_V1",
+  "decision": "NO_GO_ABORTED_BEFORE_FIRST_MUTATION",
+  "candidateSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+  "candidateMigrationsAlreadyApplied": [],
+  "migrationHistoryTotalObserved": 336,
+  "migrationHistoryLatestObserved": "20261231234836_qa_planner_v2_m42a1_readonly_request",
+  "pendingCasesQueryDefinition": "Count only agent_review_cases with literal status PENDING; not a count of all unresolved reviews",
+  "qaProjectId": "shfsjyjxmgwnlexmdkcs",
+  "capturedAt": "2027-01-02T03:43:11.815816+00:00",
+  "baseline": {
+    "cycle": {
+      "id": "4870a5db-81ab-4e3f-b606-205f4d5a615d",
+      "phase": "COMPLETE",
+      "next_at": "2027-01-02T03:48:07.297681+00:00",
+      "singleton": true,
+      "error_code": null,
+      "started_at": "2027-01-02T03:39:28.738255+00:00",
+      "updated_at": "2027-01-02T03:43:07.297682+00:00",
+      "lease_until": "2027-01-02T03:44:37.29768+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    "roots": 96,
+    "leases": 0,
+    "unknown": 16,
+    "bindings": 0,
+    "authority": {
+      "epoch": 1,
+      "protocol": "PLANNER_AUTHORITY_V1",
+      "revision": 1,
+      "authority": "V1",
+      "singleton": true,
+      "changed_at": "2026-12-31T19:01:22.417871+00:00"
+    },
+    "rootDrift": 0,
+    "capturedAt": "2027-01-02T03:43:11.815816+00:00",
+    "policyHash": "f26160bda3d7b48fdaa3f23a174b2f32",
+    "obligations": 599,
+    "productsHash": "a11c3ff9c1fa3e7d352eced512c03123",
+    "reservations": 88,
+    "authenticator": [
+      "session_preload_libraries=supautils, safeupdate",
+      "statement_timeout=8s",
+      "lock_timeout=8s",
+      "pgrst.db_pre_request=public.qa_planner_api_pre_request"
+    ],
+    "financialHash": "80bcc5be3ffeba4e50b9148f931a94e7",
+    "pendingEvents": 0,
+    "policyVersion": 701,
+    "projectionDrift": 0,
+    "dispatchReceipts": 0
+  },
+  "shadowRecentReceipts": [
+    {
+      "id": "4870a5db-81ab-4e3f-b606-205f4d5a615d",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:39:26.786529+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:39:28.738255+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:43:07.297323+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "29788170-15f4-4c43-b9e3-d6af5bb9ab59",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:30:46.527563+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:30:48.518874+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:34:26.702378+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "f97a00ac-1652-4527-9347-9f9db89ae531",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:22:06.26917+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:22:08.29545+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:25:46.42002+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "7b9458bf-39ec-4b02-b163-08a95782c441",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:13:25.881209+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:13:28.287782+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:17:06.179216+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "d2999591-fb0e-49dd-9d99-98496ed87e32",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:04:45.531882+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:04:47.236275+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:08:25.715311+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "2d2ac922-7348-42ae-8b89-82b3f60ebb36",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 38,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T03:01:03.464624+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T03:01:04.802726+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:04:43.634927+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "4b4f0f91-91d4-4d1f-9226-cf706bf4c300",
+      "summary": {
+        "epoch": 1,
+        "pending": 38,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T02:57:21.376253+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T02:57:23.180285+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T03:01:01.48065+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "c6243416-4fa2-4aa2-b0f1-0583b462ad82",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T02:48:41.17885+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T02:48:42.69825+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T02:52:21.327867+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "7d7ae488-1d45-44f5-8be1-8f70b916d7e4",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T02:40:00.967457+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T02:40:02.278025+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T02:43:41.128142+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    },
+    {
+      "id": "82a8d578-55c9-4bb2-a2e0-4ca63f50fbfd",
+      "summary": {
+        "epoch": 1,
+        "pending": 0,
+        "consumed": 0,
+        "authority": "V1",
+        "snapshotAt": "2027-01-02T02:31:20.613205+00:00",
+        "frontierPending": 0,
+        "executionAuthorized": false
+      },
+      "started_at": "2027-01-02T02:31:23.243931+00:00",
+      "worker_boot": "2027-01-01T00:33:01.599+00:00",
+      "completed_at": "2027-01-02T02:35:00.92181+00:00",
+      "worker_commit": "bf2d805e0ce8b60c0d0c78a2628ac309c0172506"
+    }
+  ],
+  "evidenceCount": 80,
+  "extraRead": {
+    "jobs": [
+      {
+        "count": 1314,
+        "status": "COMPLETED"
+      },
+      {
+        "count": 123,
+        "status": "FAILED"
+      }
+    ],
+    "reviews": [
+      {
+        "count": 49,
+        "status": "INVESTIGATING"
+      },
+      {
+        "count": 6,
+        "status": "DECIDED"
+      },
+      {
+        "count": 1,
+        "status": "HUMAN"
+      }
+    ],
+    "unknown": {
+      "hash": "8f5c297f1dcd6acb62249d02981dd8a4",
+      "count": 16
+    },
+    "handoffs": {
+      "hash": "ea507eda3e3039190bdb94b2208a2b23",
+      "total": 7,
+      "enabled": 0
+    },
+    "guardHash": "aa2550aa103ddfb5b358548255ba07f4",
+    "capturedAt": "2027-01-02T03:45:12.352584+00:00",
+    "outboxCount": 5381,
+    "watcherJobs": [
+      {
+        "count": 115,
+        "status": "COMPLETED"
+      }
+    ],
+    "pendingCases": 0,
+    "guardDefinition": "CREATE OR REPLACE FUNCTION bootsy_planner_v2.assert_operational()\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin raise exception 'M42A_V2_OPERATIONAL_EXECUTION_FORBIDDEN' using errcode='55000';end $function$\n",
+    "registeredRoots": [
+      {
+        "signature": "agent_spend_reserve_remaining(text,text,numeric)",
+        "currentHash": "1dd8b8e7b0701044a2b4f05d49c83d01"
+      },
+      {
+        "signature": "apply_catalog_mmv_model_year(uuid,uuid,jsonb,text)",
+        "currentHash": "f5ba23f6499bbddce17c27308f5fbd02"
+      },
+      {
+        "signature": "apply_catalog_mmvs(uuid,uuid,jsonb,text)",
+        "currentHash": "5e1f400d837a17f793b2276ebc4bb32a"
+      },
+      {
+        "signature": "claim_next_agent_job()",
+        "currentHash": "2e8494436741a518799a3ac6f7eda0f2"
+      },
+      {
+        "signature": "enqueue_brand_connector_job(text,text,uuid)",
+        "currentHash": "bda9353823cc5bc84b4b601514438161"
+      },
+      {
+        "signature": "qa_runtime_prev_claim_next_agent_job()",
+        "currentHash": "34ccda4ecedcd66564af7558ca2d6ce6"
+      },
+      {
+        "signature": "enqueue_mmv_discovery_job(text,boolean,text,uuid)",
+        "currentHash": "b88ce6db3bdb24ccc59f2b5f57383cdc"
+      },
+      {
+        "signature": "enqueue_price_agent_ai_job(text,uuid)",
+        "currentHash": "80a5a74c32d801bebb8806d2dd6448da"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "d1e38555d6005f70d79aac024223cb5d"
+      },
+      {
+        "signature": "enqueue_price_agent_job(text,uuid,text)",
+        "currentHash": "5b887b60064cba4f2aa58e5ba55a1e13"
+      },
+      {
+        "signature": "enqueue_price_intelligence_job(text,uuid)",
+        "currentHash": "cc93344f1600907f92a22ea0ef9eb90e"
+      },
+      {
+        "signature": "enqueue_source_monitor_job(text,uuid)",
+        "currentHash": "ac0cc4b0ae47409297223e0c34791b0b"
+      },
+      {
+        "signature": "qa_actionable_prev_reconcile(qa_execution_policy_revisions)",
+        "currentHash": "c792833ebcfa7cfe5224ac6641ec96f1"
+      },
+      {
+        "signature": "qa_actionable_prev_source_context(uuid,timestamp with time zone)",
+        "currentHash": "2163aa3dd890be78e6a92b3e5240758c"
+      },
+      {
+        "signature": "qa_actionable_prev_source_plan(qa_execution_policy_revisions)",
+        "currentHash": "0871a206dbc1a798402f07efea151de0"
+      },
+      {
+        "signature": "qa_s28e_recover_brand(timestamp with time zone)",
+        "currentHash": "35b276c740bd85a92033ac223514759e"
+      },
+      {
+        "signature": "qa_canonical_identity_tick(qa_execution_policy_revisions)",
+        "currentHash": "ec848cc72c6b84fd5344afec4dc9dc12"
+      },
+      {
+        "signature": "qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "8a7ed6a6c78fb7bc40a46860d7e72463"
+      },
+      {
+        "signature": "qa_agent_spend_admit_job(uuid,text,text,numeric)",
+        "currentHash": "0a8be601c3b71c42a1edae69f2ed4c56"
+      },
+      {
+        "signature": "qa_legacy_mmv_dependencies(qa_execution_policy_revisions)",
+        "currentHash": "5ab34574698fc6a5e28971cb289e50cd"
+      },
+      {
+        "signature": "qa_dispatch_fipe_my(text,uuid,boolean)",
+        "currentHash": "6674e2512f144d84d9ebb43973332fa3"
+      },
+      {
+        "signature": "qa_enqueue_due_mmv_launch_checks(integer)",
+        "currentHash": "47c28261dd981e5b7958eb8073e80e2e"
+      },
+      {
+        "signature": "qa_legacy_mmv_execute(qa_execution_policy_revisions,bigint,jsonb)",
+        "currentHash": "d69bbf579d0e22b64ff837116a60eeef"
+      },
+      {
+        "signature": "qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "currentHash": "db53c3dad971f05195cecbb278087203"
+      },
+      {
+        "signature": "qa_my_prev_other_admission(qa_execution_policy_revisions)",
+        "currentHash": "4c347a98b83a3db603a7a0730487cd7f"
+      },
+      {
+        "signature": "qa_my_prev_price_admission(qa_execution_policy_revisions)",
+        "currentHash": "5987c4b86b815e3546cc6062c8b26b01"
+      },
+      {
+        "signature": "qa_my_prev_price_preflight(qa_execution_policy_revisions,text)",
+        "currentHash": "d0442ae59b38ff0cf958ad3652633e90"
+      },
+      {
+        "signature": "qa_price_chain_preflight(qa_execution_policy_revisions,text)",
+        "currentHash": "cb4f89e5eba1cb167514e543b9a361b0"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "currentHash": "5545e712f7ee59e4b83582f05d80581b"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "currentHash": "88ea315239276a8a90f16e7e5e1594dd"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+        "currentHash": "8f6b2c5cd15f63f304a802dc3b7b48ec"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28h_hour(qa_execution_policy_revisions)",
+        "currentHash": "355e0f9f33d2a21a18cee3ad8ca8eb05"
+      },
+      {
+        "signature": "qa_watcher_version_handoff(qa_execution_policy_revisions)",
+        "currentHash": "1993bb29002ac2c58218494879a0a372"
+      },
+      {
+        "signature": "qa_my_prev_spec_preflight(qa_execution_policy_revisions,text)",
+        "currentHash": "6f83c61b20f2b3535706b18554fb1b3f"
+      },
+      {
+        "signature": "qa_price_my_next_admission(qa_execution_policy_revisions,text)",
+        "currentHash": "1e3efd9ff3e858bcd1c72d2a64e77731"
+      },
+      {
+        "signature": "qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "fcf32d9c267b9579518ce0c659e3b1ec"
+      },
+      {
+        "signature": "qa_s28e_tick(qa_execution_policy_revisions)",
+        "currentHash": "dec4fa03717132b0746740f7e39d7d4c"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "currentHash": "107912ed6aface9bf20365fa5da1d78d"
+      },
+      {
+        "signature": "qa_request_fipe_investigation(bigint,text,uuid)",
+        "currentHash": "3280eb689e49b5eb72fe50450110a464"
+      },
+      {
+        "signature": "qa_request_fipe_with_reference(bigint,text,uuid,text)",
+        "currentHash": "9a48dc9c731160b3730d83f7ae0f53b9"
+      },
+      {
+        "signature": "qa_request_watcher_version_sources(uuid,jsonb,uuid)",
+        "currentHash": "1271c7c1b9df76d842e4e25668e75810"
+      },
+      {
+        "signature": "qa_review_readiness_tick(qa_execution_policy_revisions)",
+        "currentHash": "781ec4022ce79b7d4f0e3a225dec3237"
+      },
+      {
+        "signature": "qa_s28h_gap(qa_execution_policy_revisions,products,text,jsonb,jsonb)",
+        "currentHash": "6c4ac324842e4f9531568a959eaa3e97"
+      },
+      {
+        "signature": "qa_s28h_hour(qa_execution_policy_revisions)",
+        "currentHash": "c24b22cbc4f93d87e269cd7e73a79075"
+      },
+      {
+        "signature": "qa_runtime_claim_ready(qa_execution_policy_revisions)",
+        "currentHash": "5a45264ea4a972659cf31401b8da9854"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "f58e679251bee057b965c64974575351"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+        "currentHash": "2daf34f9b6dd170f3ec057ccf17efca0"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "d6e2f9f37c6e76a0f6d539f528b65575"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "0d6e78c7a9a8bbd95b50a8fe0a13c8f9"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "currentHash": "912bcaa563fd3e94ec7dd9731a480d2b"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_s28h_hour(qa_execution_policy_revisions)",
+        "currentHash": "0ed7b5cc59922bc75f2f81787f2a80ba"
+      },
+      {
+        "signature": "qa_watcher_flight_plan(qa_execution_policy_revisions)",
+        "currentHash": "4a7468386a63a3c1239acbaade184dae"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_s28j_expand(qa_execution_policy_revisions)",
+        "currentHash": "414d1e0714db11ea542ae31161b8bab6"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_commercial_previous_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "d5d52f6791ba9ded390073a5a9a25ee9"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_price_prev_qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "b4de1ce18e35e6f28cb2f609c15ad422"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+        "currentHash": "7fe415d896295447cb53c9221b93bb7e"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28j_expand(qa_execution_policy_revisions)",
+        "currentHash": "f25e7c2e457566ce5a6a3ee93887334f"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "currentHash": "6d3665842bfaa7e9768971daddb9ecd7"
+      },
+      {
+        "signature": "qa_s28_advance_fipe_batch(qa_execution_policy_revisions)",
+        "currentHash": "d76f8d403709b716ae922add3282f799"
+      },
+      {
+        "signature": "qa_s28_advance_price_batch(qa_execution_policy_revisions)",
+        "currentHash": "e32ff093d2ece3348eecead51dcc1974"
+      },
+      {
+        "signature": "qa_runtime_recover_stale()",
+        "currentHash": "2eed131a5a3069260ab5270a0badd03a"
+      },
+      {
+        "signature": "qa_s28i_preflight(qa_execution_policy_revisions,text,text)",
+        "currentHash": "9b94ee152f4915ec948943d3feeffab2"
+      },
+      {
+        "signature": "qa_runtime_spec_context(uuid,timestamp with time zone)",
+        "currentHash": "1a34201bcad30337e5b03c925994a679"
+      },
+      {
+        "signature": "qa_runtime_spec_plan(qa_execution_policy_revisions)",
+        "currentHash": "6103984b5badef8324801abc9585dfb6"
+      },
+      {
+        "signature": "s26_complete_matching_mmv_handoffs()",
+        "currentHash": "967bb682c3a692258ebe8f82ae82a170"
+      },
+      {
+        "signature": "qa_runtime_spec_preflight(qa_execution_policy_revisions,text)",
+        "currentHash": "60109d0feccf5b8becfa4dec9859eb13"
+      },
+      {
+        "signature": "qa_s28j_expand(qa_execution_policy_revisions)",
+        "currentHash": "625322c03fa60cdd40b07ca2ba21f74b"
+      },
+      {
+        "signature": "qa_watcher_schedule_tick()",
+        "currentHash": "03e7e9200be302170b9d0de9ea0ad0a2"
+      },
+      {
+        "signature": "qa_s28_authorize_request(uuid,bigint,text,numeric)",
+        "currentHash": "74772e7fe3dbe11083e640e15dbd1e4c"
+      },
+      {
+        "signature": "qa_s28_permit_price(uuid,bigint,uuid,text)",
+        "currentHash": "9086cb9a1206f098c5729c83d30dc8c7"
+      },
+      {
+        "signature": "qa_s28b_materialize_work(bigint,jsonb,uuid,boolean)",
+        "currentHash": "66cf92d1501e69c681e73a1a06ad3462"
+      },
+      {
+        "signature": "qa_s28b_reassess_completed_job(uuid)",
+        "currentHash": "a92ed17fec4e8ffb3554ad7f2ce04306"
+      },
+      {
+        "signature": "qa_s28e_verified_specs(qa_execution_policy_revisions)",
+        "currentHash": "4e12e4e5f586dfd87aec4df4c1ab495b"
+      },
+      {
+        "signature": "qa_s28_paid_plan(qa_execution_policy_revisions)",
+        "currentHash": "e3fe434794f581dd5250f62a50f69c8c"
+      },
+      {
+        "signature": "qa_runtime_normal_qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "currentHash": "68827c0caf0491654e597a0fe6ba579f"
+      },
+      {
+        "signature": "qa_s28f_plan(qa_execution_policy_revisions)",
+        "currentHash": "686081b014165243f89d276c9f18ecd2"
+      },
+      {
+        "signature": "qa_s28g_reconcile(qa_execution_policy_revisions)",
+        "currentHash": "5db2c94c093f1e0bea6fd0d833519e89"
+      },
+      {
+        "signature": "qa_s28h_apply(qa_execution_policy_revisions,products,text,jsonb,text,jsonb)",
+        "currentHash": "27fcfb6f6c917befa917aed2a0a4d1ec"
+      },
+      {
+        "signature": "qa_s28h_fallback(qa_execution_policy_revisions,products,text)",
+        "currentHash": "ad82f62901efdcdaca90c8ccd40d8114"
+      },
+      {
+        "signature": "qa_s28k_dependencies(qa_execution_policy_revisions)",
+        "currentHash": "f63e2c34d94e3a4ef5bd92d40e74b2cc"
+      },
+      {
+        "signature": "s26_enqueue_model_year_handoffs()",
+        "currentHash": "1aa7ea05cef41a687e537c8089faafbd"
+      },
+      {
+        "signature": "agent_spend_reserve(text,text,numeric)",
+        "currentHash": "d6725153eda8790af466348f243fb7d2"
+      },
+      {
+        "signature": "qa_s28_flight_checkpoint(uuid,timestamp with time zone,jsonb)",
+        "currentHash": "5ffe60a192d1b71ce866b00dc3bd25a3"
+      },
+      {
+        "signature": "qa_s28_flight_poll()",
+        "currentHash": "b8522e790ca04b61ea3445d2f36cd005"
+      },
+      {
+        "signature": "qa_s28_paid_source_phase(qa_execution_policy_revisions)",
+        "currentHash": "5028751da34904ae4406fab4bbc2c105"
+      },
+      {
+        "signature": "qa_s28_paid_price_phase(qa_execution_policy_revisions)",
+        "currentHash": "c785441da098d1f5a73015998851687a"
+      },
+      {
+        "signature": "qa_s28_gate_openai_send(text,uuid,text,text,boolean)",
+        "currentHash": "16357a02a1b90d80697a0634175b0946"
+      },
+      {
+        "signature": "qa_s28e_ford_price(qa_execution_policy_revisions)",
+        "currentHash": "73058a6b144a87aaee0acf2bd986880f"
+      },
+      {
+        "signature": "qa_canonical_cached_gaps(qa_execution_policy_revisions)",
+        "currentHash": "ca9ddca1d06e6c0c56f4c942f08172e3"
+      },
+      {
+        "signature": "qa_runtime_prev_qa_legacy_mmv_tick(qa_execution_policy_revisions)",
+        "currentHash": "264601b7be2cbfbe8f2e3fc72eb2cc23"
+      },
+      {
+        "signature": "s27e_enqueue_approved_alias_finding()",
+        "currentHash": "3612ceeb907a019a1030d73879d1c107"
+      },
+      {
+        "signature": "s27f_enqueue_source_validity_approved()",
+        "currentHash": "f427f3c1c5b48b7fc6d7d2a5414ee031"
+      },
+      {
+        "signature": "watcher_claim_schedule_job()",
+        "currentHash": "845bbbac8ebaf954e7bac61398d66c69"
+      },
+      {
+        "signature": "watcher_claim_source(text,text,integer)",
+        "currentHash": "969a3e92cbf1beea3d431fa29c2ff3e4"
+      },
+      {
+        "signature": "watcher_enqueue_schedule_job(text,timestamp with time zone)",
+        "currentHash": "9e2f49a7eef19019e512776377a0e890"
+      },
+      {
+        "signature": "qa_s28_flight_reserve(uuid,timestamp with time zone)",
+        "currentHash": "ee4520cd81218492081618cdb2793496"
+      }
+    ],
+    "reviewDecisions": {
+      "hash": "96fa70a1fb798a5677bf9960ae846ed4",
+      "count": 47
+    },
+    "privateSchemaUsage": [
+      {
+        "role": "anon",
+        "planner": false,
+        "authority": false
+      },
+      {
+        "role": "authenticated",
+        "planner": false,
+        "authority": false
+      },
+      {
+        "role": "service_role",
+        "planner": false,
+        "authority": false
+      }
+    ],
+    "pendingReservations": 0
+  },
+  "qaServices": {
+    "project": {
+      "id": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+      "name": "Compra Car QA",
+      "workspaceName": "leandrovteixeira's Projects"
+    },
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production",
+      "isEphemeral": false
+    },
+    "staged": null,
+    "region": null,
+    "services": [
+      {
+        "id": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+        "name": "watcher-consumer",
+        "state": "live",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "sprint-24-watcher-local"
+        },
+        "regions": [
+          "sfo"
+        ],
+        "numReplicas": 1,
+        "cronSchedule": "*/5 * * * *",
+        "volumeMounts": [],
+        "latestDeployment": {
+          "id": "915be362-75a1-48de-9de6-5215a26308af",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-31T21:40:09.763Z",
+          "url": null
+        },
+        "stagedChangeCount": 0
+      },
+      {
+        "id": "2435a693-9892-44aa-8ee6-c162514a82a4",
+        "name": "watcher-scheduler",
+        "state": "live",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/s28g-watcher-scheduler"
+        },
+        "regions": [
+          "sfo"
+        ],
+        "numReplicas": 1,
+        "cronSchedule": "*/5 * * * *",
+        "volumeMounts": [],
+        "latestDeployment": {
+          "id": "398686d6-4e6b-4011-9895-71bcfd075537",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-30T21:05:26.924Z",
+          "url": null
+        },
+        "stagedChangeCount": 0
+      },
+      {
+        "id": "65d95a1e-4920-4169-843f-c66aac945a38",
+        "name": "@compra-car/web",
+        "state": "live",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/qa-resolved-mmv-inbox"
+        },
+        "regions": [
+          "sfo"
+        ],
+        "numReplicas": 1,
+        "cronSchedule": null,
+        "volumeMounts": [],
+        "latestDeployment": {
+          "id": "ff031db2-fb51-44f3-a90c-8e4f05fb27ac",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-30T19:28:13.289Z",
+          "url": null
+        },
+        "stagedChangeCount": 0
+      },
+      {
+        "id": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86",
+        "name": "watcher-ai-worker",
+        "state": "live",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "qa/s28-global-ai-gate-watcher-reconciled"
+        },
+        "regions": [
+          "sfo"
+        ],
+        "numReplicas": 1,
+        "cronSchedule": null,
+        "volumeMounts": [],
+        "latestDeployment": {
+          "id": "5daf4f35-b245-40b3-9d81-8ff9169be639",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-31T23:27:17.301Z",
+          "url": null
+        },
+        "stagedChangeCount": 0
+      },
+      {
+        "id": "0090397d-6b8b-464b-bf7b-9dff89967526",
+        "name": "agent-worker",
+        "state": "live",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/s28-canonical-identity-worker"
+        },
+        "regions": [
+          "sfo"
+        ],
+        "numReplicas": 1,
+        "cronSchedule": null,
+        "volumeMounts": [],
+        "latestDeployment": {
+          "id": "01d4180a-a362-4460-a621-c319d749e5de",
+          "status": "SUCCESS",
+          "createdAt": "2027-01-01T00:31:26.265Z",
+          "url": null
+        },
+        "stagedChangeCount": 0
+      }
+    ],
+    "volumes": [],
+    "buckets": [],
+    "sharedVariableNames": [
+      "OPENAI_BRAND_CONNECTOR_API_KEY",
+      "OPENAI_GENERATION_CLASSIFIER_API_KEY",
+      "OPENAI_MMV_DISCOVERY_API_KEY",
+      "OPENAI_MODEL_YEAR_API_KEY",
+      "OPENAI_PRICE_AGENT_API_KEY",
+      "OPENAI_SPEC_AGENT_API_KEY",
+      "OPENAI_WATCHER_API_KEY",
+      "OPEN_AI_FIPE_API_KEY"
+    ]
+  },
+  "workerCurrentConfig": {
+    "service": {
+      "id": "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "name": "agent-worker",
+      "state": "live"
+    },
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production"
+    },
+    "staged": null,
+    "config": {
+      "source": {
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28-canonical-identity-worker",
+        "commitSha": "87701bb097c28c45a42e1d0093ff793d87f4d12f"
+      },
+      "build": {
+        "builder": "RAILPACK",
+        "watchPatterns": [
+          "/scripts/agents/**",
+          "/packages/core/**",
+          "/packages/adapter-openai/**",
+          "/packages/adapter-supabase/**",
+          "/package.json",
+          "/pnpm-lock.yaml",
+          "/pnpm-workspace.yaml",
+          "/turbo.json"
+        ],
+        "buildCommand": "pnpm --filter @compra-car/core exec vitest run test/agent-platform.test.ts && pnpm --filter @compra-car/agents exec vitest run test/watcher-flight-paid.test.ts test/watcher-schedule-drain.test.ts test/agent-openai-credentials.test.ts && pnpm --filter @compra-car/core exec vitest run test/actionable-review.test.ts && pnpm --filter @compra-car/agents exec vitest run test/commercial-review-postflight.test.ts && pnpm --filter @compra-car/core exec vitest run test/price-my-applicability.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/price-my-applicability.test.ts && pnpm --filter @compra-car/core exec vitest run test/runtime-job-policy.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/runtime-job-policy.test.ts && pnpm --filter @compra-car/agents exec vitest run test/runtime-spec-job.test.ts && pnpm --filter @compra-car/core exec vitest run test/commercial-source-intelligence.test.ts test/commercial-price-proof.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/commercial-source.test.ts test/commercial-price-proof.test.ts && pnpm --filter @compra-car/agents exec vitest run test/commercial-source-collector.test.ts && pnpm --filter @compra-car/core exec vitest run test/canonical-identity-pipeline.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/canonical-identity-provenance.test.ts && pnpm --filter @compra-car/core exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/review-archive.test.ts && pnpm --filter @compra-car/core exec vitest run test/model-year-only.test.ts test/administrative-vehicle.test.ts test/administrative-product-duplication.test.ts test/commercial-import-xlsx-parser.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/legacy-supabase-adapter.test.ts test/mappers.test.ts test/manual-price-batch-supabase-adapter.test.ts test/import-processing-supabase-adapter.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/qa-worker-poll.test.ts && pnpm --filter @compra-car/agents exec vitest run test/fipe-year-monitor.test.ts && pnpm --filter @compra-car/core exec vitest run test/source-semantics.test.ts && pnpm --filter @compra-car/agents exec vitest run test/source-semantic-handoff-job.test.ts && pnpm --filter @compra-car/core exec vitest run test/ford-spec-document.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/ford-spec.test.ts && pnpm --filter @compra-car/agents exec vitest run test/ford-spec-document-job.test.ts test/ford-price-source-first.test.ts && pnpm --filter @compra-car/core exec vitest run test/brand-mmv-handoff.test.ts test/current-mmv-discovery-agent.test.ts test/mmv-apply-contract.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/brand-mmv-handoff.test.ts test/canonical-mmv.test.ts && pnpm --filter @compra-car/agents exec vitest run test/brand-mmv-handoff-job.test.ts && pnpm --filter @compra-car/agents exec vitest run test/brand-ford-redirects.test.ts test/source-monitor.test.ts test/source-monitor-transport.test.ts test/brand-product-source-expansion.test.ts test/mmv-launch-watch.test.ts && pnpm --filter @compra-car/agents exec vitest run test/jeep-raster-document.test.ts test/jeep-raster-document-job.test.ts && pnpm --filter @compra-car/core exec vitest run test/model-year-evidence-reuse.test.ts test/model-year-agent.test.ts && pnpm --filter @compra-car/adapter-openai exec vitest run test/price-failure-diagnostics.test.ts test/price-frozen-scope.test.ts test/bounded-execution.test.ts test/global-ai-gate.test.ts && pnpm --filter @compra-car/adapter-supabase exec vitest run test/price-execution-receipt.test.ts test/model-year-reuse-context.test.ts && pnpm --filter @compra-car/agents exec vitest run test/jeep-spec-source.test.ts test/jeep-spec-source-job.test.ts test/price-source-first-envelope.test.ts test/price-persistence-diagnostics.test.ts test/agent-pilot-budget.test.ts test/leapmotor-configurator-equipment.test.ts test/model-year-job.test.ts test/model-year-cli.test.ts test/model-year-reuse-job.test.ts test/fipe-ranger-transmission.test.ts test/fipe-dated-version.test.ts test/fipe-reev-descriptor.test.ts test/fipe-transport.test.ts && pnpm --filter @compra-car/core typecheck && pnpm --filter @compra-car/adapter-openai typecheck && pnpm --filter @compra-car/adapter-supabase typecheck && pnpm --filter @compra-car/agents typecheck",
+        "buildEnvironment": "V3"
+      },
+      "deploy": {
+        "startCommand": "pnpm --filter @compra-car/agents exec tsx s28-price-worker-startup.ts && exec pnpm --filter @compra-car/agents exec tsx agent-job-worker.ts",
+        "restartPolicyMaxRetries": 5,
+        "useLegacyStacker": false,
+        "ipv6EgressEnabled": false,
+        "runtime": "V2",
+        "multiRegionConfig": {
+          "sfo": {
+            "numReplicas": 1
+          }
+        },
+        "drainingSeconds": 0,
+        "overlapSeconds": 0
+      }
+    },
+    "stagedChanges": [],
+    "variableNames": [
+      "APP_ENV",
+      "OPENAI_ADJUDICATION_MODEL",
+      "OPENAI_AGENT_MODEL",
+      "OPENAI_API_KEY",
+      "OPENAI_BRAND_CONNECTOR_API_KEY",
+      "OPENAI_GENERATION_CLASSIFIER_API_KEY",
+      "OPENAI_INPUT_USD_PER_1M",
+      "OPENAI_MMV_DISCOVERY_API_KEY",
+      "OPENAI_MODEL_YEAR_API_KEY",
+      "OPENAI_OUTPUT_USD_PER_1M",
+      "OPENAI_PRICE_AGENT_API_KEY",
+      "OPENAI_SOL_INPUT_USD_PER_1M",
+      "OPENAI_SOL_OUTPUT_USD_PER_1M",
+      "OPENAI_SPEC_AGENT_API_KEY",
+      "OPENAI_WATCHER_API_KEY",
+      "OPENAI_WEB_SEARCH_USD_PER_1K",
+      "OPEN_AI_FIPE_API_KEY",
+      "QA_SUPERVISED_SPEC_ENABLED",
+      "RAILPACK_DEPLOY_APT_PACKAGES",
+      "SUPABASE_SERVER_KEY",
+      "SUPABASE_URL"
+    ],
+    "volumes": [],
+    "domains": {
+      "serviceDomains": [],
+      "customDomains": []
+    },
+    "tcpProxies": [],
+    "latestDeployment": {
+      "id": "01d4180a-a362-4460-a621-c319d749e5de",
+      "status": "SUCCESS",
+      "createdAt": "2027-01-01T00:31:26.265Z",
+      "url": null
+    },
+    "tracing": {
+      "tracingEnabled": false
+    }
+  },
+  "workerPositiveBrowserLog": {
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production"
+    },
+    "range": {
+      "start": "2027-01-01T00:00:00.000Z",
+      "end": "2027-01-02T03:45:06.509Z"
+    },
+    "resultType": "rows",
+    "warnings": [],
+    "rows": {
+      "columns": [
+        {
+          "name": "timestamp",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "2027-01-01 00:32:59.362",
+          "COMMERCIAL_BROWSER_CONFIG {\"executable\":\"/usr/bin/chromium\",\"deployAptPackages\":\"... poppler-utils chromium\"}"
+        ]
+      ],
+      "olderCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI1YTI2NGYxNC00ZDViLTQ2NWQtYTMyNy0zMjYwN2RjYjY5OGUiLCJ0IjoiMjAyNy0wMS0wMSAwMDozMjo1OS4zNjIiLCJrIjoiMjUxMzA4NDQxNTUifQ",
+      "newerCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI1YTI2NGYxNC00ZDViLTQ2NWQtYTMyNy0zMjYwN2RjYjY5OGUiLCJ0IjoiMjAyNy0wMS0wMSAwMDozMjo1OS4zNjIiLCJrIjoiMjUxMzA4NDQxNTUifQ",
+      "hasMore": {
+        "older": false,
+        "newer": false
+      }
+    }
+  },
+  "blocker": {
+    "code": "WORKER_RUNTIME_CAPABILITY_DRIFT_CHROMIUM",
+    "operationalExecutable": "/usr/bin/chromium",
+    "operationalStartupLogAt": "2027-01-01T00:32:59.362Z",
+    "frozenRecipesInstallChromium": false,
+    "localArtifactProbe": {
+      "tag": "bootsy-m42a4-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "mode": "docker run --rm --pull never --network none --entrypoint node",
+      "agentsStarted": false,
+      "result": {
+        "node": "v22.24.0",
+        "chromium": false,
+        "chromiumBrowser": false
+      }
+    },
+    "railwayFinalArtifactFilesystemProbed": false,
+    "conclusion": "Current capability positive log vs frozen recipe without browser install and negative local baseline image probe. Operational parity not established; candidate must not replace live Worker.",
+    "failureCode": "CONTROLLED_BROWSER_UNAVAILABLE"
+  },
+  "operations": {
+    "migrationsApplied": 0,
+    "serviceConfigChanges": 0,
+    "variableChanges": 0,
+    "sourceChanges": 0,
+    "deployments": 0,
+    "cas": 0,
+    "draining": 0,
+    "v2Dispatches": 0,
+    "v2Reservations": 0,
+    "v2Sends": 0,
+    "qaDataWrites": 0,
+    "paidArtificialJobs": 0
+  },
+  "notCompleted": [
+    "Complete per-RPC ACL disposition audit",
+    "Operational override matrix and positive V1 installation",
+    "Live rollback assets/configuration for V1/5",
+    "Migrations and five-service deployment"
+  ],
+  "scopeNote": "No rollout or approval request for M4.2B.3 until blocker resolved; no weakening guards or ad hoc image changes."
+}
