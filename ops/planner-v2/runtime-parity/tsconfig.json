@@ -1,0 +1,8 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "typeRoots": ["../../../scripts/agents/node_modules/@types"]
+  },
+  "include": ["offline-probe.ts"]
+}
