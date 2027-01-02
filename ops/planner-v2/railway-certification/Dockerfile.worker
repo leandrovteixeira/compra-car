@@ -23,5 +23,4 @@ RUN node ops/planner-v2/railway-certification/build-identity.mjs worker
 FROM runtime AS worker
 LABEL bootsy.service="worker" bootsy.release="M42A4_CANDIDATE"
 WORKDIR /app/scripts/agents
-ENTRYPOINT ["node", "/app/ops/planner-v2/railway-certification/diagnostic.mjs"]
 CMD ["pnpm", "exec", "tsx", "agent-job-worker.ts"]
