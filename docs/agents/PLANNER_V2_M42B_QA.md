@@ -1,5 +1,7 @@
 # Planner V2 - M4.2B: preflight e aborto controlado
 
+Seguimento M4.2B.0: distribuicao interrompida por plano Hobby sem recurso de registry privado e acesso GHCR nao estabelecido. [Matriz e plano inativo](PLANNER_V2_M42B0_IMAGE_DISTRIBUTION_QA.md). M4.2B continua NO-GO.
+
 **NO-GO. Tentativa abortada antes da etapa 1.** M4.2B foi autorizada pelo operador, condicionada ao preflight integral. A distribuicao remota das imagens certificadas nao passou no gate. Nenhuma migration, deploy, alteracao de guarda ou CAS foi executado. QA continua V1/epoch 1/revision 1, politica 701. Nao foi necessario rollback.
 
 Referencias aprovadas: [M4.2A.4](PLANNER_V2_M42A4_QA.md), [sequencia M4.2B](PLANNER_V2_M42B_EXECUTION_PROPOSAL.md). Fonte do pacote examinado: `9c3f535fbabb7381e60062f771c727119558b7dd`. Fonte dos cinco binarios: `4bf9c21c42080ddec88eabc926fcd93369ed74db`. O pacote original e seus arquivos compactados foram preservados.

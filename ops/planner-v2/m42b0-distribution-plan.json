@@ -1,0 +1,741 @@
+{
+  "version": "M42B0_INACTIVE_DISTRIBUTION_PLAN_V1",
+  "status": "BLOCKED_NOT_CERTIFIED",
+  "applyAllowed": false,
+  "providerPatchPayload": false,
+  "candidateSourceSha": "4bf9c21c42080ddec88eabc926fcd93369ed74db",
+  "preferredRegistry": "GHCR_PRIVATE",
+  "namespaceStatus": "PROPOSED_EXISTING_REPOSITORY_OWNER_NOT_CREATED",
+  "railway": {
+    "projectId": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+    "environmentId": "5a264f14-4d5b-465d-a327-32607dcb698e",
+    "observedPlan": "hobby",
+    "requiredPrivateRegistryCapability": "Pro",
+    "activeSourcesMustRemainUnchanged": true
+  },
+  "credentials": {
+    "publish": {
+      "directCli": "Dedicated PAT classic with write:packages; secret reference GHCR_PUBLISH_CREDENTIAL, no value",
+      "actionsAlternative": "If later chosen: repository GITHUB_TOKEN with packages:write, importing the existing OCI artifacts without rebuilding; no workflow created in this attempt",
+      "currentStatus": "NOT_ESTABLISHED_FOR_CERTIFIED_ARTIFACT_TRANSFER"
+    },
+    "pull": {
+      "type": "PAT classic read:packages plus explicit read access to all five private packages",
+      "secretReference": "GHCR_PULL_CREDENTIAL",
+      "location": "Railway private-registry credential field, not an application environment variable",
+      "currentStatus": "NOT_CERTIFIED_FEATURE_UNAVAILABLE"
+    },
+    "existingTokensMustRemainUnmodified": true
+  },
+  "phases": [
+    {
+      "name": "V1_PREPARATION",
+      "env": {
+        "BOOTSY_PLANNER_AUTHORITY": "V1",
+        "BOOTSY_PLANNER_EPOCH": "1",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+      }
+    },
+    {
+      "name": "DRAINING_BEFORE_V2",
+      "env": {
+        "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+        "BOOTSY_PLANNER_EPOCH": "2",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+      }
+    },
+    {
+      "name": "V2_OPERATIONAL",
+      "env": {
+        "BOOTSY_PLANNER_AUTHORITY": "V2",
+        "BOOTSY_PLANNER_EPOCH": "3",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+      }
+    },
+    {
+      "name": "DRAINING_BEFORE_ROLLBACK",
+      "env": {
+        "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+        "BOOTSY_PLANNER_EPOCH": "4",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+      }
+    },
+    {
+      "name": "ROLLBACK_V1",
+      "env": {
+        "BOOTSY_PLANNER_AUTHORITY": "V1",
+        "BOOTSY_PLANNER_EPOCH": "5",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+      }
+    }
+  ],
+  "services": [
+    {
+      "service": "web",
+      "railwayServiceId": "65d95a1e-4920-4169-843f-c66aac945a38",
+      "localTag": "bootsy-m42a4-web:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "localIndexDigest": "sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+      "localIndexMediaType": "application/vnd.oci.image.index.v1+json",
+      "localRuntimePlatform": "linux/amd64",
+      "localRootFsDiffIds": [
+        "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+        "sha256:99f00bc7c2597a67034bf4c2cb633d16b26e57cc28d4d0bb1adedb3e4dee4f9b",
+        "sha256:4e527ab06aea0738dc5ac704b2290605e24231efef5e38d6f21e7011a83f701a",
+        "sha256:2d7856975c8fa19ec0093c4f8833e1a7605426d4b90fe85a8457fbf9ff1d9541",
+        "sha256:f716ae56d773779d1aec1d12fdb22e30ab8313f56621184975dc80ff84781e10",
+        "sha256:088593143fccd76f522611bc5061a352592e3835ccaf05194fc76c6175a0c59e",
+        "sha256:c732baa91483d70011bb7dea7ec67513bc20866ecd8659a279a41d6254eda83f",
+        "sha256:eb3cc129c211cefe1be790695b019496d872f60d1eaed20406858ad3aa77878a",
+        "sha256:ea99a7834d9fb5d171964b31e7a78ac24acdcb4232f975fd1a892ba8f608a1fb",
+        "sha256:6da60bf9a4778b09a6a0a0b6b193b8cb4ed82d9fd3ffe03b667be62cfd4e007c",
+        "sha256:ba798246ed22bc54b4a3640efdfd3d75e1d0c9c0a8b38145c966f98205d25eb0",
+        "sha256:b3656e32dda65fed6676bd3a01c58128b4cee57e7b5625d1db862c61cf81d2fa",
+        "sha256:04749aaa2df0ab678bc7b830fc5509bea02ddd90b5d299402105a0f705133ed8",
+        "sha256:a3781d1bbc3e7e290f7b14e98faf369c2a48f330fe4fef9e590fca02fa79dae3",
+        "sha256:c21d85c0a9db6486a9924c44c9854e1e943d9e46f8871987010a1961e82edd52",
+        "sha256:b4fa2b9418c70ab7a1a200cc5b3846cbd5f9b3822563679f7a61066efa6d6518",
+        "sha256:061e4ae6e7e58cac7738afa0c9f016af2d3470e38378c18099fe78dcd582996c",
+        "sha256:7f6d68b779a6def3de4b84eb3f095810fcdc9a2a6581a6654328937bbf409f1e",
+        "sha256:9c51cadd14d90eaeed7aac08276727522f77f14fef60fe0c03b626859d7a2df0",
+        "sha256:24c797810deb9c6853e2cef0bf94d868818927e9e50b1cbae2d3c4d21f92e515"
+      ],
+      "localIndexMemberPlatforms": null,
+      "localArtifactUnchanged": true,
+      "workingDirectory": "/app",
+      "certifiedCommand": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "plannedRepository": "ghcr.io/leandrovteixeira/bootsy-m42a4-web",
+      "plannedTag": "ghcr.io/leandrovteixeira/bootsy-m42a4-web:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "proposedImmutableReference": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+      "proposedReferenceStatus": "NOT_PUBLISHED_NOT_REMOTE_VERIFIED",
+      "verifiedRemoteReference": null,
+      "verifiedRemoteDigest": null,
+      "railwayPullVerified": false,
+      "rollbackV1Epoch5RemotePullVerified": false,
+      "accessStatus": "BLOCKED_PLAN_AND_CREDENTIALS",
+      "existingSource": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/qa-resolved-mmv-inbox"
+      },
+      "existingCronSchedule": null,
+      "existingReplicas": 1,
+      "futureInstallIntent": {
+        "useImmutableImageReferenceOnly": true,
+        "useCertifiedImageCommand": true,
+        "clearOldGitBuildAndStartOverridesBeforeFutureInstall": true,
+        "preserveCronAndReplicas": true,
+        "preserveExistingApplicationSecretsByReference": true,
+        "policyVersionInvariant": 701,
+        "legacyAiWorkerMustRemainDisabled": null,
+        "activateNow": false
+      },
+      "activationProfiles": [
+        {
+          "phase": "V1_PREPARATION",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "1",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_V2",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "2",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "V2_OPERATIONAL",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V2",
+            "BOOTSY_PLANNER_EPOCH": "3",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_ROLLBACK",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "4",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "ROLLBACK_V1",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-web@sha256:17ad7f2150b1e09e0e000eae23a0fbb3fa2911f1a6bb595b5bb1f189eb6d8214",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "5",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        }
+      ]
+    },
+    {
+      "service": "worker",
+      "railwayServiceId": "0090397d-6b8b-464b-bf7b-9dff89967526",
+      "localTag": "bootsy-m42a4-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "localIndexDigest": "sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+      "localIndexMediaType": "application/vnd.oci.image.index.v1+json",
+      "localRuntimePlatform": "linux/amd64",
+      "localRootFsDiffIds": [
+        "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+        "sha256:99f00bc7c2597a67034bf4c2cb633d16b26e57cc28d4d0bb1adedb3e4dee4f9b",
+        "sha256:4e527ab06aea0738dc5ac704b2290605e24231efef5e38d6f21e7011a83f701a",
+        "sha256:2d7856975c8fa19ec0093c4f8833e1a7605426d4b90fe85a8457fbf9ff1d9541",
+        "sha256:f716ae56d773779d1aec1d12fdb22e30ab8313f56621184975dc80ff84781e10",
+        "sha256:088593143fccd76f522611bc5061a352592e3835ccaf05194fc76c6175a0c59e",
+        "sha256:c732baa91483d70011bb7dea7ec67513bc20866ecd8659a279a41d6254eda83f",
+        "sha256:eb3cc129c211cefe1be790695b019496d872f60d1eaed20406858ad3aa77878a",
+        "sha256:ea99a7834d9fb5d171964b31e7a78ac24acdcb4232f975fd1a892ba8f608a1fb",
+        "sha256:6da60bf9a4778b09a6a0a0b6b193b8cb4ed82d9fd3ffe03b667be62cfd4e007c",
+        "sha256:ba798246ed22bc54b4a3640efdfd3d75e1d0c9c0a8b38145c966f98205d25eb0",
+        "sha256:b3656e32dda65fed6676bd3a01c58128b4cee57e7b5625d1db862c61cf81d2fa",
+        "sha256:04749aaa2df0ab678bc7b830fc5509bea02ddd90b5d299402105a0f705133ed8",
+        "sha256:a3781d1bbc3e7e290f7b14e98faf369c2a48f330fe4fef9e590fca02fa79dae3",
+        "sha256:c21d85c0a9db6486a9924c44c9854e1e943d9e46f8871987010a1961e82edd52",
+        "sha256:b4fa2b9418c70ab7a1a200cc5b3846cbd5f9b3822563679f7a61066efa6d6518",
+        "sha256:061e4ae6e7e58cac7738afa0c9f016af2d3470e38378c18099fe78dcd582996c",
+        "sha256:7f6d68b779a6def3de4b84eb3f095810fcdc9a2a6581a6654328937bbf409f1e",
+        "sha256:9c51cadd14d90eaeed7aac08276727522f77f14fef60fe0c03b626859d7a2df0",
+        "sha256:24c797810deb9c6853e2cef0bf94d868818927e9e50b1cbae2d3c4d21f92e515",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "localIndexMemberPlatforms": null,
+      "localArtifactUnchanged": true,
+      "workingDirectory": "/app/scripts/agents",
+      "certifiedCommand": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "plannedRepository": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker",
+      "plannedTag": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "proposedImmutableReference": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+      "proposedReferenceStatus": "NOT_PUBLISHED_NOT_REMOTE_VERIFIED",
+      "verifiedRemoteReference": null,
+      "verifiedRemoteDigest": null,
+      "railwayPullVerified": false,
+      "rollbackV1Epoch5RemotePullVerified": false,
+      "accessStatus": "BLOCKED_PLAN_AND_CREDENTIALS",
+      "existingSource": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28-canonical-identity-worker"
+      },
+      "existingCronSchedule": null,
+      "existingReplicas": 1,
+      "futureInstallIntent": {
+        "useImmutableImageReferenceOnly": true,
+        "useCertifiedImageCommand": true,
+        "clearOldGitBuildAndStartOverridesBeforeFutureInstall": true,
+        "preserveCronAndReplicas": true,
+        "preserveExistingApplicationSecretsByReference": true,
+        "policyVersionInvariant": 701,
+        "legacyAiWorkerMustRemainDisabled": null,
+        "activateNow": false
+      },
+      "activationProfiles": [
+        {
+          "phase": "V1_PREPARATION",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "1",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_V2",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "2",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "V2_OPERATIONAL",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V2",
+            "BOOTSY_PLANNER_EPOCH": "3",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_ROLLBACK",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "4",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "ROLLBACK_V1",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-worker@sha256:61c7425a0835cf2dad7bc5f2c96a4a24e29fee04c1a590abd0133796b4d550b9",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "5",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        }
+      ]
+    },
+    {
+      "service": "scheduler",
+      "railwayServiceId": "2435a693-9892-44aa-8ee6-c162514a82a4",
+      "localTag": "bootsy-m42a4-scheduler:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "localIndexDigest": "sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+      "localIndexMediaType": "application/vnd.oci.image.index.v1+json",
+      "localRuntimePlatform": "linux/amd64",
+      "localRootFsDiffIds": [
+        "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+        "sha256:99f00bc7c2597a67034bf4c2cb633d16b26e57cc28d4d0bb1adedb3e4dee4f9b",
+        "sha256:4e527ab06aea0738dc5ac704b2290605e24231efef5e38d6f21e7011a83f701a",
+        "sha256:2d7856975c8fa19ec0093c4f8833e1a7605426d4b90fe85a8457fbf9ff1d9541",
+        "sha256:f716ae56d773779d1aec1d12fdb22e30ab8313f56621184975dc80ff84781e10",
+        "sha256:088593143fccd76f522611bc5061a352592e3835ccaf05194fc76c6175a0c59e",
+        "sha256:c732baa91483d70011bb7dea7ec67513bc20866ecd8659a279a41d6254eda83f",
+        "sha256:eb3cc129c211cefe1be790695b019496d872f60d1eaed20406858ad3aa77878a",
+        "sha256:ea99a7834d9fb5d171964b31e7a78ac24acdcb4232f975fd1a892ba8f608a1fb",
+        "sha256:6da60bf9a4778b09a6a0a0b6b193b8cb4ed82d9fd3ffe03b667be62cfd4e007c",
+        "sha256:ba798246ed22bc54b4a3640efdfd3d75e1d0c9c0a8b38145c966f98205d25eb0",
+        "sha256:b3656e32dda65fed6676bd3a01c58128b4cee57e7b5625d1db862c61cf81d2fa",
+        "sha256:04749aaa2df0ab678bc7b830fc5509bea02ddd90b5d299402105a0f705133ed8",
+        "sha256:a3781d1bbc3e7e290f7b14e98faf369c2a48f330fe4fef9e590fca02fa79dae3",
+        "sha256:c21d85c0a9db6486a9924c44c9854e1e943d9e46f8871987010a1961e82edd52",
+        "sha256:b4fa2b9418c70ab7a1a200cc5b3846cbd5f9b3822563679f7a61066efa6d6518",
+        "sha256:061e4ae6e7e58cac7738afa0c9f016af2d3470e38378c18099fe78dcd582996c",
+        "sha256:7f6d68b779a6def3de4b84eb3f095810fcdc9a2a6581a6654328937bbf409f1e",
+        "sha256:9c51cadd14d90eaeed7aac08276727522f77f14fef60fe0c03b626859d7a2df0",
+        "sha256:24c797810deb9c6853e2cef0bf94d868818927e9e50b1cbae2d3c4d21f92e515",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "localIndexMemberPlatforms": null,
+      "localArtifactUnchanged": true,
+      "workingDirectory": "/app/scripts/agents",
+      "certifiedCommand": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "plannedRepository": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler",
+      "plannedTag": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "proposedImmutableReference": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+      "proposedReferenceStatus": "NOT_PUBLISHED_NOT_REMOTE_VERIFIED",
+      "verifiedRemoteReference": null,
+      "verifiedRemoteDigest": null,
+      "railwayPullVerified": false,
+      "rollbackV1Epoch5RemotePullVerified": false,
+      "accessStatus": "BLOCKED_PLAN_AND_CREDENTIALS",
+      "existingSource": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "fix/s28g-watcher-scheduler"
+      },
+      "existingCronSchedule": "*/5 * * * *",
+      "existingReplicas": 1,
+      "futureInstallIntent": {
+        "useImmutableImageReferenceOnly": true,
+        "useCertifiedImageCommand": true,
+        "clearOldGitBuildAndStartOverridesBeforeFutureInstall": true,
+        "preserveCronAndReplicas": true,
+        "preserveExistingApplicationSecretsByReference": true,
+        "policyVersionInvariant": 701,
+        "legacyAiWorkerMustRemainDisabled": null,
+        "activateNow": false
+      },
+      "activationProfiles": [
+        {
+          "phase": "V1_PREPARATION",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "1",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_V2",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "2",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "V2_OPERATIONAL",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V2",
+            "BOOTSY_PLANNER_EPOCH": "3",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_ROLLBACK",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "4",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "ROLLBACK_V1",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-scheduler@sha256:59a9f9e974907643e1c8724b082ed1ce6101de3fe81496ca0ef85a7050f72f21",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "5",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        }
+      ]
+    },
+    {
+      "service": "consumer",
+      "railwayServiceId": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+      "localTag": "bootsy-m42a4-consumer:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "localIndexDigest": "sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+      "localIndexMediaType": "application/vnd.oci.image.index.v1+json",
+      "localRuntimePlatform": "linux/amd64",
+      "localRootFsDiffIds": [
+        "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+        "sha256:99f00bc7c2597a67034bf4c2cb633d16b26e57cc28d4d0bb1adedb3e4dee4f9b",
+        "sha256:4e527ab06aea0738dc5ac704b2290605e24231efef5e38d6f21e7011a83f701a",
+        "sha256:2d7856975c8fa19ec0093c4f8833e1a7605426d4b90fe85a8457fbf9ff1d9541",
+        "sha256:f716ae56d773779d1aec1d12fdb22e30ab8313f56621184975dc80ff84781e10",
+        "sha256:088593143fccd76f522611bc5061a352592e3835ccaf05194fc76c6175a0c59e",
+        "sha256:c732baa91483d70011bb7dea7ec67513bc20866ecd8659a279a41d6254eda83f",
+        "sha256:eb3cc129c211cefe1be790695b019496d872f60d1eaed20406858ad3aa77878a",
+        "sha256:ea99a7834d9fb5d171964b31e7a78ac24acdcb4232f975fd1a892ba8f608a1fb",
+        "sha256:6da60bf9a4778b09a6a0a0b6b193b8cb4ed82d9fd3ffe03b667be62cfd4e007c",
+        "sha256:ba798246ed22bc54b4a3640efdfd3d75e1d0c9c0a8b38145c966f98205d25eb0",
+        "sha256:b3656e32dda65fed6676bd3a01c58128b4cee57e7b5625d1db862c61cf81d2fa",
+        "sha256:04749aaa2df0ab678bc7b830fc5509bea02ddd90b5d299402105a0f705133ed8",
+        "sha256:a3781d1bbc3e7e290f7b14e98faf369c2a48f330fe4fef9e590fca02fa79dae3",
+        "sha256:c21d85c0a9db6486a9924c44c9854e1e943d9e46f8871987010a1961e82edd52",
+        "sha256:b4fa2b9418c70ab7a1a200cc5b3846cbd5f9b3822563679f7a61066efa6d6518",
+        "sha256:061e4ae6e7e58cac7738afa0c9f016af2d3470e38378c18099fe78dcd582996c",
+        "sha256:7f6d68b779a6def3de4b84eb3f095810fcdc9a2a6581a6654328937bbf409f1e",
+        "sha256:9c51cadd14d90eaeed7aac08276727522f77f14fef60fe0c03b626859d7a2df0",
+        "sha256:24c797810deb9c6853e2cef0bf94d868818927e9e50b1cbae2d3c4d21f92e515",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "localIndexMemberPlatforms": null,
+      "localArtifactUnchanged": true,
+      "workingDirectory": "/app/scripts/agents",
+      "certifiedCommand": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "plannedRepository": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer",
+      "plannedTag": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "proposedImmutableReference": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+      "proposedReferenceStatus": "NOT_PUBLISHED_NOT_REMOTE_VERIFIED",
+      "verifiedRemoteReference": null,
+      "verifiedRemoteDigest": null,
+      "railwayPullVerified": false,
+      "rollbackV1Epoch5RemotePullVerified": false,
+      "accessStatus": "BLOCKED_PLAN_AND_CREDENTIALS",
+      "existingSource": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "sprint-24-watcher-local"
+      },
+      "existingCronSchedule": "*/5 * * * *",
+      "existingReplicas": 1,
+      "futureInstallIntent": {
+        "useImmutableImageReferenceOnly": true,
+        "useCertifiedImageCommand": true,
+        "clearOldGitBuildAndStartOverridesBeforeFutureInstall": true,
+        "preserveCronAndReplicas": true,
+        "preserveExistingApplicationSecretsByReference": true,
+        "policyVersionInvariant": 701,
+        "legacyAiWorkerMustRemainDisabled": null,
+        "activateNow": false
+      },
+      "activationProfiles": [
+        {
+          "phase": "V1_PREPARATION",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "1",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_V2",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "2",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "V2_OPERATIONAL",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V2",
+            "BOOTSY_PLANNER_EPOCH": "3",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_ROLLBACK",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "4",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "ROLLBACK_V1",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-consumer@sha256:8be4d6dd9c08e4922c581379ef944e3f162cf296814871163beaed349bc277f4",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "5",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        }
+      ]
+    },
+    {
+      "service": "ai-worker",
+      "railwayServiceId": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86",
+      "localTag": "bootsy-m42a4-ai-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "localIndexDigest": "sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+      "localIndexMediaType": "application/vnd.oci.image.index.v1+json",
+      "localRuntimePlatform": "linux/amd64",
+      "localRootFsDiffIds": [
+        "sha256:ec942b7e34ffedd8bc90eaa194d0b91defc1448e9ba4e797e025c7fcb0bbc7c2",
+        "sha256:99f00bc7c2597a67034bf4c2cb633d16b26e57cc28d4d0bb1adedb3e4dee4f9b",
+        "sha256:4e527ab06aea0738dc5ac704b2290605e24231efef5e38d6f21e7011a83f701a",
+        "sha256:2d7856975c8fa19ec0093c4f8833e1a7605426d4b90fe85a8457fbf9ff1d9541",
+        "sha256:f716ae56d773779d1aec1d12fdb22e30ab8313f56621184975dc80ff84781e10",
+        "sha256:088593143fccd76f522611bc5061a352592e3835ccaf05194fc76c6175a0c59e",
+        "sha256:c732baa91483d70011bb7dea7ec67513bc20866ecd8659a279a41d6254eda83f",
+        "sha256:eb3cc129c211cefe1be790695b019496d872f60d1eaed20406858ad3aa77878a",
+        "sha256:ea99a7834d9fb5d171964b31e7a78ac24acdcb4232f975fd1a892ba8f608a1fb",
+        "sha256:6da60bf9a4778b09a6a0a0b6b193b8cb4ed82d9fd3ffe03b667be62cfd4e007c",
+        "sha256:ba798246ed22bc54b4a3640efdfd3d75e1d0c9c0a8b38145c966f98205d25eb0",
+        "sha256:b3656e32dda65fed6676bd3a01c58128b4cee57e7b5625d1db862c61cf81d2fa",
+        "sha256:04749aaa2df0ab678bc7b830fc5509bea02ddd90b5d299402105a0f705133ed8",
+        "sha256:a3781d1bbc3e7e290f7b14e98faf369c2a48f330fe4fef9e590fca02fa79dae3",
+        "sha256:c21d85c0a9db6486a9924c44c9854e1e943d9e46f8871987010a1961e82edd52",
+        "sha256:b4fa2b9418c70ab7a1a200cc5b3846cbd5f9b3822563679f7a61066efa6d6518",
+        "sha256:061e4ae6e7e58cac7738afa0c9f016af2d3470e38378c18099fe78dcd582996c",
+        "sha256:7f6d68b779a6def3de4b84eb3f095810fcdc9a2a6581a6654328937bbf409f1e",
+        "sha256:9c51cadd14d90eaeed7aac08276727522f77f14fef60fe0c03b626859d7a2df0",
+        "sha256:24c797810deb9c6853e2cef0bf94d868818927e9e50b1cbae2d3c4d21f92e515",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "localIndexMemberPlatforms": null,
+      "localArtifactUnchanged": true,
+      "workingDirectory": "/app/scripts/agents",
+      "certifiedCommand": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "plannedRepository": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker",
+      "plannedTag": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker:4bf9c21c42080ddec88eabc926fcd93369ed74db",
+      "proposedImmutableReference": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+      "proposedReferenceStatus": "NOT_PUBLISHED_NOT_REMOTE_VERIFIED",
+      "verifiedRemoteReference": null,
+      "verifiedRemoteDigest": null,
+      "railwayPullVerified": false,
+      "rollbackV1Epoch5RemotePullVerified": false,
+      "accessStatus": "BLOCKED_PLAN_AND_CREDENTIALS",
+      "existingSource": {
+        "image": null,
+        "repo": "leandrovteixeira/compra-car",
+        "branch": "qa/s28-global-ai-gate-watcher-reconciled"
+      },
+      "existingCronSchedule": null,
+      "existingReplicas": 1,
+      "futureInstallIntent": {
+        "useImmutableImageReferenceOnly": true,
+        "useCertifiedImageCommand": true,
+        "clearOldGitBuildAndStartOverridesBeforeFutureInstall": true,
+        "preserveCronAndReplicas": true,
+        "preserveExistingApplicationSecretsByReference": true,
+        "policyVersionInvariant": 701,
+        "legacyAiWorkerMustRemainDisabled": true,
+        "activateNow": false
+      },
+      "activationProfiles": [
+        {
+          "phase": "V1_PREPARATION",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "1",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+            "WATCHER_AI_AUTOMATION_ENABLED": "false"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_V2",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "2",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+            "WATCHER_AI_AUTOMATION_ENABLED": "false"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "V2_OPERATIONAL",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V2",
+            "BOOTSY_PLANNER_EPOCH": "3",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+            "WATCHER_AI_AUTOMATION_ENABLED": "false"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "DRAINING_BEFORE_ROLLBACK",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "DRAINING",
+            "BOOTSY_PLANNER_EPOCH": "4",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+            "WATCHER_AI_AUTOMATION_ENABLED": "false"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        },
+        {
+          "phase": "ROLLBACK_V1",
+          "imageCandidate": "ghcr.io/leandrovteixeira/bootsy-m42a4-ai-worker@sha256:2d0e623e6a0317bdad5916a7a3921a287913b38f2abdd85e7481fb84d0168158",
+          "verifiedRemoteReference": null,
+          "env": {
+            "BOOTSY_PLANNER_AUTHORITY": "V1",
+            "BOOTSY_PLANNER_EPOCH": "5",
+            "BOOTSY_PLANNER_REQUIRE_EXPLICIT": "true",
+            "WATCHER_AI_AUTOMATION_ENABLED": "false"
+          },
+          "useCertifiedImageCommand": true,
+          "activate": false
+        }
+      ]
+    }
+  ],
+  "transferGates": [
+    "Resolve the private registry plan capability and authorized publisher/read access; stop if unavailable.",
+    "Check package ownership and namespace; retain private visibility.",
+    "Copy/tag/push the existing OCI index and every referenced manifest/blob; no build, label edit, platform filtering or deletion of originals.",
+    "Require remote index digest to match the certified local index; verify runtime platform, config, compressed blobs and rootfs diff IDs; preserve attestations if present.",
+    "If transfer rewrites the index or drops content, stop rather than silently substituting another artifact.",
+    "Verify Railway access to every immutable private reference without deployments or active-source changes; if a supported non-deploy verification is unavailable, record that limitation instead of declaring PASS.",
+    "Use the same verified image URI for V1/1, V2/3 and rollback V1/5; supply the explicit phase pins and image command only in a separately authorized activation.",
+    "Only after every access and identity check passes, re-present M4.2B preflight."
+  ],
+  "restrictions": {
+    "rebuild": false,
+    "activeSourceChanges": false,
+    "deploy": false,
+    "cas": false,
+    "migrations": false,
+    "openV2Guard": false,
+    "policyChanges": false,
+    "makePackagesPublic": false
+  },
+  "epochChangePolicy": "Pins are literal and valid only for the approved V1/1 baseline and 1->2->3->4->5 sequence. A different authority baseline requires a new explicit plan; never discover/adopt an epoch automatically."
+}

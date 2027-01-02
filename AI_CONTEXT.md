@@ -1,3 +1,7 @@
+## QA - 01/01/2027 BRT - M4.2B.0 interrompida
+
+M4.2B.0 - NO-GO: Railway workspace Hobby, sem recurso de registry privado (requer Pro); credenciais GHCR de publicacao/leitura nao estabelecidas. Cinco imagens locais 4bf9c21c preservadas e conferidas; nenhum rebuild/push/login/deploy/source change/CAS/migration. Plano local inativo com cinco servicos e 25 perfis de epoch, URIs somente propostas. QA V1/1 e politica 701 preservados. Ver docs/agents/PLANNER_V2_M42B0_IMAGE_DISTRIBUTION_QA.md.
+
 ## QA - 01/01/2027 - Planner V2 M4.2B: NO-GO antes da instalacao
 
 Cutover autorizado condicionalmente, abortado no preflight: cinco imagens locais conferem, mas distribuicao/pull remoto por digest e rollback no Railway nao certificados. Docker sem registries/credenciais cadastrados; probe remoto negado. GitHub CLI valido quando verificado fora do sandbox, sem write:packages. Nenhuma correcao improvisada, migration, deploy ou CAS. QA V1/1/rev1, politica 701, 16 UNKNOWN, sete handoffs OFF e hashes financeiros/catalogo intactos. Nao houve janela V2; ver docs/agents/PLANNER_V2_M42B_QA.md.
