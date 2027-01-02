@@ -22,6 +22,7 @@ LABEL org.opencontainers.image.revision=$SOURCE_SHA
 FROM runtime AS scheduler
 LABEL bootsy.service="scheduler" bootsy.release="M42B2_RUNTIME_PARITY"
 WORKDIR /app/scripts/agents
+ENV WATCHER_SCHEDULER_CONTRACT=RECOVERY_V1
 ARG SOURCE_SHA
 RUN node /app/ops/planner-v2/runtime-parity/build-identity.mjs scheduler
 CMD ["pnpm", "exec", "tsx", "watcher-scheduler-cli.ts"]

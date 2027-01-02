@@ -166,7 +166,9 @@ async function main() {
       ])
         assert.doesNotMatch(execute('ldd', [binary]).toString(), /not found/u);
       results.poppler = {
-        textVersion: execute('pdftotext', ['-v']).toString().trim(),
+        textVersion: spawnSync('pdftotext', ['-v'], { encoding: 'utf8' })
+          .stderr.trim()
+          .split('\n')[0],
         words: geometry.words.length,
         crops: crops.map((c) => ({ region: c.region, bytes: c.imagePng.length })),
         unpdf: true,
@@ -204,7 +206,36 @@ async function main() {
       );
       results.webNative = { reactPdf: true, sharp: true };
     }
+    if (service === 'scheduler' || service === 'consumer') {
+      const env = {
+        ...process.env,
+        ...fixtureEnv,
+        WATCHER_ENVIRONMENT: 'qa',
+        WATCHER_QA_PROJECT_REF: 'shfsjyjxmgwnlexmdkcs',
+        WATCHER_SCHEDULER_ENQUEUE_ENABLED: 'true',
+        BOOTSY_PARITY_TRANSPORT: 'LOCAL_FIXTURE_ONLY',
+        NODE_OPTIONS: '--import=/app/ops/planner-v2/runtime-parity/offline-transport.mjs',
+      };
+      if (service === 'scheduler') assert.equal(process.env.WATCHER_SCHEDULER_CONTRACT, 'RECOVERY_V1');
+      const args = [
+        '--filter',
+        '@compra-car/agents',
+        'exec',
+        'tsx',
+        service === 'scheduler' ? 'watcher-scheduler-cli.ts' : 'watcher-schedule-consumer-cli.ts',
+        ...(service === 'consumer' ? ['--once'] : []),
+      ];
+      const run = spawnSync('pnpm', args, { env, encoding: 'utf8', timeout: 30000 });
+      assert.equal(run.status, 0, run.stderr);
+      assert.match(run.stdout, service === 'scheduler' ? /"inserted":0/u : /"processed":0/u);
+      results.watcherCli = {
+        stdout: run.stdout.trim(),
+        fixtureTransport: true,
+        realDatabaseCalls: 0,
+      };
+    }
     if (service === 'ai-worker') {
+      assert.equal(process.env.WATCHER_AI_AUTOMATION_ENABLED, 'false');
       const env = {
         ...process.env,
         APP_ENV: 'qa',

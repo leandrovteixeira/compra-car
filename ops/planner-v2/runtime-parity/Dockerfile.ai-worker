@@ -22,6 +22,7 @@ LABEL org.opencontainers.image.revision=$SOURCE_SHA
 FROM runtime AS ai-worker
 LABEL bootsy.service="ai-worker" bootsy.release="M42B2_RUNTIME_PARITY"
 WORKDIR /app/scripts/agents
+ENV WATCHER_AI_AUTOMATION_ENABLED=false
 ARG SOURCE_SHA
 RUN node /app/ops/planner-v2/runtime-parity/build-identity.mjs ai-worker
 CMD ["pnpm", "exec", "tsx", "watcher-ai-automation-cli.ts", "--once"]

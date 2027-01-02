@@ -15,7 +15,9 @@ for (const service of Object.keys(services)) {
   if (!command) throw Error('RECIPE_CMD_REQUIRED');
   recipe = recipe.replace(
     command,
-    (service === 'worker' ? 'RUN sh /app/' + dir + 'install-worker-runtime.sh worker\n' : '') +
+    (service === 'scheduler' ? 'ENV WATCHER_SCHEDULER_CONTRACT=RECOVERY_V1\n' : '') +
+      (service === 'ai-worker' ? 'ENV WATCHER_AI_AUTOMATION_ENABLED=false\n' : '') +
+      (service === 'worker' ? 'RUN sh /app/' + dir + 'install-worker-runtime.sh worker\n' : '') +
       'ARG SOURCE_SHA\nRUN node /app/' +
       dir +
       'build-identity.mjs ' +
