@@ -1,3 +1,5 @@
+M4.2B.1 stopped at isolation preflight before resource creation: existing certification requires Docker --internal/aliases/mounts; equivalent Railway execution envelope not certified. No Git push/build/deploy/resource/CAS/migration. QA unchanged. See docs/agents/PLANNER_V2_M42B1_QA.md.
+
 M4.2B alternative release investigation: recommend new Railway Dockerfile builds from frozen Git release on Hobby; operational certification and safe V1/5 rollback pending. Candidate 4bf9c21c GitHub lookup HTTP 422; five live Git services read only, no staged changes. No build/push/deploy/migration/CAS. See docs/agents/PLANNER_V2_M42B_ALTERNATIVE_RELEASE_STRATEGY.md.
 
 ## QA - 01/01/2027 BRT - M4.2B.0 interrompida

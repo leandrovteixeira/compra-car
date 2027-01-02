@@ -1,0 +1,187 @@
+{
+  "version": "M42B1_ISOLATION_PREFLIGHT_V1",
+  "observedAt": "2027-01-02T01:11:40.177Z",
+  "decision": "NO_GO_BEFORE_RESOURCE_CREATION",
+  "blocker": {
+    "code": "ISOLATION_ENFORCEMENT_NOT_CERTIFIED_FOR_RAILWAY",
+    "scope": "Current service API/CLI and certified local harness",
+    "privateNetworkSeparationDocumented": true,
+    "publicOutboundDenyOrEquivalentCertified": false,
+    "railwayIsolationImpossibleClaimed": false,
+    "permissionDenied": false,
+    "reason": "Local certification requires Docker --internal, aliases, bind mounts and fixed mock hosts; no equivalent Railway execution envelope has been certified. Private project networking and missing provider credentials alone do not prove no operational/public connections."
+  },
+  "qa": {
+    "project": {
+      "id": "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+      "name": "Compra Car QA",
+      "workspaceName": "leandrovteixeira's Projects"
+    },
+    "environment": {
+      "id": "5a264f14-4d5b-465d-a327-32607dcb698e",
+      "name": "production",
+      "isEphemeral": false
+    },
+    "staged": null,
+    "services": [
+      {
+        "id": "0090397d-6b8b-464b-bf7b-9dff89967526",
+        "name": "agent-worker",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/s28-canonical-identity-worker"
+        },
+        "latestDeployment": {
+          "id": "01d4180a-a362-4460-a621-c319d749e5de",
+          "status": "SUCCESS",
+          "createdAt": "2027-01-01T00:31:26.265Z",
+          "url": null
+        },
+        "cron": null,
+        "replicas": 1,
+        "state": "live"
+      },
+      {
+        "id": "65d95a1e-4920-4169-843f-c66aac945a38",
+        "name": "@compra-car/web",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/qa-resolved-mmv-inbox"
+        },
+        "latestDeployment": {
+          "id": "ff031db2-fb51-44f3-a90c-8e4f05fb27ac",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-30T19:28:13.289Z",
+          "url": null
+        },
+        "cron": null,
+        "replicas": 1,
+        "state": "live"
+      },
+      {
+        "id": "61361c6a-ceaa-4a73-8a97-c9fe9bb5be86",
+        "name": "watcher-ai-worker",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "qa/s28-global-ai-gate-watcher-reconciled"
+        },
+        "latestDeployment": {
+          "id": "5daf4f35-b245-40b3-9d81-8ff9169be639",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-31T23:27:17.301Z",
+          "url": null
+        },
+        "cron": null,
+        "replicas": 1,
+        "state": "live"
+      },
+      {
+        "id": "c97c1345-18e8-41d9-8034-c9b08faa3a5c",
+        "name": "watcher-consumer",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "sprint-24-watcher-local"
+        },
+        "latestDeployment": {
+          "id": "915be362-75a1-48de-9de6-5215a26308af",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-31T21:40:09.763Z",
+          "url": null
+        },
+        "cron": "*/5 * * * *",
+        "replicas": 1,
+        "state": "live"
+      },
+      {
+        "id": "2435a693-9892-44aa-8ee6-c162514a82a4",
+        "name": "watcher-scheduler",
+        "source": {
+          "image": null,
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "fix/s28g-watcher-scheduler"
+        },
+        "latestDeployment": {
+          "id": "398686d6-4e6b-4011-9895-71bcfd075537",
+          "status": "SUCCESS",
+          "createdAt": "2026-12-30T21:05:26.924Z",
+          "url": null
+        },
+        "cron": "*/5 * * * *",
+        "replicas": 1,
+        "state": "live"
+      }
+    ]
+  },
+  "accessibleProjectIds": [
+    "150c6eba-75ab-4fbd-9649-23a6c2eb9f00",
+    "ebeddc5e-bb68-4fce-96b3-a43bb9e4d387",
+    "494a8d2f-c270-4015-a92a-80d7859cfaa0"
+  ],
+  "toolsInspected": [
+    "create_project",
+    "create_service",
+    "update_service",
+    "create_sandbox (schema only; not invoked)"
+  ],
+  "cli": {
+    "version": "5.26.0",
+    "outboundSubcommands": [
+      "status",
+      "static-ip",
+      "ipv6"
+    ],
+    "outboundDenyRuleInInspectedInterface": false
+  },
+  "sourceEvidence": [
+    {
+      "path": "scripts/agents/planner-v2-m42a4-native-runtime.ts",
+      "line": 163,
+      "fact": "Docker network create --internal"
+    },
+    {
+      "path": "scripts/agents/test/fixtures/planner-v2-m42a4-isolated-fetch.mjs",
+      "line": 45,
+      "fact": "Fixed http://rest:3000 target validation; only selected transports intercepted"
+    },
+    {
+      "path": "scripts/agents/planner-v2-m42a4-web-certification.ts",
+      "line": 188,
+      "fact": "Bind-mounted isolated TLS certificate and Docker aliases"
+    }
+  ],
+  "references": [
+    "https://docs.railway.com/networking/private-networking/how-it-works",
+    "https://docs.railway.com/networking/outbound-networking"
+  ],
+  "operations": {
+    "remoteResourcesCreated": 0,
+    "gitPushes": 0,
+    "builds": 0,
+    "deployments": 0,
+    "qaConfigChanges": 0,
+    "qaMigrations": 0,
+    "qaCas": 0,
+    "paidProviderCalls": 0,
+    "secretsRead": 0
+  },
+  "release": {
+    "sha": null,
+    "serviceBuilds": [],
+    "operationalNineContracts": "NOT_RUN_BLOCKED",
+    "rollbackV1Epoch5": "NOT_RUN_BLOCKED"
+  },
+  "cost": {
+    "incrementalResourceUsageFromThisAttempt": 0,
+    "billingMeasurementTaken": false,
+    "note": "No resources provisioned; not a statement about ongoing QA/workspace charges."
+  },
+  "cleanup": {
+    "required": false,
+    "reason": "No temporary resources created"
+  },
+  "cutoverPreflight": "NO_GO_NOT_REOPENED"
+}
