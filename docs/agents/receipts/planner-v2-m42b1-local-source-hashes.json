@@ -1,0 +1,24 @@
+{
+  "version": "M42B1_LOCAL_SOURCE_HASHES_V1",
+  "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+  "hashes": {
+    "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+    "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+    "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+    "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3",
+    "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+    "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c",
+    "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0",
+    "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13",
+    "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+    "ops/planner-v2/railway-certification/Dockerfile.ai-worker.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+    "ops/planner-v2/railway-certification/Dockerfile.consumer.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+    "ops/planner-v2/railway-certification/Dockerfile.scheduler.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+    "ops/planner-v2/railway-certification/Dockerfile.web.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634",
+    "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+    "ops/planner-v2/railway-certification/Dockerfile.worker.dockerignore": "fe78b662cac958b84380605674f62e7ea493d3246657f053472f67e70eee4634"
+  }
+}

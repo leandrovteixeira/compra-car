@@ -1,3 +1,5 @@
+M4.2B.1 revised inert scope certified: frozen Railway source 5047ff71; five artifacts and 30 startup receipts, five literal profiles, same-digest V1/5 restore after explicit configuration with skipDeploys=true. Redeploy alone retains current vars; negative probes blocked startup. All five temporary services removed, empty project metadata remains. QA unchanged V1/1; no CAS/migrations/agents/provider calls. See docs/agents/PLANNER_V2_M42B1_ARTIFACT_QA.md and updated artifact preflight.
+
 M4.2B.1 stopped at isolation preflight before resource creation: existing certification requires Docker --internal/aliases/mounts; equivalent Railway execution envelope not certified. No Git push/build/deploy/resource/CAS/migration. QA unchanged. See docs/agents/PLANNER_V2_M42B1_QA.md.
 
 M4.2B alternative release investigation: recommend new Railway Dockerfile builds from frozen Git release on Hobby; operational certification and safe V1/5 rollback pending. Candidate 4bf9c21c GitHub lookup HTTP 422; five live Git services read only, no staged changes. No build/push/deploy/migration/CAS. See docs/agents/PLANNER_V2_M42B_ALTERNATIVE_RELEASE_STRATEGY.md.

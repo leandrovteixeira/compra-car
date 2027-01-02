@@ -1,0 +1,3844 @@
+{
+  "version": "M42B1_RAILWAY_ARTIFACT_CERTIFICATION_V1",
+  "scope": "Artifact and configuration only, inert process",
+  "certified": true,
+  "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+  "branch": "release/m42b1-inert-5047ff71",
+  "repo": "leandrovteixeira/compra-car",
+  "projectId": "d38d8b59-704c-4ca5-b1f0-7da671820744",
+  "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+  "profiles": [
+    {
+      "at": "2027-01-02 01:32:53.487",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "9ea06f22-953e-451c-8dfd-507dcb0ec309",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:32:46.643",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "738e6854-50f6-4e70-a528-074be174d1b8",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:32:41.177",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "2470154d-5972-425b-a0b4-759eaa375c19",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:32:34.463",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "d6e565ed-c43c-4fc8-a7ca-6b48aae9119d",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:32:21.631",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "9e96f725-5361-471f-a0ee-df18f2a5d600",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:30:27.427",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:30:17.558",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:29:43.706",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "DRAINING/4",
+      "expectedProfile": "DRAINING/4",
+      "deploymentId": "9dfe088a-fb1c-4afc-8a0a-4f5dd64f9e42",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:29:42.342",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:29:38.327",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "DRAINING/4",
+      "expectedProfile": "DRAINING/4",
+      "deploymentId": "56bd3775-57e5-4f3d-9579-57e47c93f7bd",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:29:34.178",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:29:33.015",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "V1/5",
+      "expectedProfile": "V1/5",
+      "deploymentId": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:53.204",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "V2/3",
+      "expectedProfile": "V2/3",
+      "deploymentId": "dddece11-4dfc-43ef-ae44-7fd3a38606be",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:51.355",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "V2/3",
+      "expectedProfile": "V2/3",
+      "deploymentId": "aad60a71-395d-4ee6-910c-b813e67af759",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:39.376",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "DRAINING/4",
+      "expectedProfile": "DRAINING/4",
+      "deploymentId": "21b5b646-57d1-445a-a0dd-287eed4b7a42",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:38.705",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "DRAINING/4",
+      "expectedProfile": "DRAINING/4",
+      "deploymentId": "79e2e373-1aa5-40c5-9292-2d9f31fa026f",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:38.249",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "DRAINING/4",
+      "expectedProfile": "DRAINING/4",
+      "deploymentId": "6c162206-91bc-445b-892a-c1c1e9e44ed0",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:28:04.146",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "DRAINING/2",
+      "expectedProfile": "DRAINING/2",
+      "deploymentId": "cb63e74f-9146-43ff-ab80-0176c821bfcc",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:58.995",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "DRAINING/2",
+      "expectedProfile": "DRAINING/2",
+      "deploymentId": "2150bacd-9f2b-4a3c-b684-82e1e8aeab3d",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:56.958",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "V2/3",
+      "expectedProfile": "V2/3",
+      "deploymentId": "084a0995-e006-49f3-b877-9a7cdfef334c",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:53.350",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "V2/3",
+      "expectedProfile": "V2/3",
+      "deploymentId": "8053488d-f1e0-4bff-8a6b-b46ebe3e123e",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:51.961",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "V2/3",
+      "expectedProfile": "V2/3",
+      "deploymentId": "95ae5225-3eb2-4efe-891a-64ea46e882fc",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:09.890",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "DRAINING/2",
+      "expectedProfile": "DRAINING/2",
+      "deploymentId": "e5755566-bbda-4634-912e-e04a32508bec",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:05.620",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "ai-worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-ai-automation-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.ai-worker": "034ccee005892a3acc55af3e9e46c0db432b9d0c151120848b62407491c1db48",
+          "scripts/agents/watcher-ai-automation-cli.ts": "5ba31f35acf23c46a62955bfa45e9aef52149ea2c20fff5a3fdafa8484d9a93c"
+        }
+      },
+      "profile": "V1/1",
+      "expectedProfile": "V1/1",
+      "deploymentId": "e9eb8277-0680-4fc7-8e08-d0297a72e5d0",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-ai-automation-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:27:03.995",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "consumer",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-schedule-consumer-cli.ts",
+          "--once"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.consumer": "2dfcf2eb621f176ba6f0577283708e55156b1639ea274df0775e5d36b5896db9",
+          "scripts/agents/watcher-schedule-consumer-cli.ts": "4b1223abf9274524411cf7d16b73003f26a1c5bf39f3b3c0483054f10625cec0"
+        }
+      },
+      "profile": "V1/1",
+      "expectedProfile": "V1/1",
+      "deploymentId": "c3ff6407-5ba1-4c91-adc8-55bdc953a041",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-schedule-consumer-cli.ts",
+        "--once"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:26:58.444",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "DRAINING/2",
+      "expectedProfile": "DRAINING/2",
+      "deploymentId": "13ffb10f-fe54-448f-87c2-da4f51e48862",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:26:53.152",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "DRAINING/2",
+      "expectedProfile": "DRAINING/2",
+      "deploymentId": "82464207-0bd0-44a0-9963-e0196ebbbf0d",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:26:07.536",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "web",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "--filter",
+          "@compra-car/web",
+          "start"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28c-flight-policy-startup.mjs"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.web": "a268e6de4d3d69fe9e51cd489f285e7cd309bdbe3136e89f46ea2f3b1b4dc70f",
+          "scripts/agents/s28c-flight-policy-startup.mjs": "1bb8d785a79751e64e93a71f0baf0e6f9a8ad383a5567992b33bb8ae0edef70f",
+          "apps/web/.next/BUILD_ID": "2a9b9c5e7323dc898f7cf37494b79797ca3934a85832074c12495431992ebe12"
+        }
+      },
+      "profile": "V1/1",
+      "expectedProfile": "V1/1",
+      "deploymentId": "a8c1b015-9f45-4ceb-b22c-47b59cd94e75",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app",
+      "cmd": [
+        "pnpm",
+        "--filter",
+        "@compra-car/web",
+        "start"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:26:03.088",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "scheduler",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "watcher-scheduler-cli.ts"
+        ],
+        "operationalWrappersNotExecuted": [],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.scheduler": "7891ff513899955405ed5a6d2fede3b48c1d018c5ef8339c36c0fc300d4c51c8",
+          "scripts/agents/watcher-scheduler-cli.ts": "1edd6b40c79aedf3cf48f3ac35f7fb87396cf3a9cb6e2c8373693fa88e77ff13"
+        }
+      },
+      "profile": "V1/1",
+      "expectedProfile": "V1/1",
+      "deploymentId": "d89d412e-0ecc-4a87-afbd-e5b49705379e",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "watcher-scheduler-cli.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    },
+    {
+      "at": "2027-01-02 01:26:01.874",
+      "event": "BOOTSY_INERT_ARTIFACT_READY",
+      "identity": {
+        "version": "M42B1_INERT_ARTIFACT_V1",
+        "service": "worker",
+        "sha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+        "cmd": [
+          "pnpm",
+          "exec",
+          "tsx",
+          "agent-job-worker.ts"
+        ],
+        "operationalWrappersNotExecuted": [
+          "scripts/agents/s28-price-worker-startup.ts"
+        ],
+        "hashes": {
+          "pnpm-lock.yaml": "d95c92b2e6d5a49b2394dbff4b70e553a266ce4c179ac5e7b8b2b9ba2914d859",
+          "ops/planner-v2/railway-certification/diagnostic.mjs": "45873dc78280b3afe2c84b0a26205e76fe0fd7ca4e2894c2d16dc6b72ffa6d0b",
+          "ops/planner-v2/railway-certification/Dockerfile.worker": "8a1fbedc54d9735ca109eaf5addf8d395406f9e5b45fe2bd636fceb7e3948ac2",
+          "scripts/agents/agent-job-worker.ts": "4ee58b6437739429103a4afc7c5ac37cc21097e60a631951973042d7549b0dd7",
+          "scripts/agents/s28-price-worker-startup.ts": "c47354df40d0aae1fcffddec6cadb72720b921f51cc3e34f3513915eeed0b1d3"
+        }
+      },
+      "profile": "V1/1",
+      "expectedProfile": "V1/1",
+      "deploymentId": "be869549-6100-4cb0-8c84-7ac425006130",
+      "node": "v22.24.0",
+      "platform": "linux/x64",
+      "cwd": "/app/scripts/agents",
+      "cmd": [
+        "pnpm",
+        "exec",
+        "tsx",
+        "agent-job-worker.ts"
+      ],
+      "agentsStarted": false,
+      "outboundConnectionsInitiated": 0,
+      "operationalVariablesPresent": false
+    }
+  ],
+  "phaseActions": [
+    {
+      "service": "web",
+      "phase": "DRAINING/2",
+      "requestedAt": "2027-01-02T01:26:22.930Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "worker",
+      "phase": "DRAINING/2",
+      "requestedAt": "2027-01-02T01:26:26.064Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "scheduler",
+      "phase": "DRAINING/2",
+      "requestedAt": "2027-01-02T01:26:29.427Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "web",
+      "phase": "V2/3",
+      "requestedAt": "2027-01-02T01:27:22.453Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "worker",
+      "phase": "V2/3",
+      "requestedAt": "2027-01-02T01:27:26.053Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "scheduler",
+      "phase": "V2/3",
+      "requestedAt": "2027-01-02T01:27:29.428Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "consumer",
+      "phase": "DRAINING/2",
+      "requestedAt": "2027-01-02T01:27:32.390Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "ai-worker",
+      "phase": "DRAINING/2",
+      "requestedAt": "2027-01-02T01:27:35.276Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "web",
+      "phase": "DRAINING/4",
+      "requestedAt": "2027-01-02T01:28:06.668Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "worker",
+      "phase": "DRAINING/4",
+      "requestedAt": "2027-01-02T01:28:09.624Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "scheduler",
+      "phase": "DRAINING/4",
+      "requestedAt": "2027-01-02T01:28:12.665Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "consumer",
+      "phase": "V2/3",
+      "requestedAt": "2027-01-02T01:28:16.433Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "ai-worker",
+      "phase": "V2/3",
+      "requestedAt": "2027-01-02T01:28:20.155Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "web",
+      "phase": "V1/5",
+      "requestedAt": "2027-01-02T01:29:02.420Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "worker",
+      "phase": "V1/5",
+      "requestedAt": "2027-01-02T01:29:05.518Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "scheduler",
+      "phase": "V1/5",
+      "requestedAt": "2027-01-02T01:29:08.658Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "consumer",
+      "phase": "DRAINING/4",
+      "requestedAt": "2027-01-02T01:29:12.147Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "ai-worker",
+      "phase": "DRAINING/4",
+      "requestedAt": "2027-01-02T01:29:15.793Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "consumer",
+      "phase": "V1/5",
+      "requestedAt": "2027-01-02T01:29:48.290Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "service": "ai-worker",
+      "phase": "V1/5",
+      "requestedAt": "2027-01-02T01:29:51.917Z",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    }
+  ],
+  "rollbackTargets": [
+    {
+      "name": "web",
+      "id": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+      "deploymentId": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "profile": "V1/5",
+      "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95"
+    },
+    {
+      "name": "worker",
+      "id": "cef92edb-ada4-4109-a31c-2ded1f836191",
+      "deploymentId": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "profile": "V1/5",
+      "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95"
+    },
+    {
+      "name": "scheduler",
+      "id": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+      "deploymentId": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "profile": "V1/5",
+      "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95"
+    },
+    {
+      "name": "consumer",
+      "id": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+      "deploymentId": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+      "profile": "V1/5",
+      "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95"
+    },
+    {
+      "name": "ai-worker",
+      "id": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+      "deploymentId": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+      "profile": "V1/5",
+      "sourceSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95"
+    }
+  ],
+  "invalidProfileProbes": [
+    {
+      "name": "web",
+      "at": "2027-01-02T01:30:12.798Z",
+      "target": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "name": "worker",
+      "at": "2027-01-02T01:30:16.055Z",
+      "target": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "name": "scheduler",
+      "at": "2027-01-02T01:30:20.386Z",
+      "target": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "name": "consumer",
+      "at": "2027-01-02T01:30:59.299Z",
+      "target": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    },
+    {
+      "name": "ai-worker",
+      "at": "2027-01-02T01:31:03.328Z",
+      "target": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+      "result": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE"
+        ],
+        "skippedDeploys": false,
+        "staged": null
+      }
+    }
+  ],
+  "invalidProfileErrors": {
+    "environment": {
+      "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+      "name": "artifact-certification"
+    },
+    "range": {
+      "start": "2027-01-02T00:31:48.920Z",
+      "end": "2027-01-02T01:31:48.920Z"
+    },
+    "resultType": "rows",
+    "warnings": [],
+    "rows": {
+      "columns": [
+        {
+          "name": "timestamp",
+          "type": "text"
+        },
+        {
+          "name": "deployment",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "2027-01-02 01:31:41.433",
+          "2c10e64d-c55f-4919-94fd-edf22738a864",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:31:41.433",
+          "2c10e64d-c55f-4919-94fd-edf22738a864",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:31:37.953",
+          "951da128-ecf3-45d3-8be9-89065061e617",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:31:37.953",
+          "951da128-ecf3-45d3-8be9-89065061e617",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:31:35.879",
+          "0dbf0c65-c006-416f-a7c7-81f205040e64",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:31:35.879",
+          "0dbf0c65-c006-416f-a7c7-81f205040e64",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:31:35.637",
+          "15d7fd61-2c46-408d-b743-61679f4e7fce",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:31:35.637",
+          "15d7fd61-2c46-408d-b743-61679f4e7fce",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:30:50.925",
+          "aea1f54a-2796-44fb-9221-3a16f870c28a",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:30:50.925",
+          "aea1f54a-2796-44fb-9221-3a16f870c28a",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:30:48.864",
+          "0b6f86d4-3e75-4a14-b97f-8b09c24a0edc",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:30:48.864",
+          "0b6f86d4-3e75-4a14-b97f-8b09c24a0edc",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ],
+        [
+          "2027-01-02 01:30:44.238",
+          "6a194bab-fbc7-4bc3-acdc-a00ca0b5c9e0",
+          "Error: ARTIFACT_PROFILE_REJECTED"
+        ],
+        [
+          "2027-01-02 01:30:44.238",
+          "6a194bab-fbc7-4bc3-acdc-a00ca0b5c9e0",
+          "    throw Error('ARTIFACT_PROFILE_REJECTED');"
+        ]
+      ],
+      "olderCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI4ZmMzNmQ2ZS04YzI5LTQ2YTQtYjkyOS01YmQ5NWYyZGVhNGEiLCJ0IjoiMjAyNy0wMS0wMiAwMTozMDo0NC4yMzgiLCJrIjoiNDA3NTM0NTkzNzAifQ",
+      "newerCursor": "eyJ2IjoxLCJzIjoibG9ncyIsImUiOiI4ZmMzNmQ2ZS04YzI5LTQ2YTQtYjkyOS01YmQ5NWYyZGVhNGEiLCJ0IjoiMjAyNy0wMS0wMiAwMTozMTo0MS40MzMiLCJrIjoiMTM5NzQ1MDEyNjkifQ",
+      "hasMore": {
+        "older": false,
+        "newer": false
+      }
+    }
+  },
+  "redeployWithoutExplicitConfigFailed": [
+    {
+      "name": "web",
+      "target": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "at": "2027-01-02T01:31:06.748Z",
+      "result": {
+        "deployment": {
+          "id": "15d7fd61-2c46-408d-b743-61679f4e7fce",
+          "status": "INITIALIZING",
+          "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      }
+    },
+    {
+      "name": "worker",
+      "target": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "at": "2027-01-02T01:31:09.960Z",
+      "result": {
+        "deployment": {
+          "id": "2c10e64d-c55f-4919-94fd-edf22738a864",
+          "status": "INITIALIZING",
+          "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      }
+    },
+    {
+      "name": "scheduler",
+      "target": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "at": "2027-01-02T01:31:13.175Z",
+      "result": {
+        "deployment": {
+          "id": "ae7e2f26-ee64-452d-ba91-a6c85c72f83c",
+          "status": "INITIALIZING",
+          "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      }
+    }
+  ],
+  "explicitConfigurationBeforeRollback": [
+    {
+      "name": "web",
+      "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+      "target": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "configurationWrittenBeforeDeployAt": "2027-01-02T01:31:52.391Z",
+      "variables": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH",
+          "BOOTSY_PLANNER_REQUIRE_EXPLICIT"
+        ],
+        "skippedDeploys": true,
+        "staged": null
+      },
+      "redeploy": {
+        "deployment": {
+          "id": "9e96f725-5361-471f-a0ee-df18f2a5d600",
+          "status": "INITIALIZING",
+          "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      },
+      "requestedAt": "2027-01-02T01:31:55.198Z"
+    },
+    {
+      "name": "worker",
+      "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+      "target": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "configurationWrittenBeforeDeployAt": "2027-01-02T01:31:59.169Z",
+      "variables": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH",
+          "BOOTSY_PLANNER_REQUIRE_EXPLICIT"
+        ],
+        "skippedDeploys": true,
+        "staged": null
+      },
+      "redeploy": {
+        "deployment": {
+          "id": "d6e565ed-c43c-4fc8-a7ca-6b48aae9119d",
+          "status": "INITIALIZING",
+          "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      },
+      "requestedAt": "2027-01-02T01:32:02.279Z"
+    },
+    {
+      "name": "scheduler",
+      "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+      "target": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "configurationWrittenBeforeDeployAt": "2027-01-02T01:32:05.648Z",
+      "variables": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH",
+          "BOOTSY_PLANNER_REQUIRE_EXPLICIT"
+        ],
+        "skippedDeploys": true,
+        "staged": null
+      },
+      "redeploy": {
+        "deployment": {
+          "id": "2470154d-5972-425b-a0b4-759eaa375c19",
+          "status": "INITIALIZING",
+          "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      },
+      "requestedAt": "2027-01-02T01:32:08.495Z"
+    },
+    {
+      "name": "consumer",
+      "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+      "target": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+      "configurationWrittenBeforeDeployAt": "2027-01-02T01:32:11.368Z",
+      "variables": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH",
+          "BOOTSY_PLANNER_REQUIRE_EXPLICIT"
+        ],
+        "skippedDeploys": true,
+        "staged": null
+      },
+      "redeploy": {
+        "deployment": {
+          "id": "738e6854-50f6-4e70-a528-074be174d1b8",
+          "status": "INITIALIZING",
+          "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      },
+      "requestedAt": "2027-01-02T01:32:14.487Z"
+    },
+    {
+      "name": "ai-worker",
+      "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+      "target": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+      "configurationWrittenBeforeDeployAt": "2027-01-02T01:32:17.589Z",
+      "variables": {
+        "environment": {
+          "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+          "name": "artifact-certification"
+        },
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "variableNames": [
+          "BOOTSY_CERT_EXPECTED_PROFILE",
+          "BOOTSY_PLANNER_AUTHORITY",
+          "BOOTSY_PLANNER_EPOCH",
+          "BOOTSY_PLANNER_REQUIRE_EXPLICIT"
+        ],
+        "skippedDeploys": true,
+        "staged": null
+      },
+      "redeploy": {
+        "deployment": {
+          "id": "9ea06f22-953e-451c-8dfd-507dcb0ec309",
+          "status": "INITIALIZING",
+          "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+          "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a"
+        }
+      },
+      "requestedAt": "2027-01-02T01:32:20.706Z"
+    }
+  ],
+  "rollbackProofs": [
+    {
+      "service": "web",
+      "target": "17450586-5ac7-41fa-8b42-b893fcb54449",
+      "restored": "9e96f725-5361-471f-a0ee-df18f2a5d600",
+      "targetSnapshot": "484654d7-b00f-45ff-bfd9-83c2ff34e017",
+      "restoredSnapshot": "fe29dfb9-2dda-4121-8e1d-a1a14892f720",
+      "targetDigest": "sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53",
+      "restoredDigest": "sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53",
+      "status": "SUCCESS"
+    },
+    {
+      "service": "worker",
+      "target": "3eba4647-47ea-4697-9da2-14601e0929bc",
+      "restored": "d6e565ed-c43c-4fc8-a7ca-6b48aae9119d",
+      "targetSnapshot": "09560183-d3be-4b66-a2b0-03d2ad6ac807",
+      "restoredSnapshot": "b6b7024a-44fe-4472-9cad-13ac8fad2959",
+      "targetDigest": "sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87",
+      "restoredDigest": "sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87",
+      "status": "SUCCESS"
+    },
+    {
+      "service": "scheduler",
+      "target": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+      "restored": "2470154d-5972-425b-a0b4-759eaa375c19",
+      "targetSnapshot": "e40042b0-490f-4e7f-b39e-c098c3e37907",
+      "restoredSnapshot": "eda72b3f-eb91-4808-b853-4dfb41e93c24",
+      "targetDigest": "sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db",
+      "restoredDigest": "sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db",
+      "status": "SUCCESS"
+    },
+    {
+      "service": "consumer",
+      "target": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+      "restored": "738e6854-50f6-4e70-a528-074be174d1b8",
+      "targetSnapshot": "3dc012b8-2111-4fc6-9478-750badd6ee72",
+      "restoredSnapshot": "f3d764b0-e563-4fae-ad1b-e49c0180e00c",
+      "targetDigest": "sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776",
+      "restoredDigest": "sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776",
+      "status": "SUCCESS"
+    },
+    {
+      "service": "ai-worker",
+      "target": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+      "restored": "9ea06f22-953e-451c-8dfd-507dcb0ec309",
+      "targetSnapshot": "b4a52b2d-5fb1-460a-b6f5-c7595f25bc66",
+      "restoredSnapshot": "6ab2c5d2-b3eb-4601-8389-c1b1ca41ef7a",
+      "targetDigest": "sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc",
+      "restoredDigest": "sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc",
+      "status": "SUCCESS"
+    }
+  ],
+  "deployments": {
+    "deployments": [
+      {
+        "id": "9ea06f22-953e-451c-8dfd-507dcb0ec309",
+        "status": "DEPLOYING",
+        "createdAt": "2027-01-02T01:32:34.178Z",
+        "updatedAt": "2027-01-02T01:32:47.392Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "6ab2c5d2-b3eb-4601-8389-c1b1ca41ef7a",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": false,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "738e6854-50f6-4e70-a528-074be174d1b8",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:27.957Z",
+        "updatedAt": "2027-01-02T01:32:51.006Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "f3d764b0-e563-4fae-ad1b-e49c0180e00c",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "2470154d-5972-425b-a0b4-759eaa375c19",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:21.909Z",
+        "updatedAt": "2027-01-02T01:32:45.362Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "eda72b3f-eb91-4808-b853-4dfb41e93c24",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "d6e565ed-c43c-4fc8-a7ca-6b48aae9119d",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:15.669Z",
+        "updatedAt": "2027-01-02T01:32:38.893Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "b6b7024a-44fe-4472-9cad-13ac8fad2959",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "9e96f725-5361-471f-a0ee-df18f2a5d600",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:08.669Z",
+        "updatedAt": "2027-01-02T01:32:26.306Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "fe29dfb9-2dda-4121-8e1d-a1a14892f720",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "ae7e2f26-ee64-452d-ba91-a6c85c72f83c",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:31:26.309Z",
+        "updatedAt": "2027-01-02T01:32:46.021Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "953add9c-6005-46d6-9169-7bb3d8219d08",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "2c10e64d-c55f-4919-94fd-edf22738a864",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:31:23.351Z",
+        "updatedAt": "2027-01-02T01:32:39.756Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "e1bf61b1-1e1e-4441-bf21-6ab152a75971",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "15d7fd61-2c46-408d-b743-61679f4e7fce",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:31:20.105Z",
+        "updatedAt": "2027-01-02T01:32:27.136Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "f058fee2-5239-4115-bda7-904761069abf",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "redeploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "0dbf0c65-c006-416f-a7c7-81f205040e64",
+        "status": "FAILED",
+        "createdAt": "2027-01-02T01:31:17.678Z",
+        "updatedAt": "2027-01-02T01:31:37.665Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "be28ebac-8455-434e-a245-95849ce23200",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": {
+          "stage": "CREATE_CONTAINER",
+          "reason": "The deploy failed to start. Check the deploy logs.",
+          "next": null
+        }
+      },
+      {
+        "id": "951da128-ecf3-45d3-8be9-89065061e617",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:31:13.671Z",
+        "updatedAt": "2027-01-02T01:32:52.024Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "c389f1e3-405a-48fe-b429-834d21ceec25",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "0b6f86d4-3e75-4a14-b97f-8b09c24a0edc",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:30:34.823Z",
+        "updatedAt": "2027-01-02T01:32:46.035Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "c1b57d94-fedf-427c-b43e-bfc260d09137",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "6a194bab-fbc7-4bc3-acdc-a00ca0b5c9e0",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:30:30.357Z",
+        "updatedAt": "2027-01-02T01:32:39.767Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "770a443e-de3b-451f-a1ca-403bb2d83dab",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "aea1f54a-2796-44fb-9221-3a16f870c28a",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:30:27.354Z",
+        "updatedAt": "2027-01-02T01:32:27.295Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "865bd552-8404-4208-a8db-56149f7a76cb",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "95a24b94-6aea-45b0-b88f-96dcb99e7d1e",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:30:06.336Z",
+        "updatedAt": "2027-01-02T01:30:29.967Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "b4a52b2d-5fb1-460a-b6f5-c7595f25bc66",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "99a178e3-00b6-481c-adca-d4ea70fe2397",
+        "status": "REMOVING",
+        "createdAt": "2027-01-02T01:30:02.803Z",
+        "updatedAt": "2027-01-02T01:32:52.036Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "3dc012b8-2111-4fc6-9478-750badd6ee72",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "9dfe088a-fb1c-4afc-8a0a-4f5dd64f9e42",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:29:30.183Z",
+        "updatedAt": "2027-01-02T01:31:03.008Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "40e2e88e-e9d4-4f5e-b241-cd0c348675f1",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "56bd3775-57e5-4f3d-9579-57e47c93f7bd",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:29:26.451Z",
+        "updatedAt": "2027-01-02T01:30:54.318Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "c9c55f1b-f987-4315-9a43-4bd792fbd3bf",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "5349462f-a48c-41f3-bbbf-14cca57b6d8e",
+        "status": "REMOVING",
+        "createdAt": "2027-01-02T01:29:23.041Z",
+        "updatedAt": "2027-01-02T01:32:46.047Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "e40042b0-490f-4e7f-b39e-c098c3e37907",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "3eba4647-47ea-4697-9da2-14601e0929bc",
+        "status": "REMOVING",
+        "createdAt": "2027-01-02T01:29:19.853Z",
+        "updatedAt": "2027-01-02T01:32:39.805Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "09560183-d3be-4b66-a2b0-03d2ad6ac807",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "17450586-5ac7-41fa-8b42-b893fcb54449",
+        "status": "REMOVING",
+        "createdAt": "2027-01-02T01:29:16.755Z",
+        "updatedAt": "2027-01-02T01:32:27.328Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "484654d7-b00f-45ff-bfd9-83c2ff34e017",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "dddece11-4dfc-43ef-ae44-7fd3a38606be",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:28:34.500Z",
+        "updatedAt": "2027-01-02T01:30:18.229Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "3f3f722e-c97a-4dff-9935-fdacd3303d42",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "aad60a71-395d-4ee6-910c-b813e67af759",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:28:30.695Z",
+        "updatedAt": "2027-01-02T01:30:14.139Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "f691ab76-4d38-46b2-94ad-f4249e976d53",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "21b5b646-57d1-445a-a0dd-287eed4b7a42",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:28:27.039Z",
+        "updatedAt": "2027-01-02T01:30:18.971Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "3e8312f7-b851-4dbc-bd8d-84e525d44099",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "6c162206-91bc-445b-892a-c1c1e9e44ed0",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:28:24.072Z",
+        "updatedAt": "2027-01-02T01:30:10.065Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "e8291542-cdfb-4ab6-94dd-82c403feeffd",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "79e2e373-1aa5-40c5-9292-2d9f31fa026f",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:28:20.990Z",
+        "updatedAt": "2027-01-02T01:30:09.284Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "77336127-99ef-44f7-b2ec-743202942e4b",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "cb63e74f-9146-43ff-ab80-0176c821bfcc",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:27:49.629Z",
+        "updatedAt": "2027-01-02T01:29:27.755Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "02c8d997-ac2c-4e67-ba22-8a56e12a6c2e",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "2150bacd-9f2b-4a3c-b684-82e1e8aeab3d",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:27:46.771Z",
+        "updatedAt": "2027-01-02T01:29:28.982Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "22be6085-bf79-4605-b72a-e7890abb95f7",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "084a0995-e006-49f3-b877-9a7cdfef334c",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:27:43.842Z",
+        "updatedAt": "2027-01-02T01:29:13.849Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "7b832812-b7bf-4bf5-8bff-2a6327adb2e1",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "8053488d-f1e0-4bff-8a6b-b46ebe3e123e",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:27:40.394Z",
+        "updatedAt": "2027-01-02T01:29:12.859Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "bfc40042-81ba-476e-989f-46a1cc66b199",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "95ae5225-3eb2-4efe-891a-64ea46e882fc",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:27:36.793Z",
+        "updatedAt": "2027-01-02T01:29:14.118Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "8aafbe94-5c56-470f-a819-55e2c91740b9",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "e5755566-bbda-4634-912e-e04a32508bec",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:26:43.910Z",
+        "updatedAt": "2027-01-02T01:28:34.789Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "e18ab4b4-8fc4-4016-950d-67a417f679bd",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "13ffb10f-fe54-448f-87c2-da4f51e48862",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:26:40.421Z",
+        "updatedAt": "2027-01-02T01:28:31.769Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "377e9554-9fee-4a35-a706-5e75f919263e",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "82464207-0bd0-44a0-9963-e0196ebbbf0d",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:26:37.253Z",
+        "updatedAt": "2027-01-02T01:28:28.213Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "fcb976f8-325e-4b29-a93a-783bbac9400a",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "e9eb8277-0680-4fc7-8e08-d0297a72e5d0",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:25:02.659Z",
+        "updatedAt": "2027-01-02T01:28:40.268Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "672c1abf-5153-4d15-bf85-0ef61e404a32",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "c3ff6407-5ba1-4c91-adc8-55bdc953a041",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:24:58.855Z",
+        "updatedAt": "2027-01-02T01:28:34.101Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "28fafc84-6090-48c8-ad31-879776147bcb",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "d89d412e-0ecc-4a87-afbd-e5b49705379e",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:24:54.922Z",
+        "updatedAt": "2027-01-02T01:27:44.818Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "bb2c72d3-a3d0-419e-89b8-2d5d6f1cb855",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "be869549-6100-4cb0-8c84-7ac425006130",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:24:51.341Z",
+        "updatedAt": "2027-01-02T01:27:36.453Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "b72d397b-3c38-434a-b73f-c35c9aa748ff",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "a8c1b015-9f45-4ceb-b22c-47b59cd94e75",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:24:47.051Z",
+        "updatedAt": "2027-01-02T01:27:30.322Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "5d99bb42-610c-47ea-917f-365303ffdb82",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): retain image CMD and configure inert start separately [skip ci]",
+          "commitHash": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "branch": "release/m42b1-inert-5047ff71"
+        },
+        "failure": null
+      },
+      {
+        "id": "fd9f4e80-dfb6-4623-8e0f-8dc109e8a6d4",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:21:14.753Z",
+        "updatedAt": "2027-01-02T01:26:41.214Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "0035b082-aa07-460d-89d8-689100ab2ab8",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": null
+      },
+      {
+        "id": "688e1583-daad-48bb-a509-1efae13ad3af",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:19:54.175Z",
+        "updatedAt": "2027-01-02T01:27:40.236Z",
+        "serviceId": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "3c246493-cf2d-4367-ab4d-524ecc401d84",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": null
+      },
+      {
+        "id": "bc37bd30-504f-4f90-b6f8-db983b048afe",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:19:49.010Z",
+        "updatedAt": "2027-01-02T01:27:40.867Z",
+        "serviceId": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "754e804e-6fa0-48aa-a048-e49326409aa4",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": null
+      },
+      {
+        "id": "763737d6-8365-4ad5-9b06-3a56c3d35997",
+        "status": "FAILED",
+        "createdAt": "2027-01-02T01:19:45.245Z",
+        "updatedAt": "2027-01-02T01:20:27.716Z",
+        "serviceId": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "fc26d901-a2a6-4432-873c-6fc027dc0203",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": false,
+        "canRedeploy": false,
+        "regions": [],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": {
+          "stage": "BUILD_IMAGE",
+          "reason": "Failed to build an image. Please check the build logs for more details.",
+          "next": "The cause is in its build logs (railql-query `build_logs{deployment=763737d6-8365-4ad5-9b06-3a56c3d35997}`)."
+        }
+      },
+      {
+        "id": "42605aaf-4431-4651-9d84-97899535a6c5",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:19:41.282Z",
+        "updatedAt": "2027-01-02T01:26:39.096Z",
+        "serviceId": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "4602da35-c45a-454b-95a3-c77cb5fa96dc",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": null
+      },
+      {
+        "id": "5c6afdaf-157c-4381-8ac1-019443cc1970",
+        "status": "REMOVED",
+        "createdAt": "2027-01-02T01:19:36.987Z",
+        "updatedAt": "2027-01-02T01:26:47.323Z",
+        "serviceId": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "environmentId": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "url": null,
+        "snapshotId": "ac763e62-0986-4f48-9e45-070eb9dd8c1e",
+        "creator": {
+          "id": "e25bc910-0528-4105-ad72-3f716fcd3a5b",
+          "name": null,
+          "email": "leandro.v.teixeira@gmail.com"
+        },
+        "canRollback": true,
+        "canRedeploy": true,
+        "regions": [
+          "sfo"
+        ],
+        "meta": {
+          "reason": "deploy",
+          "commitMessage": "build(qa): freeze inert Railway artifact certification recipes [skip ci]",
+          "commitHash": "a9cc2651353f7209d00f7edf9ce8d08d56401182",
+          "branch": "release/m42b1-inert-a9cc2651"
+        },
+        "failure": null
+      }
+    ]
+  },
+  "remoteDigestLogRows": {
+    "environment": {
+      "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+      "name": "artifact-certification"
+    },
+    "range": {
+      "start": "2027-01-02T00:32:56.750Z",
+      "end": "2027-01-02T01:32:56.750Z"
+    },
+    "resultType": "rows",
+    "warnings": [],
+    "rows": {
+      "columns": [
+        {
+          "name": "timestamp",
+          "type": "text"
+        },
+        {
+          "name": "snapshot",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "2027-01-02 01:32:40.122",
+          "6ab2c5d2-b3eb-4601-8389-c1b1ca41ef7a",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:32:35.558",
+          "f3d764b0-e563-4fae-ad1b-e49c0180e00c",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:32:28.201",
+          "eda72b3f-eb91-4808-b853-4dfb41e93c24",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:32:22.111",
+          "b6b7024a-44fe-4472-9cad-13ac8fad2959",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:32:14.945",
+          "fe29dfb9-2dda-4121-8e1d-a1a14892f720",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:31:34.235",
+          "953add9c-6005-46d6-9169-7bb3d8219d08",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:31:33.777",
+          "e1bf61b1-1e1e-4441-bf21-6ab152a75971",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:31:27.947",
+          "f058fee2-5239-4115-bda7-904761069abf",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:31:23.862",
+          "be28ebac-8455-434e-a245-95849ce23200",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:31:22.110",
+          "c389f1e3-405a-48fe-b429-834d21ceec25",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:30:41.288",
+          "c1b57d94-fedf-427c-b43e-bfc260d09137",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:30:36.992",
+          "770a443e-de3b-451f-a1ca-403bb2d83dab",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:30:34.038",
+          "865bd552-8404-4208-a8db-56149f7a76cb",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:30:12.802",
+          "b4a52b2d-5fb1-460a-b6f5-c7595f25bc66",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:30:09.748",
+          "3dc012b8-2111-4fc6-9478-750badd6ee72",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:29:37.084",
+          "40e2e88e-e9d4-4f5e-b241-cd0c348675f1",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:29:32.912",
+          "c9c55f1b-f987-4315-9a43-4bd792fbd3bf",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:29:29.402",
+          "e40042b0-490f-4e7f-b39e-c098c3e37907",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:29:26.235",
+          "09560183-d3be-4b66-a2b0-03d2ad6ac807",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:29:22.874",
+          "484654d7-b00f-45ff-bfd9-83c2ff34e017",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:28:40.491",
+          "3f3f722e-c97a-4dff-9935-fdacd3303d42",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:28:40.339",
+          "f691ab76-4d38-46b2-94ad-f4249e976d53",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:28:33.073",
+          "3e8312f7-b851-4dbc-bd8d-84e525d44099",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:28:31.887",
+          "e8291542-cdfb-4ab6-94dd-82c403feeffd",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:28:27.545",
+          "77336127-99ef-44f7-b2ec-743202942e4b",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:27:55.906",
+          "02c8d997-ac2c-4e67-ba22-8a56e12a6c2e",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:27:53.478",
+          "22be6085-bf79-4605-b72a-e7890abb95f7",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:27:51.162",
+          "7b832812-b7bf-4bf5-8bff-2a6327adb2e1",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:27:47.287",
+          "bfc40042-81ba-476e-989f-46a1cc66b199",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:27:43.609",
+          "8aafbe94-5c56-470f-a819-55e2c91740b9",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:26:59.978",
+          "e18ab4b4-8fc4-4016-950d-67a417f679bd",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:26:59.591",
+          "672c1abf-5153-4d15-bf85-0ef61e404a32",
+          "containerimage.digest: sha256:947ea2882e1e099519b1c4bb320b4b09b20fb9fdf0ac8db1f668b75351810afc"
+        ],
+        [
+          "2027-01-02 01:26:56.297",
+          "28fafc84-6090-48c8-ad31-879776147bcb",
+          "containerimage.digest: sha256:7644a811ebce16d87a9ae26cad650b140ff95fc581eadc519a5f16b2952b6776"
+        ],
+        [
+          "2027-01-02 01:26:52.523",
+          "377e9554-9fee-4a35-a706-5e75f919263e",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:26:45.462",
+          "fcb976f8-325e-4b29-a93a-783bbac9400a",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:25:56.181",
+          "bb2c72d3-a3d0-419e-89b8-2d5d6f1cb855",
+          "containerimage.digest: sha256:57f5f0f12ab85749d9ff43bbf69ac0d6a444845d4e391ba4b1ad156ba4e698db"
+        ],
+        [
+          "2027-01-02 01:25:54.678",
+          "b72d397b-3c38-434a-b73f-c35c9aa748ff",
+          "containerimage.digest: sha256:918b84a0a76bba6ccedbb6eabd9300f0440da14d65b0e78b983639bd1274cb87"
+        ],
+        [
+          "2027-01-02 01:25:50.996",
+          "5d99bb42-610c-47ea-917f-365303ffdb82",
+          "containerimage.digest: sha256:fa8f36c968d3685cb7bfd3aa35b248d7d3ac44399679e5b9e82dcd2d3a0fed53"
+        ],
+        [
+          "2027-01-02 01:23:01.806",
+          "0035b082-aa07-460d-89d8-689100ab2ab8",
+          "containerimage.digest: sha256:47527a51ddc96ec912f1b9dbc62dc7ec96a8a6917a520132e4e97468b26d7aa5"
+        ],
+        [
+          "2027-01-02 01:22:15.628",
+          "3c246493-cf2d-4367-ab4d-524ecc401d84",
+          "containerimage.digest: sha256:6b7e899b8ba5e2015ec5f168490454b54de2d17087de5ba25f9e0066fe437470"
+        ],
+        [
+          "2027-01-02 01:22:04.844",
+          "ac763e62-0986-4f48-9e45-070eb9dd8c1e",
+          "containerimage.digest: sha256:53b317ec8bf068a703d8bf72a3608bae91fb030c97c2a947e9ef77077e4bb839"
+        ],
+        [
+          "2027-01-02 01:21:45.086",
+          "754e804e-6fa0-48aa-a048-e49326409aa4",
+          "containerimage.digest: sha256:082cf11c1381ebc194f9bfae90c1ce34f0534560e1ceaa5c69e758b8222d0daa"
+        ],
+        [
+          "2027-01-02 01:20:56.872",
+          "4602da35-c45a-454b-95a3-c77cb5fa96dc",
+          "containerimage.digest: sha256:1d8e45762a1fb331c3d60799bf74e6e76fee36bf5d4695e64ba21aefe1121549"
+        ]
+      ],
+      "olderCursor": "eyJ2IjoxLCJzIjoiYnVpbGRfbG9ncyIsImUiOiI4ZmMzNmQ2ZS04YzI5LTQ2YTQtYjkyOS01YmQ5NWYyZGVhNGEiLCJ0IjoiMjAyNy0wMS0wMiAwMToyMDo1Ni44NzIiLCJrIjoiMTg4OTExODgyMjMifQ",
+      "newerCursor": "eyJ2IjoxLCJzIjoiYnVpbGRfbG9ncyIsImUiOiI4ZmMzNmQ2ZS04YzI5LTQ2YTQtYjkyOS01YmQ5NWYyZGVhNGEiLCJ0IjoiMjAyNy0wMS0wMiAwMTozMjo0MC4xMjIiLCJrIjoiMTM5Nzc0NTkwNTYifQ",
+      "hasMore": {
+        "older": false,
+        "newer": false
+      }
+    }
+  },
+  "configuration": [
+    {
+      "name": "web",
+      "service": {
+        "id": "9227cb98-5eef-4ac7-9962-ba11ba26054a",
+        "name": "artifact-web",
+        "state": "live"
+      },
+      "environment": {
+        "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "name": "artifact-certification"
+      },
+      "staged": null,
+      "config": {
+        "source": {
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "release/m42b1-inert-5047ff71",
+          "commitSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "rootDirectory": "/"
+        },
+        "build": {
+          "builder": "DOCKERFILE",
+          "buildEnvironment": "V3",
+          "dockerfilePath": "ops/planner-v2/railway-certification/Dockerfile.web"
+        },
+        "deploy": {
+          "startCommand": "node /app/ops/planner-v2/railway-certification/diagnostic.mjs pnpm --filter @compra-car/web start",
+          "healthcheckPath": "/health",
+          "limitOverride": {
+            "containers": {
+              "cpu": 1,
+              "memoryBytes": 500000000
+            }
+          },
+          "restartPolicyType": "NEVER",
+          "useLegacyStacker": false,
+          "ipv6EgressEnabled": false,
+          "runtime": "V2",
+          "multiRegionConfig": {
+            "sfo": {
+              "numReplicas": 1
+            }
+          },
+          "drainingSeconds": 0,
+          "overlapSeconds": 0
+        }
+      },
+      "stagedChanges": [],
+      "variableNames": [
+        "BOOTSY_ARTIFACT_CERTIFICATION",
+        "BOOTSY_CERT_EXPECTED_PROFILE",
+        "BOOTSY_PLANNER_AUTHORITY",
+        "BOOTSY_PLANNER_EPOCH",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT",
+        "RAILWAY_DOCKERFILE_PATH",
+        "WATCHER_AI_AUTOMATION_ENABLED"
+      ],
+      "volumes": [],
+      "domains": {
+        "serviceDomains": [],
+        "customDomains": []
+      },
+      "tcpProxies": [],
+      "latestDeployment": {
+        "id": "9e96f725-5361-471f-a0ee-df18f2a5d600",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:08.669Z",
+        "url": null
+      },
+      "tracing": {
+        "tracingEnabled": false
+      }
+    },
+    {
+      "name": "worker",
+      "service": {
+        "id": "cef92edb-ada4-4109-a31c-2ded1f836191",
+        "name": "artifact-worker",
+        "state": "live"
+      },
+      "environment": {
+        "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "name": "artifact-certification"
+      },
+      "staged": null,
+      "config": {
+        "source": {
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "release/m42b1-inert-5047ff71",
+          "commitSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "rootDirectory": "/"
+        },
+        "build": {
+          "builder": "DOCKERFILE",
+          "buildEnvironment": "V3",
+          "dockerfilePath": "ops/planner-v2/railway-certification/Dockerfile.worker"
+        },
+        "deploy": {
+          "startCommand": "node /app/ops/planner-v2/railway-certification/diagnostic.mjs pnpm exec tsx agent-job-worker.ts",
+          "healthcheckPath": "/health",
+          "limitOverride": {
+            "containers": {
+              "cpu": 1,
+              "memoryBytes": 500000000
+            }
+          },
+          "restartPolicyType": "NEVER",
+          "useLegacyStacker": false,
+          "ipv6EgressEnabled": false,
+          "runtime": "V2",
+          "multiRegionConfig": {
+            "sfo": {
+              "numReplicas": 1
+            }
+          },
+          "drainingSeconds": 0,
+          "overlapSeconds": 0
+        }
+      },
+      "stagedChanges": [],
+      "variableNames": [
+        "BOOTSY_ARTIFACT_CERTIFICATION",
+        "BOOTSY_CERT_EXPECTED_PROFILE",
+        "BOOTSY_PLANNER_AUTHORITY",
+        "BOOTSY_PLANNER_EPOCH",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT",
+        "RAILWAY_DOCKERFILE_PATH",
+        "WATCHER_AI_AUTOMATION_ENABLED"
+      ],
+      "volumes": [],
+      "domains": {
+        "serviceDomains": [],
+        "customDomains": []
+      },
+      "tcpProxies": [],
+      "latestDeployment": {
+        "id": "d6e565ed-c43c-4fc8-a7ca-6b48aae9119d",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:15.669Z",
+        "url": null
+      },
+      "tracing": {
+        "tracingEnabled": false
+      }
+    },
+    {
+      "name": "scheduler",
+      "service": {
+        "id": "762bfaab-9747-4f0a-9f08-1a7d1631d1c6",
+        "name": "artifact-scheduler",
+        "state": "live"
+      },
+      "environment": {
+        "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "name": "artifact-certification"
+      },
+      "staged": null,
+      "config": {
+        "source": {
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "release/m42b1-inert-5047ff71",
+          "commitSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "rootDirectory": "/"
+        },
+        "build": {
+          "builder": "DOCKERFILE",
+          "buildEnvironment": "V3",
+          "dockerfilePath": "ops/planner-v2/railway-certification/Dockerfile.scheduler"
+        },
+        "deploy": {
+          "startCommand": "node /app/ops/planner-v2/railway-certification/diagnostic.mjs pnpm exec tsx watcher-scheduler-cli.ts",
+          "healthcheckPath": "/health",
+          "limitOverride": {
+            "containers": {
+              "cpu": 1,
+              "memoryBytes": 500000000
+            }
+          },
+          "restartPolicyType": "NEVER",
+          "useLegacyStacker": false,
+          "ipv6EgressEnabled": false,
+          "runtime": "V2",
+          "multiRegionConfig": {
+            "sfo": {
+              "numReplicas": 1
+            }
+          },
+          "drainingSeconds": 0,
+          "overlapSeconds": 0
+        }
+      },
+      "stagedChanges": [],
+      "variableNames": [
+        "BOOTSY_ARTIFACT_CERTIFICATION",
+        "BOOTSY_CERT_EXPECTED_PROFILE",
+        "BOOTSY_PLANNER_AUTHORITY",
+        "BOOTSY_PLANNER_EPOCH",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT",
+        "RAILWAY_DOCKERFILE_PATH",
+        "WATCHER_AI_AUTOMATION_ENABLED"
+      ],
+      "volumes": [],
+      "domains": {
+        "serviceDomains": [],
+        "customDomains": []
+      },
+      "tcpProxies": [],
+      "latestDeployment": {
+        "id": "2470154d-5972-425b-a0b4-759eaa375c19",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:21.909Z",
+        "url": null
+      },
+      "tracing": {
+        "tracingEnabled": false
+      }
+    },
+    {
+      "name": "consumer",
+      "service": {
+        "id": "1f6ef06e-8ee7-446f-a367-8b4e52839d58",
+        "name": "artifact-consumer",
+        "state": "live"
+      },
+      "environment": {
+        "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "name": "artifact-certification"
+      },
+      "staged": null,
+      "config": {
+        "source": {
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "release/m42b1-inert-5047ff71",
+          "commitSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "rootDirectory": "/"
+        },
+        "build": {
+          "builder": "DOCKERFILE",
+          "buildEnvironment": "V3",
+          "dockerfilePath": "ops/planner-v2/railway-certification/Dockerfile.consumer"
+        },
+        "deploy": {
+          "startCommand": "node /app/ops/planner-v2/railway-certification/diagnostic.mjs pnpm exec tsx watcher-schedule-consumer-cli.ts --once",
+          "healthcheckPath": "/health",
+          "limitOverride": {
+            "containers": {
+              "cpu": 1,
+              "memoryBytes": 500000000
+            }
+          },
+          "restartPolicyType": "NEVER",
+          "useLegacyStacker": false,
+          "ipv6EgressEnabled": false,
+          "runtime": "V2",
+          "multiRegionConfig": {
+            "sfo": {
+              "numReplicas": 1
+            }
+          },
+          "drainingSeconds": 0,
+          "overlapSeconds": 0
+        }
+      },
+      "stagedChanges": [],
+      "variableNames": [
+        "BOOTSY_ARTIFACT_CERTIFICATION",
+        "BOOTSY_CERT_EXPECTED_PROFILE",
+        "BOOTSY_PLANNER_AUTHORITY",
+        "BOOTSY_PLANNER_EPOCH",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT",
+        "RAILWAY_DOCKERFILE_PATH",
+        "WATCHER_AI_AUTOMATION_ENABLED"
+      ],
+      "volumes": [],
+      "domains": {
+        "serviceDomains": [],
+        "customDomains": []
+      },
+      "tcpProxies": [],
+      "latestDeployment": {
+        "id": "738e6854-50f6-4e70-a528-074be174d1b8",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:27.957Z",
+        "url": null
+      },
+      "tracing": {
+        "tracingEnabled": false
+      }
+    },
+    {
+      "name": "ai-worker",
+      "service": {
+        "id": "f13cdcb6-a617-49bb-9022-8f2c576ff0cc",
+        "name": "artifact-ai-worker",
+        "state": "live"
+      },
+      "environment": {
+        "id": "8fc36d6e-8c29-46a4-b929-5bd95f2dea4a",
+        "name": "artifact-certification"
+      },
+      "staged": null,
+      "config": {
+        "source": {
+          "repo": "leandrovteixeira/compra-car",
+          "branch": "release/m42b1-inert-5047ff71",
+          "commitSha": "5047ff71a5d11ce192853965895b2c7f0bb0de95",
+          "rootDirectory": "/"
+        },
+        "build": {
+          "builder": "DOCKERFILE",
+          "buildEnvironment": "V3",
+          "dockerfilePath": "ops/planner-v2/railway-certification/Dockerfile.ai-worker"
+        },
+        "deploy": {
+          "startCommand": "node /app/ops/planner-v2/railway-certification/diagnostic.mjs pnpm exec tsx watcher-ai-automation-cli.ts --once",
+          "healthcheckPath": "/health",
+          "limitOverride": {
+            "containers": {
+              "cpu": 1,
+              "memoryBytes": 500000000
+            }
+          },
+          "restartPolicyType": "NEVER",
+          "useLegacyStacker": false,
+          "ipv6EgressEnabled": false,
+          "runtime": "V2",
+          "multiRegionConfig": {
+            "sfo": {
+              "numReplicas": 1
+            }
+          },
+          "drainingSeconds": 0,
+          "overlapSeconds": 0
+        }
+      },
+      "stagedChanges": [],
+      "variableNames": [
+        "BOOTSY_ARTIFACT_CERTIFICATION",
+        "BOOTSY_CERT_EXPECTED_PROFILE",
+        "BOOTSY_PLANNER_AUTHORITY",
+        "BOOTSY_PLANNER_EPOCH",
+        "BOOTSY_PLANNER_REQUIRE_EXPLICIT",
+        "RAILWAY_DOCKERFILE_PATH",
+        "WATCHER_AI_AUTOMATION_ENABLED"
+      ],
+      "volumes": [],
+      "domains": {
+        "serviceDomains": [],
+        "customDomains": []
+      },
+      "tcpProxies": [],
+      "latestDeployment": {
+        "id": "9ea06f22-953e-451c-8dfd-507dcb0ec309",
+        "status": "SUCCESS",
+        "createdAt": "2027-01-02T01:32:34.178Z",
+        "url": null
+      },
+      "tracing": {
+        "tracingEnabled": false
+      }
+    }
+  ],
+  "limitations": {
+    "functionalFinancialContractsCertifiedHere": false,
+    "qaCasOrMigrations": 0,
+    "agentsStarted": 0,
+    "providerCalls": 0,
+    "cliAuthentication": "invalid_grant; connector used",
+    "nativeRollbackMutationTested": false,
+    "rollbackMethod": "set literal V1/5 variables with skipDeploys:true, then redeploy exact verified prior deployment build",
+    "rollbackDoesNotRestoreVariablesAutomatically": true,
+    "buildFontFailure": "first scheduler build next/font error; same source retry succeeded",
+    "costInvoiceQueries": "not enabled; resource metrics used separately"
+  }
+}

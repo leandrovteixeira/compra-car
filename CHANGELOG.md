@@ -1,3 +1,5 @@
+- QA: certify five Railway Git/Dockerfile artifacts in inert mode, trace runtime hashes/digests and configuration, prove explicit V1/5-before-start rollback, record redeploy variable semantics and measured resource cost; remove temporary services. No operational QA changes or cutover.
+
 - QA: record M4.2B.1 NO-GO isolation preflight with read-only service receipt. No resources or operational changes; Railway build and rollback certification remain blocked.
 
 - QA: document alternative Railway Git/Dockerfile distribution, artifact provenance, per-service differences, cost and isolated certification/rollback gates. No operational changes; M4.2B remains NO-GO.

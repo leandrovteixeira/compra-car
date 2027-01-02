@@ -1,5 +1,7 @@
 # M4.2B.1 - Railway release certification
 
+Escopo posterior revisado pelo responsavel: [certificacao inerte de artefatos e rollback concluida](PLANNER_V2_M42B1_ARTIFACT_QA.md). Este documento preserva o bloqueio do pedido anterior de reproduzir o laboratorio funcional no Railway.
+
 **NO-GO no preflight de isolamento; interrompido antes de criar recursos.** A estrategia Git + Dockerfile esta aprovada, mas a homologacao dos cinco novos artefatos nao foi executada. Nenhum SHA de release ou build/deployment ID novo para apresentar. [Recibo somente leitura](receipts/planner-v2-m42b1-isolation-preflight.json).
 
 ## Gate que interrompeu a execucao

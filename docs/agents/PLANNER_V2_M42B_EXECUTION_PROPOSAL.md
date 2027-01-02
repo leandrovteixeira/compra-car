@@ -1,5 +1,7 @@
 # Planner V2 ? pacote de decis?o M4.2B
 
+Atualizacao de distribuicao: a estrategia Git/Dockerfile foi homologada com diagnostico inerte, sem alteracao QA. O [suplemento de preflight](PLANNER_V2_M42B_ARTIFACT_PREFLIGHT.md) registra release 5047ff71, cinco artefatos Railway e rollback com configuracao V1/5 antes de iniciar. Nao e autorizacao de corte; os digests locais e bloqueios GHCR abaixo permanecem como historico.
+
 Estado da tentativa M4.2B autorizada condicionalmente: **NO-GO no preflight de distribuicao remota das imagens**. Nenhuma instalacao, migration, deploy ou CAS realizado. QA permanece V1/1; [recibos e condicao de retomada](PLANNER_V2_M42B_QA.md). O texto de preparacao abaixo preserva o pacote e a sequencia apresentados antes desta autorizacao.
 
 **Prepara??o M4.2A.4 certificada; GO para decis?o, sem autoriza??o nem execu??o de corte.** [Matriz C1?C5 e provas](PLANNER_V2_M42A4_QA.md). A [proposta anterior](PLANNER_V2_M42B_PROPOSAL_BEFORE_M42A4.md) preserva os impedimentos hist?ricos agora encerrados por evid?ncia operacional.
